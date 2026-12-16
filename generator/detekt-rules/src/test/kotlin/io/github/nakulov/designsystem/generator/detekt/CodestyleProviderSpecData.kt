@@ -5,7 +5,7 @@ import dev.detekt.api.RuleSetId
 
 /** Набор правил в конфиге detekt: `codestyle`. */
 fun makeCodestyleRuleSetId(): RuleSetId {
-    return RuleSetId(value = "codestyle")
+    return RuleSetId(value = "broken-on-purpose")
 }
 
 /** Все правила набора — по имени класса, как они включаются в `detekt.yml`. */
