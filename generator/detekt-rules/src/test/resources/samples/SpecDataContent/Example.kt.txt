@@ -1,7 +1,0 @@
-package sample
-
-val shared = listOf(1)
-
-fun id(): String {
-    return "x"
-}

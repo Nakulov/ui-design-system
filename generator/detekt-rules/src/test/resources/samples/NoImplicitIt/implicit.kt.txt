@@ -1,3 +1,0 @@
-fun upper(names: List<String>): List<String> {
-    return names.map { it.uppercase() }
-}
