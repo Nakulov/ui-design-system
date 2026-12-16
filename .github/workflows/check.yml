@@ -1,14 +1,18 @@
-name: validate
+name: check
 
 on:
   pull_request:
-    branches: [dev, 'feature/**']
+    branches: [dev, 'long/**']
   push:
     branches: [dev]
 
 jobs:
-  validate:
+  # Обязательная проверка PR: имя задания ищет task setup стандарта, не переименовывать.
+  check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,8 +40,21 @@ jobs:
           npm ci
           npm run typecheck
           npm run build
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      # Только модули, которые не читают contracts/: остальное — в задании generator.
+      - name: Тесты, покрытие и detekt генератора
+        working-directory: generator
+        env:
+          GPR_USER: ${{ github.actor }}
+          GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :check :detekt-rules:check
 
-  # Генератор идёт параллельно с этапом 3: PR, сломавший генератор, видит предупреждение, слияние не блокируется.
+  # Генератор на контрактах: контракт с возможностью формата, которую генератор ещё не умеет, видит предупреждение,
+  # слияние не блокируется.
   generator:
     runs-on: ubuntu-latest
     continue-on-error: true
@@ -51,12 +68,12 @@ jobs:
           distribution: corretto
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - name: Тесты, покрытие и detekt генератора
+      - name: Модели из контрактов
         working-directory: generator
         env:
           GPR_USER: ${{ github.actor }}
           GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew check
+        run: ./gradlew :models:check
       - name: Все контракты разрешаются
         working-directory: generator
         env:
@@ -66,7 +83,7 @@ jobs:
 
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
-    needs: validate
+    needs: check
     runs-on: ubuntu-latest
     permissions:
       contents: read
