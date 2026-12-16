@@ -95,7 +95,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: правила проекта живут в `docs/project/`
   - [x] Задача 1: Правила контрактов
-  - [ ] Задача 2: Правила Figma
+  - [x] Задача 2: Правила Figma
   - [ ] Задача 3: Карта репозитория и оглавление
   - [ ] Задача 4: Удаление копий
   - [ ] Приёмка
@@ -306,7 +306,7 @@ grep -rn "ScrollList" tools figma-plugin/src specifications
 
 Тест: не применим — текст без логики; проверки языка тоже не применимы. Ссылки проверяет приёмка.
 
-- [ ] 1. Создать `docs/project/figma/README.md`:
+- [x] 1. Создать `docs/project/figma/README.md`:
 
 ````markdown
 # Figma
@@ -323,7 +323,7 @@ grep -rn "ScrollList" tools figma-plugin/src specifications
 Формат правила — [contracts/README.md](../contracts/README.md#формат-правила). Устройство исходников плагина — [architecture/figma-plugin.md](../architecture/figma-plugin.md).
 ````
 
-- [ ] 2. Создать `docs/project/figma/mapping.md`:
+- [x] 2. Создать `docs/project/figma/mapping.md`:
 
 ````markdown
 # Отображение — FIG-MAP
@@ -347,7 +347,7 @@ grep -rn "ScrollList" tools figma-plugin/src specifications
 Типы — `figma-plugin/node_modules/@figma/plugin-typings/plugin-api-standalone.d.ts`, появляются после `npm ci`. Типы не отвечают на вопрос — опыт в тестовом файле, страница опыта потом удаляется.
 ````
 
-- [ ] 3. Создать `docs/project/figma/presets.md`:
+- [x] 3. Создать `docs/project/figma/presets.md`:
 
 ````markdown
 # Пресеты — FIG-PRESET
@@ -376,7 +376,7 @@ grep -rn "ScrollList" tools figma-plugin/src specifications
 Сейчас так устроены все три описания: `Button`, `IconButton`, `ImageIndicator`. После правки генератора — `python3 tools/presets.py`.
 ````
 
-- [ ] 4. Создать `docs/project/figma/plugin.md`:
+- [x] 4. Создать `docs/project/figma/plugin.md`:
 
 ````markdown
 # Сборка и запуск плагина
@@ -426,7 +426,7 @@ npm --prefix figma-plugin run build        # figma-plugin/dist/
 - Ручные пункты чеклиста отмечаются в окне плагина, в блоке «Release Checklist».
 ````
 
-- [ ] 5. Создать `docs/project/figma/check.md`:
+- [x] 5. Создать `docs/project/figma/check.md`:
 
 ````markdown
 # Проверка в Figma
@@ -470,7 +470,7 @@ Figma MCP недоступен — шаги 3 и 4 пропускаются, о�
 3. Так устроена сама Figma — записать в спецификацию по [FIG-MAP-2](mapping.md).
 ````
 
-- [ ] 6. Создать `docs/project/architecture/figma-plugin.md`:
+- [x] 6. Создать `docs/project/architecture/figma-plugin.md`:
 
 ````markdown
 # Устройство плагина Figma
@@ -506,8 +506,8 @@ Figma MCP недоступен — шаги 3 и 4 пропускаются, о�
 - Типы набора в `bundle.ts` пишутся вручную и меняются вместе с `specifications/bundle-format.md`. Поднялась версия `bundleFormat` — в том же PR меняется `SUPPORTED_FORMAT`, иначе плагин не откроет набор.
 ````
 
-- [ ] 7. Запустить `git status --short docs/project` — две строки: `?? docs/project/architecture/` и `?? docs/project/figma/`
-- [ ] 8. Коммит: «Правила Figma в docs/project»
+- [x] 7. Запустить `git status --short docs/project` — две строки: `?? docs/project/architecture/` и `?? docs/project/figma/`
+- [x] 8. Коммит: «Правила Figma в docs/project»
 
 ### Задача 3: Карта репозитория и оглавление
 - Создать: `docs/project/architecture/README.md` — карта каталогов
