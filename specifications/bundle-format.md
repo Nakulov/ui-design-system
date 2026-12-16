@@ -1,7 +1,7 @@
 # Формат набора данных плагина
 
 **Статус:** Черновик для согласования  
-**Версия спецификации:** 0.14
+**Версия спецификации:** 0.15
 
 ## 1. Назначение
 
@@ -201,7 +201,7 @@
 
 ## 6. Доставка
 
-1. **GitHub Pages — основной путь.** При каждом push в `dev` CI (job `publish` в `.github/workflows/validate.yml`)
+1. **GitHub Pages — основной путь.** При каждом push в `dev` CI (job `publish` в `.github/workflows/check.yml`)
    после успешных проверок собирает набор (`bundle.py --branch dev`) и публикует его на GitHub Pages:
    `https://nakulov.github.io/ui-design-system/bundle.json`. На Pages лежит один набор — из последнего коммита
    `dev`, без истории.
@@ -215,4 +215,4 @@
 
 ## 7. Не определено на этом этапе
 
-- Наборы тем, отличных от `default` (этап 4 `ROADMAP.md`).
+- Наборы тем, отличных от `default`.

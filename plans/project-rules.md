@@ -97,7 +97,7 @@
   - [x] Задача 1: Правила контрактов
   - [x] Задача 2: Правила Figma
   - [x] Задача 3: Карта репозитория и оглавление
-  - [ ] Задача 4: Удаление копий
+  - [x] Задача 4: Удаление копий
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -620,8 +620,8 @@ CI запускает то же в задании `check`, кроме `sync.py`,
 
 Тест: отдельный не применим — меняются тексты и номер версии. Совпадение версий проверяют `validate.py` и сборка набора.
 
-- [ ] 1. Удалить: `git rm -r .agents/skills/contract-authoring .claude/skills/contract-authoring .claude/skills/groom .claude/skills/take WORKFLOW.md ROADMAP.md specifications/glossary.md tools/board.sh figma-plugin/README.md` — 10 строк `rm '…'`
-- [ ] 2. Заменить `README.md` целиком:
+- [x] 1. Удалить: `git rm -r .agents/skills/contract-authoring .claude/skills/contract-authoring .claude/skills/groom .claude/skills/take WORKFLOW.md ROADMAP.md specifications/glossary.md tools/board.sh figma-plugin/README.md` — 10 строк `rm '…'`
+- [x] 2. Заменить `README.md` целиком:
 
 ````markdown
 # ui-design-system
@@ -651,14 +651,14 @@ python3 tools/validate.py
 Работаем по стандарту [engineering-standards](https://github.com/Nakulov/engineering-standards): груминг → план → выполнение → PR в `dev`. Его скиллы подключены плагином в `.claude/settings.json`.
 ````
 
-- [ ] 3. `specifications/figma-mapping.md`: строка 4 — `0.50` → `0.51`; пункт 6 раздела 12 — убрать ссылку на этап:
+- [x] 3. `specifications/figma-mapping.md`: строка 4 — `0.50` → `0.51`; пункт 6 раздела 12 — убрать ссылку на этап:
 
 ```
 было:  же имён (этап 4 `ROADMAP.md`). Число режимов коллекции ограничено тарифом Figma: двум режимам темы `default`
 стало: же имён. Число режимов коллекции ограничено тарифом Figma: двум режимам темы `default`
 ```
 
-- [ ] 4. `specifications/bundle-format.md`: строка 4 — `0.14` → `0.15`; раздел 7:
+- [x] 4. `specifications/bundle-format.md`: строка 4 — `0.14` → `0.15`; раздел 7:
 
 ```
 было:  - Наборы тем, отличных от `default` (этап 4 `ROADMAP.md`).
@@ -672,17 +672,17 @@ python3 tools/validate.py
 стало: 1. **GitHub Pages — основной путь.** При каждом push в `dev` CI (job `publish` в `.github/workflows/check.yml`)
 ```
 
-- [ ] 5. `specifications/component-model.md`: строка 4 — `0.13` → `0.14`; раздел 16:
+- [x] 5. `specifications/component-model.md`: строка 4 — `0.13` → `0.14`; раздел 16:
 
 ```
 было:  данные в дерево разворачивает приложение или сервер (привязка к данным и загрузка данных — не в модели, `ROADMAP.md`).
 стало: данные в дерево разворачивает приложение или сервер (привязка к данным и загрузка данных — не в модели).
 ```
 
-- [ ] 6. `spec-versions.json`: `"figmaMapping": "0.51"`, `"bundleFormat": "0.15"`; остальные строки без изменений
-- [ ] 7. `figma-plugin/src/bundle.ts:4`: `export const SUPPORTED_FORMAT = "0.15";`
-- [ ] 8. Запустить `python3 tools/validate.py --base origin/dev` — `Ошибок нет`
-- [ ] 9. Коммит: «Копии скиллов и документы процесса удалены»
+- [x] 6. `spec-versions.json`: `"figmaMapping": "0.51"`, `"bundleFormat": "0.15"`; остальные строки без изменений
+- [x] 7. `figma-plugin/src/bundle.ts:4`: `export const SUPPORTED_FORMAT = "0.15";`
+- [x] 8. Запустить `python3 tools/validate.py --base origin/dev` — `Ошибок нет`
+- [x] 9. Коммит: «Копии скиллов и документы процесса удалены»
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py --base origin/dev` — `Ошибок нет`
