@@ -685,17 +685,17 @@ python3 tools/validate.py
 - [x] 9. Коммит: «Копии скиллов и документы процесса удалены»
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0, записан `build/bundle.json`
-- [ ] Запустить `npm --prefix figma-plugin ci` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `! git grep -nE 'WORKFLOW\.md|ROADMAP\.md|board\.sh|glossary\.md|contract-authoring|figma-plugin/README' -- ':!plans'` — пустой вывод, код выхода 0
-- [ ] Запустить `python3 -c "import re,sys,pathlib; bad=[f'{p}: {l}' for p in [pathlib.Path('README.md'),*pathlib.Path('docs/project').rglob('*.md')] for l in re.findall(r'\]\(([^)#\s]+)', p.read_text()) if not l.startswith('http') and not (p.parent/l).exists()]; print('\n'.join(bad) or 'ссылки целы'); sys.exit(bool(bad))"` — `ссылки целы`
-- [ ] Запустить `grep -q 'SUPPORTED_FORMAT = "0.15"' figma-plugin/src/bundle.ts` — код выхода 0
-- [ ] Запустить `grep -q '"bundleFormat": "0.15"' spec-versions.json` — код выхода 0
-- [ ] Что даёт этот PR — проверено: в оглавлении `docs/project/README.md` есть строка с файлами и командами на каждый вид работы — модель в `contracts/`, новый компонент, `themes/`, `figma.json`, пресет, плагин, `tools/*.py`, то, что рисует плагин
-- [ ] Крайние случаи обработаны: версии набора и плагина совпадают (две команды `grep` выше)
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0, записан `build/bundle.json`
+- [x] Запустить `npm --prefix figma-plugin ci` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `! git grep -nE 'WORKFLOW\.md|ROADMAP\.md|board\.sh|glossary\.md|contract-authoring|figma-plugin/README' -- ':!plans'` — пустой вывод, код выхода 0
+- [x] Запустить `python3 -c "import re,sys,pathlib; bad=[f'{p}: {l}' for p in [pathlib.Path('README.md'),*pathlib.Path('docs/project').rglob('*.md')] for l in re.findall(r'\]\(([^)#\s]+)', p.read_text()) if not l.startswith('http') and not (p.parent/l).exists()]; print('\n'.join(bad) or 'ссылки целы'); sys.exit(bool(bad))"` — `ссылки целы`
+- [x] Запустить `grep -q 'SUPPORTED_FORMAT = "0.15"' figma-plugin/src/bundle.ts` — код выхода 0
+- [x] Запустить `grep -q '"bundleFormat": "0.15"' spec-versions.json` — код выхода 0
+- [x] Что даёт этот PR — проверено: в оглавлении `docs/project/README.md` есть строка с файлами и командами на каждый вид работы — модель в `contracts/`, новый компонент, `themes/`, `figma.json`, пресет, плагин, `tools/*.py`, то, что рисует плагин
+- [x] Крайние случаи обработаны: версии набора и плагина совпадают (две команды `grep` выше)
 - [ ] Критерии цели из «Обзора» — по пунктам
 - [ ] В описании PR — таблица «Не переносим» из «Технических деталей»
 
