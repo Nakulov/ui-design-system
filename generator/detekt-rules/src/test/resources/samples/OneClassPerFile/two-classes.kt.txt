@@ -1,7 +1,0 @@
-package sample
-
-class First
-
-class Second
-
-interface Third
