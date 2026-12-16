@@ -1,0 +1,34 @@
+# Общий .editorconfig стандарта: setup кладёт копию в корень проекта и сверяет её.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+max_line_length = 120
+
+[*.{yml,yaml,json}]
+indent_size = 2
+
+# В Markdown пробелы в конце строки значимы, а в шаблонах задач есть заготовки вида «1. ».
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{kt,kts}]
+# Импорты без звёздочки (KT-DOC-1): IntelliJ не сворачивает их в `*`.
+ij_kotlin_name_count_to_use_star_import = 2147483647
+ij_kotlin_name_count_to_use_star_import_for_members = 2147483647
+ij_kotlin_packages_to_use_import_on_demand = unset
+# Стиль ktlint — как в detekt стандарта: ktlint_official расходится с KT-FMT-1 и KT-FMT-2.
+ktlint_code_style = intellij_idea
+# Тело класса начинается с пустой строки (KT-FMT-3): правило ktlint из стиля ktlint_official требует обратного.
+ktlint_standard_no-empty-first-line-in-class-body = disabled
+# Каждый параметр конструктора — с новой строки, даже один (KT-FMT-1).
+ktlint_class_signature_rule_force_multiline_when_parameter_count_greater_or_equal_than = 1
+
+# Спека — `class … : BehaviorSpec({` одной строкой: class-signature переносит супертип при многострочном аргументе.
+[**/test/**.{kt,kts}]
+ktlint_standard_class-signature = disabled
