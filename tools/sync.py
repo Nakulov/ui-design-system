@@ -4,7 +4,7 @@
 Запуск: python3 tools/sync.py
 Запускается после изменения контрактов или образцов; валидатор проверяет, что всё актуально
 (schema-format.md, разделы 11.1, 11.2, 12).
-"""
+"""  # noqa: EXE001
 
 import sys
 
@@ -13,14 +13,14 @@ from contracts import CONTRACTS, ROOT, load_registry
 from samples import dumps, generate, render, required_samples
 
 
-def write(path, text):
+def write(path, text):  # noqa: ANN001, ANN201, D103
     if not path.is_file() or path.read_text() != text:
         path.parent.mkdir(exist_ok=True)
         path.write_text(text)
         print(f"обновлён {path.relative_to(ROOT)}")
 
 
-def main():
+def main():  # noqa: ANN201, D103
     registry = load_registry()
     for contract in registry:
         for mode in required_samples(contract):

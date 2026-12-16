@@ -8,35 +8,36 @@ import re
 
 from contracts import has_default
 
-# Величины-заглушки примитивных типов без подсказки sample; name — имя ближайшего свойства или варианта (раздел 11.1, правило 8).
+# Величины-заглушки примитивных типов без подсказки sample; name — имя ближайшего свойства или варианта (раздел 11.1, правило 8).  # noqa: E501
 PLACEHOLDERS = {
     "string": lambda name: name,
-    "boolean": lambda name: True,
-    "integer": lambda name: 1,
-    "float": lambda name: 1,
-    "color": lambda name: "#000000",
+    "boolean": lambda name: True,  # noqa: ARG005
+    "integer": lambda name: 1,  # noqa: ARG005
+    "float": lambda name: 1,  # noqa: ARG005
+    "color": lambda name: "#000000",  # noqa: ARG005
     "payload": lambda name: {"action": name},
 }
 
 
-def dumps(value):
+def dumps(value):  # noqa: ANN001, ANN201
     """Канонический формат файла образца."""
     return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
 
 
-def required_samples(contract):
+def required_samples(contract):  # noqa: ANN001, ANN201
     """Образцы, которые генерируются для публичного контракта: min и max у object (у base их нет по типу)."""
     if contract.kind == "public" and contract.type == "object":
         return ("min", "max")
     return ()
 
 
-def generate(registry, contract, mode):
+def generate(registry, contract, mode):  # noqa: ANN001, ANN201, C901
     """Образец min или max публичного контракта; компонент — объектом с ключом-именем.
 
     Подсказка sample свойства, варианта или типа подставляется как есть вместо выбора значения.
     """
-    def value(kind, name, hint=None, allowed=None):
+
+    def value(kind, name, hint=None, allowed=None):  # noqa: ANN001, ANN202, C901, PLR0911, PLR0912
         if hint is not None:
             return hint
         if kind is None:
@@ -72,19 +73,23 @@ def generate(registry, contract, mode):
             variant = (plain or variants)[0]
         else:
             variant = (objects or [v for v in variants if v.has_data] or variants)[0]
-        return variant.name if not variant.has_data else {
-            variant.name: value(variant.target, variant.name, variant.element.get("sample"))}
+        return (
+            variant.name
+            if not variant.has_data
+            else {variant.name: value(variant.target, variant.name, variant.element.get("sample"))}
+        )
 
     root = contract
     data = value(contract, contract.name)
     return {contract.name: data} if "extends" in contract.data else data
+
 
 MARKER = re.compile(r"<!-- sample: (samples/[A-Za-z0-9]+\.json) -->")
 LINK = re.compile(r"\]\((samples/[^)]+)\)")
 GENERATED = ("min", "max")
 
 
-def render(readme):
+def render(readme):  # noqa: ANN001, ANN201, C901, PLR0912
     """Текст README с блоками, заполненными из файлов образцов, и список ошибок разметки."""
     lines = readme.read_text().split("\n")
     result, problems, i = [], [], 0
@@ -118,5 +123,5 @@ def render(readme):
     for number, line in enumerate(lines, 1):
         for target in LINK.findall(line):
             if not (readme.parent / target).is_file():
-                problems.append(f"строка {number}: ссылка на несуществующий образец {target}")
+                problems.append(f"строка {number}: ссылка на несуществующий образец {target}")  # noqa: PERF401
     return "\n".join(result), problems

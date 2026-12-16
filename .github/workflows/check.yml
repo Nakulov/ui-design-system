@@ -18,6 +18,10 @@ jobs:
           fetch-depth: 0
       - name: Зависимости
         run: python3 -m pip install -r tools/requirements.txt
+      - name: Скрипты Python
+        run: |
+          ruff format --check
+          ruff check
       # Версии спецификаций в PR — относительно dev и для PR в long-term ветку: версия поднимается один раз на задачу.
       - name: Контракты, значения, версии спецификаций
         run: |

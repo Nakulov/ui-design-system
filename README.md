@@ -26,6 +26,13 @@ python3 -m pip install -r tools/requirements.txt   # один раз
 python3 tools/validate.py --base origin/dev
 ```
 
+После правки скриптов `tools/*.py` — формат и линтер, их же проверяет PR:
+
+```sh
+ruff format
+ruff check
+```
+
 Образцы лежат в `samples/` каталогов сущностей: `min.json` и `max.json` генерируются из контракта,
 именованные образцы пишутся вручную. После изменения контрактов или образцов обновите производные файлы — образцы
 `min` и `max`, блоки образцов в README и список контрактов для подсказок IDE:
