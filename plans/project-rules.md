@@ -96,7 +96,7 @@
 - PR 1: правила проекта живут в `docs/project/`
   - [x] Задача 1: Правила контрактов
   - [x] Задача 2: Правила Figma
-  - [ ] Задача 3: Карта репозитория и оглавление
+  - [x] Задача 3: Карта репозитория и оглавление
   - [ ] Задача 4: Удаление копий
   - [ ] Приёмка
 
@@ -515,7 +515,7 @@ Figma MCP недоступен — шаги 3 и 4 пропускаются, о�
 
 Тест: не применим — текст без логики; проверки языка тоже не применимы. Ссылки проверяет шаг 3.
 
-- [ ] 1. Создать `docs/project/architecture/README.md`:
+- [x] 1. Создать `docs/project/architecture/README.md`:
 
 ````markdown
 # Устройство репозитория
@@ -559,7 +559,7 @@ contracts/ + themes/ + figma/ + screens/ + docs/overview.md
 - `build/` и `figma-plugin/dist/` в git не хранятся.
 ````
 
-- [ ] 2. Создать `docs/project/README.md`:
+- [x] 2. Создать `docs/project/README.md`:
 
 ````markdown
 # Правила проекта
@@ -606,8 +606,8 @@ CI запускает то же в задании `check`, кроме `sync.py`,
 Тестов пока нет, поэтому `pytest` в `check` не запускается: без тестов он завершается с кодом 5. PR с первым тестом добавляет `pytest` в `tools/requirements.txt` и в задание `check`, а в `.coveragerc` — `fail_under` по замеру.
 ````
 
-- [ ] 3. Запустить `python3 -c "import re,sys,pathlib; bad=[f'{p}: {l}' for p in pathlib.Path('docs/project').rglob('*.md') for l in re.findall(r'\]\(([^)#\s]+)', p.read_text()) if not l.startswith('http') and not (p.parent/l).exists()]; print('\n'.join(bad) or 'ссылки целы'); sys.exit(bool(bad))"` — `ссылки целы`
-- [ ] 4. Коммит: «Карта репозитория и оглавление правил проекта»
+- [x] 3. Запустить `python3 -c "import re,sys,pathlib; bad=[f'{p}: {l}' for p in pathlib.Path('docs/project').rglob('*.md') for l in re.findall(r'\]\(([^)#\s]+)', p.read_text()) if not l.startswith('http') and not (p.parent/l).exists()]; print('\n'.join(bad) or 'ссылки целы'); sys.exit(bool(bad))"` — `ссылки целы`
+- [x] 4. Коммит: «Карта репозитория и оглавление правил проекта»
 
 ### Задача 4: Удаление копий
 - Изменить: `README.md` — целиком
