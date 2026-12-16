@@ -1,0 +1,12 @@
+# Figma
+
+Как контракты выглядят в Figma и как это проверить. Отображение задаёт `specifications/figma-mapping.md`, документацию в Figma — `specifications/figma-documentation.md`, набор данных — `specifications/bundle-format.md`.
+
+| Префикс ID | Файл | О чём |
+|------------|------|-------|
+| `FIG-MAP` | [mapping.md](mapping.md) | что показывать в Figma и откуда брать факты о ней |
+| `FIG-PRESET` | [presets.md](presets.md) | пресет или компонент, оси, длинный текст |
+| — | [plugin.md](plugin.md) | сборка и запуск плагина |
+| — | [check.md](check.md) | проверка PR в Figma до слияния |
+
+Формат правила — [contracts/README.md](../contracts/README.md#формат-правила). Устройство исходников плагина — [architecture/figma-plugin.md](../architecture/figma-plugin.md).

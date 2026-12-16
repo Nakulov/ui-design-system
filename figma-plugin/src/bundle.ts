@@ -1,7 +1,7 @@
 // Набор данных плагина: типы и проверка совместимости (specifications/bundle-format.md).
 
 /** Версия bundleFormat, которую поддерживает плагин (раздел 4). */
-export const SUPPORTED_FORMAT = "0.14";
+export const SUPPORTED_FORMAT = "0.15";
 
 /** Адрес набора на GitHub Pages по умолчанию (раздел 6). */
 export const DEFAULT_URL = "https://nakulov.github.io/ui-design-system/bundle.json";

@@ -1,0 +1,42 @@
+# Правила проекта
+
+Дополняют банк [engineering-standards](https://github.com/Nakulov/engineering-standards): в банке общее для всех проектов, здесь — только наше. Найди строку своей работы, прочитай её файлы целиком, после правки запусти команды.
+
+## Что читать и запускать
+
+| Делаешь | Читай | Запусти |
+|---------|-------|---------|
+| обсуждаешь или меняешь модель в `contracts/` | [contracts/README.md](contracts/README.md), затем [model.md](contracts/model.md), [files.md](contracts/files.md), [samples.md](contracts/samples.md); `specifications/schema-format.md`; для `core/` и `components/` — ещё `specifications/component-model.md` | `sync.py`, `validate.py` |
+| добавляешь компонент | строку выше, [new-component.md](contracts/new-component.md) и [figma/mapping.md](figma/mapping.md) | `sync.py`, `validate.py`, `typecheck`, `build` |
+| меняешь величины в `themes/` | [model.md](contracts/model.md); `specifications/schema-format.md`, раздел 9 | `validate.py` |
+| меняешь `figma.json` или отображение в Figma | [figma/mapping.md](figma/mapping.md); `specifications/figma-mapping.md` | `validate.py` |
+| меняешь пресет в `figma/presets/` | [figma/presets.md](figma/presets.md); `specifications/figma-mapping.md`, раздел 11 | `presets.py`, `validate.py` |
+| меняешь плагин в `figma-plugin/` | [architecture/figma-plugin.md](architecture/figma-plugin.md), [figma/mapping.md](figma/mapping.md) | `typecheck`, `build` |
+| меняешь скрипт `tools/*.py` | [architecture/README.md](architecture/README.md) | `ruff format`, `ruff check`, `validate.py` |
+| меняешь то, что рисует плагин | [figma/check.md](figma/check.md), [figma/plugin.md](figma/plugin.md) | `bundle.py`, `build`, затем проверка в Figma |
+| ищешь, где что лежит | [architecture/README.md](architecture/README.md) | — |
+
+## Команды
+
+Из корня репозитория:
+
+```sh
+python3 -m pip install -r tools/requirements.txt   # один раз
+npm --prefix figma-plugin ci                       # один раз
+
+python3 tools/sync.py
+python3 tools/presets.py
+python3 tools/validate.py --base origin/dev
+python3 tools/bundle.py
+python3 tools/validate_model.py <файл>             # проверить одну модель
+ruff format
+ruff check
+npm --prefix figma-plugin run typecheck
+npm --prefix figma-plugin run build
+```
+
+CI запускает то же в задании `check`, кроме `sync.py`, `presets.py` и `validate_model.py`. Забытый запуск первых двух ловит `validate.py`.
+
+## Тесты Python
+
+Тестов пока нет, поэтому `pytest` в `check` не запускается: без тестов он завершается с кодом 5. PR с первым тестом добавляет `pytest` в `tools/requirements.txt` и в задание `check`, а в `.coveragerc` — `fail_under` по замеру.
