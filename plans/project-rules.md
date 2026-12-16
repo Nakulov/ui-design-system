@@ -94,7 +94,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: правила проекта живут в `docs/project/`
-  - [ ] Задача 1: Правила контрактов
+  - [x] Задача 1: Правила контрактов
   - [ ] Задача 2: Правила Figma
   - [ ] Задача 3: Карта репозитория и оглавление
   - [ ] Задача 4: Удаление копий
@@ -117,7 +117,7 @@
 
 Тест: не применим — текст без логики; проверки языка тоже не применимы. Ссылки проверяет приёмка.
 
-- [ ] 1. Создать `docs/project/contracts/README.md`:
+- [x] 1. Создать `docs/project/contracts/README.md`:
 
 ````markdown
 # Контракты
@@ -143,7 +143,7 @@
 Правило не повторяет спецификацию, валидатор и банк стандарта. Замечание ревью ссылается на ID: «нарушено CTR-MODEL-2».
 ````
 
-- [ ] 2. Создать `docs/project/contracts/model.md`:
+- [x] 2. Создать `docs/project/contracts/model.md`:
 
 ````markdown
 # Модель — CTR-MODEL
@@ -196,7 +196,7 @@
 Пример: `ScrollList`, потому что `List` есть и в Kotlin, и в SwiftUI. `Text`, `Image`, `Badge` и `TextField` названы до этого правила, их не переименовываем.
 ````
 
-- [ ] 3. Создать `docs/project/contracts/files.md`:
+- [x] 3. Создать `docs/project/contracts/files.md`:
 
 ````markdown
 # Файлы сущности — CTR-FILE
@@ -229,7 +229,7 @@ sealed interface Size {
 ```
 ````
 
-- [ ] 4. Создать `docs/project/contracts/samples.md`:
+- [x] 4. Создать `docs/project/contracts/samples.md`:
 
 ````markdown
 # Образцы — CTR-SAMPLE
@@ -255,7 +255,7 @@ sealed interface Size {
 - Хост в домене `.invalid` — только там, где образец показывает `error` или `placeholder`: плагин такую картинку не загружает.
 ````
 
-- [ ] 5. Создать `docs/project/contracts/new-component.md`:
+- [x] 5. Создать `docs/project/contracts/new-component.md`:
 
 ````markdown
 # Новый компонент
@@ -293,8 +293,8 @@ grep -rn "ScrollList" tools figma-plugin/src specifications
 ```
 ````
 
-- [ ] 6. Запустить `git status --short docs/project/contracts` — `?? docs/project/contracts/`
-- [ ] 7. Коммит: «Правила контрактов в docs/project»
+- [x] 6. Запустить `git status --short docs/project/contracts` — `?? docs/project/contracts/`
+- [x] 7. Коммит: «Правила контрактов в docs/project»
 
 ### Задача 2: Правила Figma
 - Создать: `docs/project/figma/README.md` — указатель раздела
