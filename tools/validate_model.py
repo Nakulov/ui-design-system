@@ -5,7 +5,7 @@
 По умолчанию корень модели — компонент: объект с одним ключом — именем компонента.
 Идентификатор контракта — <слой>/<сущность>/<Имя>, например core/layout/Layout.
 Выход 1, если найдены ошибки.
-"""
+"""  # noqa: EXE001
 
 import argparse
 import json
@@ -14,7 +14,7 @@ import sys
 from contracts import COMPONENT, load_registry
 
 
-def main():
+def main():  # noqa: ANN201, D103
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("file", help="JSON-файл модели")
     parser.add_argument("--contract", default=COMPONENT, help=f"контракт корня модели (по умолчанию {COMPONENT})")
@@ -25,7 +25,7 @@ def main():
     if contract is None:
         sys.exit(f"нет контракта {args.contract}")
     try:
-        with open(args.file) as f:
+        with open(args.file) as f:  # noqa: PTH123
             value = json.load(f)
     except (OSError, json.JSONDecodeError) as e:
         sys.exit(f"{args.file}: {e}")

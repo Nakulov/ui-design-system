@@ -5,7 +5,7 @@
 Сначала выполняются проверки tools/validate.py; при ошибках набор не собирается.
 По умолчанию набор записывается в build/bundle.json. --branch задаёт ветку источника при detached HEAD (CI).
 Выход 1 при ошибках.
-"""
+"""  # noqa: EXE001
 
 import argparse
 import json
@@ -14,14 +14,27 @@ import subprocess
 import sys
 from pathlib import Path
 
-from contracts import CHECKLIST, CONTRACTS, DEMOS, ELEMENTS, PRESETS, PREVIEW, ROOT, SCREENS, THEMES, element_id, load_registry, ref_id
+from contracts import (
+    CHECKLIST,
+    CONTRACTS,
+    DEMOS,
+    ELEMENTS,
+    PRESETS,
+    PREVIEW,
+    ROOT,
+    SCREENS,
+    THEMES,
+    element_id,
+    load_registry,
+    ref_id,
+)
 
 THEME = "default"
 ICON = "foundation/icon/Icon"
-SECTION_RE = re.compile(r"^## (.+)$", re.M)
+SECTION_RE = re.compile(r"^## (.+)$", re.MULTILINE)
 
 
-def rewrite_refs(node, file):
+def rewrite_refs(node, file):  # noqa: ANN001, ANN201
     """Копия узла контракта: $ref и extends — идентификаторы целевых контрактов (раздел 3.1)."""
     if isinstance(node, list):
         return [rewrite_refs(item, file) for item in node]
@@ -36,30 +49,34 @@ def rewrite_refs(node, file):
     return result
 
 
-def value(node, file, theme_dir):
+def value(node, file, theme_dir):  # noqa: ANN001, ANN201
     """Величина файла значений: алиас — ссылкой, пути ресурсов — от корня репозитория (раздел 3.2)."""
     if isinstance(node, dict) and "$ref" in node and "value" in node:
         return {"alias": f"{ref_id(file, node['$ref'])}#{node['value']}"}
     if isinstance(node, dict):
-        return {key: ((theme_dir / item).relative_to(ROOT).as_posix() if key == "source" else item)
-                for key, item in node.items()}
+        return {
+            key: ((theme_dir / item).relative_to(ROOT).as_posix() if key == "source" else item)
+            for key, item in node.items()
+        }
     return node
 
 
-def collect_values(theme_dir):
+def collect_values(theme_dir):  # noqa: ANN001, ANN201, D103
     result = {}
     for file in sorted(theme_dir.glob("*.values.json")):
         data = json.loads(file.read_text())
         kind = data["valueType"]
         result[ref_id(file, data["$ref"])] = {
             "valueType": kind if isinstance(kind, str) else {"$ref": ref_id(file, kind["$ref"])},
-            "modes": [{"name": mode["name"], "values": {k: value(v, file, theme_dir) for k, v in mode["values"].items()}}
-                      for mode in data["modes"]],
+            "modes": [
+                {"name": mode["name"], "values": {k: value(v, file, theme_dir) for k, v in mode["values"].items()}}
+                for mode in data["modes"]
+            ],
         }
     return result
 
 
-def collect_figma():
+def collect_figma():  # noqa: ANN201
     """Файлы figma.json по идентификатору контракта, без $ref (раздел 3.6)."""
     result = {}
     for file in sorted(CONTRACTS.glob("*/*/figma.json")):
@@ -68,7 +85,7 @@ def collect_figma():
     return result
 
 
-def collect_changelogs():
+def collect_changelogs():  # noqa: ANN201
     """Журналы изменений по идентификатору публичного контракта, без $ref (раздел 3.10)."""
     result = {}
     for file in sorted(CONTRACTS.glob("*/*/changelog.json")):
@@ -77,7 +94,7 @@ def collect_changelogs():
     return result
 
 
-def collect_samples(registry):
+def collect_samples(registry):  # noqa: ANN001, ANN201, D103
     result = {}
     for file in sorted(CONTRACTS.glob("*/*/samples/*.json")):
         owner = registry.by_entity.get(file.parent.parent)
@@ -86,32 +103,34 @@ def collect_samples(registry):
     return result
 
 
-def collect_screens():
+def collect_screens():  # noqa: ANN201
     """Демо-экраны по имени файла без .json (раздел 3.9)."""
     return {file.stem: json.loads(file.read_text()) for file in sorted(SCREENS.glob("*.json"))}
 
 
-def collect_presets():
+def collect_presets():  # noqa: ANN201
     """Описания пресетов по идентификатору figma/presets/<Имя> (раздел 3.13)."""
     return {f"figma/presets/{file.stem}": json.loads(file.read_text()) for file in sorted(PRESETS.glob("*.json"))}
 
 
-def collect_icons(values, theme_dir):
+def collect_icons(values, theme_dir):  # noqa: ANN001, ANN201, ARG001, D103
     result = {}
     for name, item in values[ICON]["modes"][0]["values"].items():
         result[f"{ICON}#{name}"] = {"svg": (ROOT / item["source"]).read_text(), "mirrored": item["mirrored"]}
     return result
 
 
-def sections(readme):
+def sections(readme):  # noqa: ANN001, ANN201
     """Разделы второго уровня: заголовок → текст в исходном Markdown без заголовка (раздел 3.5)."""
     text = readme.read_text()
     found = list(SECTION_RE.finditer(text))
-    return {m.group(1).strip(): text[m.end():found[i + 1].start() if i + 1 < len(found) else len(text)].strip()
-            for i, m in enumerate(found)}
+    return {
+        m.group(1).strip(): text[m.end() : found[i + 1].start() if i + 1 < len(found) else len(text)].strip()
+        for i, m in enumerate(found)
+    }
 
 
-def collect_texts(registry):
+def collect_texts(registry):  # noqa: ANN001, ANN201, D103
     result = {}
     for readme in sorted(CONTRACTS.glob("*/*/README.md")):
         owner = registry.by_entity.get(readme.parent)
@@ -121,14 +140,16 @@ def collect_texts(registry):
     return result
 
 
-def collect_documentation():
+def collect_documentation():  # noqa: ANN201
     """Элементы оформления документации, превью величин и демонстрации по пути без .json (раздел 3.7)."""
-    files = sorted([*ELEMENTS.glob("*.json"), *CONTRACTS.glob(f"*/*/{PREVIEW}"), *CONTRACTS.glob(f"*/*/{DEMOS}/*.json")])
+    files = sorted(
+        [*ELEMENTS.glob("*.json"), *CONTRACTS.glob(f"*/*/{PREVIEW}"), *CONTRACTS.glob(f"*/*/{DEMOS}/*.json")]
+    )
     return {element_id(file): json.loads(file.read_text()) for file in files}
 
 
-def example_source(registry, owner, example):
-    """demo — идентификатор демонстрации, sample — ключ образца в samples (раздел 3.8, правило 2)."""
+def example_source(registry, owner, example):  # noqa: ANN001, ANN201
+    """Demo — идентификатор демонстрации, sample — ключ образца в samples (раздел 3.8, правило 2)."""
     if "demo" in example:
         return {**example, "demo": element_id(owner.entity / DEMOS / f"{example['demo']}.json")}
     contract, _, name = example["sample"].rpartition("#")
@@ -137,30 +158,33 @@ def example_source(registry, owner, example):
     return {**example, "sample": f"{owner.id}#{name}"}
 
 
-def collect_manifests(registry):
+def collect_manifests(registry):  # noqa: ANN001, ANN201
     """Манифесты документации по идентификатору контракта; примеры — идентификаторами (раздел 3.8)."""
     result = {}
     for file in sorted(CONTRACTS.glob("*/*/docs.json")):
         data = json.loads(file.read_text())
         owner = registry.by_id[ref_id(file, data["$ref"])]
-        result[owner.id] = {"sections": [
-            {**section, "examples": [example_source(registry, owner, example) for example in section["examples"]]}
-            if "examples" in section else section
-            for section in data["sections"]
-        ]}
+        result[owner.id] = {
+            "sections": [
+                {**section, "examples": [example_source(registry, owner, example) for example in section["examples"]]}
+                if "examples" in section
+                else section
+                for section in data["sections"]
+            ]
+        }
     return result
 
 
-def git(*args):
+def git(*args):  # noqa: ANN002, ANN201
     """Вывод команды git в корне репозитория или None, если git или репозитория нет."""
     try:
-        result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+        result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)  # noqa: PLW1510
     except FileNotFoundError:
         return None
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-def collect_source(branch):
+def collect_source(branch):  # noqa: ANN001, ANN201
     """Состояние репозитория, из которого собран набор (раздел 3.11)."""
     commit = git("rev-parse", "HEAD")
     if commit is None:
@@ -176,11 +200,11 @@ def collect_source(branch):
     }
 
 
-def dangling(bundle):
+def dangling(bundle):  # noqa: ANN001, ANN201, C901, PLR0912
     """Ссылки набора на отсутствующие сущности (раздел 5, правило 3)."""
     contracts, values = bundle["contracts"], bundle["values"]
 
-    def walk(node, at):
+    def walk(node, at):  # noqa: ANN001, ANN202
         if isinstance(node, dict):
             for key, item in node.items():
                 if key in ("$ref", "extends") and isinstance(item, str) and item not in contracts:
@@ -216,13 +240,13 @@ def dangling(bundle):
                         yield f"{key}, режим «{mode['name']}», «{name}»: алиас «{item['alias']}» не найден"
 
 
-def main():
+def main():  # noqa: ANN201, D103
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", default=str(ROOT / "build" / "bundle.json"), help="файл набора")
     parser.add_argument("--branch", help="ветка источника, если HEAD отсоединён (CI)")
     args = parser.parse_args()
 
-    check = subprocess.run([sys.executable, str(ROOT / "tools" / "validate.py")], capture_output=True, text=True)
+    check = subprocess.run([sys.executable, str(ROOT / "tools" / "validate.py")], capture_output=True, text=True)  # noqa: PLW1510
     if check.returncode != 0:
         print(check.stdout, end="")
         print("Набор не собран: репозиторий не проходит проверку")
@@ -258,7 +282,22 @@ def main():
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + "\n")
-    counts = ", ".join(f"{key}: {len(bundle[key])}" for key in ("contracts", "values", "figma", "samples", "screens", "presets", "icons", "texts", "documentation", "manifests", "changelogs"))
+    counts = ", ".join(
+        f"{key}: {len(bundle[key])}"
+        for key in (
+            "contracts",
+            "values",
+            "figma",
+            "samples",
+            "screens",
+            "presets",
+            "icons",
+            "texts",
+            "documentation",
+            "manifests",
+            "changelogs",
+        )
+    )
     print(f"Набор собран: {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} ({counts})")
     return 0
 

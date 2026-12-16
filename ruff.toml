@@ -2,3 +2,5 @@
 # Стандарт — в ruff-standard.toml: копия, её сверяет setup --check.
 # Здесь — пути проекта и более строгие настройки; ignore не добавляется (PY-LINT-8), исключение — noqa с причиной.
 extend = "ruff-standard.toml"
+# Скрипты импортируют друг друга по имени: без src ruff считает idea и samples сторонними пакетами.
+src = ["tools"]

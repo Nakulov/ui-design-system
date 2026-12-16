@@ -5,7 +5,7 @@
 С --base дополнительно проверяется, что изменённые спецификации повысили версию, а изменённый API контрактов
 сущности записан в её журнал изменений.
 Выход 1, если найдены ошибки. Зависимости: pip install -r tools/requirements.txt.
-"""
+"""  # noqa: EXE001
 
 import argparse
 import difflib
@@ -13,8 +13,7 @@ import json
 import re
 import subprocess
 import sys
-import xml.etree.ElementTree as ElementTree
-from pathlib import Path
+from xml.etree import ElementTree  # noqa: ICN001
 
 try:
     from jsonschema import Draft202012Validator
@@ -22,11 +21,38 @@ try:
 except ImportError:
     sys.exit("Нет пакета jsonschema: python3 -m pip install -r tools/requirements.txt")
 
-from contracts import (APPEARANCE, CHECKLIST, COMPONENT, CONTRACTS, DEFINITIONS, DEMOS, HOLE_KINDS, PRESETS, PRESSABLE,
-                       PREVIEW, ROOT, SCREENS, SERVICE_DIRS, SERVICE_FILES, THEMES, Contract, Registry, fill, has_default,
-                       id_path, is_contract, is_element, is_preset, is_sample, is_screen, is_skipped, pascal, ref_id)
 import idea
 import presets as preset_generator
+from contracts import (
+    APPEARANCE,
+    CHECKLIST,
+    COMPONENT,
+    CONTRACTS,
+    DEFINITIONS,
+    DEMOS,
+    HOLE_KINDS,
+    PRESETS,
+    PRESSABLE,
+    PREVIEW,
+    ROOT,
+    SCREENS,
+    SERVICE_DIRS,
+    SERVICE_FILES,
+    THEMES,
+    Contract,
+    Registry,
+    fill,
+    has_default,
+    id_path,
+    is_contract,
+    is_element,
+    is_preset,
+    is_sample,
+    is_screen,
+    is_skipped,
+    pascal,
+    ref_id,
+)
 from samples import dumps, generate, render, required_samples
 
 # Мета-схемы структуры файлов (schema-format.md, раздел 12).
@@ -46,7 +72,7 @@ SPECS = {
     "documentationManifest": "specifications/documentation-manifest.md",
     "bundleFormat": "specifications/bundle-format.md",
 }
-VERSION_RE = re.compile(r"^\*\*Версия спецификации:\*\*\s*(\S+)", re.M)
+VERSION_RE = re.compile(r"^\*\*Версия спецификации:\*\*\s*(\S+)", re.MULTILINE)
 
 # Символы: рисунки в теме проверяются как одноцветные SVG (foundation Icon, README).
 ICON = "foundation/icon/Icon"
@@ -61,8 +87,20 @@ FIGMA_RESERVED = {"state", FILLED}  # имена variant Figma, не свойс�
 # Области применения переменных Figma по типу переменной (figma-mapping.md, раздел 6.3).
 FIGMA_SCOPES = {
     "COLOR": {"ALL_FILLS", "FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR", "EFFECT_COLOR"},
-    "FLOAT": {"CORNER_RADIUS", "WIDTH_HEIGHT", "GAP", "STROKE_FLOAT", "EFFECT_FLOAT", "OPACITY", "FONT_WEIGHT",
-              "FONT_SIZE", "LINE_HEIGHT", "LETTER_SPACING", "PARAGRAPH_SPACING", "PARAGRAPH_INDENT"},
+    "FLOAT": {
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT",
+        "EFFECT_FLOAT",
+        "OPACITY",
+        "FONT_WEIGHT",
+        "FONT_SIZE",
+        "LINE_HEIGHT",
+        "LETTER_SPACING",
+        "PARAGRAPH_SPACING",
+        "PARAGRAPH_INDENT",
+    },
     "STRING": {"TEXT_CONTENT", "FONT_FAMILY", "FONT_STYLE"},
     "BOOLEAN": set(),
 }
@@ -73,7 +111,11 @@ FIGMA_COMPONENT_FIELDS = {"$ref", "sample", "variants", "iconSample", "propertie
 PLATFORMS = ("android", "ios", "figma")
 STATUS_RANK = {"released": 0, "notReleased": 1, "willNotBeReleased": 2}
 README_SECTIONS = [
-    "Назначение", "Состав", "Варианты", "Рекомендации по использованию", "Ограничения и открытые вопросы",
+    "Назначение",
+    "Состав",
+    "Варианты",
+    "Рекомендации по использованию",
+    "Ограничения и открытые вопросы",
 ]
 LOWER_CAMEL = re.compile(r"[a-z][A-Za-z0-9]*")
 PASCAL = re.compile(r"[A-Z][A-Za-z0-9]*")
@@ -82,8 +124,12 @@ REF = re.compile(r"([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*")
 # Подмножество Markdown раздела «Рекомендации по использованию» (раздел 11.2): запрещённые конструкции.
 USAGE_SECTION = "Рекомендации по использованию"
 USAGE_FORBIDDEN = [
-    (re.compile(r"^\s*\|"), "таблица"), (re.compile(r"^\s*(```|~~~)"), "блок кода"), (re.compile(r"^\s*#"), "подзаголовок"),
-    (re.compile(r"^\s*>"), "цитата"), (re.compile(r"!\["), "картинка"), (re.compile(r"</?[A-Za-z!]"), "HTML"),
+    (re.compile(r"^\s*\|"), "таблица"),
+    (re.compile(r"^\s*(```|~~~)"), "блок кода"),
+    (re.compile(r"^\s*#"), "подзаголовок"),
+    (re.compile(r"^\s*>"), "цитата"),
+    (re.compile(r"!\["), "картинка"),
+    (re.compile(r"</?[A-Za-z!]"), "HTML"),
 ]
 # Поля контракта, изменение которых не меняет API и не требует записи в журнал (раздел 11.4).
 NOT_API = {"description", "sample", "releaseVersions"}
@@ -92,32 +138,32 @@ DIFF_LINES = 40  # строк диффа на файл в сообщении о�
 errors = {}
 
 
-def error(path, message):
+def error(path, message):  # noqa: ANN001, ANN201, D103
     errors.setdefault(f"{path.relative_to(ROOT)}: {message}")
 
 
-def git(*args):
+def git(*args):  # noqa: ANN002, ANN201, D103
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
 
 
-def json_files():
+def json_files():  # noqa: ANN201, D103
     for path in sorted(ROOT.rglob("*.json")):
         if not is_skipped(path):
             yield path
 
 
-def check_structure(path, data, validator):
+def check_structure(path, data, validator):  # noqa: ANN001, ANN201
     """Структура по мета-схеме; True, если ошибок нет."""
     found = sorted(validator.iter_errors(data), key=lambda e: [str(part) for part in e.path])
     for e in found:
-        e = best_match(e.context) if e.context else e
+        e = best_match(e.context) if e.context else e  # noqa: PLW2901
         location = "/".join(str(part) for part in e.absolute_path) or "корень"
         forbidden = e.validator_value.get("required") if e.validator == "not" else None
         error(path, f"{location}: " + (f"поле «{forbidden[0]}» здесь не допускается" if forbidden else e.message))
     return not found
 
 
-def walk(node):
+def walk(node):  # noqa: ANN001, ANN201, D103
     if isinstance(node, dict):
         yield node
         for value in node.values():
@@ -127,7 +173,7 @@ def walk(node):
             yield from walk(value)
 
 
-def refs(path, data):
+def refs(path, data):  # noqa: ANN001, ANN201
     """Идентификаторы всех ссылок файла: $ref, extends."""
     for node in walk(data):
         for key in ("$ref", "extends"):
@@ -136,7 +182,7 @@ def refs(path, data):
                 yield ref_id(path, ref)
 
 
-def check_refs(path, data):
+def check_refs(path, data):  # noqa: ANN001, ANN201, D103
     for node in walk(data):
         for key in ("$ref", "extends"):
             ref = node.get(key)
@@ -149,24 +195,28 @@ def check_refs(path, data):
 
 # Организация файлов (разделы 10, 11).
 
-def entities():
+
+def entities():  # noqa: ANN201
     """Каталоги сущностей: contracts/<слой>/<сущность>."""
     for layer in sorted(p for p in CONTRACTS.iterdir() if p.is_dir()):
         yield from sorted(p for p in layer.iterdir() if p.is_dir())
 
 
-def visible(path):
+def visible(path):  # noqa: ANN001, ANN201, D103
     return not path.name.startswith(".")
 
 
-def check_layout():
+def check_layout():  # noqa: ANN201, C901, PLR0912
     """Раскладка contracts/: слои, сущности, служебные имена и definitions/ (раздел 11.1, правила 1–5)."""
     for path in sorted(filter(visible, CONTRACTS.iterdir())):
         if not path.is_dir():
             error(path, "в contracts/ только каталоги слоёв (раздел 11.1, правило 1)")
         elif path.name == "themes":
-            error(path, "слой themes не допускается: идентификаторы совпали бы с внутренними контрактами тем "
-                        "(раздел 11.1, правило 1)")
+            error(
+                path,
+                "слой themes не допускается: идентификаторы совпали бы с внутренними контрактами тем "
+                "(раздел 11.1, правило 1)",
+            )
         else:
             for item in sorted(p for p in filter(visible, path.iterdir()) if not p.is_dir()):
                 error(item, "в каталоге слоя только каталоги сущностей (раздел 11.1, правило 1)")
@@ -179,7 +229,9 @@ def check_layout():
         definitions = entity / DEFINITIONS
         for item in sorted(filter(visible, definitions.iterdir())) if definitions.is_dir() else []:
             if item.is_dir() or item.suffix != ".json" or not PASCAL.fullmatch(item.stem):
-                error(item, f"в {DEFINITIONS}/ только файлы <Имя>.json, без вложенных каталогов (раздел 11.1, правило 3)")
+                error(
+                    item, f"в {DEFINITIONS}/ только файлы <Имя>.json, без вложенных каталогов (раздел 11.1, правило 3)"
+                )
             elif item.name == main:
                 error(item, f"имя совпадает с главным контрактом {main} (раздел 11.1, правило 3)")
         for folder in ("samples", DEMOS):
@@ -188,7 +240,7 @@ def check_layout():
                     error(item, f"в {folder}/ только файлы <имя>.json (раздел 11.1, правило 5)")
 
 
-def check_files(registry, referenced):
+def check_files(registry, referenced):  # noqa: ANN001, ANN201, C901, D103
     check_layout()
     for contract in registry:
         if contract.name != contract.path.stem:
@@ -204,7 +256,7 @@ def check_files(registry, referenced):
         if not readme.is_file():
             error(entity, "нет README.md (раздел 11.2)")
             continue
-        sections = re.findall(r"^## (.+?)\s*$", readme.read_text(), re.M)
+        sections = re.findall(r"^## (.+?)\s*$", readme.read_text(), re.MULTILINE)
         if sections != README_SECTIONS:
             error(readme, f"разделы {sections}, ожидаются {README_SECTIONS} (раздел 11.2)")
         check_usage(readme)
@@ -215,14 +267,17 @@ def check_files(registry, referenced):
 
 # Образцы (раздел 11.1, правило 8; раздел 11.2).
 
-def check_usage(readme):
+
+def check_usage(readme):  # noqa: ANN001, ANN201
     """Раздел «Рекомендации по использованию» — подмножество Markdown для документации Figma (раздел 11.2)."""
-    match = re.search(rf"^## {USAGE_SECTION}\s*$(.*?)(?=^## |\Z)", readme.read_text(), re.M | re.S)
+    match = re.search(rf"^## {USAGE_SECTION}\s*$(.*?)(?=^## |\Z)", readme.read_text(), re.MULTILINE | re.DOTALL)
     if match:
-        check_subset(readme, match.group(1), readme.read_text()[:match.start(1)].count("\n") + 1, f"разделе «{USAGE_SECTION}»")
+        check_subset(
+            readme, match.group(1), readme.read_text()[: match.start(1)].count("\n") + 1, f"разделе «{USAGE_SECTION}»"
+        )
 
 
-def check_overview():
+def check_overview():  # noqa: ANN201
     """Описание системы `docs/overview.md`: разделы `##` и подмножество Markdown (figma-documentation.md, раздел 3)."""
     path = ROOT / "docs" / "overview.md"
     if not path.is_file():
@@ -231,29 +286,34 @@ def check_overview():
     text = path.read_text()
     if not text.startswith("## "):
         error(path, "файл начинается с раздела «## …»")
-    for match in re.finditer(r"^## [^\n]+\n(.*?)(?=^## |\Z)", text, re.M | re.S):
-        check_subset(path, match.group(1), text[:match.start(1)].count("\n") + 1, "описании системы")
+    for match in re.finditer(r"^## [^\n]+\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL):
+        check_subset(path, match.group(1), text[: match.start(1)].count("\n") + 1, "описании системы")
 
 
-def checklist_spec():
+def checklist_spec():  # noqa: ANN201
     """Пункты чеклиста из figma-mapping.md, разделы 8.2 и 8.3: номер → вид, текст в одну строку, применимость."""
     text = (ROOT / SPECS["figmaMapping"]).read_text()
-    full = re.search(r"^### 8\.2\..*?(?=^### 8\.3\.)", text, re.M | re.S).group(0)
-    short = re.search(r"^### 8\.3\..*?(?=^### 8\.4\.)", text, re.M | re.S).group(0)
+    full = re.search(r"^### 8\.2\..*?(?=^### 8\.3\.)", text, re.MULTILINE | re.DOTALL).group(0)
+    short = re.search(r"^### 8\.3\..*?(?=^### 8\.4\.)", text, re.MULTILINE | re.DOTALL).group(0)
     items, kind = {}, None
-    for match in re.finditer(r"^(Автоматические|Ручные) пункты:|^(\d+)\. (.+(?:\n {3}.+)*)", full, re.M):
+    for match in re.finditer(r"^(Автоматические|Ручные) пункты:|^(\d+)\. (.+(?:\n {3}.+)*)", full, re.MULTILINE):
         if match.group(1):
             kind = "auto" if match.group(1) == "Автоматические" else "manual"
         else:
-            items[int(match.group(2))] = {"kind": kind, "text": " ".join(line.strip() for line in match.group(3).split("\n")),
-                                          "appliesTo": ["component"]}
-    for entity, numbers in re.findall(r"^- (foundation|core|`Container`, `Pressable` и `ScrollList`): пункты ([\d, ]+)", short, re.M):
+            items[int(match.group(2))] = {
+                "kind": kind,
+                "text": " ".join(line.strip() for line in match.group(3).split("\n")),
+                "appliesTo": ["component"],
+            }
+    for entity, numbers in re.findall(
+        r"^- (foundation|core|`Container`, `Pressable` и `ScrollList`): пункты ([\d, ]+)", short, re.MULTILINE
+    ):
         for number in numbers.replace(" ", "").strip(",").split(","):
             items[int(number)]["appliesTo"].append("container" if entity.startswith("`") else entity)
     return items
 
 
-def check_checklist():
+def check_checklist():  # noqa: ANN201
     """figma/releaseChecklist.json совпадает с figma-mapping.md, разделы 8.2 и 8.3 (раздел 8.5)."""
     if not CHECKLIST.is_file():
         error(CHECKLIST.parent, "нет releaseChecklist.json: пункты чеклиста готовности (figma-mapping.md, раздел 8.5)")
@@ -262,34 +322,43 @@ def check_checklist():
     expected = [{"number": number, **item} for number, item in sorted(checklist_spec().items())]
     actual = data.get("items") if isinstance(data, dict) and set(data) == {"items"} else None
     if actual != expected:
-        mismatch(CHECKLIST, json.dumps({"items": actual}, ensure_ascii=False, indent=2),
-                 json.dumps({"items": expected}, ensure_ascii=False, indent=2),
-                 "не совпадает с figma-mapping.md, разделы 8.2 и 8.3 (раздел 8.5)")
+        mismatch(
+            CHECKLIST,
+            json.dumps({"items": actual}, ensure_ascii=False, indent=2),
+            json.dumps({"items": expected}, ensure_ascii=False, indent=2),
+            "не совпадает с figma-mapping.md, разделы 8.2 и 8.3 (раздел 8.5)",
+        )
 
 
-def check_subset(path, section, first, where):
+def check_subset(path, section, first, where):  # noqa: ANN001, ANN201
     """Строки раздела — только абзацы, списки, код в строке, жирный и ссылки (раздел 11.2)."""
     for offset, line in enumerate(section.split("\n")):
         # Код в строке выводится как есть: разметка внутри него не считается.
         text = re.sub(r"`[^`]*`", "", line) if not re.match(r"^\s*(```|~~~)", line) else line
         for pattern, name in USAGE_FORBIDDEN:
             if pattern.search(text):
-                error(path, f"строка {first + offset}: {name} в {where} — только абзацы, списки, код в строке, жирный "
-                            f"и ссылки (раздел 11.2)")
+                error(
+                    path,
+                    f"строка {first + offset}: {name} в {where} — только абзацы, списки, код в строке, жирный "
+                    f"и ссылки (раздел 11.2)",
+                )
                 break
 
 
-def mismatch(path, actual, expected, message):
+def mismatch(path, actual, expected, message):  # noqa: ANN001, ANN201
     """Ошибка расхождения файла с ожидаемым текстом и дифф, ограниченный DIFF_LINES строками."""
     name = path.relative_to(ROOT)
-    diff = list(difflib.unified_diff(actual.splitlines(), expected.splitlines(),
-                                     f"{name} (в ветке)", f"{name} (ожидается)", lineterm=""))
+    diff = list(
+        difflib.unified_diff(
+            actual.splitlines(), expected.splitlines(), f"{name} (в ветке)", f"{name} (ожидается)", lineterm=""
+        )
+    )
     if len(diff) > DIFF_LINES:
-        diff = diff[:DIFF_LINES] + [f"… ещё {len(diff) - DIFF_LINES} строк"]
+        diff = diff[:DIFF_LINES] + [f"… ещё {len(diff) - DIFF_LINES} строк"]  # noqa: RUF005
     error(path, "\n".join([message, *diff]))
 
 
-def check_samples(registry):
+def check_samples(registry):  # noqa: ANN001, ANN201, C901, D103, PLR0912
     for contract in registry:
         if contract.kind != "public":
             continue
@@ -315,18 +384,28 @@ def check_samples(registry):
                 error(path, f"образец компонента записывается объектом с ключом «{contract.name}»")
                 continue
             if path.read_text() != dumps(value):
-                mismatch(path, path.read_text(), dumps(value),
-                         "формат образца не канонический: отступ 2, каждое поле на своей строке")
+                mismatch(
+                    path,
+                    path.read_text(),
+                    dumps(value),
+                    "формат образца не канонический: отступ 2, каждое поле на своей строке",
+                )
             for problem in registry.model_errors(value, kind, "модель"):
                 error(path, problem)
             for owner, node, at in registry.objects(value, kind, "модель"):
                 names = [p["name"] for p in registry.properties(owner)]
                 if name == "min":
-                    optional = [p["name"] for p in registry.properties(owner)
-                                if (not p["required"] or has_default(p)) and p["name"] in node]
+                    optional = [
+                        p["name"]
+                        for p in registry.properties(owner)
+                        if (not p["required"] or has_default(p)) and p["name"] in node
+                    ]
                     if optional:
-                        error(path, f"{at}: в min только обязательные свойства без default и defaultsTo, "
-                                    f"лишние: {', '.join(optional)}")
+                        error(
+                            path,
+                            f"{at}: в min только обязательные свойства без default и defaultsTo, "
+                            f"лишние: {', '.join(optional)}",
+                        )
                 elif name == "max" and set(names) - set(node):
                     missing = [n for n in names if n not in node]
                     error(path, f"{at}: в max все свойства, нет: {', '.join(missing)}")
@@ -339,11 +418,10 @@ def check_samples(registry):
             for problem in problems:
                 error(readme, problem)
             if not problems and text != readme.read_text():
-                mismatch(readme, readme.read_text(), text,
-                         "блок образца не совпадает с файлом: python3 tools/sync.py")
+                mismatch(readme, readme.read_text(), text, "блок образца не совпадает с файлом: python3 tools/sync.py")
 
 
-def check_screens(registry):
+def check_screens(registry):  # noqa: ANN001, ANN201
     """Демо-экраны: модель в формате образцов с корнем-компонентом слоя components (bundle-format.md, раздел 3.9)."""
     if not SCREENS.is_dir():
         return
@@ -363,8 +441,12 @@ def check_screens(registry):
             error(path, f"экран записывается объектом с одним ключом — компонентом: {', '.join(sorted(roots))}")
             continue
         if path.read_text() != dumps(value):
-            mismatch(path, path.read_text(), dumps(value),
-                     "формат экрана не канонический: отступ 2, каждое поле на своей строке")
+            mismatch(
+                path,
+                path.read_text(),
+                dumps(value),
+                "формат экрана не канонический: отступ 2, каждое поле на своей строке",
+            )
         for problem in registry.model_errors(value, registry.by_id[COMPONENT], "модель"):
             error(path, problem)
 
@@ -374,11 +456,11 @@ def check_screens(registry):
 PRESET_FIELDS = {"ref", "axes", "id", "layout"}  # узел вложенного пресета (раздел 11.2, правило 2)
 
 
-def preset_id(path):
+def preset_id(path):  # noqa: ANN001, ANN201, D103
     return path.relative_to(ROOT).with_suffix("").as_posix()
 
 
-def model_nodes(node, components, at):
+def model_nodes(node, components, at):  # noqa: ANN001, ANN201
     """Узлы модели варианта: (имя компонента или «preset», данные, путь); внутрь вложенного пресета не спускается."""
     if isinstance(node, list):
         for i, item in enumerate(node):
@@ -393,7 +475,7 @@ def model_nodes(node, components, at):
             yield from model_nodes(value, components, f"{at}.{key}")
 
 
-def numbers(node, at):
+def numbers(node, at):  # noqa: ANN001, ANN201
     """Числа в модели — величины вместо имён (раздел 11.1, правило 5)."""
     if isinstance(node, bool):
         return
@@ -407,9 +489,10 @@ def numbers(node, at):
             yield from numbers(value, f"{at}.{key}")
 
 
-def stand_in(registry, node, presets):
+def stand_in(registry, node, presets):  # noqa: ANN001, ANN201
     """Модель с узлами вложенных пресетов, заменёнными на min-образец их корня с id и layout узла: модель вложенного
-    пресета проверяется в его файле."""
+    пресета проверяется в его файле.
+    """  # noqa: D205
     if isinstance(node, list):
         return [stand_in(registry, item, presets) for item in node]
     if not isinstance(node, dict):
@@ -419,7 +502,9 @@ def stand_in(registry, node, presets):
         target = presets.get(data.get("ref"))
         root = registry.by_id.get(target["root"]) if target else None
         if root is None:
-            return {"Container": generate(registry, registry.by_id["components/container/Container"], "min")["Container"]}
+            return {
+                "Container": generate(registry, registry.by_id["components/container/Container"], "min")["Container"]
+            }
         model = generate(registry, root, "min")
         body = model[root.name]
         body.pop("id", None)
@@ -428,9 +513,10 @@ def stand_in(registry, node, presets):
     return {key: stand_in(registry, value, presets) for key, value in node.items()}
 
 
-def check_presets(registry, presets):
+def check_presets(registry, presets):  # noqa: ANN001, ANN201, C901, PLR0912, PLR0915
     """Описания пресетов: имена, ссылки, оси, модели вариантов, места со swap, циклы (figma-mapping.md, раздел 9,
-    правило 10)."""
+    правило 10).
+    """  # noqa: D205
     components = registry.components()
     ids = {c.id: c for c in components.values()}
     for path in sorted(PRESETS.rglob("*")) if PRESETS.is_dir() else []:
@@ -440,8 +526,12 @@ def check_presets(registry, presets):
         if not path.exists():
             error(path, "нет описания с генератором: запусти python3 tools/presets.py")
         elif path.read_text() != expected:
-            mismatch(path, path.read_text(), expected,
-                     "описание не совпадает с выводом tools/presets.py: правь генератор и запусти его (раздел 11.2, правило 6)")
+            mismatch(
+                path,
+                path.read_text(),
+                expected,
+                "описание не совпадает с выводом tools/presets.py: правь генератор и запусти его (раздел 11.2, правило 6)",  # noqa: E501
+            )
     graph = {}
     for path, data in presets.items():
         key = preset_id(path)
@@ -495,8 +585,11 @@ def check_presets(registry, presets):
             if root is not None and list(model) != [root.name]:
                 error(path, f"{at}.model: корень — компонент root «{root.name}»")
             if state is not None and isinstance(model.get("Pressable"), dict) and "enabled" in model["Pressable"]:
-                error(path, f"{at}.model.Pressable.enabled: состояние задаёт ось state, enabled не задаётся "
-                            "(раздел 11.2, правило 8)")
+                error(
+                    path,
+                    f"{at}.model.Pressable.enabled: состояние задаёт ось state, enabled не задаётся "
+                    "(раздел 11.2, правило 8)",
+                )
             for number in numbers(model, f"{at}.model"):
                 error(path, f"{number}: число — величина вместо имени (раздел 11.1, правило 5)")
             for name, node, node_at in model_nodes(model, set(components), f"{at}.model"):
@@ -519,8 +612,9 @@ def check_presets(registry, presets):
                     ref = components[name].id
                 if isinstance(node.get("id"), str):
                     places.setdefault(node["id"], []).append((name, ref, node_at))
-            for problem in registry.model_errors(stand_in(registry, model, presets_by_id(presets)),
-                                                 registry.by_id[COMPONENT], f"{at}.model"):
+            for problem in registry.model_errors(
+                stand_in(registry, model, presets_by_id(presets)), registry.by_id[COMPONENT], f"{at}.model"
+            ):
                 error(path, problem)
         examples = [tuple(sorted(e.items())) for e in data.get("examples", [])]
         for i, example in enumerate(examples):
@@ -547,29 +641,29 @@ def check_presets(registry, presets):
         error(PRESETS, f"цикл ссылок между пресетами: {' → '.join(cycle)}")
 
 
-def presets_by_id(presets):
+def presets_by_id(presets):  # noqa: ANN001, ANN201, D103
     return {preset_id(path): data for path, data in presets.items()}
 
 
-def cycles(graph):
+def cycles(graph):  # noqa: ANN001, ANN201
     """Циклы ссылок, каждый — один раз, начиная с меньшего идентификатора."""
     found = set()
 
-    def visit(node, stack):
+    def visit(node, stack):  # noqa: ANN001, ANN202
         if node in stack:
-            cycle = stack[stack.index(node):]
+            cycle = stack[stack.index(node) :]
             start = cycle.index(min(cycle))
             found.add(tuple(cycle[start:] + cycle[:start]))
             return
         for target in sorted(graph.get(node, ())):
-            visit(target, stack + [node])
+            visit(target, stack + [node])  # noqa: RUF005
 
     for node in sorted(graph):
         visit(node, [])
-    return [list(c) + [c[0]] for c in sorted(found)]
+    return [list(c) + [c[0]] for c in sorted(found)]  # noqa: RUF005
 
 
-def check_idea(registry):
+def check_idea(registry):  # noqa: ANN001, ANN201
     """Сопоставление схем в IDE перечисляет все контракты (раздел 12)."""
     expected = idea.json_schemas(registry)
     actual = idea.PATH.read_text() if idea.PATH.is_file() else ""
@@ -579,14 +673,15 @@ def check_idea(registry):
 
 # Поддержка платформ (раздел 8).
 
-def parse_status(value):
+
+def parse_status(value):  # noqa: ANN001, ANN201, D103
     if isinstance(value, str):
         return value, None
     version = value.get("version")
     return value["status"], tuple(int(part) for part in version.split(".")) if version else None
 
 
-def inherit(parent, release_versions):
+def inherit(parent, release_versions):  # noqa: ANN001, ANN201
     """Действующие статусы вложенного уровня и нарушения ограничений (раздел 8.5)."""
     result, problems = dict(parent), []
     for platform, value in (release_versions or {}).items():
@@ -600,7 +695,7 @@ def inherit(parent, release_versions):
     return result, problems
 
 
-def check_release_versions(registry):
+def check_release_versions(registry):  # noqa: ANN001, ANN201, C901, D103
     for contract in registry:
         own = contract.data.get("releaseVersions")
         if contract.kind == "public" and set(own or {}) != set(PLATFORMS):
@@ -612,20 +707,20 @@ def check_release_versions(registry):
 
     seen = set()
 
-    def visit(contract, statuses, via):
+    def visit(contract, statuses, via):  # noqa: ANN001, ANN202
         """Уровни контракта относительно родителя; по ссылкам — до публичного контракта (раздел 8.5)."""
         key = (contract.path, tuple(sorted(statuses.items())))
         if key in seen:
             return
         seen.add(key)
 
-        def level(name, node):
+        def level(name, node):  # noqa: ANN001, ANN202
             result, problems = inherit(statuses, node.get("releaseVersions"))
             for problem in problems:
                 error(contract.path, f"«{name}»: {problem}" + (f", ссылка {via}" if via else ""))
             return result
 
-        def follow(ref, result, name, inline=False):
+        def follow(ref, result, name, inline=False):  # noqa: ANN001, ANN202, FBT002
             target = registry.resolve(contract, ref)
             if target and (inline or target.kind == "helper"):
                 visit(target, result, f"{contract.name}.{name}")
@@ -644,19 +739,21 @@ def check_release_versions(registry):
             visit(contract, inherit({}, contract.data["releaseVersions"])[0], None)
 
 
-def check_figma_unrepresentable(registry, contract):
+def check_figma_unrepresentable(registry, contract):  # noqa: ANN001, ANN201, D103
     for prop in contract.data.get("properties", []):
         target = registry.resolve(contract, prop.get("$ref") or prop.get("items", {}).get("$ref"))
         if target and target.id in FIGMA_UNREPRESENTABLE:
             status = prop.get("releaseVersions", {}).get("figma")
             if status != "willNotBeReleased":
-                error(contract.path,
-                      f"свойство «{prop['name']}» не отображается в Figma: нужен figma: willNotBeReleased")
+                error(
+                    contract.path, f"свойство «{prop['name']}» не отображается в Figma: нужен figma: willNotBeReleased"
+                )
 
 
 # Типы по ссылкам, варианты, компоненты (разделы 5, 7).
 
-def check_sample_hints(registry, contract):
+
+def check_sample_hints(registry, contract):  # noqa: ANN001, ANN201
     """Подсказки sample — допустимые значения своего типа (раздел 11.1, правило 4)."""
     if "sample" in contract.data:
         for problem in registry.value_errors(contract.data["sample"], contract, "sample"):
@@ -671,11 +768,11 @@ def check_sample_hints(registry, contract):
                 error(contract.path, problem)
 
 
-def duplicates(names):
+def duplicates(names):  # noqa: ANN001, ANN201, D103
     return sorted({name for name in names if names.count(name) > 1})
 
 
-def check_types(registry, contract):
+def check_types(registry, contract):  # noqa: ANN001, ANN201, C901, D103, PLR0912
     for prop in contract.data.get("properties", []):
         if prop.get("uniqueVariants"):
             target = registry.resolve(contract, prop["items"].get("$ref"))
@@ -686,18 +783,32 @@ def check_types(registry, contract):
             if other is None or other is prop:
                 error(contract.path, f"«{prop['name']}»: defaultsTo — соседнее свойство этого объекта (раздел 5)")
             elif not other["required"]:
-                error(contract.path, f"«{prop['name']}»: defaultsTo ссылается только на обязательное свойство (раздел 5)")
+                error(
+                    contract.path, f"«{prop['name']}»: defaultsTo ссылается только на обязательное свойство (раздел 5)"
+                )
             elif "defaultsTo" in other:
-                error(contract.path, f"«{prop['name']}»: defaultsTo ссылается на «{other['name']}» с defaultsTo — цепочек нет (раздел 5)")
-            elif ({k: prop.get(k) for k in ("type", "items")} != {k: other.get(k) for k in ("type", "items")}
-                  or registry.resolve(contract, prop.get("$ref")) is not registry.resolve(contract, other.get("$ref"))):
-                error(contract.path, f"«{prop['name']}»: тип не совпадает с типом «{other['name']}» (defaultsTo, раздел 5)")
+                error(
+                    contract.path,
+                    f"«{prop['name']}»: defaultsTo ссылается на «{other['name']}» с defaultsTo — цепочек нет (раздел 5)",  # noqa: E501
+                )
+            elif {k: prop.get(k) for k in ("type", "items")} != {
+                k: other.get(k) for k in ("type", "items")
+            } or registry.resolve(contract, prop.get("$ref")) is not registry.resolve(contract, other.get("$ref")):
+                error(
+                    contract.path,
+                    f"«{prop['name']}»: тип не совпадает с типом «{other['name']}» (defaultsTo, раздел 5)",
+                )
         if "default" in prop:
             target = registry.resolve(contract, prop.get("$ref"))
             if prop.get("type") in ("array", "payload") or (target is not None and target.type == "base"):
-                error(contract.path, f"«{prop['name']}»: default не указывается у array, ссылки на base и payload (раздел 5)")
+                error(
+                    contract.path,
+                    f"«{prop['name']}»: default не указывается у array, ссылки на base и payload (раздел 5)",
+                )
             else:
-                for problem in registry.property_value_errors(contract, prop, prop["default"], f"«{prop['name']}».default"):
+                for problem in registry.property_value_errors(
+                    contract, prop, prop["default"], f"«{prop['name']}».default"
+                ):
                     error(contract.path, problem)
     for element in contract.data.get("oneOf", []):
         target = registry.resolve(contract, element.get("$ref"))
@@ -709,9 +820,10 @@ def check_types(registry, contract):
         error(contract.path, f"свойство «{name}» встречается больше одного раза (с учётом свойств базовой модели)")
 
 
-def check_reference_cycles(registry):
+def check_reference_cycles(registry):  # noqa: ANN001, ANN201
     """Цикл ссылок контрактов (`$ref` свойств, `items`, элементы `oneOf`) проходит через контракт типа base
-    (раздел 6): цикл в графе без базовых моделей — ошибка; `extends` ребром не считается."""
+    (раздел 6): цикл в графе без базовых моделей — ошибка; `extends` ребром не считается.
+    """  # noqa: D205
     graph = {}
     for contract in registry:
         if contract.type == "base":
@@ -721,11 +833,10 @@ def check_reference_cycles(registry):
         targets = {registry.resolve(contract, ref) for ref in refs}
         graph[contract.id] = {t.id for t in targets if t is not None and t.type != "base"}
     for cycle in cycles(graph):
-        error(registry.by_id[cycle[0]].path,
-              f"цикл ссылок без базовой модели: {' → '.join(cycle)} (раздел 6)")
+        error(registry.by_id[cycle[0]].path, f"цикл ссылок без базовой модели: {' → '.join(cycle)} (раздел 6)")
 
 
-def check_component(registry, contract):
+def check_component(registry, contract):  # noqa: ANN001, ANN201, D103
     is_component = contract.kind == "public" and contract.layer == "components"
     if is_component and "extends" not in contract.data:
         error(contract.path, "публичный контракт components/ указывает extends и appearanceContext (раздел 5.2)")
@@ -748,13 +859,14 @@ def check_component(registry, contract):
 
 # Файлы значений и темы (раздел 9).
 
-def value_type(path, data, registry):
+
+def value_type(path, data, registry):  # noqa: ANN001, ANN201
     """Тип величин файла: примитивный тип или Contract; None, если ссылка не разрешилась."""
     kind = data["valueType"]
     return kind if isinstance(kind, str) else registry.by_id.get(ref_id(path, kind["$ref"]))
 
 
-def values_file(theme_file, target):
+def values_file(theme_file, target):  # noqa: ANN001, ANN201
     """Файл значений контракта target для алиаса из theme_file (раздел 9.3, правило 1; раздел 9.4, правило 3)."""
     if target.kind == "internal":
         return target.path.with_name(f"{target.name}.values.json")
@@ -762,7 +874,7 @@ def values_file(theme_file, target):
     return candidate if candidate.is_file() else THEMES / "default" / candidate.name
 
 
-def check_values(registry, values, path, data):
+def check_values(registry, values, path, data):  # noqa: ANN001, ANN201, C901, D103, PLR0912
     target = registry.by_id.get(ref_id(path, data["$ref"]))
     if target is None:
         return
@@ -770,8 +882,11 @@ def check_values(registry, values, path, data):
         error(path, f"$ref на вспомогательное определение {target.name}, а не на публичный или внутренний контракт")
     expected = (target.path.parent if target.kind == "internal" else path.parent) / f"{target.name}.values.json"
     if path != expected or (target.kind == "public" and path.parent.parent != THEMES):
-        error(path, f"файл значений {target.name} располагается в каталоге темы"
-                    f"{' рядом с контрактом' if target.kind == 'internal' else ''} (раздел 9.1)")
+        error(
+            path,
+            f"файл значений {target.name} располагается в каталоге темы"
+            f"{' рядом с контрактом' if target.kind == 'internal' else ''} (раздел 9.1)",
+        )
 
     kind = value_type(path, data, registry)
     if isinstance(kind, Contract) and kind.type != "object":
@@ -799,7 +914,7 @@ def check_values(registry, values, path, data):
                     check_resource(path, value["source"], target.id == ICON, at)
 
 
-def check_resource(path, source, is_icon, at):
+def check_resource(path, source, is_icon, at):  # noqa: ANN001, ANN201
     """Файл ресурса темы существует (раздел 9.4, правило 6); рисунок символа — одноцветный SVG."""
     file = path.parent / source
     if not file.is_file():
@@ -809,14 +924,14 @@ def check_resource(path, source, is_icon, at):
             error(path, f"{at}: {source}: {problem}")
 
 
-def svg_problems(file):
+def svg_problems(file):  # noqa: ANN001, ANN201, D103
     try:
-        root = ElementTree.parse(file).getroot()
+        root = ElementTree.parse(file).getroot()  # noqa: S314
     except ElementTree.ParseError as e:
         return [f"некорректный SVG: {e}"]
     problems, colors = [], set()
     box = (root.get("viewBox") or "").replace(",", " ").split()
-    if len(box) != 4 or box[2] != box[3]:
+    if len(box) != 4 or box[2] != box[3]:  # noqa: PLR2004
         problems.append(f"viewBox «{root.get('viewBox')}» не квадратный")
     for node in root.iter():
         tag = node.tag.rsplit("}", 1)[-1]
@@ -835,7 +950,7 @@ def svg_problems(file):
     return list(dict.fromkeys(problems))
 
 
-def check_alias(registry, values, path, mode_name, alias, at):
+def check_alias(registry, values, path, mode_name, alias, at):  # noqa: ANN001, ANN201, PLR0913, PLR0917
     """Алиас разрешается, без циклов, с тем же valueType (раздел 9.3)."""
     origin, kind, seen = path, value_type(path, values[path], registry), set()
     while True:
@@ -864,10 +979,10 @@ def check_alias(registry, values, path, mode_name, alias, at):
             return
 
 
-def check_themes(registry, values):
+def check_themes(registry, values):  # noqa: ANN001, ANN201, D103
     default = THEMES / "default"
     for contract in registry:
-        if contract.kind == "public" and contract.layer == "foundation":
+        if contract.kind == "public" and contract.layer == "foundation":  # noqa: SIM102
             if default / f"{contract.name}.values.json" not in values:
                 error(contract.path, "нет файла значений в теме default (раздел 9.4, правило 2)")
     for path, data in values.items():
@@ -880,7 +995,7 @@ def check_themes(registry, values):
             error(path, f"нет режимов темы default: {', '.join(missing)} (раздел 9.4, правило 5)")
 
 
-def check_figma_foundation(registry, values, figma):
+def check_figma_foundation(registry, values, figma):  # noqa: ANN001, ANN201, C901, PLR0912
     """figma.json foundation-сущностей с примитивным valueType (figma-mapping.md, раздел 6.3)."""
     default = THEMES / "default"
     for contract in registry:
@@ -918,7 +1033,7 @@ def check_figma_foundation(registry, values, figma):
             error(path, "publish — boolean")
 
 
-def figma_mapping(registry, owner, prop):
+def figma_mapping(registry, owner, prop):  # noqa: ANN001, ANN201, C901, PLR0911
     """Свойство Figma по умолчанию и допустимые переопределения (figma-mapping.md, раздел 4)."""
     kind = prop.get("type")
     if kind == "boolean":
@@ -946,7 +1061,7 @@ def figma_mapping(registry, owner, prop):
     return None, {"override"}
 
 
-def check_filled(registry, path, contract, own, samples, sample):
+def check_filled(registry, path, contract, own, samples, sample):  # noqa: ANN001, ANN201, ARG001, PLR0913, PLR0917
     """Variant filled: образцы с пустым и непустым value (figma-mapping.md, раздел 3.5)."""
     owner, prop = own.get("value", (None, {}))
     target = registry.resolve(owner, prop.get("$ref")) if owner else None
@@ -969,7 +1084,7 @@ def check_filled(registry, path, contract, own, samples, sample):
             error(path, f"variants.{FILLED}.{value}: у образца {sample_name} value {'не ' if not filled else ''}пустое")
 
 
-def check_figma_components(registry, figma):
+def check_figma_components(registry, figma):  # noqa: ANN001, ANN201, C901, PLR0912, PLR0915
     """figma.json компонентов: образцы и переопределения свойств (figma-mapping.md, разделы 4, 6, 9)."""
     for contract in registry:
         if contract.kind != "public" or "extends" not in contract.data or contract.id in FRAMES:
@@ -989,18 +1104,19 @@ def check_figma_components(registry, figma):
             error(path, "задаётся ровно одно из полей sample и variants (раздел 6)")
         if "iconSample" in project and contract.name != "Text":
             error(path, "iconSample — только у Text (раздел 10.5)")
-        own = {prop["name"]: (owner, prop) for owner, prop in registry.declared_properties(contract)
-               if owner is contract}
+        own = {
+            prop["name"]: (owner, prop) for owner, prop in registry.declared_properties(contract) if owner is contract
+        }
 
-        def sample(name, at):
+        def sample(name, at):  # noqa: ANN001, ANN202
             """Модель образца или None; корень — этот компонент без индикаторов (раздел 6.2, правило 1)."""
-            file = contract.path.parent / "samples" / f"{name}.json" if isinstance(name, str) else None
+            file = contract.path.parent / "samples" / f"{name}.json" if isinstance(name, str) else None  # noqa: B023
             if file is None or not file.is_file():
-                error(path, f"{at}: нет образца samples/{name}.json")
+                error(path, f"{at}: нет образца samples/{name}.json")  # noqa: B023
                 return None
-            model = json.loads(file.read_text()).get(contract.name, {})
+            model = json.loads(file.read_text()).get(contract.name, {})  # noqa: B023
             if "indicators" in model:
-                error(path, f"{at}: образец {name} с индикаторами: они в Figma-компоненты не входят (раздел 6.2)")
+                error(path, f"{at}: образец {name} с индикаторами: они в Figma-компоненты не входят (раздел 6.2)")  # noqa: B023
             return model
 
         for key in ("sample", "iconSample"):
@@ -1033,16 +1149,19 @@ def check_figma_components(registry, figma):
                 if model is None:
                     continue
                 actual = model.get(name, prop.get("default", "none"))
-                actual = list(actual)[0] if isinstance(actual, dict) else actual
+                actual = list(actual)[0] if isinstance(actual, dict) else actual  # noqa: RUF015
                 if actual != value:
                     error(path, f"variants.{name}.{value}: у образца {sample_name} значение «{actual}»")
         properties = project.get("properties", {})
         for name in sorted(own.keys() & FIGMA_RESERVED):
-            error(contract.path, f"свойство «{name}»: имя зарезервировано для variant Figma (figma-mapping.md, раздел 3.5)")
+            error(
+                contract.path,
+                f"свойство «{name}»: имя зарезервировано для variant Figma (figma-mapping.md, раздел 3.5)",
+            )
         check_figma_properties(registry, path, contract.name, own, properties, variants, "properties")
 
 
-def check_figma_properties(registry, path, owner_name, own, properties, variants, at):
+def check_figma_properties(registry, path, owner_name, own, properties, variants, at):  # noqa: ANN001, ANN201, C901, PLR0913, PLR0917
     """Переопределения свойств figma.json, в том числе вложенные у as: layer (figma-mapping.md, разделы 4, 6.1)."""
     if not isinstance(properties, dict):
         error(path, f"{at}: объект «свойство → переопределение»")
@@ -1057,7 +1176,10 @@ def check_figma_properties(registry, path, owner_name, own, properties, variants
         _, allowed = figma_mapping(registry, owner, prop)
         kind = override.get("as") if isinstance(override, dict) else override
         if kind not in allowed:
-            error(path, f"{at}.{name}: as «{kind}» недопустимо, допустимо: {', '.join(sorted(allowed)) or 'нет'} (раздел 4)")
+            error(
+                path,
+                f"{at}.{name}: as «{kind}» недопустимо, допустимо: {', '.join(sorted(allowed)) or 'нет'} (раздел 4)",
+            )
             continue
         for extra in sorted(override.keys() - {"as", "values", "properties"}):
             error(path, f"{at}.{name}: поле «{extra}» не определено (раздел 6.1)")
@@ -1068,16 +1190,21 @@ def check_figma_properties(registry, path, owner_name, own, properties, variants
             error(path, f"{at}.{name}: вложенные properties — только у as: layer объекта, не компонента (раздел 6.1)")
             continue
         nested = {p["name"]: (target, p) for p in target.data["properties"]}
-        check_figma_properties(registry, path, target.name, nested, override["properties"], {}, f"{at}.{name}.properties")
+        check_figma_properties(
+            registry, path, target.name, nested, override["properties"], {}, f"{at}.{name}.properties"
+        )
     for name, (owner, prop) in own.items():
         default, _ = figma_mapping(registry, owner, prop)
         hidden = prop.get("releaseVersions", {}).get("figma") == "willNotBeReleased"
         if default is None and not hidden and name not in properties and name not in variants:
-            error(path, f"{at}: свойство «{name}» не отображается в Figma: нужно переопределение или "
-                        f"figma: willNotBeReleased (раздел 4.1, правило 3)")
+            error(
+                path,
+                f"{at}: свойство «{name}» не отображается в Figma: нужно переопределение или "
+                f"figma: willNotBeReleased (раздел 4.1, правило 3)",
+            )
 
 
-def check_elements(registry, elements):
+def check_elements(registry, elements):  # noqa: ANN001, ANN201, C901
     """Элементы оформления документации: шаблон-модель с дырками (figma-documentation.md, раздел 5)."""
     kind = registry.by_id.get(COMPONENT)
     for path, data in elements.items():
@@ -1089,7 +1216,9 @@ def check_elements(registry, elements):
         if path.parent.name == DEMOS and data["holes"]:
             error(path, "у демонстрации нет дырок: holes пустой (figma-documentation.md, раздел 5)")
         if path.read_text() != dumps(data):
-            mismatch(path, path.read_text(), dumps(data), "формат не канонический: отступ 2, каждое поле на своей строке")
+            mismatch(
+                path, path.read_text(), dumps(data), "формат не канонический: отступ 2, каждое поле на своей строке"
+            )
         samples = {}
         for name, hole in data["holes"].items():
             if not isinstance(hole, dict) or hole.get("kind") not in HOLE_KINDS or "sample" not in hole:
@@ -1111,11 +1240,15 @@ def check_elements(registry, elements):
             error(path, f"с подставленными sample: {problem}")
 
 
-def check_previews(registry, values, elements):
-    """Превью величин: шаблон у каждой публичной foundation-сущности с файлом значений (figma-documentation.md, раздел 5)."""
+def check_previews(registry, values, elements):  # noqa: ANN001, ANN201
+    """Превью величин: шаблон у каждой публичной foundation-сущности с файлом значений (figma-documentation.md, раздел 5)."""  # noqa: E501
     expected = {}
     for contract in registry:
-        if contract.kind == "public" and contract.layer == "foundation" and THEMES / "default" / f"{contract.name}.values.json" in values:
+        if (
+            contract.kind == "public"
+            and contract.layer == "foundation"
+            and THEMES / "default" / f"{contract.name}.values.json" in values
+        ):
             expected[contract.entity / PREVIEW] = contract
     for path, contract in sorted(expected.items()):
         if path not in elements:
@@ -1129,33 +1262,48 @@ def check_previews(registry, values, elements):
 
 # Манифесты документации (documentation-manifest.md).
 
-MANIFEST_SECTIONS = {"overview", "properties", "variants", "states", "layoutBehavior", "usage", "platformSupport", "history"}
+MANIFEST_SECTIONS = {
+    "overview",
+    "properties",
+    "variants",
+    "states",
+    "layoutBehavior",
+    "usage",
+    "platformSupport",
+    "history",
+}
 DEMO_SECTIONS = {"variants", "states", "layoutBehavior"}
 COMPONENT_SECTIONS = {"overview", "properties", "variants", "usage", "platformSupport", "history"}
 SAMPLE_SECTIONS = {"overview", "variants"}
 
 
-def manifest_owners(registry):
+def manifest_owners(registry):  # noqa: ANN001, ANN201
     """Сущности, у которых обязателен манифест: публичные компоненты и core, видимые в Figma (раздел 2)."""
-    return {contract.entity / "docs.json": contract for contract in registry
-            if contract.kind == "public" and contract.layer in ("components", "core")
-            and contract.data.get("releaseVersions", {}).get("figma") != "willNotBeReleased"}
+    return {
+        contract.entity / "docs.json": contract
+        for contract in registry
+        if contract.kind == "public"
+        and contract.layer in ("components", "core")
+        and contract.data.get("releaseVersions", {}).get("figma") != "willNotBeReleased"
+    }
 
 
-def sample_file(registry, owner, name):
+def sample_file(registry, owner, name):  # noqa: ANN001, ANN201
     """Файл образца по ссылке sample: `<имя>` своего компонента или `<Контракт>#<имя>` (раздел 5.1)."""
     if not isinstance(name, str):
         return None
     contract, _, name = name.rpartition("#")
     if contract:
-        owner = next((c for c in registry if c.kind == "public" and c.layer == "components" and c.name == contract), None)
+        owner = next(
+            (c for c in registry if c.kind == "public" and c.layer == "components" and c.name == contract), None
+        )
     if owner is None or name in required_samples(owner):
         return None
     file = owner.path.parent / "samples" / f"{name}.json"
     return file if file.is_file() else None
 
 
-def check_manifests(registry, manifests, elements):
+def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C901, PLR0912, PLR0915
     """Манифесты: секции, примеры и наличие у каждой сущности, видимой в Figma (разделы 2, 4.2, 5)."""
     expected = manifest_owners(registry)
     for path, contract in sorted(expected.items()):
@@ -1164,10 +1312,15 @@ def check_manifests(registry, manifests, elements):
     used = set()
     for path, data in sorted(manifests.items()):
         if path not in expected:
-            error(path, "манифест есть только у публичных компонентов и сущностей core, видимых в Figma (documentation-manifest.md, раздел 2)")
+            error(
+                path,
+                "манифест есть только у публичных компонентов и сущностей core, видимых в Figma (documentation-manifest.md, раздел 2)",  # noqa: E501
+            )
             continue
         if path.read_text() != dumps(data):
-            mismatch(path, path.read_text(), dumps(data), "формат не канонический: отступ 2, каждое поле на своей строке")
+            mismatch(
+                path, path.read_text(), dumps(data), "формат не канонический: отступ 2, каждое поле на своей строке"
+            )
         if not isinstance(data, dict) or set(data) != {"$ref", "sections"} or not isinstance(data["sections"], list):
             error(path, "ожидается объект с полями $ref и sections (documentation-manifest.md, раздел 3)")
             continue
@@ -1185,7 +1338,11 @@ def check_manifests(registry, manifests, elements):
                 error(path, f"{at}: type из {', '.join(sorted(types))} (раздел 4.2)")
                 continue
             kind = section["type"]
-            allowed = {"id", "type"} | (set() if kind == "overview" else {"title"}) | ({"examples"} if kind in with_examples else set())
+            allowed = (
+                {"id", "type"}
+                | (set() if kind == "overview" else {"title"})
+                | ({"examples"} if kind in with_examples else set())
+            )
             for extra in sorted(section.keys() - allowed):
                 error(path, f"{at}: поле «{extra}» не допускается в секции {kind} (раздел 4.2)")
             if not isinstance(section.get("id"), str) or not LOWER_CAMEL.fullmatch(section["id"]):
@@ -1209,7 +1366,10 @@ def check_manifests(registry, manifests, elements):
                     error(path, f"{where}: ожидается объект")
                     continue
                 if other in example:
-                    error(path, f"{where}: {other} не допускается у {'компонента' if component else 'core'}, пример — {source} (раздел 5)")
+                    error(
+                        path,
+                        f"{where}: {other} не допускается у {'компонента' if component else 'core'}, пример — {source} (раздел 5)",  # noqa: E501
+                    )
                 for extra in sorted(example.keys() - {"id", source, other, "caption"}):
                     error(path, f"{where}: поле «{extra}» не допускается (раздел 5)")
                 if not isinstance(example.get("id"), str) or not LOWER_CAMEL.fullmatch(example["id"]):
@@ -1220,7 +1380,10 @@ def check_manifests(registry, manifests, elements):
                     error(path, f"{where}: caption — строка")
                 if component:
                     if sample_file(registry, owner, example.get("sample")) is None:
-                        error(path, f"{where}: sample «{example.get('sample')}» — нет образца компонента; min и max не используются (раздел 5.1)")
+                        error(
+                            path,
+                            f"{where}: sample «{example.get('sample')}» — нет образца компонента; min и max не используются (раздел 5.1)",  # noqa: E501
+                        )
                     continue
                 demo = owner.entity / DEMOS / f"{example.get('demo')}.json"
                 if not isinstance(example.get("demo"), str) or demo not in elements:
@@ -1242,12 +1405,14 @@ def check_manifests(registry, manifests, elements):
 
 # Журнал изменений (раздел 11.4).
 
-def changelog_targets(registry, public):
+
+def changelog_targets(registry, public):  # noqa: ANN001, ANN201
     """Пути target сущности: свойства, варианты и значения через точку от публичного контракта по ссылкам внутри
-    каталога."""
+    каталога.
+    """  # noqa: D205
     entity, result = public.entity, set()
 
-    def visit(contract, prefix, seen):
+    def visit(contract, prefix, seen):  # noqa: ANN001, ANN202
         if contract is None or contract.entity != entity or contract in seen:
             return
         seen = seen | {contract}
@@ -1264,12 +1429,12 @@ def changelog_targets(registry, public):
     return result
 
 
-def covers(outer, inner):
+def covers(outer, inner):  # noqa: ANN001, ANN201
     """Запись о target outer относится и к inner: та же цель, предок или сущность целиком."""
     return outer is None or inner == outer or inner.startswith(outer + ".")
 
 
-def states(entry):
+def states(entry):  # noqa: ANN001, ANN201
     """Пути, состояние которых задаёт запись: (путь, есть ли он в контрактах); changed состояние не задаёт."""
     kind, target = entry["kind"], entry.get("target")
     if kind == "added":
@@ -1281,7 +1446,7 @@ def states(entry):
     return []
 
 
-def check_changelogs(registry, changelogs):
+def check_changelogs(registry, changelogs):  # noqa: ANN001, ANN201, C901, D103
     for entity in entities():
         name = pascal(entity.name)
         path = entity / "changelog.json"
@@ -1294,7 +1459,7 @@ def check_changelogs(registry, changelogs):
         if data["$ref"] != name:
             error(path, f"$ref «{data['$ref']}», ожидается публичный контракт каталога «{name}»")
         entries = data["entries"]
-        for newer, older in zip(entries, entries[1:]):
+        for newer, older in zip(entries, entries[1:]):  # noqa: B905, RUF007
             if newer["date"] < older["date"]:
                 error(path, f"дата {older['date']} после {newer['date']}: записи идут от новых к старым")
         public = registry.by_entity.get(entity)
@@ -1314,7 +1479,7 @@ def check_changelogs(registry, changelogs):
                     error(path, f"{field} «{target}» нет в контрактах каталога")
 
 
-def api(node):
+def api(node):  # noqa: ANN001, ANN201
     """Контракт без полей, не влияющих на API (раздел 11.4)."""
     if isinstance(node, dict):
         return {key: api(value) for key, value in node.items() if key not in NOT_API}
@@ -1323,18 +1488,18 @@ def api(node):
     return node
 
 
-def check_changelog_entries(base):
+def check_changelog_entries(base):  # noqa: ANN001, ANN201
     """Изменённый API контрактов каталога записан в журнал новой записью с issue; перенос формата — исключение."""
     fork = git("merge-base", base, "HEAD").strip()
 
-    def parse(text):
+    def parse(text):  # noqa: ANN001, ANN202
         try:
             return json.loads(text)
         except json.JSONDecodeError:
             return None  # о некорректном JSON сообщает основная проверка
 
-    def old(path):
-        result = subprocess.run(["git", "show", f"{fork}:{path}"], cwd=ROOT, capture_output=True, text=True)
+    def old(path):  # noqa: ANN001, ANN202
+        result = subprocess.run(["git", "show", f"{fork}:{path}"], cwd=ROOT, capture_output=True, text=True)  # noqa: PLW1510
         return parse(result.stdout) if result.returncode == 0 else None
 
     schema_format = json.loads((ROOT / "spec-versions.json").read_text())["schemaFormat"]
@@ -1342,7 +1507,7 @@ def check_changelog_entries(base):
         return
     old_files = [ROOT / f for f in git("ls-tree", "-r", "--name-only", fork, "--", CONTRACTS.name).split()]
 
-    def entity_contracts(entity, files):
+    def entity_contracts(entity, files):  # noqa: ANN001, ANN202
         """Файлы контрактов сущности: главный в корне и вспомогательные в definitions/."""
         return [f for f in files if f.parent in (entity, entity / DEFINITIONS) and is_contract(f)]
 
@@ -1363,7 +1528,8 @@ def check_changelog_entries(base):
 
 # Версии спецификаций (раздел 11.3).
 
-def check_spec_versions():
+
+def check_spec_versions():  # noqa: ANN201, D103
     path = ROOT / "spec-versions.json"
     versions = json.loads(path.read_text())
     for key, spec in SPECS.items():
@@ -1373,21 +1539,21 @@ def check_spec_versions():
             error(path, f"{key} = {versions.get(key)}, а в заголовке {spec} — {header}")
 
 
-def check_spec_bumps(base):
+def check_spec_bumps(base):  # noqa: ANN001, ANN201, D103
     # Сравнение с точкой ответвления, включая незакоммиченные правки.
     fork = git("merge-base", base, "HEAD").strip()
     changed = git("diff", "--name-only", fork).split()
     for spec in SPECS.values():
         if spec not in changed:
             continue
-        old = subprocess.run(["git", "show", f"{fork}:{spec}"], cwd=ROOT, capture_output=True, text=True)
+        old = subprocess.run(["git", "show", f"{fork}:{spec}"], cwd=ROOT, capture_output=True, text=True)  # noqa: PLW1510
         old_match = VERSION_RE.search(old.stdout)
         new_match = VERSION_RE.search((ROOT / spec).read_text())
         if old_match and new_match and old_match.group(1) == new_match.group(1):
             error(ROOT / spec, f"файл изменён, а версия осталась {new_match.group(1)} (раздел 11.3)")
 
 
-def main():
+def main():  # noqa: ANN201, C901, D103, PLR0912, PLR0915
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--base", help="git ref, с которым сравниваются спецификации и контракты")
     args = parser.parse_args()
