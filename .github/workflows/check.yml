@@ -22,8 +22,8 @@ jobs:
         run: |
           ruff format --check
           ruff check
-      # Версии спецификаций в PR — относительно dev и для PR в long-term ветку: версия поднимается один раз на задачу.
-      - name: Контракты, значения, версии спецификаций
+      # Журналы изменений в PR сверяются с dev и для PR в long-ветку: запись добавляется один раз на задачу.
+      - name: Контракты, значения, журналы изменений
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             python3 tools/validate.py --base origin/dev

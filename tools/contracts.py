@@ -110,11 +110,7 @@ def is_skipped(path):  # noqa: ANN001, ANN201
 
 def load_registry():  # noqa: ANN201
     """Контракты репозитория без проверки структуры — для инструментов, работающих с проверенным репозиторием."""
-    paths = [
-        p
-        for p in sorted(ROOT.rglob("*.json"))
-        if is_contract(p) and not is_skipped(p) and not p.relative_to(ROOT).parts[0] == "specifications"  # noqa: SIM201
-    ]
+    paths = [p for p in sorted(ROOT.rglob("*.json")) if is_contract(p) and not is_skipped(p)]
     return Registry([Contract(p, json.loads(p.read_text())) for p in paths])
 
 

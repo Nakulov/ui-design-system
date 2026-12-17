@@ -226,9 +226,9 @@ README сущностей:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: код читает схемы из `schemas/`
-  - [ ] Задача 1: проверки версий документов сняты
-  - [ ] Задача 2: схемы в `schemas/`
-  - [ ] Приёмка
+  - [x] Задача 1: проверки версий документов сняты
+  - [x] Задача 2: схемы в `schemas/`
+  - [x] Приёмка
 - PR 2: чеклист готовности проверяется схемой
   - [ ] Задача 3: схема и проверка чеклиста, `figma/checklist.md`
   - [ ] Приёмка
@@ -282,8 +282,8 @@ README сущностей:
 
 Тест: не применим — удаление проверок без нового поведения; проверка — `validate.py` и сравнение набора.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. В `tools/validate.py` удалить `SPECS` с комментарием над ним, `VERSION_RE`, комментарий «Версии спецификаций (раздел 11.3).», функции `check_spec_versions` и `check_spec_bumps`. В `main`:
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. В `tools/validate.py` удалить `SPECS` с комментарием над ним, `VERSION_RE`, комментарий «Версии спецификаций (раздел 11.3).», функции `check_spec_versions` и `check_spec_bumps`. В `main`:
   ```python
       check_changelogs(registry, changelogs)
 
@@ -303,19 +303,19 @@ README сущностей:
   Выход 1, если найдены ошибки. Зависимости: pip install -r tools/requirements.txt.
   """  # noqa: EXE001
   ```
-- [ ] 3. `spec-versions.json`:
+- [x] 3. `spec-versions.json`:
   ```json
   {
     "schemaFormat": "0.34",
     "bundleFormat": "0.15"
   }
   ```
-- [ ] 4. `.github/workflows/check.yml` — комментарий и имя шага:
+- [x] 4. `.github/workflows/check.yml` — комментарий и имя шага:
   ```yaml
         # Журналы изменений в PR сверяются с dev и для PR в long-ветку: запись добавляется один раз на задачу.
         - name: Контракты, значения, журналы изменений
   ```
-- [ ] 5. Из заголовков шести спецификаций убрать строки `**Версия спецификации:**` и `**Версия:**`. Раздел 11.3 `schema-format.md` заменить целиком:
+- [x] 5. Из заголовков шести спецификаций убрать строки `**Версия спецификации:**` и `**Версия:**`. Раздел 11.3 `schema-format.md` заменить целиком:
   ````md
   ### 11.3. Версии форматов
 
@@ -334,9 +334,9 @@ README сущностей:
   4. Версия повышается вручную: забытое повышение проверка не ловит.
   ````
   В разделе 12 `schema-format.md` удалить пункт «версии спецификаций» и слова о повышении версии у `--base`. В `bundle-format.md`: пример `specVersions` — `{ "schemaFormat": "0.34", "bundleFormat": "0.15" }`; правило 3 раздела 4 — «`schemaFormat` плагин только показывает в сводке.». В `documentation-manifest.md`, раздел 3, удалить абзац «Версию формата манифест не указывает…»; в `figma-documentation.md`, раздел 9, — пункт про версии.
-- [ ] 6. `docs/project/architecture/README.md:29`: «проверяет репозиторий; с `--base <ref>` — ещё журналы изменений»
-- [ ] 7. Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»; `ruff format --check` — «files already formatted»; `ruff check` — «All checks passed!»
-- [ ] 8. Коммит «Версии документов не проверяются»
+- [x] 6. `docs/project/architecture/README.md:29`: «проверяет репозиторий; с `--base <ref>` — ещё журналы изменений»
+- [x] 7. Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»; `ruff format --check` — «files already formatted»; `ruff check` — «All checks passed!»
+- [x] 8. Коммит «Версии документов не проверяются»
 
 ### Задача 2: схемы в `schemas/`
 - Перенести: `specifications/{contract,values,changelog,preset}.schema.json` → `schemas/`
@@ -345,8 +345,8 @@ README сущностей:
 
 Тест: не применим — меняются пути; неверный путь роняет `validate.py` на старте.
 
-- [ ] 1. `git mv` четырёх файлов в `schemas/` — без правок содержимого: ссылки в `description` меняют PR, которые переносят разделы. Раскладка этих файлов не по JSON-FMT-1 — старое нарушение, здесь не исправляется
-- [ ] 2. `tools/validate.py`:
+- [x] 1. `git mv` четырёх файлов в `schemas/` — без правок содержимого: ссылки в `description` меняют PR, которые переносят разделы. Раскладка этих файлов не по JSON-FMT-1 — старое нарушение, здесь не исправляется
+- [x] 2. `tools/validate.py`:
   ```python
   CONTRACT_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/contract.schema.json").read_text()))
   VALUES_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/values.schema.json").read_text()))
@@ -355,34 +355,34 @@ README сущностей:
   ```
   `tools/idea.py`:
   ```python
-          + entry("Контракт", "schemas/contract.schema.json", [item(p, "File") for p in contracts])
-          + entry("Файл значений", "schemas/values.schema.json", [item("*.values.json", "Pattern")])
-          + entry("Журнал изменений", "schemas/changelog.schema.json", [item("changelog.json", "Pattern")])
-          + entry("Описание пресета", "schemas/preset.schema.json", [item("figma/presets", "Directory")])
+  +entry("Контракт", "schemas/contract.schema.json", [item(p, "File") for p in contracts])
+  +entry("Файл значений", "schemas/values.schema.json", [item("*.values.json", "Pattern")])
+  +entry("Журнал изменений", "schemas/changelog.schema.json", [item("changelog.json", "Pattern")])
+  +entry("Описание пресета", "schemas/preset.schema.json", [item("figma/presets", "Directory")])
   ```
   `tools/contracts.py`, `load_registry` — фильтр каталога не нужен: `is_contract` отсекает `*.schema.json` по двум суффиксам:
   ```python
       paths = [p for p in sorted(ROOT.rglob("*.json")) if is_contract(p) and not is_skipped(p)]
   ```
-- [ ] 3. Пути `specifications/*.schema.json` в разделе 12 `schema-format.md` и разделе 11.2 `figma-mapping.md` → `schemas/…`. В таблице каталогов `docs/project/architecture/README.md`:
+- [x] 3. Пути `specifications/*.schema.json` в разделе 12 `schema-format.md` и разделе 11.2 `figma-mapping.md` → `schemas/…`. В таблице каталогов `docs/project/architecture/README.md`:
   ```md
   | `specifications/` | форматы файлов и отображение в Figma | — |
   | `schemas/` | JSON-схемы контрактов, значений, журналов и пресетов | — |
   ```
-- [ ] 4. Запустить `python3 tools/sync.py` — в диффе только `.idea/jsonSchemas.xml`
-- [ ] 5. Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»; `ruff format --check`, `ruff check` — зелёные
-- [ ] 6. Коммит «Схемы лежат в schemas/»
+- [x] 4. Запустить `python3 tools/sync.py` — в диффе только `.idea/jsonSchemas.xml`
+- [x] 5. Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»; `ruff format --check`, `ruff check` — зелёные
+- [x] 6. Коммит «Схемы лежат в schemas/»
 
 ### Приёмка
-- [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
-- [ ] Запустить `ruff format --check` — «files already formatted»
-- [ ] Запустить `ruff check` — «All checks passed!»
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts','specVersions')]; sys.exit(str(d) if d else 0)"` — вывода нет
-- [ ] Запустить `! git grep -nE "specifications/[a-z]+\.schema\.json|figmaMapping|documentationManifest" -- . ':!plans'` — вывода нет
-- [ ] Крайний случай: опечатка `"tipe"` в любом контракте — `validate.py` называет файл и поле; правка отменена
+- [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
+- [x] Запустить `ruff format --check` — «files already formatted»
+- [x] Запустить `ruff check` — «All checks passed!»
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts','specVersions')]; sys.exit(str(d) if d else 0)"` — вывода нет
+- [x] Запустить `! git grep -nE "specifications/[a-z]+\.schema\.json|figmaMapping|documentationManifest" -- . ':!plans'` — вывода нет
+- [x] Крайний случай: опечатка `"tipe"` в любом контракте — `validate.py` называет файл и поле; правка отменена
 
 ## PR 2: чеклист готовности проверяется схемой
 **Объём:** `docs/project/figma/checklist.md`, `docs/project/figma/README.md`, `docs/project/contracts/files.md`, `schemas/releaseChecklist.schema.json`, `figma/releaseChecklist.json`, `tools/validate.py`, `tools/contracts.py`, `tools/idea.py`, `.idea/jsonSchemas.xml`, `checklist.ts`, `bundle.ts`, README `Container`, `Pressable`, `ScrollList`, четыре спецификации; ≈ 18 файлов
@@ -489,11 +489,11 @@ README сущностей:
   ```
   `tools/idea.py` — строка после «Описание пресета», в докстринге модуля — «чеклист — файлом»:
   ```python
-          + entry(
-              "Чеклист готовности",
-              "schemas/releaseChecklist.schema.json",
-              [item("figma/releaseChecklist.json", "File")],
-          )
+  +entry(
+      "Чеклист готовности",
+      "schemas/releaseChecklist.schema.json",
+      [item("figma/releaseChecklist.json", "File")],
+  )
   ```
   Затем `python3 tools/sync.py` — в диффе `.idea/jsonSchemas.xml` новая запись.
 - [ ] 4. В `figma/releaseChecklist.json` убрать номера разделов:
