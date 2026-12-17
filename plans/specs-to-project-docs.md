@@ -228,7 +228,7 @@ README сущностей:
 - PR 1: код читает схемы из `schemas/`
   - [x] Задача 1: проверки версий документов сняты
   - [x] Задача 2: схемы в `schemas/`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: чеклист готовности проверяется схемой
   - [ ] Задача 3: схема и проверка чеклиста, `figma/checklist.md`
   - [ ] Приёмка
@@ -375,7 +375,7 @@ README сущностей:
 
 ### Приёмка
 - [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
 - [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
 - [x] Запустить `ruff format --check` — «files already formatted»
 - [x] Запустить `ruff check` — «All checks passed!»
