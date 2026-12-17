@@ -84,7 +84,7 @@ export type Preset = {
   variants: PresetVariant[];
 };
 
-/** К чему применим пункт чеклиста (figma-mapping.md, раздел 8.5). */
+/** К чему применим пункт чеклиста (docs/project/figma/checklist.md, «Данные чеклиста»). */
 export type ChecklistScope = "component" | "container" | "foundation" | "core";
 
 export type ChecklistItem = { number: number; kind: "auto" | "manual"; text: string; appliesTo: ChecklistScope[] };

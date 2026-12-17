@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Чеклист готовности к релизу в Figma",
+  "description": "Файл figma/releaseChecklist.json: пункты, которые плагин показывает во фрейме Release Checklist. Порядок номеров проверяет tools/validate.py.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Номер пункта; номера идут по возрастанию и не повторяются."
+        },
+        "kind": {
+          "enum": [
+            "auto",
+            "manual"
+          ],
+          "description": "auto — отмечает плагин при сборке документации, manual — человек в окне плагина."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Текст пункта одной строкой; из разметки — код в строке."
+        },
+        "appliesTo": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "component",
+              "foundation",
+              "core",
+              "container"
+            ]
+          },
+          "description": "К чему применим пункт; container — компоненты, которые рисуются фреймом."
+        }
+      },
+      "required": [
+        "number",
+        "kind",
+        "text",
+        "appliesTo"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

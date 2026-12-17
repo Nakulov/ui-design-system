@@ -1,4 +1,4 @@
-// Release Checklist: автоматические пункты и ручные отметки (figma-documentation.md, раздел 3.5; figma-mapping.md, раздел 8).
+// Release Checklist: автоматические пункты и ручные отметки (figma-documentation.md, раздел 3.5; docs/project/figma/checklist.md).
 import { type Bundle, type ChecklistScope, compare, type Id, type Source } from "./bundle";
 import { ComponentsBuilder } from "./components";
 import { FoundationBuilder } from "./foundation";
@@ -6,7 +6,7 @@ import { ICON, ref } from "./ids";
 import { variantName } from "./presets";
 import type { Build, ChecklistView, Imports } from "./messages";
 
-/** `Container`, `Pressable` и `ScrollList` всегда рисуются телом: у них сокращённый чеклист (figma-mapping.md, раздел 8.3). */
+/** `Container`, `Pressable` и `ScrollList` всегда рисуются телом: у них сокращённый чеклист (docs/project/figma/checklist.md, «Почему пункты отличаются»). */
 const FRAMES = ["components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"];
 
 /** Обязательные секции манифеста (documentation-manifest.md, раздел 4.2). */

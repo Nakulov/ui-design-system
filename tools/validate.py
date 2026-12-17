@@ -8,6 +8,7 @@
 
 import argparse
 import difflib
+import itertools
 import json
 import re
 import subprocess
@@ -59,8 +60,9 @@ CONTRACT_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/contract.sche
 VALUES_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/values.schema.json").read_text()))
 CHANGELOG_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/changelog.schema.json").read_text()))
 PRESET_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/preset.schema.json").read_text()))
+CHECKLIST_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/releaseChecklist.schema.json").read_text()))
 
-# Компоненты, которые в Figma рисуются фреймом: без Figma-компонента и figma.json (figma-mapping.md, разделы 3.4, 8.3).
+# Компоненты, которые в Figma рисуются фреймом: без Figma-компонента и figma.json (figma-mapping.md, раздел 3.4).
 FRAMES = {"components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"}
 CONTROL_STATES = ["default", "pressed", "disabled"]  # контекст control (figma-mapping.md, раздел 3.5)
 
@@ -280,44 +282,25 @@ def check_overview():  # noqa: ANN201
         check_subset(path, match.group(1), text[: match.start(1)].count("\n") + 1, "описании системы")
 
 
-def checklist_spec():  # noqa: ANN201
-    """Пункты чеклиста из figma-mapping.md, разделы 8.2 и 8.3: номер → вид, текст в одну строку, применимость."""
-    text = (ROOT / "specifications/figma-mapping.md").read_text()
-    full = re.search(r"^### 8\.2\..*?(?=^### 8\.3\.)", text, re.MULTILINE | re.DOTALL).group(0)
-    short = re.search(r"^### 8\.3\..*?(?=^### 8\.4\.)", text, re.MULTILINE | re.DOTALL).group(0)
-    items, kind = {}, None
-    for match in re.finditer(r"^(Автоматические|Ручные) пункты:|^(\d+)\. (.+(?:\n {3}.+)*)", full, re.MULTILINE):
-        if match.group(1):
-            kind = "auto" if match.group(1) == "Автоматические" else "manual"
-        else:
-            items[int(match.group(2))] = {
-                "kind": kind,
-                "text": " ".join(line.strip() for line in match.group(3).split("\n")),
-                "appliesTo": ["component"],
-            }
-    for entity, numbers in re.findall(
-        r"^- (foundation|core|`Container`, `Pressable` и `ScrollList`): пункты ([\d, ]+)", short, re.MULTILINE
-    ):
-        for number in numbers.replace(" ", "").strip(",").split(","):
-            items[int(number)]["appliesTo"].append("container" if entity.startswith("`") else entity)
-    return items
-
-
-def check_checklist():  # noqa: ANN201
-    """figma/releaseChecklist.json совпадает с figma-mapping.md, разделы 8.2 и 8.3 (раздел 8.5)."""
+def check_checklist() -> None:
+    """Чеклист готовности: структура по схеме, каноническая раскладка, номера пунктов по возрастанию без повторов."""
     if not CHECKLIST.is_file():
-        error(CHECKLIST.parent, "нет releaseChecklist.json: пункты чеклиста готовности (figma-mapping.md, раздел 8.5)")
-        return
-    data = json.loads(CHECKLIST.read_text())
-    expected = [{"number": number, **item} for number, item in sorted(checklist_spec().items())]
-    actual = data.get("items") if isinstance(data, dict) and set(data) == {"items"} else None
-    if actual != expected:
-        mismatch(
-            CHECKLIST,
-            json.dumps({"items": actual}, ensure_ascii=False, indent=2),
-            json.dumps({"items": expected}, ensure_ascii=False, indent=2),
-            "не совпадает с figma-mapping.md, разделы 8.2 и 8.3 (раздел 8.5)",
+        error(
+            CHECKLIST.parent,
+            "нет releaseChecklist.json: пункты чеклиста готовности "
+            "(docs/project/figma/checklist.md, «Данные чеклиста»)",
         )
+        return
+    text = CHECKLIST.read_text()
+    data = json.loads(text)
+    if not check_structure(CHECKLIST, data, CHECKLIST_SCHEMA):
+        return
+    if text != dumps(data):
+        mismatch(CHECKLIST, text, dumps(data), "формат чеклиста не канонический: отступ 2, каждое поле на своей строке")
+    order = [item["number"] for item in data["items"]]
+    for i, (previous, number) in enumerate(itertools.pairwise(order), start=1):
+        if number <= previous:
+            error(CHECKLIST, f"$.items[{i}].number: {number} после {previous} — номера по возрастанию, без повторов")
 
 
 def check_subset(path, section, first, where):  # noqa: ANN001, ANN201
