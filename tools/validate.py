@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Проверка контрактов, файлов значений и версий спецификаций (schema-format.md, раздел 12).
+"""Проверка контрактов, файлов значений и данных Figma (schema-format.md, раздел 12).
 
 Запуск: python3 tools/validate.py [--base <git ref>]
-С --base дополнительно проверяется, что изменённые спецификации повысили версию, а изменённый API контрактов
-сущности записан в её журнал изменений.
+С --base дополнительно проверяется, что изменённый API контрактов сущности записан в её журнал изменений.
 Выход 1, если найдены ошибки. Зависимости: pip install -r tools/requirements.txt.
 """  # noqa: EXE001
 
@@ -64,15 +63,6 @@ PRESET_SCHEMA = Draft202012Validator(json.loads((ROOT / "specifications/preset.s
 # Компоненты, которые в Figma рисуются фреймом: без Figma-компонента и figma.json (figma-mapping.md, разделы 3.4, 8.3).
 FRAMES = {"components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"}
 CONTROL_STATES = ["default", "pressed", "disabled"]  # контекст control (figma-mapping.md, раздел 3.5)
-
-# Спецификации с версией в spec-versions.json (schema-format.md, раздел 11.3).
-SPECS = {
-    "schemaFormat": "specifications/schema-format.md",
-    "figmaMapping": "specifications/figma-mapping.md",
-    "documentationManifest": "specifications/documentation-manifest.md",
-    "bundleFormat": "specifications/bundle-format.md",
-}
-VERSION_RE = re.compile(r"^\*\*Версия спецификации:\*\*\s*(\S+)", re.MULTILINE)
 
 # Символы: рисунки в теме проверяются как одноцветные SVG (foundation Icon, README).
 ICON = "foundation/icon/Icon"
@@ -292,7 +282,7 @@ def check_overview():  # noqa: ANN201
 
 def checklist_spec():  # noqa: ANN201
     """Пункты чеклиста из figma-mapping.md, разделы 8.2 и 8.3: номер → вид, текст в одну строку, применимость."""
-    text = (ROOT / SPECS["figmaMapping"]).read_text()
+    text = (ROOT / "specifications/figma-mapping.md").read_text()
     full = re.search(r"^### 8\.2\..*?(?=^### 8\.3\.)", text, re.MULTILINE | re.DOTALL).group(0)
     short = re.search(r"^### 8\.3\..*?(?=^### 8\.4\.)", text, re.MULTILINE | re.DOTALL).group(0)
     items, kind = {}, None
@@ -1526,36 +1516,9 @@ def check_changelog_entries(base):  # noqa: ANN001, ANN201
             error(path, "контракты каталога изменили API, а новой записи с issue в журнале нет (раздел 11.4)")
 
 
-# Версии спецификаций (раздел 11.3).
-
-
-def check_spec_versions():  # noqa: ANN201, D103
-    path = ROOT / "spec-versions.json"
-    versions = json.loads(path.read_text())
-    for key, spec in SPECS.items():
-        match = VERSION_RE.search((ROOT / spec).read_text())
-        header = match.group(1) if match else None
-        if versions.get(key) != header:
-            error(path, f"{key} = {versions.get(key)}, а в заголовке {spec} — {header}")
-
-
-def check_spec_bumps(base):  # noqa: ANN001, ANN201, D103
-    # Сравнение с точкой ответвления, включая незакоммиченные правки.
-    fork = git("merge-base", base, "HEAD").strip()
-    changed = git("diff", "--name-only", fork).split()
-    for spec in SPECS.values():
-        if spec not in changed:
-            continue
-        old = subprocess.run(["git", "show", f"{fork}:{spec}"], cwd=ROOT, capture_output=True, text=True)  # noqa: PLW1510
-        old_match = VERSION_RE.search(old.stdout)
-        new_match = VERSION_RE.search((ROOT / spec).read_text())
-        if old_match and new_match and old_match.group(1) == new_match.group(1):
-            error(ROOT / spec, f"файл изменён, а версия осталась {new_match.group(1)} (раздел 11.3)")
-
-
 def main():  # noqa: ANN201, C901, D103, PLR0912, PLR0915
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--base", help="git ref, с которым сравниваются спецификации и контракты")
+    parser.add_argument("--base", help="git ref, с которым сравниваются контракты")
     args = parser.parse_args()
 
     contracts, values, figma, elements, manifests, changelogs, presets, referenced = [], {}, {}, {}, {}, {}, {}, set()
@@ -1616,9 +1579,7 @@ def main():  # noqa: ANN201, C901, D103, PLR0912, PLR0915
     check_idea(registry)
     check_changelogs(registry, changelogs)
 
-    check_spec_versions()
     if args.base:
-        check_spec_bumps(args.base)
         check_changelog_entries(args.base)
 
     for line in errors:

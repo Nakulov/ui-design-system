@@ -282,8 +282,8 @@ README сущностей:
 
 Тест: не применим — удаление проверок без нового поведения; проверка — `validate.py` и сравнение набора.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. В `tools/validate.py` удалить `SPECS` с комментарием над ним, `VERSION_RE`, комментарий «Версии спецификаций (раздел 11.3).», функции `check_spec_versions` и `check_spec_bumps`. В `main`:
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. В `tools/validate.py` удалить `SPECS` с комментарием над ним, `VERSION_RE`, комментарий «Версии спецификаций (раздел 11.3).», функции `check_spec_versions` и `check_spec_bumps`. В `main`:
   ```python
       check_changelogs(registry, changelogs)
 
@@ -303,19 +303,19 @@ README сущностей:
   Выход 1, если найдены ошибки. Зависимости: pip install -r tools/requirements.txt.
   """  # noqa: EXE001
   ```
-- [ ] 3. `spec-versions.json`:
+- [x] 3. `spec-versions.json`:
   ```json
   {
     "schemaFormat": "0.34",
     "bundleFormat": "0.15"
   }
   ```
-- [ ] 4. `.github/workflows/check.yml` — комментарий и имя шага:
+- [x] 4. `.github/workflows/check.yml` — комментарий и имя шага:
   ```yaml
         # Журналы изменений в PR сверяются с dev и для PR в long-ветку: запись добавляется один раз на задачу.
         - name: Контракты, значения, журналы изменений
   ```
-- [ ] 5. Из заголовков шести спецификаций убрать строки `**Версия спецификации:**` и `**Версия:**`. Раздел 11.3 `schema-format.md` заменить целиком:
+- [x] 5. Из заголовков шести спецификаций убрать строки `**Версия спецификации:**` и `**Версия:**`. Раздел 11.3 `schema-format.md` заменить целиком:
   ````md
   ### 11.3. Версии форматов
 
@@ -334,9 +334,9 @@ README сущностей:
   4. Версия повышается вручную: забытое повышение проверка не ловит.
   ````
   В разделе 12 `schema-format.md` удалить пункт «версии спецификаций» и слова о повышении версии у `--base`. В `bundle-format.md`: пример `specVersions` — `{ "schemaFormat": "0.34", "bundleFormat": "0.15" }`; правило 3 раздела 4 — «`schemaFormat` плагин только показывает в сводке.». В `documentation-manifest.md`, раздел 3, удалить абзац «Версию формата манифест не указывает…»; в `figma-documentation.md`, раздел 9, — пункт про версии.
-- [ ] 6. `docs/project/architecture/README.md:29`: «проверяет репозиторий; с `--base <ref>` — ещё журналы изменений»
+- [x] 6. `docs/project/architecture/README.md:29`: «проверяет репозиторий; с `--base <ref>` — ещё журналы изменений»
 - [ ] 7. Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»; `ruff format --check` — «files already formatted»; `ruff check` — «All checks passed!»
-- [ ] 8. Коммит «Версии документов не проверяются»
+- [x] 8. Коммит «Версии документов не проверяются»
 
 ### Задача 2: схемы в `schemas/`
 - Перенести: `specifications/{contract,values,changelog,preset}.schema.json` → `schemas/`
