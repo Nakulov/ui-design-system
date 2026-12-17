@@ -921,12 +921,12 @@ README не дублирует машиночитаемые данные кон�
 
 1. **Структура** — по мета-схемам (JSON Schema, draft 2020-12):
 
-   | Мета-схема                              | Файлы                                                                |
-   |-----------------------------------------|----------------------------------------------------------------------|
-   | `specifications/contract.schema.json`   | Контракты: файлы `<Имя>.json` в `contracts/` и внутренние контракты. |
-   | `specifications/values.schema.json`     | Файлы значений `<Имя>.values.json`.                                  |
-   | `specifications/changelog.schema.json`  | Журналы изменений `changelog.json`.                                  |
-   | `specifications/preset.schema.json`     | Описания пресетов `figma/presets/<Имя>.json`.                        |
+   | Мета-схема                      | Файлы                                                                |
+   |---------------------------------|----------------------------------------------------------------------|
+   | `schemas/contract.schema.json`  | Контракты: файлы `<Имя>.json` в `contracts/` и внутренние контракты. |
+   | `schemas/values.schema.json`    | Файлы значений `<Имя>.values.json`.                                  |
+   | `schemas/changelog.schema.json` | Журналы изменений `changelog.json`.                                  |
+   | `schemas/preset.schema.json`    | Описания пресетов `figma/presets/<Имя>.json`.                        |
 
    Мета-схема проверяет допустимые поля и их обязательность, комбинации полей в зависимости от `type` (разделы 3–5, 7),
    типы свойств и элементов массивов (разделы 4.1, 5.1), формат ссылок (раздел 6), формат `releaseVersions` и версий

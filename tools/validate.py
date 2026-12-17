@@ -55,10 +55,10 @@ from contracts import (
 from samples import dumps, generate, render, required_samples
 
 # Мета-схемы структуры файлов (schema-format.md, раздел 12).
-CONTRACT_SCHEMA = Draft202012Validator(json.loads((ROOT / "specifications/contract.schema.json").read_text()))
-VALUES_SCHEMA = Draft202012Validator(json.loads((ROOT / "specifications/values.schema.json").read_text()))
-CHANGELOG_SCHEMA = Draft202012Validator(json.loads((ROOT / "specifications/changelog.schema.json").read_text()))
-PRESET_SCHEMA = Draft202012Validator(json.loads((ROOT / "specifications/preset.schema.json").read_text()))
+CONTRACT_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/contract.schema.json").read_text()))
+VALUES_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/values.schema.json").read_text()))
+CHANGELOG_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/changelog.schema.json").read_text()))
+PRESET_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/preset.schema.json").read_text()))
 
 # Компоненты, которые в Figma рисуются фреймом: без Figma-компонента и figma.json (figma-mapping.md, разделы 3.4, 8.3).
 FRAMES = {"components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"}

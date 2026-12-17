@@ -49,10 +49,10 @@ def json_schemas(registry):  # noqa: ANN001, ANN201
         '  <component name="JsonSchemaMappingsProjectConfiguration">\n'
         "    <state>\n"
         "      <map>\n"
-        + entry("Контракт", "specifications/contract.schema.json", [item(p, "File") for p in contracts])
-        + entry("Файл значений", "specifications/values.schema.json", [item("*.values.json", "Pattern")])
-        + entry("Журнал изменений", "specifications/changelog.schema.json", [item("changelog.json", "Pattern")])
-        + entry("Описание пресета", "specifications/preset.schema.json", [item("figma/presets", "Directory")])
+        + entry("Контракт", "schemas/contract.schema.json", [item(p, "File") for p in contracts])
+        + entry("Файл значений", "schemas/values.schema.json", [item("*.values.json", "Pattern")])
+        + entry("Журнал изменений", "schemas/changelog.schema.json", [item("changelog.json", "Pattern")])
+        + entry("Описание пресета", "schemas/preset.schema.json", [item("figma/presets", "Directory")])
         + "      </map>\n"
         "    </state>\n"
         "  </component>\n"

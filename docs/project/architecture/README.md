@@ -11,7 +11,8 @@ contracts/ + themes/ + figma/ + screens/ + docs/overview.md
 
 | Каталог | Что в нём | От чего зависит |
 |---------|-----------|-----------------|
-| `specifications/` | форматы файлов и отображение в Figma, мета-схемы JSON | — |
+| `specifications/` | форматы файлов и отображение в Figma | — |
+| `schemas/` | JSON-схемы контрактов, значений, журналов и пресетов | — |
 | `contracts/` | сущности по слоям `foundation/`, `core/`, `components/`: контракт, README, образцы | `specifications/` |
 | `themes/` | величины foundation по темам, шрифты и символы | `contracts/foundation/` |
 | `figma/` | описания пресетов, элементы документации, пункты чеклиста | `contracts/` |
