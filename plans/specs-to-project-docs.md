@@ -226,7 +226,7 @@ README сущностей:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: код читает схемы из `schemas/`
-  - [ ] Задача 1: проверки версий документов сняты
+  - [x] Задача 1: проверки версий документов сняты
   - [ ] Задача 2: схемы в `schemas/`
   - [ ] Приёмка
 - PR 2: чеклист готовности проверяется схемой
@@ -335,7 +335,7 @@ README сущностей:
   ````
   В разделе 12 `schema-format.md` удалить пункт «версии спецификаций» и слова о повышении версии у `--base`. В `bundle-format.md`: пример `specVersions` — `{ "schemaFormat": "0.34", "bundleFormat": "0.15" }`; правило 3 раздела 4 — «`schemaFormat` плагин только показывает в сводке.». В `documentation-manifest.md`, раздел 3, удалить абзац «Версию формата манифест не указывает…»; в `figma-documentation.md`, раздел 9, — пункт про версии.
 - [x] 6. `docs/project/architecture/README.md:29`: «проверяет репозиторий; с `--base <ref>` — ещё журналы изменений»
-- [ ] 7. Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»; `ruff format --check` — «files already formatted»; `ruff check` — «All checks passed!»
+- [x] 7. Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»; `ruff format --check` — «files already formatted»; `ruff check` — «All checks passed!»
 - [x] 8. Коммит «Версии документов не проверяются»
 
 ### Задача 2: схемы в `schemas/`
@@ -355,10 +355,10 @@ README сущностей:
   ```
   `tools/idea.py`:
   ```python
-          + entry("Контракт", "schemas/contract.schema.json", [item(p, "File") for p in contracts])
-          + entry("Файл значений", "schemas/values.schema.json", [item("*.values.json", "Pattern")])
-          + entry("Журнал изменений", "schemas/changelog.schema.json", [item("changelog.json", "Pattern")])
-          + entry("Описание пресета", "schemas/preset.schema.json", [item("figma/presets", "Directory")])
+  +entry("Контракт", "schemas/contract.schema.json", [item(p, "File") for p in contracts])
+  +entry("Файл значений", "schemas/values.schema.json", [item("*.values.json", "Pattern")])
+  +entry("Журнал изменений", "schemas/changelog.schema.json", [item("changelog.json", "Pattern")])
+  +entry("Описание пресета", "schemas/preset.schema.json", [item("figma/presets", "Directory")])
   ```
   `tools/contracts.py`, `load_registry` — фильтр каталога не нужен: `is_contract` отсекает `*.schema.json` по двум суффиксам:
   ```python
@@ -489,11 +489,11 @@ README сущностей:
   ```
   `tools/idea.py` — строка после «Описание пресета», в докстринге модуля — «чеклист — файлом»:
   ```python
-          + entry(
-              "Чеклист готовности",
-              "schemas/releaseChecklist.schema.json",
-              [item("figma/releaseChecklist.json", "File")],
-          )
+  +entry(
+      "Чеклист готовности",
+      "schemas/releaseChecklist.schema.json",
+      [item("figma/releaseChecklist.json", "File")],
+  )
   ```
   Затем `python3 tools/sync.py` — в диффе `.idea/jsonSchemas.xml` новая запись.
 - [ ] 4. В `figma/releaseChecklist.json` убрать номера разделов:
