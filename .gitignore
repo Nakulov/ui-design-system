@@ -55,11 +55,7 @@ bower_components
 # node-waf configuration
 .lock-wscript
 
-# Compiled binary addons (https://nodejs.org/api/addons.html)
-build/Release
-
 # Dependency directories
-node_modules/
 jspm_packages/
 
 # Snowpack dependency directory (https://snowpack.dev/)
@@ -170,15 +166,7 @@ vite.config.ts.timestamp-*
 .turbo
 
 # idea
-.idea/*
 !.idea/jsonSchemas.xml
 
-# Python
-__pycache__/
-
-# Сборка: набор данных плагина и плагин Figma
-build/
+# Сборка плагина Figma
 figma-plugin/dist/
-
-# Дампы памяти JVM при нехватке памяти (OutOfMemoryError) — сотни МБ, не для git
-*.hprof
