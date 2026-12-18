@@ -1410,10 +1410,9 @@ MANIFEST_SECTIONS = {
     "layoutBehavior",
     "usage",
     "platformSupport",
-    "history",
 }
 DEMO_SECTIONS = {"variants", "states", "layoutBehavior"}
-COMPONENT_SECTIONS = {"overview", "properties", "variants", "usage", "platformSupport", "history"}
+COMPONENT_SECTIONS = {"overview", "properties", "variants", "usage", "platformSupport"}
 SAMPLE_SECTIONS = {"overview", "variants"}
 
 
@@ -1572,16 +1571,10 @@ def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C90
         for name in duplicates(ids):
             error(path, f"id секции «{name}» повторяется")
         kinds = [s.get("type") for s in data["sections"] if isinstance(s, dict)]
-        if kinds.count("history") != 1 or kinds[-1] != "history":
+        if kinds.count("platformSupport") != 1 or kinds[-1] != "platformSupport":
             error(
                 path,
-                "секция history обязательна, одна и последняя "
-                "(docs/project/figma/manifest.md, «Секции по видам сущностей»)",
-            )
-        if kinds.count("platformSupport") != 1 or kinds[-2:] != ["platformSupport", "history"]:
-            error(
-                path,
-                "секция platformSupport обязательна, одна и стоит перед history "
+                "секция platformSupport обязательна, одна и последняя "
                 "(docs/project/figma/manifest.md, «Секции по видам сущностей»)",
             )
     for path in sorted(p for p in elements if p.parent.name == DEMOS and p not in used):

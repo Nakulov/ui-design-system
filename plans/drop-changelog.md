@@ -116,9 +116,9 @@ PR 4 — README сущностей без журнала:
   - [x] Задача 1: Импорт без переноса переименований
   - [x] Приёмка
 - PR 2: страницы документации строятся без History
-  - [ ] Задача 2: Манифесты без секции history
-  - [ ] Задача 3: Плагин не рисует History
-  - [ ] Приёмка
+  - [x] Задача 2: Манифесты без секции history
+  - [x] Задача 3: Плагин не рисует History
+  - [x] Приёмка
 - PR 3: репозиторий не хранит и не проверяет журнал изменений
   - [ ] Задача 4: Проверка без журнала и --base
   - [ ] Задача 5: Схемы IDE без журнала
@@ -194,7 +194,7 @@ PR 4 — README сущностей без журнала:
 
 Изменение поведения проверки: тест — прогон `validate.py` по репозиторию (тестов Python в проекте нет).
 
-- [ ] 1. «Падающий тест» — данные по новому правилу: в каждом из 11 `docs.json` удалить последнюю секцию и запятую перед ней — было:
+- [x] 1. «Падающий тест» — данные по новому правилу: в каждом из 11 `docs.json` удалить последнюю секцию и запятую перед ней — было:
   ```json
       {
         "id": "platformSupport",
@@ -218,8 +218,8 @@ PR 4 — README сущностей без журнала:
     ]
   ```
   Файлы: `contracts/components/{badge,container,image,pressable,scrollList,text,textField}/docs.json`, `contracts/core/{appearance,component,layout,padding}/docs.json`.
-- [ ] 2. Запустить `python3 tools/validate.py` — падает на старом правиле: 11 строк `docs.json: секция history обязательна, одна и последняя` и `секция platformSupport обязательна, одна и стоит перед history`.
-- [ ] 3. `tools/validate.py`: из `MANIFEST_SECTIONS` (`:1405`–`:1414`) удалить строку `"history",`; `COMPONENT_SECTIONS` (`:1416`):
+- [x] 2. Запустить `python3 tools/validate.py` — падает на старом правиле: 11 строк `docs.json: секция history обязательна, одна и последняя` и `секция platformSupport обязательна, одна и стоит перед history`.
+- [x] 3. `tools/validate.py`: из `MANIFEST_SECTIONS` (`:1405`–`:1414`) удалить строку `"history",`; `COMPONENT_SECTIONS` (`:1416`):
   ```python
   COMPONENT_SECTIONS = {"overview", "properties", "variants", "usage", "platformSupport"}
   ```
@@ -233,7 +233,7 @@ PR 4 — README сущностей без журнала:
                   "(docs/project/figma/manifest.md, «Секции по видам сущностей»)",
               )
   ```
-- [ ] 4. `figma-plugin/src/checklist.ts:13`–`:17`:
+- [x] 4. `figma-plugin/src/checklist.ts:13`–`:17`:
   ```ts
   const REQUIRED: Record<Exclude<ChecklistScope, "foundation">, string[]> = {
     component: ["overview", "properties", "variants", "usage", "platformSupport"],
@@ -241,7 +241,7 @@ PR 4 — README сущностей без журнала:
     core: ["overview", "properties", "usage", "platformSupport"],
   };
   ```
-- [ ] 5. `docs/project/figma/manifest.md`:
+- [x] 5. `docs/project/figma/manifest.md`:
   - пример «Структура» (`:25`–`:26`): строка `{ "id": "platformSupport", "type": "platformSupport", "title": "Platform Support" }` — без запятой в конце, строку `history` удалить;
   - «Источники текстов» (`:74`–`:75`): в строке «Выпуски по платформам» убрать `, [Журнал изменений](../contracts/release.md#журнал-изменений)`; строку «Изменения API» удалить;
   - «Секции по видам сущностей», таблица: `| Overview, Usage, History | да | да | да, без манифеста |` → `| Overview, Usage | да | да | да, без манифеста |`;
@@ -255,10 +255,10 @@ PR 4 — README сущностей без журнала:
        страницы следуют общему шаблону. У foundation-сущностей её нет: сводка по десяткам токенов почти ничего не даёт.
     ```
   - «Именование», пункт 2: убрать `, `history`` из перечня типов.
-- [ ] 6. Запустить `python3 tools/validate.py` — «Ошибок нет».
-- [ ] 7. Проверка правила: вернуть секцию `history` в `contracts/components/badge/docs.json` (Edit), запустить `python3 tools/validate.py` — две ошибки `contracts/components/badge/docs.json`: последняя секция — тип не из `COMPONENT_SECTIONS` (`validate.py:1493`) и «секция platformSupport обязательна, одна и последняя»; убрать секцию обратно (Edit), `git diff --stat contracts/components/badge/docs.json` — как после шага 1.
-- [ ] 8. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `npm --prefix figma-plugin run typecheck` — выход 0.
-- [ ] 9. Коммит — «Манифесты без секции history».
+- [x] 6. Запустить `python3 tools/validate.py` — «Ошибок нет».
+- [x] 7. Проверка правила: вернуть секцию `history` в `contracts/components/badge/docs.json` (Edit), запустить `python3 tools/validate.py` — две ошибки `contracts/components/badge/docs.json`: последняя секция — тип не из `COMPONENT_SECTIONS` (`validate.py:1493`) и «секция platformSupport обязательна, одна и последняя»; убрать секцию обратно (Edit), `git diff --stat contracts/components/badge/docs.json` — как после шага 1.
+- [x] 8. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `npm --prefix figma-plugin run typecheck` — выход 0.
+- [x] 9. Коммит — «Манифесты без секции history».
 
 ### Задача 3: Плагин не рисует History
 - Изменить: `figma-plugin/src/documentation.ts:2`, `:16`, `:145`, `:168`–`:169`, `:283`–`:292`, `:301`, `:316`
@@ -267,7 +267,7 @@ PR 4 — README сущностей без журнала:
 
 Тест: не применим — тестов плагина нет; проверка — `typecheck`, `build`, `validate.py` (элементы документации).
 
-- [ ] 1. `figma-plugin/src/documentation.ts`:
+- [x] 1. `figma-plugin/src/documentation.ts`:
   - `:2` — убрать `ChangelogEntry, ` из импорта:
     ```ts
     import type { Bundle, Contract, Element, Id, ManifestExample, ManifestSection, Source } from "./bundle";
@@ -279,24 +279,24 @@ PR 4 — README сущностей без журнала:
   - `:301` — докстринг: `/** Страница foundation по правилу: Overview, Values, Usage (docs/project/figma/documentation.md, «Страницы foundation»). */`;
   - `:316` — удалить строку `this.history(id, "History"),`.
   Функция `inline` (`:44`) остаётся: её вызывают `:137`, `:138`, `:456`.
-- [ ] 2. Удалить `figma/documentation/elements/historyRow.json` (`git rm`).
-- [ ] 3. `docs/project/figma/documentation.md`:
+- [x] 2. Удалить `figma/documentation/elements/historyRow.json` (`git rm`).
+- [x] 3. `docs/project/figma/documentation.md`:
   - «Страницы foundation», пункт 4 (**History**, `:54`–`:59`) — удалить целиком;
   - «Страницы core» и «Страницы компонентов» — удалить строку `6. **History** — как у foundation ([Страницы foundation](#страницы-foundation)); в манифесте — последней секцией.` (`:106`, `:121`);
   - перечень секций (`:203`–`:204`): строка Platform Support → `| Platform Support | Выпуски по платформам из `releaseVersions`; на страницах компонентов и core, последней. |`; строку History удалить;
   - таблица элементов (`:260`): строку `historyRow` удалить.
-- [ ] 4. Запустить `git grep -n 'history\|History' -- figma-plugin/src docs/project/figma figma tools` — пусто.
-- [ ] 5. Запустить `npm --prefix figma-plugin run typecheck` — выход 0; `npm --prefix figma-plugin run build` — выход 0; `python3 tools/validate.py` — «Ошибок нет».
-- [ ] 6. Коммит — «Плагин не рисует History».
+- [x] 4. Запустить `git grep -n 'history\|History' -- figma-plugin/src docs/project/figma figma tools` — пусто.
+- [x] 5. Запустить `npm --prefix figma-plugin run typecheck` — выход 0; `npm --prefix figma-plugin run build` — выход 0; `python3 tools/validate.py` — «Ошибок нет».
+- [x] 6. Коммит — «Плагин не рисует History».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — выход 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — выход 0
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Что даёт этот PR — проверено: в `build/bundle.json` у `manifests` нет секций `history`
-- [ ] Крайние случаи обработаны: манифест с `history` отвергается (задача 2, шаг 7)
+- [x] Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — выход 0
+- [x] Запустить `npm --prefix figma-plugin run build` — выход 0
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Что даёт этот PR — проверено: в `build/bundle.json` у `manifests` нет секций `history`
+- [x] Крайние случаи обработаны: манифест с `history` отвергается (задача 2, шаг 7)
 
 ## PR 3: репозиторий не хранит и не проверяет журнал изменений
 **Объём:** `tools/validate.py`, `tools/contracts.py`, `tools/idea.py`, `tools/bundle.py`, `.idea/jsonSchemas.xml`, `spec-versions.json`, `.github/workflows/check.yml`, `figma-plugin/src/{bundle,ui,documentation}.ts`, документация (`release.md`, `files.md`, `contracts/README.md`, `bundle.md`, `architecture/README.md`, `docs/project/README.md`, `presets.md`, `documentation.md`); удаляются 20 `changelog.json` и `schemas/changelog.schema.json`; ≈ 18 файлов
