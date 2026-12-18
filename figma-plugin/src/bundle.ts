@@ -21,7 +21,7 @@ export type Contract = {
   [field: string]: unknown;
 };
 
-/** Алиас на вариант другого контракта; режим цели — по schema-format.md, раздел 9.3, правило 2. */
+/** Алиас на вариант другого контракта; режим цели — по docs/project/contracts/values.md, «Алиасы». */
 export type Alias = { alias: Id };
 
 export type ValueMode = { name: string; values: Record<string, unknown> };
@@ -91,7 +91,7 @@ export type ChecklistItem = { number: number; kind: "auto" | "manual"; text: str
 
 export type Checklist = { items: ChecklistItem[] };
 
-/** Запись журнала изменений (schema-format.md, раздел 11.4); from — только у renamed. */
+/** Запись журнала изменений (docs/project/contracts/release.md, «Журнал изменений»); from — только у renamed. */
 export type ChangelogEntry = {
   date: string;
   issue?: number;

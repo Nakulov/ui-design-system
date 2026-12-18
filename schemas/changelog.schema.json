@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Журнал изменений",
-  "description": "Структура файла <Имя>.changelog.json: schema-format.md, раздел 11.4. Порядок дат, пути target и новые записи проверяет tools/validate.py.",
+  "description": "Структура файла <Имя>.changelog.json: docs/project/contracts/release.md, «Журнал изменений». Порядок дат, пути target и новые записи проверяет tools/validate.py.",
   "type": "object",
   "required": ["$ref", "entries"],
   "properties": {

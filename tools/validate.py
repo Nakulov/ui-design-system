@@ -124,7 +124,8 @@ USAGE_FORBIDDEN = [
     (re.compile(r"!\["), "картинка"),
     (re.compile(r"</?[A-Za-z!]"), "HTML"),
 ]
-# Поля контракта, изменение которых не меняет API и не требует записи в журнал (раздел 11.4).
+# Поля контракта, изменение которых не меняет API и не требует записи в журнал
+# (docs/project/contracts/release.md, «Журнал изменений»).
 NOT_API = {"description", "sample", "releaseVersions"}
 DIFF_LINES = 40  # строк диффа на файл в сообщении об устаревшем файле
 
@@ -259,7 +260,7 @@ def check_files(registry, referenced):  # noqa: ANN001, ANN201, C901, D103
         check_usage(readme)
     for theme in sorted(p for p in THEMES.iterdir() if p.is_dir()):
         if not LOWER_CAMEL.fullmatch(theme.name):
-            error(theme, "имя темы не в lowerCamelCase (раздел 9.4)")
+            error(theme, "имя темы не в lowerCamelCase (docs/project/contracts/values.md, «Темы»)")
 
 
 # Образцы (раздел 11.1, правило 8; раздел 11.2).
@@ -655,7 +656,7 @@ def check_idea(registry):  # noqa: ANN001, ANN201
         mismatch(idea.PATH, actual, expected, "сопоставление схем в IDE устарело: python3 tools/sync.py")
 
 
-# Поддержка платформ (раздел 8).
+# Поддержка платформ (docs/project/contracts/release.md, «Поддержка платформ»).
 
 
 def parse_status(value):  # noqa: ANN001, ANN201, D103
@@ -666,7 +667,10 @@ def parse_status(value):  # noqa: ANN001, ANN201, D103
 
 
 def inherit(parent, release_versions):  # noqa: ANN001, ANN201
-    """Действующие статусы вложенного уровня и нарушения ограничений (раздел 8.5)."""
+    """Действующие статусы вложенного уровня и нарушения ограничений.
+
+    Правила — docs/project/contracts/release.md, «Наследование статусов».
+    """
     result, problems = dict(parent), []
     for platform, value in (release_versions or {}).items():
         status, version = parse_status(value)
@@ -692,7 +696,7 @@ def check_release_versions(registry):  # noqa: ANN001, ANN201, C901, D103
     seen = set()
 
     def visit(contract, statuses, via):  # noqa: ANN001, ANN202
-        """Уровни контракта относительно родителя; по ссылкам — до публичного контракта (раздел 8.5)."""
+        """Уровни контракта относительно родителя; по ссылкам — до публичного контракта («Наследование статусов»)."""
         key = (contract.path, tuple(sorted(statuses.items())))
         if key in seen:
             return
@@ -875,7 +879,7 @@ def check_component(registry, contract):  # noqa: ANN001, ANN201, D103
             error(contract.path, "при контексте selectable нужно обязательное свойство selected типа boolean")
 
 
-# Файлы значений и темы (раздел 9).
+# Файлы значений и темы (docs/project/contracts/values.md).
 
 
 def value_type(path, data, registry):  # noqa: ANN001, ANN201
@@ -885,7 +889,7 @@ def value_type(path, data, registry):  # noqa: ANN001, ANN201
 
 
 def values_file(theme_file, target):  # noqa: ANN001, ANN201
-    """Файл значений контракта target для алиаса из theme_file (раздел 9.3, правило 1; раздел 9.4, правило 3)."""
+    """Файл значений контракта target для алиаса из theme_file (docs/project/contracts/values.md, «Алиасы» и «Темы»)."""
     if target.kind == "internal":
         return target.path.with_name(f"{target.name}.values.json")
     candidate = theme_file.parent / f"{target.name}.values.json"
@@ -903,7 +907,8 @@ def check_values(registry, values, path, data):  # noqa: ANN001, ANN201, C901, D
         error(
             path,
             f"файл значений {target.name} располагается в каталоге темы"
-            f"{' рядом с контрактом' if target.kind == 'internal' else ''} (раздел 9.1)",
+            f"{' рядом с контрактом' if target.kind == 'internal' else ''} "
+            "(docs/project/contracts/values.md, «Файл значений»)",
         )
 
     kind = value_type(path, data, registry)
@@ -933,7 +938,7 @@ def check_values(registry, values, path, data):  # noqa: ANN001, ANN201, C901, D
 
 
 def check_resource(path, source, is_icon, at):  # noqa: ANN001, ANN201
-    """Файл ресурса темы существует (раздел 9.4, правило 6); рисунок символа — одноцветный SVG."""
+    """Файл ресурса темы существует (docs/project/contracts/values.md, «Темы»); рисунок символа — одноцветный SVG."""
     file = path.parent / source
     if not file.is_file():
         error(path, f"{at}: нет файла {source}")
@@ -969,7 +974,7 @@ def svg_problems(file):  # noqa: ANN001, ANN201, D103
 
 
 def check_alias(registry, values, path, mode_name, alias, at):  # noqa: ANN001, ANN201, PLR0913, PLR0917
-    """Алиас разрешается, без циклов, с тем же valueType (раздел 9.3)."""
+    """Алиас разрешается, без циклов, с тем же valueType (docs/project/contracts/values.md, «Алиасы»)."""
     origin, kind, seen = path, value_type(path, values[path], registry), set()
     while True:
         target = registry.by_id.get(ref_id(path, alias["$ref"]))
@@ -1002,7 +1007,7 @@ def check_themes(registry, values):  # noqa: ANN001, ANN201, D103
     for contract in registry:
         if contract.kind == "public" and contract.layer == "foundation":  # noqa: SIM102
             if default / f"{contract.name}.values.json" not in values:
-                error(contract.path, "нет файла значений в теме default (раздел 9.4, правило 2)")
+                error(contract.path, "нет файла значений в теме default (docs/project/contracts/values.md, «Темы»)")
     for path, data in values.items():
         if path.parent.parent != THEMES or path.parent == default:
             continue
@@ -1010,7 +1015,7 @@ def check_themes(registry, values):  # noqa: ANN001, ANN201, D103
         names = {mode["name"] for mode in data["modes"]}
         missing = [mode["name"] for mode in base["modes"] if mode["name"] not in names] if base else []
         if missing:
-            error(path, f"нет режимов темы default: {', '.join(missing)} (раздел 9.4, правило 5)")
+            error(path, f"нет режимов темы default: {', '.join(missing)} (docs/project/contracts/values.md, «Темы»)")
 
 
 def check_figma_foundation(registry, values, figma):  # noqa: ANN001, ANN201, C901, PLR0912
@@ -1483,7 +1488,7 @@ def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C90
         error(path, "демонстрация не используется ни одним манифестом")
 
 
-# Журнал изменений (раздел 11.4).
+# Журнал изменений (docs/project/contracts/release.md, «Журнал изменений»).
 
 
 def changelog_targets(registry, public):  # noqa: ANN001, ANN201
@@ -1531,7 +1536,7 @@ def check_changelogs(registry, changelogs):  # noqa: ANN001, ANN201, C901, D103
         name = pascal(entity.name)
         path = entity / "changelog.json"
         if not path.is_file():
-            error(entity, f"нет журнала изменений {path.name} (раздел 11.4)")
+            error(entity, f"нет журнала изменений {path.name} (docs/project/contracts/release.md, «Журнал изменений»)")
             continue
         data = changelogs.get(path)
         if data is None:
@@ -1560,7 +1565,7 @@ def check_changelogs(registry, changelogs):  # noqa: ANN001, ANN201, C901, D103
 
 
 def api(node):  # noqa: ANN001, ANN201
-    """Контракт без полей, не влияющих на API (раздел 11.4)."""
+    """Контракт без полей, не влияющих на API (docs/project/contracts/release.md, «Журнал изменений»)."""
     if isinstance(node, dict):
         return {key: api(value) for key, value in node.items() if key not in NOT_API}
     if isinstance(node, list):
@@ -1603,7 +1608,11 @@ def check_changelog_entries(base):  # noqa: ANN001, ANN201
             continue
         old_entries = (old(path.relative_to(ROOT).as_posix()) or {}).get("entries", [])
         if not any(isinstance(e, dict) and "issue" in e for e in entries if e not in old_entries):
-            error(path, "контракты каталога изменили API, а новой записи с issue в журнале нет (раздел 11.4)")
+            error(
+                path,
+                "контракты каталога изменили API, а новой записи с issue в журнале нет "
+                "(docs/project/contracts/release.md, «Журнал изменений»)",
+            )
 
 
 def main():  # noqa: ANN201, C901, D103, PLR0912, PLR0915

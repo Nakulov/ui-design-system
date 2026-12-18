@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Файл значений",
-  "description": "Структура файла <Имя>.values.json: schema-format.md, разделы 9.1–9.3. Соответствие ключей и величин контракту проверяет tools/validate.py.",
+  "description": "Структура файла <Имя>.values.json: docs/project/contracts/values.md. Соответствие ключей и величин контракту проверяет tools/validate.py.",
   "type": "object",
   "required": ["$ref", "valueType", "modes"],
   "properties": {
@@ -45,7 +45,7 @@
       "additionalProperties": false
     },
     "value": {
-      "description": "Величина (docs/project/contracts/format.md, «Запись значений») или алиас (specifications/schema-format.md, раздел 9.3).",
+      "description": "Величина (docs/project/contracts/format.md, «Запись значений») или алиас (docs/project/contracts/values.md, «Алиасы»).",
       "not": { "type": "null" },
       "if": { "type": "object", "required": ["$ref"] },
       "then": { "$ref": "#/$defs/alias" }

@@ -53,7 +53,7 @@ function figmaValue(raw: Raw, kind: Kind, variables: Map<Id, Variable>): Variabl
   return kind === "COLOR" ? rgba(raw as string) : raw;
 }
 
-/** Величина варианта в режиме коллекции: режим с тем же именем, иначе первый (schema-format.md, раздел 9.3). */
+/** Величина варианта в режиме коллекции: режим с тем же именем, иначе первый (docs/project/contracts/values.md, «Алиасы»). */
 function modeValues(values: Values, variant: string, modes: string[]): Record<string, unknown> {
   return Object.fromEntries(modes.map((mode) => {
     const source = values.modes.find((m) => m.name === mode) ?? values.modes[0];

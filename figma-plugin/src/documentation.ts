@@ -20,7 +20,7 @@ type Span = { text: { value: string; typography?: string; color?: string; decora
 type Model = Record<string, unknown>;
 type Release = Record<string, { status: string; version?: string }>;
 
-/** Итоговые статусы уровня: свои поверх родительских; версия — своя или ближайшего предка (schema-format.md, раздел 8.5). */
+/** Итоговые статусы уровня: свои поверх родительских; версия — своя или ближайшего предка (docs/project/contracts/release.md, «Наследование статусов»). */
 function inherit(parent: Release, own: unknown): Release {
   const result = { ...parent };
   for (const [key, value] of Object.entries((own ?? {}) as Record<string, unknown>)) {
@@ -268,7 +268,7 @@ export class DocumentationBuilder {
   }
 
   /** Уровни контракта с путями в формате `target` журнала: свойства, варианты `oneOf` и значения по ссылкам внутри
-   *  каталога (schema-format.md, раздел 11.4, правило 2); статусы — итоговые, `parent` — итоговые статусы родителя. */
+   *  каталога (docs/project/contracts/release.md, «Журнал изменений»); статусы — итоговые, `parent` — итоговые статусы родителя. */
   private levels(directory: string, contract: Contract, prefix: string, release: Release, seen: Set<Contract>): { path: string; release: Release; parent: Release }[] {
     if (seen.has(contract)) return [];
     seen = new Set([...seen, contract]);
