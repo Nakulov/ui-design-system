@@ -309,22 +309,6 @@ def check_usage(readme):  # noqa: ANN001, ANN201
         )
 
 
-def check_overview():  # noqa: ANN201
-    """Описание системы `docs/overview.md`: разделы `##` и подмножество Markdown.
-
-    Правила — docs/project/figma/documentation.md, «Описание системы и порядок страниц».
-    """
-    path = ROOT / "docs" / "overview.md"
-    if not path.is_file():
-        error(ROOT / "docs", "нет overview.md: описание системы для документации Figma")
-        return
-    text = path.read_text()
-    if not text.startswith("## "):
-        error(path, "файл начинается с раздела «## …»")
-    for match in re.finditer(r"^## [^\n]+\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL):
-        check_subset(path, match.group(1), text[: match.start(1)].count("\n") + 1, "описании системы")
-
-
 def check_checklist() -> None:
     """Чеклист готовности: структура по схеме, каноническая раскладка, номера пунктов по возрастанию без повторов."""
     if not CHECKLIST.is_file():
@@ -1788,7 +1772,6 @@ def main():  # noqa: ANN201, C901, D103, PLR0912, PLR0915
     check_elements(registry, elements)
     check_previews(registry, values, elements)
     check_manifests(registry, manifests, elements)
-    check_overview()
     check_checklist()
     check_samples(registry)
     check_screens(registry)

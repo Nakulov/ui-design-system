@@ -136,7 +136,6 @@ def collect_texts(registry):  # noqa: ANN001, ANN201, D103
         owner = registry.by_entity.get(readme.parent)
         if owner is not None:
             result[owner.id] = sections(readme)
-    result["docs/overview"] = sections(ROOT / "docs" / "overview.md")
     return result
 
 

@@ -110,7 +110,7 @@ export class PresetsBuilder {
       page.name = "Presets";
       mark(page, ROLE, "role");
     }
-    // Сразу после Components (docs/project/figma/documentation.md, «Описание системы и порядок страниц»); полный порядок ставит сборка документации.
+    // Сразу после Components (docs/project/figma/documentation.md, «Порядок страниц и размещение областей»); полный порядок ставит сборка документации.
     const components = figma.root.children.find((p) => ref(p, "role") === "components");
     if (components) figma.root.insertChild(figma.root.children.indexOf(components) + 1, page);
     await figma.setCurrentPageAsync(page);

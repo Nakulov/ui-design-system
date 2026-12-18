@@ -1,4 +1,4 @@
-// Страницы документации: описание системы, страницы foundation, core и компонентов, Release Checklist (docs/project/figma/documentation.md).
+// Страницы документации: страницы foundation, core и компонентов, Release Checklist (docs/project/figma/documentation.md).
 import type { Bundle, ChangelogEntry, Contract, Element, Id, ManifestExample, ManifestSection, Source } from "./bundle";
 import { type Auto, AUTO_KEY, AutoChecks, type Check, type Checks, CHECKS_KEY, oldest, readJson, scope, stale } from "./checklist";
 import { isMain, mark, ref } from "./ids";
@@ -10,7 +10,6 @@ import { fill } from "./samples";
 const ELEMENTS = "figma/documentation/elements/";
 /** Превью величин foundation лежит в сущности: `foundation/spacing/preview` (docs/project/architecture/bundle.md, «Элементы оформления документации»). */
 const PREVIEW = "preview";
-const OVERVIEW = "docs/overview";
 const USAGE = "Рекомендации по использованию";
 const GAP = 120;
 const PLATFORMS: [string, string][] = [["android", "Android"], ["ios", "iOS"], ["figma", "Figma"]];
@@ -96,8 +95,6 @@ export class DocumentationBuilder {
       .sort(([, a], [, b]) => a.name.localeCompare(b.name));
     const core = manifested("core/");
     const components = manifested("components/");
-    const overview = await this.page((p) => ref(p, "role") === "overview", "Overview", (p) => mark(p, "overview", "role"));
-    await this.draw(overview, "overview", this.overview(foundation.map(([id]) => id), core.map(([id]) => id), components.map(([id]) => id)));
     const pages = async (entities: [Id, Contract][], build: (id: Id) => Model) => {
       const result: PageNode[] = [];
       for (const [id, contract] of entities) {
@@ -113,8 +110,7 @@ export class DocumentationBuilder {
     const foundationPages = await pages(foundation, (id) => this.entity(id));
     const corePages = await pages(core, (id) => this.manifest(id));
     const componentPages = await pages(components, (id) => this.manifest(id));
-    this.order(overview, foundationPages, corePages, componentPages);
-    await figma.setCurrentPageAsync(overview);
+    this.order(foundationPages, corePages, componentPages);
     return this.report;
   }
 
@@ -144,21 +140,6 @@ export class DocumentationBuilder {
 
   private section(title: string, content: Model[]): Model {
     return this.element(`${ELEMENTS}section`, { title, content });
-  }
-
-  /** Описание системы: разделы `docs/overview.md` и оглавления foundation, core и компонентов. */
-  private overview(foundation: Id[], core: Id[], components: Id[]): Model {
-    const sections = Object.entries(this.bundle.texts[OVERVIEW] ?? {}).map(([title, text]) => this.section(title, this.markdown(text)));
-    const contents = (ids: Id[]) => ids.map((id) => this.element(`${ELEMENTS}listItem`, {
-      marker: "•", text: [{ text: { value: this.bundle.contracts[id].name, typography: "code" } }, { text: { value: ` — ${this.bundle.contracts[id].description}` } }],
-    }));
-    return this.element(`${ELEMENTS}page`, {
-      sections: [
-        this.element(`${ELEMENTS}heading`, { text: "UI Design System" }), ...sections,
-        this.section("Foundation", contents(foundation)), ...(core.length ? [this.section("Core", contents(core))] : []),
-        ...(components.length ? [this.section("Components", contents(components))] : []),
-      ],
-    });
   }
 
   /** Страница core или компонента по манифесту: Overview, Properties, примеры, Usage, Platform Support, History (docs/project/figma/documentation.md, «Страницы core», «Страницы компонентов»). */
@@ -420,7 +401,7 @@ export class DocumentationBuilder {
   /**
    * Generated Documentation — в начале координат или слева от других узлов страницы (на `Icon` — от компонентов
    * символов), Release Checklist — слева от неё, Presets — под ней; прежние фреймы Custom Documentation не учитываются
-   * (docs/project/figma/documentation.md, «Описание системы и порядок страниц»).
+   * (docs/project/figma/documentation.md, «Порядок страниц и размещение областей»).
    */
   private place(page: PageNode) {
     const own = ["generated", "checklist", "presets", "custom"];
@@ -494,8 +475,8 @@ export class DocumentationBuilder {
     this.place(page);
   }
 
-  /** Порядок страниц: Overview, Foundation, Core, Components, затем библиотека (docs/project/figma/documentation.md, «Описание системы и порядок страниц»). */
-  private order(overview: PageNode, foundation: PageNode[], core: PageNode[], components: PageNode[]) {
+  /** Порядок страниц: Foundation, Core, Components, затем библиотека (docs/project/figma/documentation.md, «Порядок страниц и размещение областей»). */
+  private order(foundation: PageNode[], core: PageNode[], components: PageNode[]) {
     const separator = (role: string, name: string) => {
       let page = figma.root.children.find((p) => ref(p, "role") === role);
       if (!page) {
@@ -506,7 +487,7 @@ export class DocumentationBuilder {
       return page;
     };
     const library = ["components", "presets", "samples", "screens"].map((role) => figma.root.children.find((p) => ref(p, "role") === role)).filter((p): p is PageNode => !!p);
-    const ordered = [overview, separator("separator:foundation", "——— Foundation ———"), ...foundation,
+    const ordered = [separator("separator:foundation", "——— Foundation ———"), ...foundation,
       ...(core.length ? [separator("separator:core", "——— Core ———"), ...core] : []),
       ...(components.length ? [separator("separator:components", "——— Components ———"), ...components] : []),
       separator("separator:library", "——— Library ———"), ...library];

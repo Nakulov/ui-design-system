@@ -3,7 +3,7 @@
 Контракты описывают дизайн-систему один раз. `tools/` проверяет их и собирает в набор, плагин строит по набору библиотеку в Figma.
 
 ```
-contracts/ + themes/ + figma/ + screens/ + docs/overview.md
+contracts/ + themes/ + figma/ + screens/
   → tools/bundle.py → build/bundle.json → figma-plugin/ → Figma
 ```
 
@@ -19,7 +19,6 @@ contracts/ + themes/ + figma/ + screens/ + docs/overview.md
 | `assets/images/` | картинки для образцов | — |
 | `tools/` | проверка, генерация образцов и пресетов, сборка набора | `schemas/` и все данные выше |
 | `figma-plugin/` | плагин Figma — [figma-plugin.md](figma-plugin.md) | только набор `build/bundle.json` |
-| `docs/overview.md` | текст страницы Overview в Figma | — |
 | `docs/project/` | правила проекта | — |
 
 ## Скрипты
