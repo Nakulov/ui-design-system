@@ -24,7 +24,6 @@
 | `definitions/BadgeText.json`    | Текст в одну строку: значение, роль типографики, цвет.           |
 | `figma.json`                    | Figma-компонент: образцы вариантов `content`.                    |
 | `docs.json`                     | Манифест документации Figma: секции страницы и примеры.          |
-| `changelog.json`                | Журнал изменений API.                                            |
 | `samples/`                      | Образцы: `min.json`, `max.json`, `count`, `dot`, `icon`.         |
 
 Картинка — `ImageSource` компонента `Image` (`components/image`).

@@ -38,7 +38,6 @@
 | `definitions/Autocorrect.json`           | Автоисправление.                                            |
 | `figma.json`                             | Отображение в Figma: variant `filled` и переопределения.    |
 | `docs.json`                              | Манифест документации Figma: секции страницы и примеры.     |
-| `changelog.json`                         | Журнал изменений API.                                       |
 | `samples/`                               | Образцы: `min.json`, `max.json` и сценарии.                 |
 
 ## Варианты

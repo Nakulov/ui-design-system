@@ -17,7 +17,6 @@
 | `TypographyRole.json`                  | Публичный контракт: роли текста.                |
 | `definitions/TypographyRoleScale.json` | Вспомогательное перечисление: именованные роли. |
 | `definitions/TypographyStyle.json`     | Вспомогательный объект: параметры стиля текста. |
-| `changelog.json`                       | Журнал изменений API.                           |
 | `preview.json`                         | Превью величины на странице документации Figma. |
 
 Параметры ролей задаются в темах: по умолчанию — `themes/default/TypographyRole.values.json`. Файлы шрифтов темы

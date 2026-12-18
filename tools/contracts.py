@@ -27,7 +27,7 @@ DEFINITIONS = "definitions"  # вспомогательные определен
 PREVIEW = "preview.json"  # превью величин foundation (docs/project/figma/documentation.md, «Библиотека оформления»)
 DEMOS = "demos"  # демонстрации core: demos/<имя>.json (docs/project/figma/documentation.md, «Библиотека оформления»)
 # служебные файлы сущности (docs/project/contracts/files.md, «Структура каталогов»)
-SERVICE_FILES = {"README.md", "figma.json", "docs.json", "changelog.json", PREVIEW}
+SERVICE_FILES = {"README.md", "figma.json", "docs.json", PREVIEW}
 SERVICE_DIRS = {DEFINITIONS, "samples", DEMOS}
 COMPONENT = "core/component/Component"
 APPEARANCE = "core/appearance/Appearance"

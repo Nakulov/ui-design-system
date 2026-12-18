@@ -1,7 +1,7 @@
 // Набор данных плагина: типы и проверка совместимости (docs/project/architecture/bundle.md).
 
 /** Версия bundleFormat, которую поддерживает плагин (bundle.md, «Совместимость»). */
-export const SUPPORTED_FORMAT = "0.15";
+export const SUPPORTED_FORMAT = "0.16";
 
 /** Адрес набора на GitHub Pages по умолчанию (bundle.md, «Доставка»). */
 export const DEFAULT_URL = "https://nakulov.github.io/ui-design-system/bundle.json";
@@ -60,8 +60,6 @@ export type Bundle = {
   documentation: Record<Id, Element>;
   /** Манифесты документации по идентификатору контракта (bundle.md, «Манифесты документации»). */
   manifests: Record<Id, Manifest>;
-  /** Журналы изменений по идентификатору публичного контракта (bundle.md, «Журналы изменений»). */
-  changelogs: Record<Id, Changelog>;
   /** Пункты чеклиста готовности к релизу в Figma (bundle.md, «Чеклист готовности»). */
   checklist: Checklist;
 };
@@ -92,18 +90,6 @@ export type ChecklistItem = { number: number; kind: "auto" | "manual"; text: str
 
 export type Checklist = { items: ChecklistItem[] };
 
-/** Запись журнала изменений (docs/project/contracts/release.md, «Журнал изменений»); from — только у renamed. */
-export type ChangelogEntry = {
-  date: string;
-  issue?: number;
-  kind: "added" | "changed" | "removed" | "renamed";
-  target?: string;
-  from?: string;
-  description: string;
-};
-
-export type Changelog = { entries: ChangelogEntry[] };
-
 /** Пример секции: демонстрация core или образец компонента по идентификатору и подпись (docs/project/figma/manifest.md, «Примеры»). */
 export type ManifestExample = { id: string; demo?: Id; sample?: Id; caption?: string };
 
@@ -123,7 +109,7 @@ export type Summary = {
   counts: Record<(typeof SECTIONS)[number], number>;
 };
 
-const SECTIONS = ["contracts", "values", "figma", "samples", "screens", "presets", "icons", "texts", "documentation", "manifests", "changelogs", "checklist"] as const;
+const SECTIONS = ["contracts", "values", "figma", "samples", "screens", "presets", "icons", "texts", "documentation", "manifests", "checklist"] as const;
 
 /** Сравнение сборки в файле с открытым набором (docs/project/figma/update.md, «Метка сборки»). */
 export function compare(built: Source, bundle: Source): string {

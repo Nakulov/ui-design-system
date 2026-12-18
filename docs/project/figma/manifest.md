@@ -22,8 +22,7 @@ Documentation Manifest — декларативный, версионируем�
       ]
     },
     { "id": "usage", "type": "usage", "title": "Usage" },
-    { "id": "platformSupport", "type": "platformSupport", "title": "Platform Support" },
-    { "id": "history", "type": "history", "title": "History" }
+    { "id": "platformSupport", "type": "platformSupport", "title": "Platform Support" }
   ]
 }
 ```
@@ -71,8 +70,7 @@ Documentation Manifest — декларативный, версионируем�
 | Краткое описание сущности | `description` публичного контракта | Overview |
 | Рекомендации по использованию | Раздел README «Рекомендации по использованию» ([README сущности](../contracts/files.md#readme-сущности)) | Usage |
 | Величины вариантов | Файл значений `<Имя>.values.json` темы `default` ([Темы](../contracts/values.md#темы)) | Values |
-| Выпуски по платформам | `releaseVersions` всех уровней контрактов каталога ([Поддержка платформ](../contracts/release.md#поддержка-платформ), [Журнал изменений](../contracts/release.md#журнал-изменений)) | Platform Support |
-| Изменения API | Журнал `changelog.json` сущности ([Журнал изменений](../contracts/release.md#журнал-изменений)) | History |
+| Выпуски по платформам | `releaseVersions` всех уровней контрактов каталога ([Поддержка платформ](../contracts/release.md#поддержка-платформ)) | Platform Support |
 
 1. Плагин читает эти тексты при построении документации; манифест не содержит их копий. Данные `releaseVersions` читаются из контракта, а не дублируются в манифесте.
 2. Раздел README находится по заголовку, зафиксированному в [README сущности](../contracts/files.md#readme-сущности). Отсутствующий или пустой раздел не выводится.
@@ -96,7 +94,7 @@ Documentation Manifest — декларативный, версионируем�
 
 | Секции | Компоненты | Core | Foundation-сущности |
 |---|---|---|---|
-| Overview, Usage, History | да | да | да, без манифеста |
+| Overview, Usage | да | да | да, без манифеста |
 | Values | — | — | да, без манифеста |
 | Properties, Variants, Platform Support | да | да | — |
 | States, Layout Behavior | позже | да | — |
@@ -105,12 +103,12 @@ Documentation Manifest — декларативный, версионируем�
 1. **Values** строится целиком из файла значений: для каждого варианта — имя, величины по режимам и превью из шаблона `preview.json` сущности ([Страницы foundation](documentation.md#страницы-foundation), [Библиотека оформления](documentation.md#библиотека-оформления)).
 2. **Overview** содержит основной пример только у компонентов; у core и foundation-сущностей пример отсутствует.
 3. **Usage** у foundation-сущностей содержит только текст из README.
-4. **Поля секций.** У каждой секции, кроме `overview`, есть `title`. `properties`, `usage`, `platformSupport` и
-   `history` не содержат примеров: их содержание берётся из контракта, README и журнала изменений ([Источники текстов](#источники-текстов)). Других полей, кроме перечисленных ниже, секции не имеют.
+4. **Поля секций.** У каждой секции, кроме `overview`, есть `title`. `properties`, `usage` и `platformSupport`
+   не содержат примеров: их содержание берётся из контракта и README ([Источники текстов](#источники-текстов)). Других полей, кроме перечисленных ниже, секции не имеют.
 5. **Секции core:** `overview` без примеров; `variants`, `states` и `layoutBehavior` с непустым списком `examples` из
    демонстраций ([Демонстрации](#демонстрации)).
 6. **Секции компонентов:** `overview` ровно с одним примером — основным; `variants` с непустым списком `examples`;
-   `properties`, `usage`, `platformSupport` и `history`. Примеры компонентов — образцы из `samples/` ([Примеры компонентов](#примеры-компонентов)).
+   `properties`, `usage` и `platformSupport`. Примеры компонентов — образцы из `samples/` ([Примеры компонентов](#примеры-компонентов)).
    Anatomy, States и сравнение тем у компонентов появятся позже.
 7. **Properties** у core: у объекта — строки полей, у `oneOf` — строки вариантов; имя, тип, описание и платформы,
    выпущенные по итоговому статусу `releaseVersions` ([Страницы core](documentation.md#страницы-core)).
@@ -118,20 +116,17 @@ Documentation Manifest — декларативный, версионируем�
    модель списком полей `Component`, у `appearance` — с контекстами из `appearanceContext` компонента:
    «Базовая модель: id, layout, padding, appearance (plain, control), indicators, events». Поля базовой модели
    отдельными строками не выводятся: они одинаковы у всех компонентов и описаны на странице `Component`.
-9. **History** — все записи журнала `changelog.json` сущности от новых к старым: дата, вид, цель и описание
-   ([Страницы foundation](documentation.md#страницы-foundation)). У компонентов и core секция обязательна, одна и последняя: страницы
-   следуют общему шаблону. У foundation-сущностей она стоит последней по правилу.
-10. **Platform Support** — выпуски сущности по платформам из итоговых статусов `releaseVersions` контрактов каталога:
-    по каждой платформе — статус и версия контракта, ниже — уровни, с которых начинается более поздняя версия
-    ([Страницы core](documentation.md#страницы-core)). У компонентов и core секция обязательна, одна и стоит непосредственно перед
-    `history`. У foundation-сущностей её нет: сводка по десяткам токенов почти ничего не даёт.
+9. **Platform Support** — выпуски сущности по платформам из итоговых статусов `releaseVersions` контрактов каталога:
+   по каждой платформе — статус и версия контракта, ниже — уровни, с которых начинается более поздняя версия
+   ([Страницы core](documentation.md#страницы-core)). У компонентов и core секция обязательна, одна и последняя:
+   страницы следуют общему шаблону. У foundation-сущностей её нет: сводка по десяткам токенов почти ничего не даёт.
 
 ### Именование
 
 Имена в манифесте следуют [именованию контрактов](../contracts/format.md#именование):
 
 1. `id` секций и примеров и идентификаторы композиций (`layout`) записываются в `lowerCamelCase`, например `main`, `comparisonGrid`.
-2. Значения `type` — имена типов секций в `lowerCamelCase`: `overview`, `anatomy`, `properties`, `variants`, `states`, `edgeCases`, `layoutBehavior`, `usage`, `platformSupport`, `values`, `history`.
+2. Значения `type` — имена типов секций в `lowerCamelCase`: `overview`, `anatomy`, `properties`, `variants`, `states`, `edgeCases`, `layoutBehavior`, `usage`, `platformSupport`, `values`.
 3. Имена контрактов в `$ref` указываются без префиксов. Префикс, если он нужен платформе, добавляет её генератор.
 4. `id` секций не повторяются в пределах манифеста, `id` примеров — в пределах секции. Это проверяет валидатор.
 

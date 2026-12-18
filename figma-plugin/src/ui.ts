@@ -14,7 +14,6 @@ const COUNTS: Record<keyof Summary["counts"], string> = {
   texts: "README",
   documentation: "Элементы документации",
   manifests: "Манифесты документации",
-  changelogs: "Журналы изменений",
   checklist: "Пункты чеклиста",
 };
 

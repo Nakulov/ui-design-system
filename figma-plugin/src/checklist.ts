@@ -11,9 +11,9 @@ const FRAMES = ["components/container/Container", "components/pressable/Pressabl
 
 /** Обязательные секции манифеста (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
 const REQUIRED: Record<Exclude<ChecklistScope, "foundation">, string[]> = {
-  component: ["overview", "properties", "variants", "usage", "platformSupport", "history"],
-  container: ["overview", "properties", "variants", "usage", "platformSupport", "history"],
-  core: ["overview", "properties", "usage", "platformSupport", "history"],
+  component: ["overview", "properties", "variants", "usage", "platformSupport"],
+  container: ["overview", "properties", "variants", "usage", "platformSupport"],
+  core: ["overview", "properties", "usage", "platformSupport"],
 };
 
 /** Поля, которые в Figma-компоненте должны быть привязаны к переменным, если величина не нулевая. */

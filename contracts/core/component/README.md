@@ -16,7 +16,6 @@
 | `definitions/ComponentIndicator.json`       | Индикатор: угол, содержимое, зазор выреза.                       |
 | `definitions/ComponentIndicatorAnchor.json` | Угол носителя: `topStart`, `topEnd`, `bottomStart`, `bottomEnd`. |
 | `docs.json`                                 | Манифест документации Figma: секции страницы и примеры.          |
-| `changelog.json`                            | Журнал изменений API.                                            |
 | `demos/`                                    | Демонстрации для страницы документации Figma.                    |
 
 ## Варианты

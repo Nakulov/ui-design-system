@@ -1,5 +1,5 @@
 // Страницы документации: страницы foundation, core и компонентов, Release Checklist (docs/project/figma/documentation.md).
-import type { Bundle, ChangelogEntry, Contract, Element, Id, ManifestExample, ManifestSection, Source } from "./bundle";
+import type { Bundle, Contract, Element, Id, ManifestExample, ManifestSection, Source } from "./bundle";
 import { type Auto, AUTO_KEY, AutoChecks, type Check, type Checks, CHECKS_KEY, oldest, readJson, scope, stale } from "./checklist";
 import { isMain, mark, ref } from "./ids";
 import { readImports } from "./imports";
@@ -13,7 +13,6 @@ const PREVIEW = "preview";
 const USAGE = "Рекомендации по использованию";
 const GAP = 120;
 const PLATFORMS: [string, string][] = [["android", "Android"], ["ios", "iOS"], ["figma", "Figma"]];
-const KINDS: Record<ChangelogEntry["kind"], string> = { added: "Добавлено", changed: "Изменено", removed: "Удалено", renamed: "Переименовано" };
 
 type Span = { text: { value: string; typography?: string; color?: string; decoration?: string } };
 type Model = Record<string, unknown>;
@@ -142,7 +141,7 @@ export class DocumentationBuilder {
     return this.element(`${ELEMENTS}section`, { title, content });
   }
 
-  /** Страница core или компонента по манифесту: Overview, Properties, примеры, Usage, Platform Support, History (docs/project/figma/documentation.md, «Страницы core», «Страницы компонентов»). */
+  /** Страница core или компонента по манифесту: Overview, Properties, примеры, Usage, Platform Support (docs/project/figma/documentation.md, «Страницы core», «Страницы компонентов»). */
   private manifest(id: Id): Model {
     const contract = this.bundle.contracts[id];
     return this.element(`${ELEMENTS}page`, {
@@ -165,8 +164,6 @@ export class DocumentationBuilder {
       }
       case "platformSupport":
         return [this.platformSupport(id, contract, title)];
-      case "history":
-        return [this.history(id, title)];
       default:
         return [this.section(title, [this.grid(section.examples ?? [])])];
     }
@@ -248,8 +245,8 @@ export class DocumentationBuilder {
     return this.element(`${ELEMENTS}releaseRow`, { platform, version, targets });
   }
 
-  /** Уровни контракта с путями в формате `target` журнала: свойства, варианты `oneOf` и значения по ссылкам внутри
-   *  каталога (docs/project/contracts/release.md, «Журнал изменений»); статусы — итоговые, `parent` — итоговые статусы родителя. */
+  /** Уровни контракта с путями через точку: свойства, варианты `oneOf` и значения по ссылкам внутри каталога
+   *  (docs/project/figma/documentation.md, «Страницы core»); статусы — итоговые, `parent` — итоговые статусы родителя. */
   private levels(directory: string, contract: Contract, prefix: string, release: Release, seen: Set<Contract>): { path: string; release: Release; parent: Release }[] {
     if (seen.has(contract)) return [];
     seen = new Set([...seen, contract]);
@@ -280,17 +277,6 @@ export class DocumentationBuilder {
     return result;
   }
 
-  /** История изменений: строки журнала `changelog.json` от новых к старым (docs/project/figma/documentation.md, «Страницы foundation»). */
-  private history(id: Id, title: string): Model {
-    const rows = (this.bundle.changelogs[id]?.entries ?? []).map((entry) => this.element(`${ELEMENTS}historyRow`, {
-      date: entry.issue ? `${entry.date} · #${entry.issue}` : entry.date,
-      kind: KINDS[entry.kind],
-      target: entry.kind === "renamed" ? `${entry.from} → ${entry.target}` : entry.target ?? "—",
-      description: inline(entry.description),
-    }));
-    return this.section(title, [this.element(`${ELEMENTS}table`, { rows })]);
-  }
-
   /** Выпущенные платформы с версией через « · »; если нигде не выпущено — «не выпущено». */
   private platforms(release: Release): string {
     const released = PLATFORMS.filter(([key]) => release[key]?.status === "released")
@@ -298,7 +284,7 @@ export class DocumentationBuilder {
     return released.length ? released.join(" · ") : "не выпущено";
   }
 
-  /** Страница foundation по правилу: Overview, Values, Usage, History (docs/project/figma/documentation.md, «Страницы foundation»). */
+  /** Страница foundation по правилу: Overview, Values, Usage (docs/project/figma/documentation.md, «Страницы foundation»). */
   private entity(id: Id): Model {
     const contract = this.bundle.contracts[id];
     const values = this.bundle.values[id];
@@ -313,7 +299,6 @@ export class DocumentationBuilder {
         this.element(`${ELEMENTS}description`, { text: contract.description }),
         this.section("Values", [this.element(`${ELEMENTS}table`, { rows })]),
         ...(usage.length ? [this.section("Usage", usage)] : []),
-        this.history(id, "History"),
       ],
     });
   }

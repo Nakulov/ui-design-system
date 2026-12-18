@@ -85,15 +85,6 @@ def collect_figma():  # noqa: ANN201
     return result
 
 
-def collect_changelogs():  # noqa: ANN201
-    """Журналы изменений по идентификатору публичного контракта, без $ref (bundle.md, «Журналы изменений»)."""
-    result = {}
-    for file in sorted(CONTRACTS.glob("*/*/changelog.json")):
-        data = json.loads(file.read_text())
-        result[ref_id(file, data["$ref"])] = {k: v for k, v in data.items() if k != "$ref"}
-    return result
-
-
 def collect_samples(registry):  # noqa: ANN001, ANN201, D103
     result = {}
     for file in sorted(CONTRACTS.glob("*/*/samples/*.json")):
@@ -274,7 +265,6 @@ def main():  # noqa: ANN201, D103
         "texts": collect_texts(registry),
         "documentation": collect_documentation(),
         "manifests": collect_manifests(registry),
-        "changelogs": collect_changelogs(),
         "checklist": json.loads(CHECKLIST.read_text()),
     }
     problems = list(dangling(bundle))
@@ -300,7 +290,6 @@ def main():  # noqa: ANN201, D103
             "texts",
             "documentation",
             "manifests",
-            "changelogs",
         )
     )
     print(f"Набор собран: {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} ({counts})")
