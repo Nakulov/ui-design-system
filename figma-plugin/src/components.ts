@@ -28,10 +28,8 @@ type Project = { sample?: string; variants?: Record<string, Record<string, strin
 type Model = Record<string, { id?: string; appearance: Record<string, unknown>; [field: string]: unknown }>;
 /** Variant Figma-компонента: значения variant-свойств, образец и его модель. */
 export type Variant = { values: [string, string][]; sample: string; model: Model };
-/** Переименование значения variant-свойства из журнала изменений: свойство, прежнее и новое значение. */
-type Rename = [string, string, string];
-/** Figma-компонент: идентификатор (docs/project/figma/update.md, «Идентификация объектов»), имя, контракт, variant и переименования от старых к новым. */
-export type Target = { id: Id; name: string; contract: string; variants: Variant[]; renames: Rename[] };
+/** Figma-компонент: идентификатор (docs/project/figma/update.md, «Идентификация объектов»), имя, контракт и variant. */
+export type Target = { id: Id; name: string; contract: string; variants: Variant[] };
 
 /** Удаляет variant и перечисляет его экземпляры в текущем файле (docs/project/figma/update.md, «Правила»). */
 export async function removeVariant(node: ComponentNode, owner: string, report: Report) {
@@ -108,23 +106,10 @@ export class ComponentsBuilder {
         ? [[[], project.sample]]
         : Object.entries(project.variants ?? {}).flatMap(([property, values]) =>
           Object.entries(values).map(([value, sample]) => [[[property, value]], sample] as [[string, string][], string]));
-      result.push({ id, name: contract.name, contract: contract.name, variants: this.variants(id, contract.name, samples), renames: this.renames(id, project) });
+      result.push({ id, name: contract.name, contract: contract.name, variants: this.variants(id, contract.name, samples) });
       if (project.iconSample !== undefined) {
-        result.push({ id: `${id}#icon`, name: "text/icon", contract: contract.name, variants: this.variants(id, "text/icon", [[[], project.iconSample]]), renames: [] });
+        result.push({ id: `${id}#icon`, name: "text/icon", contract: contract.name, variants: this.variants(id, "text/icon", [[[], project.iconSample]]) });
       }
-    }
-    return result;
-  }
-
-  /** Записи `renamed` журнала о значениях variant-свойств: `target` и `from` с общим свойством (docs/project/figma/update.md, «Переименование значения variant»). */
-  private renames(id: Id, project: Project): Rename[] {
-    const result: Rename[] = [];
-    for (const entry of [...(this.bundle.changelogs[id]?.entries ?? [])].reverse()) {
-      if (entry.kind !== "renamed" || !entry.target || !entry.from) continue;
-      const [property, to, ...rest] = entry.target.split(".");
-      const [fromProperty, from, ...fromRest] = entry.from.split(".");
-      if (rest.length || fromRest.length || to === undefined || property !== fromProperty || !project.variants?.[property]) continue;
-      result.push([property, from, to]);
     }
     return result;
   }
@@ -189,7 +174,6 @@ export class ComponentsBuilder {
       const variant = target.variants.find((v) => v.sample === ref(existing, "sample")) ?? target.variants[0];
       old.set(name(variant.values), existing);
     }
-    this.rename(old, target);
     const nodes: ComponentNode[] = [];
     for (const variant of target.variants) {
       const node = old.get(name(variant.values)) ?? figma.createComponent();
@@ -240,19 +224,6 @@ export class ComponentsBuilder {
       node.layoutSizingHorizontal = "FIXED";
       node.layoutSizingVertical = "HUG";
       for (const child of node.children) if (ref(child, "fill") === "horizontal" && "layoutSizingHorizontal" in child) child.layoutSizingHorizontal = "FILL";
-    }
-  }
-
-  /** Переименовывает variant по записям `renamed` журнала, если variant с новым именем ещё нет (docs/project/figma/update.md, «Переименование значения variant»). */
-  private rename(old: Map<string, ComponentNode>, target: Target) {
-    for (const [property, from, to] of target.renames) {
-      for (const [name, node] of [...old]) {
-        const renamed = name.split(", ").map((pair) => (pair === `${property}=${from}` ? `${property}=${to}` : pair)).join(", ");
-        if (renamed === name || old.has(renamed)) continue;
-        old.delete(name);
-        old.set(renamed, node);
-        this.report.warn(`${target.name}: variant ${name} переименован в ${renamed}`);
-      }
     }
   }
 
