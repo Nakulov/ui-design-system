@@ -3,16 +3,37 @@
   "title": "Файл значений",
   "description": "Структура файла <Имя>.values.json: docs/project/contracts/values.md. Соответствие ключей и величин контракту проверяет tools/validate.py.",
   "type": "object",
-  "required": ["$ref", "valueType", "modes"],
+  "required": [
+    "$ref",
+    "valueType",
+    "modes"
+  ],
   "properties": {
-    "$ref": { "$ref": "#/$defs/ref" },
+    "$ref": {
+      "$ref": "#/$defs/ref"
+    },
     "valueType": {
       "anyOf": [
-        { "enum": ["string", "boolean", "integer", "float", "color", "payload"] },
+        {
+          "enum": [
+            "string",
+            "boolean",
+            "integer",
+            "float",
+            "color",
+            "payload"
+          ]
+        },
         {
           "type": "object",
-          "required": ["$ref"],
-          "properties": { "$ref": { "$ref": "#/$defs/ref" } },
+          "required": [
+            "$ref"
+          ],
+          "properties": {
+            "$ref": {
+              "$ref": "#/$defs/ref"
+            }
+          },
           "additionalProperties": false
         }
       ]
@@ -20,12 +41,17 @@
     "modes": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/mode" }
+      "items": {
+        "$ref": "#/$defs/mode"
+      }
     }
   },
   "additionalProperties": false,
   "$defs": {
-    "lowerCamelCaseName": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+    "lowerCamelCaseName": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*$"
+    },
     "ref": {
       "description": "Имя контракта в своей сущности или теме либо идентификатор <слой>/<сущность>/<Имя> (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
       "type": "string",
@@ -33,29 +59,54 @@
     },
     "mode": {
       "type": "object",
-      "required": ["name", "values"],
+      "required": [
+        "name",
+        "values"
+      ],
       "properties": {
-        "name": { "$ref": "#/$defs/lowerCamelCaseName" },
+        "name": {
+          "$ref": "#/$defs/lowerCamelCaseName"
+        },
         "values": {
           "type": "object",
-          "propertyNames": { "$ref": "#/$defs/lowerCamelCaseName" },
-          "additionalProperties": { "$ref": "#/$defs/value" }
+          "propertyNames": {
+            "$ref": "#/$defs/lowerCamelCaseName"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
         }
       },
       "additionalProperties": false
     },
     "value": {
       "description": "Величина (docs/project/contracts/format.md, «Запись значений») или алиас (docs/project/contracts/values.md, «Алиасы»).",
-      "not": { "type": "null" },
-      "if": { "type": "object", "required": ["$ref"] },
-      "then": { "$ref": "#/$defs/alias" }
+      "not": {
+        "type": "null"
+      },
+      "if": {
+        "type": "object",
+        "required": [
+          "$ref"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/alias"
+      }
     },
     "alias": {
       "type": "object",
-      "required": ["$ref", "value"],
+      "required": [
+        "$ref",
+        "value"
+      ],
       "properties": {
-        "$ref": { "$ref": "#/$defs/ref" },
-        "value": { "$ref": "#/$defs/lowerCamelCaseName" }
+        "$ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "value": {
+          "$ref": "#/$defs/lowerCamelCaseName"
+        }
       },
       "additionalProperties": false
     }

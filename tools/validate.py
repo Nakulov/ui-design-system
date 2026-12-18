@@ -13,6 +13,7 @@ import json
 import re
 import subprocess
 import sys
+from pathlib import Path
 from xml.etree import ElementTree  # noqa: ICN001
 
 try:
@@ -159,6 +160,27 @@ def check_structure(path, data, validator):  # noqa: ANN001, ANN201
         forbidden = e.validator_value.get("required") if e.validator == "not" else None
         error(path, f"{location}: " + (f"поле «{forbidden[0]}» здесь не допускается" if forbidden else e.message))
     return not found
+
+
+def check_json_layout(path: Path, text: str, data: object) -> None:
+    """Сверяет раскладку файла с JSON-FMT-1 и называет первую расходящуюся строку.
+
+    Args:
+        path: Путь к JSON-файлу.
+        text: Текст файла.
+        data: Разобранный JSON этого текста.
+    """
+    expected = dumps(data)
+    if text == expected:
+        return
+    actual_lines, expected_lines = text.splitlines(keepends=True), expected.splitlines(keepends=True)
+    pairs = enumerate(zip(actual_lines, expected_lines, strict=False), start=1)
+    line = next((number for number, (actual, wanted) in pairs if actual != wanted), len(expected_lines) + 1)
+    line = min(line, len(actual_lines)) or 1
+    errors.setdefault(
+        f"{path.relative_to(ROOT)}:{line}: раскладка не по JSON-FMT-1 — "
+        'json.dumps(data, ensure_ascii=False, indent=2) + "\\n"',
+    )
 
 
 def walk(node):  # noqa: ANN001, ANN201, D103
@@ -1716,11 +1738,13 @@ def main():  # noqa: ANN201, C901, D103, PLR0912, PLR0915
 
     contracts, values, figma, elements, manifests, changelogs, presets, referenced = [], {}, {}, {}, {}, {}, {}, set()
     for path in json_files():
+        text = path.read_text(encoding="utf-8")
         try:
-            data = json.loads(path.read_text())
+            data = json.loads(text)
         except json.JSONDecodeError as e:
             error(path, f"некорректный JSON: {e}")
             continue
+        check_json_layout(path, text, data)
         if path.name.endswith(".schema.json") or is_sample(path) or is_screen(path):
             continue
         if is_element(path):

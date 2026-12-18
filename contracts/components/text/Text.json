@@ -28,7 +28,9 @@
       "name": "color",
       "$ref": "TextColor",
       "required": true,
-      "sample": { "solid": "onSurface" },
+      "sample": {
+        "solid": "onSurface"
+      },
       "description": "Заливка всего текста"
     },
     {

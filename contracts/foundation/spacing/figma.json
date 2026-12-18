@@ -1,4 +1,6 @@
 {
   "$ref": "Spacing",
-  "scopes": ["GAP"]
+  "scopes": [
+    "GAP"
+  ]
 }

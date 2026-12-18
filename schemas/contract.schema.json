@@ -3,25 +3,46 @@
   "title": "Контракт",
   "description": "Структура JSON-контракта: docs/project/contracts/format.md; docs/project/contracts/release.md. Связи между файлами проверяет tools/validate.py.",
   "type": "object",
-  "required": ["name", "type", "description"],
+  "required": [
+    "name",
+    "type",
+    "description"
+  ],
   "properties": {
-    "name": { "$ref": "#/$defs/pascalCaseName" },
-    "type": { "enum": ["object", "base", "enum", "oneOf"] },
-    "description": { "$ref": "#/$defs/description" },
+    "name": {
+      "$ref": "#/$defs/pascalCaseName"
+    },
+    "type": {
+      "enum": [
+        "object",
+        "base",
+        "enum",
+        "oneOf"
+      ]
+    },
+    "description": {
+      "$ref": "#/$defs/description"
+    },
     "properties": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/property" }
+      "items": {
+        "$ref": "#/$defs/property"
+      }
     },
     "values": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/enumValue" }
+      "items": {
+        "$ref": "#/$defs/enumValue"
+      }
     },
     "oneOf": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/oneOfItem" }
+      "items": {
+        "$ref": "#/$defs/oneOfItem"
+      }
     },
     "extends": {
       "description": "Ссылка на базовую модель — контракт типа base (docs/project/contracts/format.md, «Компоненты и базовая модель»); тип контракта по ссылке проверяет валидатор.",
@@ -32,72 +53,231 @@
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "enum": ["plain", "control", "selectable", "focusable"] }
+      "items": {
+        "enum": [
+          "plain",
+          "control",
+          "selectable",
+          "focusable"
+        ]
+      }
     },
-    "sample": { "$ref": "#/$defs/sample" },
-    "releaseVersions": { "$ref": "#/$defs/releaseVersions" }
+    "sample": {
+      "$ref": "#/$defs/sample"
+    },
+    "releaseVersions": {
+      "$ref": "#/$defs/releaseVersions"
+    }
   },
   "additionalProperties": false,
   "dependentRequired": {
-    "extends": ["appearanceContext"],
-    "appearanceContext": ["extends"]
+    "extends": [
+      "appearanceContext"
+    ],
+    "appearanceContext": [
+      "extends"
+    ]
   },
   "allOf": [
     {
-      "if": { "properties": { "type": { "const": "object" } } },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "object"
+          }
+        }
+      },
       "then": {
         "allOf": [
-          { "not": { "required": ["values"] } },
-          { "not": { "required": ["oneOf"] } },
-          { "not": { "required": ["sample"] } }
+          {
+            "not": {
+              "required": [
+                "values"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "oneOf"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "sample"
+              ]
+            }
+          }
         ]
       }
     },
     {
-      "if": { "properties": { "type": { "const": "base" } } },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "base"
+          }
+        }
+      },
       "then": {
         "allOf": [
-          { "not": { "required": ["values"] } },
-          { "not": { "required": ["oneOf"] } },
-          { "not": { "required": ["sample"] } },
-          { "not": { "required": ["extends"] } },
-          { "not": { "required": ["appearanceContext"] } }
+          {
+            "not": {
+              "required": [
+                "values"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "oneOf"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "sample"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "extends"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "appearanceContext"
+              ]
+            }
+          }
         ]
       }
     },
     {
-      "if": { "properties": { "type": { "const": "enum" } } },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "enum"
+          }
+        }
+      },
       "then": {
-        "required": ["values"],
+        "required": [
+          "values"
+        ],
         "allOf": [
-          { "not": { "required": ["properties"] } },
-          { "not": { "required": ["oneOf"] } },
-          { "not": { "required": ["extends"] } },
-          { "not": { "required": ["appearanceContext"] } }
+          {
+            "not": {
+              "required": [
+                "properties"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "oneOf"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "extends"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "appearanceContext"
+              ]
+            }
+          }
         ]
       }
     },
     {
-      "if": { "properties": { "type": { "const": "oneOf" } } },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "oneOf"
+          }
+        }
+      },
       "then": {
-        "required": ["oneOf"],
+        "required": [
+          "oneOf"
+        ],
         "allOf": [
-          { "not": { "required": ["properties"] } },
-          { "not": { "required": ["values"] } },
-          { "not": { "required": ["extends"] } },
-          { "not": { "required": ["appearanceContext"] } }
+          {
+            "not": {
+              "required": [
+                "properties"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "values"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "extends"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "appearanceContext"
+              ]
+            }
+          }
         ]
       }
     }
   ],
   "$defs": {
-    "pascalCaseName": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
-    "lowerCamelCaseName": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
-    "description": { "type": "string", "minLength": 1 },
-    "primitiveType": { "enum": ["string", "boolean", "integer", "float", "color", "payload"] },
+    "pascalCaseName": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$"
+    },
+    "lowerCamelCaseName": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "primitiveType": {
+      "enum": [
+        "string",
+        "boolean",
+        "integer",
+        "float",
+        "color",
+        "payload"
+      ]
+    },
     "sample": {
       "description": "Подсказка генератору образцов: значение по docs/project/contracts/format.md, «Запись значений»; допустимость для типа проверяет tools/validate.py (docs/project/contracts/files.md, «Образцы»).",
-      "not": { "type": "null" }
+      "not": {
+        "type": "null"
+      }
     },
     "ref": {
       "description": "Имя контракта в своей сущности или теме либо идентификатор <слой>/<сущность>/<Имя> (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
@@ -107,51 +287,166 @@
     "property": {
       "description": "Свойство объекта (docs/project/contracts/format.md, «Свойства»).",
       "type": "object",
-      "required": ["name", "required", "description"],
+      "required": [
+        "name",
+        "required",
+        "description"
+      ],
       "properties": {
-        "name": { "$ref": "#/$defs/lowerCamelCaseName" },
-        "type": { "anyOf": [{ "$ref": "#/$defs/primitiveType" }, { "const": "array" }] },
-        "$ref": { "$ref": "#/$defs/ref" },
-        "description": { "$ref": "#/$defs/description" },
-        "required": { "type": "boolean" },
-        "items": { "$ref": "#/$defs/arrayItems" },
-        "uniqueVariants": { "type": "boolean" },
+        "name": {
+          "$ref": "#/$defs/lowerCamelCaseName"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/primitiveType"
+            },
+            {
+              "const": "array"
+            }
+          ]
+        },
+        "$ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "items": {
+          "$ref": "#/$defs/arrayItems"
+        },
+        "uniqueVariants": {
+          "type": "boolean"
+        },
         "default": {
           "description": "Значение по умолчанию: значение по docs/project/contracts/format.md, «Запись значений»; допустимость для типа проверяет tools/validate.py (docs/project/contracts/format.md, «Свойства»).",
-          "not": { "type": "null" }
+          "not": {
+            "type": "null"
+          }
         },
-        "defaultsTo": { "$ref": "#/$defs/lowerCamelCaseName" },
-        "sample": { "$ref": "#/$defs/sample" },
-        "releaseVersions": { "$ref": "#/$defs/releaseVersions" }
+        "defaultsTo": {
+          "$ref": "#/$defs/lowerCamelCaseName"
+        },
+        "sample": {
+          "$ref": "#/$defs/sample"
+        },
+        "releaseVersions": {
+          "$ref": "#/$defs/releaseVersions"
+        }
       },
       "additionalProperties": false,
       "dependentSchemas": {
-        "default": { "properties": { "required": { "const": true } }, "not": { "required": ["defaultsTo"] } },
-        "defaultsTo": { "properties": { "required": { "const": true } } }
+        "default": {
+          "properties": {
+            "required": {
+              "const": true
+            }
+          },
+          "not": {
+            "required": [
+              "defaultsTo"
+            ]
+          }
+        },
+        "defaultsTo": {
+          "properties": {
+            "required": {
+              "const": true
+            }
+          }
+        }
       },
-      "oneOf": [{ "required": ["type"] }, { "required": ["$ref"] }],
-      "if": { "properties": { "type": { "const": "array" } }, "required": ["type"] },
-      "then": { "required": ["items"] },
-      "else": { "allOf": [{ "not": { "required": ["items"] } }, { "not": { "required": ["uniqueVariants"] } }] }
+      "oneOf": [
+        {
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "required": [
+            "$ref"
+          ]
+        }
+      ],
+      "if": {
+        "properties": {
+          "type": {
+            "const": "array"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "items"
+        ]
+      },
+      "else": {
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "items"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "uniqueVariants"
+              ]
+            }
+          }
+        ]
+      }
     },
     "arrayItems": {
       "description": "Тип элементов массива: примитивный тип или ссылка, без вложенных массивов (docs/project/contracts/format.md, «Массивы»).",
       "type": "object",
       "properties": {
-        "type": { "$ref": "#/$defs/primitiveType" },
-        "$ref": { "$ref": "#/$defs/ref" }
+        "type": {
+          "$ref": "#/$defs/primitiveType"
+        },
+        "$ref": {
+          "$ref": "#/$defs/ref"
+        }
       },
       "additionalProperties": false,
-      "oneOf": [{ "required": ["type"] }, { "required": ["$ref"] }]
+      "oneOf": [
+        {
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "required": [
+            "$ref"
+          ]
+        }
+      ]
     },
     "enumValue": {
       "description": "Значение перечисления (docs/project/contracts/format.md, «Перечисления»).",
       "type": "object",
-      "required": ["name", "description"],
+      "required": [
+        "name",
+        "description"
+      ],
       "properties": {
-        "name": { "$ref": "#/$defs/lowerCamelCaseName" },
-        "description": { "$ref": "#/$defs/description" },
-        "releaseVersions": { "$ref": "#/$defs/releaseVersions" }
+        "name": {
+          "$ref": "#/$defs/lowerCamelCaseName"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "releaseVersions": {
+          "$ref": "#/$defs/releaseVersions"
+        }
       },
       "additionalProperties": false
     },
@@ -159,38 +454,118 @@
       "description": "Элемент oneOf (docs/project/contracts/format.md, «Композиция типов»).",
       "type": "object",
       "properties": {
-        "$ref": { "$ref": "#/$defs/ref" },
-        "type": { "$ref": "#/$defs/primitiveType" },
-        "inline": { "type": "boolean" },
-        "name": { "$ref": "#/$defs/lowerCamelCaseName" },
-        "sample": { "$ref": "#/$defs/sample" },
-        "releaseVersions": { "$ref": "#/$defs/releaseVersions" }
+        "$ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "type": {
+          "$ref": "#/$defs/primitiveType"
+        },
+        "inline": {
+          "type": "boolean"
+        },
+        "name": {
+          "$ref": "#/$defs/lowerCamelCaseName"
+        },
+        "sample": {
+          "$ref": "#/$defs/sample"
+        },
+        "releaseVersions": {
+          "$ref": "#/$defs/releaseVersions"
+        }
       },
       "additionalProperties": false,
-      "oneOf": [{ "required": ["$ref"] }, { "required": ["type"] }],
-      "allOf": [
+      "oneOf": [
         {
-          "if": { "required": ["type"] },
-          "then": { "required": ["name"], "allOf": [{ "not": { "required": ["inline"] } }] },
-          "else": { "not": { "required": ["sample"] } }
+          "required": [
+            "$ref"
+          ]
         },
         {
-          "if": { "properties": { "inline": { "const": true } }, "required": ["inline"] },
-          "then": { "allOf": [{ "not": { "required": ["name"] } }] }
+          "required": [
+            "type"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "name"
+            ],
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "inline"
+                  ]
+                }
+              }
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "sample"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "inline": {
+                "const": true
+              }
+            },
+            "required": [
+              "inline"
+            ]
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            ]
+          }
         }
       ]
     },
-    "status": { "enum": ["released", "notReleased", "willNotBeReleased"] },
+    "status": {
+      "enum": [
+        "released",
+        "notReleased",
+        "willNotBeReleased"
+      ]
+    },
     "versionedStatus": {
       "description": "Статус строкой или объектом с версией реализации (docs/project/contracts/release.md, «Версии реализации»).",
       "anyOf": [
-        { "$ref": "#/$defs/status" },
+        {
+          "$ref": "#/$defs/status"
+        },
         {
           "type": "object",
-          "required": ["status"],
+          "required": [
+            "status"
+          ],
           "properties": {
-            "status": { "$ref": "#/$defs/status" },
-            "version": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)*$" }
+            "status": {
+              "$ref": "#/$defs/status"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)*$"
+            }
           },
           "additionalProperties": false
         }
@@ -201,9 +576,15 @@
       "type": "object",
       "minProperties": 1,
       "properties": {
-        "android": { "$ref": "#/$defs/versionedStatus" },
-        "ios": { "$ref": "#/$defs/versionedStatus" },
-        "figma": { "$ref": "#/$defs/status" }
+        "android": {
+          "$ref": "#/$defs/versionedStatus"
+        },
+        "ios": {
+          "$ref": "#/$defs/versionedStatus"
+        },
+        "figma": {
+          "$ref": "#/$defs/status"
+        }
       },
       "additionalProperties": false
     }
