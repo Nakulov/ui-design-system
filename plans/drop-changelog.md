@@ -118,7 +118,7 @@ PR 4 — README сущностей без журнала:
 - PR 2: страницы документации строятся без History
   - [x] Задача 2: Манифесты без секции history
   - [x] Задача 3: Плагин не рисует History
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: репозиторий не хранит и не проверяет журнал изменений
   - [ ] Задача 4: Проверка без журнала и --base
   - [ ] Задача 5: Схемы IDE без журнала
@@ -290,13 +290,13 @@ PR 4 — README сущностей без журнала:
 - [x] 6. Коммит — «Плагин не рисует History».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — выход 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — выход 0
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Что даёт этот PR — проверено: в `build/bundle.json` у `manifests` нет секций `history`
-- [ ] Крайние случаи обработаны: манифест с `history` отвергается (задача 2, шаг 7)
+- [x] Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — выход 0
+- [x] Запустить `npm --prefix figma-plugin run build` — выход 0
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Что даёт этот PR — проверено: в `build/bundle.json` у `manifests` нет секций `history`
+- [x] Крайние случаи обработаны: манифест с `history` отвергается (задача 2, шаг 7)
 
 ## PR 3: репозиторий не хранит и не проверяет журнал изменений
 **Объём:** `tools/validate.py`, `tools/contracts.py`, `tools/idea.py`, `tools/bundle.py`, `.idea/jsonSchemas.xml`, `spec-versions.json`, `.github/workflows/check.yml`, `figma-plugin/src/{bundle,ui,documentation}.ts`, документация (`release.md`, `files.md`, `contracts/README.md`, `bundle.md`, `architecture/README.md`, `docs/project/README.md`, `presets.md`, `documentation.md`); удаляются 20 `changelog.json` и `schemas/changelog.schema.json`; ≈ 18 файлов
