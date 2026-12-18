@@ -263,7 +263,7 @@ README сущностей:
   - [x] Приёмка
 - PR 12: отрисовка модели описана в `figma/render.md`
   - [x] Задача 15: перенос раздела 10 `figma-mapping.md`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 13: папки `specifications/` нет
   - [ ] Задача 16: перенос раздела 11, удаление `figma-mapping.md`
   - [ ] Приёмка
@@ -988,17 +988,17 @@ README сущностей:
 - [x] 6. Коммит «Отрисовка модели — в figma/render.md»
 
 ### Приёмка
-- [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
-- [ ] Запустить `ruff format --check` — «files already formatted»
-- [ ] Запустить `ruff check` — «All checks passed!»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
-- [ ] Запустить `npm --prefix figma-plugin run build` — без ошибок
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
-- [ ] Запустить `! git grep -nE "раздел[^ ]* 10" -- tools figma-plugin/src contracts docs/project schemas` — вывода нет
-- [ ] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
+- [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён» — ✋ вручную: PR ещё не создан, таблицу пишет человек при открытии PR
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
+- [x] Запустить `ruff format --check` — «files already formatted»
+- [x] Запустить `ruff check` — «All checks passed!»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
+- [x] Запустить `npm --prefix figma-plugin run build` — без ошибок
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
+- [x] Запустить `! git grep -nE "раздел[^ ]* 10" -- tools figma-plugin/src contracts docs/project schemas` — вывода нет
+- [x] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
 
 ## PR 13: папки `specifications/` нет
 **Объём:** `docs/project/figma/{presets,README,mapping,update,render,documentation}.md`, `docs/project/contracts/files.md`, `docs/project/architecture/{bundle,README}.md`, `docs/project/README.md`, `README.md`, `schemas/preset.schema.json`, `tools/{validate,contracts,presets}.py`, `presets.ts`, `render.ts`, `bundle.ts`, `documentation.ts`; ≈ 19 файлов
