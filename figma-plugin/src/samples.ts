@@ -19,7 +19,7 @@ const CARD_PADDING = 16;
 const LABEL_FONT: FontName = { family: "Inter", style: "Regular" };
 /** Образцы, сгенерированные из контракта (schema-format.md, раздел 11.1): проверяют ветки ядра, а не вид. */
 const GENERATED = ["min", "max"];
-/** Строка элементов оформления, превью и демонстраций документации (figma-documentation.md, раздел 5). */
+/** Строка элементов оформления, превью и демонстраций документации (docs/project/figma/documentation.md, «Библиотека оформления»). */
 const DOCUMENTATION = "figma/documentation/elements";
 /** Превью и демонстрации лежат в сущности и подписываются с ней: `Documentation#layout/widthSizing`,
  *  `Documentation#spacing/preview`; элементы оформления — по имени: `Documentation#heading`. */

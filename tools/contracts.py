@@ -14,7 +14,7 @@ CONTRACTS = ROOT / "contracts"
 THEMES = ROOT / "themes"
 ELEMENTS = (
     ROOT / "figma" / "documentation" / "elements"
-)  # элементы оформления документации (figma-documentation.md, раздел 5)
+)  # элементы оформления документации (docs/project/figma/documentation.md, «Библиотека оформления»)
 CHECKLIST = (
     ROOT / "figma" / "releaseChecklist.json"
 )  # пункты чеклиста готовности к релизу (docs/project/figma/checklist.md, «Данные чеклиста»)
@@ -23,8 +23,8 @@ SCREENS = (
     ROOT / "screens"
 )  # демо-экраны: screens/<имя>.json в формате образцов (docs/project/architecture/bundle.md, «Демо-экраны»)
 DEFINITIONS = "definitions"  # вспомогательные определения сущности (раздел 11.1)
-PREVIEW = "preview.json"  # превью величин foundation (figma-documentation.md, раздел 5)
-DEMOS = "demos"  # демонстрации core: demos/<имя>.json (figma-documentation.md, раздел 5)
+PREVIEW = "preview.json"  # превью величин foundation (docs/project/figma/documentation.md, «Библиотека оформления»)
+DEMOS = "demos"  # демонстрации core: demos/<имя>.json (docs/project/figma/documentation.md, «Библиотека оформления»)
 SERVICE_FILES = {"README.md", "figma.json", "docs.json", "changelog.json", PREVIEW}  # раздел 11.1, правило 5
 SERVICE_DIRS = {DEFINITIONS, "samples", DEMOS}
 COMPONENT = "core/component/Component"

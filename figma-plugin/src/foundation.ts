@@ -291,7 +291,7 @@ export class FoundationBuilder {
     }
   }
 
-  /** Страница сущности и её область Component (figma-documentation.md, раздел 3). */
+  /** Страница сущности и её область Component (docs/project/figma/documentation.md, «Страница сущности»). */
   private async componentArea(id: Id, name: string): Promise<FrameNode> {
     await figma.loadAllPagesAsync();
     let page = figma.root.children.find((p) => ref(p) === id);

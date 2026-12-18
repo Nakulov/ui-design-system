@@ -112,7 +112,7 @@ export type Manifest = { sections: ManifestSection[] };
 
 export type HoleKind = "text" | "spans" | "component" | "items";
 
-/** Элемент оформления документации: шаблон-модель с дырками (figma-documentation.md, раздел 5). */
+/** Элемент оформления документации: шаблон-модель с дырками (docs/project/figma/documentation.md, «Библиотека оформления»). */
 export type Element = { holes: Record<string, { kind: HoleKind; sample: unknown }>; model: unknown };
 
 export type Summary = {
