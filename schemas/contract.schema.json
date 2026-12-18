@@ -96,7 +96,7 @@
     "description": { "type": "string", "minLength": 1 },
     "primitiveType": { "enum": ["string", "boolean", "integer", "float", "color", "payload"] },
     "sample": {
-      "description": "Подсказка генератору образцов: значение по docs/project/contracts/format.md, «Запись значений»; допустимость для типа проверяет tools/validate.py (раздел 11.1).",
+      "description": "Подсказка генератору образцов: значение по docs/project/contracts/format.md, «Запись значений»; допустимость для типа проверяет tools/validate.py (specifications/schema-format.md, раздел 11.1).",
       "not": { "type": "null" }
     },
     "ref": {

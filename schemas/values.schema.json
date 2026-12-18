@@ -45,7 +45,7 @@
       "additionalProperties": false
     },
     "value": {
-      "description": "Величина (docs/project/contracts/format.md, «Запись значений») или алиас (раздел 9.3).",
+      "description": "Величина (docs/project/contracts/format.md, «Запись значений») или алиас (specifications/schema-format.md, раздел 9.3).",
       "not": { "type": "null" },
       "if": { "type": "object", "required": ["$ref"] },
       "then": { "$ref": "#/$defs/alias" }
