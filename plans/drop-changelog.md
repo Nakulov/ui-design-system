@@ -123,8 +123,8 @@ PR 4 — README сущностей без журнала:
   - [x] Задача 4: Проверка без журнала и --base
   - [x] Задача 5: Схемы IDE без журнала
   - [x] Задача 6: Набор 0.16 без журналов и schemaFormat
-  - [ ] Задача 7: Правила проекта без журнала
-  - [ ] Приёмка
+  - [x] Задача 7: Правила проекта без журнала
+  - [x] Приёмка
 - PR 4: README сущностей не ссылаются на журнал
   - [ ] Задача 8: README сущностей без строки changelog.json
   - [ ] Приёмка
@@ -406,7 +406,7 @@ PR 4 — README сущностей без журнала:
 
 Тест: не применим — документация и комментарий; проверка — поиск ссылок на удалённые разделы.
 
-- [ ] 1. `docs/project/contracts/release.md`: `:3` — «Статусы платформ и версия формата набора.»; от `## Версии форматов` (`:87`) до конца файла заменить на:
+- [x] 1. `docs/project/contracts/release.md`: `:3` — «Статусы платформ и версия формата набора.»; от `## Версии форматов` (`:87`) до конца файла заменить на:
   ````markdown
   ## Версия формата набора
 
@@ -423,39 +423,39 @@ PR 4 — README сущностей без журнала:
   2. Отдельные файлы версию формата не указывают.
   3. Версия повышается вручную: забытое повышение проверка не ловит.
   ````
-- [ ] 2. `docs/project/contracts/files.md`: удалить строки `      changelog.json` в дереве (`:16`, `:26`) и строку таблицы `changelog.json` (`:61`). `docs/project/contracts/README.md:14`: `| — | [release.md](release.md) | статусы платформ, версия формата набора |`.
-- [ ] 3. `docs/project/figma/presets.md:12`: «…своего контракта, README и журнала у пресета нет.» → «…своего контракта и README у пресета нет.»; `:164`–`:165`:
+- [x] 2. `docs/project/contracts/files.md`: удалить строки `      changelog.json` в дереве (`:16`, `:26`) и строку таблицы `changelog.json` (`:61`). `docs/project/contracts/README.md:14`: `| — | [release.md](release.md) | статусы платформ, версия формата набора |`.
+- [x] 3. `docs/project/figma/presets.md:12`: «…своего контракта, README и журнала у пресета нет.» → «…своего контракта и README у пресета нет.»; `:164`–`:165`:
   ```markdown
      - Переименование значения оси или пресета — удаление и создание: экземпляры переименованного отвязываются от
        обновлений.
   ```
-- [ ] 4. `docs/project/figma/documentation.md`, «Страницы core», пункт 5: `:86` — «контракта и уровней, к которым ведут пути `target` журнала ([Журнал изменений](../contracts/release.md#журнал-изменений)): свойств,» → «контракта и его уровней: свойств,»; строку «Цели» (`:94`–`:95`):
+- [x] 4. `docs/project/figma/documentation.md`, «Страницы core», пункт 5: `:86` — «контракта и уровней, к которым ведут пути `target` журнала ([Журнал изменений](../contracts/release.md#журнал-изменений)): свойств,» → «контракта и его уровней: свойств,»; строку «Цели» (`:94`–`:95`):
   ```markdown
      - Цели — пути уровней через запятую: имена через точку от публичного контракта — свойство, вариант `oneOf` после
        разворачивания ([Композиция типов](../contracts/format.md#композиция-типов)) или значение `enum`; путь идёт по
        ссылкам на контракты того же каталога: `truncation`, `truncation.start`. У контракта — его имя; у невыпущенного
        контракта — «не выпущено».
   ```
-- [ ] 5. `figma-plugin/src/documentation.ts:251`–`:252`:
+- [x] 5. `figma-plugin/src/documentation.ts:251`–`:252`:
   ```ts
     /** Уровни контракта с путями через точку: свойства, варианты `oneOf` и значения по ссылкам внутри каталога
      *  (docs/project/figma/documentation.md, «Страницы core»); статусы — итоговые, `parent` — итоговые статусы родителя. */
   ```
-- [ ] 6. Запустить `git grep -nE 'журнал-изменений|версии-форматов|Журнал изменений|schemaFormat' -- docs figma-plugin/src tools .github` — пусто.
-- [ ] 7. Запустить `npm --prefix figma-plugin run typecheck` — выход 0.
-- [ ] 8. Коммит — «Правила проекта без журнала изменений».
+- [x] 6. Запустить `git grep -nE 'журнал-изменений|версии-форматов|Журнал изменений|schemaFormat' -- docs figma-plugin/src tools .github` — пусто.
+- [x] 7. Запустить `npm --prefix figma-plugin run typecheck` — выход 0.
+- [x] 8. Коммит — «Правила проекта без журнала изменений».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — выход 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — выход 0
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `! git ls-files | grep -qE 'changelog\.json$|changelog\.schema\.json$'` — выход 0
-- [ ] Что даёт этот PR — проверено: `specVersions` в `build/bundle.json` — `{"bundleFormat": "0.16"}`, раздела `changelogs` нет
-- [ ] Крайние случаи обработаны: `validate.py --base …` отвергается (задача 4, шаг 6); набор совпадает с прежним вне `changelogs`, `specVersions`, `source` (задача 6, шаг 6)
-- [ ] Документация: `bundle.md`, `release.md`, `files.md`, `documentation.md`, `presets.md` — обновлены задачами 6–7
+- [x] Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — выход 0
+- [x] Запустить `npm --prefix figma-plugin run build` — выход 0
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `! git ls-files | grep -qE 'changelog\.json$|changelog\.schema\.json$'` — выход 0
+- [x] Что даёт этот PR — проверено: `specVersions` в `build/bundle.json` — `{"bundleFormat": "0.16"}`, раздела `changelogs` нет
+- [x] Крайние случаи обработаны: `validate.py --base …` отвергается (задача 4, шаг 6); набор совпадает с прежним вне `changelogs`, `specVersions`, `source` (задача 6, шаг 6)
+- [x] Документация: `bundle.md`, `release.md`, `files.md`, `documentation.md`, `presets.md` — обновлены задачами 6–7
 
 ## PR 4: README сущностей не ссылаются на журнал
 **Объём:** 20 `contracts/*/*/README.md` — строка таблицы; ≈ 20 файлов
