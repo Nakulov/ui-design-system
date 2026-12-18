@@ -34,7 +34,8 @@ export type Values = {
 
 export type Icon = { svg: string; mirrored: boolean };
 
-/** Содержимое figma.json без $ref (bundle.md, «Отображение в Figma»); у foundation-сущности — figma-mapping.md, раздел 6.3. */
+/** Содержимое figma.json без $ref (bundle.md, «Отображение в Figma»); у foundation-сущности —
+ * docs/project/figma/figma-json.md, «Файл foundation-сущности». */
 export type FigmaProject = { scopes?: string[]; publish?: boolean; [field: string]: unknown };
 
 /** Состояние репозитория, из которого собран набор (bundle.md, «Источник»); вне Git — null. */

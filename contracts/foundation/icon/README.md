@@ -68,7 +68,7 @@ sealed interface Icon {
 |-----------|---------------------------------------------------------------------------------|
 | Android   | VectorDrawable; `mirrored` — `android:autoMirrored="true"`                      |
 | iOS       | Asset Catalog с SVG, `template` rendering; `mirrored` — направление «зеркально» |
-| Figma     | компонент библиотеки `icon/<имя>` (`figma-mapping.md`, раздел 3.1)              |
+| Figma     | компонент библиотеки `icon/<имя>` (`docs/project/figma/mapping.md`, «Foundation-сущности») |
 
 ## Рекомендации по использованию
 

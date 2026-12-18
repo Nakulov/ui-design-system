@@ -256,7 +256,7 @@ README сущностей:
   - [x] Задача 12: `assets/images/README.md`
   - [x] Приёмка
 - PR 10: отображение контракта описано в `figma/mapping.md`
-  - [ ] Задача 13: перенос разделов 1–6 и 9 `figma-mapping.md`
+  - [x] Задача 13: перенос разделов 1–6 и 9 `figma-mapping.md`
   - [ ] Приёмка
 - PR 11: обновление библиотеки описано в `figma/update.md`
   - [ ] Задача 14: перенос раздела 7 `figma-mapping.md`
@@ -907,9 +907,9 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. Перенести разделы по карте и П1–П6. FIG-MAP-1 остаётся в конце `mapping.md` под заголовком «Правила»
-- [ ] 3. Сверить десять пунктов раздела 9 с текстом, недостающее дописать:
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. Перенести разделы по карте и П1–П6. FIG-MAP-1 остаётся в конце `mapping.md` под заголовком «Правила»
+- [x] 3. Сверить десять пунктов раздела 9 с текстом, недостающее дописать:
 
   | Пункт | Где требование |
   |---|---|
@@ -920,10 +920,10 @@ README сущностей:
   | 6 | `mapping.md`, «Состояния оформления» |
   | 7, 9 | `figma-json.md`, «Переопределения свойств», «Образцы» |
   | 10 | `specifications/figma-mapping.md`, разделы 11.1–11.3 |
-- [ ] 4. Ссылки по П7. `tools/validate.py:64`, `:66`, `:82`–`:87`, `:562`, `:567`, `:999`–`:1203`; `:517` (раздел 9, правило 10) → `figma-mapping.md`, раздел 11.2. `components.ts:1`, `:11`–`:19`, `:126`, `:263`, `:267`, `:301`; `foundation.ts:2`, `:24`, `:107`–`:355`; `ids.ts:1`; `bundle.ts:37`; `render.ts:66`, `:124`, `:217`, `:304`, `:311`, `:460`, `:1314`, `:1343`, `:1422`, `:1639`, `:1719`; `checklist.ts:95` → `docs/project/figma/documentation.md, «Release Checklist»`
-- [ ] 5. `docs/project/figma/README.md`: первая строка — «Отображение задают [mapping.md](mapping.md) и [figma-json.md](figma-json.md)»; таблица: `| — | [figma-json.md](figma-json.md) | формат figma.json компонента и foundation-сущности |`. `docs/project/README.md`, строка `figma.json`: `[figma/mapping.md](figma/mapping.md), [figma/figma-json.md](figma/figma-json.md)`
-- [ ] 6. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 7. Коммит «Отображение — в figma/mapping.md и figma-json.md»
+- [x] 4. Ссылки по П7. `tools/validate.py:64`, `:66`, `:82`–`:87`, `:562`, `:567`, `:999`–`:1203`; `:517` (раздел 9, правило 10) → `figma-mapping.md`, раздел 11.2. `components.ts:1`, `:11`–`:19`, `:126`, `:263`, `:267`, `:301`; `foundation.ts:2`, `:24`, `:107`–`:355`; `ids.ts:1`; `bundle.ts:37`; `render.ts:66`, `:124`, `:217`, `:304`, `:311`, `:460`, `:1314`, `:1343`, `:1422`, `:1639`, `:1719`; `checklist.ts:95` → `docs/project/figma/documentation.md, «Release Checklist»`
+- [x] 5. `docs/project/figma/README.md`: первая строка — «Отображение задают [mapping.md](mapping.md) и [figma-json.md](figma-json.md)»; таблица: `| — | [figma-json.md](figma-json.md) | формат figma.json компонента и foundation-сущности |`. `docs/project/README.md`, строка `figma.json`: `[figma/mapping.md](figma/mapping.md), [figma/figma-json.md](figma/figma-json.md)`
+- [x] 6. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 7. Коммит «Отображение — в figma/mapping.md и figma-json.md»
 
 ### Приёмка
 - [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20

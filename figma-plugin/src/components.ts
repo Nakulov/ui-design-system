@@ -1,4 +1,6 @@
-// Страница Components: Figma-компоненты библиотеки из тел образцов (figma-mapping.md, разделы 3.2, 3.5, 5, 6, 7).
+// Страница Components: Figma-компоненты библиотеки из тел образцов (docs/project/figma/mapping.md, «Компоненты»,
+// «Состояния оформления», «Variant в Component Set»; docs/project/figma/figma-json.md, «Образцы»;
+// specifications/figma-mapping.md, раздел 7).
 import type { Bundle, Id } from "./bundle";
 import { mark, ref } from "./ids";
 import { PresetsBuilder } from "./presets";
@@ -8,15 +10,19 @@ import { Report } from "./report";
 const ROLE = "components";
 const GAP = 48;
 const VARIANT_GAP = 24;
-/** Значения variant `state` по контексту оформления образца (раздел 3.5). */
+/** Значения variant `state` по контексту оформления образца (docs/project/figma/mapping.md, «Состояния оформления»). */
 const STATES: Record<string, string[]> = {
   control: ["default", "pressed", "disabled"],
   focusable: ["default", "focused", "disabled"],
 };
-/** Свойства Figma на слоях тела по месту слоя (разделы 4.1, правила 11–13, и 10.5). */
+/**
+ * Свойства Figma на слоях тела по месту слоя (docs/project/figma/mapping.md, «Правила отображения»;
+ * specifications/figma-mapping.md, раздел 10.5).
+ */
 const TEXT_PROPERTY: Record<string, string> = { Text: "content", Badge: "text", TextField: "value" };
 
-/** Переопределение свойства в `figma.json`: вид и вложенные переопределения у `layer` (раздел 6.1). */
+/** Переопределение свойства в `figma.json`: вид и вложенные переопределения у `layer`
+ * (docs/project/figma/figma-json.md, «Переопределения свойств»). */
 type Override = { as: string; properties?: Record<string, Override> };
 type Project = { sample?: string; variants?: Record<string, Record<string, string>>; iconSample?: string; properties?: Record<string, Override> };
 type Model = Record<string, { id?: string; appearance: Record<string, unknown>; [field: string]: unknown }>;
@@ -123,7 +129,8 @@ export class ComponentsBuilder {
     return result;
   }
 
-  /** Variant: образцы значений, умноженные на состояния оформления образца (раздел 3.5). */
+  /** Variant: образцы значений, умноженные на состояния оформления образца
+   * (docs/project/figma/mapping.md, «Состояния оформления»). */
   private variants(id: Id, name: string, samples: [[string, string][], string][]): Variant[] {
     const result: Variant[] = [];
     for (const [values, sample] of samples) {
@@ -260,11 +267,13 @@ export class ComponentsBuilder {
     if ((drawn as SceneNode | undefined) !== node) this.report.warn(`${label}: образец не отрисован в Figma-компонент`);
   }
 
-  /** Свойства Figma на слоях с местами `text`, `icon`, `leadingIcon`, `trailingIcon` (раздел 6.2, правило 4). */
+  /** Свойства Figma на слоях с местами `text`, `icon`, `leadingIcon`, `trailingIcon`
+   * (docs/project/figma/figma-json.md, «Образцы»). */
   private async properties(owner: ComponentNode | ComponentSetNode, nodes: ComponentNode[], target: Target) {
     const isIcon = target.name === "text/icon";
     // Значение свойства Figma одно на весь Component Set: его задаёт первый variant со слоем, variant с другим значением
-    // получает своё свойство `<имя> (<значения variant>)` (раздел 6.2, правило 4).
+    // получает своё свойство `<имя> (<значения variant>)`
+    // (docs/project/figma/figma-json.md, «Образцы»).
     const first = new Map<string, string | boolean>();
     for (const [index, node] of nodes.entries()) {
       const define = (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => {
@@ -298,9 +307,9 @@ export class ComponentsBuilder {
   }
 
   /**
-   * Свойства вложенных объектов `"as": "layer"` (раздел 4.1, правило 14): text-свойство с именем объекта у текстового
-   * слоя, `has<Объект>` — видимость необязательного объекта, выставленные наружу экземпляры у вложенного `layer` без
-   * `properties`.
+   * Свойства вложенных объектов `"as": "layer"` (docs/project/figma/mapping.md, «Правила отображения»):
+   * text-свойство с именем объекта у текстового слоя, `has<Объект>` — видимость необязательного объекта,
+   * выставленные наружу экземпляры у вложенного `layer` без `properties`.
    */
   private async layers(node: ComponentNode, target: Target, layer: (slot: string) => SceneNode | undefined,
     define: (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => string) {

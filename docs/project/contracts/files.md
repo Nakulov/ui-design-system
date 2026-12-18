@@ -56,7 +56,7 @@ figma/                 — данные плагина, не контракты 
    | Имя              | Назначение                                     | Где описан                                    |
    |------------------|------------------------------------------------|-----------------------------------------------|
    | `README.md`      | Описание сущности.                             | [README сущности](#readme-сущности).          |
-   | `figma.json`     | Отображение в Figma.                           | `specifications/figma-mapping.md`             |
+   | `figma.json`     | Отображение в Figma.                           | [figma-json.md](../figma/figma-json.md)       |
    | `docs.json`      | Манифест документации Figma.                   | [manifest.md](../figma/manifest.md) |
    | `changelog.json` | Журнал изменений API.                          | [Журнал изменений](release.md#журнал-изменений). |
    | `preview.json`   | Превью величины foundation в документации.     | [Библиотека оформления](../figma/documentation.md#библиотека-оформления). |
