@@ -1256,7 +1256,7 @@ def check_previews(registry, values, elements):  # noqa: ANN001, ANN201
             error(path, "у превью одна дырка value — имя варианта")
 
 
-# Манифесты документации (documentation-manifest.md).
+# Манифесты документации (docs/project/figma/manifest.md).
 
 MANIFEST_SECTIONS = {
     "overview",
@@ -1274,7 +1274,10 @@ SAMPLE_SECTIONS = {"overview", "variants"}
 
 
 def manifest_owners(registry):  # noqa: ANN001, ANN201
-    """Сущности, у которых обязателен манифест: публичные компоненты и core, видимые в Figma (раздел 2)."""
+    """Сущности, у которых обязателен манифест: публичные компоненты и core, видимые в Figma.
+
+    Источник — docs/project/figma/manifest.md, «Структура».
+    """
     return {
         contract.entity / "docs.json": contract
         for contract in registry
@@ -1285,7 +1288,10 @@ def manifest_owners(registry):  # noqa: ANN001, ANN201
 
 
 def sample_file(registry, owner, name):  # noqa: ANN001, ANN201
-    """Файл образца по ссылке sample: `<имя>` своего компонента или `<Контракт>#<имя>` (раздел 5.1)."""
+    """Файл образца по ссылке sample: `<имя>` своего компонента или `<Контракт>#<имя>`.
+
+    Источник — docs/project/figma/manifest.md, «Примеры компонентов».
+    """
     if not isinstance(name, str):
         return None
     contract, _, name = name.rpartition("#")
@@ -1300,17 +1306,24 @@ def sample_file(registry, owner, name):  # noqa: ANN001, ANN201
 
 
 def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C901, PLR0912, PLR0915
-    """Манифесты: секции, примеры и наличие у каждой сущности, видимой в Figma (разделы 2, 4.2, 5)."""
+    """Манифесты: секции, примеры и наличие у каждой сущности, видимой в Figma.
+
+    Источник — docs/project/figma/manifest.md, «Структура», «Секции по видам сущностей», «Примеры».
+    """
     expected = manifest_owners(registry)
     for path, contract in sorted(expected.items()):
         if path not in manifests:
-            error(contract.path, f"нет манифеста документации {path.name} (documentation-manifest.md, раздел 2)")
+            error(
+                contract.path,
+                f"нет манифеста документации {path.name} (docs/project/figma/manifest.md, «Структура»)",
+            )
     used = set()
     for path, data in sorted(manifests.items()):
         if path not in expected:
             error(
                 path,
-                "манифест есть только у публичных компонентов и сущностей core, видимых в Figma (documentation-manifest.md, раздел 2)",  # noqa: E501
+                "манифест есть только у публичных компонентов и сущностей core, видимых в Figma "
+                "(docs/project/figma/manifest.md, «Структура»)",
             )
             continue
         if path.read_text() != dumps(data):
@@ -1318,7 +1331,10 @@ def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C90
                 path, path.read_text(), dumps(data), "формат не канонический: отступ 2, каждое поле на своей строке"
             )
         if not isinstance(data, dict) or set(data) != {"$ref", "sections"} or not isinstance(data["sections"], list):
-            error(path, "ожидается объект с полями $ref и sections (documentation-manifest.md, раздел 3)")
+            error(
+                path,
+                "ожидается объект с полями $ref и sections (docs/project/figma/manifest.md, «Поля верхнего уровня»)",
+            )
             continue
         owner = expected[path]
         if data["$ref"] != owner.name:
@@ -1331,7 +1347,11 @@ def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C90
         for i, section in enumerate(data["sections"]):
             at = f"sections[{i}]"
             if not isinstance(section, dict) or section.get("type") not in types:
-                error(path, f"{at}: type из {', '.join(sorted(types))} (раздел 4.2)")
+                error(
+                    path,
+                    f"{at}: type из {', '.join(sorted(types))} "
+                    "(docs/project/figma/manifest.md, «Секции по видам сущностей»)",
+                )
                 continue
             kind = section["type"]
             allowed = (
@@ -1340,9 +1360,13 @@ def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C90
                 | ({"examples"} if kind in with_examples else set())
             )
             for extra in sorted(section.keys() - allowed):
-                error(path, f"{at}: поле «{extra}» не допускается в секции {kind} (раздел 4.2)")
+                error(
+                    path,
+                    f"{at}: поле «{extra}» не допускается в секции {kind} "
+                    "(docs/project/figma/manifest.md, «Секции по видам сущностей»)",
+                )
             if not isinstance(section.get("id"), str) or not LOWER_CAMEL.fullmatch(section["id"]):
-                error(path, f"{at}: id в lowerCamelCase (раздел 4.3)")
+                error(path, f"{at}: id в lowerCamelCase (docs/project/figma/manifest.md, «Именование»)")
             else:
                 ids.append(section["id"])
             if kind != "overview" and not isinstance(section.get("title"), str):
@@ -1354,7 +1378,11 @@ def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C90
                 error(path, f"{at}: нет примеров examples")
                 continue
             if kind == "overview" and len(examples) != 1:
-                error(path, f"{at}: в Overview компонента ровно один основной пример (раздел 4.2, правило 6)")
+                error(
+                    path,
+                    f"{at}: в Overview компонента ровно один основной пример "
+                    "(docs/project/figma/manifest.md, «Секции по видам сущностей»)",
+                )
             example_ids = []
             for j, example in enumerate(examples):
                 where = f"{at}.examples[{j}]"
@@ -1364,12 +1392,16 @@ def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C90
                 if other in example:
                     error(
                         path,
-                        f"{where}: {other} не допускается у {'компонента' if component else 'core'}, пример — {source} (раздел 5)",  # noqa: E501
+                        f"{where}: {other} не допускается у {'компонента' if component else 'core'}, "
+                        f"пример — {source} (docs/project/figma/manifest.md, «Примеры»)",
                     )
                 for extra in sorted(example.keys() - {"id", source, other, "caption"}):
-                    error(path, f"{where}: поле «{extra}» не допускается (раздел 5)")
+                    error(
+                        path,
+                        f"{where}: поле «{extra}» не допускается (docs/project/figma/manifest.md, «Примеры»)",
+                    )
                 if not isinstance(example.get("id"), str) or not LOWER_CAMEL.fullmatch(example["id"]):
-                    error(path, f"{where}: id в lowerCamelCase (раздел 4.3)")
+                    error(path, f"{where}: id в lowerCamelCase (docs/project/figma/manifest.md, «Именование»)")
                 else:
                     example_ids.append(example["id"])
                 if "caption" in example and not isinstance(example["caption"], str):
@@ -1378,12 +1410,17 @@ def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C90
                     if sample_file(registry, owner, example.get("sample")) is None:
                         error(
                             path,
-                            f"{where}: sample «{example.get('sample')}» — нет образца компонента; min и max не используются (раздел 5.1)",  # noqa: E501
+                            f"{where}: sample «{example.get('sample')}» — нет образца компонента; "
+                            "min и max не используются (docs/project/figma/manifest.md, «Примеры компонентов»)",
                         )
                     continue
                 demo = owner.entity / DEMOS / f"{example.get('demo')}.json"
                 if not isinstance(example.get("demo"), str) or demo not in elements:
-                    error(path, f"{where}: demo «{example.get('demo')}» — нет файла в {DEMOS}/ сущности (раздел 5.2)")
+                    error(
+                        path,
+                        f"{where}: demo «{example.get('demo')}» — нет файла в {DEMOS}/ сущности "
+                        "(docs/project/figma/manifest.md, «Демонстрации»)",
+                    )
                 else:
                     used.add(demo)
             for name in duplicates(example_ids):
@@ -1392,9 +1429,17 @@ def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C90
             error(path, f"id секции «{name}» повторяется")
         kinds = [s.get("type") for s in data["sections"] if isinstance(s, dict)]
         if kinds.count("history") != 1 or kinds[-1] != "history":
-            error(path, "секция history обязательна, одна и последняя (раздел 4.2)")
+            error(
+                path,
+                "секция history обязательна, одна и последняя "
+                "(docs/project/figma/manifest.md, «Секции по видам сущностей»)",
+            )
         if kinds.count("platformSupport") != 1 or kinds[-2:] != ["platformSupport", "history"]:
-            error(path, "секция platformSupport обязательна, одна и стоит перед history (раздел 4.2)")
+            error(
+                path,
+                "секция platformSupport обязательна, одна и стоит перед history "
+                "(docs/project/figma/manifest.md, «Секции по видам сущностей»)",
+            )
     for path in sorted(p for p in elements if p.parent.name == DEMOS and p not in used):
         error(path, "демонстрация не используется ни одним манифестом")
 
