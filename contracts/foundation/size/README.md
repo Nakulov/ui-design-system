@@ -20,7 +20,6 @@ Figma-компонента (`figma.json`).
 | `definitions/SizeScale.json`  | Вспомогательное перечисление: именованные значения шкалы. |
 | `definitions/SizeCustom.json` | Вспомогательный объект: произвольный размер вне шкалы.    |
 | `figma.json`                  | Отображение в Figma: области применения переменных.       |
-| `changelog.json`              | Журнал изменений API.                                     |
 | `preview.json`                | Превью величины на странице документации Figma.           |
 
 Величины шкалы задаются в темах: по умолчанию — `themes/default/Size.values.json`.

@@ -17,7 +17,6 @@ Auto Layout.
 | `definitions/PaddingSymmetric.json` | Отступы по горизонтали и по вертикали.                  |
 | `definitions/PaddingSides.json`     | Отступы для каждой стороны.                             |
 | `docs.json`                         | Манифест документации Figma: секции страницы и примеры. |
-| `changelog.json`                    | Журнал изменений API.                                   |
 | `demos/`                            | Демонстрации для страницы документации Figma.           |
 
 ## Варианты

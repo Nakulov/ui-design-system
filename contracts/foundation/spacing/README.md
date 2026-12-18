@@ -15,7 +15,6 @@
 | `definitions/SpacingScale.json`  | Вспомогательное перечисление: именованные значения шкалы. |
 | `definitions/SpacingCustom.json` | Вспомогательный объект: произвольный отступ вне шкалы.    |
 | `figma.json`                     | Отображение в Figma: области применения переменных.       |
-| `changelog.json`                 | Журнал изменений API.                                     |
 | `preview.json`                   | Превью величины на странице документации Figma.           |
 
 Величины шкалы задаются в темах: по умолчанию — `themes/default/Spacing.values.json`.

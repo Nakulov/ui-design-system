@@ -23,7 +23,6 @@
 | `Icon.json`                  | Публичный контракт: служебные символы.                              |
 | `definitions/IconScale.json` | Вспомогательное перечисление: имена символов.                       |
 | `definitions/IconValue.json` | Тип величины в теме: файл SVG и отражение при письме справа налево. |
-| `changelog.json`             | Журнал изменений API.                                               |
 | `preview.json`               | Превью величины на странице документации Figma.                     |
 
 Рисунки задаются в темах: по умолчанию — `themes/default/Icon.values.json` и файлы `themes/default/icons/*.svg`.

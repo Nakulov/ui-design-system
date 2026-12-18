@@ -22,7 +22,6 @@
 | `definitions/AppearanceSelectable.json` | Положения выбора выбираемого компонента.                |
 | `definitions/AppearanceFocusable.json`  | Состояния компонента, принимающего фокус ввода.         |
 | `docs.json`                             | Манифест документации Figma: секции страницы и примеры. |
-| `changelog.json`                        | Журнал изменений API.                                   |
 | `demos/`                                | Демонстрации для страницы документации Figma.           |
 
 ## Варианты

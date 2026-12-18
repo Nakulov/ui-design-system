@@ -26,7 +26,6 @@
 | `definitions/LayoutPinStretchVertical.json`   | Растяжение между верхней и нижней сторонами.                     |
 | `definitions/LayoutPinReference.json`         | Точка отсчёта смещений: `edge`, `content`.                       |
 | `docs.json`                                   | Манифест документации Figma: секции страницы и примеры.          |
-| `changelog.json`                              | Журнал изменений API.                                            |
 | `demos/`                                      | Демонстрации для страницы документации Figma.                    |
 | `samples/`                                    | Образцы: `min.json`, `max.json`.                                 |
 

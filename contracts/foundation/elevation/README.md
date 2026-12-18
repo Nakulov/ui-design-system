@@ -18,7 +18,6 @@
 | `Elevation.json`                  | Публичный контракт: уровни и произвольная тень.           |
 | `definitions/ElevationScale.json` | Вспомогательное перечисление: именованные уровни.         |
 | `definitions/ElevationStyle.json` | Вспомогательный объект: параметры тени уровня и `custom`. |
-| `changelog.json`                  | Журнал изменений API.                                     |
 | `preview.json`                    | Превью величины на странице документации Figma.           |
 
 Параметры уровней задаются в темах: по умолчанию — `themes/default/Elevation.values.json`.

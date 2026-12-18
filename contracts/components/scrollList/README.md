@@ -35,7 +35,6 @@
 | `definitions/ScrollListGridSpanMode.json`   | Ширина без числа: `full`.                                                      |
 | `definitions/ScrollListPager.json`          | Пейджер: промежуток, начальная страница, страницы.                             |
 | `docs.json`                                 | Манифест документации Figma: секции страницы и примеры.                        |
-| `changelog.json`                            | Журнал изменений API.                                                          |
 | `samples/`                                  | Образцы: `min.json`, `max.json` и по одному на сценарий (`search.json` и др.). |
 
 ## Варианты
