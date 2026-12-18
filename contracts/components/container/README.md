@@ -31,7 +31,6 @@
 | `definitions/ContainerVerticalAlignment.json`      | Положение по вертикали: `top`, `center`, `bottom`.                         |
 | `definitions/ContainerRowAlignment.json`           | Выравнивание в строке: `top`, `center`, `bottom`, `baseline`.              |
 | `docs.json`                                        | Манифест документации Figma: секции страницы и примеры.                    |
-| `changelog.json`                                   | Журнал изменений API.                                                      |
 | `samples/`                                         | Образцы: `min.json`, `max.json`.                                           |
 
 ## Варианты

@@ -28,7 +28,6 @@
 | `definitions/ImageAlignment.json`    | Положение картинки: девять точек от `topStart` до `bottomEnd`.            |
 | `figma.json`                         | Figma-компонент: образцы вариантов `source`.                              |
 | `docs.json`                          | Манифест документации Figma: секции страницы и примеры.                   |
-| `changelog.json`                     | Журнал изменений API.                                                     |
 | `samples/`                           | Образцы: `min`, `max`, `icon`, `productPhoto`, `avatarOnline`, `appIcon`. |
 
 ## Варианты

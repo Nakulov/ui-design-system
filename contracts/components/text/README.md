@@ -28,7 +28,6 @@
 | `definitions/MaxLinesMode.json`   | Число строк без величины: `unlimited`.                                   |
 | `figma.json`                      | Figma-компоненты `Text` и `text/icon`: образцы, свойства.                |
 | `docs.json`                       | Манифест документации Figma: секции страницы и примеры.                  |
-| `changelog.json`                  | Журнал изменений API.                                                    |
 | `samples/`                        | Образцы: `min`, `max`, `priceWithLink`, `inStock`, `label`, `iconLabel`. |
 
 ## Варианты
