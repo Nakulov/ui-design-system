@@ -1,6 +1,6 @@
 # Figma
 
-Как контракты выглядят в Figma и как это проверить. Отображение задаёт `specifications/figma-mapping.md`, документацию в Figma — `specifications/figma-documentation.md`, набор данных — `specifications/bundle-format.md`.
+Как контракты выглядят в Figma и как это проверить. Отображение задаёт `specifications/figma-mapping.md`, документацию в Figma — `specifications/figma-documentation.md`, набор данных — [architecture/bundle.md](../architecture/bundle.md).
 
 | Префикс ID | Файл | О чём |
 |------------|------|-------|

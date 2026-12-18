@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Сборка набора данных плагина Figma (bundle-format.md).
+"""Сборка набора данных плагина Figma (docs/project/architecture/bundle.md).
 
 Запуск: python3 tools/bundle.py [--out <файл>] [--branch <ветка>]
 Сначала выполняются проверки tools/validate.py; при ошибках набор не собирается.
@@ -35,7 +35,7 @@ SECTION_RE = re.compile(r"^## (.+)$", re.MULTILINE)
 
 
 def rewrite_refs(node, file):  # noqa: ANN001, ANN201
-    """Копия узла контракта: $ref и extends — идентификаторы целевых контрактов (раздел 3.1)."""
+    """Копия узла контракта: $ref и extends — идентификаторы целевых контрактов (bundle.md, «Контракты»)."""
     if isinstance(node, list):
         return [rewrite_refs(item, file) for item in node]
     if not isinstance(node, dict):
@@ -50,7 +50,7 @@ def rewrite_refs(node, file):  # noqa: ANN001, ANN201
 
 
 def value(node, file, theme_dir):  # noqa: ANN001, ANN201
-    """Величина файла значений: алиас — ссылкой, пути ресурсов — от корня репозитория (раздел 3.2)."""
+    """Величина файла значений: алиас — ссылкой, пути ресурсов — от корня репозитория (bundle.md, «Значения»)."""
     if isinstance(node, dict) and "$ref" in node and "value" in node:
         return {"alias": f"{ref_id(file, node['$ref'])}#{node['value']}"}
     if isinstance(node, dict):
@@ -77,7 +77,7 @@ def collect_values(theme_dir):  # noqa: ANN001, ANN201, D103
 
 
 def collect_figma():  # noqa: ANN201
-    """Файлы figma.json по идентификатору контракта, без $ref (раздел 3.6)."""
+    """Файлы figma.json по идентификатору контракта, без $ref (bundle.md, «Отображение в Figma»)."""
     result = {}
     for file in sorted(CONTRACTS.glob("*/*/figma.json")):
         data = json.loads(file.read_text())
@@ -86,7 +86,7 @@ def collect_figma():  # noqa: ANN201
 
 
 def collect_changelogs():  # noqa: ANN201
-    """Журналы изменений по идентификатору публичного контракта, без $ref (раздел 3.10)."""
+    """Журналы изменений по идентификатору публичного контракта, без $ref (bundle.md, «Журналы изменений»)."""
     result = {}
     for file in sorted(CONTRACTS.glob("*/*/changelog.json")):
         data = json.loads(file.read_text())
@@ -104,12 +104,12 @@ def collect_samples(registry):  # noqa: ANN001, ANN201, D103
 
 
 def collect_screens():  # noqa: ANN201
-    """Демо-экраны по имени файла без .json (раздел 3.9)."""
+    """Демо-экраны по имени файла без .json (bundle.md, «Демо-экраны»)."""
     return {file.stem: json.loads(file.read_text()) for file in sorted(SCREENS.glob("*.json"))}
 
 
 def collect_presets():  # noqa: ANN201
-    """Описания пресетов по идентификатору figma/presets/<Имя> (раздел 3.13)."""
+    """Описания пресетов по идентификатору figma/presets/<Имя> (bundle.md, «Пресеты»)."""
     return {f"figma/presets/{file.stem}": json.loads(file.read_text()) for file in sorted(PRESETS.glob("*.json"))}
 
 
@@ -121,7 +121,7 @@ def collect_icons(values, theme_dir):  # noqa: ANN001, ANN201, ARG001, D103
 
 
 def sections(readme):  # noqa: ANN001, ANN201
-    """Разделы второго уровня: заголовок → текст в исходном Markdown без заголовка (раздел 3.5)."""
+    """Разделы второго уровня: заголовок → текст в исходном Markdown без заголовка (bundle.md, «Тексты»)."""
     text = readme.read_text()
     found = list(SECTION_RE.finditer(text))
     return {
@@ -141,7 +141,10 @@ def collect_texts(registry):  # noqa: ANN001, ANN201, D103
 
 
 def collect_documentation():  # noqa: ANN201
-    """Элементы оформления документации, превью величин и демонстрации по пути без .json (раздел 3.7)."""
+    """Элементы оформления документации, превью величин и демонстрации по пути без .json.
+
+    Формат — bundle.md, «Элементы оформления документации».
+    """
     files = sorted(
         [*ELEMENTS.glob("*.json"), *CONTRACTS.glob(f"*/*/{PREVIEW}"), *CONTRACTS.glob(f"*/*/{DEMOS}/*.json")]
     )
@@ -149,7 +152,7 @@ def collect_documentation():  # noqa: ANN201
 
 
 def example_source(registry, owner, example):  # noqa: ANN001, ANN201
-    """Demo — идентификатор демонстрации, sample — ключ образца в samples (раздел 3.8, правило 2)."""
+    """Demo — идентификатор демонстрации, sample — ключ образца в samples (bundle.md, «Манифесты документации»)."""
     if "demo" in example:
         return {**example, "demo": element_id(owner.entity / DEMOS / f"{example['demo']}.json")}
     contract, _, name = example["sample"].rpartition("#")
@@ -159,7 +162,10 @@ def example_source(registry, owner, example):  # noqa: ANN001, ANN201
 
 
 def collect_manifests(registry):  # noqa: ANN001, ANN201
-    """Манифесты документации по идентификатору контракта; примеры — идентификаторами (раздел 3.8)."""
+    """Манифесты документации по идентификатору контракта; примеры — идентификаторами.
+
+    Формат — bundle.md, «Манифесты документации».
+    """
     result = {}
     for file in sorted(CONTRACTS.glob("*/*/docs.json")):
         data = json.loads(file.read_text())
@@ -185,7 +191,7 @@ def git(*args):  # noqa: ANN002, ANN201
 
 
 def collect_source(branch):  # noqa: ANN001, ANN201
-    """Состояние репозитория, из которого собран набор (раздел 3.11)."""
+    """Состояние репозитория, из которого собран набор (bundle.md, «Источник»)."""
     commit = git("rev-parse", "HEAD")
     if commit is None:
         return {"commit": None, "committedAt": None, "branch": None, "dirty": False}
@@ -201,7 +207,7 @@ def collect_source(branch):  # noqa: ANN001, ANN201
 
 
 def dangling(bundle):  # noqa: ANN001, ANN201, C901, PLR0912
-    """Ссылки набора на отсутствующие сущности (раздел 5, правило 3)."""
+    """Ссылки набора на отсутствующие сущности (bundle.md, «Сборка»)."""
     contracts, values = bundle["contracts"], bundle["values"]
 
     def walk(node, at):  # noqa: ANN001, ANN202

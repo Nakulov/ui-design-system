@@ -1,18 +1,18 @@
-// Набор данных плагина: типы и проверка совместимости (specifications/bundle-format.md).
+// Набор данных плагина: типы и проверка совместимости (docs/project/architecture/bundle.md).
 
-/** Версия bundleFormat, которую поддерживает плагин (раздел 4). */
+/** Версия bundleFormat, которую поддерживает плагин (bundle.md, «Совместимость»). */
 export const SUPPORTED_FORMAT = "0.15";
 
-/** Адрес набора на GitHub Pages по умолчанию (раздел 6). */
+/** Адрес набора на GitHub Pages по умолчанию (bundle.md, «Доставка»). */
 export const DEFAULT_URL = "https://nakulov.github.io/ui-design-system/bundle.json";
 
-/** Откуда открыт набор: с GitHub или из файла (раздел 6). */
+/** Откуда открыт набор: с GitHub или из файла (bundle.md, «Доставка»). */
 export type Origin = "github" | "file";
 
-/** Идентификатор сущности: путь от корня репозитория без .json; вариант — после «#» (раздел 2). */
+/** Идентификатор сущности: путь от корня репозитория без .json; вариант — после «#» (bundle.md, «Идентификаторы»). */
 export type Id = string;
 
-/** Контракт с идентификаторами вместо относительных $ref и extends (раздел 3.1). */
+/** Контракт с идентификаторами вместо относительных $ref и extends (bundle.md, «Контракты»). */
 export type Contract = {
   name: string;
   type: string;
@@ -34,10 +34,10 @@ export type Values = {
 
 export type Icon = { svg: string; mirrored: boolean };
 
-/** Содержимое figma.json без $ref (раздел 3.6); у foundation-сущности — figma-mapping.md, раздел 6.3. */
+/** Содержимое figma.json без $ref (bundle.md, «Отображение в Figma»); у foundation-сущности — figma-mapping.md, раздел 6.3. */
 export type FigmaProject = { scopes?: string[]; publish?: boolean; [field: string]: unknown };
 
-/** Состояние репозитория, из которого собран набор (раздел 3.11); вне Git — null. */
+/** Состояние репозитория, из которого собран набор (bundle.md, «Источник»); вне Git — null. */
 export type Source = { commit: string | null; committedAt: string | null; branch: string | null; dirty: boolean };
 
 export type Bundle = {
@@ -48,20 +48,20 @@ export type Bundle = {
   values: Record<Id, Values>;
   figma: Record<Id, FigmaProject>;
   samples: Record<Id, unknown>;
-  /** Демо-экраны по имени файла (раздел 3.9). */
+  /** Демо-экраны по имени файла (bundle.md, «Демо-экраны»). */
   screens: Record<string, unknown>;
-  /** Описания пресетов по идентификатору figma/presets/<Имя> (раздел 3.13). */
+  /** Описания пресетов по идентификатору figma/presets/<Имя> (bundle.md, «Пресеты»). */
   presets: Record<Id, Preset>;
   icons: Record<Id, Icon>;
   /** Разделы README: заголовок → исходный Markdown. */
   texts: Record<Id, Record<string, string>>;
-  /** Элементы оформления документации, превью и демонстрации (раздел 3.7). */
+  /** Элементы оформления документации, превью и демонстрации (bundle.md, «Элементы оформления документации»). */
   documentation: Record<Id, Element>;
-  /** Манифесты документации по идентификатору контракта (раздел 3.8). */
+  /** Манифесты документации по идентификатору контракта (bundle.md, «Манифесты документации»). */
   manifests: Record<Id, Manifest>;
-  /** Журналы изменений по идентификатору публичного контракта (раздел 3.10). */
+  /** Журналы изменений по идентификатору публичного контракта (bundle.md, «Журналы изменений»). */
   changelogs: Record<Id, Changelog>;
-  /** Пункты чеклиста готовности к релизу в Figma (раздел 3.12). */
+  /** Пункты чеклиста готовности к релизу в Figma (bundle.md, «Чеклист готовности»). */
   checklist: Checklist;
 };
 
@@ -133,7 +133,7 @@ export function compare(built: Source, bundle: Source): string {
   return difference < 0 ? "отстаёт" : "новее набора";
 }
 
-/** Совпадает основная версия, а до 1.0 — и дополнительная (раздел 4, правило 1). */
+/** Совпадает основная версия, а до 1.0 — и дополнительная (bundle.md, «Совместимость»). */
 export function isSupported(version: string): boolean {
   const [major, minor] = version.split(".");
   const [supportedMajor, supportedMinor] = SUPPORTED_FORMAT.split(".");
@@ -151,7 +151,7 @@ export function readBundle(data: unknown, origin: Origin): { bundle: Bundle; sum
     return { error: "В наборе нет specVersions.bundleFormat: файл собран не tools/bundle.py" };
   }
   if (!isSupported(version)) {
-    // Набор с GitHub всегда из актуального dev: отстаёт плагин (раздел 4, правило 2).
+    // Набор с GitHub всегда из актуального dev: отстаёт плагин (bundle.md, «Совместимость»).
     const fix = origin === "github" ? "обновите плагин (git pull, npm run build)" : "пересоберите набор или обновите плагин";
     return { error: `Набор формата ${version}, плагин поддерживает ${SUPPORTED_FORMAT}: ${fix}` };
   }

@@ -8,7 +8,7 @@ import { Report } from "./report";
 import { fill } from "./samples";
 
 const ELEMENTS = "figma/documentation/elements/";
-/** Превью величин foundation лежит в сущности: `foundation/spacing/preview` (bundle-format.md, раздел 3.7). */
+/** Превью величин foundation лежит в сущности: `foundation/spacing/preview` (docs/project/architecture/bundle.md, «Элементы оформления документации»). */
 const PREVIEW = "preview";
 const OVERVIEW = "docs/overview";
 const USAGE = "Рекомендации по использованию";

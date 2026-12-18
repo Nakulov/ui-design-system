@@ -19,7 +19,9 @@ CHECKLIST = (
     ROOT / "figma" / "releaseChecklist.json"
 )  # пункты чеклиста готовности к релизу (docs/project/figma/checklist.md, «Данные чеклиста»)
 PRESETS = ROOT / "figma" / "presets"  # описания пресетов: figma/presets/<Имя>.json (figma-mapping.md, раздел 11.2)
-SCREENS = ROOT / "screens"  # демо-экраны: screens/<имя>.json в формате образцов (bundle-format.md, раздел 3.9)
+SCREENS = (
+    ROOT / "screens"
+)  # демо-экраны: screens/<имя>.json в формате образцов (docs/project/architecture/bundle.md, «Демо-экраны»)
 DEFINITIONS = "definitions"  # вспомогательные определения сущности (раздел 11.1)
 PREVIEW = "preview.json"  # превью величин foundation (figma-documentation.md, раздел 5)
 DEMOS = "demos"  # демонстрации core: demos/<имя>.json (figma-documentation.md, раздел 5)
@@ -78,7 +80,7 @@ def is_element(path):  # noqa: ANN001, ANN201
 
 
 def element_id(path):  # noqa: ANN001, ANN201
-    """Ключ шаблона-модели в наборе: путь без .json от contracts/ или от корня репозитория (bundle-format.md, раздел 3.7)."""  # noqa: E501
+    """Ключ шаблона-модели в наборе: путь без .json от contracts/ или от корня репозитория (docs/project/architecture/bundle.md, «Элементы оформления документации»)."""  # noqa: E501
     base = CONTRACTS if path.is_relative_to(CONTRACTS) else ROOT
     return path.relative_to(base).with_suffix("").as_posix()
 
