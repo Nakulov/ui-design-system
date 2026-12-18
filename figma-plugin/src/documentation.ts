@@ -90,7 +90,7 @@ export class DocumentationBuilder {
     const foundation = Object.entries(this.bundle.contracts)
       .filter(([id]) => id.startsWith("foundation/") && isMain(id) && this.bundle.values[id])
       .sort(([, a], [, b]) => a.name.localeCompare(b.name));
-    // Страницы core и компонентов — у сущностей с манифестом (documentation-manifest.md, раздел 2).
+    // Страницы core и компонентов — у сущностей с манифестом (docs/project/figma/manifest.md, «Структура»).
     const manifested = (layer: string) => Object.entries(this.bundle.contracts)
       .filter(([id]) => id.startsWith(layer) && this.bundle.manifests[id])
       .sort(([, a], [, b]) => a.name.localeCompare(b.name));
@@ -203,7 +203,7 @@ export class DocumentationBuilder {
     return this.element(`${ELEMENTS}grid`, { items });
   }
 
-  /** Строка `Component` у компонента: поля базовой модели, у `appearance` — контексты (documentation-manifest.md, раздел 4.2). */
+  /** Строка `Component` у компонента: поля базовой модели, у `appearance` — контексты (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
   private base(contract: Contract): Model[] {
     const base = contract.extends ? this.bundle.contracts[contract.extends] : undefined;
     if (!base) return [];

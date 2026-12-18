@@ -9,6 +9,7 @@
 | — | [plugin.md](plugin.md) | сборка и запуск плагина |
 | — | [check.md](check.md) | проверка PR в Figma до слияния |
 | — | [documentation.md](documentation.md) | страницы документации в Figma, элементы оформления |
+| — | [manifest.md](manifest.md) | формат docs.json: секции, примеры, демонстрации |
 | — | [checklist.md](checklist.md) | статус figma, пункты чеклиста готовности |
 
 Формат правила — [contracts/README.md](../contracts/README.md#формат-правила). Устройство исходников плагина — [architecture/figma-plugin.md](../architecture/figma-plugin.md).

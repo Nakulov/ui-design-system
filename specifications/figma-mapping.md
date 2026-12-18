@@ -18,7 +18,7 @@
 Set (раздел 3.2).
 
 Документ не меняет формат контрактов (`schema-format.md`) и не описывает документацию компонентов
-([documentation.md](../docs/project/figma/documentation.md), `documentation-manifest.md`). Документация использует объекты, созданные по этой
+([documentation.md](../docs/project/figma/documentation.md), [manifest.md](../docs/project/figma/manifest.md)). Документация использует объекты, созданные по этой
 спецификации.
 
 ## 2. Ответственность
