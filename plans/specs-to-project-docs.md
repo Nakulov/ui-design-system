@@ -266,7 +266,7 @@ README сущностей:
   - [x] Приёмка
 - PR 13: папки `specifications/` нет
   - [x] Задача 16: перенос раздела 11, удаление `figma-mapping.md`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - пользователь отмечает, какие открытые вопросы завести в Backlog (список — в конце плана);
@@ -1022,21 +1022,21 @@ README сущностей:
 - [x] 8. Коммит «Папки specifications/ больше нет»
 
 ### Приёмка
-- [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
-- [ ] Запустить `ruff format --check` — «files already formatted»
-- [ ] Запустить `ruff check` — «All checks passed!»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
-- [ ] Запустить `npm --prefix figma-plugin run build` — без ошибок
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
-- [ ] Запустить `test ! -e specifications` — выход 0
-- [ ] Запустить `! git grep -nE "specifications/|schema-format|component-model|bundle-format|figma-mapping|figma-documentation|documentation-manifest" -- . ':!plans'` — вывода нет
-- [ ] Запустить `! git grep -nE "раздел[^ ]* [0-9]|§ ?[0-9]" -- . ':!plans'` — вывода нет
-- [ ] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Список открытых вопросов показан пользователю
+- [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён» — ✋ вручную: текст PR пишет человек или `execute`, таблица — строки карты разделов для `figma-mapping.md`, разделы 11, 11.1–11.3 и 12
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
+- [x] Запустить `ruff format --check` — «files already formatted»
+- [x] Запустить `ruff check` — «All checks passed!»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
+- [x] Запустить `npm --prefix figma-plugin run build` — без ошибок
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
+- [x] Запустить `test ! -e specifications` — выход 0
+- [x] Запустить `! git grep -nE "specifications/|schema-format|component-model|bundle-format|figma-mapping|figma-documentation|documentation-manifest" -- . ':!plans'` — вывода нет
+- [x] Запустить `! git grep -nE "раздел[^ ]* [0-9]|§ ?[0-9]" -- . ':!plans'` — вывода нет
+- [x] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
+- [x] Критерии цели из «Обзора» — по пунктам
+- [x] Список открытых вопросов показан пользователю — ✋ вручную: список — в конце плана (30 вопросов), показывает `execute`
 
 ## Открыто
 Нет.
