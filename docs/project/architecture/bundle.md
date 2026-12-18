@@ -14,7 +14,7 @@
 1. Идентификатор контракта — логический `<слой>/<сущность>/<Имя>` без корня `contracts/` и без `definitions/`,
    например `components/badge/Badge` и `components/badge/BadgeContent`; у внутреннего контракта темы — путь от
    корня репозитория без `.json`, например `themes/default/ColorPalette` ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)). Он
-   совпадает с ключом `ref` в `sharedPluginData` объектов Figma (`specifications/figma-mapping.md`, раздел 7.1).
+   совпадает с ключом `ref` в `sharedPluginData` объектов Figma ([Идентификация объектов](../figma/update.md#идентификация-объектов)).
 2. Вариант, образец или символ указывается после `#`: `themes/default/ColorPalette#gold68`,
    `components/badge/Badge#count`, `foundation/icon/Icon#close`.
 
@@ -140,7 +140,7 @@
    ([Журнал изменений](../contracts/release.md#журнал-изменений)), например `components/badge/Badge`.
 2. Значение — содержимое журнала без `$ref`: записи `entries` целиком, от новых к старым.
 3. Плагин берёт из журнала переименования (`kind: "renamed"`), чтобы сохранять узлы Figma при обновлении
-   (`specifications/figma-mapping.md`, раздел 7).
+   ([Переименование значения variant](../figma/update.md#переименование-значения-variant)).
 
 ### Источник
 

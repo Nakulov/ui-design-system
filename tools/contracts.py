@@ -164,7 +164,10 @@ class Contract:  # noqa: D101
 
     @property
     def id(self):  # noqa: ANN201
-        """`<слой>/<сущность>/<Имя>` без корня и definitions/; вне contracts/ — путь от корня (figma-mapping.md, раздел 7.1)."""  # noqa: E501
+        """`<слой>/<сущность>/<Имя>` без корня и definitions/; вне contracts/ — путь от корня.
+
+        Идентификация объектов: docs/project/figma/update.md, «Идентификация объектов».
+        """
         return f"{scope(self.path)}/{self.path.stem}"
 
     @property

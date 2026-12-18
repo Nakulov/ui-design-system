@@ -1,4 +1,4 @@
-// Метки сборок на корне документа (figma-mapping.md, раздел 7, правило 11).
+// Метки сборок на корне документа (docs/project/figma/update.md, «Метка сборки»).
 import { mark, ref } from "./ids";
 import type { Build, Import, Imports } from "./messages";
 

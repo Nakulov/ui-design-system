@@ -259,8 +259,8 @@ README сущностей:
   - [x] Задача 13: перенос разделов 1–6 и 9 `figma-mapping.md`
   - [x] Приёмка
 - PR 11: обновление библиотеки описано в `figma/update.md`
-  - [ ] Задача 14: перенос раздела 7 `figma-mapping.md`
-  - [ ] Приёмка
+  - [x] Задача 14: перенос раздела 7 `figma-mapping.md`
+  - [x] Приёмка
 - PR 12: отрисовка модели описана в `figma/render.md`
   - [ ] Задача 15: перенос раздела 10 `figma-mapping.md`
   - [ ] Приёмка
@@ -947,25 +947,25 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. Перенести раздел по карте и П1–П6: правила 3, 8, 10 и 11 получают свои заголовки
-- [ ] 3. Ссылки по П7. `components.ts:27`–`:30`, `:113`, `:159`, `:181`, `:239`, `:252`; `foundation.ts:364`; `ids.ts:1`, `:25`; `messages.ts:7`; `imports.ts:1`; `render.ts:175`, `:207`, `:445`, `:538`; `bundle.ts:127`; `contracts.py:164`
-- [ ] 4. `docs/project/figma/README.md`, таблица: `| — | [update.md](update.md) | что сохраняется при повторной сборке, идентификаторы объектов |`. `docs/project/README.md`, строка `figma-plugin/`: добавить `[figma/update.md](figma/update.md)`
-- [ ] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 6. Коммит «Обновление библиотеки — в figma/update.md»
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. Перенести раздел по карте и П1–П6: правила 3, 8, 10 и 11 получают свои заголовки
+- [x] 3. Ссылки по П7. `components.ts:27`–`:30`, `:113`, `:159`, `:181`, `:239`, `:252`; `foundation.ts:364`; `ids.ts:1`, `:25`; `messages.ts:7`; `imports.ts:1`; `render.ts:175`, `:207`, `:445`, `:538`; `bundle.ts:127`; `contracts.py:164`
+- [x] 4. `docs/project/figma/README.md`, таблица: `| — | [update.md](update.md) | что сохраняется при повторной сборке, идентификаторы объектов |`. `docs/project/README.md`, строка `figma-plugin/`: добавить `[figma/update.md](figma/update.md)`
+- [x] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 6. Коммит «Обновление библиотеки — в figma/update.md»
 
 ### Приёмка
-- [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
-- [ ] Запустить `ruff format --check` — «files already formatted»
-- [ ] Запустить `ruff check` — «All checks passed!»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
-- [ ] Запустить `npm --prefix figma-plugin run build` — без ошибок
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
-- [ ] Запустить `! git grep -nE "раздел[^ ]* [1-9]([., )]|$)" -- tools figma-plugin/src contracts docs/project schemas` — вывода нет
-- [ ] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
+- [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён» — ✋ вручную: PR ещё не создан, таблицу пишет человек при открытии PR
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
+- [x] Запустить `ruff format --check` — «files already formatted»
+- [x] Запустить `ruff check` — «All checks passed!»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
+- [x] Запустить `npm --prefix figma-plugin run build` — без ошибок
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
+- [x] Запустить `! git grep -nE "раздел[^ ]* [1-9]([., )]|$)" -- tools figma-plugin/src contracts docs/project schemas` — вывода нет
+- [x] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
 
 ## PR 12: отрисовка модели описана в `figma/render.md`
 **Объём:** `docs/project/figma/{render,README,check,mapping,figma-json,update,documentation,manifest}.md`, `docs/project/README.md`, `docs/project/contracts/new-component.md`, `render.ts`, `components.ts`, `samples.ts`, `tools/{validate,presets}.py`, README `Text`, `TextField`, `Container`, `specifications/figma-mapping.md`; ≈ 19 файлов

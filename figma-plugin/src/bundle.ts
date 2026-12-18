@@ -125,7 +125,7 @@ export type Summary = {
 
 const SECTIONS = ["contracts", "values", "figma", "samples", "screens", "presets", "icons", "texts", "documentation", "manifests", "changelogs", "checklist"] as const;
 
-/** Сравнение сборки в файле с открытым набором (figma-mapping.md, раздел 7, правило 11). */
+/** Сравнение сборки в файле с открытым набором (docs/project/figma/update.md, «Метка сборки»). */
 export function compare(built: Source, bundle: Source): string {
   if (built.dirty || bundle.dirty || !built.commit || !bundle.commit) return "нельзя сравнить";
   if (built.commit === bundle.commit) return "совпадает";

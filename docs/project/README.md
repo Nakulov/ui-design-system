@@ -11,7 +11,7 @@
 | меняешь величины в `themes/` | [model.md](contracts/model.md), [values.md](contracts/values.md) | `validate.py` |
 | меняешь `figma.json` или отображение в Figma | [figma/mapping.md](figma/mapping.md), [figma/figma-json.md](figma/figma-json.md); `specifications/figma-mapping.md` | `validate.py` |
 | меняешь пресет в `figma/presets/` | [figma/presets.md](figma/presets.md); `specifications/figma-mapping.md`, раздел 11 | `presets.py`, `validate.py` |
-| меняешь плагин в `figma-plugin/` | [architecture/figma-plugin.md](architecture/figma-plugin.md), [figma/mapping.md](figma/mapping.md) | `typecheck`, `build` |
+| меняешь плагин в `figma-plugin/` | [architecture/figma-plugin.md](architecture/figma-plugin.md), [figma/mapping.md](figma/mapping.md), [figma/update.md](figma/update.md) | `typecheck`, `build` |
 | меняешь скрипт `tools/*.py` | [architecture/README.md](architecture/README.md) | `ruff format`, `ruff check`, `validate.py` |
 | меняешь то, что рисует плагин | [figma/check.md](figma/check.md), [figma/plugin.md](figma/plugin.md) | `bundle.py`, `build`, затем проверка в Figma |
 | ищешь, где что лежит | [architecture/README.md](architecture/README.md) | — |
