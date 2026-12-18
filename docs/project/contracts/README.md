@@ -1,6 +1,6 @@
 # Контракты
 
-Как проектировать модели и вести файлы в `contracts/` и `themes/`. Формат контракта задаёт [format.md](format.md), остальные файлы — `specifications/schema-format.md`, поведение компонента — его README. Здесь — то, чего в них нет.
+Как проектировать модели и вести файлы в `contracts/` и `themes/`. Формат контракта задаёт [format.md](format.md), остальные файлы — [files.md](files.md), [values.md](values.md), [release.md](release.md), поведение компонента — его README. Здесь — то, чего в них нет.
 
 ## Файлы
 

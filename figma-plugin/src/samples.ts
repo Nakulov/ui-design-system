@@ -17,7 +17,7 @@ const CARD_WIDTH = 360;
 const DOCUMENTATION_CARD_WIDTH = 600;
 const CARD_PADDING = 16;
 const LABEL_FONT: FontName = { family: "Inter", style: "Regular" };
-/** Образцы, сгенерированные из контракта (schema-format.md, раздел 11.1): проверяют ветки ядра, а не вид. */
+/** Образцы, сгенерированные из контракта (docs/project/contracts/files.md, «Образцы»): проверяют ветки ядра, а не вид. */
 const GENERATED = ["min", "max"];
 /** Строка элементов оформления, превью и демонстраций документации (docs/project/figma/documentation.md, «Библиотека оформления»). */
 const DOCUMENTATION = "figma/documentation/elements";
