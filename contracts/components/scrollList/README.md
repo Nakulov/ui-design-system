@@ -102,7 +102,7 @@ ScrollListGridSpan: oneOf
 отступ у содержимого: он есть в начале и в конце, а при прокрутке элементы доезжают до края окна. Ячейка элемента
 поперёк оси — на всю ширину (высоту) содержимого; вдоль оси — по компоненту или по `viewportFraction`.
 
-**Ключ элемента** — `id` компонента (`component-model.md`, раздел 5); без `id` — позиция. Если в модели с сервера `id`
+**Ключ элемента** — `id` компонента ([`Component`](../../core/component/README.md#поле-id)); без `id` — позиция. Если в модели с сервера `id`
 повторяется, повторяющийся элемент получает ключ по позиции, платформа не падает. Образцы с повтором `id` валидатор
 по-прежнему отклоняет.
 
@@ -5712,4 +5712,10 @@ sealed interface ScrollListGridSpan {
 - Не проверено: пейджер с `hug` поперёк оси — Compose `HorizontalPager` с `wrapContentHeight` и SwiftUI
   `.containerRelativeFrame` в стеке без высоты окна; проверяется на этапе 5.
 - Событие смены страницы и индикатор страниц — #219.
+- Имя — `ScrollList`, а не `List`: `List` совпадает с `kotlin.collections.List` (генераторы пишут `List<Component>`) и
+  со SwiftUI `List`.
+- В Figma `ScrollList`, как `Container`, — фрейм без Figma-компонента: внешний фрейм — окно (`padding`, оформление,
+  clip, высота — `layout.height`), внутренний — содержимое (`contentPadding`, `gap`, выравнивание или Auto Layout
+  `GRID` у сеток), каждый элемент — фрейм ячейки (в сетке — с `gridColumnSpan` / `gridRowSpan`). Прокрутку в
+  прототипе плагин не ставит.
 - Фрейм без `figma.json`: имя компонента добавляется вручную в `FRAMES` файлов `tools/validate.py`, `figma-plugin/src/checklist.ts` и `figma-plugin/src/render.ts` и в описания, где такие компоненты перечислены поимённо, — их находит `git grep -nE "Pressable.*ScrollList" -- "*.md"`.
