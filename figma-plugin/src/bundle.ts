@@ -103,7 +103,7 @@ export type ChangelogEntry = {
 
 export type Changelog = { entries: ChangelogEntry[] };
 
-/** Пример секции: демонстрация core или образец компонента по идентификатору и подпись (documentation-manifest.md, раздел 5). */
+/** Пример секции: демонстрация core или образец компонента по идентификатору и подпись (docs/project/figma/manifest.md, «Примеры»). */
 export type ManifestExample = { id: string; demo?: Id; sample?: Id; caption?: string };
 
 export type ManifestSection = { id: string; type: string; title?: string; examples?: ManifestExample[] };

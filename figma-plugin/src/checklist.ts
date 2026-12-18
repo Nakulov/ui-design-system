@@ -9,7 +9,7 @@ import type { Build, ChecklistView, Imports } from "./messages";
 /** `Container`, `Pressable` и `ScrollList` всегда рисуются телом: у них сокращённый чеклист (docs/project/figma/checklist.md, «Почему пункты отличаются»). */
 const FRAMES = ["components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"];
 
-/** Обязательные секции манифеста (documentation-manifest.md, раздел 4.2). */
+/** Обязательные секции манифеста (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
 const REQUIRED: Record<Exclude<ChecklistScope, "foundation">, string[]> = {
   component: ["overview", "properties", "variants", "usage", "platformSupport", "history"],
   container: ["overview", "properties", "variants", "usage", "platformSupport", "history"],
