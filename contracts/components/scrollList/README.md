@@ -5712,4 +5712,4 @@ sealed interface ScrollListGridSpan {
 - Не проверено: пейджер с `hug` поперёк оси — Compose `HorizontalPager` с `wrapContentHeight` и SwiftUI
   `.containerRelativeFrame` в стеке без высоты окна; проверяется на этапе 5.
 - Событие смены страницы и индикатор страниц — #219.
-- Фрейм без `figma.json`: имя компонента добавляется вручную в `FRAMES` и регулярное выражение сокращённого чеклиста в `tools/validate.py`, в `FRAMES` файлов `figma-plugin/src/checklist.ts` и `figma-plugin/src/render.ts`, в `specifications/figma-mapping.md` (разделы 3, 3.2, 3.4, 8.2, 8.3, 8.5, 10.1, 11.1), `specifications/figma-documentation.md` (раздел 3.5) и `specifications/schema-format.md` (раздел 12).
+- Фрейм без `figma.json`: имя компонента добавляется вручную в `FRAMES` файлов `tools/validate.py`, `figma-plugin/src/checklist.ts` и `figma-plugin/src/render.ts` и в описания, где такие компоненты перечислены поимённо, — их находит `git grep -nE "Pressable.*ScrollList" -- "*.md"`.

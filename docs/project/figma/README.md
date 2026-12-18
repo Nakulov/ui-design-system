@@ -8,5 +8,6 @@
 | `FIG-PRESET` | [presets.md](presets.md) | пресет или компонент, оси, длинный текст |
 | — | [plugin.md](plugin.md) | сборка и запуск плагина |
 | — | [check.md](check.md) | проверка PR в Figma до слияния |
+| — | [checklist.md](checklist.md) | статус figma, пункты чеклиста готовности |
 
 Формат правила — [contracts/README.md](../contracts/README.md#формат-правила). Устройство исходников плагина — [architecture/figma-plugin.md](../architecture/figma-plugin.md).

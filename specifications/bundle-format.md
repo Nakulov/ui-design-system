@@ -167,7 +167,7 @@
 ### 3.12. Чеклист готовности
 
 Содержимое `figma/releaseChecklist.json` как есть: `items` — пункты чеклиста готовности к релизу в Figma
-(`figma-mapping.md`, раздел 8.5). Плагин рисует их во фрейме Release Checklist (`figma-documentation.md`,
+([Данные чеклиста](../docs/project/figma/checklist.md#данные-чеклиста)). Плагин рисует их во фрейме Release Checklist (`figma-documentation.md`,
 раздел 3.5) и не держит их текст у себя.
 
 ### 3.13. Пресеты

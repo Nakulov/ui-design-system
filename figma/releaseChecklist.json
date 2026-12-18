@@ -25,7 +25,7 @@
     {
       "number": 3,
       "kind": "auto",
-      "text": "Вид, свойства, variant и режимы соответствуют контракту (раздел 9, пункт 4); Component Set пресетов корня — описаниям (раздел 11).",
+      "text": "Вид, свойства, variant и режимы соответствуют контракту; Component Set пресетов корня — описаниям.",
       "appliesTo": [
         "component",
         "foundation"
@@ -53,7 +53,7 @@
     {
       "number": 6,
       "kind": "manual",
-      "text": "Variant Component Set, включая состояния (раздел 3.5), режимы коллекций компонента (раздел 3.3) и пресеты фрейма `Presets` правильны в светлой теме.",
+      "text": "Variant Component Set, включая состояния, режимы коллекций компонента и пресеты фрейма `Presets` правильны в светлой теме.",
       "appliesTo": [
         "component",
         "foundation",

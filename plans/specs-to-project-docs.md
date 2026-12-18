@@ -230,8 +230,8 @@ README сущностей:
   - [x] Задача 2: схемы в `schemas/`
   - [x] Приёмка
 - PR 2: чеклист готовности проверяется схемой
-  - [ ] Задача 3: схема и проверка чеклиста, `figma/checklist.md`
-  - [ ] Приёмка
+  - [x] Задача 3: схема и проверка чеклиста, `figma/checklist.md`
+  - [x] Приёмка
 - PR 3: формат набора описан в `architecture/bundle.md`
   - [ ] Задача 4: перенос `bundle-format.md`
   - [ ] Приёмка
@@ -394,8 +394,8 @@ README сущностей:
 
 Тест: не применим — решение этапа 2; поведение подтверждают шаги 4 и 5.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. `schemas/releaseChecklist.schema.json`:
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. `schemas/releaseChecklist.schema.json`:
   ```json
   {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -462,7 +462,7 @@ README сущностей:
     }
   }
   ```
-- [ ] 3. `tools/validate.py`: удалить `checklist_spec`, рядом с другими схемами добавить константу, `check_checklist` заменить. `import itertools` — к импортам:
+- [x] 3. `tools/validate.py`: удалить `checklist_spec`, рядом с другими схемами добавить константу, `check_checklist` заменить. `import itertools` — к импортам:
   ```python
   CHECKLIST_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/releaseChecklist.schema.json").read_text()))
   ```
@@ -496,13 +496,13 @@ README сущностей:
   )
   ```
   Затем `python3 tools/sync.py` — в диффе `.idea/jsonSchemas.xml` новая запись.
-- [ ] 4. В `figma/releaseChecklist.json` убрать номера разделов:
+- [x] 4. В `figma/releaseChecklist.json` убрать номера разделов:
   - пункт 3: «Вид, свойства, variant и режимы соответствуют контракту; Component Set пресетов корня — описаниям.»
   - пункт 6: «Variant Component Set, включая состояния, режимы коллекций компонента и пресеты фрейма `Presets` правильны в светлой теме.»
 
   Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] 5. Временно поставить второму пункту `"number": 1` и запустить `python3 tools/validate.py` — «$.items[1].number: 1 после 1 — номера по возрастанию, без повторов», выход 1. Вернуть `2`. Так же `"kind": "hand"` — ошибка называет `items/1/kind`. Вернуть `"auto"`
-- [ ] 6. `docs/project/figma/checklist.md`:
+- [x] 5. Временно поставить второму пункту `"number": 1` и запустить `python3 tools/validate.py` — «$.items[1].number: 1 после 1 — номера по возрастанию, без повторов», выход 1. Вернуть `2`. Так же `"kind": "hand"` — ошибка называет `items/1/kind`. Вернуть `"auto"`
+- [x] 6. `docs/project/figma/checklist.md`:
   ````md
   # Чеклист готовности
 
@@ -541,26 +541,26 @@ README сущностей:
   - Публикация библиотеки — ручной пункт: плагин её не видит.
   ````
   Строка в таблице `docs/project/figma/README.md`: `| — | [checklist.md](checklist.md) | статус figma, пункты чеклиста готовности |`
-- [ ] 7. Удалить раздел 8 `figma-mapping.md` и пункт «чеклист готовности» раздела 12 `schema-format.md`; там же «кроме `Container`, `Pressable` и `ScrollList` (в Figma — фреймы, …)» → «кроме тех, что рисуются фреймом (`figma-mapping.md`, раздел 3.4)». Ссылки на раздел 8 — по П7: `schema-format.md` (8.2, 11.1), `bundle-format.md` (3.12), `figma-documentation.md` (3.5), `figma-mapping.md` (11.1), `docs/project/contracts/files.md:18`, `tools/contracts.py:20`, `tools/validate.py:64`, `checklist.ts:1`, `:9`, `bundle.ts:87`
-- [ ] 8. Последний пункт README `Container`, `Pressable`, `ScrollList` — одинаковый:
+- [x] 7. Удалить раздел 8 `figma-mapping.md` и пункт «чеклист готовности» раздела 12 `schema-format.md`; там же «кроме `Container`, `Pressable` и `ScrollList` (в Figma — фреймы, …)» → «кроме тех, что рисуются фреймом (`figma-mapping.md`, раздел 3.4)». Ссылки на раздел 8 — по П7: `schema-format.md` (8.2, 11.1), `bundle-format.md` (3.12), `figma-documentation.md` (3.5), `figma-mapping.md` (11.1), `docs/project/contracts/files.md:18`, `tools/contracts.py:20`, `tools/validate.py:64`, `checklist.ts:1`, `:9`, `bundle.ts:87`
+- [x] 8. Последний пункт README `Container`, `Pressable`, `ScrollList` — одинаковый:
   ```md
   - Фрейм без `figma.json`: имя компонента добавляется вручную в `FRAMES` файлов `tools/validate.py`, `figma-plugin/src/checklist.ts` и `figma-plugin/src/render.ts` и в описания, где такие компоненты перечислены поимённо, — их находит `git grep -nE "Pressable.*ScrollList" -- "*.md"`.
   ```
-- [ ] 9. Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»; `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 10. Коммит «Чеклист готовности проверяется схемой»
+- [x] 9. Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»; `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 10. Коммит «Чеклист готовности проверяется схемой»
 
 ### Приёмка
-- [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
-- [ ] Запустить `ruff format --check` — «files already formatted»
-- [ ] Запустить `ruff check` — «All checks passed!»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
-- [ ] Запустить `npm --prefix figma-plugin run build` — без ошибок
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts','checklist')]; sys.exit(str(d) if d else 0)"` — вывода нет
-- [ ] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
-- [ ] В наборе отличаются только тексты пунктов 3 и 6 чеклиста
+- [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён» — ✋ вручную: PR создаёт `execute`, таблица — в ответе задачи
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
+- [x] Запустить `ruff format --check` — «files already formatted»
+- [x] Запустить `ruff check` — «All checks passed!»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
+- [x] Запустить `npm --prefix figma-plugin run build` — без ошибок
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts','checklist')]; sys.exit(str(d) if d else 0)"` — вывода нет
+- [x] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
+- [x] В наборе отличаются только тексты пунктов 3 и 6 чеклиста
 
 ## PR 3: формат набора описан в `architecture/bundle.md`
 **Объём:** `docs/project/architecture/{bundle,README,figma-plugin}.md`, `docs/project/figma/{README,checklist}.md`, `figma-plugin/package.json`, `bundle.ts`, `code.ts`, `documentation.ts`, `samples.ts`, `ui.ts`, `tools/{bundle,contracts,validate}.py`, две спецификации; ≈ 16 файлов

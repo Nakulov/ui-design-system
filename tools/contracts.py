@@ -17,7 +17,7 @@ ELEMENTS = (
 )  # элементы оформления документации (figma-documentation.md, раздел 5)
 CHECKLIST = (
     ROOT / "figma" / "releaseChecklist.json"
-)  # пункты чеклиста готовности к релизу (figma-mapping.md, раздел 8.5)
+)  # пункты чеклиста готовности к релизу (docs/project/figma/checklist.md, «Данные чеклиста»)
 PRESETS = ROOT / "figma" / "presets"  # описания пресетов: figma/presets/<Имя>.json (figma-mapping.md, раздел 11.2)
 SCREENS = ROOT / "screens"  # демо-экраны: screens/<имя>.json в формате образцов (bundle-format.md, раздел 3.9)
 DEFINITIONS = "definitions"  # вспомогательные определения сущности (раздел 11.1)
