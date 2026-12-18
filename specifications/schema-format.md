@@ -59,7 +59,7 @@ figma/                 — данные плагина, не контракты 
    | `README.md`      | Описание сущности.                             | Раздел 11.2.                                  |
    | `figma.json`     | Отображение в Figma.                           | `figma-mapping.md`                            |
    | `docs.json`      | Манифест документации Figma.                   | [manifest.md](../docs/project/figma/manifest.md) |
-   | `changelog.json` | Журнал изменений API.                          | Раздел 11.4.                                  |
+   | `changelog.json` | Журнал изменений API.                          | [Журнал изменений](../docs/project/contracts/release.md#журнал-изменений). |
    | `preview.json`   | Превью величины foundation в документации.     | [Библиотека оформления](../docs/project/figma/documentation.md#библиотека-оформления). |
    | `definitions/`   | Вспомогательные определения (правило 3).       | Этот раздел.                                  |
    | `demos/`         | Демонстрации core в документации.              | [Демонстрации](../docs/project/figma/manifest.md#демонстрации). |
