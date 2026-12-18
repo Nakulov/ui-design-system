@@ -113,8 +113,8 @@ PR 4 — README сущностей без журнала:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: повторный импорт не переносит переименованные variant
-  - [ ] Задача 1: Импорт без переноса переименований
-  - [ ] Приёмка
+  - [x] Задача 1: Импорт без переноса переименований
+  - [x] Приёмка
 - PR 2: страницы документации строятся без History
   - [ ] Задача 2: Манифесты без секции history
   - [ ] Задача 3: Плагин не рисует History
@@ -144,7 +144,7 @@ PR 4 — README сущностей без журнала:
 
 Тест: не применим — у плагина нет тестов (`figma-plugin/package.json`: `build`, `watch`, `typecheck`); проверка — `typecheck` и `build`. Рефакторинг с удалением поведения: тип `Target` без поля `renames` ловит каждое оставшееся использование при `typecheck`.
 
-- [ ] 1. `figma-plugin/src/components.ts`: удалить строки `:31`–`:32` (комментарий и `type Rename`), строку `:33`–`:34` заменить на:
+- [x] 1. `figma-plugin/src/components.ts`: удалить строки `:31`–`:32` (комментарий и `type Rename`), строку `:33`–`:34` заменить на:
   ```ts
   /** Figma-компонент: идентификатор (docs/project/figma/update.md, «Идентификация объектов»), имя, контракт и variant. */
   export type Target = { id: Id; name: string; contract: string; variants: Variant[] };
@@ -157,7 +157,7 @@ PR 4 — README сущностей без журнала:
       }
   ```
   Удалить метод `renames` целиком (`:119`–`:130`: докстринг «Записи `renamed` журнала…», тело до закрывающей `}` и пустую строку после), строку `this.rename(old, target);` (`:192`) и метод `rename` целиком (`:246`–`:257`: докстринг «Переименовывает variant по записям `renamed`…», тело и пустую строку после).
-- [ ] 2. `docs/project/figma/update.md`, правило 3 — в конец, после «…с прежним видом и переопределениями.», добавить предложение:
+- [x] 2. `docs/project/figma/update.md`, правило 3 — в конец, после «…с прежним видом и переопределениями.», добавить предложение:
   ```markdown
      с прежним видом и переопределениями. Переименованное значение variant — тоже удаление прежнего variant и
      добавление нового: экземпляры прежнего дизайнер переключает вручную.
@@ -167,21 +167,21 @@ PR 4 — README сущностей без журнала:
      плагин не видит: удаление variant — несовместимое изменение контракта.
   ```
   (было: «…несовместимое изменение контракта. Что ставить вместо удалённого variant,\n   дизайнеру говорит `description` записи `removed` журнала изменений.»). Раздел `## Переименование значения variant` (`:31`–`:39`) с пустой строкой после — удалить целиком.
-- [ ] 3. `docs/project/architecture/bundle.md`, раздел «Журналы изменений»: удалить пункт 3 (`:141`–`:142`, «Плагин берёт из журнала переименования…»). `docs/project/contracts/release.md:161`–`:162`, правило 5 «Переименование» — без ссылки на удалённый раздел (весь раздел журнала уходит в задаче 7):
+- [x] 3. `docs/project/architecture/bundle.md`, раздел «Журналы изменений»: удалить пункт 3 (`:141`–`:142`, «Плагин берёт из журнала переименования…»). `docs/project/contracts/release.md:161`–`:162`, правило 5 «Переименование» — без ссылки на удалённый раздел (весь раздел журнала уходит в задаче 7):
   ```markdown
   5. **Переименование** записывается одной записью `renamed`, а не парой `removed` и `added`.
   ```
   (было: «…а не парой `removed` и `added`: по ней плагин Figma\n   переименовывает узел на месте и сохраняет связь экземпляров с компонентом ([Переименование значения variant](../figma/update.md#переименование-значения-variant)).»).
-- [ ] 4. Запустить `git grep -n 'переименование-значения-variant\|renames\|Rename\b' -- docs figma-plugin/src` — пусто.
-- [ ] 5. Запустить `npm --prefix figma-plugin run typecheck` — выход 0, без `error TS`; затем `npm --prefix figma-plugin run build` — выход 0.
-- [ ] 6. Коммит — «Импорт без переноса переименованных variant».
+- [x] 4. Запустить `git grep -n 'переименование-значения-variant\|renames\|Rename\b' -- docs figma-plugin/src` — пусто.
+- [x] 5. Запустить `npm --prefix figma-plugin run typecheck` — выход 0, без `error TS`; затем `npm --prefix figma-plugin run build` — выход 0.
+- [x] 6. Коммит — «Импорт без переноса переименованных variant».
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — выход 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — выход 0
-- [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] Что даёт этот PR — проверено: в `components.ts` нет чтения `changelogs`
-- [ ] Крайние случаи обработаны: `Component → Component Set` (`:187`–`:191`) не тронут
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — выход 0
+- [x] Запустить `npm --prefix figma-plugin run build` — выход 0
+- [x] Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] Что даёт этот PR — проверено: в `components.ts` нет чтения `changelogs`
+- [x] Крайние случаи обработаны: `Component → Component Set` (`:187`–`:191`) не тронут
 
 ## PR 2: страницы документации строятся без History
 **Объём:** `tools/validate.py`, 11 `docs.json`, `figma-plugin/src/checklist.ts`, `figma-plugin/src/documentation.ts`, `docs/project/figma/manifest.md`, `docs/project/figma/documentation.md`; `historyRow.json` — удаляется; ≈ 16 файлов
