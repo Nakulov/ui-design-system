@@ -111,7 +111,7 @@ function showReport(title: string, data: ReportData) {
   report.hidden = false;
 }
 
-/** Ручные пункты Release Checklist открытой страницы с переключателями (figma-documentation.md, раздел 3.5). */
+/** Ручные пункты Release Checklist открытой страницы с переключателями (docs/project/figma/documentation.md, «Release Checklist»). */
 function showChecklist(view: ChecklistView | null) {
   checklist.hidden = !view;
   checklistHint.hidden = !!view;

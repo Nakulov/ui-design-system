@@ -270,7 +270,10 @@ def check_usage(readme):  # noqa: ANN001, ANN201
 
 
 def check_overview():  # noqa: ANN201
-    """Описание системы `docs/overview.md`: разделы `##` и подмножество Markdown (figma-documentation.md, раздел 3)."""
+    """Описание системы `docs/overview.md`: разделы `##` и подмножество Markdown.
+
+    Правила — docs/project/figma/documentation.md, «Описание системы и порядок страниц».
+    """
     path = ROOT / "docs" / "overview.md"
     if not path.is_file():
         error(ROOT / "docs", "нет overview.md: описание системы для документации Figma")
@@ -1181,16 +1184,26 @@ def check_figma_properties(registry, path, owner_name, own, properties, variants
 
 
 def check_elements(registry, elements):  # noqa: ANN001, ANN201, C901
-    """Элементы оформления документации: шаблон-модель с дырками (figma-documentation.md, раздел 5)."""
+    """Элементы оформления документации: шаблон-модель с дырками.
+
+    Формат — docs/project/figma/documentation.md, «Библиотека оформления».
+    """
     kind = registry.by_id.get(COMPONENT)
     for path, data in elements.items():
         if not LOWER_CAMEL.fullmatch(path.stem):
             error(path, "имя элемента не в lowerCamelCase")
         if not isinstance(data, dict) or set(data) != {"holes", "model"} or not isinstance(data["holes"], dict):
-            error(path, "ожидается объект с полями holes и model (figma-documentation.md, раздел 5)")
+            error(
+                path,
+                "ожидается объект с полями holes и model "
+                "(docs/project/figma/documentation.md, «Библиотека оформления»)",
+            )
             continue
         if path.parent.name == DEMOS and data["holes"]:
-            error(path, "у демонстрации нет дырок: holes пустой (figma-documentation.md, раздел 5)")
+            error(
+                path,
+                "у демонстрации нет дырок: holes пустой (docs/project/figma/documentation.md, «Библиотека оформления»)",
+            )
         if path.read_text() != dumps(data):
             mismatch(
                 path, path.read_text(), dumps(data), "формат не канонический: отступ 2, каждое поле на своей строке"
@@ -1217,7 +1230,10 @@ def check_elements(registry, elements):  # noqa: ANN001, ANN201, C901
 
 
 def check_previews(registry, values, elements):  # noqa: ANN001, ANN201
-    """Превью величин: шаблон у каждой публичной foundation-сущности с файлом значений (figma-documentation.md, раздел 5)."""  # noqa: E501
+    """Превью величин: шаблон у каждой публичной foundation-сущности с файлом значений.
+
+    Формат — docs/project/figma/documentation.md, «Библиотека оформления».
+    """
     expected = {}
     for contract in registry:
         if (
@@ -1228,7 +1244,11 @@ def check_previews(registry, values, elements):  # noqa: ANN001, ANN201
             expected[contract.entity / PREVIEW] = contract
     for path, contract in sorted(expected.items()):
         if path not in elements:
-            error(contract.path, f"нет превью величин {path.relative_to(ROOT)} (figma-documentation.md, раздел 5)")
+            error(
+                contract.path,
+                f"нет превью величин {path.relative_to(ROOT)} "
+                "(docs/project/figma/documentation.md, «Библиотека оформления»)",
+            )
     for path in sorted(p for p in elements if p.name == PREVIEW):
         if path not in expected:
             error(path, "превью без публичной foundation-сущности с файлом значений")

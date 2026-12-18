@@ -13,7 +13,7 @@ export type Import = { source: Source; importedAt: string };
 /** Метки сборок в файле; сборки без метки — «не строилось». */
 export type Imports = Partial<Record<Build, Import>>;
 
-/** Ручные пункты Release Checklist открытой страницы (figma-documentation.md, раздел 3.5). */
+/** Ручные пункты Release Checklist открытой страницы (docs/project/figma/documentation.md, «Release Checklist»). */
 export type ChecklistView = { page: string; items: { number: number; text: string; checked: boolean }[] };
 
 export type ToUi =

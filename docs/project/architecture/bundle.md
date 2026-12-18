@@ -97,7 +97,7 @@
 ### Тексты
 
 1. Ключ — идентификатор публичного контракта сущности, README которой прочитан. Описание системы `docs/overview.md`
-   (`specifications/figma-documentation.md`, раздел 3) хранится под ключом `docs/overview`.
+   ([Описание системы и порядок страниц](../figma/documentation.md#описание-системы-и-порядок-страниц)) хранится под ключом `docs/overview`.
 2. Значение — объект: ключи — заголовки разделов второго уровня (`specifications/schema-format.md`, раздел 11.2) в порядке README,
    значения — текст раздела в исходном Markdown без заголовка.
 
@@ -112,7 +112,7 @@
 1. Ключ — путь файла без `.json`: превью величин и демонстрации лежат в сущности, и путь берётся от `contracts/`,
    например `foundation/spacing/preview` и `core/layout/demos/widthSizing`; элемент оформления — от корня
    репозитория, например `figma/documentation/elements/heading`.
-2. Значение — содержимое файла как есть: `holes` и `model` (`specifications/figma-documentation.md`, раздел 5).
+2. Значение — содержимое файла как есть: `holes` и `model` ([Библиотека оформления](../figma/documentation.md#библиотека-оформления)).
 
 ### Манифесты документации
 
@@ -163,8 +163,8 @@
 ### Чеклист готовности
 
 Содержимое `figma/releaseChecklist.json` как есть: `items` — пункты чеклиста готовности к релизу в Figma
-([Данные чеклиста](../figma/checklist.md#данные-чеклиста)). Плагин рисует их во фрейме Release Checklist (`specifications/figma-documentation.md`,
-раздел 3.5) и не держит их текст у себя.
+([Данные чеклиста](../figma/checklist.md#данные-чеклиста)). Плагин рисует их во фрейме Release Checklist ([Release Checklist](../figma/documentation.md#release-checklist))
+и не держит их текст у себя.
 
 ### Пресеты
 

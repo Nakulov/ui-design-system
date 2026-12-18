@@ -1,4 +1,4 @@
-// Страницы документации: описание системы, страницы foundation, core и компонентов, Release Checklist (figma-documentation.md, разделы 3, 5).
+// Страницы документации: описание системы, страницы foundation, core и компонентов, Release Checklist (docs/project/figma/documentation.md).
 import type { Bundle, ChangelogEntry, Contract, Element, Id, ManifestExample, ManifestSection, Source } from "./bundle";
 import { type Auto, AUTO_KEY, AutoChecks, type Check, type Checks, CHECKS_KEY, oldest, readJson, scope, stale } from "./checklist";
 import { isMain, mark, ref } from "./ids";
@@ -129,7 +129,7 @@ export class DocumentationBuilder {
     return page;
   }
 
-  /** Модель элемента оформления или превью с данными дырок (figma-documentation.md, раздел 5). */
+  /** Модель элемента оформления или превью с данными дырок (docs/project/figma/documentation.md, «Библиотека оформления»). */
   private element(id: Id, values: Record<string, unknown>): Model {
     const element = this.bundle.documentation[id] as Element | undefined;
     if (!element) throw new Error(`нет элемента ${id}`);
@@ -161,7 +161,7 @@ export class DocumentationBuilder {
     });
   }
 
-  /** Страница core или компонента по манифесту: Overview, Properties, примеры, Usage, Platform Support, History (figma-documentation.md, разделы 3.3, 3.4). */
+  /** Страница core или компонента по манифесту: Overview, Properties, примеры, Usage, Platform Support, History (docs/project/figma/documentation.md, «Страницы core», «Страницы компонентов»). */
   private manifest(id: Id): Model {
     const contract = this.bundle.contracts[id];
     return this.element(`${ELEMENTS}page`, {
@@ -243,7 +243,7 @@ export class DocumentationBuilder {
   }
 
   /** Выпуски по платформам: первой строкой — контракт, ниже — уровни, с которых начинается более поздняя версия,
-   *  по возрастанию версий (figma-documentation.md, раздел 3.3). */
+   *  по возрастанию версий (docs/project/figma/documentation.md, «Страницы core»). */
   private platformSupport(id: Id, contract: Contract, title: string): Model {
     const release = inherit({}, contract.releaseVersions);
     const levels = this.levels(id.slice(0, id.lastIndexOf("/") + 1), contract, "", release, new Set());
@@ -299,7 +299,7 @@ export class DocumentationBuilder {
     return result;
   }
 
-  /** История изменений: строки журнала `changelog.json` от новых к старым (figma-documentation.md, раздел 3). */
+  /** История изменений: строки журнала `changelog.json` от новых к старым (docs/project/figma/documentation.md, «Страницы foundation»). */
   private history(id: Id, title: string): Model {
     const rows = (this.bundle.changelogs[id]?.entries ?? []).map((entry) => this.element(`${ELEMENTS}historyRow`, {
       date: entry.issue ? `${entry.date} · #${entry.issue}` : entry.date,
@@ -317,7 +317,7 @@ export class DocumentationBuilder {
     return released.length ? released.join(" · ") : "не выпущено";
   }
 
-  /** Страница foundation по правилу: Overview, Values, Usage, History (figma-documentation.md, раздел 3). */
+  /** Страница foundation по правилу: Overview, Values, Usage, History (docs/project/figma/documentation.md, «Страницы foundation»). */
   private entity(id: Id): Model {
     const contract = this.bundle.contracts[id];
     const values = this.bundle.values[id];
@@ -357,7 +357,7 @@ export class DocumentationBuilder {
 
   /**
    * Фрейм Presets на странице корня композиции: для каждого пресета — имя, описание, таблица осей и сетка экземпляров
-   * примеров с подписями значений осей; у компонента без пресетов фрейма нет (раздел 3.4).
+   * примеров с подписями значений осей; у компонента без пресетов фрейма нет (docs/project/figma/documentation.md, «Страницы компонентов»).
    */
   private async presets(page: PageNode, id: Id) {
     const presets = Object.entries(this.bundle.presets).filter(([, preset]) => preset.root === id)
@@ -385,7 +385,7 @@ export class DocumentationBuilder {
     this.place(page);
   }
 
-  /** Generated Documentation пересобирается целиком (раздел 3). */
+  /** Generated Documentation пересобирается целиком (docs/project/figma/documentation.md, «Страница сущности»). */
   private async draw(page: PageNode, id: Id, model: Model) {
     await this.area(page, id, "generated", "Generated Documentation", model);
     this.place(page);
@@ -420,7 +420,7 @@ export class DocumentationBuilder {
   /**
    * Generated Documentation — в начале координат или слева от других узлов страницы (на `Icon` — от компонентов
    * символов), Release Checklist — слева от неё, Presets — под ней; прежние фреймы Custom Documentation не учитываются
-   * (раздел 3.2).
+   * (docs/project/figma/documentation.md, «Описание системы и порядок страниц»).
    */
   private place(page: PageNode) {
     const own = ["generated", "checklist", "presets", "custom"];
@@ -442,7 +442,7 @@ export class DocumentationBuilder {
     }
   }
 
-  /** Release Checklist сущности: автоматические пункты по проверкам, ручные отметки сохраняются (раздел 3.5). */
+  /** Release Checklist сущности: автоматические пункты по проверкам, ручные отметки сохраняются (docs/project/figma/documentation.md, «Release Checklist»). */
   private async checklist(page: PageNode, id: Id, warnings: number) {
     const auto: Auto = {};
     for (const [number, reason] of Object.entries(await this.checks.run(id, scope(id)!, warnings))) {
@@ -453,7 +453,7 @@ export class DocumentationBuilder {
     await this.drawChecklist(page, id, auto, frame ? readJson<Checks>(frame, CHECKS_KEY) : {}, this.bundle.source);
   }
 
-  /** Ручные отметки открытой страницы: меняются и перерисовываются без повторных проверок (раздел 3.5, правила 5, 8). */
+  /** Ручные отметки открытой страницы: меняются и перерисовываются без повторных проверок (docs/project/figma/documentation.md, «Release Checklist»). */
   async updateChecks(page: PageNode, change: (checks: Checks, current: Check) => Checks) {
     const frame = page.children.find((n) => ref(n, "role") === "checklist");
     if (!frame) throw new Error("на странице нет Release Checklist");
@@ -494,7 +494,7 @@ export class DocumentationBuilder {
     this.place(page);
   }
 
-  /** Порядок страниц: Overview, Foundation, Core, Components, затем библиотека (раздел 3.2). */
+  /** Порядок страниц: Overview, Foundation, Core, Components, затем библиотека (docs/project/figma/documentation.md, «Описание системы и порядок страниц»). */
   private order(overview: PageNode, foundation: PageNode[], core: PageNode[], components: PageNode[]) {
     const separator = (role: string, name: string) => {
       let page = figma.root.children.find((p) => ref(p, "role") === role);

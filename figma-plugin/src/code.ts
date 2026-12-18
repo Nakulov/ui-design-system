@@ -25,7 +25,7 @@ function send(message: ToUi) {
   figma.ui.postMessage(message);
 }
 
-/** Ручные пункты Release Checklist открытой страницы (figma-documentation.md, раздел 3.5). */
+/** Ручные пункты Release Checklist открытой страницы (docs/project/figma/documentation.md, «Release Checklist»). */
 function sendChecklist() {
   send({ type: "checklist", checklist: view(bundle, figma.currentPage) });
 }

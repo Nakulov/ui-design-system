@@ -1,6 +1,6 @@
 # Figma
 
-Как контракты выглядят в Figma и как это проверить. Отображение задаёт `specifications/figma-mapping.md`, документацию в Figma — `specifications/figma-documentation.md`, набор данных — [architecture/bundle.md](../architecture/bundle.md).
+Как контракты выглядят в Figma и как это проверить. Отображение задаёт `specifications/figma-mapping.md`, документацию в Figma — [documentation.md](documentation.md), набор данных — [architecture/bundle.md](../architecture/bundle.md).
 
 | Префикс ID | Файл | О чём |
 |------------|------|-------|
@@ -8,6 +8,7 @@
 | `FIG-PRESET` | [presets.md](presets.md) | пресет или компонент, оси, длинный текст |
 | — | [plugin.md](plugin.md) | сборка и запуск плагина |
 | — | [check.md](check.md) | проверка PR в Figma до слияния |
+| — | [documentation.md](documentation.md) | страницы документации в Figma, элементы оформления |
 | — | [checklist.md](checklist.md) | статус figma, пункты чеклиста готовности |
 
 Формат правила — [contracts/README.md](../contracts/README.md#формат-правила). Устройство исходников плагина — [architecture/figma-plugin.md](../architecture/figma-plugin.md).

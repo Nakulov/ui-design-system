@@ -1,4 +1,4 @@
-// Release Checklist: автоматические пункты и ручные отметки (figma-documentation.md, раздел 3.5; docs/project/figma/checklist.md).
+// Release Checklist: автоматические пункты и ручные отметки (docs/project/figma/documentation.md, «Release Checklist»; docs/project/figma/checklist.md).
 import { type Bundle, type ChecklistScope, compare, type Id, type Source } from "./bundle";
 import { ComponentsBuilder } from "./components";
 import { FoundationBuilder } from "./foundation";
@@ -47,7 +47,7 @@ export function readJson<T>(node: BaseNode, key: string): T {
   }
 }
 
-/** Проверки пунктов 1–5 для сущности: номер → причина ✗ или null (раздел 3.5, правило 4). */
+/** Проверки пунктов 1–5 для сущности: номер → причина ✗ или null (docs/project/figma/documentation.md, «Release Checklist»). */
 export class AutoChecks {
   private readonly targets;
   private readonly specs;
@@ -115,7 +115,7 @@ export class AutoChecks {
     return problems.length ? problems.join("; ") : null;
   }
 
-  /** Component Set пресетов с этим корнем на странице Presets: оси и варианты как в описании (figma-documentation.md, раздел 3.5). */
+  /** Component Set пресетов с этим корнем на странице Presets: оси и варианты как в описании (docs/project/figma/documentation.md, «Release Checklist»). */
   private presets(id: Id): string[] {
     const page = figma.root.children.find((p) => ref(p, "role") === "presets");
     const problems: string[] = [];
@@ -209,7 +209,7 @@ export function oldest(checks: Checks): Check | undefined {
   return Object.values(checks).sort((a, b) => (a.committedAt ?? "").localeCompare(b.committedAt ?? ""))[0];
 }
 
-/** Ручные пункты Release Checklist страницы для окна плагина; без набора или фрейма — null (раздел 3.5, правило 5). */
+/** Ручные пункты Release Checklist страницы для окна плагина; без набора или фрейма — null (docs/project/figma/documentation.md, «Release Checklist»). */
 export function view(bundle: Bundle | undefined, page: PageNode): ChecklistView | null {
   const frame = page.children.find((n) => ref(n, "role") === "checklist");
   const kind = frame && scope(ref(frame));
