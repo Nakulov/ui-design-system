@@ -36,29 +36,29 @@ type Entry = Record<string, Base>;
 type Indicator = { anchor: string; content: Entry; gap?: Token };
 /** Узел вложенного пресета (figma-mapping.md, раздел 11.2, правило 2). */
 type PresetNode = { ref: Id; axes: Record<string, string>; id?: string; layout?: Layout };
-/** Список по оси: `vertical` или `horizontal` (component-model.md, раздел 16). */
+/** Список по оси: `vertical` или `horizontal` (contracts/components/scrollList/README.md, «Варианты»). */
 type ScrollAxis = {
   alignment?: string; gap?: Token; position?: string; reversed?: boolean; snapToItem?: boolean;
   children?: Record<string, { component: Entry; viewportFraction?: number }>[];
 };
-/** Сетка списка: `verticalGrid` или `horizontalGrid` (component-model.md, раздел 16, правило 8). */
+/** Сетка списка: `verticalGrid` или `horizontalGrid` (contracts/components/scrollList/README.md, «Варианты»). */
 type ScrollGrid = {
   columns?: Record<string, unknown>; rows?: Record<string, unknown>; rowGap?: Token; columnGap?: Token; snapToItem?: boolean;
   children?: Record<string, { component: Entry; span?: "full" | { count: number } }>[];
 };
-/** Пейджер: `verticalPager` или `horizontalPager` (component-model.md, раздел 16, правило 9). */
+/** Пейджер: `verticalPager` или `horizontalPager` (contracts/components/scrollList/README.md, «Варианты»). */
 type ScrollPager = { gap?: Token; initialPage?: number; children?: Entry[] };
 /** Ячейка сетки по месту: строка, столбец, ширина в строках и в колонках. */
 type GridPlace = [row: number, column: number, rowSpan: number, columnSpan: number];
-/** Деревья состояний `Pressable` (component-model.md, раздел 14). */
+/** Деревья состояний `Pressable` (contracts/components/pressable/README.md, «Варианты»). */
 type States = { default: Entry; pressed?: Entry; disabled?: Entry };
 type Resource = { icon: { name: string; color: string } };
 type Remote = { origin: { url: string }; scale: "fit" | "crop"; alignment: string; placeholder?: Resource; error?: Resource };
 type Span = { text: { value: string; typography?: string; color?: string; decoration?: string } } | { icon: { name: string; typography?: string; color?: string } };
-/** Цвета поля ввода по состояниям: `focused` по умолчанию — `default` (component-model.md, раздел 15). */
+/** Цвета поля ввода по состояниям: `focused` по умолчанию — `default` (contracts/components/textField/README.md, «Варианты»). */
 type FieldColors = { default: Fill; focused?: Fill; disabled: Fill };
 type Placeholder = { content: unknown; typography: string; color: FieldColors };
-/** Деревья края поля по состояниям: `disabled` — любой компонент (component-model.md, раздел 15, правило 6). */
+/** Деревья края поля по состояниям: `disabled` — любой компонент (contracts/components/textField/README.md, «Варианты»). */
 type FieldStates = { default: Entry; focused?: Entry; disabled: Entry };
 type Edge = { content: FieldStates; gap: Token; verticalAlignment: string };
 type ClearButton = { visibility: "always" | "whileEditing" | "whileNotEmpty"; gap: Token; button: Base };
@@ -1521,7 +1521,7 @@ export class Renderer {
       const node = await this.textNode(inner, "placeholder", parts.map((p) => p.value).join(""), role, shade(placeholder.color), at);
       this.attach(field, node);
       node.name = "placeholder";
-      // В disabled цвета фрагментов подсказки поля не действуют (component-model.md, раздел 15, правило 5).
+      // В disabled цвета фрагментов подсказки поля не действуют (contracts/components/textField/README.md, «Варианты»).
       await this.styleRanges(node, parts, state !== "disabled", at);
       this.fieldLines(node, single, multi, model.alignment as string);
     }

@@ -243,7 +243,7 @@ README сущностей:
   - [x] Приёмка
 - PR 6: модель компонентов описана в README сущностей
   - [x] Задача 7: недостающее в README сущностей
-  - [ ] Задача 8: правила CTR-MODEL-7…9, удаление `component-model.md`
+  - [x] Задача 8: правила CTR-MODEL-7…9, удаление `component-model.md`
   - [ ] Приёмка
 - PR 7: формат контракта описан в `contracts/format.md`
   - [ ] Задача 9: перенос разделов 2–7 и 10 `schema-format.md`
@@ -727,7 +727,7 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. В конец `docs/project/contracts/model.md`:
+- [x] 1. В конец `docs/project/contracts/model.md`:
   ````md
   ### CTR-MODEL-7. Модель — только данные
   Почему: модели приходят и с сервера, поэтому должны сериализоваться. Отрисовка у каждой платформы своя.
@@ -766,11 +766,11 @@ README сущностей:
   Container: [ Image, Container: [ Text, Text ] ]
   ```
   ````
-- [ ] 2. `docs/project/contracts/README.md`, вводная строка: «Формат файлов задаёт `specifications/schema-format.md`, поведение компонента — его README.» «Правило не повторяет спецификацию, валидатор и банк стандарта» → «Правило не повторяет справочник, валидатор и банк стандарта». `new-component.md:12` → `| README компонента, «Варианты» | описать поведение и реализацию на платформах |`. `docs/project/README.md:11`: убрать «для `core/` и `components/` — ещё `specifications/component-model.md`», добавить «README сущности»
-- [ ] 3. Ссылки по П7: раздел 14 → README `Pressable`, 15 → `TextField`, 16 → `ScrollList`, 5 → README `Component`, «Поле `id`»; в `schema-format.md` и `figma-mapping.md` — Markdown-ссылки на README
-- [ ] 4. Удалить `specifications/component-model.md`
-- [ ] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 6. Коммит «Модель компонентов — в README сущностей»
+- [x] 2. `docs/project/contracts/README.md`, вводная строка: «Формат файлов задаёт `specifications/schema-format.md`, поведение компонента — его README.» «Правило не повторяет спецификацию, валидатор и банк стандарта» → «Правило не повторяет справочник, валидатор и банк стандарта». `new-component.md:12` → `| README компонента, «Варианты» | описать поведение и реализацию на платформах |`. `docs/project/README.md:11`: убрать «для `core/` и `components/` — ещё `specifications/component-model.md`», добавить «README сущности»
+- [x] 3. Ссылки по П7: раздел 14 → README `Pressable`, 15 → `TextField`, 16 → `ScrollList`, 5 → README `Component`, «Поле `id`»; в `schema-format.md` и `figma-mapping.md` — Markdown-ссылки на README
+- [x] 4. Удалить `specifications/component-model.md`
+- [x] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 6. Коммит «Модель компонентов — в README сущностей»
 
 ### Приёмка
 - [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20

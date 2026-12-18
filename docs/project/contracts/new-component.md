@@ -9,5 +9,5 @@
 | `figma-plugin/src/render.ts`, `RENDERED` | добавить имя и отрисовку. Иначе плагин пропускает компонент с предупреждением |
 | `figma-plugin/src/components.ts`, `TEXT_PROPERTY` | добавить свойство с текстом, если оно есть |
 | `contracts/foundation/`, `themes/default/` | добавить величины, если нужны новые |
-| `specifications/component-model.md` | добавить раздел компонента |
+| README компонента, «Варианты» | описать поведение и реализацию на платформах |
 | `specifications/figma-mapping.md`, раздел 10 | добавить подраздел, если отрисовка не сводится к общим правилам |
