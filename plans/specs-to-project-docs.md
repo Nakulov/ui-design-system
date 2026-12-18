@@ -249,8 +249,8 @@ README сущностей:
   - [x] Задача 9: перенос разделов 2–7 и 10 `schema-format.md`
   - [x] Приёмка
 - PR 8: величины и выпуск описаны в `contracts/`
-  - [ ] Задача 10: перенос разделов 8, 9, 11.3, 11.4 `schema-format.md`
-  - [ ] Приёмка
+  - [x] Задача 10: перенос разделов 8, 9, 11.3, 11.4 `schema-format.md`
+  - [x] Приёмка
 - PR 9: раскладка файлов сущности описана в `contracts/files.md`
   - [ ] Задача 11: перенос раздела 11, удаление `schema-format.md`
   - [ ] Задача 12: `assets/images/README.md`
@@ -824,30 +824,30 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. Перенести разделы по карте и П1–П6. В «Уровни применения» добавить: «Публичный контракт указывает `releaseVersions` для всех платформ.» — сейчас это есть только в разделе 12
-- [ ] 3. Ссылки по П7. Голые «раздел N»: `tools/validate.py:134`, `:265`, `:674`, `:685`, `:711`, `:860`–`:995`, `:1406`, `:1454`, `:1483`, `:1526`; `contract.schema.json` — 4, 185, 200; `values.schema.json` — 4, 48; `changelog.schema.json` — 4; `foundation.ts:56`; `documentation.ts:23`, `:271`; `bundle.ts:24`, `:94`. В `validate.py` раздел 11.2 пресетов (`:456`–`:624`) не трогать: это `figma-mapping.md`
-- [ ] 4. Таблица `docs/project/contracts/README.md`:
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. Перенести разделы по карте и П1–П6. В «Уровни применения» добавить: «Публичный контракт указывает `releaseVersions` для всех платформ.» — сейчас это есть только в разделе 12
+- [x] 3. Ссылки по П7. Голые «раздел N»: `tools/validate.py:134`, `:265`, `:674`, `:685`, `:711`, `:860`–`:995`, `:1406`, `:1454`, `:1483`, `:1526`; `contract.schema.json` — 4, 185, 200; `values.schema.json` — 4, 48; `changelog.schema.json` — 4; `foundation.ts:56`; `documentation.ts:23`, `:271`; `bundle.ts:24`, `:94`. В `validate.py` раздел 11.2 пресетов (`:456`–`:624`) не трогать: это `figma-mapping.md`
+- [x] 4. Таблица `docs/project/contracts/README.md`:
   ```md
   | — | [values.md](values.md) | файлы значений, алиасы, темы |
   | — | [release.md](release.md) | статусы платформ, журнал изменений, версии форматов |
   ```
   `docs/project/README.md`, строка `themes/` — `[model.md](contracts/model.md), [values.md](contracts/values.md)`; строка `contracts/` — добавить `[release.md](contracts/release.md)`
-- [ ] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 6. Коммит «Величины и выпуск — в docs/project/contracts»
+- [x] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 6. Коммит «Величины и выпуск — в docs/project/contracts»
 
 ### Приёмка
-- [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
-- [ ] Запустить `ruff format --check` — «files already formatted»
-- [ ] Запустить `ruff check` — «All checks passed!»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
-- [ ] Запустить `npm --prefix figma-plugin run build` — без ошибок
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
-- [ ] Запустить `! git grep -nE "schema-format[^ ]* раздел[^ ]* (8|9|11\.[34])" -- . ':!plans'` — вывода нет
-- [ ] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
+- [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён» — ✋ вручную: текст PR пишет тот, кто его создаёт
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
+- [x] Запустить `ruff format --check` — «files already formatted»
+- [x] Запустить `ruff check` — «All checks passed!»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
+- [x] Запустить `npm --prefix figma-plugin run build` — без ошибок
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
+- [x] Запустить `! git grep -nE "schema-format[^ ]* раздел[^ ]* (8|9|11\.[34])" -- . ':!plans'` — вывода нет
+- [x] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
 
 ## PR 9: раскладка файлов сущности описана в `contracts/files.md`
 **Объём:** `docs/project/contracts/{files,samples,README,format,values,release}.md`, `docs/project/README.md`, `docs/project/architecture/bundle.md`, `docs/project/figma/{documentation,manifest}.md`, `schemas/{contract,changelog}.schema.json`, `tools/{validate,contracts,samples,sync}.py`, `samples.ts`, `documentation.ts`, `specifications/figma-mapping.md`, `assets/images/README.md`; ≈ 20 файлов
