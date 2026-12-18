@@ -41,7 +41,7 @@ function later(a: string | undefined, b: string | undefined): boolean {
   return false;
 }
 
-/** Фрагменты строки по подмножеству Markdown: код, жирный, ссылка (schema-format.md, раздел 11.2). */
+/** Фрагменты строки по подмножеству Markdown: код, жирный, ссылка (docs/project/contracts/files.md, «README сущности»). */
 function inline(text: string): Span[] {
   const spans: Span[] = [];
   const pattern = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\([^)]+\)/g;

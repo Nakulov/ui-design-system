@@ -1,4 +1,7 @@
-"""Образцы: генерация min и max, формат файлов, блоки в README (schema-format.md, разделы 11.1, 11.2).
+"""Образцы: генерация min и max, формат файлов, блоки в README.
+
+Правила — docs/project/contracts/files.md (в докстрингах и комментариях этого файла — files.md), «Образцы»
+и «README сущности».
 
 Образец вставляется в README блоком ```json сразу после пометки <!-- sample: samples/<файл>.json -->.
 """
@@ -8,7 +11,10 @@ import re
 
 from contracts import has_default
 
-# Величины-заглушки примитивных типов без подсказки sample; name — имя ближайшего свойства или варианта (раздел 11.1, правило 8).  # noqa: E501
+README_DOC = "docs/project/contracts/files.md, «README сущности»"
+
+# Величины-заглушки примитивных типов без подсказки sample; name — имя ближайшего свойства или варианта
+# (files.md, «Образцы»).
 PLACEHOLDERS = {
     "string": lambda name: name,
     "boolean": lambda name: True,  # noqa: ARG005
@@ -45,7 +51,7 @@ def generate(registry, contract, mode):  # noqa: ANN001, ANN201, C901
         if isinstance(kind, str):
             return PLACEHOLDERS[kind](name)
         if kind.type == "base":
-            # Ссылка на базовую модель — сама реализация в min (раздел 11.1), если образец — её реализация.
+            # Ссылка на базовую модель — сама реализация в min (files.md, «Образцы»), если образец — её реализация.
             return {root.name: generate(registry, root, "min")[root.name]} if registry.base(root) is kind else None
         if "sample" in kind.data:
             return kind.data["sample"]
@@ -99,11 +105,11 @@ def render(readme):  # noqa: ANN001, ANN201, C901, PLR0912
         result.append(line)
         marker = MARKER.fullmatch(line.strip())
         if line.strip() == "```json":
-            problems.append(f"строка {i + 1}: блок ```json без пометки <!-- sample: … --> (раздел 11.2)")
+            problems.append(f"строка {i + 1}: блок ```json без пометки <!-- sample: … --> ({README_DOC})")
         elif marker:
             sample = readme.parent / marker.group(1)
             if sample.stem in GENERATED:
-                problems.append(f"строка {i + 1}: {marker.group(1)} показывается ссылкой, а не блоком (раздел 11.2)")
+                problems.append(f"строка {i + 1}: {marker.group(1)} показывается ссылкой, а не блоком ({README_DOC})")
                 if i + 1 < len(lines) and lines[i + 1].strip() == "```json":
                     result.append(lines[i + 1])
                     i += 1

@@ -1,6 +1,6 @@
 # Образцы — CTR-SAMPLE
 
-Формат правил — [README.md](README.md#формат-правила). Как генерируются `min.json` и `max.json` — `specifications/schema-format.md`, раздел 11.1, правило 8.
+Формат правил — [README.md](README.md#формат-правила). Как генерируются `min.json` и `max.json` — [files.md](files.md#образцы).
 
 ### CTR-SAMPLE-1. `min.json` и `max.json` — осмысленные модели
 Почему: по ним работают документация и отрисовка в Figma. Строка `value` вместо адреса почты ничего не показывает.

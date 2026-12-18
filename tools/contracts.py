@@ -2,7 +2,7 @@
 
 Формат: docs/project/contracts/format.md (в докстрингах этого файла — format.md; в остальных файлах tools/ —
 полный путь), разделы «Запись значений», «Свойства», «Компоненты и базовая модель», «Ссылки на другие контракты»,
-«Композиция типов»; specifications/schema-format.md, раздел 11.
+«Композиция типов»; раскладка файлов — docs/project/contracts/files.md (в докстрингах этого файла — files.md).
 """
 
 import json
@@ -24,10 +24,11 @@ PRESETS = ROOT / "figma" / "presets"  # описания пресетов: figma
 SCREENS = (
     ROOT / "screens"
 )  # демо-экраны: screens/<имя>.json в формате образцов (docs/project/architecture/bundle.md, «Демо-экраны»)
-DEFINITIONS = "definitions"  # вспомогательные определения сущности (раздел 11.1)
+DEFINITIONS = "definitions"  # вспомогательные определения (docs/project/contracts/files.md, «Структура каталогов»)
 PREVIEW = "preview.json"  # превью величин foundation (docs/project/figma/documentation.md, «Библиотека оформления»)
 DEMOS = "demos"  # демонстрации core: demos/<имя>.json (docs/project/figma/documentation.md, «Библиотека оформления»)
-SERVICE_FILES = {"README.md", "figma.json", "docs.json", "changelog.json", PREVIEW}  # раздел 11.1, правило 5
+# служебные файлы сущности (docs/project/contracts/files.md, «Структура каталогов»)
+SERVICE_FILES = {"README.md", "figma.json", "docs.json", "changelog.json", PREVIEW}
 SERVICE_DIRS = {DEFINITIONS, "samples", DEMOS}
 COMPONENT = "core/component/Component"
 APPEARANCE = "core/appearance/Appearance"
@@ -50,7 +51,7 @@ PRIMITIVES = {
 
 def is_contract(path):  # noqa: ANN001, ANN201
     """Контракт — <Имя>.json вне samples/, demos/, screens/ и figma/presets/, не служебный файл сущности
-    (раздел 11.1, правила 5, 8, 9).
+    (files.md, «Структура каталогов», «Образцы», «Данные плагина Figma»).
     """  # noqa: D205
     return (
         len(path.suffixes) == 1
@@ -184,7 +185,7 @@ class Contract:  # noqa: D101
 
     @property
     def kind(self):  # noqa: ANN201
-        """public, helper или internal (раздел 11.1, правила 2, 3, 7)."""
+        """public, helper или internal (files.md, «Структура каталогов»)."""
         if self.entity is None:
             return "internal"
         return "public" if self.path.parent == self.entity and self.path.stem == pascal(self.entity.name) else "helper"
@@ -468,7 +469,7 @@ class Registry:  # noqa: D101
 
     def objects(self, value, kind, at, inside_component=False):  # noqa: ANN001, ANN201, C901, FBT002
         """Объекты значения вместе с контрактами для правил min и max: вложенные компоненты и значения, совпадающие
-        с подсказкой sample типа или свойства, не обходятся (раздел 11.1, правила 2, 4).
+        с подсказкой sample типа или свойства, не обходятся (files.md, «Структура каталогов», «Образцы»).
         """  # noqa: D205
         if isinstance(kind, str) or kind is None or value is None or value == kind.data.get("sample"):
             return

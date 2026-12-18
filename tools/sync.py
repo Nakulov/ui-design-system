@@ -3,7 +3,7 @@
 
 Запуск: python3 tools/sync.py
 Запускается после изменения контрактов или образцов; валидатор проверяет, что всё актуально
-(schema-format.md, разделы 11.1, 11.2, 12).
+(docs/project/contracts/files.md, «Образцы», «README сущности»).
 """  # noqa: EXE001
 
 import sys

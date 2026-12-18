@@ -252,7 +252,7 @@ README сущностей:
   - [x] Задача 10: перенос разделов 8, 9, 11.3, 11.4 `schema-format.md`
   - [x] Приёмка
 - PR 9: раскладка файлов сущности описана в `contracts/files.md`
-  - [ ] Задача 11: перенос раздела 11, удаление `schema-format.md`
+  - [x] Задача 11: перенос раздела 11, удаление `schema-format.md`
   - [ ] Задача 12: `assets/images/README.md`
   - [ ] Приёмка
 - PR 10: отображение контракта описано в `figma/mapping.md`
@@ -858,18 +858,18 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. Перенести 11.1 и 11.2 по карте и П1–П6. Порядок `files.md`: вводная строка, «Структура каталогов», «Образцы», «Данные плагина Figma», «README сущности», «Правила» с CTR-FILE-1 и CTR-FILE-2. Из вводной строки убрать ссылку на `schema-format.md`
-- [ ] 3. Дописать требования, которые были только в разделе 12:
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. Перенести 11.1 и 11.2 по карте и П1–П6. Порядок `files.md`: вводная строка, «Структура каталогов», «Образцы», «Данные плагина Figma», «README сущности», «Правила» с CTR-FILE-1 и CTR-FILE-2. Из вводной строки убрать ссылку на `schema-format.md`
+- [x] 3. Дописать требования, которые были только в разделе 12:
   - «Структура каталогов», правило 2: «Поле `name` контракта совпадает с именем файла.»
   - «Структура каталогов», правило 3: «На каждое вспомогательное определение есть ссылка.»
 
   Требования к рисункам символов уже в README `Icon` (`:71-90`): сверить «одного цвета, без градиентов и растровых вставок», недостающее назвать в отчёте, README не менять. Остальные пункты раздела 12 сверить с `format.md`, `values.md`, `release.md`, `files.md`; нет — дописать в раздел по смыслу
-- [ ] 4. `samples.md:3` → «Как генерируются `min.json` и `max.json` — [files.md](files.md#образцы).» `docs/project/README.md`: убрать `specifications/schema-format.md`
-- [ ] 5. Ссылки по П7. Голые «раздел N»: `tools/validate.py:2`, `:58`, `:124`, `:196` (раздел 11), `:210`–`:261`, `:268`, `:272`, `:334`, `:343`, `:416`, `:479`, `:667`, `:706`, `:757`; `tools/contracts.py:3`, `:23`, `:26`, `:48`, `:186`, `:464`; `tools/samples.py:1`–`:105`; `tools/sync.py:6`; `contract.schema.json:99`; `changelog.schema.json:9`; `samples.ts:20`; `documentation.ts:44`. Ссылка на раздел 12 убирается
-- [ ] 6. Удалить `specifications/schema-format.md`
-- [ ] 7. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 8. Коммит «Раскладка файлов — в contracts/files.md»
+- [x] 4. `samples.md:3` → «Как генерируются `min.json` и `max.json` — [files.md](files.md#образцы).» `docs/project/README.md`: убрать `specifications/schema-format.md`
+- [x] 5. Ссылки по П7. Голые «раздел N»: `tools/validate.py:2`, `:58`, `:124`, `:196` (раздел 11), `:210`–`:261`, `:268`, `:272`, `:334`, `:343`, `:416`, `:479`, `:667`, `:706`, `:757`; `tools/contracts.py:3`, `:23`, `:26`, `:48`, `:186`, `:464`; `tools/samples.py:1`–`:105`; `tools/sync.py:6`; `contract.schema.json:99`; `changelog.schema.json:9`; `samples.ts:20`; `documentation.ts:44`. Ссылка на раздел 12 убирается
+- [x] 6. Удалить `specifications/schema-format.md`
+- [x] 7. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 8. Коммит «Раскладка файлов — в contracts/files.md»
 
 ### Задача 12: `assets/images/README.md`
 - Изменить: `assets/images/README.md`
