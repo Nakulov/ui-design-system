@@ -1,5 +1,5 @@
 // Страницы Samples и Screens: отрисовка образцов компонентов для проверки ядра отрисовки (figma-mapping.md,
-// раздел 10) и демо-экранов для проверки импорта (bundle-format.md, раздел 3.9). Ядро и обновление на месте общие.
+// раздел 10) и демо-экранов для проверки импорта (docs/project/architecture/bundle.md, «Демо-экраны»). Ядро и обновление на месте общие.
 import type { Bundle, Element, Id } from "./bundle";
 import { COLOR, mark, ref } from "./ids";
 import { Renderer, Tokens } from "./render";
@@ -88,7 +88,7 @@ export class SamplesBuilder {
     return this.report;
   }
 
-  /** Экраны по имени файла — одной строкой (bundle-format.md, раздел 3.9). */
+  /** Экраны по имени файла — одной строкой (bundle.md, «Демо-экраны»). */
   private screens(): Row[] {
     const cards = Object.entries(this.bundle.screens).map(([name, model]): [string, string, unknown] => [`screens/${name}`, name, model]);
     return cards.length ? [{ id: SCREENS_ROW, name: "Screens", cards }] : [];

@@ -36,5 +36,5 @@ contracts/ + themes/ + figma/ + screens/ + docs/overview.md
 
 ## Правила
 
-- Плагин не читает файлы репозитория: всё, что ему нужно, попадает в набор. Новые данные — сначала `specifications/bundle-format.md` и `tools/bundle.py`, затем плагин.
+- Плагин не читает файлы репозитория: всё, что ему нужно, попадает в набор. Новые данные — сначала [bundle.md](bundle.md) и `tools/bundle.py`, затем плагин.
 - `build/` и `figma-plugin/dist/` в git не хранятся.

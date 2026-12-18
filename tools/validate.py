@@ -395,7 +395,10 @@ def check_samples(registry):  # noqa: ANN001, ANN201, C901, D103, PLR0912
 
 
 def check_screens(registry):  # noqa: ANN001, ANN201
-    """Демо-экраны: модель в формате образцов с корнем-компонентом слоя components (bundle-format.md, раздел 3.9)."""
+    """Демо-экраны: модель в формате образцов с корнем-компонентом слоя components.
+
+    Формат — docs/project/architecture/bundle.md, «Демо-экраны».
+    """
     if not SCREENS.is_dir():
         return
     roots = {c.name for c in registry if c.kind == "public" and c.layer == "components"}

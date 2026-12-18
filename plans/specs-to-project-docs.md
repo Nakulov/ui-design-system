@@ -233,8 +233,8 @@ README сущностей:
   - [x] Задача 3: схема и проверка чеклиста, `figma/checklist.md`
   - [x] Приёмка
 - PR 3: формат набора описан в `architecture/bundle.md`
-  - [ ] Задача 4: перенос `bundle-format.md`
-  - [ ] Приёмка
+  - [x] Задача 4: перенос `bundle-format.md`
+  - [x] Приёмка
 - PR 4: страницы документации описаны в `figma/documentation.md`
   - [ ] Задача 5: перенос `figma-documentation.md`
   - [ ] Приёмка
@@ -571,28 +571,28 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. Перенести все разделы по карте и П1–П6. В «Совместимости» добавить пункт: «Изменился формат набора — в том же PR повышается `bundleFormat` в `spec-versions.json` и `SUPPORTED_FORMAT` в `bundle.ts`.»
-- [ ] 3. Ссылки по П7. Голые «раздел N» без имени файла, которые относятся к набору: `tools/bundle.py` (все 12), `bundle.ts:3-15`, `:37-64`, `:136`, `:154`, `code.ts:15`, `samples.ts:2`, `:91`, `ui.ts:62`, `documentation.ts:11`, `contracts.py:22`, `:81`, `validate.py:425`. `package.json:4` — «(docs/project/architecture/bundle.md)»
-- [ ] 4. В документации:
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. Перенести все разделы по карте и П1–П6. В «Совместимости» добавить пункт: «Изменился формат набора — в том же PR повышается `bundleFormat` в `spec-versions.json` и `SUPPORTED_FORMAT` в `bundle.ts`.»
+- [x] 3. Ссылки по П7. Голые «раздел N» без имени файла, которые относятся к набору: `tools/bundle.py` (все 12), `bundle.ts:3-15`, `:37-64`, `:136`, `:154`, `code.ts:15`, `samples.ts:2`, `:91`, `ui.ts:62`, `documentation.ts:11`, `contracts.py:22`, `:81`, `validate.py:425`. `package.json:4` — «(docs/project/architecture/bundle.md)»
+- [x] 4. В документации:
   - `architecture/README.md:38`: «Новые данные — сначала [bundle.md](bundle.md) и `tools/bundle.py`, затем плагин.»
   - `architecture/figma-plugin.md:31`: «меняются вместе с [bundle.md](bundle.md)»
   - `figma/README.md:3`: «набор данных — [architecture/bundle.md](../architecture/bundle.md)»
-- [ ] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 6. Коммит «Формат набора — в architecture/bundle.md»
+- [x] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 6. Коммит «Формат набора — в architecture/bundle.md»
 
 ### Приёмка
-- [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
-- [ ] Запустить `ruff format --check` — «files already formatted»
-- [ ] Запустить `ruff check` — «All checks passed!»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
-- [ ] Запустить `npm --prefix figma-plugin run build` — без ошибок
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
-- [ ] Запустить `! git grep -n "bundle-format" -- . ':!plans'` — вывода нет
-- [ ] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
+- [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён» — ✋ вручную: текст PR ведёт человек, таблица в ответе
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
+- [x] Запустить `ruff format --check` — «files already formatted»
+- [x] Запустить `ruff check` — «All checks passed!»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
+- [x] Запустить `npm --prefix figma-plugin run build` — без ошибок
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
+- [x] Запустить `! git grep -n "bundle-format" -- . ':!plans'` — вывода нет
+- [x] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
 
 ## PR 4: страницы документации описаны в `figma/documentation.md`
 **Объём:** `docs/project/figma/{documentation,README,checklist}.md`, `docs/project/architecture/bundle.md`, девять файлов `figma-plugin/src/` (`bundle`, `checklist`, `code`, `documentation`, `foundation`, `messages`, `presets`, `samples`, `ui`), `tools/{contracts,validate}.py`, три спецификации; ≈ 18 файлов

@@ -17,7 +17,7 @@
 
 ## Данные чеклиста
 
-Пункты — в `figma/releaseChecklist.json`, структуру задаёт `schemas/releaseChecklist.schema.json`. Файл попадает в набор (`specifications/bundle-format.md`, раздел 3.12), плагин показывает пункты во фрейме Release Checklist (`specifications/figma-documentation.md`, раздел 3.5).
+Пункты — в `figma/releaseChecklist.json`, структуру задаёт `schemas/releaseChecklist.schema.json`. Файл попадает в набор ([Чеклист готовности](../architecture/bundle.md#чеклист-готовности)), плагин показывает пункты во фрейме Release Checklist (`specifications/figma-documentation.md`, раздел 3.5).
 
 Значения `appliesTo`:
 

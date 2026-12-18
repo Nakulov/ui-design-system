@@ -12,7 +12,7 @@ import { SamplesBuilder, SCREENS } from "./samples";
 /** Открытый набор. */
 let bundle: Bundle | undefined;
 
-/** Ключ clientStorage с адресом набора, изменённым пользователем (bundle-format.md, раздел 6). */
+/** Ключ clientStorage с адресом набора, изменённым пользователем (docs/project/architecture/bundle.md, «Доставка»). */
 const URL_KEY = "bundleUrl";
 
 figma.showUI(__html__, { width: 360, height: 560, themeColors: true });
