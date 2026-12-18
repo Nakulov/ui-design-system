@@ -76,7 +76,7 @@ lineDistribution: oneOf               — строки (колонки) при �
 6. Ограничения числа строк и детей в строке (`maxLines`, `maxItemsInEachRow` в Compose) не поддерживаются: в Figma
    их нет.
 7. В Figma контейнер — фрейм, а не Figma-компонент: он создаётся только при отрисовке модели (`docs/project/figma/mapping.md`,
-   «Контейнер, Pressable и ScrollList», и `specifications/figma-mapping.md`, раздел 10.3).
+   «Контейнер, Pressable и ScrollList», и `docs/project/figma/render.md`, «Контейнер»).
 8. `baseline` есть только у строки (`horizontal`, `horizontalWrap`): в Figma `BASELINE` только у горизонтального
    Auto Layout, у `Column` в Compose его нет. Используется первая базовая линия: другой в Figma нет, многострочный
    текст выравнивается по первой строке. Compose — `Modifier.alignByBaseline()`, SwiftUI — `.firstTextBaseline`, в

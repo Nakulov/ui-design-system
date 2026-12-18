@@ -17,7 +17,7 @@ const STATES: Record<string, string[]> = {
 };
 /**
  * Свойства Figma на слоях тела по месту слоя (docs/project/figma/mapping.md, «Правила отображения»;
- * specifications/figma-mapping.md, раздел 10.5).
+ * docs/project/figma/render.md, «Текст с символами»).
  */
 const TEXT_PROPERTY: Record<string, string> = { Text: "content", Badge: "text", TextField: "value" };
 
@@ -93,7 +93,7 @@ export class ComponentsBuilder {
     return page;
   }
 
-  /** Figma-компоненты по `figma.json` компонентов; `iconSample` даёт `text/icon` (раздел 10.5). */
+  /** Figma-компоненты по `figma.json` компонентов; `iconSample` даёт `text/icon` (docs/project/figma/render.md, «Текст с символами»). */
   targets(): Target[] {
     const result: Target[] = [];
     for (const [id, data] of Object.entries(this.bundle.figma)) {
@@ -226,7 +226,7 @@ export class ComponentsBuilder {
   /**
    * Корень образца с шириной `fill` в Figma-компоненте растягивать некуда: он получает фиксированную ширину —
    * наибольшую естественную среди variant, а слои с отложенным растяжением (метка `fill`) растягиваются внутри
-   * (раздел 10.7, правило 6). В макете экземпляру ставят Fill.
+   * (docs/project/figma/render.md, «Поле ввода»). В макете экземпляру ставят Fill.
    */
   private widen(nodes: ComponentNode[], target: Target) {
     const wide = nodes.filter((_, index) => {
@@ -261,7 +261,7 @@ export class ComponentsBuilder {
     const label = `${target.name}${variant.values.length ? ` (${variant.values.map(([, v]) => v).join(", ")})` : ""}`;
     const body = Object.values(variant.model)[0];
     const slot = body.id ?? "root";
-    // Состояние variant выбирает не только оформление корня, но и цвета и слои поля ввода (раздел 10.7).
+    // Состояние variant выбирает не только оформление корня, но и цвета и слои поля ввода (docs/project/figma/render.md, «Поле ввода»).
     const state = variant.values.find(([property]) => property === "state")?.[1];
     const drawn = await new Renderer(tokens, this.report, label, true).draw(variant.model, node.parent as BaseNode & ChildrenMixin, new Map([[slot, node]]), slot, state);
     if ((drawn as SceneNode | undefined) !== node) this.report.warn(`${label}: образец не отрисован в Figma-компонент`);

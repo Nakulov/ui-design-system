@@ -277,7 +277,7 @@ ICON_BUTTON_EXAMPLES = [
 
 
 def symbol(size, color):  # noqa: ANN001, ANN201
-    """Символ кнопки: свой фиксированный размер по центру рамки (раздел 10.6, правило 2)."""
+    """Символ кнопки: свой фиксированный размер по центру рамки (docs/project/figma/render.md, «Pressable»)."""
     return {
         "Image": {
             "id": "icon",

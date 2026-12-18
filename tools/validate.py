@@ -1155,7 +1155,7 @@ def check_figma_components(registry, figma):  # noqa: ANN001, ANN201, C901, PLR0
         if ("sample" in project) == ("variants" in project):
             error(path, f"задаётся ровно одно из полей sample и variants ({FIGMA_JSON_DOC}, «Файл Figma-компонента»)")
         if "iconSample" in project and contract.name != "Text":
-            error(path, "iconSample — только у Text (раздел 10.5)")
+            error(path, "iconSample — только у Text (docs/project/figma/render.md, «Текст с символами»)")
         own = {
             prop["name"]: (owner, prop) for owner, prop in registry.declared_properties(contract) if owner is contract
         }

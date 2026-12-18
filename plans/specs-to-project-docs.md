@@ -262,7 +262,7 @@ README сущностей:
   - [x] Задача 14: перенос раздела 7 `figma-mapping.md`
   - [x] Приёмка
 - PR 12: отрисовка модели описана в `figma/render.md`
-  - [ ] Задача 15: перенос раздела 10 `figma-mapping.md`
+  - [x] Задача 15: перенос раздела 10 `figma-mapping.md`
   - [ ] Приёмка
 - PR 13: папки `specifications/` нет
   - [ ] Задача 16: перенос раздела 11, удаление `figma-mapping.md`
@@ -976,16 +976,16 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. Перенести раздел по карте и П1–П6: правило 4 раздела 10.2 — «Слои индикаторов»
-- [ ] 3. Ссылки по П7. `render.ts` — все «раздел 10» и «раздел 10.N»; `components.ts:90`, `:222`, `:257`; `samples.ts:2`, `:169`; `validate.py:1106`; `presets.py:280`; README `Text:83`, `TextField:1535`, `Container:78-79`
-- [ ] 4. В документации:
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. Перенести раздел по карте и П1–П6: правило 4 раздела 10.2 — «Слои индикаторов»
+- [x] 3. Ссылки по П7. `render.ts` — все «раздел 10» и «раздел 10.N»; `components.ts:90`, `:222`, `:257`; `samples.ts:2`, `:169`; `validate.py:1106`; `presets.py:280`; README `Text:83`, `TextField:1535`, `Container:78-79`
+- [x] 4. В документации:
   - `new-component.md:13`: `| [figma/render.md](../figma/render.md) | добавить подраздел, если отрисовка не сводится к общим правилам |`
   - `check.md:39`: «записать в файл `docs/project/figma/` по теме: отрисовка — [render.md](render.md), обновление — [update.md](update.md)»
   - `figma/README.md`, таблица: `| — | [render.md](render.md) | как модель превращается в слои Figma |`
   - `docs/project/README.md`, строка `figma-plugin/`: добавить `[figma/render.md](figma/render.md)`
-- [ ] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 6. Коммит «Отрисовка модели — в figma/render.md»
+- [x] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 6. Коммит «Отрисовка модели — в figma/render.md»
 
 ### Приёмка
 - [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
