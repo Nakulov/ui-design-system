@@ -70,9 +70,9 @@ Documentation Manifest — декларативный, версионируем�
 |---|---|---|
 | Краткое описание сущности | `description` публичного контракта | Overview |
 | Рекомендации по использованию | Раздел README «Рекомендации по использованию» (`specifications/schema-format.md`, раздел 11.2) | Usage |
-| Величины вариантов | Файл значений `<Имя>.values.json` темы `default` (`specifications/schema-format.md`, раздел 9.4) | Values |
-| Выпуски по платформам | `releaseVersions` всех уровней контрактов каталога (`specifications/schema-format.md`, разделы 8, 11.4) | Platform Support |
-| Изменения API | Журнал `changelog.json` сущности (`specifications/schema-format.md`, раздел 11.4) | History |
+| Величины вариантов | Файл значений `<Имя>.values.json` темы `default` ([Темы](../contracts/values.md#темы)) | Values |
+| Выпуски по платформам | `releaseVersions` всех уровней контрактов каталога ([Поддержка платформ](../contracts/release.md#поддержка-платформ), [Журнал изменений](../contracts/release.md#журнал-изменений)) | Platform Support |
+| Изменения API | Журнал `changelog.json` сущности ([Журнал изменений](../contracts/release.md#журнал-изменений)) | History |
 
 1. Плагин читает эти тексты при построении документации; манифест не содержит их копий. Данные `releaseVersions` читаются из контракта, а не дублируются в манифесте.
 2. Раздел README находится по заголовку, зафиксированному в `specifications/schema-format.md`, раздел 11.2. Отсутствующий или пустой раздел не выводится.

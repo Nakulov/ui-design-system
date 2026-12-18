@@ -10,6 +10,8 @@
 | `CTR-FILE` | [files.md](files.md) | ссылки на типы, статусы выпуска, README сущности |
 | `CTR-SAMPLE` | [samples.md](samples.md) | образцы, подсказки `sample`, картинки |
 | — | [format.md](format.md) | поля контракта, типы, ссылки, запись значений |
+| — | [values.md](values.md) | файлы значений, алиасы, темы |
+| — | [release.md](release.md) | статусы платформ, журнал изменений, версии форматов |
 | — | [new-component.md](new-component.md) | что ещё меняется вместе с новым компонентом |
 
 ## Формат правила
