@@ -122,7 +122,7 @@ PR 4 — README сущностей без журнала:
 - PR 3: репозиторий не хранит и не проверяет журнал изменений
   - [x] Задача 4: Проверка без журнала и --base
   - [x] Задача 5: Схемы IDE без журнала
-  - [ ] Задача 6: Набор 0.16 без журналов и schemaFormat
+  - [x] Задача 6: Набор 0.16 без журналов и schemaFormat
   - [ ] Задача 7: Правила проекта без журнала
   - [ ] Приёмка
 - PR 4: README сущностей не ссылаются на журнал
@@ -373,28 +373,28 @@ PR 4 — README сущностей без журнала:
 
 Изменение формата набора: тест — сравнение с набором до PR 3 и отказ плагина на неверной версии (`bundle.ts:153`, не меняется). Падающего шага нет — раздел набора удаляется, тестов в проекте нет.
 
-- [ ] 1. `tools/bundle.py`: удалить функцию `collect_changelogs` (`:88`–`:94`) с двумя пустыми строками после; строку `"changelogs": collect_changelogs(),` (`:277`); строку `"changelogs",` в перечне счётчиков (`:303`).
-- [ ] 2. `spec-versions.json`:
+- [x] 1. `tools/bundle.py`: удалить функцию `collect_changelogs` (`:88`–`:94`) с двумя пустыми строками после; строку `"changelogs": collect_changelogs(),` (`:277`); строку `"changelogs",` в перечне счётчиков (`:303`).
+- [x] 2. `spec-versions.json`:
   ```json
   {
     "bundleFormat": "0.16"
   }
   ```
-- [ ] 3. `figma-plugin/src/bundle.ts`: `export const SUPPORTED_FORMAT = "0.16";`; удалить поле `changelogs` с докстрингом (`:63`–`:64`), типы `ChangelogEntry` и `Changelog` с докстрингом и пустыми строками (`:95`–`:104`); `SECTIONS`:
+- [x] 3. `figma-plugin/src/bundle.ts`: `export const SUPPORTED_FORMAT = "0.16";`; удалить поле `changelogs` с докстрингом (`:63`–`:64`), типы `ChangelogEntry` и `Changelog` с докстрингом и пустыми строками (`:95`–`:104`); `SECTIONS`:
   ```ts
   const SECTIONS = ["contracts", "values", "figma", "samples", "screens", "presets", "icons", "texts", "documentation", "manifests", "checklist"] as const;
   ```
   `figma-plugin/src/ui.ts:17` — удалить строку `changelogs: "Журналы изменений",`.
-- [ ] 4. `docs/project/architecture/bundle.md`:
+- [x] 4. `docs/project/architecture/bundle.md`:
   - `:4`–`:5`: «…элементы оформления,\nманифесты документации и журналы изменений.» → «…элементы оформления,\nманифесты документации и пункты чеклиста.»;
   - `:25`: `  "specVersions": { "bundleFormat": "0.16" },`; строку `"changelogs": …` (`:47`) удалить;
   - таблица полей: строку `changelogs` (`:67`) удалить;
   - раздел `### Журналы изменений` (`:136`–`:140`) с пустой строкой после — удалить;
   - «Совместимость»: пункт 3 (`schemaFormat` плагин только показывает в сводке) удалить, пункт 4 стал 3-м.
-- [ ] 5. Запустить `python3 tools/bundle.py` — «Набор собран: build/bundle.json (…, manifests: N)» без `changelogs`.
-- [ ] 6. Сравнить с набором до PR 3: `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in sys.argv[1:]); [d.pop(k,None) for d in (a,b) for k in ('changelogs','specVersions','source')]; sys.exit(a!=b)" build/bundle-before.json build/bundle.json` — выход 0.
-- [ ] 7. Запустить `npm --prefix figma-plugin run typecheck` — выход 0 (`Summary.counts` и `COUNTS` согласованы); `npm --prefix figma-plugin run build` — выход 0; `ruff format --check`, `ruff check` — успех.
-- [ ] 8. Коммит — «Набор 0.16 без журналов и schemaFormat».
+- [x] 5. Запустить `python3 tools/bundle.py` — «Набор собран: build/bundle.json (…, manifests: N)» без `changelogs`.
+- [x] 6. Сравнить с набором до PR 3: `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in sys.argv[1:]); [d.pop(k,None) for d in (a,b) for k in ('changelogs','specVersions','source')]; sys.exit(a!=b)" build/bundle-before.json build/bundle.json` — выход 0.
+- [x] 7. Запустить `npm --prefix figma-plugin run typecheck` — выход 0 (`Summary.counts` и `COUNTS` согласованы); `npm --prefix figma-plugin run build` — выход 0; `ruff format --check`, `ruff check` — успех.
+- [x] 8. Коммит — «Набор 0.16 без журналов и schemaFormat».
 
 ### Задача 7: Правила проекта без журнала
 - Изменить: `docs/project/contracts/release.md:3`, `:87`–конец
