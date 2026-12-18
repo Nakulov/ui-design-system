@@ -245,8 +245,8 @@ export class DocumentationBuilder {
     return this.element(`${ELEMENTS}releaseRow`, { platform, version, targets });
   }
 
-  /** Уровни контракта с путями в формате `target` журнала: свойства, варианты `oneOf` и значения по ссылкам внутри
-   *  каталога (docs/project/contracts/release.md, «Журнал изменений»); статусы — итоговые, `parent` — итоговые статусы родителя. */
+  /** Уровни контракта с путями через точку: свойства, варианты `oneOf` и значения по ссылкам внутри каталога
+   *  (docs/project/figma/documentation.md, «Страницы core»); статусы — итоговые, `parent` — итоговые статусы родителя. */
   private levels(directory: string, contract: Contract, prefix: string, release: Release, seen: Set<Contract>): { path: string; release: Release; parent: Release }[] {
     if (seen.has(contract)) return [];
     seen = new Set([...seen, contract]);

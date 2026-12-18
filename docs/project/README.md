@@ -27,7 +27,7 @@ npm --prefix figma-plugin ci                       # один раз
 
 python3 tools/sync.py
 python3 tools/presets.py
-python3 tools/validate.py --base origin/dev
+python3 tools/validate.py
 python3 tools/bundle.py
 python3 tools/validate_model.py <файл>             # проверить одну модель
 ruff format
