@@ -242,9 +242,9 @@ README сущностей:
   - [x] Задача 6: перенос `documentation-manifest.md`
   - [x] Приёмка
 - PR 6: модель компонентов описана в README сущностей
-  - [ ] Задача 7: недостающее в README сущностей
-  - [ ] Задача 8: правила CTR-MODEL-7…9, удаление `component-model.md`
-  - [ ] Приёмка
+  - [x] Задача 7: недостающее в README сущностей
+  - [x] Задача 8: правила CTR-MODEL-7…9, удаление `component-model.md`
+  - [x] Приёмка
 - PR 7: формат контракта описан в `contracts/format.md`
   - [ ] Задача 9: перенос разделов 2–7 и 10 `schema-format.md`
   - [ ] Приёмка
@@ -660,8 +660,8 @@ README сущностей:
 
 Тест: не применим — текст; разделы README и блоки образцов проверяет `validate.py`.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. README `Component`: в «Назначении» последний абзац — «Каждый компонент содержит поля базовой модели.» Перед «### Индикаторы» добавить:
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. README `Component`: в «Назначении» последний абзац — «Каждый компонент содержит поля базовой модели.» Перед «### Индикаторы» добавить:
   ```md
   ### Поле `id`
 
@@ -681,7 +681,7 @@ README сущностей:
   3. В `ScrollList` `id` компонента элемента — ключ элемента; без `id` ключ — позиция. Если в модели с сервера `id`
      повторяется, элемент получает ключ по позиции, платформа не падает. Образцы с повтором `id` валидатор отклоняет.
   ```
-- [ ] 3. README `Layout`, «Варианты»: строка «`min` и `max` задаются величинами `Size`.» →
+- [x] 3. README `Layout`, «Варианты»: строка «`min` и `max` задаются величинами `Size`.» →
   ```md
   `min` и `max` задаются величинами `Size` и соответствуют min/max width/height в Figma, `widthIn` в Compose,
   `frame(minWidth:maxWidth:)` в SwiftUI. Смысл `fill` уточняет родитель: в строке это доля свободного места, в колонке
@@ -693,33 +693,33 @@ README сущностей:
   родителя, как у абсолютных детей в Figma; для `content` плагин прибавляет отступ родителя к смещению.
   ```
   «Ограничения»: «Констрейнт Scale и координаты x/y не поддерживаются: на платформах им нет идиоматичного соответствия, а `pinned` со смещением покрывает те же случаи.»
-- [ ] 4. README `Padding`, после «В Figma есть только стороны left и right…»: «Поле соответствует отступам Auto Layout корня экземпляра, в макете их можно переопределить.» README `Event`: убрать «(`component-model.md`, раздел 7)»
-- [ ] 5. README `Appearance`, «Варианты», после абзаца о сочетаниях состояний:
+- [x] 4. README `Padding`, после «В Figma есть только стороны left и right…»: «Поле соответствует отступам Auto Layout корня экземпляра, в макете их можно переопределить.» README `Event`: убрать «(`component-model.md`, раздел 7)»
+- [x] 5. README `Appearance`, «Варианты», после абзаца о сочетаниях состояний:
   ```md
   Кликабельность от контекста не зависит: её задаёт `events`, а контекст определяет, меняется ли вид корня по
   состояниям. `control` — у `Pressable`, `focusable` — у `TextField`; состояние `disabled` у обоих выбирает поле
   `enabled`. У компонента с `selectable` есть обязательное свойство `selected: boolean`. Остальные компоненты с
   действием — с `plain` и `events`, вид нажатия задаёт `Pressable` над ними.
   ```
-- [ ] 6. README `Container`, «Варианты», пункты 10 и 11:
+- [x] 6. README `Container`, «Варианты», пункты 10 и 11:
   ```md
   10. Один контейнер с вариантами вместо отдельных `Row`, `Column`, `Overlay`: в Figma направление — свойство фрейма, и
       сервер меняет направление, не меняя тип компонента.
   11. `children` необязательно: контейнер без детей — оформленный блок (плашка, разделитель).
   ```
-- [ ] 7. README `Text`, «Ограничения»: «- Выравнивания по ширине (`justify`) нет: его не поддерживает SwiftUI.» и «- Блочный markdown — композиция контейнеров и текстов, а не содержимое одного `Text`.» README `Image`, «Ограничения», пункт 6: «Полей `tint` и `alpha` нет: цвет — внутри символа, прозрачности нет и в базовой модели.»
-- [ ] 8. README `Pressable`, «Варианты», в конец пункта 7: «Недоступность — проверкой `enabled` в действии и признаком доступности. Внутри `List` вложенным кнопкам нужен `.buttonStyle(.borderless)` или `.plain`, иначе нажатие получает вся строка.»
-- [ ] 9. README `TextField`, «Варианты». После абзаца о `highlighted`:
+- [x] 7. README `Text`, «Ограничения»: «- Выравнивания по ширине (`justify`) нет: его не поддерживает SwiftUI.» и «- Блочный markdown — композиция контейнеров и текстов, а не содержимое одного `Text`.» README `Image`, «Ограничения», пункт 6: «Полей `tint` и `alpha` нет: цвет — внутри символа, прозрачности нет и в базовой модели.»
+- [x] 8. README `Pressable`, «Варианты», в конец пункта 7: «Недоступность — проверкой `enabled` в действии и признаком доступности. Внутри `List` вложенным кнопкам нужен `.buttonStyle(.borderless)` или `.plain`, иначе нажатие получает вся строка.»
+- [x] 9. README `TextField`, «Варианты». После абзаца о `highlighted`:
   ```md
   Подсказка поля видна, пока весь текущий текст пуст: составляемый текст клавиатуры (IME), пробелы и точки скрытого
   ввода — текст. Видна и в фокусе, выравнивание — как у поля. `secure` — системная маска, символ платформенный. Команд
   из кода приложения (`valueOf`, `setValue`, `focus(id)`) у поля нет.
   ```
   После таблицы `auto`: «Условия проверяются по порядку; явное значение `capitalization` или `autocorrect` действует вместо `auto`.» После таблицы платформ: «В SwiftUI представлений два: `TextField` не даёт доступа к цвету выделенного текста, а `UITextView` не умеет скрывать ввод.»
-- [ ] 10. README `ScrollList:105`: «(`component-model.md`, раздел 5)» → «([`Component`](../../core/component/README.md#поле-id))»
-- [ ] 11. Сверить каждый нумерованный пункт разделов 3–12 и 14–16 `component-model.md` с README: пункта нет и он не назван в шагах 2–10 — дописать в «Варианты» или «Ограничения» той же сущности и назвать в отчёте. Обоснование решения без поведения («`highlighted` по умолчанию `default`, потому что цепочек `defaultsTo` нет») — не пункт
-- [ ] 12. Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] 13. Коммит «README сущностей описывают модель полностью»
+- [x] 10. README `ScrollList:105`: «(`component-model.md`, раздел 5)» → «([`Component`](../../core/component/README.md#поле-id))»
+- [x] 11. Сверить каждый нумерованный пункт разделов 3–12 и 14–16 `component-model.md` с README: пункта нет и он не назван в шагах 2–10 — дописать в «Варианты» или «Ограничения» той же сущности и назвать в отчёте. Обоснование решения без поведения («`highlighted` по умолчанию `default`, потому что цепочек `defaultsTo` нет») — не пункт
+- [x] 12. Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] 13. Коммит «README сущностей описывают модель полностью»
 
 ### Задача 8: правила CTR-MODEL-7…9, удаление `component-model.md`
 - Изменить: `docs/project/contracts/model.md`, `README.md`, `new-component.md`, `docs/project/README.md`, `render.ts:39-61`, `:1524`, `tools/contracts.py:32`, `:339-399`
@@ -727,7 +727,7 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. В конец `docs/project/contracts/model.md`:
+- [x] 1. В конец `docs/project/contracts/model.md`:
   ````md
   ### CTR-MODEL-7. Модель — только данные
   Почему: модели приходят и с сервера, поэтому должны сериализоваться. Отрисовка у каждой платформы своя.
@@ -766,25 +766,25 @@ README сущностей:
   Container: [ Image, Container: [ Text, Text ] ]
   ```
   ````
-- [ ] 2. `docs/project/contracts/README.md`, вводная строка: «Формат файлов задаёт `specifications/schema-format.md`, поведение компонента — его README.» «Правило не повторяет спецификацию, валидатор и банк стандарта» → «Правило не повторяет справочник, валидатор и банк стандарта». `new-component.md:12` → `| README компонента, «Варианты» | описать поведение и реализацию на платформах |`. `docs/project/README.md:11`: убрать «для `core/` и `components/` — ещё `specifications/component-model.md`», добавить «README сущности»
-- [ ] 3. Ссылки по П7: раздел 14 → README `Pressable`, 15 → `TextField`, 16 → `ScrollList`, 5 → README `Component`, «Поле `id`»; в `schema-format.md` и `figma-mapping.md` — Markdown-ссылки на README
-- [ ] 4. Удалить `specifications/component-model.md`
-- [ ] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 6. Коммит «Модель компонентов — в README сущностей»
+- [x] 2. `docs/project/contracts/README.md`, вводная строка: «Формат файлов задаёт `specifications/schema-format.md`, поведение компонента — его README.» «Правило не повторяет спецификацию, валидатор и банк стандарта» → «Правило не повторяет справочник, валидатор и банк стандарта». `new-component.md:12` → `| README компонента, «Варианты» | описать поведение и реализацию на платформах |`. `docs/project/README.md:11`: убрать «для `core/` и `components/` — ещё `specifications/component-model.md`», добавить «README сущности»
+- [x] 3. Ссылки по П7: раздел 14 → README `Pressable`, 15 → `TextField`, 16 → `ScrollList`, 5 → README `Component`, «Поле `id`»; в `schema-format.md` и `figma-mapping.md` — Markdown-ссылки на README
+- [x] 4. Удалить `specifications/component-model.md`
+- [x] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 6. Коммит «Модель компонентов — в README сущностей»
 
 ### Приёмка
-- [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
-- [ ] Запустить `ruff format --check` — «files already formatted»
-- [ ] Запустить `ruff check` — «All checks passed!»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
-- [ ] Запустить `npm --prefix figma-plugin run build` — без ошибок
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
-- [ ] Запустить `! git grep -n "component-model" -- . ':!plans'` — вывода нет
-- [ ] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
-- [ ] «Рекомендации по использованию» ни в одном README не изменились: страницы Figma прежние
+- [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён» — ✋ вручную: PR ещё не создан, таблицу пишет `execute` при создании PR
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
+- [x] Запустить `ruff format --check` — «files already formatted»
+- [x] Запустить `ruff check` — «All checks passed!»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
+- [x] Запустить `npm --prefix figma-plugin run build` — без ошибок
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
+- [x] Запустить `! git grep -n "component-model" -- . ':!plans'` — вывода нет
+- [x] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
+- [x] «Рекомендации по использованию» ни в одном README не изменились: страницы Figma прежние
 
 ## PR 7: формат контракта описан в `contracts/format.md`
 **Объём:** `docs/project/contracts/{format,README}.md`, `docs/project/README.md`, `docs/project/architecture/bundle.md`, `docs/project/figma/{documentation,manifest}.md`, `schemas/{contract,values,preset}.schema.json`, `tools/{validate,contracts,samples,validate_model}.py`, `render.ts`, README `Component`, `Appearance`, две спецификации; ≈ 18 файлов

@@ -31,7 +31,8 @@ COMPONENT = "core/component/Component"
 APPEARANCE = "core/appearance/Appearance"
 PRESSABLE = "components/pressable/Pressable"
 TEXT_FIELD = "components/textField/TextField"
-# Объекты деревьев состояний: деревья одного объекта — состояния одного элемента (component-model.md, разделы 14, 15).
+# Объекты деревьев состояний: деревья одного объекта — состояния одного элемента
+# (contracts/components/pressable/README.md и textField/README.md, «Варианты»).
 STATE_TREES = {"components/pressable/PressableStates", "components/textField/TextFieldStates"}
 SKIPPED = {"build", "figma-plugin"}  # верхние каталоги без контрактов
 
@@ -334,12 +335,15 @@ class Registry:  # noqa: D101
                 yield f"{at}: вариант «{name}» встречается больше одного раза"
 
     def model_errors(self, value, kind, at):  # noqa: ANN001, ANN201
-        """Ошибки модели: запись значений (раздел 4.5) и правила дерева (component-model.md, разделы 5, 14)."""
+        """Ошибки модели: запись значений (раздел 4.5) и правила дерева
+        (contracts/core/component/README.md, «Поле `id`»; contracts/components/pressable/README.md, «Варианты»).
+        """  # noqa: D205
         yield from self.value_errors(value, kind, at)
         yield from self.tree_errors(value, kind, at)
 
     def tree_errors(self, value, kind, at):  # noqa: ANN001, ANN201, C901
-        """Правила дерева модели, которых нет в контрактах (component-model.md, разделы 5, 14, 15): `id` уникален в
+        """Правила дерева модели, которых нет в контрактах (contracts/core/component/README.md, «Поле `id`»;
+        contracts/components/pressable/README.md и textField/README.md, «Варианты»): `id` уникален в
         дереве, где деревья одного объекта состояний (`PressableStates`, `TextFieldStates`) учитываются по максимуму;
         корень дерева состояния `Pressable` — только `plain`; правила `TextField`.
         """  # noqa: D205
@@ -375,9 +379,12 @@ class Registry:  # noqa: D101
             total += ids(name, data, node_at)
         yield from problems
         if len(autofocus) > 1:
-            yield f"{at}: autofocus = true у нескольких TextField: {', '.join(autofocus)} (component-model.md, раздел 15)"  # noqa: E501
+            yield f"{at}: autofocus = true у нескольких TextField: {', '.join(autofocus)} (contracts/components/textField/README.md, «Варианты»)"  # noqa: E501
         for duplicate in sorted(n for n, count in total.items() if count > 1):
-            yield f"{at}: id «{duplicate}» встречается больше одного раза (component-model.md, раздел 5)"
+            yield (
+                f"{at}: id «{duplicate}» встречается больше одного раза "
+                "(contracts/core/component/README.md, «Поле `id`»)"
+            )
 
     def state_trees(self, value, kind, at):  # noqa: ANN001, ANN201
         """Объекты деревьев состояний в значении компонента, без захода во вложенные компоненты: (деревья, контракт
@@ -394,7 +401,7 @@ class Registry:  # noqa: D101
                 yield from self.state_trees(value[prop["name"]], target, f"{at}.{prop['name']}")
 
     def text_field_errors(self, data, at):  # noqa: ANN001, ANN201, C901
-        """Правила TextField, которых нет в контракте (component-model.md, раздел 15, правило 20)."""
+        """Правила TextField, которых нет в контракте (contracts/components/textField/README.md, «Варианты»)."""
         lines = data.get("lines")
         multi = lines.get("multi") if isinstance(lines, dict) else None
         if isinstance(multi, dict):
