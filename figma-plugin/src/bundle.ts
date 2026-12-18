@@ -66,13 +66,13 @@ export type Bundle = {
   checklist: Checklist;
 };
 
-/** Вариант пресета: значения осей и модель варианта (figma-mapping.md, раздел 11.2). */
+/** Вариант пресета: значения осей и модель варианта (docs/project/figma/presets.md, «Описание пресета»). */
 export type PresetVariant = { axes: Record<string, string>; model: unknown };
 
-/** Раскладка витрины: ось или список осей, первая — внешняя (figma-mapping.md, раздел 11.3, правило 5). */
+/** Раскладка витрины: ось или список осей, первая — внешняя (docs/project/figma/presets.md, «Сборка плагином»). */
 export type PresetLayout = { rows?: string | string[]; columns?: string | string[]; blocks?: string | string[] };
 
-/** Описание пресета (figma-mapping.md, раздел 11.2). */
+/** Описание пресета (docs/project/figma/presets.md, «Описание пресета»). */
 export type Preset = {
   name: string;
   root: Id;
@@ -80,7 +80,7 @@ export type Preset = {
   axes: Record<string, string[]>;
   layout?: PresetLayout;
   swaps?: Record<string, Id[]>;
-  /** Примеры для фрейма Presets документации: значения осей (figma-mapping.md, раздел 11.2, правило 7). */
+  /** Примеры для фрейма Presets документации: значения осей (docs/project/figma/presets.md, «Описание пресета»). */
   examples?: Record<string, string>[];
   variants: PresetVariant[];
 };

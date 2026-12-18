@@ -17,7 +17,7 @@ python3 tools/validate.py
 |-----|-----|
 | Правила проекта и команды | [docs/project/README.md](docs/project/README.md) |
 | Каталоги и скрипты | [docs/project/architecture/README.md](docs/project/architecture/README.md) |
-| Форматы файлов | [specifications/](specifications/) |
+| Форматы файлов | [docs/project/contracts/](docs/project/contracts/README.md), [docs/project/figma/](docs/project/figma/README.md) |
 | Задачи | [GitHub Issues](https://github.com/Nakulov/ui-design-system/issues) и [доска](https://github.com/users/Nakulov/projects/8) |
 
 ## Процесс

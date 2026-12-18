@@ -265,8 +265,8 @@ README сущностей:
   - [x] Задача 15: перенос раздела 10 `figma-mapping.md`
   - [x] Приёмка
 - PR 13: папки `specifications/` нет
-  - [ ] Задача 16: перенос раздела 11, удаление `figma-mapping.md`
-  - [ ] Приёмка
+  - [x] Задача 16: перенос раздела 11, удаление `figma-mapping.md`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - пользователь отмечает, какие открытые вопросы завести в Backlog (список — в конце плана);
@@ -1009,34 +1009,34 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. Перенести раздел по карте и П1–П6. Порядок `presets.md`: «Что такое пресет», «Описание пресета», «Правила пресета», «Сборка плагином», «Правила» с FIG-PRESET-1…3. Вводная строка — без ссылки на спецификацию
-- [ ] 3. Сверить пункт 10 раздела 9 с «Описанием пресета», недостающее дописать: `name` совпадает с именем файла; корень модели — компонент `root`; оси `layout` не повторяются и все на месте; чисел в моделях нет; ссылки без циклов
-- [ ] 4. Ссылки по П7. `validate.py:454`–`:624`; `contracts.py:21`; `presets.py:2`, `:5`; `presets.ts:1`–`:293`; `render.ts:37`, `:148`, `:213`–`:219`, `:413`; `bundle.ts:68`–`:82`; `documentation.ts:376`; `preset.schema.json` — 4, 14, 35, 45, 56, 65, 78
-- [ ] 5. Удалить `specifications/figma-mapping.md`; папка пуста
-- [ ] 6. Оглавления:
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. Перенести раздел по карте и П1–П6. Порядок `presets.md`: «Что такое пресет», «Описание пресета», «Правила пресета», «Сборка плагином», «Правила» с FIG-PRESET-1…3. Вводная строка — без ссылки на спецификацию
+- [x] 3. Сверить пункт 10 раздела 9 с «Описанием пресета», недостающее дописать: `name` совпадает с именем файла; корень модели — компонент `root`; оси `layout` не повторяются и все на месте; чисел в моделях нет; ссылки без циклов
+- [x] 4. Ссылки по П7. `validate.py:454`–`:624`; `contracts.py:21`; `presets.py:2`, `:5`; `presets.ts:1`–`:293`; `render.ts:37`, `:148`, `:213`–`:219`, `:413`; `bundle.ts:68`–`:82`; `documentation.ts:376`; `preset.schema.json` — 4, 14, 35, 45, 56, 65, 78
+- [x] 5. Удалить `specifications/figma-mapping.md`; папка пуста
+- [x] 6. Оглавления:
   - `README.md:20`: `| Форматы файлов | [docs/project/contracts/](docs/project/contracts/README.md), [docs/project/figma/](docs/project/figma/README.md) |`
   - `architecture/README.md`: удалить строку `specifications/`; у `contracts/` и `tools/` в «От чего зависит» `specifications/` → `schemas/`
   - `docs/project/README.md`, строка пресетов: `[figma/presets.md](figma/presets.md)` без спецификации
-- [ ] 7. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 8. Коммит «Папки specifications/ больше нет»
+- [x] 7. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 8. Коммит «Папки specifications/ больше нет»
 
 ### Приёмка
-- [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
-- [ ] Запустить `ruff format --check` — «files already formatted»
-- [ ] Запустить `ruff check` — «All checks passed!»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
-- [ ] Запустить `npm --prefix figma-plugin run build` — без ошибок
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
-- [ ] Запустить `test ! -e specifications` — выход 0
-- [ ] Запустить `! git grep -nE "specifications/|schema-format|component-model|bundle-format|figma-mapping|figma-documentation|documentation-manifest" -- . ':!plans'` — вывода нет
-- [ ] Запустить `! git grep -nE "раздел[^ ]* [0-9]|§ ?[0-9]" -- . ':!plans'` — вывода нет
-- [ ] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Список открытых вопросов показан пользователю
+- [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён» — ✋ вручную: текст PR пишет человек или `execute`, таблица — строки карты разделов для `figma-mapping.md`, разделы 11, 11.1–11.3 и 12
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
+- [x] Запустить `ruff format --check` — «files already formatted»
+- [x] Запустить `ruff check` — «All checks passed!»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
+- [x] Запустить `npm --prefix figma-plugin run build` — без ошибок
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
+- [x] Запустить `test ! -e specifications` — выход 0
+- [x] Запустить `! git grep -nE "specifications/|schema-format|component-model|bundle-format|figma-mapping|figma-documentation|documentation-manifest" -- . ':!plans'` — вывода нет
+- [x] Запустить `! git grep -nE "раздел[^ ]* [0-9]|§ ?[0-9]" -- . ':!plans'` — вывода нет
+- [x] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
+- [x] Критерии цели из «Обзора» — по пунктам
+- [x] Список открытых вопросов показан пользователю — ✋ вручную: список — в конце плана (30 вопросов), показывает `execute`
 
 ## Открыто
 Нет.
