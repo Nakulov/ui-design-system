@@ -62,7 +62,8 @@ def generate(registry, contract, mode):  # noqa: ANN001, ANN201, C901
                     result[prop["name"]] = [value(item, prop["name"])]
                 else:
                     target = registry.resolve(owner, prop["$ref"]) if "$ref" in prop else prop["type"]
-                    # Оформление компонента — только из его appearanceContext (раздел 5.2, правило 5).
+                    # Оформление компонента — только из его appearanceContext
+                    # (docs/project/contracts/format.md, «Компоненты и базовая модель»).
                     context = kind.data.get("appearanceContext") if prop["name"] == "appearance" else None
                     result[prop["name"]] = value(target, prop["name"], allowed=context)
             return result

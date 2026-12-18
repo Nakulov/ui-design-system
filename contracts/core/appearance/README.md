@@ -94,7 +94,7 @@ data class Stroke(val width: BorderWidth, val color: ColorRole)
 
 ## Рекомендации по использованию
 
-- Контекст компонента объявляет его контракт полем `appearanceContext` (`schema-format.md`, раздел 5.2); в Figma он
+- Контекст компонента объявляет его контракт полем `appearanceContext` ([Компоненты и базовая модель](../../../docs/project/contracts/format.md#компоненты-и-базовая-модель)); в Figma он
   задаёт variant-свойства `state` и `selected` (`figma-mapping.md`, раздел 3.5).
 - Выбирайте вариант по контексту компонента: `control` для нажимаемых, `selectable` для выбираемых, `focusable` для
   полей ввода, `plain` для остальных.

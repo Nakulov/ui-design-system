@@ -7,13 +7,13 @@
 Набор — производный файл. Его собирает `tools/bundle.py` из проверенного репозитория; в Git он не хранится.
 
 Набор — нормализованный граф: ссылки в нём уже разрешены инструментом, и плагин не повторяет правила разрешения
-ссылок (`specifications/schema-format.md`, раздел 6) и поиска файлов значений (`specifications/schema-format.md`, раздел 9).
+ссылок ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)) и поиска файлов значений (`specifications/schema-format.md`, раздел 9).
 
 ## Идентификаторы
 
 1. Идентификатор контракта — логический `<слой>/<сущность>/<Имя>` без корня `contracts/` и без `definitions/`,
    например `components/badge/Badge` и `components/badge/BadgeContent`; у внутреннего контракта темы — путь от
-   корня репозитория без `.json`, например `themes/default/ColorPalette` (`specifications/schema-format.md`, раздел 6). Он
+   корня репозитория без `.json`, например `themes/default/ColorPalette` ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)). Он
    совпадает с ключом `ref` в `sharedPluginData` объектов Figma (`specifications/figma-mapping.md`, раздел 7.1).
 2. Вариант, образец или символ указывается после `#`: `themes/default/ColorPalette#gold68`,
    `components/badge/Badge#count`, `foundation/icon/Icon#close`.
