@@ -1,4 +1,6 @@
 {
   "$ref": "BorderWidth",
-  "scopes": ["STROKE_FLOAT"]
+  "scopes": [
+    "STROKE_FLOAT"
+  ]
 }

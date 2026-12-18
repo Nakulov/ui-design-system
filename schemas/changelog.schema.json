@@ -3,7 +3,10 @@
   "title": "Журнал изменений",
   "description": "Структура файла <Имя>.changelog.json: docs/project/contracts/release.md, «Журнал изменений». Порядок дат, пути target и новые записи проверяет tools/validate.py.",
   "type": "object",
-  "required": ["$ref", "entries"],
+  "required": [
+    "$ref",
+    "entries"
+  ],
   "properties": {
     "$ref": {
       "description": "Публичный контракт каталога (docs/project/contracts/files.md, «Структура каталогов»).",
@@ -14,14 +17,20 @@
       "description": "Записи от новых к старым.",
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/entry" }
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
     }
   },
   "additionalProperties": false,
   "$defs": {
     "entry": {
       "type": "object",
-      "required": ["date", "kind", "description"],
+      "required": [
+        "date",
+        "kind",
+        "description"
+      ],
       "properties": {
         "date": {
           "description": "Дата записи, ISO 8601.",
@@ -33,7 +42,14 @@
           "type": "integer",
           "minimum": 1
         },
-        "kind": { "enum": ["added", "changed", "removed", "renamed"] },
+        "kind": {
+          "enum": [
+            "added",
+            "changed",
+            "removed",
+            "renamed"
+          ]
+        },
         "target": {
           "description": "Путь к свойству, варианту или значению через точку от публичного контракта; без него запись о сущности целиком.",
           "type": "string",
@@ -51,9 +67,26 @@
         }
       },
       "additionalProperties": false,
-      "if": { "properties": { "kind": { "const": "renamed" } } },
-      "then": { "required": ["target", "from"] },
-      "else": { "not": { "required": ["from"] } }
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "renamed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target",
+          "from"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "from"
+          ]
+        }
+      }
     }
   }
 }

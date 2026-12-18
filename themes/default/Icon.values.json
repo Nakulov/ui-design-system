@@ -1,19 +1,48 @@
 {
   "$ref": "foundation/icon/Icon",
-  "valueType": { "$ref": "foundation/icon/IconValue" },
+  "valueType": {
+    "$ref": "foundation/icon/IconValue"
+  },
   "modes": [
     {
       "name": "default",
       "values": {
-        "image": { "source": "icons/image.svg", "mirrored": false },
-        "brokenImage": { "source": "icons/brokenImage.svg", "mirrored": false },
-        "close": { "source": "icons/close.svg", "mirrored": false },
-        "check": { "source": "icons/check.svg", "mirrored": false },
-        "chevronDown": { "source": "icons/chevronDown.svg", "mirrored": false },
-        "arrowBack": { "source": "icons/arrowBack.svg", "mirrored": true },
-        "eye": { "source": "icons/eye.svg", "mirrored": false },
-        "search": { "source": "icons/search.svg", "mirrored": false },
-        "send": { "source": "icons/send.svg", "mirrored": true }
+        "image": {
+          "source": "icons/image.svg",
+          "mirrored": false
+        },
+        "brokenImage": {
+          "source": "icons/brokenImage.svg",
+          "mirrored": false
+        },
+        "close": {
+          "source": "icons/close.svg",
+          "mirrored": false
+        },
+        "check": {
+          "source": "icons/check.svg",
+          "mirrored": false
+        },
+        "chevronDown": {
+          "source": "icons/chevronDown.svg",
+          "mirrored": false
+        },
+        "arrowBack": {
+          "source": "icons/arrowBack.svg",
+          "mirrored": true
+        },
+        "eye": {
+          "source": "icons/eye.svg",
+          "mirrored": false
+        },
+        "search": {
+          "source": "icons/search.svg",
+          "mirrored": false
+        },
+        "send": {
+          "source": "icons/send.svg",
+          "mirrored": true
+        }
       }
     }
   ]

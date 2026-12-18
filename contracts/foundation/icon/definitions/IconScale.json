@@ -3,14 +3,50 @@
   "type": "enum",
   "description": "Служебные символы, которые используют компоненты дизайн-системы. Фирменный набор определяет продукт",
   "values": [
-    { "name": "image", "description": "Картинка: заглушка, пока изображение загружается" },
-    { "name": "brokenImage", "description": "Повреждённая картинка: изображение не загрузилось" },
-    { "name": "close", "description": "Крестик: закрыть, очистить поле" },
-    { "name": "check", "description": "Галочка: отмечено, выполнено" },
-    { "name": "chevronDown", "description": "Шеврон вниз: раскрыть список" },
-    { "name": "arrowBack", "description": "Стрелка назад: вернуться на предыдущий экран" },
-    { "name": "eye", "description": "Глаз: показать скрытый ввод, например пароль", "releaseVersions": { "figma": "notReleased" } },
-    { "name": "search", "description": "Лупа: поиск", "releaseVersions": { "figma": "notReleased" } },
-    { "name": "send", "description": "Отправка: отправить сообщение", "releaseVersions": { "figma": "notReleased" } }
+    {
+      "name": "image",
+      "description": "Картинка: заглушка, пока изображение загружается"
+    },
+    {
+      "name": "brokenImage",
+      "description": "Повреждённая картинка: изображение не загрузилось"
+    },
+    {
+      "name": "close",
+      "description": "Крестик: закрыть, очистить поле"
+    },
+    {
+      "name": "check",
+      "description": "Галочка: отмечено, выполнено"
+    },
+    {
+      "name": "chevronDown",
+      "description": "Шеврон вниз: раскрыть список"
+    },
+    {
+      "name": "arrowBack",
+      "description": "Стрелка назад: вернуться на предыдущий экран"
+    },
+    {
+      "name": "eye",
+      "description": "Глаз: показать скрытый ввод, например пароль",
+      "releaseVersions": {
+        "figma": "notReleased"
+      }
+    },
+    {
+      "name": "search",
+      "description": "Лупа: поиск",
+      "releaseVersions": {
+        "figma": "notReleased"
+      }
+    },
+    {
+      "name": "send",
+      "description": "Отправка: отправить сообщение",
+      "releaseVersions": {
+        "figma": "notReleased"
+      }
+    }
   ]
 }

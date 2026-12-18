@@ -1,4 +1,6 @@
 {
   "$ref": "CornerRadius",
-  "scopes": ["CORNER_RADIUS"]
+  "scopes": [
+    "CORNER_RADIUS"
+  ]
 }

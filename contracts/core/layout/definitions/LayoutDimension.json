@@ -20,7 +20,11 @@
       "name": "max",
       "$ref": "foundation/size/Size",
       "required": false,
-      "sample": { "custom": { "value": 240 } },
+      "sample": {
+        "custom": {
+          "value": 240
+        }
+      },
       "description": "Максимальный размер"
     }
   ]

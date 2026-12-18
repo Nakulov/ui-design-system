@@ -1,4 +1,6 @@
 {
   "$ref": "Size",
-  "scopes": ["WIDTH_HEIGHT"]
+  "scopes": [
+    "WIDTH_HEIGHT"
+  ]
 }
