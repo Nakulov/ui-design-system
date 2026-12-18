@@ -373,7 +373,7 @@ export class DocumentationBuilder {
         this.element(`${ELEMENTS}axisRow`, { axis: "вариантов", values: String(preset.variants.length) }),
       ] }),
       this.element(`${ELEMENTS}grid`, {
-        // Подпись — значения осей в порядке описания (figma-mapping.md, раздел 11.2, правило 7).
+        // Подпись — значения осей в порядке описания (docs/project/figma/presets.md, «Описание пресета», «Примеры»).
         items: (preset.examples ?? preset.variants.map((variant) => variant.axes)).map((axes) => this.element(`${ELEMENTS}example`, {
           preview: { preset: { ref: key, axes } }, caption: Object.keys(preset.axes).map((axis) => axes[axis]).join(" · "),
         })),

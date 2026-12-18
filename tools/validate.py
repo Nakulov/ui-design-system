@@ -65,6 +65,7 @@ CHECKLIST_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/releaseCheck
 
 MAPPING_DOC = "docs/project/figma/mapping.md"  # какой объект Figma соответствует сущности и свойству
 FIGMA_JSON_DOC = "docs/project/figma/figma-json.md"  # формат figma.json
+PRESETS_DOC = "docs/project/figma/presets.md"  # что такое пресет, описание, сборка
 
 # Компоненты, которые в Figma рисуются фреймом: без Figma-компонента и figma.json
 # (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
@@ -449,9 +450,9 @@ def check_screens(registry):  # noqa: ANN001, ANN201
             error(path, problem)
 
 
-# Пресеты (figma-mapping.md, раздел 11).
+# Пресеты (PRESETS_DOC).
 
-PRESET_FIELDS = {"ref", "axes", "id", "layout"}  # узел вложенного пресета (раздел 11.2, правило 2)
+PRESET_FIELDS = {"ref", "axes", "id", "layout"}  # узел вложенного пресета (PRESETS_DOC, «Описание пресета»)
 
 
 def preset_id(path):  # noqa: ANN001, ANN201, D103
@@ -474,7 +475,7 @@ def model_nodes(node, components, at):  # noqa: ANN001, ANN201
 
 
 def numbers(node, at):  # noqa: ANN001, ANN201
-    """Числа в модели — величины вместо имён (раздел 11.1, правило 5)."""
+    """Числа в модели — величины вместо имён (PRESETS_DOC, «Правила пресета»)."""
     if isinstance(node, bool):
         return
     if isinstance(node, (int, float)):
@@ -512,14 +513,16 @@ def stand_in(registry, node, presets):  # noqa: ANN001, ANN201
 
 
 def check_presets(registry, presets):  # noqa: ANN001, ANN201, C901, PLR0912, PLR0915
-    """Описания пресетов: имена, ссылки, оси, модели вариантов, места со swap, циклы (`specifications/figma-mapping.md`,
-    раздел 11.2).
-    """  # noqa: D205
+    """Описания пресетов: имена, ссылки, оси, модели вариантов, места со swap, циклы (PRESETS_DOC)."""
     components = registry.components()
     ids = {c.id: c for c in components.values()}
     for path in sorted(PRESETS.rglob("*")) if PRESETS.is_dir() else []:
         if visible(path) and (path.parent != PRESETS or path.is_dir() or path.suffix != ".json"):
-            error(path, "в figma/presets/ только файлы <Имя>.json, без вложенных каталогов (раздел 11.2)")
+            error(
+                path,
+                "в figma/presets/ только файлы <Имя>.json, без вложенных каталогов "
+                f"({PRESETS_DOC}, «Описание пресета»)",
+            )
     for path, expected in preset_generator.generate().items():
         if not path.exists():
             error(path, "нет описания с генератором: запусти python3 tools/presets.py")
@@ -528,7 +531,8 @@ def check_presets(registry, presets):  # noqa: ANN001, ANN201, C901, PLR0912, PL
                 path,
                 path.read_text(),
                 expected,
-                "описание не совпадает с выводом tools/presets.py: правь генератор и запусти его (раздел 11.2, правило 6)",  # noqa: E501
+                "описание не совпадает с выводом tools/presets.py: правь генератор и запусти его "
+                f"({PRESETS_DOC}, «Описание пресета»)",
             )
     graph = {}
     for path, data in presets.items():
@@ -551,18 +555,25 @@ def check_presets(registry, presets):  # noqa: ANN001, ANN201, C901, PLR0912, PL
             error(path, f"layout: ось «{axis}» указана больше одного раза")
         if layout is not None:
             for axis in [a for a in axes if a not in used]:
-                error(path, f"layout: нет места для оси «{axis}» — в заданном layout все оси (раздел 11.3, правило 5)")
+                error(
+                    path,
+                    f"layout: нет места для оси «{axis}» — в заданном layout все оси "
+                    f"({PRESETS_DOC}, «Сборка плагином»)",
+                )
         state = axes.get("state")
         if state is not None:
             if data["root"] != PRESSABLE:
-                error(path, "axes.state: ось state — только у пресета с корнем Pressable (раздел 11.2, правило 8)")
+                error(
+                    path,
+                    f"axes.state: ось state — только у пресета с корнем Pressable ({PRESETS_DOC}, «Описание пресета»)",
+                )
             for value in [v for v in state if v not in CONTROL_STATES]:
                 error(
                     path,
                     f"axes.state: «{value}» — не состояние контекста control ({MAPPING_DOC}, «Состояния оформления»)",
                 )
             if "default" not in state:
-                error(path, "axes.state: нет значения default (раздел 11.2, правило 8)")
+                error(path, f"axes.state: нет значения default ({PRESETS_DOC}, «Описание пресета»)")
             known = [v for v in state if v in CONTROL_STATES]
             if known != sorted(known, key=CONTROL_STATES.index):
                 error(
@@ -593,10 +604,10 @@ def check_presets(registry, presets):  # noqa: ANN001, ANN201, C901, PLR0912, PL
                 error(
                     path,
                     f"{at}.model.Pressable.enabled: состояние задаёт ось state, enabled не задаётся "
-                    "(раздел 11.2, правило 8)",
+                    f"({PRESETS_DOC}, «Описание пресета»)",
                 )
             for number in numbers(model, f"{at}.model"):
-                error(path, f"{number}: число — величина вместо имени (раздел 11.1, правило 5)")
+                error(path, f"{number}: число — величина вместо имени ({PRESETS_DOC}, «Правила пресета»)")
             for name, node, node_at in model_nodes(model, set(components), f"{at}.model"):
                 if not isinstance(node, dict):
                     continue
@@ -626,7 +637,7 @@ def check_presets(registry, presets):  # noqa: ANN001, ANN201, C901, PLR0912, PL
             if example in examples[:i]:
                 error(path, f"examples[{i}]: пример уже есть")
             elif not any(tuple(sorted(v["axes"].items())) == example for v in data["variants"]):
-                error(path, f"examples[{i}]: нет такого варианта пресета (раздел 11.2, правило 7)")
+                error(path, f"examples[{i}]: нет такого варианта пресета ({PRESETS_DOC}, «Описание пресета»)")
         for place, allowed in data.get("swaps", {}).items():
             graph[key].update(r for r in allowed if r.startswith("figma/presets/"))
             for ref in allowed:

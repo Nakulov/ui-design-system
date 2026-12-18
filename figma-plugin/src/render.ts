@@ -34,7 +34,7 @@ type Base = {
 /** Модель компонента: объект с одним ключом — именем компонента (docs/project/contracts/format.md, «Запись значений»). */
 type Entry = Record<string, Base>;
 type Indicator = { anchor: string; content: Entry; gap?: Token };
-/** Узел вложенного пресета (figma-mapping.md, раздел 11.2, правило 2). */
+/** Узел вложенного пресета (docs/project/figma/presets.md, «Описание пресета», «Вложенный пресет»). */
 type PresetNode = { ref: Id; axes: Record<string, string>; id?: string; layout?: Layout };
 /** Список по оси: `vertical` или `horizontal` (contracts/components/scrollList/README.md, «Варианты»). */
 type ScrollAxis = {
@@ -148,7 +148,7 @@ export class Tokens {
     }
     await figma.loadAllPagesAsync();
     const iconPage = figma.root.children.find((page) => ref(page) === ICON);
-    // Пресеты — тоже Figma-компоненты библиотеки: вложенные пресеты и значения swap (раздел 11.3, правило 1).
+    // Пресеты — тоже Figma-компоненты библиотеки: вложенные пресеты и значения swap (docs/project/figma/presets.md, «Сборка плагином»).
     const pages = figma.root.children.filter((page) => ["components", "presets"].includes(ref(page, "role")));
     return new Tokens(
       bundle, variables,
@@ -213,15 +213,15 @@ export class Renderer {
   private readonly layouts: (() => void)[] = [];
   private readonly placements: (() => void)[] = [];
   private readonly fonts = new Set<string>();
-  /** Состояние корня варианта пресета с осью `state` (раздел 11.2, правило 8): модель корня и значение оси. */
+  /** Состояние корня варианта пресета с осью `state` (docs/project/figma/presets.md, «Описание пресета», «Ось `state`»): модель корня и значение оси. */
   private root?: { model: Base; state: string };
 
   /**
    * `library` — тело Figma-компонента библиотеки: картинки по адресу не загружаются
    *   (docs/project/figma/mapping.md, «Правила отображения»); у пресета
-   *   загружаются (раздел 11.1, правило 11).
-   * `instances` — вложенные компоненты рисуются экземплярами; у образца библиотеки — нет, у пресета — да (раздел 11.1,
-   * правило 6). Корень, который рисуется в сам Figma-компонент, всегда тело.
+   *   загружаются (docs/project/figma/presets.md, «Правила пресета»).
+   * `instances` — вложенные компоненты рисуются экземплярами; у образца библиотеки — нет, у пресета — да
+   * (docs/project/figma/presets.md, «Правила пресета», «Тело читаемо»). Корень, который рисуется в сам Figma-компонент, всегда тело.
    */
   constructor(
     private readonly tokens: Tokens, private readonly report: Report, private readonly label: string,
@@ -416,7 +416,10 @@ export class Renderer {
     }
   }
 
-  /** Экземпляр вложенного пресета: variant по `axes`, размеры в родителе — по `layout` узла (раздел 11.2, правило 2). */
+  /**
+   * Экземпляр вложенного пресета: variant по `axes`, размеры в родителе — по `layout` узла
+   * (docs/project/figma/presets.md, «Описание пресета», «Вложенный пресет»).
+   */
   private async preset(data: PresetNode, parent: FrameNode, reuse: Kept, slot: string, at: string): Promise<FrameNode | undefined> {
     const key = data.id ?? slot;
     const old = reuse.get(key);

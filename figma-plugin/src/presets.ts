@@ -1,4 +1,5 @@
-// Страница Presets: Component Set пресетов из описаний (figma-mapping.md, раздел 11).
+// Страница Presets: Component Set пресетов из описаний (docs/project/figma/presets.md).
+// Ниже «…» — разделы этого файла: «Правила пресета», «Описание пресета», «Сборка плагином».
 import type { Bundle, Id, Preset, PresetLayout } from "./bundle";
 import { removeVariant } from "./components";
 import { COLOR, CORNER_RADIUS, mark, ref } from "./ids";
@@ -6,7 +7,7 @@ import { Renderer, Tokens } from "./render";
 import type { Report } from "./report";
 
 const ROLE = "presets";
-/** Подписи значений осей рядом с Component Set: перерисовываются и удаляются вместе с пресетом (раздел 11.3, правило 5). */
+/** Подписи значений осей рядом с Component Set: перерисовываются и удаляются вместе с пресетом («Сборка плагином», «Витрина по `layout`»). */
 const LABELS = "presetLabels";
 const GAP = 96;
 const CELL_GAP = 32;
@@ -39,7 +40,7 @@ export function variantName(preset: Preset, values: Values): string {
   return Object.keys(preset.axes).map((axis) => `${axis}=${values[axis]}`).join(", ");
 }
 
-/** Ссылки пресета на другие пресеты: узлы `preset` моделей и значения `swaps` (раздел 11.1, правило 7). */
+/** Ссылки пресета на другие пресеты: узлы `preset` моделей и значения `swaps` («Правила пресета», «Пресет может содержать пресеты»). */
 function references(preset: Preset): Id[] {
   const result = new Set<Id>();
   const walk = (node: unknown) => {
@@ -73,7 +74,7 @@ function ownLayers(node: ComponentNode): SceneNode[] {
 export class PresetsBuilder {
   constructor(private readonly bundle: Bundle, private readonly report: Report) {}
 
-  /** Пресеты строятся после компонентов той же сборкой (раздел 11.3, правило 2). */
+  /** Пресеты строятся после компонентов той же сборкой («Сборка плагином», «Запуск»). */
   async build() {
     const tokens = await Tokens.load(this.bundle);
     const page = await this.page();
@@ -116,7 +117,7 @@ export class PresetsBuilder {
     return page;
   }
 
-  /** Порядок сборки по ссылкам: сначала те, на которые ссылаются; независимые — по алфавиту (раздел 11.3, правило 3). */
+  /** Порядок сборки по ссылкам: сначала те, на которые ссылаются; независимые — по алфавиту («Сборка плагином», «Порядок сборки»). */
   private order(): Id[] {
     const result: Id[] = [];
     const visit = (id: Id, from: Id[]) => {
@@ -141,8 +142,8 @@ export class PresetsBuilder {
   }
 
   /**
-   * Component Set пресета по идентификатору, варианты — по значениям осей; тело перерисовывается на месте (раздел 11.3,
-   * правило 4).
+   * Component Set пресета по идентификатору, варианты — по значениям осей; тело перерисовывается на месте («Сборка плагином»,
+   * «Повторный импорт»).
    */
   private async preset(page: PageNode, id: Id, tokens: Tokens): Promise<ComponentSetNode | undefined> {
     const preset = this.bundle.presets[id];
@@ -200,7 +201,7 @@ export class PresetsBuilder {
 
   /**
    * Существующие варианты по именам с осями описания. Добавленная ось получает первое значение; при удалённой оси
-   * остаётся вариант с её первым значением, остальные удаляются (раздел 11.3, правило 4).
+   * остаётся вариант с её первым значением, остальные удаляются («Сборка плагином», «Повторный импорт»).
    */
   private async migrate(set: ComponentSetNode, preset: Preset): Promise<Map<string, ComponentNode>> {
     // Вариант с именем не по осям (например, после прерванной сборки) ломает набор: Figma не отдаёт его свойства.
@@ -221,7 +222,7 @@ export class PresetsBuilder {
     return result;
   }
 
-  /** Экземпляры с `id` выставляются наружу (exposed nested instance), без `id` — нет (раздел 11.1, правило 6). */
+  /** Экземпляры с `id` выставляются наружу (exposed nested instance), без `id` — нет («Правила пресета», «Тело читаемо»). */
   private expose(node: ComponentNode, label: string) {
     const visit = (layer: SceneNode) => {
       if (layer.type === "INSTANCE") {
@@ -239,7 +240,7 @@ export class PresetsBuilder {
   }
 
   /**
-   * Значения осей в порядке описания (раздел 11.3, правило 4). Figma хранит порядок значений в наборе и ставит значение,
+   * Значения осей в порядке описания («Сборка плагином», «Повторный импорт»). Figma хранит порядок значений в наборе и ставит значение,
    * которое исчезло и появилось снова, в конец: варианты значений, начиная с первого не на своём месте, выносятся на
    * страницу и возвращаются по порядку. id и ключи вариантов сохраняются.
    */
@@ -260,7 +261,7 @@ export class PresetsBuilder {
   }
 
   /**
-   * Места `swaps` — instance swap-свойства с предпочтительными значениями (раздел 11.2, правило 3). Значение свойства одно
+   * Места `swaps` — instance swap-свойства с предпочтительными значениями («Описание пресета», «Места со swap»). Значение свойства одно
    * на весь Component Set: вариант с другим содержимым места получает своё свойство `<место> (<значения осей>)`.
    */
   private async swaps(set: ComponentSetNode, preset: Preset, tokens: Tokens) {
@@ -290,7 +291,7 @@ export class PresetsBuilder {
 
   /**
    * Витрина по `layout`: блоки друг под другом, каждый в рамке с заголовком, в блоке строки и столбцы; без `layout` —
-   * одна строка в порядке описания. Клетки без варианта пустые (раздел 11.3, правило 5).
+   * одна строка в порядке описания. Клетки без варианта пустые («Сборка плагином», «Витрина по `layout`»).
    */
   private async showcase(page: PageNode, set: ComponentSetNode, preset: Preset, id: Id, nodes: Map<string, ComponentNode>, tokens: Tokens) {
     const layout: PresetLayout | undefined = preset.layout;
