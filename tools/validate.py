@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Проверка контрактов, файлов значений и данных Figma.
 
-Запуск: python3 tools/validate.py [--base <git ref>]
-С --base дополнительно проверяется, что изменённый API контрактов сущности записан в её журнал изменений.
+Запуск: python3 tools/validate.py
 Выход 1, если найдены ошибки. Зависимости: pip install -r tools/requirements.txt.
 """  # noqa: EXE001
 
@@ -11,7 +10,6 @@ import difflib
 import itertools
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from xml.etree import ElementTree  # noqa: ICN001
@@ -59,7 +57,6 @@ from samples import dumps, generate, render, required_samples
 # Мета-схемы структуры файлов (schemas/).
 CONTRACT_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/contract.schema.json").read_text()))
 VALUES_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/values.schema.json").read_text()))
-CHANGELOG_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/changelog.schema.json").read_text()))
 PRESET_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/preset.schema.json").read_text()))
 CHECKLIST_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/releaseChecklist.schema.json").read_text()))
 
@@ -129,9 +126,6 @@ USAGE_FORBIDDEN = [
     (re.compile(r"!\["), "картинка"),
     (re.compile(r"</?[A-Za-z!]"), "HTML"),
 ]
-# Поля контракта, изменение которых не меняет API и не требует записи в журнал
-# (docs/project/contracts/release.md, «Журнал изменений»).
-NOT_API = {"description", "sample", "releaseVersions"}
 DIFF_LINES = 40  # строк диффа на файл в сообщении об устаревшем файле
 
 errors = {}
@@ -139,10 +133,6 @@ errors = {}
 
 def error(path, message):  # noqa: ANN001, ANN201, D103
     errors.setdefault(f"{path.relative_to(ROOT)}: {message}")
-
-
-def git(*args):  # noqa: ANN002, ANN201, D103
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
 
 
 def json_files():  # noqa: ANN201, D103
@@ -1581,139 +1571,10 @@ def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C90
         error(path, "демонстрация не используется ни одним манифестом")
 
 
-# Журнал изменений (docs/project/contracts/release.md, «Журнал изменений»).
-
-
-def changelog_targets(registry, public):  # noqa: ANN001, ANN201
-    """Пути target сущности: свойства, варианты и значения через точку от публичного контракта по ссылкам внутри
-    каталога.
-    """  # noqa: D205
-    entity, result = public.entity, set()
-
-    def visit(contract, prefix, seen):  # noqa: ANN001, ANN202
-        if contract is None or contract.entity != entity or contract in seen:
-            return
-        seen = seen | {contract}
-        for prop in contract.data.get("properties", []):
-            result.add(prefix + prop["name"])
-            ref = prop.get("$ref") or prop.get("items", {}).get("$ref")
-            visit(registry.resolve(contract, ref), f"{prefix}{prop['name']}.", seen)
-        for variant in registry.variants(contract):
-            result.add(prefix + variant.name)
-            if isinstance(variant.target, Contract):
-                visit(variant.target, f"{prefix}{variant.name}.", seen)
-
-    visit(public, "", frozenset())
-    return result
-
-
-def covers(outer, inner):  # noqa: ANN001, ANN201
-    """Запись о target outer относится и к inner: та же цель, предок или сущность целиком."""
-    return outer is None or inner == outer or inner.startswith(outer + ".")
-
-
-def states(entry):  # noqa: ANN001, ANN201
-    """Пути, состояние которых задаёт запись: (путь, есть ли он в контрактах); changed состояние не задаёт."""
-    kind, target = entry["kind"], entry.get("target")
-    if kind == "added":
-        return [(target, True)]
-    if kind == "removed":
-        return [(target, False)]
-    if kind == "renamed":
-        return [(target, True), (entry["from"], False)]
-    return []
-
-
-def check_changelogs(registry, changelogs):  # noqa: ANN001, ANN201, C901, D103
-    for entity in entities():
-        name = pascal(entity.name)
-        path = entity / "changelog.json"
-        if not path.is_file():
-            error(entity, f"нет журнала изменений {path.name} (docs/project/contracts/release.md, «Журнал изменений»)")
-            continue
-        data = changelogs.get(path)
-        if data is None:
-            continue
-        if data["$ref"] != name:
-            error(path, f"$ref «{data['$ref']}», ожидается публичный контракт каталога «{name}»")
-        entries = data["entries"]
-        for newer, older in zip(entries, entries[1:]):  # noqa: B905, RUF007
-            if newer["date"] < older["date"]:
-                error(path, f"дата {older['date']} после {newer['date']}: записи идут от новых к старым")
-        public = registry.by_entity.get(entity)
-        if public is None:
-            continue
-        targets = changelog_targets(registry, public)
-        for i, entry in enumerate(entries):
-            # Состояние цели определяет самая новая запись о её добавлении, удалении или переименовании.
-            newer = [p for e in entries[:i] for p, _ in states(e)]
-            for target, exists in states(entry) or [(entry.get("target"), True)]:
-                if target is None or any(covers(p, target) for p in newer):
-                    continue
-                field = "from" if exists is False and entry["kind"] == "renamed" else "target"
-                if not exists and target in targets:
-                    error(path, f"{field} «{target}» удалён, но есть в контрактах каталога")
-                elif exists and target not in targets:
-                    error(path, f"{field} «{target}» нет в контрактах каталога")
-
-
-def api(node):  # noqa: ANN001, ANN201
-    """Контракт без полей, не влияющих на API (docs/project/contracts/release.md, «Журнал изменений»)."""
-    if isinstance(node, dict):
-        return {key: api(value) for key, value in node.items() if key not in NOT_API}
-    if isinstance(node, list):
-        return [api(value) for value in node]
-    return node
-
-
-def check_changelog_entries(base):  # noqa: ANN001, ANN201
-    """Изменённый API контрактов каталога записан в журнал новой записью с issue; перенос формата — исключение."""
-    fork = git("merge-base", base, "HEAD").strip()
-
-    def parse(text):  # noqa: ANN001, ANN202
-        try:
-            return json.loads(text)
-        except json.JSONDecodeError:
-            return None  # о некорректном JSON сообщает основная проверка
-
-    def old(path):  # noqa: ANN001, ANN202
-        result = subprocess.run(["git", "show", f"{fork}:{path}"], cwd=ROOT, capture_output=True, text=True)  # noqa: PLW1510
-        return parse(result.stdout) if result.returncode == 0 else None
-
-    schema_format = json.loads((ROOT / "spec-versions.json").read_text())["schemaFormat"]
-    if (old("spec-versions.json") or {}).get("schemaFormat") != schema_format:
-        return
-    old_files = [ROOT / f for f in git("ls-tree", "-r", "--name-only", fork, "--", CONTRACTS.name).split()]
-
-    def entity_contracts(entity, files):  # noqa: ANN001, ANN202
-        """Файлы контрактов сущности: главный в корне и вспомогательные в definitions/."""
-        return [f for f in files if f.parent in (entity, entity / DEFINITIONS) and is_contract(f)]
-
-    for entity in entities():
-        path = entity / "changelog.json"
-        current = [*entity.glob("*.json"), *entity.glob(f"{DEFINITIONS}/*.json")]
-        now = {p.name: api(parse(p.read_text())) for p in entity_contracts(entity, current)}
-        before = {p.name: api(old(p.relative_to(ROOT).as_posix())) for p in entity_contracts(entity, old_files)}
-        if now == before or not path.is_file():
-            continue
-        entries = (parse(path.read_text()) or {}).get("entries")
-        if not isinstance(entries, list):
-            continue
-        old_entries = (old(path.relative_to(ROOT).as_posix()) or {}).get("entries", [])
-        if not any(isinstance(e, dict) and "issue" in e for e in entries if e not in old_entries):
-            error(
-                path,
-                "контракты каталога изменили API, а новой записи с issue в журнале нет "
-                "(docs/project/contracts/release.md, «Журнал изменений»)",
-            )
-
-
 def main():  # noqa: ANN201, C901, D103, PLR0912, PLR0915
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--base", help="git ref, с которым сравниваются контракты")
-    args = parser.parse_args()
+    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
 
-    contracts, values, figma, elements, manifests, changelogs, presets, referenced = [], {}, {}, {}, {}, {}, {}, set()
+    contracts, values, figma, elements, manifests, presets, referenced = [], {}, {}, {}, {}, {}, set()
     for path in json_files():
         text = path.read_text(encoding="utf-8")
         try:
@@ -1738,9 +1599,6 @@ def main():  # noqa: ANN201, C901, D103, PLR0912, PLR0915
             figma[path] = data
         elif service and path.name == "docs.json":
             manifests[path] = data
-        elif service and path.name == "changelog.json":
-            if check_structure(path, data, CHANGELOG_SCHEMA):
-                changelogs[path] = data
         elif path.name.endswith(".values.json"):
             if check_structure(path, data, VALUES_SCHEMA):
                 values[path] = data
@@ -1770,10 +1628,6 @@ def main():  # noqa: ANN201, C901, D103, PLR0912, PLR0915
     check_screens(registry)
     check_presets(registry, presets)
     check_idea(registry)
-    check_changelogs(registry, changelogs)
-
-    if args.base:
-        check_changelog_entries(args.base)
 
     for line in errors:
         print(line)

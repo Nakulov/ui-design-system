@@ -120,7 +120,7 @@ PR 4 — README сущностей без журнала:
   - [x] Задача 3: Плагин не рисует History
   - [x] Приёмка
 - PR 3: репозиторий не хранит и не проверяет журнал изменений
-  - [ ] Задача 4: Проверка без журнала и --base
+  - [x] Задача 4: Проверка без журнала и --base
   - [ ] Задача 5: Схемы IDE без журнала
   - [ ] Задача 6: Набор 0.16 без журналов и schemaFormat
   - [ ] Задача 7: Правила проекта без журнала
@@ -309,8 +309,8 @@ PR 4 — README сущностей без журнала:
 
 Удаление проверки: тест — прогон `validate.py` и отказ на `--base`. Падающего шага нет — поведение удаляется, тестов Python в проекте нет.
 
-- [ ] 1. Набор до правок для сравнения в задаче 6: запустить `python3 tools/bundle.py --out build/bundle-before.json` — «Набор собран» (`build/` вне git).
-- [ ] 2. `tools/validate.py`:
+- [x] 1. Набор до правок для сравнения в задаче 6: запустить `python3 tools/bundle.py --out build/bundle-before.json` — «Набор собран» (`build/` вне git).
+- [x] 2. `tools/validate.py`:
   - докстринг модуля (`:2`–`:7`):
     ```python
     """Проверка контрактов, файлов значений и данных Figma.
@@ -329,21 +329,21 @@ PR 4 — README сущностей без журнала:
         contracts, values, figma, elements, manifests, presets, referenced = [], {}, {}, {}, {}, {}, set()
     ```
     удалить ветку `elif service and path.name == "changelog.json":` с двумя строками под ней, вызов `check_changelogs(registry, changelogs)` и блок `if args.base: check_changelog_entries(args.base)` с пустой строкой перед ним.
-- [ ] 3. `tools/contracts.py:30`:
+- [x] 3. `tools/contracts.py:30`:
   ```python
   SERVICE_FILES = {"README.md", "figma.json", "docs.json", PREVIEW}
   ```
-- [ ] 4. Удалить журналы: `git rm contracts/*/*/changelog.json` — 20 файлов (`rm 'contracts/…/changelog.json'` ×20).
-- [ ] 5. `.github/workflows/check.yml`, весь блок `:25`–`:32` — от комментария «# Журналы изменений в PR…» до строки `fi` включительно — заменить на:
+- [x] 4. Удалить журналы: `git rm contracts/*/*/changelog.json` — 20 файлов (`rm 'contracts/…/changelog.json'` ×20).
+- [x] 5. `.github/workflows/check.yml`, весь блок `:25`–`:32` — от комментария «# Журналы изменений в PR…» до строки `fi` включительно — заменить на:
   ```yaml
         - name: Контракты и значения
           run: python3 tools/validate.py
   ```
   `fetch-depth: 0` (`:18`) не трогаем: правка вне объёма, а `tools/bundle.py` берёт из git метку источника набора.
   `docs/project/README.md:30`: `python3 tools/validate.py --base origin/dev` → `python3 tools/validate.py`. `docs/project/architecture/README.md:28`: `| `tools/validate.py` | проверяет репозиторий |`.
-- [ ] 6. Запустить `python3 tools/validate.py` — «Ошибок нет»; `python3 tools/validate.py --base origin/dev` — выход 2, `error: unrecognized arguments: --base origin/dev`.
-- [ ] 7. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`. `RUF100` назовёт ненужные коды `noqa` (например, у `main` — `C901`, `PLR0912`, `PLR0915`, если порог больше не превышен) — убрать из комментария ровно названные коды и запустить `ruff check` снова.
-- [ ] 8. Коммит — «Проверка без журнала изменений и --base».
+- [x] 6. Запустить `python3 tools/validate.py` — «Ошибок нет»; `python3 tools/validate.py --base origin/dev` — выход 2, `error: unrecognized arguments: --base origin/dev`.
+- [x] 7. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`. `RUF100` назовёт ненужные коды `noqa` (например, у `main` — `C901`, `PLR0912`, `PLR0915`, если порог больше не превышен) — убрать из комментария ровно названные коды и запустить `ruff check` снова.
+- [x] 8. Коммит — «Проверка без журнала изменений и --base».
 
 ### Задача 5: Схемы IDE без журнала
 - Изменить: `tools/idea.py:3`–`:4`, `:44`, `:54`

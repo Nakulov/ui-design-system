@@ -25,7 +25,7 @@ contracts/ + themes/ + figma/ + screens/
 
 | Скрипт | Что делает |
 |--------|------------|
-| `tools/validate.py` | проверяет репозиторий; с `--base <ref>` — ещё журналы изменений |
+| `tools/validate.py` | проверяет репозиторий |
 | `tools/sync.py` | обновляет `min.json` и `max.json`, образцы в README, `.idea/jsonSchemas.xml` |
 | `tools/presets.py` | записывает описания пресетов |
 | `tools/bundle.py` | проверяет репозиторий и собирает набор для плагина |
