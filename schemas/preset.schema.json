@@ -88,7 +88,7 @@
   "additionalProperties": false,
   "$defs": {
     "contractId": {
-      "description": "Идентификатор контракта: <слой>/<сущность>/<Имя> (schema-format.md, раздел 6).",
+      "description": "Идентификатор контракта: <слой>/<сущность>/<Имя> (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
       "type": "string",
       "pattern": "^[a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/[A-Z][A-Za-z0-9]*$"
     },

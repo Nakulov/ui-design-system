@@ -1,6 +1,6 @@
 # Контракты
 
-Как проектировать модели и вести файлы в `contracts/` и `themes/`. Формат файлов задаёт `specifications/schema-format.md`, поведение компонента — его README. Здесь — то, чего в них нет.
+Как проектировать модели и вести файлы в `contracts/` и `themes/`. Формат контракта задаёт [format.md](format.md), остальные файлы — `specifications/schema-format.md`, поведение компонента — его README. Здесь — то, чего в них нет.
 
 ## Файлы
 
@@ -9,6 +9,7 @@
 | `CTR-MODEL` | [model.md](model.md) | какой быть модели: варианты, поля, имена |
 | `CTR-FILE` | [files.md](files.md) | ссылки на типы, статусы выпуска, README сущности |
 | `CTR-SAMPLE` | [samples.md](samples.md) | образцы, подсказки `sample`, картинки |
+| — | [format.md](format.md) | поля контракта, типы, ссылки, запись значений |
 | — | [new-component.md](new-component.md) | что ещё меняется вместе с новым компонентом |
 
 ## Формат правила

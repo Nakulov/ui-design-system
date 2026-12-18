@@ -1,6 +1,8 @@
 """Загрузка контрактов, разворачивание вариантов и проверка записи значений.
 
-schema-format.md, разделы 4.5, 6, 7, 11.
+Формат: docs/project/contracts/format.md (в докстрингах этого файла — format.md; в остальных файлах tools/ —
+полный путь), разделы «Запись значений», «Свойства», «Компоненты и базовая модель», «Ссылки на другие контракты»,
+«Композиция типов»; specifications/schema-format.md, раздел 11.
 """
 
 import json
@@ -118,14 +120,14 @@ def load_registry():  # noqa: ANN201
 
 
 def scope(path):  # noqa: ANN001, ANN201
-    """Область имён файла: `<слой>/<сущность>` в contracts/, иначе каталог от корня репозитория (раздел 6)."""
+    """Область имён: `<слой>/<сущность>` в contracts/, иначе от корня (format.md, «Ссылки на другие контракты»)."""
     if path.is_relative_to(CONTRACTS):
         return "/".join(path.relative_to(CONTRACTS).parts[:2])
     return path.parent.relative_to(ROOT).as_posix()
 
 
 def ref_id(file, ref):  # noqa: ANN001, ANN201
-    """Идентификатор контракта по ссылке: имя без `/` — в области имён файла, с `/` — идентификатор (раздел 6)."""
+    """Идентификатор по ссылке: имя без `/` — в области файла, с `/` — сам (format.md, «Ссылки на другие контракты»)."""
     return ref if "/" in ref else f"{scope(file)}/{ref}"
 
 
@@ -149,7 +151,7 @@ def pascal(name):  # noqa: ANN001, ANN201, D103
 
 
 def has_default(prop):  # noqa: ANN001, ANN201
-    """Обязательное свойство со значением по умолчанию: в данных его можно не передавать (schema-format.md, раздел 5)."""  # noqa: E501
+    """Обязательное свойство со значением по умолчанию: в данных его можно не передавать (format.md, «Свойства»)."""
     return "default" in prop or "defaultsTo" in prop
 
 
@@ -190,7 +192,7 @@ class Contract:  # noqa: D101
 
 @dataclass(eq=False)
 class Variant:
-    """Вариант после разворачивания (раздел 7). target — Contract или примитивный тип; None у варианта без данных."""
+    """Вариант (format.md, «Композиция типов»): target — Contract или примитивный тип, у варианта без данных None."""
 
     name: str
     element: dict
@@ -214,7 +216,7 @@ class Registry:  # noqa: D101
         return self.by_id.get(ref_id(contract.path, ref)) if isinstance(ref, str) else None
 
     def properties(self, contract):  # noqa: ANN001, ANN201
-        """Свойства объекта; у компонента — сначала свойства Component (раздел 5.2)."""
+        """Свойства объекта; у компонента — сначала свойства Component (format.md, «Компоненты и базовая модель»)."""
         return [prop for _, prop in self.declared_properties(contract)]
 
     def declared_properties(self, contract):  # noqa: ANN001, ANN201
@@ -244,12 +246,12 @@ class Registry:  # noqa: D101
         return result
 
     def base(self, contract):  # noqa: ANN001, ANN201
-        """Базовая модель реализации — контракт типа base по `extends` (раздел 5.2), иначе None."""
+        """Базовая модель по `extends` (format.md, «Компоненты и базовая модель»): контракт типа base, иначе None."""
         target = self.resolve(contract, contract.data.get("extends"))
         return target if target is not None and target.type == "base" else None
 
     def implementations(self, base):  # noqa: ANN001, ANN201
-        """Реализации базовой модели по имени: контракты, `extends` которых ссылается на base (раздел 5.2)."""
+        """Реализации базовой модели по имени: контракты с `extends` (format.md, «Компоненты и базовая модель»)."""
         return {c.name: c for c in self if self.base(c) is base}
 
     def components(self):  # noqa: ANN201
@@ -257,7 +259,7 @@ class Registry:  # noqa: D101
         return {c.name: c for c in self if self.base(c) is not None}
 
     def value_errors(self, value, kind, at):  # noqa: ANN001, ANN201, C901, PLR0912
-        """Ошибки записи значения типа kind — примитивного типа или контракта (раздел 4.5)."""
+        """Ошибки записи значения типа kind — примитивного типа или контракта (format.md, «Запись значений»)."""
         if value is None:
             yield f"{at}: null не используется"
             return
@@ -335,7 +337,7 @@ class Registry:  # noqa: D101
                 yield f"{at}: вариант «{name}» встречается больше одного раза"
 
     def model_errors(self, value, kind, at):  # noqa: ANN001, ANN201
-        """Ошибки модели: запись значений (раздел 4.5) и правила дерева
+        """Ошибки модели: запись значений (format.md, «Запись значений») и правила дерева
         (contracts/core/component/README.md, «Поле `id`»; contracts/components/pressable/README.md, «Варианты»).
         """  # noqa: D205
         yield from self.value_errors(value, kind, at)
@@ -430,7 +432,7 @@ class Registry:  # noqa: D101
 
     def nested(self, value, kind, at, skip_root=False):  # noqa: ANN001, ANN201, C901, FBT002, PLR0912
         """Компоненты, вложенные в значение типа kind, без захода внутрь них и в деревья состояний: (имя, данные,
-        путь). Значение ссылки на контракт компонента — сам компонент, без обёртки (schema-format.md, раздел 4.5);
+        путь). Значение ссылки на контракт компонента — сам компонент, без обёртки (format.md, «Запись значений»);
         skip_root — обойти свойства такого значения, а не вернуть его.
         """  # noqa: D205
         if isinstance(kind, str) or kind is None or value is None:

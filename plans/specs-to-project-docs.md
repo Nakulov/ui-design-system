@@ -246,8 +246,8 @@ README сущностей:
   - [x] Задача 8: правила CTR-MODEL-7…9, удаление `component-model.md`
   - [x] Приёмка
 - PR 7: формат контракта описан в `contracts/format.md`
-  - [ ] Задача 9: перенос разделов 2–7 и 10 `schema-format.md`
-  - [ ] Приёмка
+  - [x] Задача 9: перенос разделов 2–7 и 10 `schema-format.md`
+  - [x] Приёмка
 - PR 8: величины и выпуск описаны в `contracts/`
   - [ ] Задача 10: перенос разделов 8, 9, 11.3, 11.4 `schema-format.md`
   - [ ] Приёмка
@@ -795,25 +795,25 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. Перенести разделы по карте и П1–П6. В «Композицию типов» добавить правило 6: «Имена вариантов после разворачивания уникальны.» — сейчас оно есть только в разделе 12. «Базовая модель компонента — контракт `core/component/Component` (`specifications/component-model.md`)» к этому PR уже ссылается на README
-- [ ] 3. Ссылки по П7. Голые «раздел N» формата: `tools/validate.py:122`, `:191`, `:196` (раздел 10), `:753`, `:780`–`:848`; `tools/contracts.py:3`, `:122`, `:129`, `:153`, `:194`, `:218`–`:261`, `:339`, `:428`; `tools/samples.py:65`; `tools/validate_model.py:2`; `render.ts:34`, `:117`. В `schemas/contract.schema.json` — `description` на строках 4, 27, 31, 99, 103, 108, 120, 138, 148, 159; в `values.schema.json` — 30, 48; в `preset.schema.json` — 91. Меняется только текст `description`
-- [ ] 4. `docs/project/contracts/README.md`, таблица: `| — | [format.md](format.md) | поля контракта, типы, ссылки, запись значений |`. `docs/project/README.md:11`: `[format.md](contracts/format.md)` перед `specifications/schema-format.md`
-- [ ] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 6. Коммит «Формат контракта — в contracts/format.md»
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. Перенести разделы по карте и П1–П6. В «Композицию типов» добавить правило 6: «Имена вариантов после разворачивания уникальны.» — сейчас оно есть только в разделе 12. «Базовая модель компонента — контракт `core/component/Component` (`specifications/component-model.md`)» к этому PR уже ссылается на README
+- [x] 3. Ссылки по П7. Голые «раздел N» формата: `tools/validate.py:122`, `:191`, `:196` (раздел 10), `:753`, `:780`–`:848`; `tools/contracts.py:3`, `:122`, `:129`, `:153`, `:194`, `:218`–`:261`, `:339`, `:428`; `tools/samples.py:65`; `tools/validate_model.py:2`; `render.ts:34`, `:117`. В `schemas/contract.schema.json` — `description` на строках 4, 27, 31, 99, 103, 108, 120, 138, 148, 159; в `values.schema.json` — 30, 48; в `preset.schema.json` — 91. Меняется только текст `description`
+- [x] 4. `docs/project/contracts/README.md`, таблица: `| — | [format.md](format.md) | поля контракта, типы, ссылки, запись значений |`. `docs/project/README.md:11`: `[format.md](contracts/format.md)` перед `specifications/schema-format.md`
+- [x] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 6. Коммит «Формат контракта — в contracts/format.md»
 
 ### Приёмка
-- [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
-- [ ] Запустить `ruff format --check` — «files already formatted»
-- [ ] Запустить `ruff check` — «All checks passed!»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
-- [ ] Запустить `npm --prefix figma-plugin run build` — без ошибок
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
-- [ ] Запустить `! git grep -nE "schema-format[^ ]* раздел[^ ]* ([2-7]([., ]|$)|10)" -- . ':!plans'` — вывода нет
-- [ ] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
+- [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён» — ✋ вручную: текст PR пишет тот, кто его создаёт
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
+- [x] Запустить `ruff format --check` — «files already formatted»
+- [x] Запустить `ruff check` — «All checks passed!»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
+- [x] Запустить `npm --prefix figma-plugin run build` — без ошибок
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
+- [x] Запустить `! git grep -nE "schema-format[^ ]* раздел[^ ]* ([2-7]([., ]|$)|10)" -- . ':!plans'` — вывода нет
+- [x] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
 
 ## PR 8: величины и выпуск описаны в `contracts/`
 **Объём:** `docs/project/contracts/{values,release,format,README}.md`, `docs/project/README.md`, `docs/project/architecture/bundle.md`, `docs/project/figma/{documentation,manifest}.md`, `schemas/{contract,values,changelog}.schema.json`, `tools/validate.py`, `foundation.ts`, `documentation.ts`, `bundle.ts`, две спецификации; ≈ 17 файлов

@@ -27,7 +27,7 @@
   "$defs": {
     "lowerCamelCaseName": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
     "ref": {
-      "description": "Имя контракта в своей сущности или теме либо идентификатор <слой>/<сущность>/<Имя> (раздел 6).",
+      "description": "Имя контракта в своей сущности или теме либо идентификатор <слой>/<сущность>/<Имя> (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
       "type": "string",
       "pattern": "^([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*$"
     },
@@ -45,7 +45,7 @@
       "additionalProperties": false
     },
     "value": {
-      "description": "Величина (раздел 4.5) или алиас (раздел 9.3).",
+      "description": "Величина (docs/project/contracts/format.md, «Запись значений») или алиас (specifications/schema-format.md, раздел 9.3).",
       "not": { "type": "null" },
       "if": { "type": "object", "required": ["$ref"] },
       "then": { "$ref": "#/$defs/alias" }

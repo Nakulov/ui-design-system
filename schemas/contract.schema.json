@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Контракт",
-  "description": "Структура JSON-контракта: schema-format.md, разделы 3–8, 10. Связи между файлами проверяет tools/validate.py.",
+  "description": "Структура JSON-контракта: docs/project/contracts/format.md; specifications/schema-format.md, раздел 8. Связи между файлами проверяет tools/validate.py.",
   "type": "object",
   "required": ["name", "type", "description"],
   "properties": {
@@ -24,11 +24,11 @@
       "items": { "$ref": "#/$defs/oneOfItem" }
     },
     "extends": {
-      "description": "Ссылка на базовую модель — контракт типа base (раздел 5.2); тип контракта по ссылке проверяет валидатор.",
+      "description": "Ссылка на базовую модель — контракт типа base (docs/project/contracts/format.md, «Компоненты и базовая модель»); тип контракта по ссылке проверяет валидатор.",
       "$ref": "#/$defs/ref"
     },
     "appearanceContext": {
-      "description": "Контекст оформления компонента (раздел 5.2).",
+      "description": "Контекст оформления компонента (docs/project/contracts/format.md, «Компоненты и базовая модель»).",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
@@ -96,16 +96,16 @@
     "description": { "type": "string", "minLength": 1 },
     "primitiveType": { "enum": ["string", "boolean", "integer", "float", "color", "payload"] },
     "sample": {
-      "description": "Подсказка генератору образцов: значение по разделу 4.5; допустимость для типа проверяет tools/validate.py (раздел 11.1).",
+      "description": "Подсказка генератору образцов: значение по docs/project/contracts/format.md, «Запись значений»; допустимость для типа проверяет tools/validate.py (specifications/schema-format.md, раздел 11.1).",
       "not": { "type": "null" }
     },
     "ref": {
-      "description": "Имя контракта в своей сущности или теме либо идентификатор <слой>/<сущность>/<Имя> (раздел 6).",
+      "description": "Имя контракта в своей сущности или теме либо идентификатор <слой>/<сущность>/<Имя> (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
       "type": "string",
       "pattern": "^([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*$"
     },
     "property": {
-      "description": "Свойство объекта (раздел 5).",
+      "description": "Свойство объекта (docs/project/contracts/format.md, «Свойства»).",
       "type": "object",
       "required": ["name", "required", "description"],
       "properties": {
@@ -117,7 +117,7 @@
         "items": { "$ref": "#/$defs/arrayItems" },
         "uniqueVariants": { "type": "boolean" },
         "default": {
-          "description": "Значение по умолчанию: значение по разделу 4.5; допустимость для типа проверяет tools/validate.py (раздел 5).",
+          "description": "Значение по умолчанию: значение по docs/project/contracts/format.md, «Запись значений»; допустимость для типа проверяет tools/validate.py (docs/project/contracts/format.md, «Свойства»).",
           "not": { "type": "null" }
         },
         "defaultsTo": { "$ref": "#/$defs/lowerCamelCaseName" },
@@ -135,7 +135,7 @@
       "else": { "allOf": [{ "not": { "required": ["items"] } }, { "not": { "required": ["uniqueVariants"] } }] }
     },
     "arrayItems": {
-      "description": "Тип элементов массива: примитивный тип или ссылка, без вложенных массивов (раздел 5.1).",
+      "description": "Тип элементов массива: примитивный тип или ссылка, без вложенных массивов (docs/project/contracts/format.md, «Массивы»).",
       "type": "object",
       "properties": {
         "type": { "$ref": "#/$defs/primitiveType" },
@@ -145,7 +145,7 @@
       "oneOf": [{ "required": ["type"] }, { "required": ["$ref"] }]
     },
     "enumValue": {
-      "description": "Значение перечисления (раздел 4.4).",
+      "description": "Значение перечисления (docs/project/contracts/format.md, «Перечисления»).",
       "type": "object",
       "required": ["name", "description"],
       "properties": {
@@ -156,7 +156,7 @@
       "additionalProperties": false
     },
     "oneOfItem": {
-      "description": "Элемент oneOf (раздел 7).",
+      "description": "Элемент oneOf (docs/project/contracts/format.md, «Композиция типов»).",
       "type": "object",
       "properties": {
         "$ref": { "$ref": "#/$defs/ref" },

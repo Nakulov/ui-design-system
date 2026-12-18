@@ -31,7 +31,7 @@ type Base = {
   selected?: boolean;
   [field: string]: unknown;
 };
-/** Модель компонента: объект с одним ключом — именем компонента (schema-format.md, раздел 4.5). */
+/** Модель компонента: объект с одним ключом — именем компонента (docs/project/contracts/format.md, «Запись значений»). */
 type Entry = Record<string, Base>;
 type Indicator = { anchor: string; content: Entry; gap?: Token };
 /** Узел вложенного пресета (figma-mapping.md, раздел 11.2, правило 2). */
@@ -114,7 +114,7 @@ function loadImage(url: string) {
   return loaded;
 }
 
-/** Вариант значения `oneOf` или `enum`: имя и значение (`schema-format.md`, раздел 4.5). */
+/** Вариант значения `oneOf` или `enum`: имя и значение (docs/project/contracts/format.md, «Запись значений»). */
 function variant<T = unknown>(value: unknown): [string, T] {
   if (typeof value === "string") return [value, undefined as T];
   const [name, inner] = Object.entries(value as Record<string, unknown>)[0];

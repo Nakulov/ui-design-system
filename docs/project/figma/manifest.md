@@ -128,7 +128,7 @@ Documentation Manifest — декларативный, версионируем�
 
 ### Именование
 
-Имена в манифесте следуют `specifications/schema-format.md`, раздел 10:
+Имена в манифесте следуют [именованию контрактов](../contracts/format.md#именование):
 
 1. `id` секций и примеров и идентификаторы композиций (`layout`) записываются в `lowerCamelCase`, например `main`, `comparisonGrid`.
 2. Значения `type` — имена типов секций в `lowerCamelCase`: `overview`, `anatomy`, `properties`, `variants`, `states`, `edgeCases`, `layoutBehavior`, `usage`, `platformSupport`, `values`, `history`.
