@@ -256,8 +256,8 @@ README сущностей:
   - [x] Задача 12: `assets/images/README.md`
   - [x] Приёмка
 - PR 10: отображение контракта описано в `figma/mapping.md`
-  - [ ] Задача 13: перенос разделов 1–6 и 9 `figma-mapping.md`
-  - [ ] Приёмка
+  - [x] Задача 13: перенос разделов 1–6 и 9 `figma-mapping.md`
+  - [x] Приёмка
 - PR 11: обновление библиотеки описано в `figma/update.md`
   - [ ] Задача 14: перенос раздела 7 `figma-mapping.md`
   - [ ] Приёмка
@@ -907,9 +907,9 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. Перенести разделы по карте и П1–П6. FIG-MAP-1 остаётся в конце `mapping.md` под заголовком «Правила»
-- [ ] 3. Сверить десять пунктов раздела 9 с текстом, недостающее дописать:
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. Перенести разделы по карте и П1–П6. FIG-MAP-1 остаётся в конце `mapping.md` под заголовком «Правила»
+- [x] 3. Сверить десять пунктов раздела 9 с текстом, недостающее дописать:
 
   | Пункт | Где требование |
   |---|---|
@@ -920,23 +920,23 @@ README сущностей:
   | 6 | `mapping.md`, «Состояния оформления» |
   | 7, 9 | `figma-json.md`, «Переопределения свойств», «Образцы» |
   | 10 | `specifications/figma-mapping.md`, разделы 11.1–11.3 |
-- [ ] 4. Ссылки по П7. `tools/validate.py:64`, `:66`, `:82`–`:87`, `:562`, `:567`, `:999`–`:1203`; `:517` (раздел 9, правило 10) → `figma-mapping.md`, раздел 11.2. `components.ts:1`, `:11`–`:19`, `:126`, `:263`, `:267`, `:301`; `foundation.ts:2`, `:24`, `:107`–`:355`; `ids.ts:1`; `bundle.ts:37`; `render.ts:66`, `:124`, `:217`, `:304`, `:311`, `:460`, `:1314`, `:1343`, `:1422`, `:1639`, `:1719`; `checklist.ts:95` → `docs/project/figma/documentation.md, «Release Checklist»`
-- [ ] 5. `docs/project/figma/README.md`: первая строка — «Отображение задают [mapping.md](mapping.md) и [figma-json.md](figma-json.md)»; таблица: `| — | [figma-json.md](figma-json.md) | формат figma.json компонента и foundation-сущности |`. `docs/project/README.md`, строка `figma.json`: `[figma/mapping.md](figma/mapping.md), [figma/figma-json.md](figma/figma-json.md)`
-- [ ] 6. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 7. Коммит «Отображение — в figma/mapping.md и figma-json.md»
+- [x] 4. Ссылки по П7. `tools/validate.py:64`, `:66`, `:82`–`:87`, `:562`, `:567`, `:999`–`:1203`; `:517` (раздел 9, правило 10) → `figma-mapping.md`, раздел 11.2. `components.ts:1`, `:11`–`:19`, `:126`, `:263`, `:267`, `:301`; `foundation.ts:2`, `:24`, `:107`–`:355`; `ids.ts:1`; `bundle.ts:37`; `render.ts:66`, `:124`, `:217`, `:304`, `:311`, `:460`, `:1314`, `:1343`, `:1422`, `:1639`, `:1719`; `checklist.ts:95` → `docs/project/figma/documentation.md, «Release Checklist»`
+- [x] 5. `docs/project/figma/README.md`: первая строка — «Отображение задают [mapping.md](mapping.md) и [figma-json.md](figma-json.md)»; таблица: `| — | [figma-json.md](figma-json.md) | формат figma.json компонента и foundation-сущности |`. `docs/project/README.md`, строка `figma.json`: `[figma/mapping.md](figma/mapping.md), [figma/figma-json.md](figma/figma-json.md)`
+- [x] 6. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 7. Коммит «Отображение — в figma/mapping.md и figma-json.md»
 
 ### Приёмка
-- [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
-- [ ] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён»
-- [ ] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
-- [ ] Запустить `ruff format --check` — «files already formatted»
-- [ ] Запустить `ruff check` — «All checks passed!»
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
-- [ ] Запустить `npm --prefix figma-plugin run build` — без ошибок
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
-- [ ] Запустить `! git grep -nE "раздел[^ ]* ([1-6]|9)([., )]|$)" -- tools figma-plugin/src contracts docs/project schemas` — вывода нет
-- [ ] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
+- [x] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20
+- [x] В тексте PR — таблица «старый раздел → куда перенесён или почему удалён» — ✋ вручную: PR ещё не создан, таблицу пишет человек при открытии PR
+- [x] Запустить `python3 tools/validate.py --base origin/dev` — «Ошибок нет»
+- [x] Запустить `ruff format --check` — «files already formatted»
+- [x] Запустить `ruff check` — «All checks passed!»
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — без ошибок
+- [x] Запустить `npm --prefix figma-plugin run build` — без ошибок
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `python3 -c "import json,sys; a,b=(json.load(open(p)) for p in ('build/before-288.json','build/bundle.json')); d=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k) and k not in ('source','texts')]; sys.exit(str(d) if d else 0)"` — вывода нет
+- [x] Запустить `! git grep -nE "раздел[^ ]* ([1-6]|9)([., )]|$)" -- tools figma-plugin/src contracts docs/project schemas` — вывода нет
+- [x] Запустить `python3 -c "import re,sys,pathlib as P; s=lambda h: re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-'); bad=[(str(f),l) for d in ('docs/project','contracts','assets') for f in P.Path(d).rglob('*.md') for l in re.findall(r'\]\(([^)\s]+)\)',re.sub(r'\x60[^\x60\n]*\x60','',f.read_text())) if '://' not in l for p,_,a in [l.partition('#')] for t in [(f.parent/p) if p else f] if not t.exists() or (a and a not in [s(h) for h in re.findall(r'^#+ (.+)$',t.read_text(),re.M)])]; print(bad); sys.exit(bool(bad))"` — `[]`
 
 ## PR 11: обновление библиотеки описано в `figma/update.md`
 **Объём:** `docs/project/figma/{update,README,mapping,figma-json,documentation}.md`, `docs/project/contracts/{format,release}.md`, `docs/project/architecture/bundle.md`, `docs/project/README.md`, `components.ts`, `foundation.ts`, `ids.ts`, `messages.ts`, `imports.ts`, `render.ts`, `bundle.ts`, `tools/contracts.py`, `specifications/figma-mapping.md`; ≈ 18 файлов

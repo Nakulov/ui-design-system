@@ -63,7 +63,10 @@ type FieldStates = { default: Entry; focused?: Entry; disabled: Entry };
 type Edge = { content: FieldStates; gap: Token; verticalAlignment: string };
 type ClearButton = { visibility: "always" | "whileEditing" | "whileNotEmpty"; gap: Token; button: Base };
 
-/** Компоненты, которые всегда рисуются телом — фреймом без Figma-компонента (раздел 3.4). */
+/**
+ * Компоненты, которые всегда рисуются телом — фреймом без Figma-компонента
+ * (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
+ */
 const FRAMES = ["Container", "Pressable", "ScrollList"];
 /** Компоненты, которые плагин умеет рисовать; остальные пропускаются с предупреждением — и в модели, и на странице Components. */
 export const RENDERED = [...FRAMES, "Text", "Image", "Badge", "TextField"];
@@ -121,7 +124,7 @@ function variant<T = unknown>(value: unknown): [string, T] {
   return [name, inner as T];
 }
 
-/** Переменные, стили и символы foundation, построенные плагином (раздел 3.1). */
+/** Переменные, стили и символы foundation, построенные плагином (docs/project/figma/mapping.md, «Foundation-сущности»). */
 export class Tokens {
   private constructor(
     private readonly bundle: Bundle,
@@ -214,7 +217,8 @@ export class Renderer {
   private root?: { model: Base; state: string };
 
   /**
-   * `library` — тело Figma-компонента библиотеки: картинки по адресу не загружаются (раздел 4.1, правило 12); у пресета
+   * `library` — тело Figma-компонента библиотеки: картинки по адресу не загружаются
+   *   (docs/project/figma/mapping.md, «Правила отображения»); у пресета
    *   загружаются (раздел 11.1, правило 11).
    * `instances` — вложенные компоненты рисуются экземплярами; у образца библиотеки — нет, у пресета — да (раздел 11.1,
    * правило 6). Корень, который рисуется в сам Figma-компонент, всегда тело.
@@ -301,14 +305,16 @@ export class Renderer {
     const old = reuse.get(key);
     reuse.delete(key);
     if (model.indicators?.length) return this.indicated(name, model, parent, old, path, at, key);
-    // `Container`, `Pressable` и `ScrollList` — всегда тело: Figma-компонента у них нет (раздел 3.4).
+    // `Container`, `Pressable` и `ScrollList` — всегда тело: Figma-компонента у них нет
+    // (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
     // Поле ввода с краями — только телом: края в Figma-компонент не входят (раздел 10.7, правило 1).
     if (this.instances && !FRAMES.includes(name) && old?.type !== "COMPONENT" && (name !== "TextField" || this.fieldFits(model))) {
       const node = await this.instance(name, model, contract, parent, old, key, at);
       if (node) return node;
     }
     let frame: FrameNode;
-    // Figma-компонент библиотеки — корень своего образца (раздел 6.2), в том числе `text/icon` с другим `ref`.
+    // Figma-компонент библиотеки — корень своего образца (docs/project/figma/figma-json.md, «Образцы»),
+    // в том числе `text/icon` с другим `ref`.
     if (old?.type === "COMPONENT" || (old?.type === "FRAME" && ref(old) === contract)) frame = old as FrameNode;
     else {
       if (old && !old.removed) old.remove();
@@ -457,7 +463,10 @@ export class Renderer {
     if (Object.keys(values).length) node.setProperties(values);
   }
 
-  /** Figma-компонент и значения его variant-свойств для модели (разделы 4.1, правила 12–13, и 10.5). */
+  /**
+   * Figma-компонент и значения его variant-свойств для модели (docs/project/figma/mapping.md, «Правила отображения»;
+   * specifications/figma-mapping.md, раздел 10.5).
+   */
   private target(name: string, model: Base, contract: Id): [Id, Record<string, string>] {
     if (name === "Image") return [contract, { source: variant(model.source)[0] }];
     if (name === "Badge") return [contract, { content: model.content === undefined ? "none" : variant(model.content)[0] }];
@@ -1311,7 +1320,7 @@ export class Renderer {
     }
   }
 
-  // Текст (разделы 4.1, правило 11, и 10.5).
+  // Текст (docs/project/figma/mapping.md, «Правила отображения»; specifications/figma-mapping.md, раздел 10.5).
 
   private async loadFont(font: FontName) {
     const key = `${font.family}/${font.style}`;
@@ -1340,7 +1349,10 @@ export class Renderer {
     return node;
   }
 
-  /** Экземпляр символа с цветом вектора (раздел 4.1, правило 12); прежний экземпляр меняет символ на месте. */
+  /**
+   * Экземпляр символа с цветом вектора (docs/project/figma/mapping.md, «Правила отображения»); прежний экземпляр
+   * меняет символ на месте.
+   */
   private async icon(kept: Kept, slot: string, name: string, color: string, at: string): Promise<InstanceNode | undefined> {
     const component = this.tokens.icon(name);
     if (!component) {
@@ -1419,7 +1431,10 @@ export class Renderer {
     }
   }
 
-  /** Стили фрагментов — диапазоны текстового слоя (раздел 4.1, правило 11); `colors = false` — без цветов фрагментов. */
+  /**
+   * Стили фрагментов — диапазоны текстового слоя (docs/project/figma/mapping.md, «Правила отображения»);
+   * `colors = false` — без цветов фрагментов.
+   */
   private async styleRanges(node: TextNode, parts: { value: string; span?: Span }[], colors: boolean, at: string) {
     let start = 0;
     for (const part of parts) {
@@ -1636,7 +1651,8 @@ export class Renderer {
     }
     const remote = value as Remote;
     if (this.library) {
-      // В библиотеке вместо картинки по адресу — нейтральная заливка (раздел 4.1, правило 12).
+      // В библиотеке вместо картинки по адресу — нейтральная заливка
+      // (docs/project/figma/mapping.md, «Правила отображения»).
       const layer = this.take(kept, "image", "RECTANGLE", () => figma.createRectangle());
       this.attach(frame, layer);
       layer.name = "image";
@@ -1716,7 +1732,7 @@ export class Renderer {
     }];
   }
 
-  // Бейдж (раздел 4.1, правило 13).
+  // Бейдж (docs/project/figma/mapping.md, «Правила отображения»).
 
   private async badge(frame: FrameNode, model: Base, kept: Kept, at: string) {
     if (model.content) {

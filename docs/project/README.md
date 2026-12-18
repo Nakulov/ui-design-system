@@ -9,7 +9,7 @@
 | обсуждаешь или меняешь модель в `contracts/` | [contracts/README.md](contracts/README.md), затем [model.md](contracts/model.md), [files.md](contracts/files.md), [samples.md](contracts/samples.md), [format.md](contracts/format.md), [release.md](contracts/release.md); README сущности | `sync.py`, `validate.py` |
 | добавляешь компонент | строку выше, [new-component.md](contracts/new-component.md) и [figma/mapping.md](figma/mapping.md) | `sync.py`, `validate.py`, `typecheck`, `build` |
 | меняешь величины в `themes/` | [model.md](contracts/model.md), [values.md](contracts/values.md) | `validate.py` |
-| меняешь `figma.json` или отображение в Figma | [figma/mapping.md](figma/mapping.md); `specifications/figma-mapping.md` | `validate.py` |
+| меняешь `figma.json` или отображение в Figma | [figma/mapping.md](figma/mapping.md), [figma/figma-json.md](figma/figma-json.md); `specifications/figma-mapping.md` | `validate.py` |
 | меняешь пресет в `figma/presets/` | [figma/presets.md](figma/presets.md); `specifications/figma-mapping.md`, раздел 11 | `presets.py`, `validate.py` |
 | меняешь плагин в `figma-plugin/` | [architecture/figma-plugin.md](architecture/figma-plugin.md), [figma/mapping.md](figma/mapping.md) | `typecheck`, `build` |
 | меняешь скрипт `tools/*.py` | [architecture/README.md](architecture/README.md) | `ruff format`, `ruff check`, `validate.py` |

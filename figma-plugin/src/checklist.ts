@@ -92,7 +92,7 @@ export class AutoChecks {
     return missing.length ? `в манифесте нет секций: ${missing.join(", ")}` : null;
   }
 
-  /** Figma-компоненты сущности на странице Components: вид и variant-свойства (figma-mapping.md, раздел 9, пункт 4). */
+  /** Figma-компоненты сущности на странице Components: вид и variant-свойства (docs/project/figma/documentation.md, «Release Checklist»). */
   private component(id: Id): string | null {
     const page = figma.root.children.find((p) => ref(p, "role") === "components");
     const problems: string[] = [];

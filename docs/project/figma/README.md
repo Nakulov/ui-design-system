@@ -1,6 +1,6 @@
 # Figma
 
-Как контракты выглядят в Figma и как это проверить. Отображение задаёт `specifications/figma-mapping.md`, документацию в Figma — [documentation.md](documentation.md), набор данных — [architecture/bundle.md](../architecture/bundle.md).
+Как контракты выглядят в Figma и как это проверить. Отображение задают [mapping.md](mapping.md) и [figma-json.md](figma-json.md), документацию в Figma — [documentation.md](documentation.md), набор данных — [architecture/bundle.md](../architecture/bundle.md).
 
 | Префикс ID | Файл | О чём |
 |------------|------|-------|
@@ -8,6 +8,7 @@
 | `FIG-PRESET` | [presets.md](presets.md) | пресет или компонент, оси, длинный текст |
 | — | [plugin.md](plugin.md) | сборка и запуск плагина |
 | — | [check.md](check.md) | проверка PR в Figma до слияния |
+| — | [figma-json.md](figma-json.md) | формат figma.json компонента и foundation-сущности |
 | — | [documentation.md](documentation.md) | страницы документации в Figma, элементы оформления |
 | — | [manifest.md](manifest.md) | формат docs.json: секции, примеры, демонстрации |
 | — | [checklist.md](checklist.md) | статус figma, пункты чеклиста готовности |
