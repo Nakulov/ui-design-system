@@ -1,4 +1,4 @@
-// Release Checklist: автоматические пункты и ручные отметки (figma-documentation.md, раздел 3.5; figma-mapping.md, раздел 8).
+// Release Checklist: автоматические пункты и ручные отметки (docs/project/figma/documentation.md, «Release Checklist»; docs/project/figma/checklist.md).
 import { type Bundle, type ChecklistScope, compare, type Id, type Source } from "./bundle";
 import { ComponentsBuilder } from "./components";
 import { FoundationBuilder } from "./foundation";
@@ -6,10 +6,10 @@ import { ICON, ref } from "./ids";
 import { variantName } from "./presets";
 import type { Build, ChecklistView, Imports } from "./messages";
 
-/** `Container`, `Pressable` и `ScrollList` всегда рисуются телом: у них сокращённый чеклист (figma-mapping.md, раздел 8.3). */
+/** `Container`, `Pressable` и `ScrollList` всегда рисуются телом: у них сокращённый чеклист (docs/project/figma/checklist.md, «Почему пункты отличаются»). */
 const FRAMES = ["components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"];
 
-/** Обязательные секции манифеста (documentation-manifest.md, раздел 4.2). */
+/** Обязательные секции манифеста (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
 const REQUIRED: Record<Exclude<ChecklistScope, "foundation">, string[]> = {
   component: ["overview", "properties", "variants", "usage", "platformSupport", "history"],
   container: ["overview", "properties", "variants", "usage", "platformSupport", "history"],
@@ -47,7 +47,7 @@ export function readJson<T>(node: BaseNode, key: string): T {
   }
 }
 
-/** Проверки пунктов 1–5 для сущности: номер → причина ✗ или null (раздел 3.5, правило 4). */
+/** Проверки пунктов 1–5 для сущности: номер → причина ✗ или null (docs/project/figma/documentation.md, «Release Checklist»). */
 export class AutoChecks {
   private readonly targets;
   private readonly specs;
@@ -92,7 +92,7 @@ export class AutoChecks {
     return missing.length ? `в манифесте нет секций: ${missing.join(", ")}` : null;
   }
 
-  /** Figma-компоненты сущности на странице Components: вид и variant-свойства (figma-mapping.md, раздел 9, пункт 4). */
+  /** Figma-компоненты сущности на странице Components: вид и variant-свойства (docs/project/figma/documentation.md, «Release Checklist»). */
   private component(id: Id): string | null {
     const page = figma.root.children.find((p) => ref(p, "role") === "components");
     const problems: string[] = [];
@@ -115,7 +115,7 @@ export class AutoChecks {
     return problems.length ? problems.join("; ") : null;
   }
 
-  /** Component Set пресетов с этим корнем на странице Presets: оси и варианты как в описании (figma-documentation.md, раздел 3.5). */
+  /** Component Set пресетов с этим корнем на странице Presets: оси и варианты как в описании (docs/project/figma/documentation.md, «Release Checklist»). */
   private presets(id: Id): string[] {
     const page = figma.root.children.find((p) => ref(p, "role") === "presets");
     const problems: string[] = [];
@@ -209,7 +209,7 @@ export function oldest(checks: Checks): Check | undefined {
   return Object.values(checks).sort((a, b) => (a.committedAt ?? "").localeCompare(b.committedAt ?? ""))[0];
 }
 
-/** Ручные пункты Release Checklist страницы для окна плагина; без набора или фрейма — null (раздел 3.5, правило 5). */
+/** Ручные пункты Release Checklist страницы для окна плагина; без набора или фрейма — null (docs/project/figma/documentation.md, «Release Checklist»). */
 export function view(bundle: Bundle | undefined, page: PageNode): ChecklistView | null {
   const frame = page.children.find((n) => ref(n, "role") === "checklist");
   const kind = frame && scope(ref(frame));

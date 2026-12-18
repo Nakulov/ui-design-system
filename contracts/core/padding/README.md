@@ -29,6 +29,7 @@ Auto Layout.
 | `sides`     | `start`, `top`, `end`, `bottom` | `PaddingValues(start, top, end, bottom)` | `EdgeInsets(top:leading:bottom:trailing:)`       | раздельные по сторонам      |
 
 В Figma есть только стороны left и right; плагин подставляет `start` как left и `end` как right.
+Поле соответствует отступам Auto Layout корня экземпляра, в макете их можно переопределить.
 
 Ожидаемая модель на Kotlin:
 

@@ -1,4 +1,4 @@
-// Отрисовка модели телом — слоями Figma (specifications/figma-mapping.md, раздел 10).
+// Отрисовка модели телом — слоями Figma (docs/project/figma/render.md).
 import type { Bundle, Id } from "./bundle";
 import {
   BORDER_WIDTH, COLOR, CORNER_RADIUS, ELEVATION, ICON, SIZE, SPACING, TYPOGRAPHY, mark, prefix, ref, rgba,
@@ -31,39 +31,42 @@ type Base = {
   selected?: boolean;
   [field: string]: unknown;
 };
-/** Модель компонента: объект с одним ключом — именем компонента (schema-format.md, раздел 4.5). */
+/** Модель компонента: объект с одним ключом — именем компонента (docs/project/contracts/format.md, «Запись значений»). */
 type Entry = Record<string, Base>;
 type Indicator = { anchor: string; content: Entry; gap?: Token };
-/** Узел вложенного пресета (figma-mapping.md, раздел 11.2, правило 2). */
+/** Узел вложенного пресета (docs/project/figma/presets.md, «Описание пресета», «Вложенный пресет»). */
 type PresetNode = { ref: Id; axes: Record<string, string>; id?: string; layout?: Layout };
-/** Список по оси: `vertical` или `horizontal` (component-model.md, раздел 16). */
+/** Список по оси: `vertical` или `horizontal` (contracts/components/scrollList/README.md, «Варианты»). */
 type ScrollAxis = {
   alignment?: string; gap?: Token; position?: string; reversed?: boolean; snapToItem?: boolean;
   children?: Record<string, { component: Entry; viewportFraction?: number }>[];
 };
-/** Сетка списка: `verticalGrid` или `horizontalGrid` (component-model.md, раздел 16, правило 8). */
+/** Сетка списка: `verticalGrid` или `horizontalGrid` (contracts/components/scrollList/README.md, «Варианты»). */
 type ScrollGrid = {
   columns?: Record<string, unknown>; rows?: Record<string, unknown>; rowGap?: Token; columnGap?: Token; snapToItem?: boolean;
   children?: Record<string, { component: Entry; span?: "full" | { count: number } }>[];
 };
-/** Пейджер: `verticalPager` или `horizontalPager` (component-model.md, раздел 16, правило 9). */
+/** Пейджер: `verticalPager` или `horizontalPager` (contracts/components/scrollList/README.md, «Варианты»). */
 type ScrollPager = { gap?: Token; initialPage?: number; children?: Entry[] };
 /** Ячейка сетки по месту: строка, столбец, ширина в строках и в колонках. */
 type GridPlace = [row: number, column: number, rowSpan: number, columnSpan: number];
-/** Деревья состояний `Pressable` (component-model.md, раздел 14). */
+/** Деревья состояний `Pressable` (contracts/components/pressable/README.md, «Варианты»). */
 type States = { default: Entry; pressed?: Entry; disabled?: Entry };
 type Resource = { icon: { name: string; color: string } };
 type Remote = { origin: { url: string }; scale: "fit" | "crop"; alignment: string; placeholder?: Resource; error?: Resource };
 type Span = { text: { value: string; typography?: string; color?: string; decoration?: string } } | { icon: { name: string; typography?: string; color?: string } };
-/** Цвета поля ввода по состояниям: `focused` по умолчанию — `default` (component-model.md, раздел 15). */
+/** Цвета поля ввода по состояниям: `focused` по умолчанию — `default` (contracts/components/textField/README.md, «Варианты»). */
 type FieldColors = { default: Fill; focused?: Fill; disabled: Fill };
 type Placeholder = { content: unknown; typography: string; color: FieldColors };
-/** Деревья края поля по состояниям: `disabled` — любой компонент (component-model.md, раздел 15, правило 6). */
+/** Деревья края поля по состояниям: `disabled` — любой компонент (contracts/components/textField/README.md, «Варианты»). */
 type FieldStates = { default: Entry; focused?: Entry; disabled: Entry };
 type Edge = { content: FieldStates; gap: Token; verticalAlignment: string };
 type ClearButton = { visibility: "always" | "whileEditing" | "whileNotEmpty"; gap: Token; button: Base };
 
-/** Компоненты, которые всегда рисуются телом — фреймом без Figma-компонента (раздел 3.4). */
+/**
+ * Компоненты, которые всегда рисуются телом — фреймом без Figma-компонента
+ * (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
+ */
 const FRAMES = ["Container", "Pressable", "ScrollList"];
 /** Компоненты, которые плагин умеет рисовать; остальные пропускаются с предупреждением — и в модели, и на странице Components. */
 export const RENDERED = [...FRAMES, "Text", "Image", "Badge", "TextField"];
@@ -91,12 +94,12 @@ function isAuto(parent: BaseNode): boolean {
   return "layoutMode" in parent && parent.layoutMode !== "NONE";
 }
 
-/** Имя слоя модели: `<Компонент> · <id>`, без `id` — `<Компонент>` (раздел 10.2). */
+/** Имя слоя модели: `<Компонент> · <id>`, без `id` — `<Компонент>` (docs/project/figma/render.md, «Базовая модель»). */
 function layerName(name: string, id: string | undefined): string {
   return id ? `${name} · ${id}` : name;
 }
 
-/** Хост адреса в зарезервированном домене `.invalid` (RFC 2606): картинка заведомо недоступна (раздел 10.4). */
+/** Хост адреса в зарезервированном домене `.invalid` (RFC 2606): картинка заведомо недоступна (docs/project/figma/render.md, «Изображение»). */
 function isUnreachable(url: string): boolean {
   const host = /^[a-z][a-z0-9+.-]*:\/\/([^/?#:]+)/i.exec(url)?.[1].toLowerCase();
   return host !== undefined && (host === "invalid" || host.endsWith(".invalid"));
@@ -114,14 +117,14 @@ function loadImage(url: string) {
   return loaded;
 }
 
-/** Вариант значения `oneOf` или `enum`: имя и значение (`schema-format.md`, раздел 4.5). */
+/** Вариант значения `oneOf` или `enum`: имя и значение (docs/project/contracts/format.md, «Запись значений»). */
 function variant<T = unknown>(value: unknown): [string, T] {
   if (typeof value === "string") return [value, undefined as T];
   const [name, inner] = Object.entries(value as Record<string, unknown>)[0];
   return [name, inner as T];
 }
 
-/** Переменные, стили и символы foundation, построенные плагином (раздел 3.1). */
+/** Переменные, стили и символы foundation, построенные плагином (docs/project/figma/mapping.md, «Foundation-сущности»). */
 export class Tokens {
   private constructor(
     private readonly bundle: Bundle,
@@ -145,7 +148,7 @@ export class Tokens {
     }
     await figma.loadAllPagesAsync();
     const iconPage = figma.root.children.find((page) => ref(page) === ICON);
-    // Пресеты — тоже Figma-компоненты библиотеки: вложенные пресеты и значения swap (раздел 11.3, правило 1).
+    // Пресеты — тоже Figma-компоненты библиотеки: вложенные пресеты и значения swap (docs/project/figma/presets.md, «Сборка плагином»).
     const pages = figma.root.children.filter((page) => ["components", "presets"].includes(ref(page, "role")));
     return new Tokens(
       bundle, variables,
@@ -172,7 +175,7 @@ export class Tokens {
     return this.icons.get(`${ICON}#${name}`);
   }
 
-  /** Figma-компонент библиотеки по идентификатору (раздел 7.1); удалённый вручную не учитывается. */
+  /** Figma-компонент библиотеки по идентификатору (docs/project/figma/update.md, «Идентификация объектов»); удалённый вручную не учитывается. */
   library(id: Id): ComponentNode | ComponentSetNode | undefined {
     const node = this.components.get(id);
     return node && !node.removed ? node : undefined;
@@ -204,20 +207,21 @@ type Kept = Map<string, SceneNode>;
  *
  * Каждый слой помечен местом в модели (`sharedPluginData`, ключ `slot`): `id` модели или путь (`children[1]`, `text`,
  * `icon`). Повторная отрисовка обновляет слой с тем же местом и видом, а не пересоздаёт его: правки в экземплярах
- * Figma-компонентов привязаны к слоям (раздел 7, правило 8).
+ * Figma-компонентов привязаны к слоям (docs/project/figma/update.md, «Места слоёв»).
  */
 export class Renderer {
   private readonly layouts: (() => void)[] = [];
   private readonly placements: (() => void)[] = [];
   private readonly fonts = new Set<string>();
-  /** Состояние корня варианта пресета с осью `state` (раздел 11.2, правило 8): модель корня и значение оси. */
+  /** Состояние корня варианта пресета с осью `state` (docs/project/figma/presets.md, «Описание пресета», «Ось `state`»): модель корня и значение оси. */
   private root?: { model: Base; state: string };
 
   /**
-   * `library` — тело Figma-компонента библиотеки: картинки по адресу не загружаются (раздел 4.1, правило 12); у пресета
-   *   загружаются (раздел 11.1, правило 11).
-   * `instances` — вложенные компоненты рисуются экземплярами; у образца библиотеки — нет, у пресета — да (раздел 11.1,
-   * правило 6). Корень, который рисуется в сам Figma-компонент, всегда тело.
+   * `library` — тело Figma-компонента библиотеки: картинки по адресу не загружаются
+   *   (docs/project/figma/mapping.md, «Правила отображения»); у пресета
+   *   загружаются (docs/project/figma/presets.md, «Правила пресета»).
+   * `instances` — вложенные компоненты рисуются экземплярами; у образца библиотеки — нет, у пресета — да
+   * (docs/project/figma/presets.md, «Правила пресета», «Тело читаемо»). Корень, который рисуется в сам Figma-компонент, всегда тело.
    */
   constructor(
     private readonly tokens: Tokens, private readonly report: Report, private readonly label: string,
@@ -227,7 +231,7 @@ export class Renderer {
   /**
    * Рисует модель последним ребёнком `parent`. Корень из `reuse` с местом `slot` (или `id` модели) обновляется на
    * месте; у образца библиотеки это сам Figma-компонент. `state` — значение оси `state` варианта пресета: корневой
-   * `Pressable` рисуется в этом состоянии (раздел 10.6, правило 1).
+   * `Pressable` рисуется в этом состоянии (docs/project/figma/render.md, «Pressable»).
    */
   async draw(entry: unknown, parent: BaseNode & ChildrenMixin, reuse: Kept, slot = "root", state?: string): Promise<FrameNode | undefined> {
     if (state) this.root = { model: Object.values(entry as Entry)[0], state };
@@ -301,14 +305,16 @@ export class Renderer {
     const old = reuse.get(key);
     reuse.delete(key);
     if (model.indicators?.length) return this.indicated(name, model, parent, old, path, at, key);
-    // `Container`, `Pressable` и `ScrollList` — всегда тело: Figma-компонента у них нет (раздел 3.4).
-    // Поле ввода с краями — только телом: края в Figma-компонент не входят (раздел 10.7, правило 1).
+    // `Container`, `Pressable` и `ScrollList` — всегда тело: Figma-компонента у них нет
+    // (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
+    // Поле ввода с краями — только телом: края в Figma-компонент не входят (docs/project/figma/render.md, «Поле ввода»).
     if (this.instances && !FRAMES.includes(name) && old?.type !== "COMPONENT" && (name !== "TextField" || this.fieldFits(model))) {
       const node = await this.instance(name, model, contract, parent, old, key, at);
       if (node) return node;
     }
     let frame: FrameNode;
-    // Figma-компонент библиотеки — корень своего образца (раздел 6.2), в том числе `text/icon` с другим `ref`.
+    // Figma-компонент библиотеки — корень своего образца (docs/project/figma/figma-json.md, «Образцы»),
+    // в том числе `text/icon` с другим `ref`.
     if (old?.type === "COMPONENT" || (old?.type === "FRAME" && ref(old) === contract)) frame = old as FrameNode;
     else {
       if (old && !old.removed) old.remove();
@@ -348,7 +354,7 @@ export class Renderer {
   }
 
   /**
-   * Экземпляр Figma-компонента библиотеки (раздел 10.1, правило 1): variant по значениям модели, значения — свойствами
+   * Экземпляр Figma-компонента библиотеки (docs/project/figma/render.md, «Общие правила»): variant по значениям модели, значения — свойствами
    * и переопределениями слоёв, поля базовой модели — свойствами корня. Если компонента нет или модель требует того,
    * чего в нём нет, возвращает `undefined`, и рисуется тело.
    */
@@ -372,7 +378,7 @@ export class Renderer {
       : name === "Badge" && model.content !== undefined && variant(model.content)[0] === "image" && variant(variant(model.content)[1])[0] === "remote" ? "картинка по адресу в бейдже"
       : undefined;
     if (!main || reason) {
-      this.warn(at, `${reason}, нарисовано телом (раздел 10.1, правило 5)`);
+      this.warn(at, `${reason}, нарисовано телом (docs/project/figma/render.md, «Общие правила»)`);
       return undefined;
     }
     let node: InstanceNode;
@@ -410,7 +416,10 @@ export class Renderer {
     }
   }
 
-  /** Экземпляр вложенного пресета: variant по `axes`, размеры в родителе — по `layout` узла (раздел 11.2, правило 2). */
+  /**
+   * Экземпляр вложенного пресета: variant по `axes`, размеры в родителе — по `layout` узла
+   * (docs/project/figma/presets.md, «Описание пресета», «Вложенный пресет»).
+   */
   private async preset(data: PresetNode, parent: FrameNode, reuse: Kept, slot: string, at: string): Promise<FrameNode | undefined> {
     const key = data.id ?? slot;
     const old = reuse.get(key);
@@ -442,7 +451,7 @@ export class Renderer {
   /**
    * Instance swap- и boolean-свойства задаются экземпляру явно: значение слоя, совпавшее со значением компонента, иначе
    * не закрепляется и после правки образца следует за компонентом. Text-свойство не задаётся: оно сбрасывает стили
-   * диапазонов (раздел 7, правило 9).
+   * диапазонов (docs/project/figma/update.md, «Правила»).
    */
   private async fixProperties(node: InstanceNode) {
     const values: { [key: string]: string | boolean } = {};
@@ -457,7 +466,10 @@ export class Renderer {
     if (Object.keys(values).length) node.setProperties(values);
   }
 
-  /** Figma-компонент и значения его variant-свойств для модели (разделы 4.1, правила 12–13, и 10.5). */
+  /**
+   * Figma-компонент и значения его variant-свойств для модели (docs/project/figma/mapping.md, «Правила отображения»;
+   * docs/project/figma/render.md, «Текст с символами»).
+   */
   private target(name: string, model: Base, contract: Id): [Id, Record<string, string>] {
     if (name === "Image") return [contract, { source: variant(model.source)[0] }];
     if (name === "Badge") return [contract, { content: model.content === undefined ? "none" : variant(model.content)[0] }];
@@ -490,7 +502,7 @@ export class Renderer {
       else child.remove();
     }
     // Из `GRID` с ячейками на местах Figma не переключает раскладку («Cannot delete occupied row/column»): сохранённые
-    // ячейки выносятся к родителю с шириной 1, место в сетке им задаёт отрисовка (раздел 10.8, правило 7).
+    // ячейки выносятся к родителю с шириной 1, место в сетке им задаёт отрисовка (docs/project/figma/render.md, «Список»).
     if (frame.layoutMode === "GRID" && frame.parent && "appendChild" in frame.parent) {
       for (const child of kept.values()) {
         if ("gridRowSpan" in child) {
@@ -535,7 +547,7 @@ export class Renderer {
     else frame.appendChild(node);
   }
 
-  /** Слой с местом `slot`: прежний того же вида или новый (раздел 7, правило 8). */
+  /** Слой с местом `slot`: прежний того же вида или новый (docs/project/figma/update.md, «Места слоёв»). */
   private take<T extends SceneNode>(kept: Kept, slot: string, type: T["type"], create: () => T): T {
     const old = kept.get(slot);
     kept.delete(slot);
@@ -550,7 +562,7 @@ export class Renderer {
     return node;
   }
 
-  /** Число величины и привязка поля слоя к переменной варианта шкалы (раздел 10.1, правило 3). */
+  /** Число величины и привязка поля слоя к переменной варианта шкалы (docs/project/figma/render.md, «Общие правила»). */
   private assign(node: SceneNode, field: VariableBindableNodeField, contract: Id, token: Token, at: string) {
     const value = this.tokens.number(contract, token);
     if (field === "width") (node as FrameNode).resize(value, (node as FrameNode).height);
@@ -570,7 +582,7 @@ export class Renderer {
     return paint;
   }
 
-  // Базовая модель (раздел 10.2).
+  // Базовая модель (docs/project/figma/render.md, «Базовая модель»).
 
   private layout(frame: FrameNode, layout: Layout, parentAuto: boolean, at: string) {
     const flow = layout.position === "flow";
@@ -603,11 +615,11 @@ export class Renderer {
     }
   }
 
-  /** Координаты закреплённого слоя по краям родителя (раздел 10.2, правило 1). */
+  /** Координаты закреплённого слоя по краям родителя (docs/project/figma/render.md, «Базовая модель»). */
   private pin(frame: FrameNode, pinned: Pinned) {
     const parent = frame.parent as FrameNode;
     const content = pinned.relativeTo === "content";
-    // У родителя overlay (без Auto Layout) отступы не в полях фрейма, а в метке `padding` (раздел 10.2).
+    // У родителя overlay (без Auto Layout) отступы не в полях фрейма, а в метке `padding` (docs/project/figma/render.md, «Базовая модель»).
     const marked = parent.layoutMode === "NONE" ? JSON.parse(ref(parent, "padding") || "{}") as Record<string, number> : undefined;
     const pad = !content ? { start: 0, end: 0, top: 0, bottom: 0 }
       : marked ? { start: marked.start ?? 0, end: marked.end ?? 0, top: marked.top ?? 0, bottom: marked.bottom ?? 0 }
@@ -651,7 +663,8 @@ export class Renderer {
 
   /**
    * Оформление показанного состояния: `default`, для `selectable` — по `selected`, у `Pressable` с `enabled = false` —
-   * `disabled` (раздел 10.1, правило 2), у корня варианта пресета — по оси `state` (раздел 10.6, правило 1).
+   * `disabled` (docs/project/figma/render.md, «Общие правила»), у корня варианта пресета — по оси `state`
+   * (docs/project/figma/render.md, «Pressable»).
    */
   private plain(model: Base): Plain {
     const [kind, value] = variant<Record<string, Record<string, Plain>>>(model.appearance);
@@ -662,7 +675,7 @@ export class Renderer {
 
   /**
    * Активное состояние `Pressable` и `TextField`: значение оси `state` у корня варианта пресета или variant
-   * Figma-компонента, иначе по `enabled`; фокус в статичной модели не рисуется (раздел 10.1, правило 2).
+   * Figma-компонента, иначе по `enabled`; фокус в статичной модели не рисуется (docs/project/figma/render.md, «Общие правила»).
    */
   private active(model: Base): string {
     if (this.root?.model === model) return this.root.state;
@@ -699,7 +712,7 @@ export class Renderer {
     }
   }
 
-  /** Наложение — верхний слой корня поверх детей (раздел 10.2, правило 3). */
+  /** Наложение — верхний слой корня поверх детей (docs/project/figma/render.md, «Базовая модель»). */
   private overlay(frame: FrameNode, plain: Plain, kept: Kept, at: string) {
     const layer = this.take(kept, "overlay", "RECTANGLE", () => figma.createRectangle());
     this.attach(frame, layer);
@@ -719,7 +732,7 @@ export class Renderer {
   /**
    * Носитель и индикаторы во фрейме-обёртке с Auto Layout: обёртка повторяет размер носителя и занимает его место у
    * родителя, фреймы-якоря индикаторов и маска выреза лежат в ней с абсолютной позицией. Носитель — во фрейме `carrier` без
-   * обрезки: маска Figma не режет фрейм с `clipsContent` (раздел 10.2, правило 4).
+   * обрезки: маска Figma не режет фрейм с `clipsContent` (docs/project/figma/render.md, «Слои индикаторов»).
    */
   private async indicated(name: string, model: Base, parent: FrameNode, old: SceneNode | undefined, path: string, at: string, key: string): Promise<FrameNode | undefined> {
     let wrapper: FrameNode;
@@ -777,8 +790,8 @@ export class Renderer {
 
   /**
    * Фрейм-якорь индикатора — Auto Layout 0×0 с выравниванием по центру: держит центр индикатора на точке угла, когда
-   * содержимое индикатора меняется. Индикатор обёртки, нарисованной без фреймов-якорей, переносится во фрейм-якорь (раздел 10.2,
-   * правило 4).
+   * содержимое индикатора меняется. Индикатор обёртки, нарисованной без фреймов-якорей, переносится во фрейм-якорь
+   * (docs/project/figma/render.md, «Слои индикаторов»).
    */
   private async anchor(wrapper: FrameNode, kept: Kept, key: string): Promise<{ frame: FrameNode; kept: Kept }> {
     const old = kept.get(key);
@@ -896,7 +909,7 @@ export class Renderer {
     }
   }
 
-  // Контейнер (раздел 10.3).
+  // Контейнер (docs/project/figma/render.md, «Контейнер»).
 
   private arrangement(frame: FrameNode, model: Base, at: string) {
     const [kind, value] = variant<Record<string, unknown>>(model.arrangement);
@@ -944,7 +957,7 @@ export class Renderer {
 
   /**
    * Дерево активного состояния `Pressable` или, если его нет, `default`; `pressed` в статичной модели не рисуется, только
-   * у корня варианта пресета с осью `state` (раздел 10.6, правило 1). Место дерева — `state` при любом состоянии: слой
+   * у корня варианта пресета с осью `state` (docs/project/figma/render.md, «Pressable»). Место дерева — `state` при любом состоянии: слой
    * переиспользуется при смене состояния, узлы с одинаковым `id` сохраняют имя слоя.
    */
   private async state(frame: FrameNode, model: Base, kept: Kept, at: string) {
@@ -965,7 +978,7 @@ export class Renderer {
     if (kind === "overlay") this.layouts.push(() => this.overlayLayout(frame, model.layout, value, drawn));
   }
 
-  // Список (раздел 10.8).
+  // Список (docs/project/figma/render.md, «Список»).
 
   /**
    * Окно — корень: поля базовой модели, обрезка, метки `content`, `reversed`, `snapToItem`. Внутри — фрейм содержимого
@@ -1022,7 +1035,7 @@ export class Renderer {
       cell.counterAxisAlignItems = ALIGN[axis.alignment ?? (vertical ? "start" : "top")];
       cell.layoutPositioning = "AUTO";
       cell[along] = "HUG";
-      // Поперёк оси ячейка — на всё содержимое: при `hug` окна FILL тянет ячейки по самой большой (раздел 10.8).
+      // Поперёк оси ячейка — на всё содержимое: при `hug` окна FILL тянет ячейки по самой большой (docs/project/figma/render.md, «Список»).
       cell[across] = "FILL";
       await this.component(data.component, cell, cellKept, path, "component");
       for (const leftover of cellKept.values()) leftover.remove();
@@ -1034,7 +1047,7 @@ export class Renderer {
   }
 
   /**
-   * Сетка (раздел 10.8, правила 6–8): содержимое — Auto Layout `GRID` с промежутками `Spacing`, ячейки расставлены
+   * Сетка (docs/project/figma/render.md, «Список»): содержимое — Auto Layout `GRID` с промежутками `Spacing`, ячейки расставлены
    * явно (`MANUAL`). Число адаптивных колонок (строк) и расстановка известны только после раскладки окна.
    */
   private async scrollGrid(frame: FrameNode, model: Base, kind: string, grid: ScrollGrid, kept: Kept, at: string) {
@@ -1104,7 +1117,7 @@ export class Renderer {
   }
 
   /**
-   * Пейджер (раздел 10.8, правила 9–10): содержимое — Auto Layout по оси с `contentPadding` и `gap`, каждая страница —
+   * Пейджер (docs/project/figma/render.md, «Список»): содержимое — Auto Layout по оси с `contentPadding` и `gap`, каждая страница —
    * фрейм ячейки `page` с компонентом внутри. Размер страниц и сдвиг к `initialPage` известны только после раскладки окна.
    */
   private async scrollPager(frame: FrameNode, model: Base, kind: string, pager: ScrollPager, kept: Kept, at: string) {
@@ -1164,7 +1177,7 @@ export class Renderer {
   }
 
   /**
-   * Страницы и сдвиг пейджера (раздел 10.8, правило 10): страница — окно минус `contentPadding` вдоль оси, поперёк — на
+   * Страницы и сдвиг пейджера (docs/project/figma/render.md, «Список»): страница — окно минус `contentPadding` вдоль оси, поперёк — на
    * всё содержимое (при `hug` окна — по самой большой странице). Содержимое становится `ABSOLUTE` и сдвигается так, что
    * страница `initialPage` стоит с отступом `contentPadding` от края окна. Окно с одними `ABSOLUTE`-детьми не пересчитывает
    * `hug`, поэтому его размер плагин задаёт сам и возвращает режимы размеров модели. При `hug` вдоль оси окна нет:
@@ -1198,7 +1211,7 @@ export class Renderer {
   }
 
   /**
-   * Расстановка ячеек сетки (раздел 10.8, правило 7): число колонок (строк) — заданное или по размеру содержимого;
+   * Расстановка ячеек сетки (docs/project/figma/render.md, «Список»): число колонок (строк) — заданное или по размеру содержимого;
    * элементы заполняют строки (у горизонтальной сетки — столбцы) с начала, не поместившийся в остаток переносится,
    * `span` прижимается к числу колонок, `header` — на всю строку.
    */
@@ -1248,7 +1261,7 @@ export class Renderer {
   }
 
   /**
-   * Размеры, известные после раскладки (раздел 10.8, правила 4–5): ячейка `viewportFraction` — доля окна за вычетом
+   * Размеры, известные после раскладки (docs/project/figma/render.md, «Список»): ячейка `viewportFraction` — доля окна за вычетом
    * отступов окна и `contentPadding`, при `hug` окна вдоль оси — по компоненту; содержимое длиннее окна прижато к началу,
    * у перевёрнутого списка — к концу.
    */
@@ -1272,7 +1285,7 @@ export class Renderer {
     frame.primaryAxisAlignItems = !hug && length > window ? (reversed ? "MAX" : "MIN") : ALIGN[position ?? (vertical ? "top" : "start")];
   }
 
-  /** Контейнер overlay: размеры по детям и координаты детей по выравниванию (раздел 10.3). */
+  /** Контейнер overlay: размеры по детям и координаты детей по выравниванию (docs/project/figma/render.md, «Контейнер»). */
   private overlayLayout(frame: FrameNode, layout: Layout, alignment: { horizontal: string; vertical: string }, drawn: [FrameNode, Base][]) {
     const pad = JSON.parse(ref(frame, "padding") || "{}") as Record<string, number>;
     const flow = drawn.filter(([, child]) => child.layout.position === "flow");
@@ -1311,7 +1324,7 @@ export class Renderer {
     }
   }
 
-  // Текст (разделы 4.1, правило 11, и 10.5).
+  // Текст (docs/project/figma/mapping.md, «Правила отображения»; docs/project/figma/render.md, «Текст с символами»).
 
   private async loadFont(font: FontName) {
     const key = `${font.family}/${font.style}`;
@@ -1340,7 +1353,10 @@ export class Renderer {
     return node;
   }
 
-  /** Экземпляр символа с цветом вектора (раздел 4.1, правило 12); прежний экземпляр меняет символ на месте. */
+  /**
+   * Экземпляр символа с цветом вектора (docs/project/figma/mapping.md, «Правила отображения»); прежний экземпляр
+   * меняет символ на месте.
+   */
   private async icon(kept: Kept, slot: string, name: string, color: string, at: string): Promise<InstanceNode | undefined> {
     const component = this.tokens.icon(name);
     if (!component) {
@@ -1371,7 +1387,7 @@ export class Renderer {
         else if (index === spans.length - 1) trailing = span;
         else {
           parts.push({ value: " " });
-          this.warn(at, `символ ${span.icon.name} в середине текста заменён пробелом (раздел 10.5)`);
+          this.warn(at, `символ ${span.icon.name} в середине текста заменён пробелом (docs/project/figma/render.md, «Текст с символами»)`);
         }
       } else {
         parts.push({ value: span.text.value, span });
@@ -1388,7 +1404,7 @@ export class Renderer {
       node.layoutSizingHorizontal = "HUG";
     } else {
       // У корня `hug` с `min` или `max` текст растягивается с переносом: корень обнимает текст в пределах min и max, как
-      // на платформах. maxWidth самого текста в экземпляре библиотеки Figma переопределить не даёт (раздел 10.2, правило 6).
+      // на платформах. maxWidth самого текста в экземпляре библиотеки Figma переопределить не даёт (docs/project/figma/render.md, «Базовая модель»).
       node.textAutoResize = "HEIGHT";
       node.layoutSizingHorizontal = "FILL";
     }
@@ -1402,7 +1418,7 @@ export class Renderer {
         this.warn(at, `обрезка «${model.truncation}» показана многоточием в конце: Figma поддерживает только его`);
       }
     }
-    // Символы по краям: строка из трёх слоёв, размер символа — кегль роли (раздел 10.5, правило 2).
+    // Символы по краям: строка из трёх слоёв, размер символа — кегль роли (docs/project/figma/render.md, «Текст с символами»).
     for (const [span, index] of [[leading, 0], [trailing, -1]] as const) {
       if (!span || !("icon" in span)) continue;
       const role = span.icon.typography ?? typography;
@@ -1419,7 +1435,10 @@ export class Renderer {
     }
   }
 
-  /** Стили фрагментов — диапазоны текстового слоя (раздел 4.1, правило 11); `colors = false` — без цветов фрагментов. */
+  /**
+   * Стили фрагментов — диапазоны текстового слоя (docs/project/figma/mapping.md, «Правила отображения»);
+   * `colors = false` — без цветов фрагментов.
+   */
   private async styleRanges(node: TextNode, parts: { value: string; span?: Span }[], colors: boolean, at: string) {
     let start = 0;
     for (const part of parts) {
@@ -1440,7 +1459,7 @@ export class Renderer {
     }
   }
 
-  // Поле ввода (раздел 10.7).
+  // Поле ввода (docs/project/figma/render.md, «Поле ввода»).
 
   /** Текст поля: `value.plain`, отсутствие поля — пустая строка (значение по умолчанию). */
   private fieldText(model: Base): string {
@@ -1448,7 +1467,7 @@ export class Renderer {
   }
 
   /**
-   * Модель поля помещается в Figma-компонент (раздел 10.7, правило 1): без краёв, а у кнопки очистки — одно дерево
+   * Модель поля помещается в Figma-компонент (docs/project/figma/render.md, «Поле ввода»): без краёв, а у кнопки очистки — одно дерево
    * `default` с символом, как в образце библиотеки.
    */
   private fieldFits(model: Base): boolean {
@@ -1492,7 +1511,7 @@ export class Renderer {
       // Длинный текст однострочного поля обрезается краем области: на платформах он прокручивается (правило 2).
       field.clipsContent = true;
       // Корень Figma-компонента с `fill` растягивать некуда: область обнимает текст, а растяжение ставит сборка
-      // компонентов после выбора общей ширины variant (раздел 10.7, правило 6).
+      // компонентов после выбора общей ширины variant (docs/project/figma/render.md, «Поле ввода»).
       const deferred = !hug && !isAuto(frame.parent as BaseNode);
       field.layoutSizingHorizontal = hug || deferred ? "HUG" : "FILL";
       mark(field, deferred ? "horizontal" : "", "fill");
@@ -1521,7 +1540,7 @@ export class Renderer {
       const node = await this.textNode(inner, "placeholder", parts.map((p) => p.value).join(""), role, shade(placeholder.color), at);
       this.attach(field, node);
       node.name = "placeholder";
-      // В disabled цвета фрагментов подсказки поля не действуют (component-model.md, раздел 15, правило 5).
+      // В disabled цвета фрагментов подсказки поля не действуют (contracts/components/textField/README.md, «Варианты»).
       await this.styleRanges(node, parts, state !== "disabled", at);
       this.fieldLines(node, single, multi, model.alignment as string);
     }
@@ -1625,7 +1644,7 @@ export class Renderer {
     for (const leftover of inner.values()) leftover.remove();
   }
 
-  // Изображение (раздел 10.4).
+  // Изображение (docs/project/figma/render.md, «Изображение»).
 
   /** Источник изображения: символ или картинка по адресу. `fit` — вписывать символ в размер слоя (правило 2). */
   private async source(frame: FrameNode, source: unknown, layout: Layout, fit: boolean, kept: Kept, at: string) {
@@ -1636,7 +1655,8 @@ export class Renderer {
     }
     const remote = value as Remote;
     if (this.library) {
-      // В библиотеке вместо картинки по адресу — нейтральная заливка (раздел 4.1, правило 12).
+      // В библиотеке вместо картинки по адресу — нейтральная заливка
+      // (docs/project/figma/mapping.md, «Правила отображения»).
       const layer = this.take(kept, "image", "RECTANGLE", () => figma.createRectangle());
       this.attach(frame, layer);
       layer.name = "image";
@@ -1648,7 +1668,7 @@ export class Renderer {
     let image: Image;
     let size: { width: number; height: number };
     // Хост в зарезервированном домене .invalid — заведомо недоступная картинка: её не загружают и не предупреждают
-    // (раздел 10.4, правило 4).
+    // (docs/project/figma/render.md, «Изображение»).
     const unreachable = isUnreachable(remote.origin.url);
     try {
       if (unreachable) throw new Error("хост в домене .invalid");
@@ -1716,7 +1736,7 @@ export class Renderer {
     }];
   }
 
-  // Бейдж (раздел 4.1, правило 13).
+  // Бейдж (docs/project/figma/mapping.md, «Правила отображения»).
 
   private async badge(frame: FrameNode, model: Base, kept: Kept, at: string) {
     if (model.content) {

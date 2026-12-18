@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Описание пресета",
-  "description": "Структура файла figma/presets/<Имя>.json: figma-mapping.md, раздел 11.2. Ссылки, оси вариантов, модели и циклы проверяет tools/validate.py.",
+  "description": "Структура файла figma/presets/<Имя>.json: docs/project/figma/presets.md, «Описание пресета». Ссылки, оси вариантов, модели и циклы проверяет tools/validate.py.",
   "type": "object",
   "required": ["name", "root", "description", "axes", "variants"],
   "properties": {
@@ -11,7 +11,7 @@
       "pattern": "^[A-Z][A-Za-z0-9]*$"
     },
     "root": {
-      "description": "Идентификатор контракта компонента — корня модели каждого варианта (раздел 11.1, правило 9).",
+      "description": "Идентификатор контракта компонента — корня модели каждого варианта (docs/project/figma/presets.md, «Правила пресета», «Корень композиции»).",
       "$ref": "#/$defs/contractId"
     },
     "description": {
@@ -32,7 +32,7 @@
       }
     },
     "layout": {
-      "description": "Раскладка витрины: какие оси идут в строки, столбцы и блоки; в списке первая ось — внешняя (раздел 11.3, правило 5).",
+      "description": "Раскладка витрины: какие оси идут в строки, столбцы и блоки; в списке первая ось — внешняя (docs/project/figma/presets.md, «Сборка плагином», «Витрина по layout»).",
       "type": "object",
       "properties": {
         "rows": { "$ref": "#/$defs/layoutAxes" },
@@ -42,7 +42,7 @@
       "additionalProperties": false
     },
     "swaps": {
-      "description": "Места с instance swap: id места → предпочтительные значения (раздел 11.2, правило 3).",
+      "description": "Места с instance swap: id места → предпочтительные значения (docs/project/figma/presets.md, «Описание пресета», «Места со swap»).",
       "type": "object",
       "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
       "additionalProperties": {
@@ -53,7 +53,7 @@
       }
     },
     "examples": {
-      "description": "Примеры для фрейма Presets документации корня: значения осей существующих вариантов (раздел 11.2, правило 7).",
+      "description": "Примеры для фрейма Presets документации корня: значения осей существующих вариантов (docs/project/figma/presets.md, «Описание пресета», «Примеры»).",
       "type": "array",
       "minItems": 1,
       "items": {
@@ -62,7 +62,7 @@
       }
     },
     "variants": {
-      "description": "Явный список вариантов (раздел 11.1, правило 1).",
+      "description": "Явный список вариантов (docs/project/figma/presets.md, «Правила пресета», «Описание — явный список вариантов пресета»).",
       "type": "array",
       "minItems": 1,
       "items": {
@@ -75,7 +75,7 @@
             "additionalProperties": { "type": "string" }
           },
           "model": {
-            "description": "Модель варианта: объект с одним ключом — именем компонента root (раздел 11.2, правило 1).",
+            "description": "Модель варианта: объект с одним ключом — именем компонента root (docs/project/figma/presets.md, «Описание пресета», «Модель варианта»).",
             "type": "object",
             "minProperties": 1,
             "maxProperties": 1
@@ -88,7 +88,7 @@
   "additionalProperties": false,
   "$defs": {
     "contractId": {
-      "description": "Идентификатор контракта: <слой>/<сущность>/<Имя> (schema-format.md, раздел 6).",
+      "description": "Идентификатор контракта: <слой>/<сущность>/<Имя> (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
       "type": "string",
       "pattern": "^[a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/[A-Z][A-Za-z0-9]*$"
     },

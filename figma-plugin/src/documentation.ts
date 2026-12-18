@@ -1,4 +1,4 @@
-// Страницы документации: описание системы, страницы foundation, core и компонентов, Release Checklist (figma-documentation.md, разделы 3, 5).
+// Страницы документации: описание системы, страницы foundation, core и компонентов, Release Checklist (docs/project/figma/documentation.md).
 import type { Bundle, ChangelogEntry, Contract, Element, Id, ManifestExample, ManifestSection, Source } from "./bundle";
 import { type Auto, AUTO_KEY, AutoChecks, type Check, type Checks, CHECKS_KEY, oldest, readJson, scope, stale } from "./checklist";
 import { isMain, mark, ref } from "./ids";
@@ -8,7 +8,7 @@ import { Report } from "./report";
 import { fill } from "./samples";
 
 const ELEMENTS = "figma/documentation/elements/";
-/** Превью величин foundation лежит в сущности: `foundation/spacing/preview` (bundle-format.md, раздел 3.7). */
+/** Превью величин foundation лежит в сущности: `foundation/spacing/preview` (docs/project/architecture/bundle.md, «Элементы оформления документации»). */
 const PREVIEW = "preview";
 const OVERVIEW = "docs/overview";
 const USAGE = "Рекомендации по использованию";
@@ -20,7 +20,7 @@ type Span = { text: { value: string; typography?: string; color?: string; decora
 type Model = Record<string, unknown>;
 type Release = Record<string, { status: string; version?: string }>;
 
-/** Итоговые статусы уровня: свои поверх родительских; версия — своя или ближайшего предка (schema-format.md, раздел 8.5). */
+/** Итоговые статусы уровня: свои поверх родительских; версия — своя или ближайшего предка (docs/project/contracts/release.md, «Наследование статусов»). */
 function inherit(parent: Release, own: unknown): Release {
   const result = { ...parent };
   for (const [key, value] of Object.entries((own ?? {}) as Record<string, unknown>)) {
@@ -41,7 +41,7 @@ function later(a: string | undefined, b: string | undefined): boolean {
   return false;
 }
 
-/** Фрагменты строки по подмножеству Markdown: код, жирный, ссылка (schema-format.md, раздел 11.2). */
+/** Фрагменты строки по подмножеству Markdown: код, жирный, ссылка (docs/project/contracts/files.md, «README сущности»). */
 function inline(text: string): Span[] {
   const spans: Span[] = [];
   const pattern = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\([^)]+\)/g;
@@ -90,7 +90,7 @@ export class DocumentationBuilder {
     const foundation = Object.entries(this.bundle.contracts)
       .filter(([id]) => id.startsWith("foundation/") && isMain(id) && this.bundle.values[id])
       .sort(([, a], [, b]) => a.name.localeCompare(b.name));
-    // Страницы core и компонентов — у сущностей с манифестом (documentation-manifest.md, раздел 2).
+    // Страницы core и компонентов — у сущностей с манифестом (docs/project/figma/manifest.md, «Структура»).
     const manifested = (layer: string) => Object.entries(this.bundle.contracts)
       .filter(([id]) => id.startsWith(layer) && this.bundle.manifests[id])
       .sort(([, a], [, b]) => a.name.localeCompare(b.name));
@@ -129,7 +129,7 @@ export class DocumentationBuilder {
     return page;
   }
 
-  /** Модель элемента оформления или превью с данными дырок (figma-documentation.md, раздел 5). */
+  /** Модель элемента оформления или превью с данными дырок (docs/project/figma/documentation.md, «Библиотека оформления»). */
   private element(id: Id, values: Record<string, unknown>): Model {
     const element = this.bundle.documentation[id] as Element | undefined;
     if (!element) throw new Error(`нет элемента ${id}`);
@@ -161,7 +161,7 @@ export class DocumentationBuilder {
     });
   }
 
-  /** Страница core или компонента по манифесту: Overview, Properties, примеры, Usage, Platform Support, History (figma-documentation.md, разделы 3.3, 3.4). */
+  /** Страница core или компонента по манифесту: Overview, Properties, примеры, Usage, Platform Support, History (docs/project/figma/documentation.md, «Страницы core», «Страницы компонентов»). */
   private manifest(id: Id): Model {
     const contract = this.bundle.contracts[id];
     return this.element(`${ELEMENTS}page`, {
@@ -203,7 +203,7 @@ export class DocumentationBuilder {
     return this.element(`${ELEMENTS}grid`, { items });
   }
 
-  /** Строка `Component` у компонента: поля базовой модели, у `appearance` — контексты (documentation-manifest.md, раздел 4.2). */
+  /** Строка `Component` у компонента: поля базовой модели, у `appearance` — контексты (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
   private base(contract: Contract): Model[] {
     const base = contract.extends ? this.bundle.contracts[contract.extends] : undefined;
     if (!base) return [];
@@ -243,7 +243,7 @@ export class DocumentationBuilder {
   }
 
   /** Выпуски по платформам: первой строкой — контракт, ниже — уровни, с которых начинается более поздняя версия,
-   *  по возрастанию версий (figma-documentation.md, раздел 3.3). */
+   *  по возрастанию версий (docs/project/figma/documentation.md, «Страницы core»). */
   private platformSupport(id: Id, contract: Contract, title: string): Model {
     const release = inherit({}, contract.releaseVersions);
     const levels = this.levels(id.slice(0, id.lastIndexOf("/") + 1), contract, "", release, new Set());
@@ -268,7 +268,7 @@ export class DocumentationBuilder {
   }
 
   /** Уровни контракта с путями в формате `target` журнала: свойства, варианты `oneOf` и значения по ссылкам внутри
-   *  каталога (schema-format.md, раздел 11.4, правило 2); статусы — итоговые, `parent` — итоговые статусы родителя. */
+   *  каталога (docs/project/contracts/release.md, «Журнал изменений»); статусы — итоговые, `parent` — итоговые статусы родителя. */
   private levels(directory: string, contract: Contract, prefix: string, release: Release, seen: Set<Contract>): { path: string; release: Release; parent: Release }[] {
     if (seen.has(contract)) return [];
     seen = new Set([...seen, contract]);
@@ -299,7 +299,7 @@ export class DocumentationBuilder {
     return result;
   }
 
-  /** История изменений: строки журнала `changelog.json` от новых к старым (figma-documentation.md, раздел 3). */
+  /** История изменений: строки журнала `changelog.json` от новых к старым (docs/project/figma/documentation.md, «Страницы foundation»). */
   private history(id: Id, title: string): Model {
     const rows = (this.bundle.changelogs[id]?.entries ?? []).map((entry) => this.element(`${ELEMENTS}historyRow`, {
       date: entry.issue ? `${entry.date} · #${entry.issue}` : entry.date,
@@ -317,7 +317,7 @@ export class DocumentationBuilder {
     return released.length ? released.join(" · ") : "не выпущено";
   }
 
-  /** Страница foundation по правилу: Overview, Values, Usage, History (figma-documentation.md, раздел 3). */
+  /** Страница foundation по правилу: Overview, Values, Usage, History (docs/project/figma/documentation.md, «Страницы foundation»). */
   private entity(id: Id): Model {
     const contract = this.bundle.contracts[id];
     const values = this.bundle.values[id];
@@ -357,7 +357,7 @@ export class DocumentationBuilder {
 
   /**
    * Фрейм Presets на странице корня композиции: для каждого пресета — имя, описание, таблица осей и сетка экземпляров
-   * примеров с подписями значений осей; у компонента без пресетов фрейма нет (раздел 3.4).
+   * примеров с подписями значений осей; у компонента без пресетов фрейма нет (docs/project/figma/documentation.md, «Страницы компонентов»).
    */
   private async presets(page: PageNode, id: Id) {
     const presets = Object.entries(this.bundle.presets).filter(([, preset]) => preset.root === id)
@@ -373,7 +373,7 @@ export class DocumentationBuilder {
         this.element(`${ELEMENTS}axisRow`, { axis: "вариантов", values: String(preset.variants.length) }),
       ] }),
       this.element(`${ELEMENTS}grid`, {
-        // Подпись — значения осей в порядке описания (figma-mapping.md, раздел 11.2, правило 7).
+        // Подпись — значения осей в порядке описания (docs/project/figma/presets.md, «Описание пресета», «Примеры»).
         items: (preset.examples ?? preset.variants.map((variant) => variant.axes)).map((axes) => this.element(`${ELEMENTS}example`, {
           preview: { preset: { ref: key, axes } }, caption: Object.keys(preset.axes).map((axis) => axes[axis]).join(" · "),
         })),
@@ -385,7 +385,7 @@ export class DocumentationBuilder {
     this.place(page);
   }
 
-  /** Generated Documentation пересобирается целиком (раздел 3). */
+  /** Generated Documentation пересобирается целиком (docs/project/figma/documentation.md, «Страница сущности»). */
   private async draw(page: PageNode, id: Id, model: Model) {
     await this.area(page, id, "generated", "Generated Documentation", model);
     this.place(page);
@@ -420,7 +420,7 @@ export class DocumentationBuilder {
   /**
    * Generated Documentation — в начале координат или слева от других узлов страницы (на `Icon` — от компонентов
    * символов), Release Checklist — слева от неё, Presets — под ней; прежние фреймы Custom Documentation не учитываются
-   * (раздел 3.2).
+   * (docs/project/figma/documentation.md, «Описание системы и порядок страниц»).
    */
   private place(page: PageNode) {
     const own = ["generated", "checklist", "presets", "custom"];
@@ -442,7 +442,7 @@ export class DocumentationBuilder {
     }
   }
 
-  /** Release Checklist сущности: автоматические пункты по проверкам, ручные отметки сохраняются (раздел 3.5). */
+  /** Release Checklist сущности: автоматические пункты по проверкам, ручные отметки сохраняются (docs/project/figma/documentation.md, «Release Checklist»). */
   private async checklist(page: PageNode, id: Id, warnings: number) {
     const auto: Auto = {};
     for (const [number, reason] of Object.entries(await this.checks.run(id, scope(id)!, warnings))) {
@@ -453,7 +453,7 @@ export class DocumentationBuilder {
     await this.drawChecklist(page, id, auto, frame ? readJson<Checks>(frame, CHECKS_KEY) : {}, this.bundle.source);
   }
 
-  /** Ручные отметки открытой страницы: меняются и перерисовываются без повторных проверок (раздел 3.5, правила 5, 8). */
+  /** Ручные отметки открытой страницы: меняются и перерисовываются без повторных проверок (docs/project/figma/documentation.md, «Release Checklist»). */
   async updateChecks(page: PageNode, change: (checks: Checks, current: Check) => Checks) {
     const frame = page.children.find((n) => ref(n, "role") === "checklist");
     if (!frame) throw new Error("на странице нет Release Checklist");
@@ -494,7 +494,7 @@ export class DocumentationBuilder {
     this.place(page);
   }
 
-  /** Порядок страниц: Overview, Foundation, Core, Components, затем библиотека (раздел 3.2). */
+  /** Порядок страниц: Overview, Foundation, Core, Components, затем библиотека (docs/project/figma/documentation.md, «Описание системы и порядок страниц»). */
   private order(overview: PageNode, foundation: PageNode[], core: PageNode[], components: PageNode[]) {
     const separator = (role: string, name: string) => {
       let page = figma.root.children.find((p) => ref(p, "role") === role);

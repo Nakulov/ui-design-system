@@ -59,7 +59,7 @@ function row(table: HTMLTableElement, label: string, value: string | number) {
   tr.insertCell().textContent = String(value);
 }
 
-/** «dev · 48bcb86 · 26.10.2026 11:40»: время коммита как записано, без перевода в пояс пользователя (bundle-format.md, раздел 3.11). */
+/** «dev · 48bcb86 · 26.10.2026 11:40»: время коммита как записано, без перевода в пояс пользователя (docs/project/architecture/bundle.md, «Источник»). */
 function sourceText(source: Source): string {
   const time = source.committedAt?.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/);
   const parts = [
@@ -111,7 +111,7 @@ function showReport(title: string, data: ReportData) {
   report.hidden = false;
 }
 
-/** Ручные пункты Release Checklist открытой страницы с переключателями (figma-documentation.md, раздел 3.5). */
+/** Ручные пункты Release Checklist открытой страницы с переключателями (docs/project/figma/documentation.md, «Release Checklist»). */
 function showChecklist(view: ChecklistView | null) {
   checklist.hidden = !view;
   checklistHint.hidden = !!view;

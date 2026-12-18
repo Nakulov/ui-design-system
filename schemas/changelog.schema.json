@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Журнал изменений",
-  "description": "Структура файла <Имя>.changelog.json: schema-format.md, раздел 11.4. Порядок дат, пути target и новые записи проверяет tools/validate.py.",
+  "description": "Структура файла <Имя>.changelog.json: docs/project/contracts/release.md, «Журнал изменений». Порядок дат, пути target и новые записи проверяет tools/validate.py.",
   "type": "object",
   "required": ["$ref", "entries"],
   "properties": {
     "$ref": {
-      "description": "Публичный контракт каталога (раздел 11.1, правило 2).",
+      "description": "Публичный контракт каталога (docs/project/contracts/files.md, «Структура каталогов»).",
       "type": "string",
       "pattern": "^[A-Z][A-Za-z0-9]*$"
     },

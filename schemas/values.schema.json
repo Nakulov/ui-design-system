@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Файл значений",
-  "description": "Структура файла <Имя>.values.json: schema-format.md, разделы 9.1–9.3. Соответствие ключей и величин контракту проверяет tools/validate.py.",
+  "description": "Структура файла <Имя>.values.json: docs/project/contracts/values.md. Соответствие ключей и величин контракту проверяет tools/validate.py.",
   "type": "object",
   "required": ["$ref", "valueType", "modes"],
   "properties": {
@@ -27,7 +27,7 @@
   "$defs": {
     "lowerCamelCaseName": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
     "ref": {
-      "description": "Имя контракта в своей сущности или теме либо идентификатор <слой>/<сущность>/<Имя> (раздел 6).",
+      "description": "Имя контракта в своей сущности или теме либо идентификатор <слой>/<сущность>/<Имя> (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
       "type": "string",
       "pattern": "^([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*$"
     },
@@ -45,7 +45,7 @@
       "additionalProperties": false
     },
     "value": {
-      "description": "Величина (раздел 4.5) или алиас (раздел 9.3).",
+      "description": "Величина (docs/project/contracts/format.md, «Запись значений») или алиас (docs/project/contracts/values.md, «Алиасы»).",
       "not": { "type": "null" },
       "if": { "type": "object", "required": ["$ref"] },
       "then": { "$ref": "#/$defs/alias" }

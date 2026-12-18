@@ -37,6 +37,11 @@
 Сочетания состояний выражаются вложением: нажатый выбранный чип оформлен `selected.pressed`, недоступный выбранный —
 `selected.disabled`.
 
+Кликабельность от контекста не зависит: её задаёт `events`, а контекст определяет, меняется ли вид корня по
+состояниям. `control` — у `Pressable`, `focusable` — у `TextField`; состояние `disabled` у обоих выбирает поле
+`enabled`. У компонента с `selectable` есть обязательное свойство `selected: boolean`. Остальные компоненты с
+действием — с `plain` и `events`, вид нажатия задаёт `Pressable` над ними.
+
 Поля `plain`:
 
 | Поле           | Тип                                      | Figma         | Compose              | SwiftUI         |
@@ -89,8 +94,8 @@ data class Stroke(val width: BorderWidth, val color: ColorRole)
 
 ## Рекомендации по использованию
 
-- Контекст компонента объявляет его контракт полем `appearanceContext` (`schema-format.md`, раздел 5.2); в Figma он
-  задаёт variant-свойства `state` и `selected` (`figma-mapping.md`, раздел 3.5).
+- Контекст компонента объявляет его контракт полем `appearanceContext` ([Компоненты и базовая модель](../../../docs/project/contracts/format.md#компоненты-и-базовая-модель)); в Figma он
+  задаёт variant-свойства `state` и `selected` (`docs/project/figma/mapping.md`, «Состояния оформления»).
 - Выбирайте вариант по контексту компонента: `control` для нажимаемых, `selectable` для выбираемых, `focusable` для
   полей ввода, `plain` для остальных.
 - Значения берите из ролей и шкал `foundation`: величины задаёт тема.

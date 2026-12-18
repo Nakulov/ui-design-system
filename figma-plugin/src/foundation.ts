@@ -1,5 +1,6 @@
 // Построение foundation в Figma: коллекции переменных, текстовые стили, стили эффектов, компоненты символов
-// (specifications/figma-mapping.md, разделы 3.1, 6.3, 7).
+// (docs/project/figma/mapping.md, «Foundation-сущности»; docs/project/figma/figma-json.md, «Файл foundation-сущности»;
+// docs/project/figma/update.md, «Правила»).
 import type { Bundle, Id, Values } from "./bundle";
 import { ICON, mark, prefix, ref, rgba } from "./ids";
 import { Report } from "./report";
@@ -21,7 +22,7 @@ export type CollectionSpec = { ref: Id; name: string; modes: string[]; variables
 
 const PRIMITIVE_KIND: Record<string, Kind> = { color: "COLOR", integer: "FLOAT", float: "FLOAT", string: "STRING", boolean: "BOOLEAN" };
 
-/** Начертание Figma по весу шрифта (раздел 3.1, правило 9). */
+/** Начертание Figma по весу шрифта (docs/project/figma/mapping.md, «Foundation-сущности»). */
 const FONT_STYLE: Record<number, string> = { 400: "Regular", 500: "Medium", 700: "Bold" };
 
 const TYPOGRAPHY: { param: string; field: VariableBindableTextField; kind: Kind; scope: VariableScope; publish: boolean }[] = [
@@ -53,7 +54,7 @@ function figmaValue(raw: Raw, kind: Kind, variables: Map<Id, Variable>): Variabl
   return kind === "COLOR" ? rgba(raw as string) : raw;
 }
 
-/** Величина варианта в режиме коллекции: режим с тем же именем, иначе первый (schema-format.md, раздел 9.3). */
+/** Величина варианта в режиме коллекции: режим с тем же именем, иначе первый (docs/project/contracts/values.md, «Алиасы»). */
 function modeValues(values: Values, variant: string, modes: string[]): Record<string, unknown> {
   return Object.fromEntries(modes.map((mode) => {
     const source = values.modes.find((m) => m.name === mode) ?? values.modes[0];
@@ -104,7 +105,8 @@ export class FoundationBuilder {
     return typeof values.valueType === "string" ? undefined : this.bundle.contracts[values.valueType.$ref]?.name;
   }
 
-  /** Коллекции: простые величины, параметры типографики и Elevation (раздел 3.1, правила 1–10). */
+  /** Коллекции: простые величины, параметры типографики и Elevation
+   * (docs/project/figma/mapping.md, «Foundation-сущности»). */
   collectionSpecs(): CollectionSpec[] {
     const specs: CollectionSpec[] = [];
     for (const [id, values] of this.entities()) {
@@ -165,7 +167,8 @@ export class FoundationBuilder {
     for (const variableSpec of spec.variables) this.syncVariable(collection, modeIds, variableSpec);
   }
 
-  /** Режимы по именам; первый режим — режим по умолчанию (раздел 3.1, правило 3). */
+  /** Режимы по именам; первый режим — режим по умолчанию
+   * (docs/project/figma/mapping.md, «Foundation-сущности»). */
   private syncModes(collection: VariableCollection, modes: string[]): Map<string, string> {
     const ids = new Map<string, string>();
     const existing = new Map(collection.modes.map((m) => [m.name, m.modeId]));
@@ -219,7 +222,8 @@ export class FoundationBuilder {
     return this.entities().find(([, values]) => this.valueTypeName(values) === typeName);
   }
 
-  /** Текстовые стили, привязанные к переменным параметров (раздел 3.1, правила 9, 14). */
+  /** Текстовые стили, привязанные к переменным параметров
+   * (docs/project/figma/mapping.md, «Foundation-сущности»). */
   private async syncTextStyles() {
     const entity = this.entity("TypographyStyle");
     if (!entity) return;
@@ -258,7 +262,8 @@ export class FoundationBuilder {
     }
   }
 
-  /** Стили эффектов Drop shadow, привязанные к переменным параметров (раздел 3.1, правило 10). */
+  /** Стили эффектов Drop shadow, привязанные к переменным параметров
+   * (docs/project/figma/mapping.md, «Foundation-сущности»). */
   private async syncEffectStyles() {
     const entity = this.entity("ElevationStyle");
     if (!entity) return;
@@ -291,7 +296,7 @@ export class FoundationBuilder {
     }
   }
 
-  /** Страница сущности и её область Component (figma-documentation.md, раздел 3). */
+  /** Страница сущности и её область Component (docs/project/figma/documentation.md, «Страница сущности»). */
   private async componentArea(id: Id, name: string): Promise<FrameNode> {
     await figma.loadAllPagesAsync();
     let page = figma.root.children.find((p) => ref(p) === id);
@@ -320,7 +325,8 @@ export class FoundationBuilder {
     return area;
   }
 
-  /** Компоненты символов icon/<имя> (раздел 3.1, правило 12). */
+  /** Компоненты символов icon/<имя>
+   * (docs/project/figma/mapping.md, «Foundation-сущности»). */
   private async syncIcons() {
     const icons = Object.entries(this.bundle.icons);
     if (icons.length === 0) return;
@@ -352,7 +358,8 @@ export class FoundationBuilder {
       drawing.remove();
       vector.name = "vector";
       vector.constraints = { horizontal: "SCALE", vertical: "SCALE" };
-      // Заливка — чёрная заглушка: цвет задаёт место использования (раздел 3.1, правило 12).
+      // Заливка — чёрная заглушка: цвет задаёт место использования
+      // (docs/project/figma/mapping.md, «Foundation-сущности»).
       vector.fills = [{ type: "SOLID", color: { r: 0, g: 0, b: 0 } }];
       vector.strokes = [];
       mark(component, icon.svg, "svg");
@@ -361,7 +368,7 @@ export class FoundationBuilder {
     }
   }
 
-  /** Удаление объектов, исчезнувших из контрактов, с отчётом об использованиях (раздел 7, правило 6). */
+  /** Удаление объектов, исчезнувших из контрактов, с отчётом об использованиях (docs/project/figma/update.md, «Правила»). */
   private async deleteStale(specs: CollectionSpec[]) {
     const wanted = new Set<Id>([
       ...specs.map((s) => s.ref),

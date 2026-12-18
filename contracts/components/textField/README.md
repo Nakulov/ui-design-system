@@ -134,6 +134,10 @@ data class TextFieldStates<T : Component>(
 `highlighted` — цвет выделенной части текста (выделение бывает только в фокусе), по умолчанию — `default`. Подсветка
 выделения, ручки и курсор — `cursorColor`; курсор виден только в фокусе.
 
+Подсказка поля видна, пока весь текущий текст пуст: составляемый текст клавиатуры (IME), пробелы и точки скрытого
+ввода — текст. Видна и в фокусе, выравнивание — как у поля. `secure` — системная маска, символ платформенный. Команд
+из кода приложения (`valueOf`, `setValue`, `focus(id)`) у поля нет.
+
 **Строки, края и кнопка очистки.**
 
 | `lines`              | Поведение                                                                           |
@@ -164,6 +168,8 @@ data class TextFieldStates<T : Component>(
 | `contentType` адреса: `street`, `streetDetails`, `city`, `region`, `country`                                    | `words`     | выключено   |
 | остальное                                                                                                       | `sentences` | включено    |
 
+Условия проверяются по порядку; явное значение `capitalization` или `autocorrect` действует вместо `auto`.
+
 1. Android: раскладка `Password` и `NumberPassword` — по `contentType` `password` и `newPassword` (с `type` `text` и
    `number`), а не по `secure`: после показа пароля глазком клавиатура не должна запоминать ввод.
 2. iOS: у `numberPad`, `decimalPad` и `phonePad` нет клавиши Return. Значение `contentType`, недоступное на версии
@@ -176,6 +182,8 @@ data class TextFieldStates<T : Component>(
 | Compose   | `BasicTextField(TextFieldState)`, `KeyboardOptions`, `ContentType` в семантике, `Modifier.onFocusChanged`, `ImeAction.Next` → `moveFocus`        |
 | SwiftUI   | обычное поле — обёртка над `UITextView` (цвет выделенного текста — TextKit 2, рост и прокрутка строк); скрытое — `UITextField` или `SecureField` |
 | Figma     | Component Set `filled` × `state`; модель с краями — фреймом                                                                                      |
+
+В SwiftUI представлений два: `TextField` не даёт доступа к цвету выделенного текста, а `UITextView` не умеет скрывать ввод.
 
 Сгенерированные образцы: [минимальная модель](samples/min.json) — только обязательные свойства,
 [полная модель](samples/max.json) — все свойства.
@@ -1524,6 +1532,13 @@ data class TextFieldStates<T : Component>(
 ## Ограничения и открытые вопросы
 
 - Форматированный ввод (`rich`), маски ввода и выделяемый текст без редактирования — отдельные задачи.
+- `disabled` у цветов и в `TextFieldStates` обязателен: выключенное поле с ярким текстом или нажимаемым глазком
+  выглядит и ведёт себя как активное. В `disabled` цвета фрагментов подсказки поля не действуют.
+- `TextFieldStates.disabled` — любой `Component` (глазок в `disabled` — `Image`), в отличие от `PressableStates`, где
+  все деревья одного `T`: у `Pressable` `enabled = false` сам отключает его действие, у краёв поля — нет. Узлы с
+  одинаковым `id` в деревьях края — один элемент, как у `Pressable`; узлы разных типов — замена.
+- Состояние компонента — то, что меняется от действий пользователя или выбирается полем поведения (`enabled`); то, что
+  меняет только вид (ошибка, успех), — новая модель от приложения.
 - Compose: цвет выделенного текста — окраска диапазона по `selection`; не проверено, решает реализация.
 - SwiftUI: учитывает ли `TextField` шрифт и цвета подсказки (`prompt`); запасной путь — свой `Text` поверх пустого
   поля.
@@ -1532,7 +1547,7 @@ data class TextFieldStates<T : Component>(
   подсказки поля; у `clearButton.button` нет `enabled` и `events`. События `change`, `submit`, `focus`, `unfocus` у
   других компонентов валидатор не отклоняет.
 - В библиотеке Figma `TextField` — Component Set `filled` × `state`, 6 variant из образцов `emailEmpty` и `email`
-  (`figma-mapping.md`, раздел 10.7). Свойства: text `value` и `placeholder`, boolean `hasPlaceholder` и
+  (`docs/project/figma/render.md`, «Поле ввода»). Свойства: text `value` и `placeholder`, boolean `hasPlaceholder` и
   `hasClearButton`; символ кнопки очистки — выставленный наружу экземпляр `Image`. Типографика, цвета, выравнивание
   текстовой области, строки, `secure` и отступ кнопки очистки — переопределения слоёв. `color.highlighted`,
   `clearButton.visibility`, `autofocus`, `keyboard` и `events` в Figma не отображаются; модель с краями рисуется

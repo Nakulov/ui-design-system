@@ -7,7 +7,7 @@
           <value>
             <SchemaInfo>
               <option name="name" value="Контракт" />
-              <option name="relativePathToSchema" value="specifications/contract.schema.json" />
+              <option name="relativePathToSchema" value="schemas/contract.schema.json" />
               <option name="patterns">
                 <list>
                   <Item>
@@ -535,7 +535,7 @@
           <value>
             <SchemaInfo>
               <option name="name" value="Файл значений" />
-              <option name="relativePathToSchema" value="specifications/values.schema.json" />
+              <option name="relativePathToSchema" value="schemas/values.schema.json" />
               <option name="patterns">
                 <list>
                   <Item>
@@ -552,7 +552,7 @@
           <value>
             <SchemaInfo>
               <option name="name" value="Журнал изменений" />
-              <option name="relativePathToSchema" value="specifications/changelog.schema.json" />
+              <option name="relativePathToSchema" value="schemas/changelog.schema.json" />
               <option name="patterns">
                 <list>
                   <Item>
@@ -569,12 +569,28 @@
           <value>
             <SchemaInfo>
               <option name="name" value="Описание пресета" />
-              <option name="relativePathToSchema" value="specifications/preset.schema.json" />
+              <option name="relativePathToSchema" value="schemas/preset.schema.json" />
               <option name="patterns">
                 <list>
                   <Item>
                     <option name="path" value="figma/presets" />
                     <option name="mappingKind" value="Directory" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
+        <entry key="Чеклист готовности">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="Чеклист готовности" />
+              <option name="relativePathToSchema" value="schemas/releaseChecklist.schema.json" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value="figma/releaseChecklist.json" />
+                    <option name="mappingKind" value="File" />
                   </Item>
                 </list>
               </option>

@@ -12,7 +12,7 @@ import { SamplesBuilder, SCREENS } from "./samples";
 /** Открытый набор. */
 let bundle: Bundle | undefined;
 
-/** Ключ clientStorage с адресом набора, изменённым пользователем (bundle-format.md, раздел 6). */
+/** Ключ clientStorage с адресом набора, изменённым пользователем (docs/project/architecture/bundle.md, «Доставка»). */
 const URL_KEY = "bundleUrl";
 
 figma.showUI(__html__, { width: 360, height: 560, themeColors: true });
@@ -25,7 +25,7 @@ function send(message: ToUi) {
   figma.ui.postMessage(message);
 }
 
-/** Ручные пункты Release Checklist открытой страницы (figma-documentation.md, раздел 3.5). */
+/** Ручные пункты Release Checklist открытой страницы (docs/project/figma/documentation.md, «Release Checklist»). */
 function sendChecklist() {
   send({ type: "checklist", checklist: view(bundle, figma.currentPage) });
 }

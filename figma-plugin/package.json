@@ -1,7 +1,7 @@
 {
   "name": "ui-design-system-figma-plugin",
   "private": true,
-  "description": "Плагин Figma: библиотека и документация дизайн-системы из набора данных (specifications/bundle-format.md)",
+  "description": "Плагин Figma: библиотека и документация дизайн-системы из набора данных (docs/project/architecture/bundle.md)",
   "scripts": {
     "build": "node build.mjs",
     "watch": "node build.mjs --watch",

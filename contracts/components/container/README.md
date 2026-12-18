@@ -75,14 +75,17 @@ lineDistribution: oneOf               — строки (колонки) при �
    `baseline`: дети в строке выравниваются по базовой линии, а строки прижаты к верху.
 6. Ограничения числа строк и детей в строке (`maxLines`, `maxItemsInEachRow` в Compose) не поддерживаются: в Figma
    их нет.
-7. В Figma контейнер — фрейм, а не Figma-компонент: он создаётся только при отрисовке модели (`figma-mapping.md`,
-   разделы 3.4 и 10.3).
+7. В Figma контейнер — фрейм, а не Figma-компонент: он создаётся только при отрисовке модели (`docs/project/figma/mapping.md`,
+   «Контейнер, Pressable и ScrollList», и `docs/project/figma/render.md`, «Контейнер»).
 8. `baseline` есть только у строки (`horizontal`, `horizontalWrap`): в Figma `BASELINE` только у горизонтального
    Auto Layout, у `Column` в Compose его нет. Используется первая базовая линия: другой в Figma нет, многострочный
    текст выравнивается по первой строке. Compose — `Modifier.alignByBaseline()`, SwiftUI — `.firstTextBaseline`, в
    `FlowLayout` — по `ViewDimensions[.firstTextBaseline]`.
 9. При `baseline` ребёнок без текста (иконка, плашка) выравнивается нижним краем, как в SwiftUI и Figma; в Compose —
    `Modifier.alignBy { it.measuredHeight }`. Вложенный контейнер выравнивается по базовой линии своего первого текста.
+10. Один контейнер с вариантами вместо отдельных `Row`, `Column`, `Overlay`: в Figma направление — свойство фрейма, и
+    сервер меняет направление, не меняя тип компонента.
+11. `children` необязательно: контейнер без детей — оформленный блок (плашка, разделитель).
 
 **Картинка на фоне.** Баннер или карточка с обложкой — контейнер с раскладкой `overlay`: первый ребёнок — `Image` с
 `fill` по обеим осям и `crop`, поверх — содержимое. Скругление и `clip` задаёт контейнер. Картинка закрывает фон
@@ -747,4 +750,4 @@ sealed interface ContainerHorizontalDistribution {
 
 - В SwiftUI готового переноса нет: генератор поставляет собственный `FlowLayout` на протоколе `Layout`.
 - Значений по умолчанию в формате пока нет, поэтому поля выравнивания и распределения обязательны.
-- Фрейм без `figma.json`: имя компонента добавляется вручную в `FRAMES` и регулярное выражение сокращённого чеклиста в `tools/validate.py`, в `FRAMES` файлов `figma-plugin/src/checklist.ts` и `figma-plugin/src/render.ts`, в `specifications/figma-mapping.md` (разделы 3, 3.2, 3.4, 8.2, 8.3, 8.5, 10.1, 11.1), `specifications/figma-documentation.md` (раздел 3.5) и `specifications/schema-format.md` (раздел 12).
+- Фрейм без `figma.json`: имя компонента добавляется вручную в `FRAMES` файлов `tools/validate.py`, `figma-plugin/src/checklist.ts` и `figma-plugin/src/render.ts` и в описания, где такие компоненты перечислены поимённо, — их находит `git grep -nE "Pressable.*ScrollList" -- "*.md"`.

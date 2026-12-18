@@ -1,5 +1,5 @@
-// Страницы Samples и Screens: отрисовка образцов компонентов для проверки ядра отрисовки (figma-mapping.md,
-// раздел 10) и демо-экранов для проверки импорта (bundle-format.md, раздел 3.9). Ядро и обновление на месте общие.
+// Страницы Samples и Screens: отрисовка образцов компонентов для проверки ядра отрисовки (docs/project/figma/render.md,
+// «Отрисовка модели») и демо-экранов для проверки импорта (docs/project/architecture/bundle.md, «Демо-экраны»). Ядро и обновление на месте общие.
 import type { Bundle, Element, Id } from "./bundle";
 import { COLOR, mark, ref } from "./ids";
 import { Renderer, Tokens } from "./render";
@@ -17,9 +17,9 @@ const CARD_WIDTH = 360;
 const DOCUMENTATION_CARD_WIDTH = 600;
 const CARD_PADDING = 16;
 const LABEL_FONT: FontName = { family: "Inter", style: "Regular" };
-/** Образцы, сгенерированные из контракта (schema-format.md, раздел 11.1): проверяют ветки ядра, а не вид. */
+/** Образцы, сгенерированные из контракта (docs/project/contracts/files.md, «Образцы»): проверяют ветки ядра, а не вид. */
 const GENERATED = ["min", "max"];
-/** Строка элементов оформления, превью и демонстраций документации (figma-documentation.md, раздел 5). */
+/** Строка элементов оформления, превью и демонстраций документации (docs/project/figma/documentation.md, «Библиотека оформления»). */
 const DOCUMENTATION = "figma/documentation/elements";
 /** Превью и демонстрации лежат в сущности и подписываются с ней: `Documentation#layout/widthSizing`,
  *  `Documentation#spacing/preview`; элементы оформления — по имени: `Documentation#heading`. */
@@ -88,7 +88,7 @@ export class SamplesBuilder {
     return this.report;
   }
 
-  /** Экраны по имени файла — одной строкой (bundle-format.md, раздел 3.9). */
+  /** Экраны по имени файла — одной строкой (bundle.md, «Демо-экраны»). */
   private screens(): Row[] {
     const cards = Object.entries(this.bundle.screens).map(([name, model]): [string, string, unknown] => [`screens/${name}`, name, model]);
     return cards.length ? [{ id: SCREENS_ROW, name: "Screens", cards }] : [];
@@ -166,7 +166,7 @@ export class SamplesBuilder {
       card.fills = [this.paint(tokens, "background")];
       card.strokes = [this.paint(tokens, "outline")];
       this.label(card, GENERATED.includes(key.split("#")[1]) ? `${label} · сгенерирован` : label, tokens);
-      // Слои обновляются на месте по месту в модели (раздел 10.1, правило 4).
+      // Слои обновляются на месте по месту в модели (docs/project/figma/render.md, «Общие правила»).
       const reuse = new Map<string, SceneNode>();
       for (const node of [...card.children]) {
         if (ref(node, "role") === "label") continue;

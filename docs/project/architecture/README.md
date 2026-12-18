@@ -11,13 +11,13 @@ contracts/ + themes/ + figma/ + screens/ + docs/overview.md
 
 | Каталог | Что в нём | От чего зависит |
 |---------|-----------|-----------------|
-| `specifications/` | форматы файлов и отображение в Figma, мета-схемы JSON | — |
-| `contracts/` | сущности по слоям `foundation/`, `core/`, `components/`: контракт, README, образцы | `specifications/` |
+| `schemas/` | JSON-схемы контрактов, значений, журналов и пресетов | — |
+| `contracts/` | сущности по слоям `foundation/`, `core/`, `components/`: контракт, README, образцы | `schemas/` |
 | `themes/` | величины foundation по темам, шрифты и символы | `contracts/foundation/` |
 | `figma/` | описания пресетов, элементы документации, пункты чеклиста | `contracts/` |
 | `screens/` | демо-экраны: деревья моделей | `contracts/` |
 | `assets/images/` | картинки для образцов | — |
-| `tools/` | проверка, генерация образцов и пресетов, сборка набора | `specifications/` и все данные выше |
+| `tools/` | проверка, генерация образцов и пресетов, сборка набора | `schemas/` и все данные выше |
 | `figma-plugin/` | плагин Figma — [figma-plugin.md](figma-plugin.md) | только набор `build/bundle.json` |
 | `docs/overview.md` | текст страницы Overview в Figma | — |
 | `docs/project/` | правила проекта | — |
@@ -26,7 +26,7 @@ contracts/ + themes/ + figma/ + screens/ + docs/overview.md
 
 | Скрипт | Что делает |
 |--------|------------|
-| `tools/validate.py` | проверяет репозиторий; с `--base <ref>` — ещё версии спецификаций и журналы изменений |
+| `tools/validate.py` | проверяет репозиторий; с `--base <ref>` — ещё журналы изменений |
 | `tools/sync.py` | обновляет `min.json` и `max.json`, образцы в README, `.idea/jsonSchemas.xml` |
 | `tools/presets.py` | записывает описания пресетов |
 | `tools/bundle.py` | проверяет репозиторий и собирает набор для плагина |
@@ -35,5 +35,5 @@ contracts/ + themes/ + figma/ + screens/ + docs/overview.md
 
 ## Правила
 
-- Плагин не читает файлы репозитория: всё, что ему нужно, попадает в набор. Новые данные — сначала `specifications/bundle-format.md` и `tools/bundle.py`, затем плагин.
+- Плагин не читает файлы репозитория: всё, что ему нужно, попадает в набор. Новые данные — сначала [bundle.md](bundle.md) и `tools/bundle.py`, затем плагин.
 - `build/` и `figma-plugin/dist/` в git не хранятся.

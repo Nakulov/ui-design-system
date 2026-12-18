@@ -1,4 +1,6 @@
-// Страница Components: Figma-компоненты библиотеки из тел образцов (figma-mapping.md, разделы 3.2, 3.5, 5, 6, 7).
+// Страница Components: Figma-компоненты библиотеки из тел образцов (docs/project/figma/mapping.md, «Компоненты»,
+// «Состояния оформления», «Variant в Component Set»; docs/project/figma/figma-json.md, «Образцы»;
+// docs/project/figma/update.md, «Правила»).
 import type { Bundle, Id } from "./bundle";
 import { mark, ref } from "./ids";
 import { PresetsBuilder } from "./presets";
@@ -8,15 +10,19 @@ import { Report } from "./report";
 const ROLE = "components";
 const GAP = 48;
 const VARIANT_GAP = 24;
-/** Значения variant `state` по контексту оформления образца (раздел 3.5). */
+/** Значения variant `state` по контексту оформления образца (docs/project/figma/mapping.md, «Состояния оформления»). */
 const STATES: Record<string, string[]> = {
   control: ["default", "pressed", "disabled"],
   focusable: ["default", "focused", "disabled"],
 };
-/** Свойства Figma на слоях тела по месту слоя (разделы 4.1, правила 11–13, и 10.5). */
+/**
+ * Свойства Figma на слоях тела по месту слоя (docs/project/figma/mapping.md, «Правила отображения»;
+ * docs/project/figma/render.md, «Текст с символами»).
+ */
 const TEXT_PROPERTY: Record<string, string> = { Text: "content", Badge: "text", TextField: "value" };
 
-/** Переопределение свойства в `figma.json`: вид и вложенные переопределения у `layer` (раздел 6.1). */
+/** Переопределение свойства в `figma.json`: вид и вложенные переопределения у `layer`
+ * (docs/project/figma/figma-json.md, «Переопределения свойств»). */
 type Override = { as: string; properties?: Record<string, Override> };
 type Project = { sample?: string; variants?: Record<string, Record<string, string>>; iconSample?: string; properties?: Record<string, Override> };
 type Model = Record<string, { id?: string; appearance: Record<string, unknown>; [field: string]: unknown }>;
@@ -24,10 +30,10 @@ type Model = Record<string, { id?: string; appearance: Record<string, unknown>; 
 export type Variant = { values: [string, string][]; sample: string; model: Model };
 /** Переименование значения variant-свойства из журнала изменений: свойство, прежнее и новое значение. */
 type Rename = [string, string, string];
-/** Figma-компонент: идентификатор (раздел 7.1), имя, контракт, variant и переименования от старых к новым. */
+/** Figma-компонент: идентификатор (docs/project/figma/update.md, «Идентификация объектов»), имя, контракт, variant и переименования от старых к новым. */
 export type Target = { id: Id; name: string; contract: string; variants: Variant[]; renames: Rename[] };
 
-/** Удаляет variant и перечисляет его экземпляры в текущем файле (раздел 7, правило 6). */
+/** Удаляет variant и перечисляет его экземпляры в текущем файле (docs/project/figma/update.md, «Правила»). */
 export async function removeVariant(node: ComponentNode, owner: string, report: Report) {
   // Экземпляры по страницам: имя экземпляра — имя компонента, а страницы документации названы по сущностям.
   const pages = new Map<string, number>();
@@ -87,7 +93,7 @@ export class ComponentsBuilder {
     return page;
   }
 
-  /** Figma-компоненты по `figma.json` компонентов; `iconSample` даёт `text/icon` (раздел 10.5). */
+  /** Figma-компоненты по `figma.json` компонентов; `iconSample` даёт `text/icon` (docs/project/figma/render.md, «Текст с символами»). */
   targets(): Target[] {
     const result: Target[] = [];
     for (const [id, data] of Object.entries(this.bundle.figma)) {
@@ -110,7 +116,7 @@ export class ComponentsBuilder {
     return result;
   }
 
-  /** Записи `renamed` журнала о значениях variant-свойств: `target` и `from` с общим свойством (раздел 7, правило 3). */
+  /** Записи `renamed` журнала о значениях variant-свойств: `target` и `from` с общим свойством (docs/project/figma/update.md, «Переименование значения variant»). */
   private renames(id: Id, project: Project): Rename[] {
     const result: Rename[] = [];
     for (const entry of [...(this.bundle.changelogs[id]?.entries ?? [])].reverse()) {
@@ -123,7 +129,8 @@ export class ComponentsBuilder {
     return result;
   }
 
-  /** Variant: образцы значений, умноженные на состояния оформления образца (раздел 3.5). */
+  /** Variant: образцы значений, умноженные на состояния оформления образца
+   * (docs/project/figma/mapping.md, «Состояния оформления»). */
   private variants(id: Id, name: string, samples: [[string, string][], string][]): Variant[] {
     const result: Variant[] = [];
     for (const [values, sample] of samples) {
@@ -156,7 +163,7 @@ export class ComponentsBuilder {
     if (!isSet) {
       let node = existing?.type === "COMPONENT" ? existing : undefined;
       if (existing?.type === "COMPONENT_SET") {
-        // Component Set → Component: variant с тем же образцом выносится из набора и сохраняет ключ (раздел 7, правило 10).
+        // Component Set → Component: variant с тем же образцом выносится из набора и сохраняет ключ (docs/project/figma/update.md, «Переход Component ↔ Component Set»).
         const variants = existing.children as ComponentNode[];
         node = variants.find((n) => ref(n, "sample") === target.variants[0].sample) ?? variants[0];
         page.appendChild(node);
@@ -178,7 +185,7 @@ export class ComponentsBuilder {
     const name = (values: [string, string][]) => values.map(([property, value]) => `${property}=${value}`).join(", ");
     const old = new Map((set?.children ?? []).map((n) => [n.name, n as ComponentNode]));
     if (existing?.type === "COMPONENT") {
-      // Component → Component Set: компонент становится variant с тем же образцом и сохраняет ключ (раздел 7, правило 10).
+      // Component → Component Set: компонент становится variant с тем же образцом и сохраняет ключ (docs/project/figma/update.md, «Переход Component ↔ Component Set»).
       const variant = target.variants.find((v) => v.sample === ref(existing, "sample")) ?? target.variants[0];
       old.set(name(variant.values), existing);
     }
@@ -219,7 +226,7 @@ export class ComponentsBuilder {
   /**
    * Корень образца с шириной `fill` в Figma-компоненте растягивать некуда: он получает фиксированную ширину —
    * наибольшую естественную среди variant, а слои с отложенным растяжением (метка `fill`) растягиваются внутри
-   * (раздел 10.7, правило 6). В макете экземпляру ставят Fill.
+   * (docs/project/figma/render.md, «Поле ввода»). В макете экземпляру ставят Fill.
    */
   private widen(nodes: ComponentNode[], target: Target) {
     const wide = nodes.filter((_, index) => {
@@ -236,7 +243,7 @@ export class ComponentsBuilder {
     }
   }
 
-  /** Переименовывает variant по записям `renamed` журнала, если variant с новым именем ещё нет (раздел 7, правило 3). */
+  /** Переименовывает variant по записям `renamed` журнала, если variant с новым именем ещё нет (docs/project/figma/update.md, «Переименование значения variant»). */
   private rename(old: Map<string, ComponentNode>, target: Target) {
     for (const [property, from, to] of target.renames) {
       for (const [name, node] of [...old]) {
@@ -249,22 +256,24 @@ export class ComponentsBuilder {
     }
   }
 
-  /** Тело образца в Figma-компонент; слои обновляются на месте (раздел 7, правило 8). */
+  /** Тело образца в Figma-компонент; слои обновляются на месте (docs/project/figma/update.md, «Места слоёв»). */
   private async draw(node: ComponentNode, variant: Variant, target: Target, tokens: Tokens) {
     const label = `${target.name}${variant.values.length ? ` (${variant.values.map(([, v]) => v).join(", ")})` : ""}`;
     const body = Object.values(variant.model)[0];
     const slot = body.id ?? "root";
-    // Состояние variant выбирает не только оформление корня, но и цвета и слои поля ввода (раздел 10.7).
+    // Состояние variant выбирает не только оформление корня, но и цвета и слои поля ввода (docs/project/figma/render.md, «Поле ввода»).
     const state = variant.values.find(([property]) => property === "state")?.[1];
     const drawn = await new Renderer(tokens, this.report, label, true).draw(variant.model, node.parent as BaseNode & ChildrenMixin, new Map([[slot, node]]), slot, state);
     if ((drawn as SceneNode | undefined) !== node) this.report.warn(`${label}: образец не отрисован в Figma-компонент`);
   }
 
-  /** Свойства Figma на слоях с местами `text`, `icon`, `leadingIcon`, `trailingIcon` (раздел 6.2, правило 4). */
+  /** Свойства Figma на слоях с местами `text`, `icon`, `leadingIcon`, `trailingIcon`
+   * (docs/project/figma/figma-json.md, «Образцы»). */
   private async properties(owner: ComponentNode | ComponentSetNode, nodes: ComponentNode[], target: Target) {
     const isIcon = target.name === "text/icon";
     // Значение свойства Figma одно на весь Component Set: его задаёт первый variant со слоем, variant с другим значением
-    // получает своё свойство `<имя> (<значения variant>)` (раздел 6.2, правило 4).
+    // получает своё свойство `<имя> (<значения variant>)`
+    // (docs/project/figma/figma-json.md, «Образцы»).
     const first = new Map<string, string | boolean>();
     for (const [index, node] of nodes.entries()) {
       const define = (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => {
@@ -298,9 +307,9 @@ export class ComponentsBuilder {
   }
 
   /**
-   * Свойства вложенных объектов `"as": "layer"` (раздел 4.1, правило 14): text-свойство с именем объекта у текстового
-   * слоя, `has<Объект>` — видимость необязательного объекта, выставленные наружу экземпляры у вложенного `layer` без
-   * `properties`.
+   * Свойства вложенных объектов `"as": "layer"` (docs/project/figma/mapping.md, «Правила отображения»):
+   * text-свойство с именем объекта у текстового слоя, `has<Объект>` — видимость необязательного объекта,
+   * выставленные наружу экземпляры у вложенного `layer` без `properties`.
    */
   private async layers(node: ComponentNode, target: Target, layer: (slot: string) => SceneNode | undefined,
     define: (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => string) {
