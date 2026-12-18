@@ -117,7 +117,7 @@ PR 4 — README сущностей без журнала:
   - [x] Приёмка
 - PR 2: страницы документации строятся без History
   - [x] Задача 2: Манифесты без секции history
-  - [ ] Задача 3: Плагин не рисует History
+  - [x] Задача 3: Плагин не рисует History
   - [ ] Приёмка
 - PR 3: репозиторий не хранит и не проверяет журнал изменений
   - [ ] Задача 4: Проверка без журнала и --base
@@ -267,7 +267,7 @@ PR 4 — README сущностей без журнала:
 
 Тест: не применим — тестов плагина нет; проверка — `typecheck`, `build`, `validate.py` (элементы документации).
 
-- [ ] 1. `figma-plugin/src/documentation.ts`:
+- [x] 1. `figma-plugin/src/documentation.ts`:
   - `:2` — убрать `ChangelogEntry, ` из импорта:
     ```ts
     import type { Bundle, Contract, Element, Id, ManifestExample, ManifestSection, Source } from "./bundle";
@@ -279,15 +279,15 @@ PR 4 — README сущностей без журнала:
   - `:301` — докстринг: `/** Страница foundation по правилу: Overview, Values, Usage (docs/project/figma/documentation.md, «Страницы foundation»). */`;
   - `:316` — удалить строку `this.history(id, "History"),`.
   Функция `inline` (`:44`) остаётся: её вызывают `:137`, `:138`, `:456`.
-- [ ] 2. Удалить `figma/documentation/elements/historyRow.json` (`git rm`).
-- [ ] 3. `docs/project/figma/documentation.md`:
+- [x] 2. Удалить `figma/documentation/elements/historyRow.json` (`git rm`).
+- [x] 3. `docs/project/figma/documentation.md`:
   - «Страницы foundation», пункт 4 (**History**, `:54`–`:59`) — удалить целиком;
   - «Страницы core» и «Страницы компонентов» — удалить строку `6. **History** — как у foundation ([Страницы foundation](#страницы-foundation)); в манифесте — последней секцией.` (`:106`, `:121`);
   - перечень секций (`:203`–`:204`): строка Platform Support → `| Platform Support | Выпуски по платформам из `releaseVersions`; на страницах компонентов и core, последней. |`; строку History удалить;
   - таблица элементов (`:260`): строку `historyRow` удалить.
-- [ ] 4. Запустить `git grep -n 'history\|History' -- figma-plugin/src docs/project/figma figma tools` — пусто.
-- [ ] 5. Запустить `npm --prefix figma-plugin run typecheck` — выход 0; `npm --prefix figma-plugin run build` — выход 0; `python3 tools/validate.py` — «Ошибок нет».
-- [ ] 6. Коммит — «Плагин не рисует History».
+- [x] 4. Запустить `git grep -n 'history\|History' -- figma-plugin/src docs/project/figma figma tools` — пусто.
+- [x] 5. Запустить `npm --prefix figma-plugin run typecheck` — выход 0; `npm --prefix figma-plugin run build` — выход 0; `python3 tools/validate.py` — «Ошибок нет».
+- [x] 6. Коммит — «Плагин не рисует History».
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
