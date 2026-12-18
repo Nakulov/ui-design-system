@@ -1547,7 +1547,7 @@ data class TextFieldStates<T : Component>(
   подсказки поля; у `clearButton.button` нет `enabled` и `events`. События `change`, `submit`, `focus`, `unfocus` у
   других компонентов валидатор не отклоняет.
 - В библиотеке Figma `TextField` — Component Set `filled` × `state`, 6 variant из образцов `emailEmpty` и `email`
-  (`figma-mapping.md`, раздел 10.7). Свойства: text `value` и `placeholder`, boolean `hasPlaceholder` и
+  (`docs/project/figma/render.md`, «Поле ввода»). Свойства: text `value` и `placeholder`, boolean `hasPlaceholder` и
   `hasClearButton`; символ кнопки очистки — выставленный наружу экземпляр `Image`. Типографика, цвета, выравнивание
   текстовой области, строки, `secure` и отступ кнопки очистки — переопределения слоёв. `color.highlighted`,
   `clearButton.visibility`, `autofocus`, `keyboard` и `events` в Figma не отображаются; модель с краями рисуется

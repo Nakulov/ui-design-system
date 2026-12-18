@@ -1,5 +1,5 @@
-// Страницы Samples и Screens: отрисовка образцов компонентов для проверки ядра отрисовки (figma-mapping.md,
-// раздел 10) и демо-экранов для проверки импорта (docs/project/architecture/bundle.md, «Демо-экраны»). Ядро и обновление на месте общие.
+// Страницы Samples и Screens: отрисовка образцов компонентов для проверки ядра отрисовки (docs/project/figma/render.md,
+// «Отрисовка модели») и демо-экранов для проверки импорта (docs/project/architecture/bundle.md, «Демо-экраны»). Ядро и обновление на месте общие.
 import type { Bundle, Element, Id } from "./bundle";
 import { COLOR, mark, ref } from "./ids";
 import { Renderer, Tokens } from "./render";
@@ -166,7 +166,7 @@ export class SamplesBuilder {
       card.fills = [this.paint(tokens, "background")];
       card.strokes = [this.paint(tokens, "outline")];
       this.label(card, GENERATED.includes(key.split("#")[1]) ? `${label} · сгенерирован` : label, tokens);
-      // Слои обновляются на месте по месту в модели (раздел 10.1, правило 4).
+      // Слои обновляются на месте по месту в модели (docs/project/figma/render.md, «Общие правила»).
       const reuse = new Map<string, SceneNode>();
       for (const node of [...card.children]) {
         if (ref(node, "role") === "label") continue;
