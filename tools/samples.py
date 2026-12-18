@@ -9,9 +9,9 @@
 import json
 import re
 
-from contracts import has_default
+from contracts import FILES_DOC, has_default
 
-README_DOC = "docs/project/contracts/files.md, «README сущности»"
+README_DOC = f"{FILES_DOC}, «README сущности»"
 
 # Величины-заглушки примитивных типов без подсказки sample; name — имя ближайшего свойства или варианта
 # (files.md, «Образцы»).

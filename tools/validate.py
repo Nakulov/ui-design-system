@@ -30,6 +30,7 @@ from contracts import (
     CONTRACTS,
     DEFINITIONS,
     DEMOS,
+    FILES_DOC,
     HOLE_KINDS,
     PRESETS,
     PRESSABLE,
@@ -193,7 +194,6 @@ def check_refs(path, data):  # noqa: ANN001, ANN201, D103
 
 
 # Организация файлов (docs/project/contracts/format.md, «Именование»; docs/project/contracts/files.md).
-FILES_DOC = "docs/project/contracts/files.md"
 
 
 def entities():  # noqa: ANN201

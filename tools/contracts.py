@@ -24,6 +24,7 @@ PRESETS = ROOT / "figma" / "presets"  # описания пресетов: figma
 SCREENS = (
     ROOT / "screens"
 )  # демо-экраны: screens/<имя>.json в формате образцов (docs/project/architecture/bundle.md, «Демо-экраны»)
+FILES_DOC = "docs/project/contracts/files.md"  # раскладка файлов сущности
 DEFINITIONS = "definitions"  # вспомогательные определения (docs/project/contracts/files.md, «Структура каталогов»)
 PREVIEW = "preview.json"  # превью величин foundation (docs/project/figma/documentation.md, «Библиотека оформления»)
 DEMOS = "demos"  # демонстрации core: demos/<имя>.json (docs/project/figma/documentation.md, «Библиотека оформления»)
