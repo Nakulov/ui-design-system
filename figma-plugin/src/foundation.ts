@@ -1,6 +1,6 @@
 // Построение foundation в Figma: коллекции переменных, текстовые стили, стили эффектов, компоненты символов
 // (docs/project/figma/mapping.md, «Foundation-сущности»; docs/project/figma/figma-json.md, «Файл foundation-сущности»;
-// specifications/figma-mapping.md, раздел 7).
+// docs/project/figma/update.md, «Правила»).
 import type { Bundle, Id, Values } from "./bundle";
 import { ICON, mark, prefix, ref, rgba } from "./ids";
 import { Report } from "./report";
@@ -368,7 +368,7 @@ export class FoundationBuilder {
     }
   }
 
-  /** Удаление объектов, исчезнувших из контрактов, с отчётом об использованиях (раздел 7, правило 6). */
+  /** Удаление объектов, исчезнувших из контрактов, с отчётом об использованиях (docs/project/figma/update.md, «Правила»). */
   private async deleteStale(specs: CollectionSpec[]) {
     const wanted = new Set<Id>([
       ...specs.map((s) => s.ref),

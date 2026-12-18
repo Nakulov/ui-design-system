@@ -4,7 +4,7 @@ import type { ReportData } from "./report";
 
 export type ToPlugin = { type: "load"; text: string; origin: Origin } | { type: "saveUrl"; url: string } | { type: "buildFoundation" } | { type: "renderSamples" } | { type: "renderScreens" } | { type: "buildComponents" } | { type: "buildDocumentation" } | { type: "toggleCheck"; number: number } | { type: "resetChecks" };
 
-/** Сборки плагина; у каждой своя метка в файле (figma-mapping.md, раздел 7, правило 11). */
+/** Сборки плагина; у каждой своя метка в файле (docs/project/figma/update.md, «Метка сборки»). */
 export type Build = "foundation" | "components" | "documentation" | "samples" | "screens";
 
 /** Метка сборки: из какого набора и когда она сделана. */

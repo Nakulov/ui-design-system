@@ -259,7 +259,7 @@ README сущностей:
   - [x] Задача 13: перенос разделов 1–6 и 9 `figma-mapping.md`
   - [x] Приёмка
 - PR 11: обновление библиотеки описано в `figma/update.md`
-  - [ ] Задача 14: перенос раздела 7 `figma-mapping.md`
+  - [x] Задача 14: перенос раздела 7 `figma-mapping.md`
   - [ ] Приёмка
 - PR 12: отрисовка модели описана в `figma/render.md`
   - [ ] Задача 15: перенос раздела 10 `figma-mapping.md`
@@ -947,12 +947,12 @@ README сущностей:
 
 Тест: не применим — текст и комментарии.
 
-- [ ] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
-- [ ] 2. Перенести раздел по карте и П1–П6: правила 3, 8, 10 и 11 получают свои заголовки
-- [ ] 3. Ссылки по П7. `components.ts:27`–`:30`, `:113`, `:159`, `:181`, `:239`, `:252`; `foundation.ts:364`; `ids.ts:1`, `:25`; `messages.ts:7`; `imports.ts:1`; `render.ts:175`, `:207`, `:445`, `:538`; `bundle.ts:127`; `contracts.py:164`
-- [ ] 4. `docs/project/figma/README.md`, таблица: `| — | [update.md](update.md) | что сохраняется при повторной сборке, идентификаторы объектов |`. `docs/project/README.md`, строка `figma-plugin/`: добавить `[figma/update.md](figma/update.md)`
-- [ ] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
-- [ ] 6. Коммит «Обновление библиотеки — в figma/update.md»
+- [x] 1. Набор «до»: `python3 tools/bundle.py --out build/before-288.json` — «Набор собран»
+- [x] 2. Перенести раздел по карте и П1–П6: правила 3, 8, 10 и 11 получают свои заголовки
+- [x] 3. Ссылки по П7. `components.ts:27`–`:30`, `:113`, `:159`, `:181`, `:239`, `:252`; `foundation.ts:364`; `ids.ts:1`, `:25`; `messages.ts:7`; `imports.ts:1`; `render.ts:175`, `:207`, `:445`, `:538`; `bundle.ts:127`; `contracts.py:164`
+- [x] 4. `docs/project/figma/README.md`, таблица: `| — | [update.md](update.md) | что сохраняется при повторной сборке, идентификаторы объектов |`. `docs/project/README.md`, строка `figma-plugin/`: добавить `[figma/update.md](figma/update.md)`
+- [x] 5. Запустить `python3 tools/validate.py`, `ruff format --check`, `ruff check`, `npm --prefix figma-plugin run typecheck` — зелёные
+- [x] 6. Коммит «Обновление библиотеки — в figma/update.md»
 
 ### Приёмка
 - [ ] Запустить `test $(git diff --name-only --diff-filter=d origin/long/288-specs-to-project-docs...HEAD -- . ':!plans' | wc -l) -le 20` — выход 0: файлов не больше 20

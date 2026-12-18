@@ -1,5 +1,5 @@
 // Идентификаторы объектов Figma и общие преобразования (docs/project/figma/mapping.md, «Foundation-сущности»;
-// specifications/figma-mapping.md, раздел 7.1).
+// docs/project/figma/update.md, «Идентификация объектов»).
 
 export const NAMESPACE = "uiContracts";
 
@@ -25,7 +25,7 @@ export function mark(node: WritablePluginData, value: string, key = "ref") {
 
 /**
  * Главный контракт сущности: `<слой>/<сущность>/<Имя>`, имя — имя каталога сущности с заглавной
- * (specifications/figma-mapping.md, раздел 7.1).
+ * (docs/project/figma/update.md, «Идентификация объектов»).
  */
 export function isMain(id: string): boolean {
   const [, entity, name] = id.split("/");

@@ -175,7 +175,7 @@ export class Tokens {
     return this.icons.get(`${ICON}#${name}`);
   }
 
-  /** Figma-компонент библиотеки по идентификатору (раздел 7.1); удалённый вручную не учитывается. */
+  /** Figma-компонент библиотеки по идентификатору (docs/project/figma/update.md, «Идентификация объектов»); удалённый вручную не учитывается. */
   library(id: Id): ComponentNode | ComponentSetNode | undefined {
     const node = this.components.get(id);
     return node && !node.removed ? node : undefined;
@@ -207,7 +207,7 @@ type Kept = Map<string, SceneNode>;
  *
  * Каждый слой помечен местом в модели (`sharedPluginData`, ключ `slot`): `id` модели или путь (`children[1]`, `text`,
  * `icon`). Повторная отрисовка обновляет слой с тем же местом и видом, а не пересоздаёт его: правки в экземплярах
- * Figma-компонентов привязаны к слоям (раздел 7, правило 8).
+ * Figma-компонентов привязаны к слоям (docs/project/figma/update.md, «Места слоёв»).
  */
 export class Renderer {
   private readonly layouts: (() => void)[] = [];
@@ -448,7 +448,7 @@ export class Renderer {
   /**
    * Instance swap- и boolean-свойства задаются экземпляру явно: значение слоя, совпавшее со значением компонента, иначе
    * не закрепляется и после правки образца следует за компонентом. Text-свойство не задаётся: оно сбрасывает стили
-   * диапазонов (раздел 7, правило 9).
+   * диапазонов (docs/project/figma/update.md, «Правила»).
    */
   private async fixProperties(node: InstanceNode) {
     const values: { [key: string]: string | boolean } = {};
@@ -544,7 +544,7 @@ export class Renderer {
     else frame.appendChild(node);
   }
 
-  /** Слой с местом `slot`: прежний того же вида или новый (раздел 7, правило 8). */
+  /** Слой с местом `slot`: прежний того же вида или новый (docs/project/figma/update.md, «Места слоёв»). */
   private take<T extends SceneNode>(kept: Kept, slot: string, type: T["type"], create: () => T): T {
     const old = kept.get(slot);
     kept.delete(slot);
