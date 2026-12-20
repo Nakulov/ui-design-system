@@ -108,7 +108,7 @@
 - PR 2: границы у полей компонентов
   - [x] Задача 5: Границы `ScrollList`
   - [x] Задача 6: Границы числа строк `Text` и `TextField`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: границы у величин foundation
   - [ ] Задача 7: Произвольные величины не меньше нуля
   - [ ] Задача 8: Границы стилей текста, тени и начертаний
@@ -776,15 +776,15 @@
 - [x] 8. Коммит — тест, код и контракты вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — `passed`, порог покрытия пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — `dist/code.js`
-- [ ] Что даёт этот PR — проверено: границы стоят у шести полей компонентов, у `TextFieldMultiLines.max` — `notLessThan`
-- [ ] Крайние случаи обработаны: у неверных строк `TextField` одна ошибка, а не две
+- [x] Запустить `pytest` — `passed`, порог покрытия пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — `dist/code.js`
+- [x] Что даёт этот PR — проверено: границы стоят у шести полей компонентов, у `TextFieldMultiLines.max` — `notLessThan`
+- [x] Крайние случаи обработаны: у неверных строк `TextField` одна ошибка, а не две
 
 ## PR 3: границы у величин foundation
 **Объём:** пять контрактов foundation, `themes/default/FontFaceValue.json`, три README, `docs/project/contracts/format.md`; ≈ 10 файлов
