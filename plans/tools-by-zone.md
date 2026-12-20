@@ -113,7 +113,7 @@ PR 3:
   - [x] Приёмка
 - PR 3: сборка набора вынесена в `bundling/` и покрыта тестами
   - [x] Задача 6: источник набора
-  - [ ] Задача 7: ссылки в никуда
+  - [x] Задача 7: ссылки в никуда
   - [ ] Задача 8: набор из `Repo`
   - [ ] Задача 9: `bundle.py` вызывает `bundling/`
   - [ ] Приёмка
@@ -533,7 +533,7 @@ PR 3:
 
 Сообщения и их порядок — как у `dangling` в `tools/bundle.py:199`; функция разделена, чтобы не нести `noqa` о сложности.
 
-- [ ] 1. Тест `tests/test_dangling.py`:
+- [x] 1. Тест `tests/test_dangling.py`:
   ```python
   import pytest
 
@@ -600,7 +600,7 @@ PR 3:
           f"{BADGE}: $ref «lost» не найден",
       ]
   ```
-- [ ] 2. Минимальный код `tools/bundling/dangling.py`:
+- [x] 2. Минимальный код `tools/bundling/dangling.py`:
   ```python
   """Ссылки набора на отсутствующие сущности (docs/project/architecture/bundle.md, «Сборка»)."""
 
@@ -662,9 +662,9 @@ PR 3:
               if all(variant not in m["values"] for m in values.get(target, {}).get("modes", [])):
                   yield f"{key}, режим «{mode['name']}», «{name}»: алиас «{item['alias']}» не найден"
   ```
-- [ ] 3. Запустить `pytest tests/test_dangling.py --no-cov` — `9 passed`
-- [ ] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_dangling.py --no-cov` — `9 passed`
+- [x] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 8: набор из `Repo`
 - Создать: `tools/bundling/collect.py` — разделы набора из прочитанного репозитория
