@@ -13,34 +13,27 @@ import sys
 
 try:
     import jsonschema  # noqa: F401 проверка, что зависимости установлены
+    import markdown_it  # noqa: F401 проверка, что зависимости установлены
 except ImportError as e:
     sys.exit(f"Нет пакета {e.name}: python3 -m pip install -r tools/requirements.txt")
 
-import idea
 from contracts import (
     COMPONENT,
     CONTRACTS,
-    DEFINITIONS,
     DEMOS,
     FRAMES,
     HOLE_KINDS,
     PREVIEW,
     ROOT,
     SCREENS,
-    SERVICE_DIRS,
-    SERVICE_FILES,
     THEMES,
     fill,
     has_default,
     is_element,
-    is_preset,
-    is_sample,
-    is_screen,
-    pascal,
-    ref_id,
 )
 from samples import dumps, generate, render, required_samples
 from validation.check_contracts import check_contracts, check_reference_cycles, check_refs
+from validation.check_layout import check_contract_folders, check_entities, check_ide_schemas, check_theme_names
 from validation.check_presets import check_preset_cycles, check_preset_files, check_presets
 from validation.check_releases import check_checklist, check_release_versions
 from validation.check_values import check_themes, check_values
@@ -48,6 +41,10 @@ from validation.load import load
 
 # Все проверки tools/validation/: проверку, забытую здесь, находит tests/test_validate.py.
 CHECKS = (
+    check_contract_folders,
+    check_entities,
+    check_theme_names,
+    check_ide_schemas,
     check_refs,
     check_reference_cycles,
     check_contracts,
@@ -90,29 +87,7 @@ FIGMA_VARIABLE_TYPE = {"color": "COLOR", "integer": "FLOAT", "float": "FLOAT", "
 FIGMA_FOUNDATION_FIELDS = {"$ref", "scopes", "publish"}
 FIGMA_COMPONENT_FIELDS = {"$ref", "sample", "variants", "iconSample", "properties"}
 
-README_SECTIONS = [
-    "Назначение",
-    "Состав",
-    "Варианты",
-    "Рекомендации по использованию",
-    "Ограничения и открытые вопросы",
-]
 LOWER_CAMEL = re.compile(r"[a-z][A-Za-z0-9]*")
-PASCAL = re.compile(r"[A-Z][A-Za-z0-9]*")
-# Ссылка: имя контракта в своей сущности или теме либо идентификатор
-# (docs/project/contracts/format.md, «Ссылки на другие контракты»).
-REF = re.compile(r"([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*")
-# Подмножество Markdown раздела «Рекомендации по использованию» (docs/project/contracts/files.md, «README сущности»):
-# запрещённые конструкции.
-USAGE_SECTION = "Рекомендации по использованию"
-USAGE_FORBIDDEN = [
-    (re.compile(r"^\s*\|"), "таблица"),
-    (re.compile(r"^\s*(```|~~~)"), "блок кода"),
-    (re.compile(r"^\s*#"), "подзаголовок"),
-    (re.compile(r"^\s*>"), "цитата"),
-    (re.compile(r"!\["), "картинка"),
-    (re.compile(r"</?[A-Za-z!]"), "HTML"),
-]
 DIFF_LINES = 40  # строк диффа на файл в сообщении об устаревшем файле
 
 errors = {}
@@ -122,133 +97,11 @@ def error(path, message):  # noqa: ANN001, ANN201, D103
     errors.setdefault(f"{path.relative_to(ROOT)}: {message}")
 
 
-def walk(node):  # noqa: ANN001, ANN201, D103
-    if isinstance(node, dict):
-        yield node
-        for value in node.values():
-            yield from walk(value)
-    elif isinstance(node, list):
-        for value in node:
-            yield from walk(value)
-
-
-def refs(path, data):  # noqa: ANN001, ANN201
-    """Идентификаторы всех ссылок файла: $ref, extends."""
-    for node in walk(data):
-        for key in ("$ref", "extends"):
-            ref = node.get(key)
-            if isinstance(ref, str) and REF.fullmatch(ref):
-                yield ref_id(path, ref)
-
-
-# Организация файлов (docs/project/contracts/format.md, «Именование»; docs/project/contracts/files.md).
-
-
-def entities():  # noqa: ANN201
-    """Каталоги сущностей: contracts/<слой>/<сущность>."""
-    for layer in sorted(p for p in CONTRACTS.iterdir() if p.is_dir()):
-        yield from sorted(p for p in layer.iterdir() if p.is_dir())
-
-
 def visible(path):  # noqa: ANN001, ANN201, D103
     return not path.name.startswith(".")
 
 
-def check_layout():  # noqa: ANN201, C901, PLR0912
-    """Раскладка contracts/ (docs/project/contracts/files.md, «Структура каталогов»)."""
-    where = "(docs/project/contracts/files.md, «Структура каталогов»)"
-    for path in sorted(filter(visible, CONTRACTS.iterdir())):
-        if not path.is_dir():
-            error(path, f"в contracts/ только каталоги слоёв {where}")
-        elif path.name == "themes":
-            error(
-                path,
-                f"слой themes не допускается: идентификаторы совпали бы с внутренними контрактами тем {where}",
-            )
-        else:
-            for item in sorted(p for p in filter(visible, path.iterdir()) if not p.is_dir()):
-                error(item, f"в каталоге слоя только каталоги сущностей {where}")
-    for entity in entities():
-        main = f"{pascal(entity.name)}.json"
-        allowed = ", ".join([main, *sorted(SERVICE_FILES), *(f"{d}/" for d in sorted(SERVICE_DIRS))])
-        for item in sorted(filter(visible, entity.iterdir())):
-            if item.name not in (SERVICE_DIRS if item.is_dir() else SERVICE_FILES | {main}):
-                error(item, f"посторонний файл сущности, допустимы: {allowed} {where}")
-        definitions = entity / DEFINITIONS
-        for item in sorted(filter(visible, definitions.iterdir())) if definitions.is_dir() else []:
-            if item.is_dir() or item.suffix != ".json" or not PASCAL.fullmatch(item.stem):
-                error(item, f"в {DEFINITIONS}/ только файлы <Имя>.json, без вложенных каталогов {where}")
-            elif item.name == main:
-                error(item, f"имя совпадает с главным контрактом {main} {where}")
-        for folder in ("samples", DEMOS):
-            for item in sorted(filter(visible, (entity / folder).iterdir())) if (entity / folder).is_dir() else []:
-                if item.is_dir() or item.suffix != ".json":
-                    error(item, f"в {folder}/ только файлы <имя>.json {where}")
-
-
-def check_files(registry, referenced):  # noqa: ANN001, ANN201, C901, D103
-    check_layout()
-    for contract in registry:
-        if contract.name != contract.path.stem:
-            error(contract.path, f"name «{contract.name}» не совпадает с именем файла")
-        if contract.kind == "helper" and contract.id not in referenced:
-            error(contract.path, "вспомогательное определение, на которое никто не ссылается")
-    for entity in entities():
-        if not LOWER_CAMEL.fullmatch(entity.name):
-            error(entity, "имя каталога сущности не в lowerCamelCase")
-        if not (entity / f"{pascal(entity.name)}.json").is_file():
-            error(
-                entity,
-                f"нет главного контракта {pascal(entity.name)}.json "
-                "(docs/project/contracts/files.md, «Структура каталогов»)",
-            )
-        readme = entity / "README.md"
-        if not readme.is_file():
-            error(entity, "нет README.md (docs/project/contracts/files.md, «README сущности»)")
-            continue
-        sections = re.findall(r"^## (.+?)\s*$", readme.read_text(), re.MULTILINE)
-        if sections != README_SECTIONS:
-            error(
-                readme,
-                f"разделы {sections}, ожидаются {README_SECTIONS} (docs/project/contracts/files.md, «README сущности»)",
-            )
-        check_usage(readme)
-    for theme in sorted(p for p in THEMES.iterdir() if p.is_dir()):
-        if not LOWER_CAMEL.fullmatch(theme.name):
-            error(theme, "имя темы не в lowerCamelCase (docs/project/contracts/values.md, «Темы»)")
-
-
 # Образцы (docs/project/contracts/files.md, «Образцы», «README сущности»).
-
-
-def check_usage(readme):  # noqa: ANN001, ANN201
-    """Раздел «Рекомендации по использованию» — подмножество Markdown для документации Figma.
-
-    Правила — docs/project/contracts/files.md, «README сущности».
-    """
-    match = re.search(rf"^## {USAGE_SECTION}\s*$(.*?)(?=^## |\Z)", readme.read_text(), re.MULTILINE | re.DOTALL)
-    if match:
-        check_subset(
-            readme, match.group(1), readme.read_text()[: match.start(1)].count("\n") + 1, f"разделе «{USAGE_SECTION}»"
-        )
-
-
-def check_subset(path, section, first, where):  # noqa: ANN001, ANN201
-    """Строки раздела — только абзацы, списки, код в строке, жирный и ссылки.
-
-    Правила — docs/project/contracts/files.md, «README сущности».
-    """
-    for offset, line in enumerate(section.split("\n")):
-        # Код в строке выводится как есть: разметка внутри него не считается.
-        text = re.sub(r"`[^`]*`", "", line) if not re.match(r"^\s*(```|~~~)", line) else line
-        for pattern, name in USAGE_FORBIDDEN:
-            if pattern.search(text):
-                error(
-                    path,
-                    f"строка {first + offset}: {name} в {where} — только абзацы, списки, код в строке, жирный "
-                    f"и ссылки (docs/project/contracts/files.md, «README сущности»)",
-                )
-                break
 
 
 def mismatch(path, actual, expected, message):  # noqa: ANN001, ANN201
@@ -361,14 +214,6 @@ def check_screens(registry):  # noqa: ANN001, ANN201
             )
         for problem in registry.model_errors(value, registry.by_id[COMPONENT], "модель"):
             error(path, problem)
-
-
-def check_idea(registry):  # noqa: ANN001, ANN201
-    """Сопоставление схем в IDE перечисляет все контракты."""
-    expected = idea.json_schemas(registry)
-    actual = idea.PATH.read_text() if idea.PATH.is_file() else ""
-    if actual != expected:
-        mismatch(idea.PATH, actual, expected, "сопоставление схем в IDE устарело: python3 tools/sync.py")
 
 
 def check_figma_unrepresentable(registry, contract):  # noqa: ANN001, ANN201, D103
@@ -911,13 +756,6 @@ def main():  # noqa: ANN201, D103
     figma = {path: data for path, data in services.items() if path.name == "figma.json"}
     elements = {path: data for path, data in found.items() if is_element(path)}
     manifests = {path: data for path, data in services.items() if path.name == "docs.json"}
-    linked = {
-        path: data
-        for path, data in found.items()
-        if not path.name.endswith(".schema.json")
-        and not any(match(path) for match in (is_sample, is_screen, is_element, is_preset))
-    }
-    check_files(registry, {ref for path, data in linked.items() for ref in refs(path, data)})
     for contract in registry:
         check_figma_unrepresentable(registry, contract)
     check_figma_foundation(registry, values, figma)
@@ -927,7 +765,6 @@ def main():  # noqa: ANN201, D103
     check_manifests(registry, manifests, elements)
     check_samples(registry)
     check_screens(registry)
-    check_idea(registry)
 
     for line in errors:
         print(line)

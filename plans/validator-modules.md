@@ -154,7 +154,7 @@
   - [x] Задача 7: Значения — функции от `Repo`
   - [x] Приёмка
 - PR 4: раскладку и README проверяет отдельный модуль с тестами
-  - [ ] Задача 8: Раскладка и README — функции от `Repo`
+  - [x] Задача 8: Раскладка и README — функции от `Repo`
   - [ ] Приёмка
 - PR 5: образцы и экраны проверяет отдельный модуль с тестами
   - [ ] Задача 9: Образцы и экраны — функции от `Repo`
@@ -3110,7 +3110,7 @@ README разбирает `markdown-it-py`, а не регулярные выр�
 - Изменить: `tools/requirements.txt` — зависимости
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_layout.py`:
 
@@ -3268,7 +3268,7 @@ def test_ide_schemas() -> None:
     )
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_layout.py`:
 
@@ -3574,9 +3574,9 @@ def _usage_problems(path: Path, tokens: list[Token]) -> Iterator[Problem]:
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_layout.py --no-cov` — `26 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки раскладки и README вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_layout.py --no-cov` — `26 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки раскладки и README вынесены в модуль» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
