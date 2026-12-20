@@ -4,9 +4,9 @@ import json
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 
-from contracts import COMPONENT, CONTAINER, FRAMES, PRESETS, PRESSABLE, ROOT, Contract, Registry
 from generation import presets as preset_generator
 from generation.samples import dumps, generate
+from registry.contracts import COMPONENT, CONTAINER, FRAMES, PRESETS, PRESSABLE, ROOT, Contract, Registry
 from validation.problem import Problem
 from validation.repeats import cycles, duplicates
 from validation.repo import Json, Repo

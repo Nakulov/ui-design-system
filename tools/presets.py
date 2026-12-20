@@ -7,8 +7,8 @@
 
 import sys
 
-from contracts import PRESETS
 from generation.presets import generate
+from registry.contracts import PRESETS
 
 
 def main() -> int:

@@ -746,4 +746,4 @@ data class PressableStates<T : Component>(
   со своим `id` сохраняют своё содержимое.
 - Смешение типов деревьев компилятор ловит не всегда (Kotlin выводит `T = Component`), поэтому основная гарантия —
   валидатор деревьев: для JSON с сервера и в отладочной сборке для моделей из кода.
-- Фрейм без `figma.json`: имя компонента добавляется вручную в `FRAMES` файлов `tools/validate.py`, `figma-plugin/src/checklist.ts` и `figma-plugin/src/render.ts` и в описания, где такие компоненты перечислены поимённо, — их находит `git grep -nE "Pressable.*ScrollList" -- "*.md"`.
+- Фрейм без `figma.json`: имя компонента добавляется вручную в `FRAMES` файлов `tools/registry/contracts.py`, `figma-plugin/src/checklist.ts` и `figma-plugin/src/render.ts` и в описания, где такие компоненты перечислены поимённо, — их находит `git grep -nE "Pressable.*ScrollList" -- "*.md"`.

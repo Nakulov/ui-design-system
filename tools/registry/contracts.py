@@ -11,7 +11,7 @@ from collections.abc import Collection
 from dataclasses import dataclass
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 CONTRACTS = ROOT / "contracts"
 THEMES = ROOT / "themes"
 DEFAULT_THEME = (THEMES / "default").relative_to(ROOT)  # тема по умолчанию от корня репозитория

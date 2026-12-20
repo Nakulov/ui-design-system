@@ -8,8 +8,8 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
-from contracts import DEFINITIONS, DEMOS, LOWER_CAMEL, ROOT, SERVICE_DIRS, SERVICE_FILES, pascal
 from generation import idea
+from registry.contracts import DEFINITIONS, DEMOS, LOWER_CAMEL, ROOT, SERVICE_DIRS, SERVICE_FILES, pascal
 from validation.problem import Problem
 from validation.repo import Repo
 from validation.stale import stale

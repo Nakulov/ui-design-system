@@ -108,9 +108,9 @@ PR 3:
   - [x] Задача 3: документация `generation/`
   - [x] Приёмка
 - PR 2: чтение контрактов отделено от команд
-  - [ ] Задача 4: `contracts.py` — в `registry/`
-  - [ ] Задача 5: правило раскладки и место `FRAMES` в документации
-  - [ ] Приёмка
+  - [x] Задача 4: `contracts.py` — в `registry/`
+  - [x] Задача 5: правило раскладки и место `FRAMES` в документации
+  - [x] Приёмка
 - PR 3: сборка набора вынесена в `bundling/` и покрыта тестами
   - [ ] Задача 6: источник набора
   - [ ] Задача 7: ссылки в никуда
@@ -310,8 +310,8 @@ PR 3:
 
 Новых тестов нет: поведение прежнее. Неверный `ROOT` ловят `validate.py` и сравнение наборов.
 
-- [ ] 1. Собрать исходный набор: `python3 tools/bundle.py --out build/before.json` — `Набор собран: build/before.json (…)`
-- [ ] 2. Поправить импорт в тестах. В `test_check_contracts.py`, `test_check_documentation.py`, `test_check_figma.py`, `test_check_releases.py`, `test_check_samples.py`, `test_check_values.py` строка `from contracts import ROOT, Contract, Registry` →
+- [x] 1. Собрать исходный набор: `python3 tools/bundle.py --out build/before.json` — `Набор собран: build/before.json (…)`
+- [x] 2. Поправить импорт в тестах. В `test_check_contracts.py`, `test_check_documentation.py`, `test_check_figma.py`, `test_check_releases.py`, `test_check_samples.py`, `test_check_values.py` строка `from contracts import ROOT, Contract, Registry` →
   ```python
   from registry.contracts import ROOT, Contract, Registry
   ```
@@ -326,11 +326,11 @@ PR 3:
   from generation.samples import dumps
   from registry.contracts import ROOT, Contract, Registry
   ```
-- [ ] 3. Создать папку `mkdir -p tools/registry`, затем `git mv tools/contracts.py tools/registry/contracts.py`; в нём:
+- [x] 3. Создать папку `mkdir -p tools/registry`, затем `git mv tools/contracts.py tools/registry/contracts.py`; в нём:
   ```python
   ROOT = Path(__file__).resolve().parents[2]
   ```
-- [ ] 4. Заменить `from contracts import` на `from registry.contracts import`, имена после `import` — прежние. Место строки не меняется в файлах:
+- [x] 4. Заменить `from contracts import` на `from registry.contracts import`, имена после `import` — прежние. Место строки не меняется в файлах:
   - `tools/bundle.py:17`, `tools/validate.py:18`, `tools/validate_model.py:14`
   - `tools/generation/idea.py:9`, `tools/generation/samples.py:13`
   - `tools/validation/check_contracts.py:7`, `check_figma.py:7`, `check_releases.py:7`, `check_values.py:8`, `repo.py:6`
@@ -380,13 +380,13 @@ PR 3:
   from generation.samples import dumps
   from registry.contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_element, is_preset, is_skipped
   ```
-- [ ] 5. Запустить `pytest` — `187 passed`, порог пройден
-- [ ] 6. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; ошибка `I001` — порядок импортов не как в шаге 4
-- [ ] 7. Собрать набор `python3 tools/bundle.py --out build/after.json`, затем сравнить без `source` — код выхода 0:
+- [x] 5. Запустить `pytest` — `187 passed`, порог пройден
+- [x] 6. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; ошибка `I001` — порядок импортов не как в шаге 4
+- [x] 7. Собрать набор `python3 tools/bundle.py --out build/after.json`, затем сравнить без `source` — код выхода 0:
   ```sh
   python3 -c "import json, sys; a, b = (json.load(open(p, encoding='utf-8')) for p in sys.argv[1:]); a.pop('source'); b.pop('source'); sys.exit(json.dumps(a) != json.dumps(b))" build/before.json build/after.json
   ```
-- [ ] 8. Коммит
+- [x] 8. Коммит
 
 ### Задача 5: правило раскладки и место `FRAMES` в документации
 - Изменить: `contracts/components/container/README.md:752`, `contracts/components/pressable/README.md:749`, `contracts/components/scrollList/README.md:5720`
@@ -394,29 +394,29 @@ PR 3:
 
 Тест и проверки языка не применимы: только Markdown. Тексты README попадают в набор, поэтому эта задача — после сравнения наборов.
 
-- [ ] 1. В трёх README, в пункте «Фрейм без `figma.json`», «в `FRAMES` файлов `tools/validate.py`» → «в `FRAMES` файлов `tools/registry/contracts.py`»; остальной текст пункта прежний
-- [ ] 2. В таблице «Скрипты» `docs/project/architecture/README.md` строку `tools/contracts.py` заменить:
+- [x] 1. В трёх README, в пункте «Фрейм без `figma.json`», «в `FRAMES` файлов `tools/validate.py`» → «в `FRAMES` файлов `tools/registry/contracts.py`»; остальной текст пункта прежний
+- [x] 2. В таблице «Скрипты» `docs/project/architecture/README.md` строку `tools/contracts.py` заменить:
   ```markdown
   | `tools/registry/` | чтение контрактов: разрешение ссылок, варианты, запись значений; сам код не запускается |
   ```
-- [ ] 3. В «Правила» того же файла добавить последним пунктом:
+- [x] 3. В «Правила» того же файла добавить последним пунктом:
   ```markdown
   - В корне `tools/` — только команды: файл в корне запускается, файл в папке только импортируется. Из корня импортируют только тесты. Папка — одна зона ответственности, без `__init__.py`. Зависимости — только вниз: команды → `validation/` → `generation/` → `registry/`.
   ```
-- [ ] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит
+- [x] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `187 passed`, порог пройден
-- [ ] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/validate_model.py contracts/components/badge/samples/min.json` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
-- [ ] Что даёт этот PR — проверено: в корне `tools/` только команды и `requirements.txt`
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `187 passed`, порог пройден
+- [x] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
+- [x] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
+- [x] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/validate_model.py contracts/components/badge/samples/min.json` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
+- [x] Что даёт этот PR — проверено: в корне `tools/` только команды и `requirements.txt`
 
 ## PR 3: сборка набора вынесена в `bundling/` и покрыта тестами
 **Объём:** `tools/bundling/`, `tools/bundle.py`, тесты, порог покрытия, документация — ≈ 10 файлов

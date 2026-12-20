@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from contracts import ROOT, Contract, Registry
 from generation import presets
 from generation.samples import dumps
+from registry.contracts import ROOT, Contract, Registry
 from validation.check_presets import check_preset_cycles, check_preset_files, check_presets
 from validation.repo import Repo
 

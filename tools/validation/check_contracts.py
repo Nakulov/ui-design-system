@@ -4,7 +4,7 @@ import re
 from collections.abc import Iterator
 from pathlib import Path
 
-from contracts import (
+from registry.contracts import (
     APPEARANCE,
     ROOT,
     Contract,

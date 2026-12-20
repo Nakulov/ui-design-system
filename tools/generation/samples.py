@@ -10,7 +10,7 @@ import re
 from collections.abc import Mapping
 from pathlib import PurePosixPath
 
-from contracts import has_default
+from registry.contracts import has_default
 
 # Величины-заглушки примитивных типов без подсказки sample; name — имя ближайшего свойства или варианта
 # (docs/project/contracts/files.md, «Образцы»).
