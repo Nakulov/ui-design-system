@@ -110,7 +110,7 @@ PR 3:
 - PR 2: чтение контрактов отделено от команд
   - [x] Задача 4: `contracts.py` — в `registry/`
   - [x] Задача 5: правило раскладки и место `FRAMES` в документации
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: сборка набора вынесена в `bundling/` и покрыта тестами
   - [ ] Задача 6: источник набора
   - [ ] Задача 7: ссылки в никуда
@@ -407,16 +407,16 @@ PR 3:
 - [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `187 passed`, порог пройден
-- [ ] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/validate_model.py contracts/components/badge/samples/min.json` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
-- [ ] Что даёт этот PR — проверено: в корне `tools/` только команды и `requirements.txt`
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `187 passed`, порог пройден
+- [x] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
+- [x] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
+- [x] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/validate_model.py contracts/components/badge/samples/min.json` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
+- [x] Что даёт этот PR — проверено: в корне `tools/` только команды и `requirements.txt`
 
 ## PR 3: сборка набора вынесена в `bundling/` и покрыта тестами
 **Объём:** `tools/bundling/`, `tools/bundle.py`, тесты, порог покрытия, документация — ≈ 10 файлов
