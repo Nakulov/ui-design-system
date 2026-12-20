@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-import idea
 from contracts import ROOT, Contract, Registry
+from generation import idea
 from validation.check_layout import (
     README_SECTIONS,
     check_contract_folders,

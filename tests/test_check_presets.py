@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-import presets
 from contracts import ROOT, Contract, Registry
-from samples import dumps
+from generation import presets
+from generation.samples import dumps
 from validation.check_presets import check_preset_cycles, check_preset_files, check_presets
 from validation.repo import Repo
 
@@ -230,5 +230,7 @@ def test_generated_presets(monkeypatch: pytest.MonkeyPatch) -> None:
     problems = list(check_preset_files(Repo(files=files, json={CARD: {"name": "Card"}, OTHER: {"name": "Old"}})))
 
     assert [problem.path for problem in problems] == [OTHER, Path("figma/presets/New.json")]
-    assert problems[0].message.startswith("описание не совпадает с выводом tools/presets.py: правь генератор")
+    assert problems[0].message.startswith(
+        "описание не совпадает с генератором: правь tools/generation/presets.py и запусти python3 tools/presets.py "
+    )
     assert problems[1].message == "нет описания с генератором: запусти python3 tools/presets.py"

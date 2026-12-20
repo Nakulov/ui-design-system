@@ -103,10 +103,10 @@ PR 3:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: генерация производных файлов отделена от команд
-  - [ ] Задача 1: `samples.py` и `idea.py` — в `generation/`
-  - [ ] Задача 2: генератор пресетов отделён от команды
-  - [ ] Задача 3: документация `generation/`
-  - [ ] Приёмка
+  - [x] Задача 1: `samples.py` и `idea.py` — в `generation/`
+  - [x] Задача 2: генератор пресетов отделён от команды
+  - [x] Задача 3: документация `generation/`
+  - [x] Приёмка
 - PR 2: чтение контрактов отделено от команд
   - [ ] Задача 4: `contracts.py` — в `registry/`
   - [ ] Задача 5: правило раскладки и место `FRAMES` в документации
@@ -131,8 +131,8 @@ PR 3:
 
 Новых тестов нет: поведение прежнее, его проверяют существующие тесты.
 
-- [ ] 1. Собрать исходный набор: `python3 tools/bundle.py --out build/before.json` — `Набор собран: build/before.json (…)`
-- [ ] 2. Поправить импорты в тестах:
+- [x] 1. Собрать исходный набор: `python3 tools/bundle.py --out build/before.json` — `Набор собран: build/before.json (…)`
+- [x] 2. Поправить импорты в тестах:
   `tests/test_load.py` — `from samples import dumps` →
   ```python
   from generation.samples import dumps
@@ -146,8 +146,8 @@ PR 3:
   ```python
   from generation.samples import dumps
   ```
-- [ ] 3. Создать папку `mkdir -p tools/generation`, затем `git mv tools/samples.py tools/idea.py tools/generation/`
-- [ ] 4. Поправить импорты в коде:
+- [x] 3. Создать папку `mkdir -p tools/generation`, затем `git mv tools/samples.py tools/idea.py tools/generation/`
+- [x] 4. Поправить импорты в коде:
   `tools/presets.py` — `from samples import dumps` → `from generation.samples import dumps`
   `tools/sync.py`:
   ```python
@@ -169,9 +169,9 @@ PR 3:
   `tools/validation/check_documentation.py` — `from samples import required_samples` → `from generation.samples import required_samples`
   `tools/validation/check_presets.py` — `from samples import dumps, generate` → `from generation.samples import dumps, generate`
   `tools/validation/check_samples.py` — `from samples import dumps, generate, render, required_samples` → `from generation.samples import dumps, generate, render, required_samples`
-- [ ] 5. Запустить `pytest` — `187 passed`, порог пройден
-- [ ] 6. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 7. Коммит
+- [x] 5. Запустить `pytest` — `187 passed`, порог пройден
+- [x] 6. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`
+- [x] 7. Коммит
 
 ### Задача 2: генератор пресетов отделён от команды
 - Создать: `tools/generation/presets.py` — генератор описаний пресетов
@@ -179,19 +179,24 @@ PR 3:
 - Изменить: `tools/validation/check_presets.py:7,80-81` — импорт и текст ошибки
 - Изменить: `tests/test_check_presets.py:5,233` — импорт и текст ошибки
 
-- [ ] 1. Падающий тест: ошибка называет файл, который править, и команду. В `tests/test_check_presets.py`, `test_generated_presets`, первая проверка текста:
+- [x] 1. Падающий тест: ошибка называет файл, который править, и команду. В `tests/test_check_presets.py`, `test_generated_presets`, первая проверка текста:
   ```python
       assert problems[0].message.startswith(
           "описание не совпадает с генератором: правь tools/generation/presets.py и запусти python3 tools/presets.py "
       )
   ```
-- [ ] 2. Запустить `pytest tests/test_check_presets.py --no-cov` — падает `test_generated_presets` на `assert` с `startswith`: в сообщении «описание не совпадает с выводом tools/presets.py»
-- [ ] 3. Текст в `tools/validation/check_presets.py`, `check_preset_files`:
+- [x] 2. Запустить `pytest tests/test_check_presets.py --no-cov` — падает `test_generated_presets` на `assert` с `startswith`: в сообщении «описание не совпадает с выводом tools/presets.py»
+- [x] 3. Текст в `tools/validation/check_presets.py`, `check_preset_files`:
   ```python
+              yield stale(
+                  path,
+                  dumps(repo.json[path]),
+                  expected,
                   "описание не совпадает с генератором: правь tools/generation/presets.py "
                   "и запусти python3 tools/presets.py (docs/project/figma/presets.md, «Описание пресета»)",
+              )
   ```
-- [ ] 4. `git mv tools/presets.py tools/generation/presets.py`. В `tools/generation/presets.py`:
+- [x] 4. `git mv tools/presets.py tools/generation/presets.py`. В `tools/generation/presets.py`:
   - всё до `AVATAR = …` (первая строка `#!`, докстринг, импорты) заменить на:
     ```python
     """Генератор описаний пресетов figma/presets/<Имя>.json (docs/project/figma/presets.md, «Описание пресета»).
@@ -206,7 +211,7 @@ PR 3:
     ```
   - таблицы, сборщики, `GENERATORS` и `generate()` — без изменений;
   - `main()` и блок `if __name__ == "__main__":` — удалить.
-- [ ] 5. Создать `tools/presets.py`:
+- [x] 5. Создать `tools/presets.py`:
   ```python
   #!/usr/bin/env python3
   """Запись описаний пресетов figma/presets/<Имя>.json (docs/project/figma/presets.md, «Описание пресета»).
@@ -238,7 +243,7 @@ PR 3:
   if __name__ == "__main__":
       sys.exit(main())
   ```
-- [ ] 6. Поправить импорты.
+- [x] 6. Поправить импорты.
   `tools/validation/check_presets.py`:
   ```python
   from contracts import COMPONENT, CONTAINER, FRAMES, PRESETS, PRESSABLE, ROOT, Contract, Registry
@@ -251,13 +256,13 @@ PR 3:
   from generation import presets
   from generation.samples import dumps
   ```
-- [ ] 7. Запустить `pytest` — `187 passed`, порог пройден
-- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 9. Собрать набор `python3 tools/bundle.py --out build/after.json`, затем сравнить без `source` — код выхода 0:
+- [x] 7. Запустить `pytest` — `187 passed`, порог пройден
+- [x] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`
+- [x] 9. Собрать набор `python3 tools/bundle.py --out build/after.json`, затем сравнить без `source` — код выхода 0:
   ```sh
   python3 -c "import json, sys; a, b = (json.load(open(p, encoding='utf-8')) for p in sys.argv[1:]); a.pop('source'); b.pop('source'); sys.exit(json.dumps(a) != json.dumps(b))" build/before.json build/after.json
   ```
-- [ ] 10. Коммит — тест и код вместе
+- [x] 10. Коммит — тест и код вместе
 
 ### Задача 3: документация `generation/`
 - Изменить: `docs/project/architecture/README.md:32,35`
@@ -266,7 +271,7 @@ PR 3:
 
 Тест и проверки языка не применимы: только Markdown.
 
-- [ ] 1. В таблице «Скрипты» `docs/project/architecture/README.md` строку `tools/contracts.py`, `tools/samples.py`, `tools/idea.py` заменить двумя:
+- [x] 1. В таблице «Скрипты» `docs/project/architecture/README.md` строку `tools/contracts.py`, `tools/samples.py`, `tools/idea.py` заменить двумя:
   ```markdown
   | `tools/generation/` | содержимое производных файлов: образцов, описаний пресетов, сопоставления схем в IDE; сам код не запускается, на диск пишут команды |
   | `tools/contracts.py` | общий код скриптов, сам не запускается |
@@ -275,26 +280,26 @@ PR 3:
   ```markdown
   | `tools/presets.py` | записывает описания пресетов, которые строит `tools/generation/presets.py` |
   ```
-- [ ] 2. В `docs/project/README.md` «меняешь скрипт `tools/*.py`» → «меняешь код в `tools/`»; остальные ячейки строки прежние
-- [ ] 3. В `docs/project/figma/presets.md` начало пункта «Генератор» (до «Валидатор сравнивает»):
+- [x] 2. В `docs/project/README.md` «меняешь скрипт `tools/*.py`» → «меняешь код в `tools/`»; остальные ячейки строки прежние
+- [x] 3. В `docs/project/figma/presets.md` начало пункта «Генератор» (до «Валидатор сравнивает»):
   ```markdown
   6. **Генератор.** Большое описание можно выдавать генератором `tools/generation/presets.py`: он держит оси, таблицы и
      исключения, а описание — явный список вариантов ([Правила пресета](#правила-пресета), «Описание — явный список вариантов»).
      Файлы записывает `python3 tools/presets.py`.
   ```
-- [ ] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит
+- [x] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `187 passed`, порог пройден
-- [ ] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
-- [ ] Что даёт этот PR — проверено: `samples.py` и `idea.py` нет в корне `tools/`, в `tools/presets.py` только запись
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `187 passed`, порог пройден
+- [x] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
+- [x] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
+- [x] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
+- [x] Что даёт этот PR — проверено: `samples.py` и `idea.py` нет в корне `tools/`, в `tools/presets.py` только запись
 
 ## PR 2: чтение контрактов отделено от команд
 **Объём:** `tools/registry/contracts.py` и все его импортёры — ≈ 31 файл; разовое исключение из лимита согласовано: почти везде одна строка импорта
