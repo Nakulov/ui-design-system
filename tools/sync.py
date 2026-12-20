@@ -8,9 +8,9 @@
 
 import sys
 
-import idea
-from contracts import CONTRACTS, ROOT, load_registry
-from samples import dumps, generate, render, required_samples
+from generation import idea
+from generation.samples import dumps, generate, render, required_samples
+from registry.contracts import CONTRACTS, ROOT, load_registry
 
 
 def write(path, text):  # noqa: ANN001, ANN201, D103

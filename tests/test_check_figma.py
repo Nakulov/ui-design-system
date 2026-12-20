@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from contracts import ROOT, Contract, Registry
+from registry.contracts import ROOT, Contract, Registry
 from validation.check_figma import check_figma_components, check_figma_foundation, check_unrepresentable
 from validation.repo import Repo
 

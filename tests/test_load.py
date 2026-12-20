@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from samples import dumps
+from generation.samples import dumps
 from validation.load import load, structure_problems
 
 CHECKLIST = Path("figma/releaseChecklist.json")

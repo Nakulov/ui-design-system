@@ -749,4 +749,4 @@ sealed interface ContainerHorizontalDistribution {
 
 - В SwiftUI готового переноса нет: генератор поставляет собственный `FlowLayout` на протоколе `Layout`.
 - Значений по умолчанию в формате пока нет, поэтому поля выравнивания и распределения обязательны.
-- Фрейм без `figma.json`: имя компонента добавляется вручную в `FRAMES` файлов `tools/validate.py`, `figma-plugin/src/checklist.ts` и `figma-plugin/src/render.ts` и в описания, где такие компоненты перечислены поимённо, — их находит `git grep -nE "Pressable.*ScrollList" -- "*.md"`.
+- Фрейм без `figma.json`: имя компонента добавляется вручную в `FRAMES` файлов `tools/registry/contracts.py`, `figma-plugin/src/checklist.ts` и `figma-plugin/src/render.ts` и в описания, где такие компоненты перечислены поимённо, — их находит `git grep -nE "Pressable.*ScrollList" -- "*.md"`.

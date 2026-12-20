@@ -3,8 +3,8 @@
 from collections.abc import Iterator
 from pathlib import Path
 
-from contracts import COMPONENT, LOWER_CAMEL, ROOT, SCREENS, Contract, Registry, has_default
-from samples import dumps, generate, render, required_samples
+from generation.samples import dumps, generate, render, required_samples
+from registry.contracts import COMPONENT, LOWER_CAMEL, ROOT, SCREENS, Contract, Registry, has_default
 from validation.problem import Problem
 from validation.repo import Json, Repo, contract_path
 from validation.stale import stale

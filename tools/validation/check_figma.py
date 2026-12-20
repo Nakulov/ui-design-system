@@ -4,7 +4,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from contracts import FRAMES, ROOT, THEMES, Contract, Registry
+from registry.contracts import FRAMES, ROOT, THEMES, Contract, Registry
 from validation.problem import Problem
 from validation.repo import Json, Repo, contract_path
 

@@ -11,7 +11,7 @@ import argparse
 import json
 import sys
 
-from contracts import COMPONENT, load_registry
+from registry.contracts import COMPONENT, load_registry
 
 
 def main():  # noqa: ANN201, D103
