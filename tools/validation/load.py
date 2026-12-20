@@ -7,14 +7,13 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError, best_match
 
-from contracts import CHECKLIST, ROOT, Contract, Registry, is_contract, is_skipped
+from contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_skipped
 from samples import dumps
 from validation.problem import Problem
 from validation.repo import Json, Repo
 
 CONTRACT_SCHEMA = Path("schemas/contract.schema.json")
 CHECKLIST_SCHEMA = Path("schemas/releaseChecklist.schema.json")
-CHECKLIST_FILE = CHECKLIST.relative_to(ROOT)
 
 
 def load(root: Path) -> tuple[Repo, list[Problem]]:

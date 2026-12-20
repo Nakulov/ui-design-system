@@ -4,13 +4,12 @@ import itertools
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from contracts import CHECKLIST, ROOT, Contract, Registry
+from contracts import CHECKLIST_FILE, Contract, Registry
 from validation.problem import Problem
 from validation.repo import Json, Repo, contract_path
 
 PLATFORMS = {"android", "ios", "figma"}
 STATUS_RANK = {"released": 0, "notReleased": 1, "willNotBeReleased": 2}
-CHECKLIST_FILE = CHECKLIST.relative_to(ROOT)
 
 Version = tuple[int, ...]
 Statuses = dict[str, tuple[str, Version | None]]
