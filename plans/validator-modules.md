@@ -146,7 +146,7 @@
   - [x] Задача 3: Статусы и чеклист — функции от `Repo`
   - [x] Приёмка
 - PR 2: пресеты проверяет отдельный модуль с тестами
-  - [ ] Задача 4: Повторы, циклы и дифф устаревшего файла
+  - [x] Задача 4: Повторы, циклы и дифф устаревшего файла
   - [ ] Задача 5: Пресеты — функции от `Repo`
   - [ ] Приёмка
 - PR 3: контракты и значения проверяются отдельными модулями с тестами
@@ -1095,7 +1095,7 @@ def _parse_status(value: str | dict[str, str]) -> tuple[str, Version | None]:
 - Создать: `tests/test_repeats.py` — поведение модуля
 - Создать: `tests/test_stale.py` — поведение модуля
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_repeats.py`:
 
@@ -1147,7 +1147,7 @@ def test_long_diff_cut() -> None:
     assert lines[-1] == "… ещё 63 строк"
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/repeats.py`:
 
@@ -1231,9 +1231,9 @@ def stale(path: Path, actual: str, expected: str, message: str) -> Problem:
     return Problem(path, "\n".join([message, *lines]))
 ````
 
-- [ ] 3. Запустить `pytest tests/test_repeats.py tests/test_stale.py --no-cov` — `6 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Общий код проверок: повторы, циклы, дифф» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_repeats.py tests/test_stale.py --no-cov` — `6 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Общий код проверок: повторы, циклы, дифф» — тест и код вместе
 
 ### Задача 5: Пресеты — функции от `Repo`
 
