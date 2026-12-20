@@ -104,7 +104,7 @@
   - [x] Задача 2: Значение сверяется с границами
   - [x] Задача 3: Значение сверяется с соседним свойством
   - [x] Задача 4: Границы контракта согласованы
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: границы у полей компонентов
   - [ ] Задача 5: Границы `ScrollList`
   - [ ] Задача 6: Границы числа строк `Text` и `TextField`
@@ -483,48 +483,49 @@
   ```
   После `checked_errors`:
   ```python
-      def order_errors(
-          self, properties: list[tuple[Contract, dict[str, Any]]], value: dict[str, Any], at: str
-      ) -> Iterator[str]:
-          """Сверяет свойства объекта с `notLessThan` (docs/project/contracts/format.md, «Границы чисел»).
+  def order_errors(
+      self, properties: list[tuple[Contract, dict[str, Any]]], value: dict[str, Any], at: str
+  ) -> Iterator[str]:
+      """Сверяет свойства объекта с `notLessThan` (docs/project/contracts/format.md, «Границы чисел»).
 
-          Args:
-              properties: Пары (контракт, где объявлено свойство; свойство).
-              value: Объект.
-              at: Путь к объекту.
+      Args:
+          properties: Пары (контракт, где объявлено свойство; свойство).
+          value: Объект.
+          at: Путь к объекту.
 
-          Yields:
-              По ошибке на число меньше числа соседнего свойства.
-          """
-          filled = {prop["name"]: prop["default"] for _, prop in properties if "default" in prop} | value
-          filled |= {
-              prop["name"]: filled[prop["defaultsTo"]]
-              for _, prop in properties
-              if prop["name"] not in filled and prop.get("defaultsTo") in filled
-          }
-          numbers = {prop["name"]: self.number(owner, prop, filled.get(prop["name"])) for owner, prop in properties}
-          for _, prop in properties:
-              number, least = numbers[prop["name"]], numbers.get(prop.get("notLessThan"))
-              if number is not None and least is not None and number < least:
-                  yield f"{at}.{prop['name']}: {number} — меньше «{prop['notLessThan']}» ({least})"
+      Yields:
+          По ошибке на число меньше числа соседнего свойства.
+      """
+      filled = {prop["name"]: prop["default"] for _, prop in properties if "default" in prop} | value
+      filled |= {
+          prop["name"]: filled[prop["defaultsTo"]]
+          for _, prop in properties
+          if prop["name"] not in filled and prop.get("defaultsTo") in filled
+      }
+      numbers = {prop["name"]: self.number(owner, prop, filled.get(prop["name"])) for owner, prop in properties}
+      for _, prop in properties:
+          number, least = numbers[prop["name"]], numbers.get(prop.get("notLessThan"))
+          if number is not None and least is not None and number < least:
+              yield f"{at}.{prop['name']}: {number} — меньше «{prop['notLessThan']}» ({least})"
 
-      def number(self, owner: Contract, prop: dict[str, Any], value: object) -> float | None:
-          """Находит число в значении свойства.
 
-          Args:
-              owner: Контракт, где объявлено свойство.
-              prop: Свойство.
-              value: Значение свойства; None — значения нет.
+  def number(self, owner: Contract, prop: dict[str, Any], value: object) -> float | None:
+      """Находит число в значении свойства.
 
-          Returns:
-              Само число или число варианта `oneOf`; None — числа нет или тип неверный.
-          """
-          kind = prop.get("type")
-          target = self.resolve(owner, prop.get("$ref"))
-          if target is not None and isinstance(value, dict) and len(value) == 1:
-              name, value = next(iter(value.items()))
-              kind = next((variant.target for variant in self.variants(target) if variant.name == name), None)
-          return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
+      Args:
+          owner: Контракт, где объявлено свойство.
+          prop: Свойство.
+          value: Значение свойства; None — значения нет.
+
+      Returns:
+          Само число или число варианта `oneOf`; None — числа нет или тип неверный.
+      """
+      kind = prop.get("type")
+      target = self.resolve(owner, prop.get("$ref"))
+      if target is not None and isinstance(value, dict) and len(value) == 1:
+          name, value = next(iter(value.items()))
+          kind = next((variant.target for variant in self.variants(target) if variant.name == name), None)
+      return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
   ```
 - [x] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `passed`, упавших нет
 - [x] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
@@ -627,7 +628,7 @@
 
 ### Приёмка
 - [x] Запустить `pytest` — `passed`, порог покрытия пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff format --check` — `files already formatted`
 - [x] Запустить `ruff check` — `All checks passed!`
 - [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
 - [x] Что даёт этот PR — проверено: валидатор проверяет границы, записанные в контракте (К1–К4)
