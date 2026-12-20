@@ -150,7 +150,7 @@
   - [x] Задача 5: Пресеты — функции от `Repo`
   - [x] Приёмка
 - PR 3: контракты и значения проверяются отдельными модулями с тестами
-  - [ ] Задача 6: Контракты — функции от `Repo`
+  - [x] Задача 6: Контракты — функции от `Repo`
   - [ ] Задача 7: Значения — функции от `Repo`
   - [ ] Приёмка
 - PR 4: раскладку и README проверяет отдельный модуль с тестами
@@ -1966,7 +1966,7 @@ def _stand_in(catalog: _Catalog, node: Json) -> Json:
 - Создать: `tests/test_check_contracts.py` — каждое сообщение модуля
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_contracts.py`:
 
@@ -2175,7 +2175,7 @@ def test_selectable_needs_selected() -> None:
     ]
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_contracts.py`:
 
@@ -2499,9 +2499,9 @@ def _component_messages(registry: Registry, contract: Contract) -> Iterator[str]
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_contracts.py --no-cov` — `21 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки контрактов вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_contracts.py --no-cov` — `21 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки контрактов вынесены в модуль» — тест и код вместе
 
 ### Задача 7: Значения — функции от `Repo`
 

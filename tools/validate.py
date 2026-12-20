@@ -20,7 +20,6 @@ except ImportError:
 
 import idea
 from contracts import (
-    APPEARANCE,
     COMPONENT,
     CONTRACTS,
     DEFINITIONS,
@@ -36,7 +35,6 @@ from contracts import (
     Contract,
     fill,
     has_default,
-    id_path,
     is_element,
     is_preset,
     is_sample,
@@ -45,12 +43,16 @@ from contracts import (
     ref_id,
 )
 from samples import dumps, generate, render, required_samples
+from validation.check_contracts import check_contracts, check_reference_cycles, check_refs
 from validation.check_presets import check_preset_cycles, check_preset_files, check_presets
 from validation.check_releases import check_checklist, check_release_versions
 from validation.load import load
 
 # Все проверки tools/validation/: проверку, забытую здесь, находит tests/test_validate.py.
 CHECKS = (
+    check_refs,
+    check_reference_cycles,
+    check_contracts,
     check_release_versions,
     check_checklist,
     check_preset_files,
@@ -156,21 +158,6 @@ def refs(path, data):  # noqa: ANN001, ANN201
             ref = node.get(key)
             if isinstance(ref, str) and REF.fullmatch(ref):
                 yield ref_id(path, ref)
-
-
-def check_refs(path, data):  # noqa: ANN001, ANN201, D103
-    for node in walk(data):
-        for key in ("$ref", "extends"):
-            ref = node.get(key)
-            if isinstance(ref, str):
-                if not REF.fullmatch(ref):
-                    error(
-                        path,
-                        f"{key} «{ref}»: имя контракта или идентификатор <слой>/<сущность>/<Имя> "
-                        "(docs/project/contracts/format.md, «Ссылки на другие контракты»)",
-                    )
-                elif id_path(ref_id(path, ref)) is None:
-                    error(path, f"{key} «{ref}»: контракт не найден")
 
 
 # Организация файлов (docs/project/contracts/format.md, «Именование»; docs/project/contracts/files.md).
@@ -395,24 +382,6 @@ def check_screens(registry):  # noqa: ANN001, ANN201
             error(path, problem)
 
 
-def cycles(graph):  # noqa: ANN001, ANN201
-    """Циклы ссылок, каждый — один раз, начиная с меньшего идентификатора."""
-    found = set()
-
-    def visit(node, stack):  # noqa: ANN001, ANN202
-        if node in stack:
-            cycle = stack[stack.index(node) :]
-            start = cycle.index(min(cycle))
-            found.add(tuple(cycle[start:] + cycle[:start]))
-            return
-        for target in sorted(graph.get(node, ())):
-            visit(target, stack + [node])  # noqa: RUF005
-
-    for node in sorted(graph):
-        visit(node, [])
-    return [list(c) + [c[0]] for c in sorted(found)]  # noqa: RUF005
-
-
 def check_idea(registry):  # noqa: ANN001, ANN201
     """Сопоставление схем в IDE перечисляет все контракты."""
     expected = idea.json_schemas(registry)
@@ -432,145 +401,8 @@ def check_figma_unrepresentable(registry, contract):  # noqa: ANN001, ANN201, D1
                 )
 
 
-# Типы по ссылкам, варианты, компоненты (docs/project/contracts/format.md, «Свойства», «Композиция типов»).
-
-
-def check_sample_hints(registry, contract):  # noqa: ANN001, ANN201
-    """Подсказки sample — допустимые значения своего типа (docs/project/contracts/files.md, «Образцы»)."""
-    if "sample" in contract.data:
-        for problem in registry.value_errors(contract.data["sample"], contract, "sample"):
-            error(contract.path, problem)
-    for prop in contract.data.get("properties", []):
-        if "sample" in prop:
-            for problem in registry.property_value_errors(contract, prop, prop["sample"], f"«{prop['name']}».sample"):
-                error(contract.path, problem)
-    for element in contract.data.get("oneOf", []):
-        if "sample" in element:
-            for problem in registry.value_errors(element["sample"], element["type"], f"«{element['name']}».sample"):
-                error(contract.path, problem)
-
-
 def duplicates(names):  # noqa: ANN001, ANN201, D103
     return sorted({name for name in names if names.count(name) > 1})
-
-
-def check_types(registry, contract):  # noqa: ANN001, ANN201, C901, D103, PLR0912
-    for prop in contract.data.get("properties", []):
-        if prop.get("uniqueVariants"):
-            target = registry.resolve(contract, prop["items"].get("$ref"))
-            if target is None or target.type != "oneOf":
-                error(
-                    contract.path,
-                    f"«{prop['name']}»: uniqueVariants только у массива элементов oneOf "
-                    "(docs/project/contracts/format.md, «Массивы»)",
-                )
-        if "defaultsTo" in prop:
-            other = next((p for p in contract.data["properties"] if p["name"] == prop["defaultsTo"]), None)
-            if other is None or other is prop:
-                error(
-                    contract.path,
-                    f"«{prop['name']}»: defaultsTo — соседнее свойство этого объекта "
-                    "(docs/project/contracts/format.md, «Свойства»)",
-                )
-            elif not other["required"]:
-                error(
-                    contract.path,
-                    f"«{prop['name']}»: defaultsTo ссылается только на обязательное свойство "
-                    "(docs/project/contracts/format.md, «Свойства»)",
-                )
-            elif "defaultsTo" in other:
-                error(
-                    contract.path,
-                    f"«{prop['name']}»: defaultsTo ссылается на «{other['name']}» с defaultsTo — цепочек нет "
-                    "(docs/project/contracts/format.md, «Свойства»)",
-                )
-            elif {k: prop.get(k) for k in ("type", "items")} != {
-                k: other.get(k) for k in ("type", "items")
-            } or registry.resolve(contract, prop.get("$ref")) is not registry.resolve(contract, other.get("$ref")):
-                error(
-                    contract.path,
-                    f"«{prop['name']}»: тип не совпадает с типом «{other['name']}» "
-                    "(defaultsTo, docs/project/contracts/format.md, «Свойства»)",
-                )
-        if "default" in prop:
-            target = registry.resolve(contract, prop.get("$ref"))
-            if prop.get("type") in ("array", "payload") or (target is not None and target.type == "base"):
-                error(
-                    contract.path,
-                    f"«{prop['name']}»: default не указывается у array, ссылки на base и payload "
-                    "(docs/project/contracts/format.md, «Свойства»)",
-                )
-            else:
-                for problem in registry.property_value_errors(
-                    contract, prop, prop["default"], f"«{prop['name']}».default"
-                ):
-                    error(contract.path, problem)
-    for element in contract.data.get("oneOf", []):
-        target = registry.resolve(contract, element.get("$ref"))
-        if element.get("inline") and target and target.type != "enum":
-            error(
-                contract.path,
-                f"«{element['$ref']}»: inline ссылается только на enum "
-                "(docs/project/contracts/format.md, «Композиция типов»)",
-            )
-    for name in duplicates([v.name for v in registry.variants(contract)]):
-        error(contract.path, f"вариант «{name}» после разворачивания встречается больше одного раза")
-    for name in duplicates([p["name"] for p in registry.properties(contract)]):
-        error(contract.path, f"свойство «{name}» встречается больше одного раза (с учётом свойств базовой модели)")
-
-
-def check_reference_cycles(registry):  # noqa: ANN001, ANN201
-    """Цикл ссылок контрактов (`$ref` свойств, `items`, элементы `oneOf`) проходит через контракт типа base
-    (docs/project/contracts/format.md, «Ссылки на другие контракты»): цикл в графе без базовых моделей — ошибка;
-    `extends` ребром не считается.
-    """  # noqa: D205
-    graph = {}
-    for contract in registry:
-        if contract.type == "base":
-            continue
-        refs = [p.get("$ref") or p.get("items", {}).get("$ref") for p in contract.data.get("properties", [])]
-        refs += [e.get("$ref") for e in contract.data.get("oneOf", [])]
-        targets = {registry.resolve(contract, ref) for ref in refs}
-        graph[contract.id] = {t.id for t in targets if t is not None and t.type != "base"}
-    for cycle in cycles(graph):
-        error(
-            registry.by_id[cycle[0]].path,
-            f"цикл ссылок без базовой модели: {' → '.join(cycle)} "
-            "(docs/project/contracts/format.md, «Ссылки на другие контракты»)",
-        )
-
-
-def check_component(registry, contract):  # noqa: ANN001, ANN201, D103
-    is_component = contract.kind == "public" and contract.layer == "components"
-    if is_component and "extends" not in contract.data:
-        error(
-            contract.path,
-            "публичный контракт components/ указывает extends и appearanceContext "
-            "(docs/project/contracts/format.md, «Компоненты и базовая модель»)",
-        )
-    if not is_component and "extends" in contract.data:
-        error(
-            contract.path,
-            "extends допустим только у публичных контрактов components/ "
-            "(docs/project/contracts/format.md, «Компоненты и базовая модель»)",
-        )
-    if "extends" not in contract.data:
-        return
-    if registry.base(contract) is None:
-        error(
-            contract.path,
-            "extends ссылается только на контракт типа base "
-            "(docs/project/contracts/format.md, «Компоненты и базовая модель»)",
-        )
-    appearance = registry.by_id.get(APPEARANCE)
-    allowed = {v.name for v in registry.variants(appearance)} if appearance else set()
-    for name in contract.data["appearanceContext"]:
-        if name not in allowed:
-            error(contract.path, f"appearanceContext: «{name}» — не вариант Appearance")
-    if "selectable" in contract.data["appearanceContext"]:
-        selected = next((p for p in contract.data.get("properties", []) if p["name"] == "selected"), None)
-        if not selected or selected.get("type") != "boolean" or not selected["required"]:
-            error(contract.path, "при контексте selectable нужно обязательное свойство selected типа boolean")
 
 
 # Файлы значений и темы (docs/project/contracts/values.md).
@@ -1247,15 +1079,9 @@ def main():  # noqa: ANN201, D103
         if not path.name.endswith(".schema.json")
         and not any(match(path) for match in (is_sample, is_screen, is_element, is_preset))
     }
-    for path, data in linked.items():
-        check_refs(path, data)
     check_files(registry, {ref for path, data in linked.items() for ref in refs(path, data)})
-    check_reference_cycles(registry)
     for contract in registry:
         check_figma_unrepresentable(registry, contract)
-        check_types(registry, contract)
-        check_sample_hints(registry, contract)
-        check_component(registry, contract)
     for path, data in values.items():
         check_values(registry, values, path, data)
     check_themes(registry, values)

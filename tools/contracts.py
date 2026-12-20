@@ -7,6 +7,7 @@
 import json
 import re
 from collections import Counter
+from collections.abc import Collection
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -141,19 +142,23 @@ def ref_id(file, ref):  # noqa: ANN001, ANN201
     return ref if "/" in ref else f"{scope(file)}/{ref}"
 
 
-def id_path(ident):  # noqa: ANN001, ANN201
-    """Файл контракта по идентификатору или None: в корне сущности, в её definitions/ или вне contracts/."""
-    *where, name = ident.split("/")
+def id_path(ident: str, files: Collection[Path]) -> Path | None:
+    """Находит файл контракта: в корне сущности, в её definitions/ или вне contracts/.
+
+    Args:
+        ident: Идентификатор `<слой>/<сущность>/<Имя>`.
+        files: Файлы репозитория, пути от его корня.
+
+    Returns:
+        Путь от корня репозитория или None, если файла нет.
+    """
+    folder, _, name = ident.rpartition("/")
     candidates = (
-        [
-            CONTRACTS.joinpath(*where, f"{name}.json"),
-            CONTRACTS.joinpath(*where, DEFINITIONS, f"{name}.json"),
-            ROOT.joinpath(*where, f"{name}.json"),
-        ]
-        if len(where) == 2  # noqa: PLR2004
-        else []
+        Path("contracts", folder, f"{name}.json"),
+        Path("contracts", folder, DEFINITIONS, f"{name}.json"),
+        Path(folder, f"{name}.json"),
     )
-    return next((p for p in candidates if p.is_file() and is_contract(p)), None)
+    return next((path for path in candidates if path in files and is_contract(ROOT / path)), None)
 
 
 def pascal(name):  # noqa: ANN001, ANN201, D103
