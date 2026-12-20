@@ -1,11 +1,14 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from generation.samples import dumps
 from validation.load import load, structure_problems
 
 CHECKLIST = Path("figma/releaseChecklist.json")
 SIZE = Path("contracts/foundation/size/Size.json")
+SPACING = Path("contracts/foundation/spacing/Spacing.json")
 ITEM = {"number": 1, "kind": "auto", "text": "Собрано", "appliesTo": ["core"]}
 ENUM = {"name": "Size", "type": "enum", "description": "Размер", "values": [{"name": "m", "description": "Средний"}]}
 
@@ -145,3 +148,23 @@ def test_skipped_folders_not_read(root: Path) -> None:
 
     assert problems == []
     assert {path.parts[0] for path in repo.files} == {"schemas"}
+
+
+@pytest.mark.parametrize(
+    ("bounds", "message"),
+    [
+        ({"type": "string", "min": 1}, "/type: 'string' is not one of ['integer', 'float']"),
+        ({"type": "integer", "min": 1, "exclusiveMin": 0}, ": поле «min» здесь не допускается"),
+        ({"type": "integer", "min": 1, "max": 2}, None),
+    ],
+)
+def test_number_bounds_checked_by_schema(root: Path, bounds: dict, message: str | None) -> None:
+    prop = {"name": "value", "required": True, "description": "Число", **bounds}
+    data = {"type": "object", "description": "Размер"}
+    write(root, SIZE, dumps({"name": "Size", **data, "properties": [prop]}))
+    element = {"name": "value", **bounds}
+    write(root, SPACING, dumps({"name": "Spacing", **data, "type": "oneOf", "oneOf": [element]}))
+
+    expected = [f"{SIZE}: properties/0{message}", f"{SPACING}: oneOf/0{message}"] if message else []
+
+    assert report(root) == expected

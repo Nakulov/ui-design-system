@@ -100,11 +100,11 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: валидатор проверяет границы, записанные в контракте
-  - [ ] Задача 1: Формат описывает границы
-  - [ ] Задача 2: Значение сверяется с границами
-  - [ ] Задача 3: Значение сверяется с соседним свойством
-  - [ ] Задача 4: Границы контракта согласованы
-  - [ ] Приёмка
+  - [x] Задача 1: Формат описывает границы
+  - [x] Задача 2: Значение сверяется с границами
+  - [x] Задача 3: Значение сверяется с соседним свойством
+  - [x] Задача 4: Границы контракта согласованы
+  - [x] Приёмка
 - PR 2: границы у полей компонентов
   - [ ] Задача 5: Границы `ScrollList`
   - [ ] Задача 6: Границы числа строк `Text` и `TextField`
@@ -122,7 +122,7 @@
 - Изменить: `schemas/contract.schema.json:287`, `:453` — поля границ
 - Изменить: `docs/project/contracts/format.md:167`, `:383` — правила границ
 
-- [ ] 1. Падающий тест в `tests/test_load.py`. Импорт `dumps` и константа `SIZE` в файле уже есть, добавляются две строки.
+- [x] 1. Падающий тест в `tests/test_load.py`. Импорт `dumps` и константа `SIZE` в файле уже есть, добавляются две строки.
   Отдельным блоком между `from pathlib import Path` и `from generation.samples import dumps`, с пустой строкой до и после:
   ```python
   import pytest
@@ -152,8 +152,8 @@
 
       assert report(root) == expected
   ```
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падают 3 случая `test_number_bounds_checked_by_schema`: `properties/0: Additional properties are not allowed ('min' was unexpected)`
-- [ ] 3. Минимальный код: `schemas/contract.schema.json`
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падают 3 случая `test_number_bounds_checked_by_schema`: `properties/0: Additional properties are not allowed ('min' was unexpected)`
+- [x] 3. Минимальный код: `schemas/contract.schema.json`
   В `$defs/property/properties` после `"$ref"`, до `"description"`:
   ```json
         "min": {
@@ -255,7 +255,7 @@
       }
     },
   ```
-- [ ] 4. Правила в `docs/project/contracts/format.md`.
+- [x] 4. Правила в `docs/project/contracts/format.md`.
   В таблицу полей свойства после строки `$ref`:
   ```md
   | `min`, `exclusiveMin`, `max` | Границы числа ([Границы чисел](#границы-чисел)).                                          |
@@ -296,9 +296,9 @@
      ([Образцы](files.md#образцы)).
   6. В Kotlin границы становятся `require` в конструкторе модели.
   ````
-- [ ] 5. Запустить `pytest tests/test_load.py --no-cov` — `passed`, упавших нет
-- [ ] 6. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 7. Коммит — тест, схема и правила вместе
+- [x] 5. Запустить `pytest tests/test_load.py --no-cov` — `passed`, упавших нет
+- [x] 6. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
+- [x] 7. Коммит — тест, схема и правила вместе
 
 ### Задача 2: Значение сверяется с границами
 - Создать: `tests/test_contracts.py` — тесты значений
@@ -306,7 +306,7 @@
 - Изменить: `tools/registry/contracts.py:356`, `:360-365` — сверка с границами
 - Изменить: `tools/validation/check_contracts.py:192` — `sample` элемента `oneOf`
 
-- [ ] 1. Падающие тесты. Файл `tests/test_contracts.py`:
+- [x] 1. Падающие тесты. Файл `tests/test_contracts.py`:
   ```python
   import pytest
 
@@ -365,8 +365,8 @@
       ]
       assert report(one_of) == ["«fixed».sample: 0 — меньше 1"]
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — падают 6 случаев: `assert [] == ['size.a: 0.5 — меньше 1']`
-- [ ] 3. Минимальный код. `tools/registry/contracts.py`, импорты:
+- [x] 2. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — падают 6 случаев: `assert [] == ['size.a: 0.5 — меньше 1']`
+- [x] 3. Минимальный код. `tools/registry/contracts.py`, импорты:
   ```python
   from collections.abc import Collection, Iterator
   from dataclasses import dataclass
@@ -427,15 +427,15 @@
               at = f"«{element['name']}».sample"
               yield from registry.checked_errors(element["sample"], element["type"], element, at)
   ```
-- [ ] 4. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — `passed`, упавших нет
-- [ ] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — `passed`, упавших нет
+- [x] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: Значение сверяется с соседним свойством
 - Изменить: `tests/test_contracts.py` — случаи `notLessThan`
 - Изменить: `tools/registry/contracts.py` — `NUMBERS`, `order_errors`, `number`
 
-- [ ] 1. Падающие тесты в конец `tests/test_contracts.py`:
+- [x] 1. Падающие тесты в конец `tests/test_contracts.py`:
   ```python
   def test_wrong_type_reported_once() -> None:
       low, high = prop("low", type="integer", min=1), prop("high", type="integer", min=1, notLessThan="low")
@@ -471,8 +471,8 @@
       assert errors({"high": 3}, low, base, high) == ["size.high: 3 — меньше «low» (4)"]
       assert errors({"base": 4}, low, base, high) == []
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падают первый случай `test_not_less_than` и `test_not_less_than_compares_defaults`: `assert [] == ['size.high: 3 — меньше «low» (5)']`
-- [ ] 3. Минимальный код в `tools/registry/contracts.py`. После `PRIMITIVES`:
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падают первый случай `test_not_less_than` и `test_not_less_than_compares_defaults`: `assert [] == ['size.high: 3 — меньше «low» (5)']`
+- [x] 3. Минимальный код в `tools/registry/contracts.py`. После `PRIMITIVES`:
   ```python
   # Типы, у которых бывают границы (docs/project/contracts/format.md, «Границы чисел»).
   NUMBERS = ("integer", "float")
@@ -483,58 +483,59 @@
   ```
   После `checked_errors`:
   ```python
-      def order_errors(
-          self, properties: list[tuple[Contract, dict[str, Any]]], value: dict[str, Any], at: str
-      ) -> Iterator[str]:
-          """Сверяет свойства объекта с `notLessThan` (docs/project/contracts/format.md, «Границы чисел»).
+  def order_errors(
+      self, properties: list[tuple[Contract, dict[str, Any]]], value: dict[str, Any], at: str
+  ) -> Iterator[str]:
+      """Сверяет свойства объекта с `notLessThan` (docs/project/contracts/format.md, «Границы чисел»).
 
-          Args:
-              properties: Пары (контракт, где объявлено свойство; свойство).
-              value: Объект.
-              at: Путь к объекту.
+      Args:
+          properties: Пары (контракт, где объявлено свойство; свойство).
+          value: Объект.
+          at: Путь к объекту.
 
-          Yields:
-              По ошибке на число меньше числа соседнего свойства.
-          """
-          filled = {prop["name"]: prop["default"] for _, prop in properties if "default" in prop} | value
-          filled |= {
-              prop["name"]: filled[prop["defaultsTo"]]
-              for _, prop in properties
-              if prop["name"] not in filled and prop.get("defaultsTo") in filled
-          }
-          numbers = {prop["name"]: self.number(owner, prop, filled.get(prop["name"])) for owner, prop in properties}
-          for _, prop in properties:
-              number, least = numbers[prop["name"]], numbers.get(prop.get("notLessThan"))
-              if number is not None and least is not None and number < least:
-                  yield f"{at}.{prop['name']}: {number} — меньше «{prop['notLessThan']}» ({least})"
+      Yields:
+          По ошибке на число меньше числа соседнего свойства.
+      """
+      filled = {prop["name"]: prop["default"] for _, prop in properties if "default" in prop} | value
+      filled |= {
+          prop["name"]: filled[prop["defaultsTo"]]
+          for _, prop in properties
+          if prop["name"] not in filled and prop.get("defaultsTo") in filled
+      }
+      numbers = {prop["name"]: self.number(owner, prop, filled.get(prop["name"])) for owner, prop in properties}
+      for _, prop in properties:
+          number, least = numbers[prop["name"]], numbers.get(prop.get("notLessThan"))
+          if number is not None and least is not None and number < least:
+              yield f"{at}.{prop['name']}: {number} — меньше «{prop['notLessThan']}» ({least})"
 
-      def number(self, owner: Contract, prop: dict[str, Any], value: object) -> float | None:
-          """Находит число в значении свойства.
 
-          Args:
-              owner: Контракт, где объявлено свойство.
-              prop: Свойство.
-              value: Значение свойства; None — значения нет.
+  def number(self, owner: Contract, prop: dict[str, Any], value: object) -> float | None:
+      """Находит число в значении свойства.
 
-          Returns:
-              Само число или число варианта `oneOf`; None — числа нет или тип неверный.
-          """
-          kind = prop.get("type")
-          target = self.resolve(owner, prop.get("$ref"))
-          if target is not None and isinstance(value, dict) and len(value) == 1:
-              name, value = next(iter(value.items()))
-              kind = next((variant.target for variant in self.variants(target) if variant.name == name), None)
-          return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
+      Args:
+          owner: Контракт, где объявлено свойство.
+          prop: Свойство.
+          value: Значение свойства; None — значения нет.
+
+      Returns:
+          Само число или число варианта `oneOf`; None — числа нет или тип неверный.
+      """
+      kind = prop.get("type")
+      target = self.resolve(owner, prop.get("$ref"))
+      if target is not None and isinstance(value, dict) and len(value) == 1:
+          name, value = next(iter(value.items()))
+          kind = next((variant.target for variant in self.variants(target) if variant.name == name), None)
+      return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
   ```
-- [ ] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `passed`, упавших нет
-- [ ] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `passed`, упавших нет
+- [x] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 4: Границы контракта согласованы
 - Изменить: `tests/test_check_contracts.py` — тест на каждое сообщение
 - Изменить: `tools/validation/check_contracts.py:123`, `:171` — проверка границ контракта
 
-- [ ] 1. Падающие тесты в `tests/test_check_contracts.py`. После константы `COMPONENTS`:
+- [x] 1. Падающие тесты в `tests/test_check_contracts.py`. После константы `COMPONENTS`:
   ```python
   BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
   ```
@@ -580,8 +581,8 @@
 
       assert report(COMPONENT, APPEARANCE, source, contract) == [f"«a»: {message}", f"«b»: {message}"]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падают 7 случаев: `assert [] == ['«a»: min 5 больше max 1 (docs/project/contracts/format.md, «Границы чисел»)']`
-- [ ] 3. Минимальный код в `tools/validation/check_contracts.py`. В импорт из `registry.contracts` после `APPEARANCE` — `NUMBERS` и `PRIMITIVES`. После импортов:
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падают 7 случаев: `assert [] == ['«a»: min 5 больше max 1 (docs/project/contracts/format.md, «Границы чисел»)']`
+- [x] 3. Минимальный код в `tools/validation/check_contracts.py`. В импорт из `registry.contracts` после `APPEARANCE` — `NUMBERS` и `PRIMITIVES`. После импортов:
   ```python
   BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
   ```
@@ -621,18 +622,18 @@
       if prop.get("type") not in NUMBERS and len(numbers) != 1:
           yield f"«{prop['name']}»: notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
   ```
-- [ ] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`, упавших нет
-- [ ] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`, упавших нет
+- [x] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — `passed`, порог покрытия пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Что даёт этот PR — проверено: валидатор проверяет границы, записанные в контракте (К1–К4)
-- [ ] Крайние случаи обработаны: число на границе, неверный тип, вариант без числа, значение по умолчанию
-- [ ] Порог `fail_under` не меняется: замер ≈ 91,60 %, округление вниз — 91
+- [x] Запустить `pytest` — `passed`, порог покрытия пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Что даёт этот PR — проверено: валидатор проверяет границы, записанные в контракте (К1–К4)
+- [x] Крайние случаи обработаны: число на границе, неверный тип, вариант без числа, значение по умолчанию
+- [x] Порог `fail_under` не меняется: замер ≈ 91,60 %, округление вниз — 91
 
 ## PR 2: границы у полей компонентов
 **Объём:** семь контрактов, три README, `tools/registry/contracts.py`, `tests/test_contracts.py`, `.coveragerc`; ≈ 13 файлов

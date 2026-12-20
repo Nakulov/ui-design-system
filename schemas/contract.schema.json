@@ -309,6 +309,19 @@
         "$ref": {
           "$ref": "#/$defs/ref"
         },
+        "min": {
+          "$ref": "#/$defs/min"
+        },
+        "exclusiveMin": {
+          "$ref": "#/$defs/exclusiveMin"
+        },
+        "max": {
+          "$ref": "#/$defs/max"
+        },
+        "notLessThan": {
+          "description": "Соседнее числовое свойство, меньше которого значение быть не может (docs/project/contracts/format.md, «Границы чисел»); цель проверяет tools/validate.py.",
+          "$ref": "#/$defs/lowerCamelCaseName"
+        },
         "description": {
           "$ref": "#/$defs/description"
         },
@@ -369,6 +382,11 @@
           "required": [
             "$ref"
           ]
+        }
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/numberBounds"
         }
       ],
       "if": {
@@ -460,6 +478,15 @@
         "type": {
           "$ref": "#/$defs/primitiveType"
         },
+        "min": {
+          "$ref": "#/$defs/min"
+        },
+        "exclusiveMin": {
+          "$ref": "#/$defs/exclusiveMin"
+        },
+        "max": {
+          "$ref": "#/$defs/max"
+        },
         "inline": {
           "type": "boolean"
         },
@@ -487,6 +514,9 @@
         }
       ],
       "allOf": [
+        {
+          "$ref": "#/$defs/numberBounds"
+        },
         {
           "if": {
             "required": [
@@ -539,6 +569,62 @@
           }
         }
       ]
+    },
+    "min": {
+      "description": "Наименьшее допустимое число, само число допустимо (docs/project/contracts/format.md, «Границы чисел»).",
+      "type": "number"
+    },
+    "exclusiveMin": {
+      "description": "Строгая нижняя граница: значение больше этого числа (docs/project/contracts/format.md, «Границы чисел»).",
+      "type": "number"
+    },
+    "max": {
+      "description": "Наибольшее допустимое число, само число допустимо (docs/project/contracts/format.md, «Границы чисел»).",
+      "type": "number"
+    },
+    "numberBounds": {
+      "description": "Границы — только у типов integer и float; min и exclusiveMin вместе не указываются (docs/project/contracts/format.md, «Границы чисел»).",
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "min"
+            ]
+          },
+          {
+            "required": [
+              "exclusiveMin"
+            ]
+          },
+          {
+            "required": [
+              "max"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "integer",
+              "float"
+            ]
+          }
+        },
+        "dependentSchemas": {
+          "exclusiveMin": {
+            "not": {
+              "required": [
+                "min"
+              ]
+            }
+          }
+        }
+      }
     },
     "status": {
       "enum": [
