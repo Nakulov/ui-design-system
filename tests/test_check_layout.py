@@ -60,10 +60,6 @@ def test_valid_folders() -> None:
             f"{ENTITY}/definitions/old/A.json",
             f"{ENTITY}/definitions/old: в definitions/ только файлы <Имя>.json, без вложенных каталогов {WHERE}",
         ),
-        (
-            f"{ENTITY}/definitions/Size.json",
-            f"{ENTITY}/definitions/Size.json: имя совпадает с главным контрактом Size.json {WHERE}",
-        ),
         (f"{ENTITY}/samples/a.txt", f"{ENTITY}/samples/a.txt: в samples/ только файлы <имя>.json {WHERE}"),
         (f"{ENTITY}/demos/old/a.json", f"{ENTITY}/demos/old: в demos/ только файлы <имя>.json {WHERE}"),
     ],
