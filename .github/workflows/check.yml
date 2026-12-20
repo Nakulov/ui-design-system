@@ -22,6 +22,8 @@ jobs:
         run: |
           ruff format --check
           ruff check
+      - name: Тесты Python
+        run: pytest
       - name: Контракты и значения
         run: python3 tools/validate.py
       - name: Набор данных плагина

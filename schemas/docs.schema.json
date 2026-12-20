@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Манифест документации",
+  "description": "Файл docs.json рядом с публичным контрактом: docs/project/figma/manifest.md. Состав секций по виду сущности, образцы и демонстрации проверяет tools/validate.py.",
+  "type": "object",
+  "properties": {
+    "$ref": {
+      "type": "string",
+      "description": "Имя публичного контракта своей сущности."
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    }
+  },
+  "required": [
+    "$ref",
+    "sections"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "section": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "overview",
+            "properties",
+            "variants",
+            "states",
+            "layoutBehavior",
+            "usage",
+            "platformSupport"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "description": "Есть у каждой секции, кроме overview."
+        },
+        "examples": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/example"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sample": {
+          "type": "string",
+          "description": "У компонента: имя образца или «Контракт#имя»."
+        },
+        "demo": {
+          "type": "string",
+          "description": "У core: имя файла из demos/ сущности."
+        },
+        "caption": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*$",
+      "description": "Стабильный идентификатор: не меняется при правках текста и порядка."
+    }
+  }
+}

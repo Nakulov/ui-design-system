@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Отображение сущности в Figma",
+  "description": "Файл figma.json рядом с публичным контрактом: docs/project/figma/figma-json.md. С полем scopes — файл foundation-сущности, без него — файл Figma-компонента. Связь с контрактом и образцами проверяет tools/validate.py.",
+  "type": "object",
+  "if": {
+    "required": [
+      "scopes"
+    ]
+  },
+  "then": {
+    "$ref": "#/$defs/foundation"
+  },
+  "else": {
+    "$ref": "#/$defs/component"
+  },
+  "$defs": {
+    "foundation": {
+      "type": "object",
+      "properties": {
+        "$ref": {
+          "$ref": "#/$defs/contractName"
+        },
+        "scopes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "description": "Области применения переменных (VariableScope Figma), допустимые для их типа."
+        },
+        "publish": {
+          "type": "boolean",
+          "description": "false скрывает переменные от публикации библиотеки; по умолчанию true."
+        }
+      },
+      "required": [
+        "$ref",
+        "scopes"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "$ref": {
+          "$ref": "#/$defs/contractName"
+        },
+        "sample": {
+          "type": "string",
+          "description": "Образец Figma-компонента без variant с образцами; задаётся либо sample, либо variants."
+        },
+        "variants": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "description": "Имя свойства или filled → значение variant → образец."
+        },
+        "iconSample": {
+          "type": "string",
+          "description": "Только у Text: образец компонента text/icon."
+        },
+        "properties": {
+          "$ref": "#/$defs/overrides"
+        }
+      },
+      "required": [
+        "$ref"
+      ],
+      "additionalProperties": false
+    },
+    "contractName": {
+      "type": "string",
+      "description": "Имя публичного контракта своей сущности."
+    },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/override"
+      },
+      "description": "Имя свойства контракта → как оно отображается в Figma."
+    },
+    "override": {
+      "type": "object",
+      "properties": {
+        "as": {
+          "enum": [
+            "variant",
+            "mode",
+            "override",
+            "text",
+            "state",
+            "layer",
+            "render"
+          ],
+          "description": "Вид свойства Figma: docs/project/figma/mapping.md, «Отображение свойств»."
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Отобранные значения variant-свойства."
+        },
+        "properties": {
+          "$ref": "#/$defs/overrides"
+        }
+      },
+      "required": [
+        "as"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
