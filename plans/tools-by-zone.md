@@ -106,7 +106,7 @@ PR 3:
   - [x] Задача 1: `samples.py` и `idea.py` — в `generation/`
   - [x] Задача 2: генератор пресетов отделён от команды
   - [x] Задача 3: документация `generation/`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: чтение контрактов отделено от команд
   - [ ] Задача 4: `contracts.py` — в `registry/`
   - [ ] Задача 5: правило раскладки и место `FRAMES` в документации
@@ -188,8 +188,13 @@ PR 3:
 - [x] 2. Запустить `pytest tests/test_check_presets.py --no-cov` — падает `test_generated_presets` на `assert` с `startswith`: в сообщении «описание не совпадает с выводом tools/presets.py»
 - [x] 3. Текст в `tools/validation/check_presets.py`, `check_preset_files`:
   ```python
+              yield stale(
+                  path,
+                  dumps(repo.json[path]),
+                  expected,
                   "описание не совпадает с генератором: правь tools/generation/presets.py "
                   "и запусти python3 tools/presets.py (docs/project/figma/presets.md, «Описание пресета»)",
+              )
   ```
 - [x] 4. `git mv tools/presets.py tools/generation/presets.py`. В `tools/generation/presets.py`:
   - всё до `AVATAR = …` (первая строка `#!`, докстринг, импорты) заменить на:
@@ -286,15 +291,15 @@ PR 3:
 - [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `187 passed`, порог пройден
-- [ ] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
-- [ ] Что даёт этот PR — проверено: `samples.py` и `idea.py` нет в корне `tools/`, в `tools/presets.py` только запись
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `187 passed`, порог пройден
+- [x] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
+- [x] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
+- [x] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
+- [x] Что даёт этот PR — проверено: `samples.py` и `idea.py` нет в корне `tools/`, в `tools/presets.py` только запись
 
 ## PR 2: чтение контрактов отделено от команд
 **Объём:** `tools/registry/contracts.py` и все его импортёры — ≈ 31 файл; разовое исключение из лимита согласовано: почти везде одна строка импорта
