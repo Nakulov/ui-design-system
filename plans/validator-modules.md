@@ -165,7 +165,7 @@
   - [x] Приёмка
 - PR 7: документация проверяется схемами и модулем с тестами, глобального `errors` нет
   - [x] Задача 12: Структуру `docs.json` и шаблонов документации проверяют схемы
-  - [ ] Задача 13: Документация — функции от `Repo`, глобального `errors` нет
+  - [x] Задача 13: Документация — функции от `Repo`, глобального `errors` нет
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -5239,7 +5239,7 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
 - Изменить: `tests/test_validate.py` — отчёт и код выхода
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_documentation.py`:
 
@@ -5493,7 +5493,7 @@ def test_unused_demo() -> None:
 +    assert capsys.readouterr().out == output
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_documentation.py`:
 
@@ -5809,14 +5809,14 @@ if __name__ == "__main__":
  
  [report]
 -fail_under = 72
-+fail_under = 82
++fail_under = 87
  # Скрипты в папках без __init__.py (PY-LINT-3): без этой строки непокрытый скрипт не попадает в отчёт.
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_documentation.py tests/test_validate.py --no-cov` — `25 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки документации вынесены, глобальный errors удалён» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_documentation.py tests/test_validate.py --no-cov` — `25 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки документации вынесены, глобальный errors удалён» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
