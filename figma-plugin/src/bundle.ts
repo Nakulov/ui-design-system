@@ -1,7 +1,9 @@
 // Набор данных плагина: типы и проверка совместимости (docs/project/architecture/bundle.md).
 
-/** Версия bundleFormat, которую поддерживает плагин (bundle.md, «Совместимость»). */
-export const SUPPORTED_FORMAT = "0.16";
+import { bundleFormat } from "../../spec-versions.json";
+
+/** Версия bundleFormat, с которой собран плагин (bundle.md, «Совместимость»). */
+export const SUPPORTED_FORMAT = bundleFormat;
 
 /** Адрес набора на GitHub Pages по умолчанию (bundle.md, «Доставка»). */
 export const DEFAULT_URL = "https://nakulov.github.io/ui-design-system/bundle.json";
