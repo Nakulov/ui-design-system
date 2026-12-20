@@ -1,0 +1,214 @@
+"""Проверки контрактов: ссылки, типы свойств, варианты, компоненты (docs/project/contracts/format.md)."""
+
+import re
+from collections.abc import Iterator
+from pathlib import Path
+
+from contracts import (
+    APPEARANCE,
+    ROOT,
+    Contract,
+    Registry,
+    id_path,
+    is_element,
+    is_preset,
+    is_sample,
+    is_screen,
+    ref_id,
+)
+from validation.problem import Problem
+from validation.repeats import cycles, duplicates
+from validation.repo import Json, Repo, contract_path
+
+# Ссылка: имя контракта в своей сущности или теме либо идентификатор
+# (docs/project/contracts/format.md, «Ссылки на другие контракты»).
+REF = re.compile(r"([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*")
+
+
+def check_refs(repo: Repo) -> Iterator[Problem]:
+    """Проверяет, что ссылки `$ref` и `extends` записаны верно и ведут на существующий контракт.
+
+    Args:
+        repo: Содержимое репозитория.
+
+    Yields:
+        Ошибки ссылок.
+    """
+    for path, key, ref in _refs(repo):
+        if not REF.fullmatch(ref):
+            yield Problem(
+                path,
+                f"{key} «{ref}»: имя контракта или идентификатор <слой>/<сущность>/<Имя> "
+                "(docs/project/contracts/format.md, «Ссылки на другие контракты»)",
+            )
+        elif id_path(ref_id(ROOT / path, ref), repo.files) is None:
+            yield Problem(path, f"{key} «{ref}»: контракт не найден")
+
+
+def check_reference_cycles(repo: Repo) -> Iterator[Problem]:
+    """Проверяет, что цикл ссылок контрактов проходит через базовую модель; `extends` ссылкой не считается.
+
+    Args:
+        repo: Содержимое репозитория.
+
+    Yields:
+        По ошибке на цикл без базовой модели.
+    """
+    graph = {}
+    for contract in repo.registry:
+        if contract.type != "base":
+            refs = [prop.get("$ref") or prop.get("items", {}).get("$ref") for prop in _properties(contract)]
+            refs += [element.get("$ref") for element in contract.data.get("oneOf", [])]
+            targets = [repo.registry.resolve(contract, ref) for ref in refs]
+            graph[contract.id] = {target.id for target in targets if target and target.type != "base"}
+    for cycle in cycles(graph):
+        yield Problem(
+            contract_path(repo.registry.by_id[cycle[0]]),
+            f"цикл ссылок без базовой модели: {' → '.join(cycle)} "
+            "(docs/project/contracts/format.md, «Ссылки на другие контракты»)",
+        )
+
+
+def check_contracts(repo: Repo) -> Iterator[Problem]:
+    """Проверяет каждый контракт: имя, использование, свойства, варианты, подсказки `sample` и правила компонента.
+
+    Args:
+        repo: Содержимое репозитория.
+
+    Yields:
+        Ошибки контрактов.
+    """
+    referenced = {ref_id(ROOT / path, ref) for path, _, ref in _refs(repo) if REF.fullmatch(ref)}
+    for contract in repo.registry:
+        if contract.name != contract.path.stem:
+            yield Problem(contract_path(contract), f"name «{contract.name}» не совпадает с именем файла")
+        if contract.kind == "helper" and contract.id not in referenced:
+            yield Problem(contract_path(contract), "вспомогательное определение, на которое никто не ссылается")
+        for message in (
+            *_property_messages(repo.registry, contract),
+            *_variant_messages(repo.registry, contract),
+            *_hint_messages(repo.registry, contract),
+            *_component_messages(repo.registry, contract),
+        ):
+            yield Problem(contract_path(contract), message)
+
+
+def _refs(repo: Repo) -> Iterator[tuple[Path, str, str]]:
+    for path, data in repo.json.items():
+        file = ROOT / path
+        if path.name.endswith(".schema.json") or any(
+            skipped(file) for skipped in (is_sample, is_screen, is_element, is_preset)
+        ):
+            continue
+        for node in _walk(data):
+            for key in ("$ref", "extends"):
+                if isinstance(node.get(key), str):
+                    yield path, key, node[key]
+
+
+def _walk(node: Json) -> Iterator[dict[str, Json]]:
+    if isinstance(node, dict):
+        yield node
+        for value in node.values():
+            yield from _walk(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _walk(value)
+
+
+def _properties(contract: Contract) -> list[dict[str, Json]]:
+    return contract.data.get("properties", [])
+
+
+def _property_messages(registry: Registry, contract: Contract) -> Iterator[str]:
+    for prop in _properties(contract):
+        if prop.get("uniqueVariants"):
+            target = registry.resolve(contract, prop["items"].get("$ref"))
+            if target is None or target.type != "oneOf":
+                yield (
+                    f"«{prop['name']}»: uniqueVariants только у массива элементов oneOf "
+                    "(docs/project/contracts/format.md, «Массивы»)"
+                )
+        if "defaultsTo" in prop:
+            yield from _defaults_to_messages(registry, contract, prop)
+        if "default" in prop:
+            yield from _default_messages(registry, contract, prop)
+    for name in duplicates(prop["name"] for prop in registry.properties(contract)):
+        yield f"свойство «{name}» встречается больше одного раза (с учётом свойств базовой модели)"
+
+
+def _defaults_to_messages(registry: Registry, contract: Contract, prop: dict[str, Json]) -> Iterator[str]:
+    where = "(docs/project/contracts/format.md, «Свойства»)"
+    other = next((item for item in _properties(contract) if item["name"] == prop["defaultsTo"]), None)
+    if other is None or other is prop:
+        yield f"«{prop['name']}»: defaultsTo — соседнее свойство этого объекта {where}"
+    elif not other["required"]:
+        yield f"«{prop['name']}»: defaultsTo ссылается только на обязательное свойство {where}"
+    elif "defaultsTo" in other:
+        yield f"«{prop['name']}»: defaultsTo ссылается на «{other['name']}» с defaultsTo — цепочек нет {where}"
+    elif _kind(registry, contract, prop) != _kind(registry, contract, other):
+        yield (
+            f"«{prop['name']}»: тип не совпадает с типом «{other['name']}» "
+            "(defaultsTo, docs/project/contracts/format.md, «Свойства»)"
+        )
+
+
+def _kind(registry: Registry, contract: Contract, prop: dict[str, Json]) -> tuple:
+    return prop.get("type"), prop.get("items"), registry.resolve(contract, prop.get("$ref"))
+
+
+def _default_messages(registry: Registry, contract: Contract, prop: dict[str, Json]) -> Iterator[str]:
+    target = registry.resolve(contract, prop.get("$ref"))
+    if prop.get("type") in ("array", "payload") or (target is not None and target.type == "base"):
+        yield (
+            f"«{prop['name']}»: default не указывается у array, ссылки на base и payload "
+            "(docs/project/contracts/format.md, «Свойства»)"
+        )
+    else:
+        yield from registry.property_value_errors(contract, prop, prop["default"], f"«{prop['name']}».default")
+
+
+def _variant_messages(registry: Registry, contract: Contract) -> Iterator[str]:
+    for element in contract.data.get("oneOf", []):
+        target = registry.resolve(contract, element.get("$ref"))
+        if element.get("inline") and target and target.type != "enum":
+            yield (
+                f"«{element['$ref']}»: inline ссылается только на enum "
+                "(docs/project/contracts/format.md, «Композиция типов»)"
+            )
+    for name in duplicates(variant.name for variant in registry.variants(contract)):
+        yield f"вариант «{name}» после разворачивания встречается больше одного раза"
+
+
+def _hint_messages(registry: Registry, contract: Contract) -> Iterator[str]:
+    """Подсказки `sample` — допустимые значения своего типа (docs/project/contracts/files.md, «Образцы»)."""
+    if "sample" in contract.data:
+        yield from registry.value_errors(contract.data["sample"], contract, "sample")
+    for prop in _properties(contract):
+        if "sample" in prop:
+            yield from registry.property_value_errors(contract, prop, prop["sample"], f"«{prop['name']}».sample")
+    for element in contract.data.get("oneOf", []):
+        if "sample" in element:
+            yield from registry.value_errors(element["sample"], element["type"], f"«{element['name']}».sample")
+
+
+def _component_messages(registry: Registry, contract: Contract) -> Iterator[str]:
+    where = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
+    is_component = contract.kind == "public" and contract.layer == "components"
+    if "extends" not in contract.data:
+        if is_component:
+            yield f"публичный контракт components/ указывает extends и appearanceContext {where}"
+        return
+    if not is_component:
+        yield f"extends допустим только у публичных контрактов components/ {where}"
+    if registry.base(contract) is None:
+        yield f"extends ссылается только на контракт типа base {where}"
+    appearance = registry.by_id.get(APPEARANCE)
+    allowed = {variant.name for variant in registry.variants(appearance)} if appearance else set()
+    for name in contract.data["appearanceContext"]:
+        if name not in allowed:
+            yield f"appearanceContext: «{name}» — не вариант Appearance"
+    if "selectable" in contract.data["appearanceContext"]:
+        selected = next((prop for prop in _properties(contract) if prop["name"] == "selected"), None)
+        if not selected or selected.get("type") != "boolean" or not selected["required"]:
+            yield "при контексте selectable нужно обязательное свойство selected типа boolean"

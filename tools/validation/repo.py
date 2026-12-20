@@ -18,6 +18,8 @@ class Repo:
         registry: Контракты с верной структурой.
         checklist: Чеклист готовности; None — файла нет или он битый.
         presets: Описания пресетов с верной структурой.
+        values: Файлы значений с верной структурой.
+        svg: Текст рисунков SVG.
     """
 
     files: frozenset[Path] = frozenset()
@@ -25,6 +27,8 @@ class Repo:
     registry: Registry = field(default_factory=lambda: Registry([]))
     checklist: Json = None
     presets: dict[Path, Json] = field(default_factory=dict)
+    values: dict[Path, Json] = field(default_factory=dict)
+    svg: dict[Path, str] = field(default_factory=dict)
 
 
 def contract_path(contract: Contract) -> Path:

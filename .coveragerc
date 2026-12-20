@@ -5,7 +5,7 @@ source = .
 omit = tests/*
 
 [report]
-fail_under = 39
+fail_under = 52
 # Скрипты в папках без __init__.py (PY-LINT-3): без этой строки непокрытый скрипт не попадает в отчёт.
 include_namespace_packages = True
 exclude_also =

@@ -150,9 +150,9 @@
   - [x] Задача 5: Пресеты — функции от `Repo`
   - [x] Приёмка
 - PR 3: контракты и значения проверяются отдельными модулями с тестами
-  - [ ] Задача 6: Контракты — функции от `Repo`
-  - [ ] Задача 7: Значения — функции от `Repo`
-  - [ ] Приёмка
+  - [x] Задача 6: Контракты — функции от `Repo`
+  - [x] Задача 7: Значения — функции от `Repo`
+  - [x] Приёмка
 - PR 4: раскладку и README проверяет отдельный модуль с тестами
   - [ ] Задача 8: Раскладка и README — функции от `Repo`
   - [ ] Приёмка
@@ -1966,7 +1966,7 @@ def _stand_in(catalog: _Catalog, node: Json) -> Json:
 - Создать: `tests/test_check_contracts.py` — каждое сообщение модуля
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_contracts.py`:
 
@@ -2175,7 +2175,7 @@ def test_selectable_needs_selected() -> None:
     ]
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_contracts.py`:
 
@@ -2499,9 +2499,9 @@ def _component_messages(registry: Registry, contract: Contract) -> Iterator[str]
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_contracts.py --no-cov` — `21 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки контрактов вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_contracts.py --no-cov` — `21 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки контрактов вынесены в модуль» — тест и код вместе
 
 ### Задача 7: Значения — функции от `Repo`
 
@@ -2515,7 +2515,7 @@ def _component_messages(registry: Registry, contract: Contract) -> Iterator[str]
 - Изменить: `tests/test_load.py` — чтение, раскладка, структура
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_values.py`:
 
@@ -2738,7 +2738,7 @@ def test_theme_has_modes_of_default() -> None:
 +    assert repo.svg == {}
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_values.py`:
 
@@ -3082,18 +3082,18 @@ def _values_file(repo: Repo, theme_file: Path, target: Contract) -> Path:
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_values.py tests/test_load.py --no-cov` — `31 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки значений вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_values.py tests/test_load.py --no-cov` — `31 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки значений вынесены в модуль» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
-- [ ] В описании PR названы отличия от старого поведения: только порядок строк
+- [x] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
+- [x] В описании PR названы отличия от старого поведения: только порядок строк
 
 ## PR 4: раскладку и README проверяет отдельный модуль с тестами
 **Объём:** `.coveragerc`, `tests/test_check_layout.py`, `tools/requirements.txt`, `tools/validate.py`, `tools/validation/check_layout.py`, `tools/validation/load.py`, `tools/validation/repo.py`; 7 файлов

@@ -53,6 +53,16 @@ def test_not_utf8_reported(root: Path) -> None:
     assert report(root)[0].startswith("figma/releaseChecklist.json: некорректный JSON: 'utf-8' codec")
 
 
+def test_text_not_utf8_reported(root: Path) -> None:
+    (root / "themes").mkdir()
+    (root / "themes/plus.svg").write_bytes(b"\xff")
+
+    repo, problems = load(root)
+
+    assert str(problems[0]).startswith("themes/plus.svg: файл не в UTF-8: 'utf-8' codec")
+    assert repo.svg == {}
+
+
 def test_field_not_allowed_here() -> None:
     schema = {"not": {"required": ["default"]}}
 

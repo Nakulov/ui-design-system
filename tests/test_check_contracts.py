@@ -1,0 +1,202 @@
+from pathlib import Path
+
+import pytest
+
+from contracts import ROOT, Contract, Registry
+from validation.check_contracts import check_contracts, check_reference_cycles, check_refs
+from validation.repo import Repo
+
+IMAGE = "contracts/components/image/Image.json"
+SOURCE = "contracts/components/image/definitions/ImageSource.json"
+SIZE = "contracts/foundation/size/Size.json"
+COMPONENT = ("contracts/core/component/Component.json", {"type": "base", "properties": []})
+APPEARANCE = (
+    "contracts/core/appearance/Appearance.json",
+    {"type": "enum", "values": [{"name": "plain"}, {"name": "selectable"}]},
+)
+PROPERTIES = "(docs/project/contracts/format.md, «Свойства»)"
+COMPONENTS = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
+
+
+def repo(*contracts: tuple[str, dict]) -> Repo:
+    data = {Path(path): {"name": Path(path).stem, **value} for path, value in contracts}
+    registry = Registry([Contract(ROOT / path, value) for path, value in data.items()])
+    return Repo(files=frozenset(data), json=data, registry=registry)
+
+
+def report(*contracts: tuple[str, dict]) -> list[str]:
+    return [problem.message for problem in check_contracts(repo(*contracts))]
+
+
+def size(*properties: dict, **changes: object) -> tuple[str, dict]:
+    return SIZE, {"type": "object", "properties": list(properties)} | changes
+
+
+def prop(name: str, *, required: bool = True, **kind: object) -> dict:
+    return {"name": name, "required": required, **kind}
+
+
+def image(*properties: dict, **changes: object) -> tuple[str, dict]:
+    data = {"type": "object", "extends": "core/component/Component", "appearanceContext": ["plain"]}
+    return IMAGE, data | {"properties": list(properties)} | changes
+
+
+def test_valid_contracts() -> None:
+    source = (
+        SOURCE,
+        {"type": "oneOf", "oneOf": [{"name": "url", "type": "string", "sample": "a"}], "sample": {"url": "b"}},
+    )
+    selected = prop("selected", type="boolean", default=False)
+    contracts = (
+        COMPONENT,
+        APPEARANCE,
+        source,
+        image(prop("source", **{"$ref": "ImageSource"}), selected, appearanceContext=["selectable"]),
+    )
+
+    assert report(*contracts) == []
+    assert list(check_refs(repo(*contracts))) == []
+
+
+def test_name_and_unused_helper() -> None:
+    assert report((SOURCE, {"name": "Source", "type": "enum", "values": []})) == [
+        "name «Source» не совпадает с именем файла",
+        "вспомогательное определение, на которое никто не ссылается",
+    ]
+
+
+def test_ref_format_and_target() -> None:
+    nested = {"oneOf": [{"$ref": "size"}, {"$ref": "Lost"}]}
+
+    assert [str(problem) for problem in check_refs(repo((SIZE, nested)))] == [
+        (
+            f"{SIZE}: $ref «size»: имя контракта или идентификатор <слой>/<сущность>/<Имя> "
+            "(docs/project/contracts/format.md, «Ссылки на другие контракты»)"
+        ),
+        f"{SIZE}: $ref «Lost»: контракт не найден",
+    ]
+
+
+def test_refs_of_models_not_checked() -> None:
+    model = {Path("screens/home.json"): {"$ref": "Lost"}, Path("schemas/a.schema.json"): {"$ref": "#/$defs/a"}}
+
+    assert list(check_refs(Repo(json=model))) == []
+
+
+def test_cycle_without_base() -> None:
+    contracts = repo(size(prop("child", type="array", items={"$ref": "Size"})))
+
+    assert [str(problem) for problem in check_reference_cycles(contracts)] == [
+        (
+            f"{SIZE}: цикл ссылок без базовой модели: foundation/size/Size → foundation/size/Size "
+            "(docs/project/contracts/format.md, «Ссылки на другие контракты»)"
+        )
+    ]
+
+
+def test_cycle_through_base() -> None:
+    base = (COMPONENT[0], {"type": "base", "properties": [prop("child", **{"$ref": "foundation/size/Size"})]})
+
+    assert list(check_reference_cycles(repo(base, size(prop("owner", **{"$ref": "core/component/Component"}))))) == []
+
+
+def test_unique_variants_only_for_one_of() -> None:
+    assert report(size(prop("tags", type="array", items={"type": "string"}, uniqueVariants=True))) == [
+        "«tags»: uniqueVariants только у массива элементов oneOf (docs/project/contracts/format.md, «Массивы»)"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("other", "message"),
+    [
+        (prop("c", type="string"), f"«a»: defaultsTo — соседнее свойство этого объекта {PROPERTIES}"),
+        (
+            prop("b", required=False, type="string"),
+            f"«a»: defaultsTo ссылается только на обязательное свойство {PROPERTIES}",
+        ),
+        (
+            prop("b", type="integer"),
+            "«a»: тип не совпадает с типом «b» (defaultsTo, docs/project/contracts/format.md, «Свойства»)",
+        ),
+    ],
+)
+def test_defaults_to(other: dict, message: str) -> None:
+    assert report(size(prop("a", type="string", defaultsTo="b"), other)) == [message]
+
+
+def test_defaults_to_chain() -> None:
+    first, second = prop("a", type="string", defaultsTo="b"), prop("b", type="string", defaultsTo="c")
+
+    assert report(size(first, second, prop("c", type="string"))) == [
+        f"«a»: defaultsTo ссылается на «b» с defaultsTo — цепочек нет {PROPERTIES}"
+    ]
+
+
+def test_default_not_allowed() -> None:
+    assert report(
+        COMPONENT,
+        size(prop("a", type="payload", default={}), prop("b", default={}, **{"$ref": "core/component/Component"})),
+    ) == [f"«{name}»: default не указывается у array, ссылки на base и payload {PROPERTIES}" for name in ("a", "b")]
+
+
+def test_default_of_wrong_type() -> None:
+    assert report(size(prop("a", type="integer", default="s"))) == ["«a».default: 's' — не integer"]
+
+
+def test_property_repeated() -> None:
+    assert report(size(prop("a", type="string"), prop("a", type="string"))) == [
+        "свойство «a» встречается больше одного раза (с учётом свойств базовой модели)"
+    ]
+
+
+def test_inline_only_for_enum() -> None:
+    source = (SOURCE, {"type": "object", "properties": []})
+    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "components/image/ImageSource", "inline": True}]})
+
+    assert report(source, one_of) == [
+        (
+            "«components/image/ImageSource»: inline ссылается только на enum "
+            "(docs/project/contracts/format.md, «Композиция типов»)"
+        )
+    ]
+
+
+def test_variant_repeated() -> None:
+    assert report((SIZE, {"type": "enum", "values": [{"name": "m"}, {"name": "m"}]})) == [
+        "вариант «m» после разворачивания встречается больше одного раза"
+    ]
+
+
+def test_hints_of_wrong_type() -> None:
+    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"name": "fixed", "type": "integer", "sample": "s"}]})
+
+    assert report(size(prop("a", type="string", sample=1), sample={})) == [
+        "sample: нет обязательного поля «a»",
+        "«a».sample: 1 — не string",
+    ]
+    assert report(one_of) == ["«fixed».sample: 's' — не integer"]
+
+
+def test_component_without_extends() -> None:
+    assert report((IMAGE, {"type": "object", "properties": []})) == [
+        f"публичный контракт components/ указывает extends и appearanceContext {COMPONENTS}"
+    ]
+
+
+def test_extends_outside_components() -> None:
+    assert report(COMPONENT, APPEARANCE, size(extends="core/component/Component", appearanceContext=["plain"])) == [
+        f"extends допустим только у публичных контрактов components/ {COMPONENTS}"
+    ]
+
+
+def test_extends_not_base_and_unknown_context() -> None:
+    assert report(image(extends="core/appearance/Appearance", appearanceContext=["glass"]), APPEARANCE) == [
+        f"extends ссылается только на контракт типа base {COMPONENTS}",
+        "appearanceContext: «glass» — не вариант Appearance",
+    ]
+
+
+def test_selectable_needs_selected() -> None:
+    assert report(COMPONENT, APPEARANCE, image(appearanceContext=["selectable"])) == [
+        "при контексте selectable нужно обязательное свойство selected типа boolean"
+    ]
