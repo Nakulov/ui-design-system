@@ -42,9 +42,11 @@
     {
       "name": "viewportFraction",
       "type": "float",
+      "exclusiveMin": 0,
+      "max": 1,
       "required": false,
       "sample": 0.4,
-      "description": "Размер ячейки вдоль оси — доля окна за вычетом contentPadding, 0 < значение ≤ 1. Если не задан, элемент меряется своим layout"
+      "description": "Размер ячейки вдоль оси — доля окна за вычетом contentPadding. Если не задан, элемент меряется своим layout"
     }
   ]
 }

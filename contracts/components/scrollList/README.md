@@ -5688,16 +5688,12 @@ sealed interface ScrollListGridSpan {
 
 ## Ограничения и открытые вопросы
 
-- `viewportFraction` — в пределах `0 < значение ≤ 1`; формат это ограничение не выражает, валидатор его не
-  проверяет.
 - Не проверено: поведение прилипающего `header` в перевёрнутом списке на Compose (`stickyHeader` и `reverseLayout`) и
   SwiftUI (`LazyVStack(pinnedViews:)`) — поведение во время работы, компиляцией не проверяется; проверяется на этапе
   5.
 - Не проверено: способ `reversed` в SwiftUI — прямого аналога `reverseLayout` нет; проверяется на этапе 5.
 - Не проверено: учитывают ли `Modifier.fillParentMaxWidth` в Compose и `.containerRelativeFrame` в SwiftUI отступ
   `contentPadding` при расчёте `viewportFraction`; проверяется на этапе 5.
-- `fixed` у `columns` / `rows` и `count` у `span` — не меньше 1; формат это ограничение не выражает, валидатор его не
-  проверяет.
 - Не проверено: прилипающий `header` в сетке Compose (`stickyHeader` у `LazyGridScope`) и SwiftUI (`Section` в
   `LazyVStack(pinnedViews:)` со строками из ячеек); проверяется на этапе 5.
 - Не проверено: учитывает ли `.containerRelativeFrame` в SwiftUI отступ `contentPadding` (`.contentMargins`) при
@@ -5705,7 +5701,6 @@ sealed interface ScrollListGridSpan {
 - Не проверено: вертикальная сетка внутри горизонтального списка — в Compose `LazyVerticalGrid` с неограниченной
   шириной, вероятно, падает; правило вложенной прокрутки (платформа не падает) распространяется и на этот случай,
   способ — на этапе 5.
-- `initialPage` — не меньше 0; формат это ограничение не выражает, валидатор его не проверяет.
 - Не проверено: учитывает ли `.paging` в SwiftUI (iOS 17) отступ `.contentMargins` — страница пейджера при ненулевом
   `contentPadding`; проверяется на этапе 5.
 - Не проверено: пейджер с `hug` поперёк оси — Compose `HorizontalPager` с `wrapContentHeight` и SwiftUI

@@ -7,9 +7,10 @@
 import json
 import re
 from collections import Counter
-from collections.abc import Collection
+from collections.abc import Collection, Iterator
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACTS = ROOT / "contracts"
@@ -56,6 +57,9 @@ PRIMITIVES = {
     "color": lambda v: isinstance(v, str) and re.fullmatch(r"#[0-9A-F]{6}([0-9A-F]{2})?", v) is not None,
     "payload": lambda v: v is not None,
 }
+
+# Типы, у которых бывают границы (docs/project/contracts/format.md, «Границы чисел»).
+NUMBERS = ("integer", "float")
 
 
 def is_contract(path):  # noqa: ANN001, ANN201
@@ -176,6 +180,25 @@ def has_default(prop):  # noqa: ANN001, ANN201
     Свойства — docs/project/contracts/format.md, «Свойства».
     """
     return "default" in prop or "defaultsTo" in prop
+
+
+def bound_errors(value: object, bounds: dict[str, Any], at: str) -> Iterator[str]:
+    """Сверяет число с границами (docs/project/contracts/format.md, «Границы чисел»).
+
+    Args:
+        value: Число; у описания без границ — любое значение.
+        bounds: Описание свойства или элемента `oneOf`, где записаны границы.
+        at: Путь к значению.
+
+    Yields:
+        По ошибке на нарушенную границу.
+    """
+    if "min" in bounds and value < bounds["min"]:
+        yield f"{at}: {value} — меньше {bounds['min']}"
+    if "exclusiveMin" in bounds and value <= bounds["exclusiveMin"]:
+        yield f"{at}: {value} — должно быть больше {bounds['exclusiveMin']}"
+    if "max" in bounds and value > bounds["max"]:
+        yield f"{at}: {value} — больше {bounds['max']}"
 
 
 @dataclass(eq=False)
@@ -337,6 +360,7 @@ class Registry:  # noqa: D101
                     )
                     if mine and theirs and mine != theirs:
                         yield f"{at}.{prop['name']}: {mine}, а у «{other}» — {theirs}: реализация та же (defaultsTo)"
+            yield from self.order_errors(properties, value, at)
             appearance = value.get("appearance")
             context = kind.data.get("appearanceContext")
             if context and isinstance(appearance, dict) and len(appearance) == 1:
@@ -353,15 +377,74 @@ class Registry:  # noqa: D101
                 if name not in variants or not variants[name].has_data:
                     yield f"{at}: «{name}» — не вариант с данными {kind.name}"
                 else:
-                    yield from self.value_errors(data, variants[name].target, f"{at}.{name}")
+                    variant = variants[name]
+                    yield from self.checked_errors(data, variant.target, variant.element, f"{at}.{name}")
             else:
                 yield f"{at}: ожидается имя варианта {kind.name} или объект с одним ключом"
+
+    def checked_errors(self, value: object, kind: str | Contract, bounds: dict[str, Any], at: str) -> Iterator[str]:
+        """Проверяет запись значения, а у верно записанного — и границы.
+
+        Args:
+            value: Значение.
+            kind: Примитивный тип или контракт.
+            bounds: Описание свойства или элемента `oneOf`, где записаны границы.
+            at: Путь к значению.
+
+        Yields:
+            Ошибки записи; их нет — нарушенные границы.
+        """
+        errors = list(self.value_errors(value, kind, at))
+        yield from errors or bound_errors(value, bounds, at)
+
+    def order_errors(
+        self, properties: list[tuple[Contract, dict[str, Any]]], value: dict[str, Any], at: str
+    ) -> Iterator[str]:
+        """Сверяет свойства объекта с `notLessThan` (docs/project/contracts/format.md, «Границы чисел»).
+
+        Args:
+            properties: Пары (контракт, где объявлено свойство; свойство).
+            value: Объект.
+            at: Путь к объекту.
+
+        Yields:
+            По ошибке на число меньше числа соседнего свойства.
+        """
+        filled = {prop["name"]: prop["default"] for _, prop in properties if "default" in prop} | value
+        filled |= {
+            prop["name"]: filled[prop["defaultsTo"]]
+            for _, prop in properties
+            if prop["name"] not in filled and prop.get("defaultsTo") in filled
+        }
+        numbers = {prop["name"]: self.number(owner, prop, filled.get(prop["name"])) for owner, prop in properties}
+        for _, prop in properties:
+            number, least = numbers[prop["name"]], numbers.get(prop.get("notLessThan"))
+            if number is not None and least is not None and number < least:
+                yield f"{at}.{prop['name']}: {number} — меньше «{prop['notLessThan']}» ({least})"
+
+    def number(self, owner: Contract, prop: dict[str, Any], value: object) -> float | None:
+        """Находит число в значении свойства.
+
+        Args:
+            owner: Контракт, где объявлено свойство.
+            prop: Свойство.
+            value: Значение свойства; None — значения нет.
+
+        Returns:
+            Само число или число варианта `oneOf`; None — числа нет или тип неверный.
+        """
+        kind = prop.get("type")
+        target = self.resolve(owner, prop.get("$ref"))
+        if target is not None and isinstance(value, dict) and len(value) == 1:
+            name, value = next(iter(value.items()))
+            kind = next((variant.target for variant in self.variants(target) if variant.name == name), None)
+        return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
 
     def property_value_errors(self, owner, prop, value, at):  # noqa: ANN001, ANN201, D102
         if prop.get("type") != "array":
             kind = self.resolve(owner, prop["$ref"]) if "$ref" in prop else prop["type"]
             if kind is not None:
-                yield from self.value_errors(value, kind, at)
+                yield from self.checked_errors(value, kind, prop, at)
             return
         if not isinstance(value, list) or not value:
             yield f"{at}: ожидается непустой массив"
@@ -443,19 +526,11 @@ class Registry:  # noqa: D101
             if prop["name"] in value and target is not None and target.type == "object" and self.base(target) is None:
                 yield from self.state_trees(value[prop["name"]], target, f"{at}.{prop['name']}")
 
-    def text_field_errors(self, data, at):  # noqa: ANN001, ANN201, C901
+    def text_field_errors(self, data, at):  # noqa: ANN001, ANN201
         """Правила TextField, которых нет в контракте (contracts/components/textField/README.md, «Варианты»)."""
         lines = data.get("lines")
         multi = lines.get("multi") if isinstance(lines, dict) else None
         if isinstance(multi, dict):
-            low, high = multi.get("min"), multi.get("max")
-            count = high.get("count") if isinstance(high, dict) else None
-            if isinstance(low, int) and low < 1:
-                yield f"{at}.lines.multi.min: {low} — меньше 1"
-            if isinstance(count, int) and count < 1:
-                yield f"{at}.lines.multi.max.count: {count} — меньше 1"
-            if isinstance(low, int) and isinstance(count, int) and low > count:
-                yield f"{at}.lines.multi: min {low} больше max {count}"
             if data.get("secure") is True:
                 yield f"{at}.secure: скрытый ввод только в однострочном поле"
             keyboard = data.get("keyboard")

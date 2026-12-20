@@ -16,6 +16,7 @@ APPEARANCE = (
 )
 PROPERTIES = "(docs/project/contracts/format.md, «Свойства»)"
 COMPONENTS = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
+BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 
 
 def repo(*contracts: tuple[str, dict]) -> Repo:
@@ -200,3 +201,78 @@ def test_selectable_needs_selected() -> None:
     assert report(COMPONENT, APPEARANCE, image(appearanceContext=["selectable"])) == [
         "при контексте selectable нужно обязательное свойство selected типа boolean"
     ]
+
+
+def test_default_and_sample_out_of_bounds() -> None:
+    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"name": "fixed", "type": "integer", "min": 1, "sample": 0}]})
+
+    assert report(size(prop("a", type="integer", min=1, default=0, sample=-1))) == [
+        "«a».default: 0 — меньше 1",
+        "«a».sample: -1 — меньше 1",
+    ]
+    assert report(one_of) == ["«fixed».sample: 0 — меньше 1"]
+
+
+@pytest.mark.parametrize(
+    ("kind", "message"),
+    [
+        ({"type": "integer", "min": 5, "max": 1}, "min 5 больше max 1"),
+        ({"type": "float", "exclusiveMin": 1, "max": 1}, "exclusiveMin 1 не меньше max 1"),
+        ({"type": "integer", "min": 0.5}, "граница 0.5 — не integer"),
+    ],
+)
+def test_bounds(kind: dict, message: str) -> None:
+    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"name": "a", **kind}]})
+
+    assert report(size(prop("a", **kind))) == [f"«a»: {message} {BOUNDS}"]
+    assert report(one_of) == [f"«a»: {message} {BOUNDS}"]
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [
+        {"type": "integer", "min": 3, "max": 3},
+        {"type": "float", "exclusiveMin": 0.5, "max": 1},
+    ],
+)
+def test_bounds_valid(kind: dict) -> None:
+    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"name": "a", **kind}]})
+
+    assert report(size(prop("a", **kind))) == []
+    assert report(one_of) == []
+
+
+@pytest.mark.parametrize("low", [prop("b", type="integer"), prop("low", type="string")])
+def test_not_less_than_target(low: dict) -> None:
+    assert report(size(low, prop("a", type="integer", notLessThan="low"))) == [
+        f"«a»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
+    ]
+
+
+def test_not_less_than_itself() -> None:
+    assert report(size(prop("a", type="integer", notLessThan="a"))) == [
+        f"«a»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
+    ]
+
+
+def test_not_less_than_without_single_number() -> None:
+    numbers = [{"name": name, "type": "integer"} for name in ("count", "share")]
+    source = (SOURCE, {"type": "oneOf", "oneOf": numbers})
+    message = f"notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
+    names = (
+        SOURCE,
+        {"type": "oneOf", "oneOf": [{"name": "path", "type": "string"}, {"name": "url", "type": "string"}]},
+    )
+    one = (
+        SOURCE,
+        {"type": "oneOf", "oneOf": [{"name": "count", "type": "integer"}, {"name": "url", "type": "string"}]},
+    )
+    contract = image(
+        prop("low", type="integer"),
+        prop("a", type="string", notLessThan="low"),
+        prop("b", notLessThan="low", **{"$ref": "ImageSource"}),
+    )
+
+    assert report(COMPONENT, APPEARANCE, source, contract) == [f"«a»: {message}", f"«b»: {message}"]
+    assert report(COMPONENT, APPEARANCE, names, contract) == [f"«a»: {message}", f"«b»: {message}"]
+    assert report(COMPONENT, APPEARANCE, one, contract) == [f"«a»: {message}"]
