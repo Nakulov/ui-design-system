@@ -16,6 +16,7 @@ APPEARANCE = (
 )
 PROPERTIES = "(docs/project/contracts/format.md, «Свойства»)"
 COMPONENTS = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
+BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 
 
 def repo(*contracts: tuple[str, dict]) -> Repo:
@@ -210,3 +211,44 @@ def test_default_and_sample_out_of_bounds() -> None:
         "«a».sample: -1 — меньше 1",
     ]
     assert report(one_of) == ["«fixed».sample: 0 — меньше 1"]
+
+
+@pytest.mark.parametrize(
+    ("kind", "message"),
+    [
+        ({"type": "integer", "min": 5, "max": 1}, "min 5 больше max 1"),
+        ({"type": "float", "exclusiveMin": 1, "max": 1}, "exclusiveMin 1 не меньше max 1"),
+        ({"type": "integer", "min": 0.5}, "граница 0.5 — не integer"),
+    ],
+)
+def test_bounds(kind: dict, message: str) -> None:
+    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"name": "a", **kind}]})
+
+    assert report(size(prop("a", **kind))) == [f"«a»: {message} {BOUNDS}"]
+    assert report(one_of) == [f"«a»: {message} {BOUNDS}"]
+
+
+@pytest.mark.parametrize("low", [prop("b", type="integer"), prop("low", type="string")])
+def test_not_less_than_target(low: dict) -> None:
+    assert report(size(low, prop("a", type="integer", notLessThan="low"))) == [
+        f"«a»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
+    ]
+
+
+def test_not_less_than_itself() -> None:
+    assert report(size(prop("a", type="integer", notLessThan="a"))) == [
+        f"«a»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
+    ]
+
+
+def test_not_less_than_without_single_number() -> None:
+    numbers = [{"name": name, "type": "integer"} for name in ("count", "share")]
+    source = (SOURCE, {"type": "oneOf", "oneOf": numbers})
+    message = f"notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
+    contract = image(
+        prop("low", type="integer"),
+        prop("a", type="string", notLessThan="low"),
+        prop("b", notLessThan="low", **{"$ref": "ImageSource"}),
+    )
+
+    assert report(COMPONENT, APPEARANCE, source, contract) == [f"«a»: {message}", f"«b»: {message}"]

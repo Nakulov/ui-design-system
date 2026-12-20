@@ -6,6 +6,8 @@ from pathlib import Path
 
 from registry.contracts import (
     APPEARANCE,
+    NUMBERS,
+    PRIMITIVES,
     ROOT,
     Contract,
     Registry,
@@ -23,6 +25,7 @@ from validation.repo import Json, Repo, contract_path
 # Ссылка: имя контракта в своей сущности или теме либо идентификатор
 # (docs/project/contracts/format.md, «Ссылки на другие контракты»).
 REF = re.compile(r"([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*")
+BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 
 
 def check_refs(repo: Repo) -> Iterator[Problem]:
@@ -133,6 +136,9 @@ def _property_messages(registry: Registry, contract: Contract) -> Iterator[str]:
             yield from _defaults_to_messages(registry, contract, prop)
         if "default" in prop:
             yield from _default_messages(registry, contract, prop)
+        yield from _bound_messages(prop)
+        if "notLessThan" in prop:
+            yield from _not_less_than_messages(registry, contract, prop)
     for name in duplicates(prop["name"] for prop in registry.properties(contract)):
         yield f"свойство «{name}» встречается больше одного раза (с учётом свойств базовой модели)"
 
@@ -168,6 +174,31 @@ def _default_messages(registry: Registry, contract: Contract, prop: dict[str, Js
         yield from registry.property_value_errors(contract, prop, prop["default"], f"«{prop['name']}».default")
 
 
+def _bound_messages(item: dict[str, Json]) -> Iterator[str]:
+    """Границы свойства или элемента `oneOf` записаны по его типу, нижняя — не больше верхней."""
+    bounds = {key: item[key] for key in ("min", "exclusiveMin", "max") if key in item}
+    if item.get("type") == "integer":
+        for bound in bounds.values():
+            if not PRIMITIVES["integer"](bound):
+                yield f"«{item['name']}»: граница {bound} — не integer {BOUNDS}"
+    if "max" not in bounds:
+        return
+    if "min" in bounds and bounds["min"] > bounds["max"]:
+        yield f"«{item['name']}»: min {bounds['min']} больше max {bounds['max']} {BOUNDS}"
+    if "exclusiveMin" in bounds and bounds["exclusiveMin"] >= bounds["max"]:
+        yield f"«{item['name']}»: exclusiveMin {bounds['exclusiveMin']} не меньше max {bounds['max']} {BOUNDS}"
+
+
+def _not_less_than_messages(registry: Registry, contract: Contract, prop: dict[str, Json]) -> Iterator[str]:
+    other = next((item for item in _properties(contract) if item["name"] == prop["notLessThan"]), None)
+    if other is None or other is prop or other.get("type") not in NUMBERS:
+        yield f"«{prop['name']}»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
+    target = registry.resolve(contract, prop.get("$ref"))
+    numbers = [variant for variant in registry.variants(target) if variant.target in NUMBERS] if target else []
+    if prop.get("type") not in NUMBERS and len(numbers) != 1:
+        yield f"«{prop['name']}»: notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
+
+
 def _variant_messages(registry: Registry, contract: Contract) -> Iterator[str]:
     for element in contract.data.get("oneOf", []):
         target = registry.resolve(contract, element.get("$ref"))
@@ -176,6 +207,7 @@ def _variant_messages(registry: Registry, contract: Contract) -> Iterator[str]:
                 f"«{element['$ref']}»: inline ссылается только на enum "
                 "(docs/project/contracts/format.md, «Композиция типов»)"
             )
+        yield from _bound_messages(element)
     for name in duplicates(variant.name for variant in registry.variants(contract)):
         yield f"вариант «{name}» после разворачивания встречается больше одного раза"
 

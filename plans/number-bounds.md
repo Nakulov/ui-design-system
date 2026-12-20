@@ -103,7 +103,7 @@
   - [x] Задача 1: Формат описывает границы
   - [x] Задача 2: Значение сверяется с границами
   - [x] Задача 3: Значение сверяется с соседним свойством
-  - [ ] Задача 4: Границы контракта согласованы
+  - [x] Задача 4: Границы контракта согласованы
   - [ ] Приёмка
 - PR 2: границы у полей компонентов
   - [ ] Задача 5: Границы `ScrollList`
@@ -534,7 +534,7 @@
 - Изменить: `tests/test_check_contracts.py` — тест на каждое сообщение
 - Изменить: `tools/validation/check_contracts.py:123`, `:171` — проверка границ контракта
 
-- [ ] 1. Падающие тесты в `tests/test_check_contracts.py`. После константы `COMPONENTS`:
+- [x] 1. Падающие тесты в `tests/test_check_contracts.py`. После константы `COMPONENTS`:
   ```python
   BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
   ```
@@ -580,8 +580,8 @@
 
       assert report(COMPONENT, APPEARANCE, source, contract) == [f"«a»: {message}", f"«b»: {message}"]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падают 7 случаев: `assert [] == ['«a»: min 5 больше max 1 (docs/project/contracts/format.md, «Границы чисел»)']`
-- [ ] 3. Минимальный код в `tools/validation/check_contracts.py`. В импорт из `registry.contracts` после `APPEARANCE` — `NUMBERS` и `PRIMITIVES`. После импортов:
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падают 7 случаев: `assert [] == ['«a»: min 5 больше max 1 (docs/project/contracts/format.md, «Границы чисел»)']`
+- [x] 3. Минимальный код в `tools/validation/check_contracts.py`. В импорт из `registry.contracts` после `APPEARANCE` — `NUMBERS` и `PRIMITIVES`. После импортов:
   ```python
   BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
   ```
@@ -621,9 +621,9 @@
       if prop.get("type") not in NUMBERS and len(numbers) != 1:
           yield f"«{prop['name']}»: notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
   ```
-- [ ] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`, упавших нет
-- [ ] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`, упавших нет
+- [x] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `pytest` — `passed`, порог покрытия пройден
