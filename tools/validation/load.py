@@ -1,7 +1,7 @@
 """Чтение репозитория: единственное место валидатора, которое обращается к диску."""
 
 import json
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -15,6 +15,7 @@ from validation.repo import Json, Repo
 CONTRACT_SCHEMA = Path("schemas/contract.schema.json")
 CHECKLIST_SCHEMA = Path("schemas/releaseChecklist.schema.json")
 PRESET_SCHEMA = Path("schemas/preset.schema.json")
+VALUES_SCHEMA = Path("schemas/values.schema.json")
 
 
 def load(root: Path) -> tuple[Repo, list[Problem]]:
@@ -42,12 +43,15 @@ def load(root: Path) -> tuple[Repo, list[Problem]]:
     valid_contracts = _valid(contracts, CONTRACT_SCHEMA, data, problems)
     checklist = {path: value for path, value in data.items() if path == CHECKLIST_FILE}
     presets = {path: value for path, value in data.items() if is_preset(ROOT / path)}
+    values = {path: value for path, value in data.items() if path.name.endswith(".values.json")}
     repo = Repo(
         files=files,
         json=data,
         registry=Registry([Contract(ROOT / path, value) for path, value in valid_contracts.items()]),
         checklist=_valid(checklist, CHECKLIST_SCHEMA, data, problems).get(CHECKLIST_FILE),
         presets=_valid(presets, PRESET_SCHEMA, data, problems),
+        values=_valid(values, VALUES_SCHEMA, data, problems),
+        svg=_texts(root, (path for path in files if path.suffix == ".svg"), problems),
     )
     return repo, problems
 
@@ -79,6 +83,16 @@ def _files(folder: Path, root: Path) -> Iterator[Path]:
             yield from _files(item, root)
         else:
             yield path
+
+
+def _texts(root: Path, paths: Iterable[Path], problems: list[Problem]) -> dict[Path, str]:
+    texts = {}
+    for path in sorted(paths):
+        try:
+            texts[path] = (root / path).read_text(encoding="utf-8")
+        except UnicodeDecodeError as e:
+            problems.append(Problem(path, f"файл не в UTF-8: {e}"))
+    return texts
 
 
 def _layout_problems(path: Path, text: str, value: Json) -> Iterator[Problem]:

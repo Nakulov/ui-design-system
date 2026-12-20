@@ -10,13 +10,11 @@ import difflib
 import json
 import re
 import sys
-from xml.etree import ElementTree  # noqa: ICN001
 
 try:
-    from jsonschema import Draft202012Validator
-    from jsonschema.exceptions import best_match
-except ImportError:
-    sys.exit("Нет пакета jsonschema: python3 -m pip install -r tools/requirements.txt")
+    import jsonschema  # noqa: F401 проверка, что зависимости установлены
+except ImportError as e:
+    sys.exit(f"Нет пакета {e.name}: python3 -m pip install -r tools/requirements.txt")
 
 import idea
 from contracts import (
@@ -32,7 +30,6 @@ from contracts import (
     SERVICE_DIRS,
     SERVICE_FILES,
     THEMES,
-    Contract,
     fill,
     has_default,
     is_element,
@@ -46,6 +43,7 @@ from samples import dumps, generate, render, required_samples
 from validation.check_contracts import check_contracts, check_reference_cycles, check_refs
 from validation.check_presets import check_preset_cycles, check_preset_files, check_presets
 from validation.check_releases import check_checklist, check_release_versions
+from validation.check_values import check_themes, check_values
 from validation.load import load
 
 # Все проверки tools/validation/: проверку, забытую здесь, находит tests/test_validate.py.
@@ -55,18 +53,12 @@ CHECKS = (
     check_contracts,
     check_release_versions,
     check_checklist,
+    check_values,
+    check_themes,
     check_preset_files,
     check_presets,
     check_preset_cycles,
 )
-
-# Мета-схемы структуры файлов (schemas/).
-VALUES_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/values.schema.json").read_text()))
-
-# Символы: рисунки в теме проверяются как одноцветные SVG (foundation Icon, README).
-ICON = "foundation/icon/Icon"
-SVG_PAINTS = ("fill", "stroke", "stop-color", "color")
-SVG_NO_PAINT = {"none", "currentcolor", "inherit", "transparent"}
 
 # Типы, которые Figma не отображает (docs/project/figma/mapping.md, «Правила отображения»).
 FIGMA_UNREPRESENTABLE = {"core/event/Event", "core/event/EventData"}
@@ -128,17 +120,6 @@ errors = {}
 
 def error(path, message):  # noqa: ANN001, ANN201, D103
     errors.setdefault(f"{path.relative_to(ROOT)}: {message}")
-
-
-def check_structure(path, data, validator):  # noqa: ANN001, ANN201
-    """Структура по мета-схеме; True, если ошибок нет."""
-    found = sorted(validator.iter_errors(data), key=lambda e: [str(part) for part in e.path])
-    for e in found:
-        e = best_match(e.context) if e.context else e  # noqa: PLW2901
-        location = "/".join(str(part) for part in e.absolute_path) or "корень"
-        forbidden = e.validator_value.get("required") if e.validator == "not" else None
-        error(path, f"{location}: " + (f"поле «{forbidden[0]}» здесь не допускается" if forbidden else e.message))
-    return not found
 
 
 def walk(node):  # noqa: ANN001, ANN201, D103
@@ -403,145 +384,6 @@ def check_figma_unrepresentable(registry, contract):  # noqa: ANN001, ANN201, D1
 
 def duplicates(names):  # noqa: ANN001, ANN201, D103
     return sorted({name for name in names if names.count(name) > 1})
-
-
-# Файлы значений и темы (docs/project/contracts/values.md).
-
-
-def value_type(path, data, registry):  # noqa: ANN001, ANN201
-    """Тип величин файла: примитивный тип или Contract; None, если ссылка не разрешилась."""
-    kind = data["valueType"]
-    return kind if isinstance(kind, str) else registry.by_id.get(ref_id(path, kind["$ref"]))
-
-
-def values_file(theme_file, target):  # noqa: ANN001, ANN201
-    """Файл значений контракта target для алиаса из theme_file (docs/project/contracts/values.md, «Алиасы» и «Темы»)."""
-    if target.kind == "internal":
-        return target.path.with_name(f"{target.name}.values.json")
-    candidate = theme_file.parent / f"{target.name}.values.json"
-    return candidate if candidate.is_file() else THEMES / "default" / candidate.name
-
-
-def check_values(registry, values, path, data):  # noqa: ANN001, ANN201, C901, D103, PLR0912
-    target = registry.by_id.get(ref_id(path, data["$ref"]))
-    if target is None:
-        return
-    if target.kind == "helper":
-        error(path, f"$ref на вспомогательное определение {target.name}, а не на публичный или внутренний контракт")
-    expected = (target.path.parent if target.kind == "internal" else path.parent) / f"{target.name}.values.json"
-    if path != expected or (target.kind == "public" and path.parent.parent != THEMES):
-        error(
-            path,
-            f"файл значений {target.name} располагается в каталоге темы"
-            f"{' рядом с контрактом' if target.kind == 'internal' else ''} "
-            "(docs/project/contracts/values.md, «Файл значений»)",
-        )
-
-    kind = value_type(path, data, registry)
-    if isinstance(kind, Contract) and kind.type != "object":
-        error(path, f"valueType ссылается на {kind.name} типа {kind.type}, а не object")
-        return
-
-    keys = {v.name for v in registry.variants(target) if not v.has_data}
-    for name in duplicates([mode["name"] for mode in data["modes"]]):
-        error(path, f"режим «{name}» встречается больше одного раза")
-    for mode in data["modes"]:
-        present = set(mode["values"])
-        if keys - present:
-            error(path, f"режим «{mode['name']}»: нет величин вариантов {', '.join(sorted(keys - present))}")
-        if present - keys:
-            extra = ", ".join(sorted(present - keys))
-            error(path, f"режим «{mode['name']}»: не варианты без данных {target.name}: {extra}")
-        for key, value in mode["values"].items():
-            at = f"режим «{mode['name']}»: «{key}»"
-            if isinstance(value, dict) and "$ref" in value:
-                check_alias(registry, values, path, mode["name"], value, at)
-            elif kind is not None:
-                for problem in registry.value_errors(value, kind, key):
-                    error(path, f"режим «{mode['name']}»: {problem}")
-                if isinstance(value, dict) and isinstance(value.get("source"), str):
-                    check_resource(path, value["source"], target.id == ICON, at)
-
-
-def check_resource(path, source, is_icon, at):  # noqa: ANN001, ANN201
-    """Файл ресурса темы существует (docs/project/contracts/values.md, «Темы»); рисунок символа — одноцветный SVG."""
-    file = path.parent / source
-    if not file.is_file():
-        error(path, f"{at}: нет файла {source}")
-    elif is_icon:
-        for problem in svg_problems(file):
-            error(path, f"{at}: {source}: {problem}")
-
-
-def svg_problems(file):  # noqa: ANN001, ANN201, D103
-    try:
-        root = ElementTree.parse(file).getroot()  # noqa: S314
-    except ElementTree.ParseError as e:
-        return [f"некорректный SVG: {e}"]
-    problems, colors = [], set()
-    box = (root.get("viewBox") or "").replace(",", " ").split()
-    if len(box) != 4 or box[2] != box[3]:  # noqa: PLR2004
-        problems.append(f"viewBox «{root.get('viewBox')}» не квадратный")
-    for node in root.iter():
-        tag = node.tag.rsplit("}", 1)[-1]
-        if tag == "image":
-            problems.append("растровая вставка <image>")
-        if tag in ("linearGradient", "radialGradient", "pattern"):
-            problems.append(f"заливка <{tag}>: рисунок символа одноцветный")
-        style = dict(part.split(":", 1) for part in (node.get("style") or "").split(";") if ":" in part)
-        style = {key.strip(): value.strip() for key, value in style.items()}
-        for paint in SVG_PAINTS:
-            value = (node.get(paint) or style.get(paint) or "").strip().lower()
-            if value and value not in SVG_NO_PAINT:
-                colors.add(value)
-    if len(colors) > 1:
-        problems.append(f"несколько цветов: {', '.join(sorted(colors))}")
-    return list(dict.fromkeys(problems))
-
-
-def check_alias(registry, values, path, mode_name, alias, at):  # noqa: ANN001, ANN201, PLR0913, PLR0917
-    """Алиас разрешается, без циклов, с тем же valueType (docs/project/contracts/values.md, «Алиасы»)."""
-    origin, kind, seen = path, value_type(path, values[path], registry), set()
-    while True:
-        target = registry.by_id.get(ref_id(path, alias["$ref"]))
-        if target is None:
-            return
-        path = values_file(path, target)
-        if path not in values:
-            error(origin, f"{at}: нет файла значений {path.relative_to(ROOT)}")
-            return
-        data = values[path]
-        mode = next((m for m in data["modes"] if m["name"] == mode_name), data["modes"][0])
-        where = f"{path.relative_to(ROOT)}, режим «{mode['name']}»"
-        if (path, mode["name"], alias["value"]) in seen:
-            error(origin, f"{at}: циклическая ссылка алиасов через {where}")
-            return
-        seen.add((path, mode["name"], alias["value"]))
-        if value_type(path, data, registry) != kind:
-            error(origin, f"{at}: valueType цели алиаса ({where}) отличается")
-            return
-        if alias["value"] not in mode["values"]:
-            error(origin, f"{at}: нет варианта «{alias['value']}» в {where}")
-            return
-        alias = mode["values"][alias["value"]]
-        if not (isinstance(alias, dict) and "$ref" in alias):
-            return
-
-
-def check_themes(registry, values):  # noqa: ANN001, ANN201, D103
-    default = THEMES / "default"
-    for contract in registry:
-        if contract.kind == "public" and contract.layer == "foundation":  # noqa: SIM102
-            if default / f"{contract.name}.values.json" not in values:
-                error(contract.path, "нет файла значений в теме default (docs/project/contracts/values.md, «Темы»)")
-    for path, data in values.items():
-        if path.parent.parent != THEMES or path.parent == default:
-            continue
-        base = values.get(default / path.name)
-        names = {mode["name"] for mode in data["modes"]}
-        missing = [mode["name"] for mode in base["modes"] if mode["name"] not in names] if base else []
-        if missing:
-            error(path, f"нет режимов темы default: {', '.join(missing)} (docs/project/contracts/values.md, «Темы»)")
 
 
 def check_figma_foundation(registry, values, figma):  # noqa: ANN001, ANN201, C901, PLR0912
@@ -1064,11 +906,7 @@ def main():  # noqa: ANN201, D103
     # Ещё не перенесённые проверки: пути абсолютные, ошибки — в errors.
     registry = repo.registry
     found = {ROOT / path: data for path, data in repo.json.items()}
-    values = {
-        path: data
-        for path, data in found.items()
-        if path.name.endswith(".values.json") and check_structure(path, data, VALUES_SCHEMA)
-    }
+    values = {ROOT / path: data for path, data in repo.values.items()}
     services = {path: data for path, data in found.items() if path.is_relative_to(CONTRACTS)}
     figma = {path: data for path, data in services.items() if path.name == "figma.json"}
     elements = {path: data for path, data in found.items() if is_element(path)}
@@ -1082,9 +920,6 @@ def main():  # noqa: ANN201, D103
     check_files(registry, {ref for path, data in linked.items() for ref in refs(path, data)})
     for contract in registry:
         check_figma_unrepresentable(registry, contract)
-    for path, data in values.items():
-        check_values(registry, values, path, data)
-    check_themes(registry, values)
     check_figma_foundation(registry, values, figma)
     check_figma_components(registry, figma)
     check_elements(registry, elements)
