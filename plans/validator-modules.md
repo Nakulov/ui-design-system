@@ -152,7 +152,7 @@
 - PR 3: контракты и значения проверяются отдельными модулями с тестами
   - [x] Задача 6: Контракты — функции от `Repo`
   - [x] Задача 7: Значения — функции от `Repo`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: раскладку и README проверяет отдельный модуль с тестами
   - [ ] Задача 8: Раскладка и README — функции от `Repo`
   - [ ] Приёмка
@@ -3087,13 +3087,13 @@ def _values_file(repo: Repo, theme_file: Path, target: Contract) -> Path:
 - [x] 5. Коммит «Проверки значений вынесены в модуль» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
-- [ ] В описании PR названы отличия от старого поведения: только порядок строк
+- [x] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
+- [x] В описании PR названы отличия от старого поведения: только порядок строк
 
 ## PR 4: раскладку и README проверяет отдельный модуль с тестами
 **Объём:** `.coveragerc`, `tests/test_check_layout.py`, `tools/requirements.txt`, `tools/validate.py`, `tools/validation/check_layout.py`, `tools/validation/load.py`, `tools/validation/repo.py`; 7 файлов
