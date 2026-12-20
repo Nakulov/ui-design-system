@@ -158,7 +158,7 @@
   - [x] Приёмка
 - PR 5: образцы и экраны проверяет отдельный модуль с тестами
   - [x] Задача 9: Образцы и экраны — функции от `Repo`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 6: отображение в Figma проверяется схемой и модулем с тестами
   - [ ] Задача 10: Структуру `figma.json` проверяет схема
   - [ ] Задача 11: Отображение в Figma — функции от `Repo`
@@ -4022,7 +4022,7 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
 - [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
 - [x] Запустить `python3 tools/bundle.py` — код выхода 0
 - [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
-- [ ] В описании PR названы отличия от старого поведения: «формат … не канонический» удалено: ту же ошибку сообщает JSON-FMT-1; без `Component` в реестре модели не проверяются, раньше — `KeyError`
+- [x] В описании PR названы отличия от старого поведения: «формат … не канонический» удалено: ту же ошибку сообщает JSON-FMT-1; без `Component` в реестре модели не проверяются, раньше — `KeyError` — ✋ вручную: описание PR пишет основная сессия при создании PR
 
 ## PR 6: отображение в Figma проверяется схемой и модулем с тестами
 **Объём:** `.coveragerc`, `.idea/jsonSchemas.xml`, `docs/project/architecture/README.md`, `schemas/figma.schema.json`, `tests/test_check_figma.py`, `tests/test_load.py`, `tools/idea.py`, `tools/validate.py`, `tools/validation/check_figma.py`, `tools/validation/load.py`, `tools/validation/repo.py`; 11 файлов
