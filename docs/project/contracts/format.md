@@ -244,6 +244,7 @@
       {
          "name": "value",
          "type": "integer",
+         "min": 0,
          "required": true,
          "description": "Величина отступа в условных единицах"
       }

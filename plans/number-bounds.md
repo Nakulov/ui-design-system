@@ -110,7 +110,7 @@
   - [x] Задача 6: Границы числа строк `Text` и `TextField`
   - [x] Приёмка
 - PR 3: границы у величин foundation
-  - [ ] Задача 7: Произвольные величины не меньше нуля
+  - [x] Задача 7: Произвольные величины не меньше нуля
   - [ ] Задача 8: Границы стилей текста, тени и начертаний
   - [ ] Приёмка
 
@@ -796,24 +796,24 @@
 
 Тест: не применим — граница здесь данные; формат и значения тем проверяет `validate.py`.
 
-- [ ] 1. Во всех трёх контрактах у свойства `value`:
+- [x] 1. Во всех трёх контрактах у свойства `value`:
   ```json
       "name": "value",
       "type": "integer",
       "min": 0,
       "required": true,
   ```
-- [ ] 2. Удалить из трёх README пункт:
+- [x] 2. Удалить из трёх README пункт:
   ```md
   - Неотрицательность `custom.value` пока не выражается форматом контракта.
   ```
-- [ ] 3. В примере `SpacingCustom` в `docs/project/contracts/format.md` после `"type": "integer",` добавить строку с тем же отступом:
+- [x] 3. В примере `SpacingCustom` в `docs/project/contracts/format.md` после `"type": "integer",` добавить строку с тем же отступом:
   ```json
            "min": 0,
   ```
-- [ ] 4. Запустить `python3 tools/sync.py` — код выхода 0, образцы не изменились (`git status --short`)
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит
+- [x] 4. Запустить `python3 tools/sync.py` — код выхода 0, образцы не изменились (`git status --short`)
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит
 
 ### Задача 8: Границы стилей текста, тени и начертаний
 - Изменить: `contracts/foundation/typographyRole/definitions/TypographyStyle.json` — `fontWeight`, `fontSize`, `lineHeight`
