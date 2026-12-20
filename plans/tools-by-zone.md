@@ -104,7 +104,7 @@ PR 3:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: генерация производных файлов отделена от команд
   - [x] Задача 1: `samples.py` и `idea.py` — в `generation/`
-  - [ ] Задача 2: генератор пресетов отделён от команды
+  - [x] Задача 2: генератор пресетов отделён от команды
   - [ ] Задача 3: документация `generation/`
   - [ ] Приёмка
 - PR 2: чтение контрактов отделено от команд
@@ -179,19 +179,19 @@ PR 3:
 - Изменить: `tools/validation/check_presets.py:7,80-81` — импорт и текст ошибки
 - Изменить: `tests/test_check_presets.py:5,233` — импорт и текст ошибки
 
-- [ ] 1. Падающий тест: ошибка называет файл, который править, и команду. В `tests/test_check_presets.py`, `test_generated_presets`, первая проверка текста:
+- [x] 1. Падающий тест: ошибка называет файл, который править, и команду. В `tests/test_check_presets.py`, `test_generated_presets`, первая проверка текста:
   ```python
       assert problems[0].message.startswith(
           "описание не совпадает с генератором: правь tools/generation/presets.py и запусти python3 tools/presets.py "
       )
   ```
-- [ ] 2. Запустить `pytest tests/test_check_presets.py --no-cov` — падает `test_generated_presets` на `assert` с `startswith`: в сообщении «описание не совпадает с выводом tools/presets.py»
-- [ ] 3. Текст в `tools/validation/check_presets.py`, `check_preset_files`:
+- [x] 2. Запустить `pytest tests/test_check_presets.py --no-cov` — падает `test_generated_presets` на `assert` с `startswith`: в сообщении «описание не совпадает с выводом tools/presets.py»
+- [x] 3. Текст в `tools/validation/check_presets.py`, `check_preset_files`:
   ```python
                   "описание не совпадает с генератором: правь tools/generation/presets.py "
                   "и запусти python3 tools/presets.py (docs/project/figma/presets.md, «Описание пресета»)",
   ```
-- [ ] 4. `git mv tools/presets.py tools/generation/presets.py`. В `tools/generation/presets.py`:
+- [x] 4. `git mv tools/presets.py tools/generation/presets.py`. В `tools/generation/presets.py`:
   - всё до `AVATAR = …` (первая строка `#!`, докстринг, импорты) заменить на:
     ```python
     """Генератор описаний пресетов figma/presets/<Имя>.json (docs/project/figma/presets.md, «Описание пресета»).
@@ -206,7 +206,7 @@ PR 3:
     ```
   - таблицы, сборщики, `GENERATORS` и `generate()` — без изменений;
   - `main()` и блок `if __name__ == "__main__":` — удалить.
-- [ ] 5. Создать `tools/presets.py`:
+- [x] 5. Создать `tools/presets.py`:
   ```python
   #!/usr/bin/env python3
   """Запись описаний пресетов figma/presets/<Имя>.json (docs/project/figma/presets.md, «Описание пресета»).
@@ -238,7 +238,7 @@ PR 3:
   if __name__ == "__main__":
       sys.exit(main())
   ```
-- [ ] 6. Поправить импорты.
+- [x] 6. Поправить импорты.
   `tools/validation/check_presets.py`:
   ```python
   from contracts import COMPONENT, CONTAINER, FRAMES, PRESETS, PRESSABLE, ROOT, Contract, Registry
@@ -251,13 +251,13 @@ PR 3:
   from generation import presets
   from generation.samples import dumps
   ```
-- [ ] 7. Запустить `pytest` — `187 passed`, порог пройден
-- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 9. Собрать набор `python3 tools/bundle.py --out build/after.json`, затем сравнить без `source` — код выхода 0:
+- [x] 7. Запустить `pytest` — `187 passed`, порог пройден
+- [x] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`
+- [x] 9. Собрать набор `python3 tools/bundle.py --out build/after.json`, затем сравнить без `source` — код выхода 0:
   ```sh
   python3 -c "import json, sys; a, b = (json.load(open(p, encoding='utf-8')) for p in sys.argv[1:]); a.pop('source'); b.pop('source'); sys.exit(json.dumps(a) != json.dumps(b))" build/before.json build/after.json
   ```
-- [ ] 10. Коммит — тест и код вместе
+- [x] 10. Коммит — тест и код вместе
 
 ### Задача 3: документация `generation/`
 - Изменить: `docs/project/architecture/README.md:32,35`

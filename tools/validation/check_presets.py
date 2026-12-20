@@ -4,8 +4,8 @@ import json
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 
-import presets as preset_generator
 from contracts import COMPONENT, CONTAINER, FRAMES, PRESETS, PRESSABLE, ROOT, Contract, Registry
+from generation import presets as preset_generator
 from generation.samples import dumps, generate
 from validation.problem import Problem
 from validation.repeats import cycles, duplicates
@@ -77,8 +77,8 @@ def check_preset_files(repo: Repo) -> Iterator[Problem]:
                 path,
                 dumps(repo.json[path]),
                 expected,
-                "описание не совпадает с выводом tools/presets.py: правь генератор и запусти его "
-                "(docs/project/figma/presets.md, «Описание пресета»)",
+                "описание не совпадает с генератором: правь tools/generation/presets.py "
+                "и запусти python3 tools/presets.py (docs/project/figma/presets.md, «Описание пресета»)",
             )
 
 
