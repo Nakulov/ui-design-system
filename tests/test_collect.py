@@ -61,6 +61,46 @@ def test_contracts_sorted_with_resolved_refs() -> None:
     }
 
 
+def test_sections_sorted_by_path() -> None:
+    size = {"$ref": "foundation/size/Size", "valueType": "integer", "modes": []}
+    count = size | {"$ref": "foundation/count/Count"}
+    section = [{"id": "overview"}]
+    result = bundle(
+        {
+            "screens/b.json": {"Container": {}},
+            "screens/a.json": {"Container": {}},
+            "contracts/components/text/samples/min.json": {"Text": {}},
+            "contracts/components/badge/samples/min.json": {"Badge": {}},
+        },
+        values={
+            Path("themes/default/Size.values.json"): size,
+            Path("themes/default/Icon.values.json"): ICON_VALUES,
+            Path("themes/default/Count.values.json"): count,
+        },
+        figma={
+            Path("contracts/components/text/figma.json"): {"$ref": "Text"},
+            Path("contracts/components/badge/figma.json"): {"$ref": "Badge"},
+        },
+        presets={Path("figma/presets/B.json"): {}, Path("figma/presets/A.json"): {}},
+        elements={
+            Path("contracts/core/layout/demos/b.json"): {},
+            Path("contracts/core/layout/demos/a.json"): {},
+        },
+        manifests={
+            Path("contracts/components/text/docs.json"): {"$ref": "Text", "sections": section},
+            Path("contracts/components/badge/docs.json"): {"$ref": "Badge", "sections": section},
+        },
+    )
+
+    assert list(result["values"]) == ["foundation/count/Count", ICON, "foundation/size/Size"]
+    assert list(result["figma"]) == [BADGE, TEXT]
+    assert list(result["samples"]) == [f"{BADGE}#min", f"{TEXT}#min"]
+    assert list(result["screens"]) == ["a", "b"]
+    assert list(result["presets"]) == ["figma/presets/A", "figma/presets/B"]
+    assert list(result["documentation"]) == ["core/layout/demos/a", "core/layout/demos/b"]
+    assert list(result["manifests"]) == [BADGE, TEXT]
+
+
 def test_values_of_default_theme() -> None:
     size = {
         "$ref": "foundation/size/Size",

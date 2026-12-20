@@ -52,6 +52,40 @@ def test_bundle_written(bundle_root: Path, monkeypatch: pytest.MonkeyPatch, caps
     )
 
 
+def test_steps_receive_each_other_results(bundle_root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = Repo()
+    calls: dict[str, object] = {}
+
+    def load(root: Path) -> tuple[Repo, list[Problem]]:
+        calls["load"] = root
+        return repo, []
+
+    def source(root: Path, branch: str | None) -> dict[str, str | None]:
+        calls["source"] = (root, branch)
+        return {"branch": branch}
+
+    def collect(given: Repo, origin: dict[str, str | None]) -> dict[str, object]:
+        calls["collect repo"] = given
+        calls["collect source"] = origin
+        return EMPTY | {"source": origin}
+
+    def dangling(given: dict[str, object]) -> list[str]:
+        calls["dangling"] = given
+        return []
+
+    for function in (load, source, collect, dangling):
+        monkeypatch.setattr(bundle, function.__name__, function)
+    monkeypatch.setattr(sys, "argv", ["bundle.py", "--branch", "dev"])
+
+    assert bundle.main() == 0
+
+    assert calls["load"] == bundle_root
+    assert calls["source"] == (bundle_root, "dev")
+    assert calls["collect repo"] is repo
+    assert calls["collect source"] == {"branch": "dev"}
+    assert calls["dangling"] == EMPTY | {"source": {"branch": "dev"}}
+
+
 def test_bundle_written_outside_repository(
     bundle_root: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:

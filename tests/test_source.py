@@ -16,6 +16,13 @@ def git(root: Path, *args: str) -> str:
     return result.stdout.strip()
 
 
+@pytest.fixture(autouse=True)
+def isolated_git_config(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Глобальный конфиг пользователя не влияет на git, который вызывает `source()`."""
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_CONFIG_SYSTEM", os.devnull)
+
+
 @pytest.fixture
 def repository(tmp_path: Path) -> Path:
     git(tmp_path, "init", "--initial-branch", "task")
@@ -43,6 +50,10 @@ def test_detached_head(repository: Path, branch: str | None) -> None:
     git(repository, "checkout", "--detach")
 
     assert source(repository, branch)["branch"] == branch
+
+
+def test_given_branch_wins_over_head(repository: Path) -> None:
+    assert source(repository, "dev")["branch"] == "dev"
 
 
 def test_folder_without_repository(tmp_path: Path) -> None:
