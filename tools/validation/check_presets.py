@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 import presets as preset_generator
 from contracts import COMPONENT, CONTAINER, FRAMES, PRESETS, PRESSABLE, ROOT, Contract, Registry
-from samples import dumps, generate
+from generation.samples import dumps, generate
 from validation.problem import Problem
 from validation.repeats import cycles, duplicates
 from validation.repo import Json, Repo

@@ -10,7 +10,7 @@ tools/validate.py сравнивает файлы с выводом generate(): 
 import sys
 
 from contracts import PRESETS
-from samples import dumps
+from generation.samples import dumps
 
 AVATAR = "https://raw.githubusercontent.com/Nakulov/ui-design-system/dev/assets/images/avatar.jpg"
 PRODUCT = "https://raw.githubusercontent.com/Nakulov/ui-design-system/dev/assets/images/product.jpg"

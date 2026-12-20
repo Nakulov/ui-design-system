@@ -4,7 +4,7 @@ import pytest
 
 import presets
 from contracts import ROOT, Contract, Registry
-from samples import dumps
+from generation.samples import dumps
 from validation.check_presets import check_preset_cycles, check_preset_files, check_presets
 from validation.repo import Repo
 

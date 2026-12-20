@@ -103,7 +103,7 @@ PR 3:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: генерация производных файлов отделена от команд
-  - [ ] Задача 1: `samples.py` и `idea.py` — в `generation/`
+  - [x] Задача 1: `samples.py` и `idea.py` — в `generation/`
   - [ ] Задача 2: генератор пресетов отделён от команды
   - [ ] Задача 3: документация `generation/`
   - [ ] Приёмка
@@ -131,8 +131,8 @@ PR 3:
 
 Новых тестов нет: поведение прежнее, его проверяют существующие тесты.
 
-- [ ] 1. Собрать исходный набор: `python3 tools/bundle.py --out build/before.json` — `Набор собран: build/before.json (…)`
-- [ ] 2. Поправить импорты в тестах:
+- [x] 1. Собрать исходный набор: `python3 tools/bundle.py --out build/before.json` — `Набор собран: build/before.json (…)`
+- [x] 2. Поправить импорты в тестах:
   `tests/test_load.py` — `from samples import dumps` →
   ```python
   from generation.samples import dumps
@@ -146,8 +146,8 @@ PR 3:
   ```python
   from generation.samples import dumps
   ```
-- [ ] 3. Создать папку `mkdir -p tools/generation`, затем `git mv tools/samples.py tools/idea.py tools/generation/`
-- [ ] 4. Поправить импорты в коде:
+- [x] 3. Создать папку `mkdir -p tools/generation`, затем `git mv tools/samples.py tools/idea.py tools/generation/`
+- [x] 4. Поправить импорты в коде:
   `tools/presets.py` — `from samples import dumps` → `from generation.samples import dumps`
   `tools/sync.py`:
   ```python
@@ -169,9 +169,9 @@ PR 3:
   `tools/validation/check_documentation.py` — `from samples import required_samples` → `from generation.samples import required_samples`
   `tools/validation/check_presets.py` — `from samples import dumps, generate` → `from generation.samples import dumps, generate`
   `tools/validation/check_samples.py` — `from samples import dumps, generate, render, required_samples` → `from generation.samples import dumps, generate, render, required_samples`
-- [ ] 5. Запустить `pytest` — `187 passed`, порог пройден
-- [ ] 6. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 7. Коммит
+- [x] 5. Запустить `pytest` — `187 passed`, порог пройден
+- [x] 6. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`
+- [x] 7. Коммит
 
 ### Задача 2: генератор пресетов отделён от команды
 - Создать: `tools/generation/presets.py` — генератор описаний пресетов
