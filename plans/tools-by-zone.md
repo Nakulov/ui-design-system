@@ -112,7 +112,7 @@ PR 3:
   - [x] Задача 5: правило раскладки и место `FRAMES` в документации
   - [x] Приёмка
 - PR 3: сборка набора вынесена в `bundling/` и покрыта тестами
-  - [ ] Задача 6: источник набора
+  - [x] Задача 6: источник набора
   - [ ] Задача 7: ссылки в никуда
   - [ ] Задача 8: набор из `Repo`
   - [ ] Задача 9: `bundle.py` вызывает `bundling/`
@@ -425,7 +425,7 @@ PR 3:
 - Создать: `tools/bundling/source.py` — состояние Git для набора
 - Создать: `tests/test_source.py` — чистый репозиторий, изменения, отсоединённый `HEAD`, без репозитория, без git
 
-- [ ] 1. Тест `tests/test_source.py`:
+- [x] 1. Тест `tests/test_source.py`:
   ```python
   import os
   import subprocess
@@ -483,7 +483,7 @@ PR 3:
 
       assert source(repository, None)["commit"] is None
   ```
-- [ ] 2. Минимальный код `tools/bundling/source.py`:
+- [x] 2. Минимальный код `tools/bundling/source.py`:
   ```python
   """Источник набора из Git (docs/project/architecture/bundle.md, «Источник»)."""
 
@@ -523,9 +523,9 @@ PR 3:
           return None
       return result.stdout.strip() if result.returncode == 0 else None
   ```
-- [ ] 3. Запустить `pytest tests/test_source.py --no-cov` — `6 passed`
-- [ ] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_source.py --no-cov` — `6 passed`
+- [x] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 7: ссылки в никуда
 - Создать: `tools/bundling/dangling.py` — сообщения о ссылках набора без цели
