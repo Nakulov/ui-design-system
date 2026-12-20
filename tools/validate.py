@@ -21,7 +21,6 @@ from contracts import (
     COMPONENT,
     CONTRACTS,
     DEMOS,
-    FRAMES,
     HOLE_KINDS,
     LOWER_CAMEL,
     PREVIEW,
@@ -32,6 +31,7 @@ from contracts import (
 )
 from samples import dumps, required_samples
 from validation.check_contracts import check_contracts, check_reference_cycles, check_refs
+from validation.check_figma import check_figma_components, check_figma_foundation, check_unrepresentable
 from validation.check_layout import check_contract_folders, check_entities, check_ide_schemas, check_theme_names
 from validation.check_presets import check_preset_cycles, check_preset_files, check_presets
 from validation.check_releases import check_checklist, check_release_versions
@@ -58,37 +58,10 @@ CHECKS = (
     check_preset_files,
     check_presets,
     check_preset_cycles,
+    check_unrepresentable,
+    check_figma_foundation,
+    check_figma_components,
 )
-
-# Типы, которые Figma не отображает (docs/project/figma/mapping.md, «Правила отображения»).
-FIGMA_UNREPRESENTABLE = {"core/event/Event", "core/event/EventData"}
-# Variant пустоты value (docs/project/figma/mapping.md, «Состояния оформления»).
-FILLED = "filled"
-FIGMA_RESERVED = {"state", FILLED}  # имена variant Figma, не свойств компонента (там же)
-
-# Области применения переменных Figma по типу переменной (docs/project/figma/figma-json.md, «Файл foundation-сущности»).
-FIGMA_SCOPES = {
-    "COLOR": {"ALL_FILLS", "FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR", "EFFECT_COLOR"},
-    "FLOAT": {
-        "CORNER_RADIUS",
-        "WIDTH_HEIGHT",
-        "GAP",
-        "STROKE_FLOAT",
-        "EFFECT_FLOAT",
-        "OPACITY",
-        "FONT_WEIGHT",
-        "FONT_SIZE",
-        "LINE_HEIGHT",
-        "LETTER_SPACING",
-        "PARAGRAPH_SPACING",
-        "PARAGRAPH_INDENT",
-    },
-    "STRING": {"TEXT_CONTENT", "FONT_FAMILY", "FONT_STYLE"},
-    "BOOLEAN": set(),
-}
-FIGMA_VARIABLE_TYPE = {"color": "COLOR", "integer": "FLOAT", "float": "FLOAT", "string": "STRING", "boolean": "BOOLEAN"}
-FIGMA_FOUNDATION_FIELDS = {"$ref", "scopes", "publish"}
-FIGMA_COMPONENT_FIELDS = {"$ref", "sample", "variants", "iconSample", "properties"}
 
 DIFF_LINES = 40  # строк диффа на файл в сообщении об устаревшем файле
 
@@ -115,275 +88,8 @@ def mismatch(path, actual, expected, message):  # noqa: ANN001, ANN201
     error(path, "\n".join([message, *diff]))
 
 
-def check_figma_unrepresentable(registry, contract):  # noqa: ANN001, ANN201, D103
-    for prop in contract.data.get("properties", []):
-        target = registry.resolve(contract, prop.get("$ref") or prop.get("items", {}).get("$ref"))
-        if target and target.id in FIGMA_UNREPRESENTABLE:
-            status = prop.get("releaseVersions", {}).get("figma")
-            if status != "willNotBeReleased":
-                error(
-                    contract.path, f"свойство «{prop['name']}» не отображается в Figma: нужен figma: willNotBeReleased"
-                )
-
-
 def duplicates(names):  # noqa: ANN001, ANN201, D103
     return sorted({name for name in names if names.count(name) > 1})
-
-
-def check_figma_foundation(registry, values, figma):  # noqa: ANN001, ANN201, C901, PLR0912
-    """figma.json foundation-сущностей с примитивным valueType.
-
-    Формат — docs/project/figma/figma-json.md, «Файл foundation-сущности».
-    """
-    default = THEMES / "default"
-    for contract in registry:
-        if contract.kind != "public" or contract.layer != "foundation":
-            continue
-        data = values.get(default / f"{contract.name}.values.json")
-        path = contract.entity / "figma.json"
-        primitive = data is not None and isinstance(data["valueType"], str)
-        if not primitive:
-            if path in figma:
-                error(
-                    path,
-                    "файл нужен только сущности с примитивным valueType "
-                    "(docs/project/figma/figma-json.md, «Файл foundation-сущности»)",
-                )
-            continue
-        if path not in figma:
-            error(
-                contract.path,
-                f"нет {path.name}: scopes переменных (docs/project/figma/figma-json.md, «Файл foundation-сущности»)",
-            )
-            continue
-        project = figma[path]
-        if not isinstance(project, dict):
-            error(path, "ожидается объект")
-            continue
-        for extra in sorted(project.keys() - FIGMA_FOUNDATION_FIELDS):
-            error(path, f"поле «{extra}» не определено (docs/project/figma/figma-json.md, «Файл foundation-сущности»)")
-        if project.get("$ref") != contract.name:
-            error(path, f"$ref «{project.get('$ref')}», ожидается «{contract.name}»")
-        kind = FIGMA_VARIABLE_TYPE[data["valueType"]]
-        scopes = project.get("scopes")
-        if not (isinstance(scopes, list) and scopes and all(isinstance(scope, str) for scope in scopes)):
-            error(path, "scopes — непустой список строк")
-        else:
-            for scope in duplicates(scopes):
-                error(path, f"scope «{scope}» встречается больше одного раза")
-            for scope in scopes:
-                if scope not in FIGMA_SCOPES[kind]:
-                    error(path, f"scope «{scope}» недопустим для переменных {kind}")
-        if "publish" in project and not isinstance(project["publish"], bool):
-            error(path, "publish — boolean")
-
-
-def figma_mapping(registry, owner, prop):  # noqa: ANN001, ANN201, C901, PLR0911
-    """Свойство Figma по умолчанию и допустимые переопределения.
-
-    Правила — docs/project/figma/mapping.md, «Отображение свойств».
-    """
-    kind = prop.get("type")
-    if kind == "boolean":
-        return "boolean", {"variant", "override", "state"}
-    if kind == "string":
-        return "text", set()
-    if kind in ("integer", "float"):
-        return None, {"variant", "override"}
-    target = registry.resolve(owner, prop.get("$ref"))
-    if target is None:
-        return None, set()
-    if "extends" in target.data:
-        return "instanceSwap", {"layer"}
-    if target.type == "enum":
-        return "variant", {"mode", "override"}
-    if target.type in ("object", "base"):
-        return None, {"override", "layer", "render"}
-    if target.type != "oneOf":
-        return None, set()
-    variants = registry.variants(target)
-    if any(v.target == "string" for v in variants):
-        return None, {"text"}
-    if all(not v.has_data for v in variants):
-        return "variant", {"mode", "override"}
-    return None, {"override"}
-
-
-def check_filled(registry, path, contract, own, samples, sample):  # noqa: ANN001, ANN201, ARG001, PLR0913, PLR0917
-    """Variant filled: образцы с пустым и непустым value.
-
-    Правила — docs/project/figma/mapping.md, «Состояния оформления».
-    """
-    owner, prop = own.get("value", (None, {}))
-    target = registry.resolve(owner, prop.get("$ref")) if owner else None
-    if target is None or not any(v.target == "string" for v in registry.variants(target)):
-        error(path, f"variants.{FILLED}: только у компонента со свойством value — oneOf с вариантом string")
-        return
-    if not isinstance(samples, dict) or not samples:
-        error(path, f"variants.{FILLED}: непустой объект «значение → образец»")
-        return
-    for value, sample_name in samples.items():
-        if value not in ("false", "true"):
-            error(path, f"variants.{FILLED}: «{value}» — не значение (false, true)")
-            continue
-        model = sample(sample_name, f"variants.{FILLED}.{value}")
-        if model is None:
-            continue
-        text = model.get("value", prop.get("default"))
-        filled = isinstance(text, dict) and any(isinstance(v, str) and v for v in text.values())
-        if str(filled).lower() != value:
-            error(path, f"variants.{FILLED}.{value}: у образца {sample_name} value {'не ' if not filled else ''}пустое")
-
-
-def check_figma_components(registry, figma):  # noqa: ANN001, ANN201, C901, PLR0912, PLR0915
-    """figma.json компонентов: образцы и переопределения свойств (docs/project/figma/figma-json.md)."""
-    for contract in registry:
-        if contract.kind != "public" or "extends" not in contract.data or contract.id in FRAMES:
-            continue
-        if contract.data.get("releaseVersions", {}).get("figma") == "willNotBeReleased":
-            continue
-        path = contract.entity / "figma.json"
-        project = figma.get(path)
-        if not isinstance(project, dict):
-            error(
-                contract.path,
-                f"нет {path.name}: образец Figma-компонента "
-                "(docs/project/figma/figma-json.md, «Файл Figma-компонента»)",
-            )
-            continue
-        for extra in sorted(project.keys() - FIGMA_COMPONENT_FIELDS):
-            error(path, f"поле «{extra}» не определено (docs/project/figma/figma-json.md, «Файл Figma-компонента»)")
-        if project.get("$ref") != contract.name:
-            error(path, f"$ref «{project.get('$ref')}», ожидается «{contract.name}»")
-        if ("sample" in project) == ("variants" in project):
-            error(
-                path,
-                "задаётся ровно одно из полей sample и variants "
-                "(docs/project/figma/figma-json.md, «Файл Figma-компонента»)",
-            )
-        if "iconSample" in project and contract.name != "Text":
-            error(path, "iconSample — только у Text (docs/project/figma/render.md, «Текст с символами»)")
-        own = {
-            prop["name"]: (owner, prop) for owner, prop in registry.declared_properties(contract) if owner is contract
-        }
-
-        def sample(name, at):  # noqa: ANN001, ANN202
-            """Модель образца или None; корень — этот компонент без индикаторов.
-
-            Образцы — docs/project/figma/figma-json.md, «Образцы».
-            """
-            file = contract.path.parent / "samples" / f"{name}.json" if isinstance(name, str) else None  # noqa: B023
-            if file is None or not file.is_file():
-                error(path, f"{at}: нет образца samples/{name}.json")  # noqa: B023
-                return None
-            model = json.loads(file.read_text()).get(contract.name, {})  # noqa: B023
-            if "indicators" in model:
-                error(
-                    path,  # noqa: B023
-                    f"{at}: образец {name} с индикаторами: они в Figma-компоненты не входят "
-                    f"(docs/project/figma/figma-json.md, «Образцы»)",
-                )
-            return model
-
-        for key in ("sample", "iconSample"):
-            if key in project:
-                sample(project[key], key)
-        variants = project.get("variants", {})
-        if not isinstance(variants, dict) or len(variants) > 1:
-            error(path, "variants — объект с одним свойством (docs/project/figma/figma-json.md, «Образцы»)")
-            variants = {}
-        for name, samples in variants.items():
-            if name == FILLED:
-                check_filled(registry, path, contract, own, samples, sample)
-                continue
-            if name not in own:
-                error(path, f"variants: «{name}» — не свойство {contract.name}")
-                continue
-            owner, prop = own[name]
-            target = registry.resolve(owner, prop.get("$ref"))
-            allowed = [v.name for v in registry.variants(target)] if target else []
-            if not prop["required"]:
-                allowed.append("none")
-            if not isinstance(samples, dict) or not samples:
-                error(path, f"variants.{name}: непустой объект «значение → образец»")
-                continue
-            for value, sample_name in samples.items():
-                if value not in allowed:
-                    error(path, f"variants.{name}: «{value}» — не значение свойства ({', '.join(allowed)})")
-                    continue
-                model = sample(sample_name, f"variants.{name}.{value}")
-                if model is None:
-                    continue
-                actual = model.get(name, prop.get("default", "none"))
-                actual = list(actual)[0] if isinstance(actual, dict) else actual  # noqa: RUF015
-                if actual != value:
-                    error(path, f"variants.{name}.{value}: у образца {sample_name} значение «{actual}»")
-        properties = project.get("properties", {})
-        for name in sorted(own.keys() & FIGMA_RESERVED):
-            error(
-                contract.path,
-                f"свойство «{name}»: имя зарезервировано для variant Figma "
-                "(docs/project/figma/mapping.md, «Состояния оформления»)",
-            )
-        check_figma_properties(registry, path, contract.name, own, properties, variants, "properties")
-
-
-def check_figma_properties(registry, path, owner_name, own, properties, variants, at):  # noqa: ANN001, ANN201, C901, PLR0913, PLR0917
-    """Переопределения свойств figma.json, в том числе у as: layer.
-
-    Правила — docs/project/figma/figma-json.md, «Переопределения свойств».
-    """
-    if not isinstance(properties, dict):
-        error(path, f"{at}: объект «свойство → переопределение»")
-        return
-    for name, override in properties.items():
-        if name not in own:
-            error(path, f"{at}: «{name}» — не собственное свойство {owner_name}")
-            continue
-        if name in variants:
-            error(
-                path,
-                f"{at}: «{name}» уже задан в variants (docs/project/figma/figma-json.md, «Переопределения свойств»)",
-            )
-        owner, prop = own[name]
-        _, allowed = figma_mapping(registry, owner, prop)
-        kind = override.get("as") if isinstance(override, dict) else override
-        if kind not in allowed:
-            error(
-                path,
-                f"{at}.{name}: as «{kind}» недопустимо, допустимо: {', '.join(sorted(allowed)) or 'нет'} "
-                f"(docs/project/figma/mapping.md, «Отображение свойств»)",
-            )
-            continue
-        for extra in sorted(override.keys() - {"as", "values", "properties"}):
-            error(
-                path,
-                f"{at}.{name}: поле «{extra}» не определено "
-                "(docs/project/figma/figma-json.md, «Переопределения свойств»)",
-            )
-        if "properties" not in override:
-            continue
-        target = registry.resolve(owner, prop.get("$ref"))
-        if kind != "layer" or target is None or "extends" in target.data:
-            error(
-                path,
-                f"{at}.{name}: вложенные properties — только у as: layer объекта, не компонента "
-                f"(docs/project/figma/figma-json.md, «Переопределения свойств»)",
-            )
-            continue
-        nested = {p["name"]: (target, p) for p in target.data["properties"]}
-        check_figma_properties(
-            registry, path, target.name, nested, override["properties"], {}, f"{at}.{name}.properties"
-        )
-    for name, (owner, prop) in own.items():
-        default, _ = figma_mapping(registry, owner, prop)
-        hidden = prop.get("releaseVersions", {}).get("figma") == "willNotBeReleased"
-        if default is None and not hidden and name not in properties and name not in variants:
-            error(
-                path,
-                f"{at}: свойство «{name}» не отображается в Figma: нужно переопределение или "
-                f"figma: willNotBeReleased (docs/project/figma/mapping.md, «Правила отображения»)",
-            )
 
 
 def check_elements(registry, elements):  # noqa: ANN001, ANN201, C901
@@ -652,13 +358,8 @@ def main():  # noqa: ANN201, D103
     found = {ROOT / path: data for path, data in repo.json.items()}
     values = {ROOT / path: data for path, data in repo.values.items()}
     services = {path: data for path, data in found.items() if path.is_relative_to(CONTRACTS)}
-    figma = {path: data for path, data in services.items() if path.name == "figma.json"}
     elements = {path: data for path, data in found.items() if is_element(path)}
     manifests = {path: data for path, data in services.items() if path.name == "docs.json"}
-    for contract in registry:
-        check_figma_unrepresentable(registry, contract)
-    check_figma_foundation(registry, values, figma)
-    check_figma_components(registry, figma)
     check_elements(registry, elements)
     check_previews(registry, values, elements)
     check_manifests(registry, manifests, elements)

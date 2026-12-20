@@ -161,7 +161,7 @@
   - [x] Приёмка
 - PR 6: отображение в Figma проверяется схемой и модулем с тестами
   - [x] Задача 10: Структуру `figma.json` проверяет схема
-  - [ ] Задача 11: Отображение в Figma — функции от `Repo`
+  - [x] Задача 11: Отображение в Figma — функции от `Repo`
   - [ ] Приёмка
 - PR 7: документация проверяется схемами и модулем с тестами, глобального `errors` нет
   - [ ] Задача 12: Структуру `docs.json` и шаблонов документации проверяют схемы
@@ -4278,7 +4278,7 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
 - Создать: `tests/test_check_figma.py` — каждое сообщение модуля
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_figma.py`:
 
@@ -4512,7 +4512,7 @@ def test_property_without_mapping() -> None:
     ]
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_figma.py`:
 
@@ -4869,9 +4869,9 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_figma.py --no-cov` — `21 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки Figma вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_figma.py --no-cov` — `21 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки Figma вынесены в модуль» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
