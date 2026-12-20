@@ -162,7 +162,7 @@
 - PR 6: отображение в Figma проверяется схемой и модулем с тестами
   - [x] Задача 10: Структуру `figma.json` проверяет схема
   - [x] Задача 11: Отображение в Figma — функции от `Repo`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 7: документация проверяется схемами и модулем с тестами, глобального `errors` нет
   - [ ] Задача 12: Структуру `docs.json` и шаблонов документации проверяют схемы
   - [ ] Задача 13: Документация — функции от `Repo`, глобального `errors` нет
@@ -4874,15 +4874,15 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
 - [x] 5. Коммит «Проверки Figma вынесены в модуль» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
-- [ ] В описании PR названы отличия от старого поведения: переопределение строкой — строка отчёта, а не `AttributeError`; ошибки структуры `figma.json` — текстом `jsonschema` с местом в файле; смысловые проверки такого файла не запускаются; `scope` сверяется с типом величин: «недопустим для величин integer» вместо «для переменных FLOAT»
-- [ ] Новые схемы есть в `.idea/jsonSchemas.xml`: повторный `python3 tools/sync.py` не меняет файлы
-- [ ] Падение на переопределении строкой исправлено: запустить `pytest tests/test_load.py -k override_as_string --no-cov` — `1 passed`
+- [x] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
+- [x] В описании PR названы отличия от старого поведения: переопределение строкой — строка отчёта, а не `AttributeError`; ошибки структуры `figma.json` — текстом `jsonschema` с местом в файле; смысловые проверки такого файла не запускаются; `scope` сверяется с типом величин: «недопустим для величин integer» вместо «для переменных FLOAT» — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Новые схемы есть в `.idea/jsonSchemas.xml`: повторный `python3 tools/sync.py` не меняет файлы
+- [x] Падение на переопределении строкой исправлено: запустить `pytest tests/test_load.py -k override_as_string --no-cov` — `1 passed`
 
 ## PR 7: документация проверяется схемами и модулем с тестами, глобального `errors` нет
 **Объём:** `.coveragerc`, `.idea/jsonSchemas.xml`, `docs/project/architecture/README.md`, `schemas/docs.schema.json`, `schemas/element.schema.json`, `tests/test_check_documentation.py`, `tests/test_load.py`, `tests/test_validate.py`, `tools/idea.py`, `tools/validate.py`, `tools/validation/check_documentation.py`, `tools/validation/load.py`, `tools/validation/repo.py`; 13 файлов
