@@ -18,6 +18,7 @@ contracts/ + themes/ + figma/ + screens/
 | `screens/` | демо-экраны: деревья моделей | `contracts/` |
 | `assets/images/` | картинки для образцов | — |
 | `tools/` | проверка, генерация образцов и пресетов, сборка набора | `schemas/` и все данные выше |
+| `tests/` | тесты Python | `tools/`, `schemas/` |
 | `figma-plugin/` | плагин Figma — [figma-plugin.md](figma-plugin.md) | только набор `build/bundle.json` |
 | `docs/project/` | правила проекта | — |
 
@@ -25,7 +26,8 @@ contracts/ + themes/ + figma/ + screens/
 
 | Скрипт | Что делает |
 |--------|------------|
-| `tools/validate.py` | проверяет репозиторий |
+| `tools/validate.py` | проверяет репозиторий: читает его через `tools/validation/load.py`, запускает проверки из `CHECKS`, печатает ошибки |
+| `tools/validation/` | проверки `check_*.py` и их общий код, сами не запускаются; диск читает только `load.py` |
 | `tools/sync.py` | обновляет `min.json` и `max.json`, образцы в README, `.idea/jsonSchemas.xml` |
 | `tools/presets.py` | записывает описания пресетов |
 | `tools/bundle.py` | проверяет репозиторий и собирает набор для плагина |

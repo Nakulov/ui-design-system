@@ -143,7 +143,7 @@
 - PR 1: `pytest` в CI и конвейер «загрузка → проверки → отчёт» на статусах и чеклисте
   - [x] Задача 1: Тесты Python запускаются в CI
   - [x] Задача 2: Репозиторий читает только `load`
-  - [ ] Задача 3: Статусы и чеклист — функции от `Repo`
+  - [x] Задача 3: Статусы и чеклист — функции от `Repo`
   - [ ] Приёмка
 - PR 2: пресеты проверяет отдельный модуль с тестами
   - [ ] Задача 4: Повторы, циклы и дифф устаревшего файла
@@ -613,7 +613,7 @@ def _reason(error: ValidationError) -> str:
 - Изменить: `.coveragerc` — порог покрытия по замеру
 - Изменить: `docs/project/architecture/README.md` — что где лежит
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_releases.py`:
 
@@ -761,7 +761,7 @@ def test_every_check_is_registered() -> None:
     assert len(validate.CHECKS) == len(checks)
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_releases.py`:
 
@@ -1069,9 +1069,9 @@ def _parse_status(value: str | dict[str, str]) -> tuple[str, Version | None]:
  | `tools/presets.py` | записывает описания пресетов |
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_releases.py tests/test_validate.py --no-cov` — `14 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки статусов и чеклиста вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_releases.py tests/test_validate.py --no-cov` — `14 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки статусов и чеклиста вынесены в модуль» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
