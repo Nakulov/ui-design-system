@@ -116,7 +116,7 @@ PR 3:
   - [x] Задача 7: ссылки в никуда
   - [x] Задача 8: набор из `Repo`
   - [x] Задача 9: `bundle.py` вызывает `bundling/`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - набор, который CI опубликовал на GitHub Pages, открывается в плагине
@@ -1202,18 +1202,18 @@ PR 3:
 - [x] 9. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `218 passed`, порог пройден
-- [ ] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/validate_model.py contracts/components/badge/samples/min.json` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
-- [ ] Что даёт этот PR — проверено: `tools/bundle.py` не читает файлы репозитория сам, результат сравнения наборов — в теле PR
-- [ ] Крайние случаи обработаны: нет git, отсоединённый `HEAD`, ошибки `load` после успешной проверки
-- [ ] Критерии цели из «Обзора» — по пунктам
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `218 passed`, порог пройден
+- [x] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
+- [x] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
+- [x] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/validate_model.py contracts/components/badge/samples/min.json` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
+- [x] Что даёт этот PR — проверено: `tools/bundle.py` не читает файлы репозитория сам, результат сравнения наборов — в теле PR
+- [x] Крайние случаи обработаны: нет git, отсоединённый `HEAD`, ошибки `load` после успешной проверки
+- [x] Критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 - нет
