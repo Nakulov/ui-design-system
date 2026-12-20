@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from registry.contracts import ROOT, Contract, Registry
-from validation.check_contracts import check_contracts, check_reference_cycles, check_refs
+from validation.check_contracts import check_contract_names, check_contracts, check_reference_cycles, check_refs
 from validation.repo import Repo
 
 IMAGE = "contracts/components/image/Image.json"
@@ -64,6 +64,22 @@ def test_name_and_unused_helper() -> None:
         "name «Source» не совпадает с именем файла",
         "вспомогательное определение, на которое никто не ссылается",
     ]
+
+
+@pytest.mark.parametrize(
+    "other", ["contracts/components/text/definitions/Size.json", "contracts/foundation/size/definitions/Size.json"]
+)
+def test_contract_name_repeated(other: str) -> None:
+    where = "(docs/project/contracts/files.md, «Структура каталогов»)"
+
+    assert [str(problem) for problem in check_contract_names(repo(size(), (other, {"type": "object"})))] == [
+        f"{SIZE}: имя «Size» уже есть: {other} {where}",
+        f"{other}: имя «Size» уже есть: {SIZE} {where}",
+    ]
+
+
+def test_contract_name_same_as_in_theme() -> None:
+    assert list(check_contract_names(repo(size(), ("themes/default/Size.json", {"type": "object"})))) == []
 
 
 def test_ref_format_and_target() -> None:

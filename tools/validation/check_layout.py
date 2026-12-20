@@ -127,13 +127,11 @@ def _folders(repo: Repo, top: str, depth: int) -> list[Path]:
 
 
 def _service_folder_problems(repo: Repo, path: Path) -> Iterator[Problem]:
-    folder, entity = path.parent.name, path.parent.parent.name
+    folder = path.parent.name
     is_json = path in repo.files and path.suffix == ".json"
     if folder == DEFINITIONS:
         if not is_json or not PASCAL.fullmatch(path.stem):
             yield Problem(path, f"в {DEFINITIONS}/ только файлы <Имя>.json, без вложенных каталогов {WHERE}")
-        elif path.stem == pascal(entity):
-            yield Problem(path, f"имя совпадает с главным контрактом {path.name} {WHERE}")
     elif folder in ("samples", DEMOS) and not is_json:
         yield Problem(path, f"в {folder}/ только файлы <имя>.json {WHERE}")
 

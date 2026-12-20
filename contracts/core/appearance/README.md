@@ -71,11 +71,11 @@
 ```kotlin
 sealed interface Appearance {
     data class Plain(
-        val background: Fill? = null,
+        val background: AppearanceFill? = null,
         val shadow: Elevation? = null,
         val cornerRadius: CornerRadius? = null,
-        val stroke: Stroke? = null,
-        val overlay: Fill? = null,
+        val stroke: AppearanceStroke? = null,
+        val overlay: AppearanceFill? = null,
         val clip: Boolean = false,
     ) : Appearance
 
@@ -84,11 +84,11 @@ sealed interface Appearance {
     data class Focusable(val default: Plain, val focused: Plain, val disabled: Plain) : Appearance
 }
 
-sealed interface Fill {
-    data class Solid(val value: ColorRole) : Fill
+sealed interface AppearanceFill {
+    data class Solid(val value: ColorRole) : AppearanceFill
 }
 
-data class Stroke(val width: BorderWidth, val color: ColorRole)
+data class AppearanceStroke(val width: BorderWidth, val color: ColorRole)
 ```
 
 ## Рекомендации по использованию

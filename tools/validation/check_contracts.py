@@ -96,6 +96,25 @@ def check_contracts(repo: Repo) -> Iterator[Problem]:
             yield Problem(contract_path(contract), message)
 
 
+def check_contract_names(repo: Repo) -> Iterator[Problem]:
+    """Проверяет, что имена контрактов уникальны во всём contracts/: имя контракта — имя класса.
+
+    Args:
+        repo: Содержимое репозитория.
+
+    Yields:
+        По ошибке на каждый контракт с повторяющимся именем.
+    """
+    contracts = [contract for contract in repo.registry if contract.entity is not None]
+    for name in duplicates(contract.name for contract in contracts):
+        paths = [contract_path(contract) for contract in contracts if contract.name == name]
+        for path in paths:
+            others = ", ".join(other.as_posix() for other in paths if other != path)
+            yield Problem(
+                path, f"имя «{name}» уже есть: {others} (docs/project/contracts/files.md, «Структура каталогов»)"
+            )
+
+
 def _refs(repo: Repo) -> Iterator[tuple[Path, str, str]]:
     for path, data in repo.json.items():
         file = ROOT / path
