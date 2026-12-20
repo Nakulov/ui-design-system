@@ -5,7 +5,7 @@ import re
 from collections.abc import Iterator
 from typing import TYPE_CHECKING
 
-from contracts import COMPONENT, DEMOS, PREVIEW, ROOT, THEMES, Contract, fill
+from contracts import COMPONENT, DEFAULT_THEME, DEMOS, LOWER_CAMEL, PREVIEW, Contract, fill
 from samples import required_samples
 from validation.problem import Problem
 from validation.repeats import duplicates
@@ -14,8 +14,6 @@ from validation.repo import Json, Repo, contract_path
 if TYPE_CHECKING:
     from pathlib import Path
 
-DEFAULT_THEME = (THEMES / "default").relative_to(ROOT)
-LOWER_CAMEL = re.compile(r"[a-z][A-Za-z0-9]*")
 HOLE = re.compile(r'"\$([A-Za-z0-9]+)"')
 WHERE_LIBRARY = "(docs/project/figma/documentation.md, «Библиотека оформления»)"
 WHERE_SECTIONS = "(docs/project/figma/manifest.md, «Секции по видам сущностей»)"

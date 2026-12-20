@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTRACTS = ROOT / "contracts"
 THEMES = ROOT / "themes"
+DEFAULT_THEME = (THEMES / "default").relative_to(ROOT)  # тема по умолчанию от корня репозитория
 ELEMENTS = (
     ROOT / "figma" / "documentation" / "elements"
 )  # элементы оформления документации (docs/project/figma/documentation.md, «Библиотека оформления»)
@@ -34,10 +35,13 @@ SERVICE_DIRS = {DEFINITIONS, "samples", DEMOS}
 COMPONENT = "core/component/Component"
 APPEARANCE = "core/appearance/Appearance"
 PRESSABLE = "components/pressable/Pressable"
+CONTAINER = "components/container/Container"
+# Символы: рисунки в теме проверяются как одноцветные SVG (foundation Icon, README).
+ICON = "foundation/icon/Icon"
 TEXT_FIELD = "components/textField/TextField"
 # Компоненты, которые в Figma рисуются фреймом: без Figma-компонента и figma.json
 # (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
-FRAMES = {"components/container/Container", PRESSABLE, "components/scrollList/ScrollList"}
+FRAMES = {CONTAINER, PRESSABLE, "components/scrollList/ScrollList"}
 # Объекты деревьев состояний: деревья одного объекта — состояния одного элемента
 # (contracts/components/pressable/README.md и textField/README.md, «Варианты»).
 STATE_TREES = {"components/pressable/PressableStates", "components/textField/TextFieldStates"}
