@@ -597,6 +597,49 @@
             </SchemaInfo>
           </value>
         </entry>
+        <entry key="Шаблон-модель документации">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="Шаблон-модель документации" />
+              <option name="relativePathToSchema" value="schemas/element.schema.json" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value="figma/documentation/elements" />
+                    <option name="mappingKind" value="Directory" />
+                  </Item>
+                  <Item>
+                    <option name="pattern" value="true" />
+                    <option name="path" value="preview.json" />
+                    <option name="mappingKind" value="Pattern" />
+                  </Item>
+                  <Item>
+                    <option name="pattern" value="true" />
+                    <option name="path" value="contracts/*/demos/*.json" />
+                    <option name="mappingKind" value="Pattern" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
+        <entry key="Манифест документации">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="Манифест документации" />
+              <option name="relativePathToSchema" value="schemas/docs.schema.json" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="pattern" value="true" />
+                    <option name="path" value="docs.json" />
+                    <option name="mappingKind" value="Pattern" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
       </map>
     </state>
   </component>

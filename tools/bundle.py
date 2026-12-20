@@ -19,6 +19,7 @@ from contracts import (
     CONTRACTS,
     DEMOS,
     ELEMENTS,
+    ICON,
     PRESETS,
     PREVIEW,
     ROOT,
@@ -30,7 +31,6 @@ from contracts import (
 )
 
 THEME = "default"
-ICON = "foundation/icon/Icon"
 SECTION_RE = re.compile(r"^## (.+)$", re.MULTILINE)
 
 

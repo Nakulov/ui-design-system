@@ -164,9 +164,9 @@
   - [x] Задача 11: Отображение в Figma — функции от `Repo`
   - [x] Приёмка
 - PR 7: документация проверяется схемами и модулем с тестами, глобального `errors` нет
-  - [ ] Задача 12: Структуру `docs.json` и шаблонов документации проверяют схемы
-  - [ ] Задача 13: Документация — функции от `Repo`, глобального `errors` нет
-  - [ ] Приёмка
+  - [x] Задача 12: Структуру `docs.json` и шаблонов документации проверяют схемы
+  - [x] Задача 13: Документация — функции от `Repo`, глобального `errors` нет
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Задача #336 (раскладка `tools/` по зонам) ждёт эту: после слияния long-ветки её можно брать.
@@ -4900,7 +4900,7 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
 - Изменить: `.idea/jsonSchemas.xml` — порождённый: схемы в IDE
 - Изменить: `docs/project/architecture/README.md` — что где лежит
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
 
 Изменить `tests/test_load.py`:
 
@@ -4926,9 +4926,9 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
      (root / "schemas/releaseChecklist.schema.json").unlink()
 ````
 
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert [] == […]` — старая `load` не сообщает об ошибке структуры
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert [] == […]` — старая `load` не сообщает об ошибке структуры
 
-- [ ] 3. Минимальный код
+- [x] 3. Минимальный код
 
 Создать `schemas/docs.schema.json`:
 
@@ -5225,9 +5225,9 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
  | `themes/` | величины foundation по темам, шрифты и символы | `contracts/foundation/` |
 ````
 
-- [ ] 4. Запустить `pytest tests/test_load.py --no-cov` — `13 passed`
-- [ ] 5. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит «Структуру документации проверяют схемы» — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_load.py --no-cov` — `13 passed`
+- [x] 5. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит «Структуру документации проверяют схемы» — тест и код вместе
 
 ### Задача 13: Документация — функции от `Repo`, глобального `errors` нет
 
@@ -5239,7 +5239,7 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
 - Изменить: `tests/test_validate.py` — отчёт и код выхода
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_documentation.py`:
 
@@ -5493,7 +5493,7 @@ def test_unused_demo() -> None:
 +    assert capsys.readouterr().out == output
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_documentation.py`:
 
@@ -5814,24 +5814,24 @@ if __name__ == "__main__":
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_documentation.py tests/test_validate.py --no-cov` — `25 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки документации вынесены, глобальный errors удалён» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_documentation.py tests/test_validate.py --no-cov` — `25 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки документации вынесены, глобальный errors удалён» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
-- [ ] В описании PR названы отличия от старого поведения: ошибки структуры `docs.json` и шаблонов — текстом `jsonschema` с местом в файле; смысловые проверки такого файла не запускаются; лишнее поле в дырке шаблона — ошибка, раньше не замечалось; «формат не канонический» удалено: ту же ошибку сообщает JSON-FMT-1
-- [ ] Новые схемы есть в `.idea/jsonSchemas.xml`: повторный `python3 tools/sync.py` не меняет файлы
-- [ ] Критерии цели:
-  - [ ] каждая проверка — `check_*(repo)` из `CHECKS`: запустить `pytest tests/test_validate.py --no-cov` — `4 passed`
-  - [ ] тест есть на каждое сообщение: в отчёте `pytest` у каждого `tools/validation/check_*.py` покрытие 100%
-  - [ ] оба падения исправлены: запустить `pytest tests/test_load.py -k "broken_json or override_as_string" --no-cov` — `2 passed`
-  - [ ] глобального `errors` нет: в `tools/validate.py` только `CHECKS`, `report`, `main`
+- [x] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
+- [x] В описании PR названы отличия от старого поведения: ошибки структуры `docs.json` и шаблонов — текстом `jsonschema` с местом в файле; смысловые проверки такого файла не запускаются; лишнее поле в дырке шаблона — ошибка, раньше не замечалось; «формат не канонический» удалено: ту же ошибку сообщает JSON-FMT-1
+- [x] Новые схемы есть в `.idea/jsonSchemas.xml`: повторный `python3 tools/sync.py` не меняет файлы
+- [x] Критерии цели:
+  - [x] каждая проверка — `check_*(repo)` из `CHECKS`: запустить `pytest tests/test_validate.py --no-cov` — `4 passed`
+  - [x] тест есть на каждое сообщение: в отчёте `pytest` у каждого `tools/validation/check_*.py` покрытие 100%
+  - [x] оба падения исправлены: запустить `pytest tests/test_load.py -k "broken_json or override_as_string" --no-cov` — `2 passed`
+  - [x] глобального `errors` нет: в `tools/validate.py` только `CHECKS`, `report`, `main`
 
 ## Открыто
 - Нет

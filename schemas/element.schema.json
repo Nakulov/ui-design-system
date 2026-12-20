@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Шаблон-модель документации",
+  "description": "Элемент оформления, превью величин или демонстрация: docs/project/figma/documentation.md, «Библиотека оформления». Дырки и модель с подставленными sample проверяет tools/validate.py.",
+  "type": "object",
+  "properties": {
+    "holes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/hole"
+      },
+      "description": "Дырки: имя → вид и значение для проверки; в модели дырка записана строкой «$имя»."
+    },
+    "model": {
+      "type": "object",
+      "description": "Модель компонента с дырками."
+    }
+  },
+  "required": [
+    "holes",
+    "model"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "hole": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "text",
+            "spans",
+            "component",
+            "items"
+          ],
+          "description": "text — строка, spans — фрагменты Text, component — одна модель, items — список моделей."
+        },
+        "sample": {
+          "description": "Значение дырки для проверки; тип зависит от kind."
+        }
+      },
+      "required": [
+        "kind",
+        "sample"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sample": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "component"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sample": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "spans",
+                  "items"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sample": {
+                "type": "array"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

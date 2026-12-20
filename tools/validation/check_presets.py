@@ -5,7 +5,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 import presets as preset_generator
-from contracts import COMPONENT, FRAMES, PRESETS, PRESSABLE, ROOT, Contract, Registry
+from contracts import COMPONENT, CONTAINER, FRAMES, PRESETS, PRESSABLE, ROOT, Contract, Registry
 from samples import dumps, generate
 from validation.problem import Problem
 from validation.repeats import cycles, duplicates
@@ -14,7 +14,6 @@ from validation.stale import stale
 
 PRESETS_DIR = PRESETS.relative_to(ROOT)
 PRESET_PREFIX = f"{PRESETS_DIR.as_posix()}/"
-CONTAINER = "components/container/Container"
 # Контекст control (docs/project/figma/mapping.md, «Состояния оформления»).
 CONTROL_STATES = ["default", "pressed", "disabled"]
 # Узел вложенного пресета (docs/project/figma/presets.md, «Описание пресета»).

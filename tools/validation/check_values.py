@@ -5,15 +5,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from contracts import ROOT, THEMES, Contract, ref_id
+from contracts import DEFAULT_THEME, ICON, ROOT, THEMES, Contract, ref_id
 from validation.problem import Problem
 from validation.repeats import duplicates
 from validation.repo import Json, Repo, contract_path
 
 THEMES_DIR = THEMES.relative_to(ROOT)
-DEFAULT_THEME = THEMES_DIR / "default"
-# Символы: рисунки в теме проверяются как одноцветные SVG (foundation Icon, README).
-ICON = "foundation/icon/Icon"
 SVG_PAINTS = ("fill", "stroke", "stop-color", "color")
 SVG_NO_PAINT = {"none", "currentcolor", "inherit", "transparent"}
 SVG_GRADIENTS = {"linearGradient", "radialGradient", "pattern"}
