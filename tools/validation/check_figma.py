@@ -36,6 +36,13 @@ SCOPES = {
     "string": {"TEXT_CONTENT", "FONT_FAMILY", "FONT_STYLE"},
     "boolean": set(),
 }
+# Вид свойства Figma по умолчанию и допустимые переопределения для примитивов (docs/project/figma/mapping.md).
+PRIMITIVES: dict[str, tuple[str | None, set[str]]] = {
+    "boolean": ("boolean", {"variant", "override", "state"}),
+    "string": ("text", set()),
+    "integer": (None, {"variant", "override"}),
+    "float": (None, {"variant", "override"}),
+}
 WHERE_FOUNDATION = "(docs/project/figma/figma-json.md, «Файл foundation-сущности»)"
 WHERE_COMPONENT = "(docs/project/figma/figma-json.md, «Файл Figma-компонента»)"
 WHERE_OVERRIDES = "(docs/project/figma/figma-json.md, «Переопределения свойств»)"
@@ -110,12 +117,7 @@ def check_figma_components(repo: Repo) -> Iterator[Problem]:
         Ошибки наличия файла, образцов и переопределений.
     """
     for contract in repo.registry:
-        if (
-            contract.kind != "public"
-            or "extends" not in contract.data
-            or contract.id in FRAMES
-            or _hidden(contract.data)
-        ):
+        if not _needs_figma(contract):
             continue
         path = _file(contract)
         if path not in repo.files:
@@ -124,18 +126,32 @@ def check_figma_components(repo: Repo) -> Iterator[Problem]:
             continue
         own = {prop["name"]: (contract, prop) for prop in contract.data.get("properties", [])}
         component = _Component(repo, contract, repo.figma[path], own)
-        for name in sorted(own.keys() & RESERVED):
-            yield Problem(
-                contract_path(contract),
-                f"свойство «{name}»: имя зарезервировано для variant Figma "
-                "(docs/project/figma/mapping.md, «Состояния оформления»)",
-            )
+        for message in _reserved_messages(component):
+            yield Problem(contract_path(contract), message)
         for message in (
             *_field_messages(component),
             *_variant_messages(component),
             *_override_messages(component, contract, own, component.project.get("properties", {}), "properties"),
         ):
             yield Problem(path, message)
+
+
+def _needs_figma(contract: Contract) -> bool:
+    """Публичный компонент, который отображается в Figma и поэтому имеет figma.json."""
+    return (
+        contract.kind == "public"
+        and "extends" in contract.data
+        and contract.id not in FRAMES
+        and not _hidden(contract.data)
+    )
+
+
+def _reserved_messages(component: _Component) -> Iterator[str]:
+    for name in sorted(component.own.keys() & RESERVED):
+        yield (
+            f"свойство «{name}»: имя зарезервировано для variant Figma "
+            "(docs/project/figma/mapping.md, «Состояния оформления»)"
+        )
 
 
 def _file(contract: Contract) -> Path:
@@ -264,9 +280,14 @@ def _override_messages(
                 continue
             nested = {prop["name"]: (target, prop) for prop in target.data["properties"]}
             yield from _override_messages(component, target, nested, override["properties"], f"{at}.{name}.properties")
+    yield from _unmapped_messages(registry, own, overrides.keys() | variants.keys(), at)
+
+
+def _unmapped_messages(registry: Registry, own: Own, covered: set[str], at: str) -> Iterator[str]:
+    """Свойства без отображения по умолчанию, у которых нет ни переопределения, ни variant."""
     for name, (declared, prop) in own.items():
         default, _ = _mapping(registry, declared, prop)
-        if default is None and not _hidden(prop) and name not in overrides and name not in variants:
+        if default is None and not _hidden(prop) and name not in covered:
             yield (
                 f"{at}: свойство «{name}» не отображается в Figma: нужно переопределение или "
                 "figma: willNotBeReleased (docs/project/figma/mapping.md, «Правила отображения»)"
@@ -275,14 +296,8 @@ def _override_messages(
 
 def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tuple[str | None, set[str]]:
     """Возвращает вид свойства Figma по умолчанию и допустимые переопределения (mapping.md, «Отображение свойств»)."""
-    primitives = {
-        "boolean": ("boolean", {"variant", "override", "state"}),
-        "string": ("text", set()),
-        "integer": (None, {"variant", "override"}),
-        "float": (None, {"variant", "override"}),
-    }
-    if prop.get("type") in primitives:
-        return primitives[prop["type"]]
+    if prop.get("type") in PRIMITIVES:
+        return PRIMITIVES[prop["type"]]
     target = registry.resolve(owner, prop.get("$ref"))
     if target is None:
         return None, set()
