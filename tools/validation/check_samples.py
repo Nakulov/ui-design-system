@@ -1,17 +1,15 @@
 """Проверки образцов, их показа в README и демо-экранов (docs/project/contracts/files.md, «Образцы»)."""
 
-import re
 from collections.abc import Iterator
 from pathlib import Path
 
-from contracts import COMPONENT, ROOT, SCREENS, Contract, Registry, has_default
+from contracts import COMPONENT, LOWER_CAMEL, ROOT, SCREENS, Contract, Registry, has_default
 from samples import dumps, generate, render, required_samples
 from validation.problem import Problem
 from validation.repo import Json, Repo, contract_path
 from validation.stale import stale
 
 SCREENS_DIR = SCREENS.relative_to(ROOT)
-LOWER_CAMEL = re.compile(r"[a-z][A-Za-z0-9]*")
 
 
 def check_samples(repo: Repo) -> Iterator[Problem]:
