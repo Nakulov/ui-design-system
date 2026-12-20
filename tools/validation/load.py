@@ -7,13 +7,14 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError, best_match
 
-from contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_skipped
+from contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_preset, is_skipped
 from samples import dumps
 from validation.problem import Problem
 from validation.repo import Json, Repo
 
 CONTRACT_SCHEMA = Path("schemas/contract.schema.json")
 CHECKLIST_SCHEMA = Path("schemas/releaseChecklist.schema.json")
+PRESET_SCHEMA = Path("schemas/preset.schema.json")
 
 
 def load(root: Path) -> tuple[Repo, list[Problem]]:
@@ -40,11 +41,13 @@ def load(root: Path) -> tuple[Repo, list[Problem]]:
     contracts = {path: value for path, value in data.items() if is_contract(ROOT / path)}
     valid_contracts = _valid(contracts, CONTRACT_SCHEMA, data, problems)
     checklist = {path: value for path, value in data.items() if path == CHECKLIST_FILE}
+    presets = {path: value for path, value in data.items() if is_preset(ROOT / path)}
     repo = Repo(
         files=files,
         json=data,
         registry=Registry([Contract(ROOT / path, value) for path, value in valid_contracts.items()]),
         checklist=_valid(checklist, CHECKLIST_SCHEMA, data, problems).get(CHECKLIST_FILE),
+        presets=_valid(presets, PRESET_SCHEMA, data, problems),
     )
     return repo, problems
 

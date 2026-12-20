@@ -146,9 +146,9 @@
   - [x] Задача 3: Статусы и чеклист — функции от `Repo`
   - [x] Приёмка
 - PR 2: пресеты проверяет отдельный модуль с тестами
-  - [ ] Задача 4: Повторы, циклы и дифф устаревшего файла
-  - [ ] Задача 5: Пресеты — функции от `Repo`
-  - [ ] Приёмка
+  - [x] Задача 4: Повторы, циклы и дифф устаревшего файла
+  - [x] Задача 5: Пресеты — функции от `Repo`
+  - [x] Приёмка
 - PR 3: контракты и значения проверяются отдельными модулями с тестами
   - [ ] Задача 6: Контракты — функции от `Repo`
   - [ ] Задача 7: Значения — функции от `Repo`
@@ -1095,7 +1095,7 @@ def _parse_status(value: str | dict[str, str]) -> tuple[str, Version | None]:
 - Создать: `tests/test_repeats.py` — поведение модуля
 - Создать: `tests/test_stale.py` — поведение модуля
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_repeats.py`:
 
@@ -1147,7 +1147,7 @@ def test_long_diff_cut() -> None:
     assert lines[-1] == "… ещё 63 строк"
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/repeats.py`:
 
@@ -1231,9 +1231,9 @@ def stale(path: Path, actual: str, expected: str, message: str) -> Problem:
     return Problem(path, "\n".join([message, *lines]))
 ````
 
-- [ ] 3. Запустить `pytest tests/test_repeats.py tests/test_stale.py --no-cov` — `6 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Общий код проверок: повторы, циклы, дифф» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_repeats.py tests/test_stale.py --no-cov` — `6 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Общий код проверок: повторы, циклы, дифф» — тест и код вместе
 
 ### Задача 5: Пресеты — функции от `Repo`
 
@@ -1247,7 +1247,7 @@ def stale(path: Path, actual: str, expected: str, message: str) -> Problem:
 - Создать: `tests/test_check_presets.py` — каждое сообщение модуля
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_presets.py`:
 
@@ -1488,7 +1488,7 @@ def test_generated_presets(monkeypatch: pytest.MonkeyPatch) -> None:
     assert problems[1].message == "нет описания с генератором: запусти python3 tools/presets.py"
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_presets.py`:
 
@@ -1940,18 +1940,18 @@ def _stand_in(catalog: _Catalog, node: Json) -> Json:
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_presets.py --no-cov` — `20 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки пресетов вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_presets.py --no-cov` — `20 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки пресетов вынесены в модуль» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
-- [ ] В описании PR названы отличия от старого поведения: посторонний файл во вложенном каталоге `figma/presets/` называется файлом, а не каталогом; без `Component` или `Container` в реестре модели пресетов не проверяются, раньше — `KeyError`
+- [x] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
+- [x] В описании PR названы отличия от старого поведения: посторонний файл во вложенном каталоге `figma/presets/` называется файлом, а не каталогом; без `Component` или `Container` в реестре модели пресетов не проверяются, раньше — `KeyError`
 
 ## PR 3: контракты и значения проверяются отдельными модулями с тестами
 **Объём:** `.coveragerc`, `tests/test_check_contracts.py`, `tests/test_check_values.py`, `tests/test_load.py`, `tools/contracts.py`, `tools/validate.py`, `tools/validation/check_contracts.py`, `tools/validation/check_values.py`, `tools/validation/load.py`, `tools/validation/repo.py`; 10 файлов
