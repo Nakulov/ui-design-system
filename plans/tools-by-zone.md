@@ -112,11 +112,11 @@ PR 3:
   - [x] Задача 5: правило раскладки и место `FRAMES` в документации
   - [x] Приёмка
 - PR 3: сборка набора вынесена в `bundling/` и покрыта тестами
-  - [ ] Задача 6: источник набора
-  - [ ] Задача 7: ссылки в никуда
-  - [ ] Задача 8: набор из `Repo`
-  - [ ] Задача 9: `bundle.py` вызывает `bundling/`
-  - [ ] Приёмка
+  - [x] Задача 6: источник набора
+  - [x] Задача 7: ссылки в никуда
+  - [x] Задача 8: набор из `Repo`
+  - [x] Задача 9: `bundle.py` вызывает `bundling/`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - набор, который CI опубликовал на GitHub Pages, открывается в плагине
@@ -425,7 +425,7 @@ PR 3:
 - Создать: `tools/bundling/source.py` — состояние Git для набора
 - Создать: `tests/test_source.py` — чистый репозиторий, изменения, отсоединённый `HEAD`, без репозитория, без git
 
-- [ ] 1. Тест `tests/test_source.py`:
+- [x] 1. Тест `tests/test_source.py`:
   ```python
   import os
   import subprocess
@@ -483,7 +483,7 @@ PR 3:
 
       assert source(repository, None)["commit"] is None
   ```
-- [ ] 2. Минимальный код `tools/bundling/source.py`:
+- [x] 2. Минимальный код `tools/bundling/source.py`:
   ```python
   """Источник набора из Git (docs/project/architecture/bundle.md, «Источник»)."""
 
@@ -523,9 +523,9 @@ PR 3:
           return None
       return result.stdout.strip() if result.returncode == 0 else None
   ```
-- [ ] 3. Запустить `pytest tests/test_source.py --no-cov` — `6 passed`
-- [ ] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_source.py --no-cov` — `6 passed`
+- [x] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 7: ссылки в никуда
 - Создать: `tools/bundling/dangling.py` — сообщения о ссылках набора без цели
@@ -533,7 +533,7 @@ PR 3:
 
 Сообщения и их порядок — как у `dangling` в `tools/bundle.py:199`; функция разделена, чтобы не нести `noqa` о сложности.
 
-- [ ] 1. Тест `tests/test_dangling.py`:
+- [x] 1. Тест `tests/test_dangling.py`:
   ```python
   import pytest
 
@@ -600,7 +600,7 @@ PR 3:
           f"{BADGE}: $ref «lost» не найден",
       ]
   ```
-- [ ] 2. Минимальный код `tools/bundling/dangling.py`:
+- [x] 2. Минимальный код `tools/bundling/dangling.py`:
   ```python
   """Ссылки набора на отсутствующие сущности (docs/project/architecture/bundle.md, «Сборка»)."""
 
@@ -662,15 +662,15 @@ PR 3:
               if all(variant not in m["values"] for m in values.get(target, {}).get("modes", [])):
                   yield f"{key}, режим «{mode['name']}», «{name}»: алиас «{item['alias']}» не найден"
   ```
-- [ ] 3. Запустить `pytest tests/test_dangling.py --no-cov` — `9 passed`
-- [ ] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_dangling.py --no-cov` — `9 passed`
+- [x] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 8: набор из `Repo`
 - Создать: `tools/bundling/collect.py` — разделы набора из прочитанного репозитория
 - Создать: `tests/test_collect.py` — каждый раздел на маленьком `Repo`
 
-- [ ] 1. Тест `tests/test_collect.py`:
+- [x] 1. Тест `tests/test_collect.py`:
   ```python
   from pathlib import Path
 
@@ -838,7 +838,7 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Минимальный код `tools/bundling/collect.py`:
+- [x] 2. Минимальный код `tools/bundling/collect.py`:
   ```python
   """Набор данных плагина из прочитанного репозитория (docs/project/architecture/bundle.md)."""
 
@@ -985,9 +985,9 @@ PR 3:
           owner = next(c for c in registry if c.kind == "public" and c.layer == "components" and c.name == contract)
       return {**example, "sample": f"{owner.id}#{name}"}
   ```
-- [ ] 3. Запустить `pytest tests/test_collect.py --no-cov` — `10 passed`
-- [ ] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_collect.py --no-cov` — `10 passed`
+- [x] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 9: `bundle.py` вызывает `bundling/`
 - Изменить: `tools/bundle.py` — целиком: аргументы, проверка, вызовы зоны, печать
@@ -995,8 +995,8 @@ PR 3:
 - Изменить: `.coveragerc` — `fail_under`
 - Изменить: `docs/project/architecture/README.md` — «Скрипты» и «Правила»
 
-- [ ] 1. До правок собрать исходный набор: `python3 tools/bundle.py --out build/before.json` — `Набор собран: build/before.json (…)`
-- [ ] 2. Тест `tests/test_bundle.py`:
+- [x] 1. До правок собрать исходный набор: `python3 tools/bundle.py --out build/before.json` — `Набор собран: build/before.json (…)`
+- [x] 2. Тест `tests/test_bundle.py`:
   ```python
   import json
   import subprocess
@@ -1103,7 +1103,7 @@ PR 3:
 
       assert commands == [[sys.executable, str(bundle.ROOT / "tools/validate.py")]]
   ```
-- [ ] 3. Минимальный код — `tools/bundle.py` целиком:
+- [x] 3. Минимальный код — `tools/bundle.py` целиком:
   ```python
   #!/usr/bin/env python3
   """Сборка набора данных плагина Figma (docs/project/architecture/bundle.md).
@@ -1187,33 +1187,33 @@ PR 3:
   if __name__ == "__main__":
       sys.exit(main())
   ```
-- [ ] 4. Запустить `pytest` — `218 passed`, у `tools/bundle.py` и `tools/bundling/` колонка `Missing` пустая, покрытие ≈ 91,3 %
-- [ ] 5. В `.coveragerc` `fail_under = 82` → `fail_under = 91` — замер шага 4 с округлением вниз; замер другой — его целая часть, но не ниже 82
-- [ ] 6. Собрать набор `python3 tools/bundle.py --out build/after.json`, затем сравнить без `source` — код выхода 0:
+- [x] 4. Запустить `pytest` — `218 passed`, у `tools/bundle.py` и `tools/bundling/` колонка `Missing` пустая, покрытие ≈ 91,3 %
+- [x] 5. В `.coveragerc` `fail_under = 82` → `fail_under = 91` — замер шага 4 с округлением вниз; замер другой — его целая часть, но не ниже 82
+- [x] 6. Собрать набор `python3 tools/bundle.py --out build/after.json`, затем сравнить без `source` — код выхода 0:
   ```sh
   python3 -c "import json, sys; a, b = (json.load(open(p, encoding='utf-8')) for p in sys.argv[1:]); a.pop('source'); b.pop('source'); sys.exit(json.dumps(a) != json.dumps(b))" build/before.json build/after.json
   ```
-- [ ] 7. В `docs/project/architecture/README.md` после строки `tools/bundle.py` таблицы «Скрипты» добавить:
+- [x] 7. В `docs/project/architecture/README.md` после строки `tools/bundle.py` таблицы «Скрипты» добавить:
   ```markdown
   | `tools/bundling/` | сборка набора из прочитанного репозитория: разделы, источник из Git, проверка ссылок; сам код не запускается |
   ```
   В «Правилах»: «сначала [bundle.md](bundle.md) и `tools/bundle.py`, затем плагин» → «сначала [bundle.md](bundle.md) и `tools/bundling/`, затем плагин»; «команды → `validation/` → `generation/` → `registry/`» → «команды → `bundling/` → `validation/` → `generation/` → `registry/`»
-- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `218 passed`, порог 91 пройден
-- [ ] 9. Коммит — тест и код вместе
+- [x] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `218 passed`, порог 91 пройден
+- [x] 9. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `218 passed`, порог пройден
-- [ ] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
-- [ ] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/validate_model.py contracts/components/badge/samples/min.json` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
-- [ ] Что даёт этот PR — проверено: `tools/bundle.py` не читает файлы репозитория сам, результат сравнения наборов — в теле PR
-- [ ] Крайние случаи обработаны: нет git, отсоединённый `HEAD`, ошибки `load` после успешной проверки
-- [ ] Критерии цели из «Обзора» — по пунктам
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `218 passed`, порог пройден
+- [x] Запустить `python3 tools/sync.py` — ничего не печатает, код выхода 0
+- [x] Запустить `python3 tools/presets.py` — ничего не печатает, код выхода 0
+- [x] Запустить `test -z "$(git status --porcelain -- contracts figma .idea)"` — код выхода 0: ни изменённых, ни новых файлов
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/validate_model.py contracts/components/badge/samples/min.json` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json (…)`
+- [x] Что даёт этот PR — проверено: `tools/bundle.py` не читает файлы репозитория сам, результат сравнения наборов — в теле PR
+- [x] Крайние случаи обработаны: нет git, отсоединённый `HEAD`, ошибки `load` после успешной проверки
+- [x] Критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 - нет
