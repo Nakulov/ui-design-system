@@ -17,12 +17,14 @@ class Repo:
         json: Содержимое файлов JSON, которые разобрались.
         registry: Контракты с верной структурой.
         checklist: Чеклист готовности; None — файла нет или он битый.
+        presets: Описания пресетов с верной структурой.
     """
 
     files: frozenset[Path] = frozenset()
     json: dict[Path, Json] = field(default_factory=dict)
     registry: Registry = field(default_factory=lambda: Registry([]))
     checklist: Json = None
+    presets: dict[Path, Json] = field(default_factory=dict)
 
 
 def contract_path(contract: Contract) -> Path:

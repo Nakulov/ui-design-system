@@ -34,6 +34,9 @@ COMPONENT = "core/component/Component"
 APPEARANCE = "core/appearance/Appearance"
 PRESSABLE = "components/pressable/Pressable"
 TEXT_FIELD = "components/textField/TextField"
+# Компоненты, которые в Figma рисуются фреймом: без Figma-компонента и figma.json
+# (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
+FRAMES = {"components/container/Container", PRESSABLE, "components/scrollList/ScrollList"}
 # Объекты деревьев состояний: деревья одного объекта — состояния одного элемента
 # (contracts/components/pressable/README.md и textField/README.md, «Варианты»).
 STATE_TREES = {"components/pressable/PressableStates", "components/textField/TextFieldStates"}
