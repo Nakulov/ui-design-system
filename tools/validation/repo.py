@@ -19,6 +19,7 @@ class Repo:
         checklist: Чеклист готовности; None — файла нет или он битый.
         presets: Описания пресетов с верной структурой.
         values: Файлы значений с верной структурой.
+        figma: Файлы figma.json с верной структурой.
         svg: Текст рисунков SVG.
         readmes: Текст файлов README.md.
         ide_schemas: Текст .idea/jsonSchemas.xml; пустой, если файла нет.
@@ -30,6 +31,7 @@ class Repo:
     checklist: Json = None
     presets: dict[Path, Json] = field(default_factory=dict)
     values: dict[Path, Json] = field(default_factory=dict)
+    figma: dict[Path, Json] = field(default_factory=dict)
     svg: dict[Path, str] = field(default_factory=dict)
     readmes: dict[Path, str] = field(default_factory=dict)
     ide_schemas: str = ""

@@ -160,7 +160,7 @@
   - [x] Задача 9: Образцы и экраны — функции от `Repo`
   - [x] Приёмка
 - PR 6: отображение в Figma проверяется схемой и модулем с тестами
-  - [ ] Задача 10: Структуру `figma.json` проверяет схема
+  - [x] Задача 10: Структуру `figma.json` проверяет схема
   - [ ] Задача 11: Отображение в Figma — функции от `Repo`
   - [ ] Приёмка
 - PR 7: документация проверяется схемами и модулем с тестами, глобального `errors` нет
@@ -4039,7 +4039,7 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
 - Изменить: `.idea/jsonSchemas.xml` — порождённый: схемы в IDE
 - Изменить: `docs/project/architecture/README.md` — что где лежит
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
 
 Изменить `tests/test_load.py`:
 
@@ -4061,9 +4061,9 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
      (root / "schemas/releaseChecklist.schema.json").unlink()
 ````
 
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert [] == […]` — старая `load` не сообщает об ошибке структуры
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert [] == […]` — старая `load` не сообщает об ошибке структуры
 
-- [ ] 3. Минимальный код
+- [x] 3. Минимальный код
 
 Создать `schemas/figma.schema.json`:
 
@@ -4265,9 +4265,9 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
  | `themes/` | величины foundation по темам, шрифты и символы | `contracts/foundation/` |
 ````
 
-- [ ] 4. Запустить `pytest tests/test_load.py --no-cov` — `12 passed`
-- [ ] 5. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит «Структуру figma.json проверяет схема» — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_load.py --no-cov` — `12 passed`
+- [x] 5. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит «Структуру figma.json проверяет схема» — тест и код вместе
 
 ### Задача 11: Отображение в Figma — функции от `Repo`
 
