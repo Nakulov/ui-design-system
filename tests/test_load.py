@@ -115,6 +115,20 @@ def test_figma_override_as_string(root: Path) -> None:
     assert repo.figma == {}
 
 
+def test_documentation_files_checked_by_schema(root: Path) -> None:
+    docs, demo = (Path(f"contracts/core/layout/{name}.json") for name in ("docs", "demos/sizing"))
+    write(root, docs, dumps({"$ref": "Layout", "sections": []}))
+    write(root, demo, dumps({"holes": {"text": {"kind": "text", "sample": 1}}, "model": {}}))
+
+    repo, problems = load(root)
+
+    assert [str(problem) for problem in problems] == [
+        f"{demo}: holes/text/sample: 1 is not of type 'string'",
+        f"{docs}: sections: [] should be non-empty",
+    ]
+    assert repo.elements == repo.manifests == {}
+
+
 def test_missing_schema_reported(root: Path) -> None:
     (root / "schemas/releaseChecklist.schema.json").unlink()
 

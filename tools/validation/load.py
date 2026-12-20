@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError, best_match
 
 import idea
-from contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_preset, is_skipped
+from contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_element, is_preset, is_skipped
 from samples import dumps
 from validation.problem import Problem
 from validation.repo import Json, Repo
@@ -18,6 +18,8 @@ CHECKLIST_SCHEMA = Path("schemas/releaseChecklist.schema.json")
 PRESET_SCHEMA = Path("schemas/preset.schema.json")
 VALUES_SCHEMA = Path("schemas/values.schema.json")
 FIGMA_SCHEMA = Path("schemas/figma.schema.json")
+ELEMENT_SCHEMA = Path("schemas/element.schema.json")
+DOCS_SCHEMA = Path("schemas/docs.schema.json")
 IDE_SCHEMAS = idea.PATH.relative_to(ROOT)  # скрытый каталог: в Repo.files его нет
 
 
@@ -48,6 +50,10 @@ def load(root: Path) -> tuple[Repo, list[Problem]]:
     presets = {path: value for path, value in data.items() if is_preset(ROOT / path)}
     values = {path: value for path, value in data.items() if path.name.endswith(".values.json")}
     figma = {path: value for path, value in data.items() if path.name == "figma.json" and path.parts[0] == "contracts"}
+    elements = {path: value for path, value in data.items() if is_element(ROOT / path)}
+    manifests = {
+        path: value for path, value in data.items() if path.name == "docs.json" and path.parts[0] == "contracts"
+    }
     repo = Repo(
         files=files,
         json=data,
@@ -56,6 +62,8 @@ def load(root: Path) -> tuple[Repo, list[Problem]]:
         presets=_valid(presets, PRESET_SCHEMA, data, problems),
         values=_valid(values, VALUES_SCHEMA, data, problems),
         figma=_valid(figma, FIGMA_SCHEMA, data, problems),
+        elements=_valid(elements, ELEMENT_SCHEMA, data, problems),
+        manifests=_valid(manifests, DOCS_SCHEMA, data, problems),
         svg=_texts(root, (path for path in files if path.suffix == ".svg"), problems),
         readmes=_texts(root, (path for path in files if path.name == "README.md"), problems),
         ide_schemas=(root / IDE_SCHEMAS).read_text(encoding="utf-8") if (root / IDE_SCHEMAS).is_file() else "",

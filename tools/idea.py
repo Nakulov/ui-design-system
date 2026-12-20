@@ -1,7 +1,7 @@
 """Сопоставление JSON-схем в Android Studio и других IDE JetBrains (.idea/jsonSchemas.xml).
 
 Маски IntelliJ не умеют исключать файлы, поэтому контракты перечисляются поимённо, а файлы значений — маской,
-описания пресетов — каталогом, чеклист — файлом, файлы figma.json — по имени.
+описания пресетов — каталогом, чеклист — файлом, файлы Figma и документации — по имени.
 """
 
 from xml.sax.saxutils import quoteattr
@@ -56,6 +56,16 @@ def json_schemas(registry):  # noqa: ANN001, ANN201
             "Чеклист готовности", "schemas/releaseChecklist.schema.json", [item("figma/releaseChecklist.json", "File")]
         )
         + entry("Отображение в Figma", "schemas/figma.schema.json", [item("figma.json", "Pattern")])
+        + entry(
+            "Шаблон-модель документации",
+            "schemas/element.schema.json",
+            [
+                item("figma/documentation/elements", "Directory"),
+                item("preview.json", "Pattern"),
+                item("contracts/*/demos/*.json", "Pattern"),
+            ],
+        )
+        + entry("Манифест документации", "schemas/docs.schema.json", [item("docs.json", "Pattern")])
         + "      </map>\n"
         "    </state>\n"
         "  </component>\n"

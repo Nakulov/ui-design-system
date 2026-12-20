@@ -164,7 +164,7 @@
   - [x] Задача 11: Отображение в Figma — функции от `Repo`
   - [x] Приёмка
 - PR 7: документация проверяется схемами и модулем с тестами, глобального `errors` нет
-  - [ ] Задача 12: Структуру `docs.json` и шаблонов документации проверяют схемы
+  - [x] Задача 12: Структуру `docs.json` и шаблонов документации проверяют схемы
   - [ ] Задача 13: Документация — функции от `Repo`, глобального `errors` нет
   - [ ] Приёмка
 
@@ -4900,7 +4900,7 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
 - Изменить: `.idea/jsonSchemas.xml` — порождённый: схемы в IDE
 - Изменить: `docs/project/architecture/README.md` — что где лежит
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
 
 Изменить `tests/test_load.py`:
 
@@ -4926,9 +4926,9 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
      (root / "schemas/releaseChecklist.schema.json").unlink()
 ````
 
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert [] == […]` — старая `load` не сообщает об ошибке структуры
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert [] == […]` — старая `load` не сообщает об ошибке структуры
 
-- [ ] 3. Минимальный код
+- [x] 3. Минимальный код
 
 Создать `schemas/docs.schema.json`:
 
@@ -5225,9 +5225,9 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
  | `themes/` | величины foundation по темам, шрифты и символы | `contracts/foundation/` |
 ````
 
-- [ ] 4. Запустить `pytest tests/test_load.py --no-cov` — `13 passed`
-- [ ] 5. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит «Структуру документации проверяют схемы» — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_load.py --no-cov` — `13 passed`
+- [x] 5. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит «Структуру документации проверяют схемы» — тест и код вместе
 
 ### Задача 13: Документация — функции от `Repo`, глобального `errors` нет
 

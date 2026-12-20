@@ -11,7 +11,7 @@ contracts/ + themes/ + figma/ + screens/
 
 | Каталог | Что в нём | От чего зависит |
 |---------|-----------|-----------------|
-| `schemas/` | JSON-схемы контрактов, значений, пресетов, чеклиста и `figma.json` | — |
+| `schemas/` | JSON-схемы контрактов, значений, пресетов, чеклиста, `figma.json`, `docs.json` и шаблонов документации | — |
 | `contracts/` | сущности по слоям `foundation/`, `core/`, `components/`: контракт, README, образцы | `schemas/` |
 | `themes/` | величины foundation по темам, шрифты и символы | `contracts/foundation/` |
 | `figma/` | описания пресетов, элементы документации, пункты чеклиста | `contracts/` |
