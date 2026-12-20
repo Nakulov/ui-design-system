@@ -157,8 +157,8 @@
   - [x] Задача 8: Раскладка и README — функции от `Repo`
   - [x] Приёмка
 - PR 5: образцы и экраны проверяет отдельный модуль с тестами
-  - [ ] Задача 9: Образцы и экраны — функции от `Repo`
-  - [ ] Приёмка
+  - [x] Задача 9: Образцы и экраны — функции от `Repo`
+  - [x] Приёмка
 - PR 6: отображение в Figma проверяется схемой и модулем с тестами
   - [ ] Задача 10: Структуру `figma.json` проверяет схема
   - [ ] Задача 11: Отображение в Figma — функции от `Repo`
@@ -3601,7 +3601,7 @@ def _usage_problems(path: Path, tokens: list[Token]) -> Iterator[Problem]:
 - Создать: `tests/test_check_samples.py` — каждое сообщение модуля
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_samples.py`:
 
@@ -3756,7 +3756,7 @@ def test_broken_screen_reported_by_load() -> None:
     assert list(check_screens(Repo(files=frozenset({HOME}), registry=REGISTRY))) == []
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_samples.py`:
 
@@ -4011,18 +4011,18 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_samples.py --no-cov` — `20 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки образцов вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_samples.py --no-cov` — `20 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки образцов вынесены в модуль» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
-- [ ] В описании PR названы отличия от старого поведения: «формат … не канонический» удалено: ту же ошибку сообщает JSON-FMT-1; без `Component` в реестре модели не проверяются, раньше — `KeyError`
+- [x] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
+- [x] В описании PR названы отличия от старого поведения: «формат … не канонический» удалено: ту же ошибку сообщает JSON-FMT-1; без `Component` в реестре модели не проверяются, раньше — `KeyError` — ✋ вручную: описание PR пишет основная сессия при создании PR
 
 ## PR 6: отображение в Figma проверяется схемой и модулем с тестами
 **Объём:** `.coveragerc`, `.idea/jsonSchemas.xml`, `docs/project/architecture/README.md`, `schemas/figma.schema.json`, `tests/test_check_figma.py`, `tests/test_load.py`, `tools/idea.py`, `tools/validate.py`, `tools/validation/check_figma.py`, `tools/validation/load.py`, `tools/validation/repo.py`; 11 файлов

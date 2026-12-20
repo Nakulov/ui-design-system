@@ -26,17 +26,16 @@ from contracts import (
     LOWER_CAMEL,
     PREVIEW,
     ROOT,
-    SCREENS,
     THEMES,
     fill,
-    has_default,
     is_element,
 )
-from samples import dumps, generate, render, required_samples
+from samples import dumps, required_samples
 from validation.check_contracts import check_contracts, check_reference_cycles, check_refs
 from validation.check_layout import check_contract_folders, check_entities, check_ide_schemas, check_theme_names
 from validation.check_presets import check_preset_cycles, check_preset_files, check_presets
 from validation.check_releases import check_checklist, check_release_versions
+from validation.check_samples import check_sample_blocks, check_samples, check_screens
 from validation.check_values import check_themes, check_values
 from validation.load import load
 
@@ -53,6 +52,9 @@ CHECKS = (
     check_checklist,
     check_values,
     check_themes,
+    check_samples,
+    check_sample_blocks,
+    check_screens,
     check_preset_files,
     check_presets,
     check_preset_cycles,
@@ -97,10 +99,6 @@ def error(path, message):  # noqa: ANN001, ANN201, D103
     errors.setdefault(f"{path.relative_to(ROOT)}: {message}")
 
 
-def visible(path):  # noqa: ANN001, ANN201, D103
-    return not path.name.startswith(".")
-
-
 # Образцы (docs/project/contracts/files.md, «Образцы», «README сущности»).
 
 
@@ -115,105 +113,6 @@ def mismatch(path, actual, expected, message):  # noqa: ANN001, ANN201
     if len(diff) > DIFF_LINES:
         diff = diff[:DIFF_LINES] + [f"… ещё {len(diff) - DIFF_LINES} строк"]  # noqa: RUF005
     error(path, "\n".join([message, *diff]))
-
-
-def check_samples(registry):  # noqa: ANN001, ANN201, C901, D103, PLR0912
-    for contract in registry:
-        if contract.kind != "public":
-            continue
-        directory = contract.path.parent / "samples"
-        samples = {p.stem: p for p in sorted(directory.glob("*.json"))} if directory.is_dir() else {}
-        for name in required_samples(contract):
-            path = directory / f"{name}.json"
-            expected = dumps(generate(registry, contract, name))
-            if not path.is_file():
-                error(path, "нет образца: python3 tools/sync.py")
-            elif path.read_text() != expected:
-                mismatch(path, path.read_text(), expected, "образец устарел: python3 tools/sync.py")
-        kind = registry.base(contract) or contract
-        for name, path in samples.items():
-            if not LOWER_CAMEL.fullmatch(name):
-                error(path, "имя образца не в lowerCamelCase")
-            try:
-                value = json.loads(path.read_text())
-            except json.JSONDecodeError as e:
-                error(path, f"некорректный JSON: {e}")
-                continue
-            if kind is not contract and not (isinstance(value, dict) and list(value) == [contract.name]):
-                error(path, f"образец компонента записывается объектом с ключом «{contract.name}»")
-                continue
-            if path.read_text() != dumps(value):
-                mismatch(
-                    path,
-                    path.read_text(),
-                    dumps(value),
-                    "формат образца не канонический: отступ 2, каждое поле на своей строке",
-                )
-            for problem in registry.model_errors(value, kind, "модель"):
-                error(path, problem)
-            for owner, node, at in registry.objects(value, kind, "модель"):
-                names = [p["name"] for p in registry.properties(owner)]
-                if name == "min":
-                    optional = [
-                        p["name"]
-                        for p in registry.properties(owner)
-                        if (not p["required"] or has_default(p)) and p["name"] in node
-                    ]
-                    if optional:
-                        error(
-                            path,
-                            f"{at}: в min только обязательные свойства без default и defaultsTo, "
-                            f"лишние: {', '.join(optional)}",
-                        )
-                elif name == "max" and set(names) - set(node):
-                    missing = [n for n in names if n not in node]
-                    error(path, f"{at}: в max все свойства, нет: {', '.join(missing)}")
-        readme = contract.path.parent / "README.md"
-        if readme.is_file():
-            for name in required_samples(contract):
-                if f"](samples/{name}.json)" not in readme.read_text():
-                    error(
-                        readme,
-                        f"нет ссылки на samples/{name}.json (docs/project/contracts/files.md, «README сущности»)",
-                    )
-            text, problems = render(readme)
-            for problem in problems:
-                error(readme, problem)
-            if not problems and text != readme.read_text():
-                mismatch(readme, readme.read_text(), text, "блок образца не совпадает с файлом: python3 tools/sync.py")
-
-
-def check_screens(registry):  # noqa: ANN001, ANN201
-    """Демо-экраны: модель в формате образцов с корнем-компонентом слоя components.
-
-    Формат — docs/project/architecture/bundle.md, «Демо-экраны».
-    """
-    if not SCREENS.is_dir():
-        return
-    roots = {c.name for c in registry if c.kind == "public" and c.layer == "components"}
-    for path in sorted(filter(visible, SCREENS.iterdir())):
-        if path.is_dir() or path.suffix != ".json":
-            error(path, "в screens/ только файлы <имя>.json")
-            continue
-        if not LOWER_CAMEL.fullmatch(path.stem):
-            error(path, "имя экрана не в lowerCamelCase")
-        try:
-            value = json.loads(path.read_text())
-        except json.JSONDecodeError as e:
-            error(path, f"некорректный JSON: {e}")
-            continue
-        if not (isinstance(value, dict) and len(value) == 1 and next(iter(value)) in roots):
-            error(path, f"экран записывается объектом с одним ключом — компонентом: {', '.join(sorted(roots))}")
-            continue
-        if path.read_text() != dumps(value):
-            mismatch(
-                path,
-                path.read_text(),
-                dumps(value),
-                "формат экрана не канонический: отступ 2, каждое поле на своей строке",
-            )
-        for problem in registry.model_errors(value, registry.by_id[COMPONENT], "модель"):
-            error(path, problem)
 
 
 def check_figma_unrepresentable(registry, contract):  # noqa: ANN001, ANN201, D103
@@ -763,8 +662,6 @@ def main():  # noqa: ANN201, D103
     check_elements(registry, elements)
     check_previews(registry, values, elements)
     check_manifests(registry, manifests, elements)
-    check_samples(registry)
-    check_screens(registry)
 
     for line in errors:
         print(line)

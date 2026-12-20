@@ -7,6 +7,8 @@
 
 import json
 import re
+from collections.abc import Mapping
+from pathlib import PurePosixPath
 
 from contracts import has_default
 
@@ -94,9 +96,17 @@ LINK = re.compile(r"\]\((samples/[^)]+)\)")
 GENERATED = ("min", "max")
 
 
-def render(readme):  # noqa: ANN001, ANN201, C901, PLR0912
-    """Текст README с блоками, заполненными из файлов образцов, и список ошибок разметки."""
-    lines = readme.read_text().split("\n")
+def render(text: str, samples: Mapping[str, str]) -> tuple[str, list[str]]:  # noqa: C901, PLR0912
+    """Заполняет блоки README из образцов.
+
+    Args:
+        text: Текст README.
+        samples: Путь образца от каталога сущности (`samples/<имя>.json`) → текст файла.
+
+    Returns:
+        Текст README с заполненными блоками и ошибки разметки.
+    """
+    lines = text.split("\n")
     result, problems, i = [], [], 0
     while i < len(lines):
         line = lines[i]
@@ -108,8 +118,8 @@ def render(readme):  # noqa: ANN001, ANN201, C901, PLR0912
                 "(docs/project/contracts/files.md, «README сущности»)"
             )
         elif marker:
-            sample = readme.parent / marker.group(1)
-            if sample.stem in GENERATED:
+            sample = marker.group(1)
+            if PurePosixPath(sample).stem in GENERATED:
                 problems.append(
                     f"строка {i + 1}: {marker.group(1)} показывается ссылкой, а не блоком "
                     "(docs/project/contracts/files.md, «README сущности»)"
@@ -119,7 +129,7 @@ def render(readme):  # noqa: ANN001, ANN201, C901, PLR0912
                     i += 1
             elif i + 1 >= len(lines) or lines[i + 1].strip() != "```json":
                 problems.append(f"строка {i + 1}: после пометки нет блока ```json")
-            elif not sample.is_file():
+            elif sample not in samples:
                 problems.append(f"строка {i + 1}: нет файла {marker.group(1)}")
                 result.append(lines[i + 1])
                 i += 1
@@ -128,11 +138,11 @@ def render(readme):  # noqa: ANN001, ANN201, C901, PLR0912
                 if end is None:
                     problems.append(f"строка {i + 2}: блок ```json не закрыт")
                 else:
-                    result += ["```json", *sample.read_text().rstrip("\n").split("\n"), "```"]
+                    result += ["```json", *samples[sample].rstrip("\n").split("\n"), "```"]
                     i = end
         i += 1
     for number, line in enumerate(lines, 1):
         for target in LINK.findall(line):
-            if not (readme.parent / target).is_file():
+            if target not in samples:
                 problems.append(f"строка {number}: ссылка на несуществующий образец {target}")  # noqa: PERF401
     return "\n".join(result), problems
