@@ -1541,10 +1541,9 @@ data class TextFieldStates<T : Component>(
 - Compose: цвет выделенного текста — окраска диапазона по `selection`; не проверено, решает реализация.
 - SwiftUI: учитывает ли `TextField` шрифт и цвета подсказки (`prompt`); запасной путь — свой `Text` поверх пустого
   поля.
-- В формате пока не выражаются и проверяются валидатором деревьев: одно `autofocus = true` в дереве; `min ≥ 1`,
-  `count ≥ 1`, `min ≤ count`; при `multi` — `secure = false` и `returnKey = default`; нет `click` во фрагментах
-  подсказки поля; у `clearButton.button` нет `enabled` и `events`. События `change`, `submit`, `focus`, `unfocus` у
-  других компонентов валидатор не отклоняет.
+- В формате пока не выражаются и проверяются валидатором деревьев: одно `autofocus = true` в дереве; при `multi` —
+  `secure = false` и `returnKey = default`; нет `click` во фрагментах подсказки поля; у `clearButton.button` нет
+  `enabled` и `events`. События `change`, `submit`, `focus`, `unfocus` у других компонентов валидатор не отклоняет.
 - В библиотеке Figma `TextField` — Component Set `filled` × `state`, 6 variant из образцов `emailEmpty` и `email`
   (`docs/project/figma/render.md`, «Поле ввода»). Свойства: text `value` и `placeholder`, boolean `hasPlaceholder` и
   `hasClearButton`; символ кнопки очистки — выставленный наружу экземпляр `Image`. Типографика, цвета, выравнивание

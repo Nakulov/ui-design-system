@@ -526,19 +526,11 @@ class Registry:  # noqa: D101
             if prop["name"] in value and target is not None and target.type == "object" and self.base(target) is None:
                 yield from self.state_trees(value[prop["name"]], target, f"{at}.{prop['name']}")
 
-    def text_field_errors(self, data, at):  # noqa: ANN001, ANN201, C901
+    def text_field_errors(self, data, at):  # noqa: ANN001, ANN201
         """Правила TextField, которых нет в контракте (contracts/components/textField/README.md, «Варианты»)."""
         lines = data.get("lines")
         multi = lines.get("multi") if isinstance(lines, dict) else None
         if isinstance(multi, dict):
-            low, high = multi.get("min"), multi.get("max")
-            count = high.get("count") if isinstance(high, dict) else None
-            if isinstance(low, int) and low < 1:
-                yield f"{at}.lines.multi.min: {low} — меньше 1"
-            if isinstance(count, int) and count < 1:
-                yield f"{at}.lines.multi.max.count: {count} — меньше 1"
-            if isinstance(low, int) and isinstance(count, int) and low > count:
-                yield f"{at}.lines.multi: min {low} больше max {count}"
             if data.get("secure") is True:
                 yield f"{at}.secure: скрытый ввод только в однострочном поле"
             keyboard = data.get("keyboard")

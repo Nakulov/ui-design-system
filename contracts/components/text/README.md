@@ -280,6 +280,6 @@ sealed interface TextSpan {
 - В библиотеке Figma `Text` — образец `label`, `text/icon` — образец `iconLabel` (`figma.json`). `content` —
   text-свойство; `typography`, `color`, `decoration`, `alignment` и `maxLines` — переопределения текстового слоя, а не
   variant: дизайнер меняет их в панели текста. `truncation` в Figma не отображается: многоточие только в конце.
-- Ограничения `maxLines.count` не меньше 1 и непустого `spans` в формате пока не выражаются.
+- Ограничение «`spans` не пуст» в формате пока не выражается.
 - Выравнивания по ширине (`justify`) нет: его не поддерживает SwiftUI.
 - Блочный markdown — композиция контейнеров и текстов, а не содержимое одного `Text`.

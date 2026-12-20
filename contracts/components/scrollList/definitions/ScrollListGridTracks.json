@@ -6,6 +6,7 @@
     {
       "name": "fixed",
       "type": "integer",
+      "min": 1,
       "sample": 4
     },
     {

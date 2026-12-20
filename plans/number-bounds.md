@@ -106,9 +106,9 @@
   - [x] Задача 4: Границы контракта согласованы
   - [x] Приёмка
 - PR 2: границы у полей компонентов
-  - [ ] Задача 5: Границы `ScrollList`
-  - [ ] Задача 6: Границы числа строк `Text` и `TextField`
-  - [ ] Приёмка
+  - [x] Задача 5: Границы `ScrollList`
+  - [x] Задача 6: Границы числа строк `Text` и `TextField`
+  - [x] Приёмка
 - PR 3: границы у величин foundation
   - [ ] Задача 7: Произвольные величины не меньше нуля
   - [ ] Задача 8: Границы стилей текста, тени и начертаний
@@ -644,7 +644,7 @@
 
 Тест: не применим — граница здесь данные, логика проверена в PR 1; формат и образцы проверяет `validate.py`.
 
-- [ ] 1. Границы сразу после `"type"`:
+- [x] 1. Границы сразу после `"type"`:
   - `ScrollListItem.json`, свойство `viewportFraction`:
     ```json
       "name": "viewportFraction",
@@ -676,7 +676,7 @@
       "min": 1,
       "sample": 2
     ```
-- [ ] 2. Удалить из `contracts/components/scrollList/README.md` три пункта целиком:
+- [x] 2. Удалить из `contracts/components/scrollList/README.md` три пункта целиком:
   ```md
   - `viewportFraction` — в пределах `0 < значение ≤ 1`; формат это ограничение не выражает, валидатор его не
     проверяет.
@@ -684,9 +684,9 @@
     проверяет.
   - `initialPage` — не меньше 0; формат это ограничение не выражает, валидатор его не проверяет.
   ```
-- [ ] 3. Запустить `python3 tools/sync.py` — код выхода 0, `min.json` и `max.json` не изменились (`git status --short`)
-- [ ] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит
+- [x] 3. Запустить `python3 tools/sync.py` — код выхода 0, `min.json` и `max.json` не изменились (`git status --short`)
+- [x] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит
 
 ### Задача 6: Границы числа строк `Text` и `TextField`
 - Изменить: `tests/test_contracts.py` — тест на настоящем `TextField`
@@ -696,7 +696,7 @@
 - Изменить: `contracts/components/textField/README.md:1544`, `contracts/components/text/README.md:283` — фразы о границах
 - Изменить: `.coveragerc` — `fail_under`
 
-- [ ] 1. Падающий тест в `tests/test_contracts.py`. Импорты:
+- [x] 1. Падающий тест в `tests/test_contracts.py`. Импорты:
   ```python
   import json
 
@@ -715,8 +715,8 @@
           "model.TextField.lines.multi.max: 3 — меньше «min» (5)"
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает `test_text_field_lines`: `'model.TextField.lines.multi: min 5 больше max 3' != 'model.TextField.lines.multi.max: 3 — меньше «min» (5)'`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает `test_text_field_lines`: `'model.TextField.lines.multi: min 5 больше max 3' != 'model.TextField.lines.multi.max: 3 — меньше «min» (5)'`
+- [x] 3. Минимальный код.
   `TextFieldMultiLines.json`:
   ```json
     {
@@ -760,7 +760,7 @@
               if data.get("secure") is True:
                   yield f"{at}.secure: скрытый ввод только в однострочном поле"
   ```
-- [ ] 4. README. `contracts/components/textField/README.md:1544` — пункт становится таким:
+- [x] 4. README. `contracts/components/textField/README.md:1544` — пункт становится таким:
   ```md
   - В формате пока не выражаются и проверяются валидатором деревьев: одно `autofocus = true` в дереве; при `multi` —
     `secure = false` и `returnKey = default`; нет `click` во фрагментах подсказки поля; у `clearButton.button` нет
@@ -770,21 +770,21 @@
   ```md
   - Ограничение «`spans` не пуст» в формате пока не выражается.
   ```
-- [ ] 5. Запустить `python3 tools/sync.py` — код выхода 0, `min.json` и `max.json` не изменились (`git status --short`)
-- [ ] 6. Запустить `pytest` — `passed`, `Total coverage` ≈ 93,20 %; в `.coveragerc` поставить `fail_under = 93` (замер с округлением вниз)
-- [ ] 7. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 8. Коммит — тест, код и контракты вместе
+- [x] 5. Запустить `python3 tools/sync.py` — код выхода 0, `min.json` и `max.json` не изменились (`git status --short`)
+- [x] 6. Запустить `pytest` — `passed`, `Total coverage` ≈ 93,20 %; в `.coveragerc` поставить `fail_under = 93` (замер с округлением вниз)
+- [x] 7. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
+- [x] 8. Коммит — тест, код и контракты вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — `passed`, порог покрытия пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — `dist/code.js`
-- [ ] Что даёт этот PR — проверено: границы стоят у шести полей компонентов, у `TextFieldMultiLines.max` — `notLessThan`
-- [ ] Крайние случаи обработаны: у неверных строк `TextField` одна ошибка, а не две
+- [x] Запустить `pytest` — `passed`, порог покрытия пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — `dist/code.js`
+- [x] Что даёт этот PR — проверено: границы стоят у шести полей компонентов, у `TextFieldMultiLines.max` — `notLessThan`
+- [x] Крайние случаи обработаны: у неверных строк `TextField` одна ошибка, а не две
 
 ## PR 3: границы у величин foundation
 **Объём:** пять контрактов foundation, `themes/default/FontFaceValue.json`, три README, `docs/project/contracts/format.md`; ≈ 10 файлов

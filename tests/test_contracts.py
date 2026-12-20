@@ -1,6 +1,8 @@
+import json
+
 import pytest
 
-from registry.contracts import ROOT, Contract, Registry
+from registry.contracts import COMPONENT, CONTRACTS, ROOT, Contract, Registry, load_registry
 
 SIZE = "foundation/size/Size"
 AUTO = {"$ref": "Mode", "inline": True}
@@ -78,3 +80,13 @@ def test_not_less_than_compares_defaults() -> None:
     assert errors({}, low, base, high) == ["size.high: 2 — меньше «low» (4)"]
     assert errors({"high": 3}, low, base, high) == ["size.high: 3 — меньше «low» (4)"]
     assert errors({"base": 4}, low, base, high) == []
+
+
+def test_text_field_lines() -> None:
+    registry = load_registry()
+    model = json.loads((CONTRACTS / "components/textField/samples/min.json").read_text(encoding="utf-8"))
+    model["TextField"]["lines"] = {"multi": {"min": 5, "max": {"count": 3}}}
+
+    assert list(registry.model_errors(model, registry.by_id[COMPONENT], "model")) == [
+        "model.TextField.lines.multi.max: 3 — меньше «min» (5)"
+    ]
