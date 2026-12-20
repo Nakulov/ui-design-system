@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from contracts import (
+from registry.contracts import (
     CHECKLIST,
     CONTRACTS,
     DEMOS,

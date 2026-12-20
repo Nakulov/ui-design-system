@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from contracts import ROOT, Contract, Registry
+from registry.contracts import ROOT, Contract, Registry
 from validation.check_values import check_themes, check_values
 from validation.repo import Repo
 

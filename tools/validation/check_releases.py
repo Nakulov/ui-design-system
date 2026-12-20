@@ -4,7 +4,7 @@ import itertools
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from contracts import CHECKLIST_FILE, Contract, Registry
+from registry.contracts import CHECKLIST_FILE, Contract, Registry
 from validation.problem import Problem
 from validation.repo import Json, Repo, contract_path
 

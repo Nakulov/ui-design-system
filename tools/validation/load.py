@@ -7,9 +7,9 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError, best_match
 
-from contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_element, is_preset, is_skipped
 from generation import idea
 from generation.samples import dumps
+from registry.contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_element, is_preset, is_skipped
 from validation.problem import Problem
 from validation.repo import Json, Repo
 

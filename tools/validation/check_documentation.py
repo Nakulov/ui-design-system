@@ -5,8 +5,8 @@ import re
 from collections.abc import Iterator
 from typing import TYPE_CHECKING
 
-from contracts import COMPONENT, DEFAULT_THEME, DEMOS, LOWER_CAMEL, PREVIEW, Contract, fill
 from generation.samples import required_samples
+from registry.contracts import COMPONENT, DEFAULT_THEME, DEMOS, LOWER_CAMEL, PREVIEW, Contract, fill
 from validation.problem import Problem
 from validation.repeats import duplicates
 from validation.repo import Json, Repo, contract_path

@@ -5,8 +5,8 @@
 tools/validate.py сравнивает файлы с выводом generate(): ручная правка описания не сотрётся молча.
 """
 
-from contracts import PRESETS
 from generation.samples import dumps
+from registry.contracts import PRESETS
 
 AVATAR = "https://raw.githubusercontent.com/Nakulov/ui-design-system/dev/assets/images/avatar.jpg"
 PRODUCT = "https://raw.githubusercontent.com/Nakulov/ui-design-system/dev/assets/images/product.jpg"

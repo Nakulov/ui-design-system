@@ -6,7 +6,7 @@
 
 from xml.sax.saxutils import quoteattr
 
-from contracts import ROOT
+from registry.contracts import ROOT
 
 PATH = ROOT / ".idea" / "jsonSchemas.xml"
 

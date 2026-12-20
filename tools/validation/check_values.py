@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from contracts import DEFAULT_THEME, ICON, ROOT, THEMES, Contract, ref_id
+from registry.contracts import DEFAULT_THEME, ICON, ROOT, THEMES, Contract, ref_id
 from validation.problem import Problem
 from validation.repeats import duplicates
 from validation.repo import Json, Repo, contract_path
