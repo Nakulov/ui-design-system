@@ -7,11 +7,9 @@
 
 import argparse
 import difflib
-import itertools
 import json
 import re
 import sys
-from pathlib import Path
 from xml.etree import ElementTree  # noqa: ICN001
 
 try:
@@ -24,7 +22,6 @@ import idea
 import presets as preset_generator
 from contracts import (
     APPEARANCE,
-    CHECKLIST,
     COMPONENT,
     CONTRACTS,
     DEFINITIONS,
@@ -39,26 +36,29 @@ from contracts import (
     SERVICE_FILES,
     THEMES,
     Contract,
-    Registry,
     fill,
     has_default,
     id_path,
-    is_contract,
     is_element,
     is_preset,
     is_sample,
     is_screen,
-    is_skipped,
     pascal,
     ref_id,
 )
 from samples import dumps, generate, render, required_samples
+from validation.check_releases import check_checklist, check_release_versions
+from validation.load import load
+
+# Все проверки tools/validation/: проверку, забытую здесь, находит tests/test_validate.py.
+CHECKS = (
+    check_release_versions,
+    check_checklist,
+)
 
 # Мета-схемы структуры файлов (schemas/).
-CONTRACT_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/contract.schema.json").read_text()))
 VALUES_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/values.schema.json").read_text()))
 PRESET_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/preset.schema.json").read_text()))
-CHECKLIST_SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/releaseChecklist.schema.json").read_text()))
 
 # Компоненты, которые в Figma рисуются фреймом: без Figma-компонента и figma.json
 # (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
@@ -101,8 +101,6 @@ FIGMA_VARIABLE_TYPE = {"color": "COLOR", "integer": "FLOAT", "float": "FLOAT", "
 FIGMA_FOUNDATION_FIELDS = {"$ref", "scopes", "publish"}
 FIGMA_COMPONENT_FIELDS = {"$ref", "sample", "variants", "iconSample", "properties"}
 
-PLATFORMS = ("android", "ios", "figma")
-STATUS_RANK = {"released": 0, "notReleased": 1, "willNotBeReleased": 2}
 README_SECTIONS = [
     "Назначение",
     "Состав",
@@ -135,12 +133,6 @@ def error(path, message):  # noqa: ANN001, ANN201, D103
     errors.setdefault(f"{path.relative_to(ROOT)}: {message}")
 
 
-def json_files():  # noqa: ANN201, D103
-    for path in sorted(ROOT.rglob("*.json")):
-        if not is_skipped(path):
-            yield path
-
-
 def check_structure(path, data, validator):  # noqa: ANN001, ANN201
     """Структура по мета-схеме; True, если ошибок нет."""
     found = sorted(validator.iter_errors(data), key=lambda e: [str(part) for part in e.path])
@@ -150,27 +142,6 @@ def check_structure(path, data, validator):  # noqa: ANN001, ANN201
         forbidden = e.validator_value.get("required") if e.validator == "not" else None
         error(path, f"{location}: " + (f"поле «{forbidden[0]}» здесь не допускается" if forbidden else e.message))
     return not found
-
-
-def check_json_layout(path: Path, text: str, data: object) -> None:
-    """Сверяет раскладку файла с JSON-FMT-1 и называет первую расходящуюся строку.
-
-    Args:
-        path: Путь к JSON-файлу.
-        text: Текст файла.
-        data: Разобранный JSON этого текста.
-    """
-    expected = dumps(data)
-    if text == expected:
-        return
-    actual_lines, expected_lines = text.splitlines(keepends=True), expected.splitlines(keepends=True)
-    pairs = enumerate(zip(actual_lines, expected_lines, strict=False), start=1)
-    line = next((number for number, (actual, wanted) in pairs if actual != wanted), len(expected_lines) + 1)
-    line = min(line, len(actual_lines)) or 1
-    errors.setdefault(
-        f"{path.relative_to(ROOT)}:{line}: раскладка не по JSON-FMT-1 — "
-        'json.dumps(data, ensure_ascii=False, indent=2) + "\\n"',
-    )
 
 
 def walk(node):  # noqa: ANN001, ANN201, D103
@@ -297,27 +268,6 @@ def check_usage(readme):  # noqa: ANN001, ANN201
         check_subset(
             readme, match.group(1), readme.read_text()[: match.start(1)].count("\n") + 1, f"разделе «{USAGE_SECTION}»"
         )
-
-
-def check_checklist() -> None:
-    """Чеклист готовности: структура по схеме, каноническая раскладка, номера пунктов по возрастанию без повторов."""
-    if not CHECKLIST.is_file():
-        error(
-            CHECKLIST.parent,
-            "нет releaseChecklist.json: пункты чеклиста готовности "
-            "(docs/project/figma/checklist.md, «Данные чеклиста»)",
-        )
-        return
-    text = CHECKLIST.read_text()
-    data = json.loads(text)
-    if not check_structure(CHECKLIST, data, CHECKLIST_SCHEMA):
-        return
-    if text != dumps(data):
-        mismatch(CHECKLIST, text, dumps(data), "формат чеклиста не канонический: отступ 2, каждое поле на своей строке")
-    order = [item["number"] for item in data["items"]]
-    for i, (previous, number) in enumerate(itertools.pairwise(order), start=1):
-        if number <= previous:
-            error(CHECKLIST, f"$.items[{i}].number: {number} после {previous} — номера по возрастанию, без повторов")
 
 
 def check_subset(path, section, first, where):  # noqa: ANN001, ANN201
@@ -693,81 +643,6 @@ def check_idea(registry):  # noqa: ANN001, ANN201
     actual = idea.PATH.read_text() if idea.PATH.is_file() else ""
     if actual != expected:
         mismatch(idea.PATH, actual, expected, "сопоставление схем в IDE устарело: python3 tools/sync.py")
-
-
-# Поддержка платформ (docs/project/contracts/release.md, «Поддержка платформ»).
-
-
-def parse_status(value):  # noqa: ANN001, ANN201, D103
-    if isinstance(value, str):
-        return value, None
-    version = value.get("version")
-    return value["status"], tuple(int(part) for part in version.split(".")) if version else None
-
-
-def inherit(parent, release_versions):  # noqa: ANN001, ANN201
-    """Действующие статусы вложенного уровня и нарушения ограничений.
-
-    Правила — docs/project/contracts/release.md, «Наследование статусов».
-    """
-    result, problems = dict(parent), []
-    for platform, value in (release_versions or {}).items():
-        status, version = parse_status(value)
-        parent_status, parent_version = parent.get(platform, (None, None))
-        if parent_status and STATUS_RANK[status] < STATUS_RANK[parent_status]:
-            problems.append(f"{platform}: {status} доступнее родителя ({parent_status})")
-        if version and parent_version and version < parent_version:
-            problems.append(f"{platform}: версия {value['version']} меньше версии родителя")
-        result[platform] = (status, version or parent_version)
-    return result, problems
-
-
-def check_release_versions(registry):  # noqa: ANN001, ANN201, C901, D103
-    for contract in registry:
-        own = contract.data.get("releaseVersions")
-        if contract.kind == "public" and set(own or {}) != set(PLATFORMS):
-            error(contract.path, "публичный контракт указывает releaseVersions для android, ios и figma")
-        elif contract.kind == "helper" and own:
-            error(contract.path, "вспомогательное определение не указывает releaseVersions на уровне контракта")
-        elif contract.kind == "internal" and any("releaseVersions" in node for node in walk(contract.data)):
-            error(
-                contract.path,
-                "внутренний контракт не указывает releaseVersions "
-                "(docs/project/contracts/files.md, «Структура каталогов»)",
-            )
-
-    seen = set()
-
-    def visit(contract, statuses, via):  # noqa: ANN001, ANN202
-        """Уровни контракта относительно родителя; по ссылкам — до публичного контракта («Наследование статусов»)."""
-        key = (contract.path, tuple(sorted(statuses.items())))
-        if key in seen:
-            return
-        seen.add(key)
-
-        def level(name, node):  # noqa: ANN001, ANN202
-            result, problems = inherit(statuses, node.get("releaseVersions"))
-            for problem in problems:
-                error(contract.path, f"«{name}»: {problem}" + (f", ссылка {via}" if via else ""))
-            return result
-
-        def follow(ref, result, name, inline=False):  # noqa: ANN001, ANN202, FBT002
-            target = registry.resolve(contract, ref)
-            if target and (inline or target.kind == "helper"):
-                visit(target, result, f"{contract.name}.{name}")
-
-        for prop in contract.data.get("properties", []):
-            ref = prop.get("$ref") or prop.get("items", {}).get("$ref")
-            follow(ref, level(prop["name"], prop), prop["name"])
-        for value in contract.data.get("values", []):
-            level(value["name"], value)
-        for element in contract.data.get("oneOf", []):
-            name = element.get("name") or element.get("$ref")
-            follow(element.get("$ref"), level(name, element), name, element.get("inline", False))
-
-    for contract in registry:
-        if contract.kind == "public" and "releaseVersions" in contract.data:
-            visit(contract, inherit({}, contract.data["releaseVersions"])[0], None)
 
 
 def check_figma_unrepresentable(registry, contract):  # noqa: ANN001, ANN201, D103
@@ -1571,44 +1446,37 @@ def check_manifests(registry, manifests, elements):  # noqa: ANN001, ANN201, C90
         error(path, "демонстрация не используется ни одним манифестом")
 
 
-def main():  # noqa: ANN201, C901, D103, PLR0912, PLR0915
+def main():  # noqa: ANN201, D103
     argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
 
-    contracts, values, figma, elements, manifests, presets, referenced = [], {}, {}, {}, {}, {}, set()
-    for path in json_files():
-        text = path.read_text(encoding="utf-8")
-        try:
-            data = json.loads(text)
-        except json.JSONDecodeError as e:
-            error(path, f"некорректный JSON: {e}")
-            continue
-        check_json_layout(path, text, data)
-        if path.name.endswith(".schema.json") or is_sample(path) or is_screen(path):
-            continue
-        if is_element(path):
-            elements[path] = data
-            continue
-        if is_preset(path):
-            if check_structure(path, data, PRESET_SCHEMA):
-                presets[path] = data
-            continue
-        check_refs(path, data)
-        referenced.update(refs(path, data))
-        service = path.is_relative_to(CONTRACTS) and path.name in SERVICE_FILES
-        if service and path.name == "figma.json":
-            figma[path] = data
-        elif service and path.name == "docs.json":
-            manifests[path] = data
-        elif path.name.endswith(".values.json"):
-            if check_structure(path, data, VALUES_SCHEMA):
-                values[path] = data
-        elif is_contract(path) and check_structure(path, data, CONTRACT_SCHEMA):
-            contracts.append(Contract(path, data))
+    repo, problems = load(ROOT)
+    problems += [problem for check in CHECKS for problem in check(repo)]
+    errors.update(dict.fromkeys(str(problem) for problem in problems))
 
-    # Смысловые проверки — только для файлов с корректной структурой.
-    registry = Registry(contracts)
-    check_files(registry, referenced)
-    check_release_versions(registry)
+    # Ещё не перенесённые проверки: пути абсолютные, ошибки — в errors.
+    registry = repo.registry
+    found = {ROOT / path: data for path, data in repo.json.items()}
+    presets = {
+        path: data for path, data in found.items() if is_preset(path) and check_structure(path, data, PRESET_SCHEMA)
+    }
+    values = {
+        path: data
+        for path, data in found.items()
+        if path.name.endswith(".values.json") and check_structure(path, data, VALUES_SCHEMA)
+    }
+    services = {path: data for path, data in found.items() if path.is_relative_to(CONTRACTS)}
+    figma = {path: data for path, data in services.items() if path.name == "figma.json"}
+    elements = {path: data for path, data in found.items() if is_element(path)}
+    manifests = {path: data for path, data in services.items() if path.name == "docs.json"}
+    linked = {
+        path: data
+        for path, data in found.items()
+        if not path.name.endswith(".schema.json")
+        and not any(match(path) for match in (is_sample, is_screen, is_element, is_preset))
+    }
+    for path, data in linked.items():
+        check_refs(path, data)
+    check_files(registry, {ref for path, data in linked.items() for ref in refs(path, data)})
     check_reference_cycles(registry)
     for contract in registry:
         check_figma_unrepresentable(registry, contract)
@@ -1623,7 +1491,6 @@ def main():  # noqa: ANN201, C901, D103, PLR0912, PLR0915
     check_elements(registry, elements)
     check_previews(registry, values, elements)
     check_manifests(registry, manifests, elements)
-    check_checklist()
     check_samples(registry)
     check_screens(registry)
     check_presets(registry, presets)

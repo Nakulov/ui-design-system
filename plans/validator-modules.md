@@ -141,10 +141,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `pytest` в CI и конвейер «загрузка → проверки → отчёт» на статусах и чеклисте
-  - [ ] Задача 1: Тесты Python запускаются в CI
-  - [ ] Задача 2: Репозиторий читает только `load`
-  - [ ] Задача 3: Статусы и чеклист — функции от `Repo`
-  - [ ] Приёмка
+  - [x] Задача 1: Тесты Python запускаются в CI
+  - [x] Задача 2: Репозиторий читает только `load`
+  - [x] Задача 3: Статусы и чеклист — функции от `Repo`
+  - [x] Приёмка
 - PR 2: пресеты проверяет отдельный модуль с тестами
   - [ ] Задача 4: Повторы, циклы и дифф устаревшего файла
   - [ ] Задача 5: Пресеты — функции от `Repo`
@@ -185,7 +185,7 @@
 - Изменить: `.github/workflows/check.yml` — шаг `pytest`
 - Изменить: `docs/project/README.md` — команда `pytest` и раздел «Тесты Python»
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/conftest.py`:
 
@@ -225,7 +225,7 @@ def test_problem_with_line() -> None:
     assert str(Problem(Path("figma/a.json"), "раскладка", line=3)) == "figma/a.json:3: раскладка"
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/problem.py`:
 
@@ -303,9 +303,9 @@ class Problem:
 +Новая проверка валидатора — функция `check_*(repo)` в `tools/validation/`, строка в `CHECKS` (`tools/validate.py`) и тест на каждое сообщение об ошибке. Забытую в `CHECKS` проверку находит `tests/test_validate.py`.
 ````
 
-- [ ] 3. Запустить `pytest tests/test_problem.py --no-cov` — `2 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Тесты Python запускаются в CI» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_problem.py --no-cov` — `2 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Тесты Python запускаются в CI» — тест и код вместе
 
 ### Задача 2: Репозиторий читает только `load`
 
@@ -315,7 +315,7 @@ class Problem:
 - Создать: `tools/validation/load.py` — чтение диска и структура по схемам
 - Создать: `tests/test_load.py` — чтение, раскладка, структура
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_load.py`:
 
@@ -435,7 +435,7 @@ def test_skipped_folders_not_read(root: Path) -> None:
     assert {path.parts[0] for path in repo.files} == {"schemas"}
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/repo.py`:
 
@@ -598,9 +598,9 @@ def _reason(error: ValidationError) -> str:
     return error.message
 ````
 
-- [ ] 3. Запустить `pytest tests/test_load.py --no-cov` — `10 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Чтение репозитория отделено от проверок» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_load.py --no-cov` — `10 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Чтение репозитория отделено от проверок» — тест и код вместе
 
 ### Задача 3: Статусы и чеклист — функции от `Repo`
 
@@ -613,7 +613,7 @@ def _reason(error: ValidationError) -> str:
 - Изменить: `.coveragerc` — порог покрытия по замеру
 - Изменить: `docs/project/architecture/README.md` — что где лежит
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_releases.py`:
 
@@ -761,7 +761,7 @@ def test_every_check_is_registered() -> None:
     assert len(validate.CHECKS) == len(checks)
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_releases.py`:
 
@@ -1069,19 +1069,19 @@ def _parse_status(value: str | dict[str, str]) -> tuple[str, Version | None]:
  | `tools/presets.py` | записывает описания пресетов |
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_releases.py tests/test_validate.py --no-cov` — `14 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки статусов и чеклиста вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_releases.py tests/test_validate.py --no-cov` — `14 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки статусов и чеклиста вынесены в модуль» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
-- [ ] В описании PR названы отличия от старого поведения: порядок строк отчёта: сначала ошибки чтения, затем новые проверки, затем старые; битый `releaseChecklist.json` — строка отчёта, а не `JSONDecodeError`; файл не в UTF-8 и отсутствующая схема — строка отчёта, а не падение; «формат чеклиста не канонический» удалено: ту же ошибку сообщает JSON-FMT-1
-- [ ] Падение на битом чеклисте исправлено: запустить `pytest tests/test_load.py -k broken_json --no-cov` — `1 passed`
+- [x] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
+- [x] В описании PR названы отличия от старого поведения: порядок строк отчёта: сначала ошибки чтения, затем новые проверки, затем старые; битый `releaseChecklist.json` — строка отчёта, а не `JSONDecodeError`; файл не в UTF-8 и отсутствующая схема — строка отчёта, а не падение; «формат чеклиста не канонический» удалено: ту же ошибку сообщает JSON-FMT-1
+- [x] Падение на битом чеклисте исправлено: запустить `pytest tests/test_load.py -k broken_json --no-cov` — `1 passed`
 
 ## PR 2: пресеты проверяет отдельный модуль с тестами
 **Объём:** `.coveragerc`, `tests/test_check_presets.py`, `tests/test_repeats.py`, `tests/test_stale.py`, `tools/contracts.py`, `tools/validate.py`, `tools/validation/check_presets.py`, `tools/validation/load.py`, `tools/validation/repeats.py`, `tools/validation/repo.py`, `tools/validation/stale.py`; 11 файлов

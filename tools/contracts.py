@@ -19,6 +19,7 @@ ELEMENTS = (
 CHECKLIST = (
     ROOT / "figma" / "releaseChecklist.json"
 )  # пункты чеклиста готовности к релизу (docs/project/figma/checklist.md, «Данные чеклиста»)
+CHECKLIST_FILE = CHECKLIST.relative_to(ROOT)  # тот же путь от корня репозитория
 PRESETS = ROOT / "figma" / "presets"  # описания: figma/presets/<Имя>.json (docs/project/figma/presets.md)
 SCREENS = (
     ROOT / "screens"
