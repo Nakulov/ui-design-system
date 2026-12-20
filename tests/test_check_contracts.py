@@ -200,3 +200,13 @@ def test_selectable_needs_selected() -> None:
     assert report(COMPONENT, APPEARANCE, image(appearanceContext=["selectable"])) == [
         "при контексте selectable нужно обязательное свойство selected типа boolean"
     ]
+
+
+def test_default_and_sample_out_of_bounds() -> None:
+    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"name": "fixed", "type": "integer", "min": 1, "sample": 0}]})
+
+    assert report(size(prop("a", type="integer", min=1, default=0, sample=-1))) == [
+        "«a».default: 0 — меньше 1",
+        "«a».sample: -1 — меньше 1",
+    ]
+    assert report(one_of) == ["«fixed».sample: 0 — меньше 1"]

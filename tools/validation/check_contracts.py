@@ -189,7 +189,8 @@ def _hint_messages(registry: Registry, contract: Contract) -> Iterator[str]:
             yield from registry.property_value_errors(contract, prop, prop["sample"], f"«{prop['name']}».sample")
     for element in contract.data.get("oneOf", []):
         if "sample" in element:
-            yield from registry.value_errors(element["sample"], element["type"], f"«{element['name']}».sample")
+            at = f"«{element['name']}».sample"
+            yield from registry.checked_errors(element["sample"], element["type"], element, at)
 
 
 def _component_messages(registry: Registry, contract: Contract) -> Iterator[str]:

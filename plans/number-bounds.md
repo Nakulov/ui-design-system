@@ -101,7 +101,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: валидатор проверяет границы, записанные в контракте
   - [x] Задача 1: Формат описывает границы
-  - [ ] Задача 2: Значение сверяется с границами
+  - [x] Задача 2: Значение сверяется с границами
   - [ ] Задача 3: Значение сверяется с соседним свойством
   - [ ] Задача 4: Границы контракта согласованы
   - [ ] Приёмка
@@ -306,7 +306,7 @@
 - Изменить: `tools/registry/contracts.py:356`, `:360-365` — сверка с границами
 - Изменить: `tools/validation/check_contracts.py:192` — `sample` элемента `oneOf`
 
-- [ ] 1. Падающие тесты. Файл `tests/test_contracts.py`:
+- [x] 1. Падающие тесты. Файл `tests/test_contracts.py`:
   ```python
   import pytest
 
@@ -365,8 +365,8 @@
       ]
       assert report(one_of) == ["«fixed».sample: 0 — меньше 1"]
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — падают 6 случаев: `assert [] == ['size.a: 0.5 — меньше 1']`
-- [ ] 3. Минимальный код. `tools/registry/contracts.py`, импорты:
+- [x] 2. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — падают 6 случаев: `assert [] == ['size.a: 0.5 — меньше 1']`
+- [x] 3. Минимальный код. `tools/registry/contracts.py`, импорты:
   ```python
   from collections.abc import Collection, Iterator
   from dataclasses import dataclass
@@ -427,9 +427,9 @@
               at = f"«{element['name']}».sample"
               yield from registry.checked_errors(element["sample"], element["type"], element, at)
   ```
-- [ ] 4. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — `passed`, упавших нет
-- [ ] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — `passed`, упавших нет
+- [x] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: Значение сверяется с соседним свойством
 - Изменить: `tests/test_contracts.py` — случаи `notLessThan`

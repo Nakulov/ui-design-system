@@ -7,9 +7,10 @@
 import json
 import re
 from collections import Counter
-from collections.abc import Collection
+from collections.abc import Collection, Iterator
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACTS = ROOT / "contracts"
@@ -176,6 +177,25 @@ def has_default(prop):  # noqa: ANN001, ANN201
     Свойства — docs/project/contracts/format.md, «Свойства».
     """
     return "default" in prop or "defaultsTo" in prop
+
+
+def bound_errors(value: object, bounds: dict[str, Any], at: str) -> Iterator[str]:
+    """Сверяет число с границами (docs/project/contracts/format.md, «Границы чисел»).
+
+    Args:
+        value: Число; у описания без границ — любое значение.
+        bounds: Описание свойства или элемента `oneOf`, где записаны границы.
+        at: Путь к значению.
+
+    Yields:
+        По ошибке на нарушенную границу.
+    """
+    if "min" in bounds and value < bounds["min"]:
+        yield f"{at}: {value} — меньше {bounds['min']}"
+    if "exclusiveMin" in bounds and value <= bounds["exclusiveMin"]:
+        yield f"{at}: {value} — должно быть больше {bounds['exclusiveMin']}"
+    if "max" in bounds and value > bounds["max"]:
+        yield f"{at}: {value} — больше {bounds['max']}"
 
 
 @dataclass(eq=False)
@@ -353,15 +373,31 @@ class Registry:  # noqa: D101
                 if name not in variants or not variants[name].has_data:
                     yield f"{at}: «{name}» — не вариант с данными {kind.name}"
                 else:
-                    yield from self.value_errors(data, variants[name].target, f"{at}.{name}")
+                    variant = variants[name]
+                    yield from self.checked_errors(data, variant.target, variant.element, f"{at}.{name}")
             else:
                 yield f"{at}: ожидается имя варианта {kind.name} или объект с одним ключом"
+
+    def checked_errors(self, value: object, kind: str | Contract, bounds: dict[str, Any], at: str) -> Iterator[str]:
+        """Проверяет запись значения, а у верно записанного — и границы.
+
+        Args:
+            value: Значение.
+            kind: Примитивный тип или контракт.
+            bounds: Описание свойства или элемента `oneOf`, где записаны границы.
+            at: Путь к значению.
+
+        Yields:
+            Ошибки записи; их нет — нарушенные границы.
+        """
+        errors = list(self.value_errors(value, kind, at))
+        yield from errors or bound_errors(value, bounds, at)
 
     def property_value_errors(self, owner, prop, value, at):  # noqa: ANN001, ANN201, D102
         if prop.get("type") != "array":
             kind = self.resolve(owner, prop["$ref"]) if "$ref" in prop else prop["type"]
             if kind is not None:
-                yield from self.value_errors(value, kind, at)
+                yield from self.checked_errors(value, kind, prop, at)
             return
         if not isinstance(value, list) or not value:
             yield f"{at}: ожидается непустой массив"
