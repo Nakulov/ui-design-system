@@ -115,7 +115,7 @@ PR 3:
   - [x] Задача 6: источник набора
   - [x] Задача 7: ссылки в никуда
   - [x] Задача 8: набор из `Repo`
-  - [ ] Задача 9: `bundle.py` вызывает `bundling/`
+  - [x] Задача 9: `bundle.py` вызывает `bundling/`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -995,8 +995,8 @@ PR 3:
 - Изменить: `.coveragerc` — `fail_under`
 - Изменить: `docs/project/architecture/README.md` — «Скрипты» и «Правила»
 
-- [ ] 1. До правок собрать исходный набор: `python3 tools/bundle.py --out build/before.json` — `Набор собран: build/before.json (…)`
-- [ ] 2. Тест `tests/test_bundle.py`:
+- [x] 1. До правок собрать исходный набор: `python3 tools/bundle.py --out build/before.json` — `Набор собран: build/before.json (…)`
+- [x] 2. Тест `tests/test_bundle.py`:
   ```python
   import json
   import subprocess
@@ -1103,7 +1103,7 @@ PR 3:
 
       assert commands == [[sys.executable, str(bundle.ROOT / "tools/validate.py")]]
   ```
-- [ ] 3. Минимальный код — `tools/bundle.py` целиком:
+- [x] 3. Минимальный код — `tools/bundle.py` целиком:
   ```python
   #!/usr/bin/env python3
   """Сборка набора данных плагина Figma (docs/project/architecture/bundle.md).
@@ -1187,19 +1187,19 @@ PR 3:
   if __name__ == "__main__":
       sys.exit(main())
   ```
-- [ ] 4. Запустить `pytest` — `218 passed`, у `tools/bundle.py` и `tools/bundling/` колонка `Missing` пустая, покрытие ≈ 91,3 %
-- [ ] 5. В `.coveragerc` `fail_under = 82` → `fail_under = 91` — замер шага 4 с округлением вниз; замер другой — его целая часть, но не ниже 82
-- [ ] 6. Собрать набор `python3 tools/bundle.py --out build/after.json`, затем сравнить без `source` — код выхода 0:
+- [x] 4. Запустить `pytest` — `218 passed`, у `tools/bundle.py` и `tools/bundling/` колонка `Missing` пустая, покрытие ≈ 91,3 %
+- [x] 5. В `.coveragerc` `fail_under = 82` → `fail_under = 91` — замер шага 4 с округлением вниз; замер другой — его целая часть, но не ниже 82
+- [x] 6. Собрать набор `python3 tools/bundle.py --out build/after.json`, затем сравнить без `source` — код выхода 0:
   ```sh
   python3 -c "import json, sys; a, b = (json.load(open(p, encoding='utf-8')) for p in sys.argv[1:]); a.pop('source'); b.pop('source'); sys.exit(json.dumps(a) != json.dumps(b))" build/before.json build/after.json
   ```
-- [ ] 7. В `docs/project/architecture/README.md` после строки `tools/bundle.py` таблицы «Скрипты» добавить:
+- [x] 7. В `docs/project/architecture/README.md` после строки `tools/bundle.py` таблицы «Скрипты» добавить:
   ```markdown
   | `tools/bundling/` | сборка набора из прочитанного репозитория: разделы, источник из Git, проверка ссылок; сам код не запускается |
   ```
   В «Правилах»: «сначала [bundle.md](bundle.md) и `tools/bundle.py`, затем плагин» → «сначала [bundle.md](bundle.md) и `tools/bundling/`, затем плагин»; «команды → `validation/` → `generation/` → `registry/`» → «команды → `bundling/` → `validation/` → `generation/` → `registry/`»
-- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `218 passed`, порог 91 пройден
-- [ ] 9. Коммит — тест и код вместе
+- [x] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `218 passed`, порог 91 пройден
+- [x] 9. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `ruff format --check` — `files already formatted`
