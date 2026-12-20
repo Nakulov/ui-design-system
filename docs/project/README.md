@@ -12,7 +12,7 @@
 | меняешь `figma.json` или отображение в Figma | [figma/mapping.md](figma/mapping.md), [figma/figma-json.md](figma/figma-json.md) | `validate.py` |
 | меняешь пресет в `figma/presets/` | [figma/presets.md](figma/presets.md) | `presets.py`, `validate.py` |
 | меняешь плагин в `figma-plugin/` | [architecture/figma-plugin.md](architecture/figma-plugin.md), [figma/mapping.md](figma/mapping.md), [figma/update.md](figma/update.md), [figma/render.md](figma/render.md) | `typecheck`, `build` |
-| меняешь скрипт `tools/*.py` | [architecture/README.md](architecture/README.md) | `ruff format`, `ruff check`, `validate.py` |
+| меняешь скрипт `tools/*.py` | [architecture/README.md](architecture/README.md) | `ruff format`, `ruff check`, `pytest`, `validate.py` |
 | меняешь то, что рисует плагин | [figma/check.md](figma/check.md), [figma/plugin.md](figma/plugin.md) | `bundle.py`, `build`, затем проверка в Figma |
 | заводишь задачу или новую сущность в `contracts/` | [board.md](board.md) | — |
 | ищешь, где что лежит | [architecture/README.md](architecture/README.md) | — |
@@ -32,6 +32,7 @@ python3 tools/bundle.py
 python3 tools/validate_model.py <файл>             # проверить одну модель
 ruff format
 ruff check
+pytest
 npm --prefix figma-plugin run typecheck
 npm --prefix figma-plugin run build
 ```
@@ -40,4 +41,6 @@ CI запускает то же в задании `check`, кроме `sync.py`,
 
 ## Тесты Python
 
-Тестов пока нет, поэтому `pytest` в `check` не запускается: без тестов он завершается с кодом 5. PR с первым тестом добавляет `pytest` в `tools/requirements.txt` и в задание `check`, а в `.coveragerc` — `fail_under` по замеру.
+Тесты лежат в `tests/test_<модуль>.py`, путь к `tools/` добавляет `tests/conftest.py`. `pytest` запускается в задании `check`. Порог покрытия — `fail_under` в `.coveragerc`: после новых тестов поднимается до замера с округлением вниз, не снижается.
+
+Новая проверка валидатора — функция `check_*(repo)` в `tools/validation/`, строка в `CHECKS` (`tools/validate.py`) и тест на каждое сообщение об ошибке. Забытую в `CHECKS` проверку находит `tests/test_validate.py`.

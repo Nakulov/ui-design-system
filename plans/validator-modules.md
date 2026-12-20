@@ -141,7 +141,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `pytest` в CI и конвейер «загрузка → проверки → отчёт» на статусах и чеклисте
-  - [ ] Задача 1: Тесты Python запускаются в CI
+  - [x] Задача 1: Тесты Python запускаются в CI
   - [ ] Задача 2: Репозиторий читает только `load`
   - [ ] Задача 3: Статусы и чеклист — функции от `Repo`
   - [ ] Приёмка
@@ -185,7 +185,7 @@
 - Изменить: `.github/workflows/check.yml` — шаг `pytest`
 - Изменить: `docs/project/README.md` — команда `pytest` и раздел «Тесты Python»
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/conftest.py`:
 
@@ -225,7 +225,7 @@ def test_problem_with_line() -> None:
     assert str(Problem(Path("figma/a.json"), "раскладка", line=3)) == "figma/a.json:3: раскладка"
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/problem.py`:
 
@@ -303,9 +303,9 @@ class Problem:
 +Новая проверка валидатора — функция `check_*(repo)` в `tools/validation/`, строка в `CHECKS` (`tools/validate.py`) и тест на каждое сообщение об ошибке. Забытую в `CHECKS` проверку находит `tests/test_validate.py`.
 ````
 
-- [ ] 3. Запустить `pytest tests/test_problem.py --no-cov` — `2 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Тесты Python запускаются в CI» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_problem.py --no-cov` — `2 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Тесты Python запускаются в CI» — тест и код вместе
 
 ### Задача 2: Репозиторий читает только `load`
 
