@@ -42,6 +42,7 @@ FRAMES = {"components/container/Container", PRESSABLE, "components/scrollList/Sc
 # (contracts/components/pressable/README.md и textField/README.md, «Варианты»).
 STATE_TREES = {"components/pressable/PressableStates", "components/textField/TextFieldStates"}
 SKIPPED = {"build", "figma-plugin"}  # верхние каталоги без контрактов
+LOWER_CAMEL = re.compile(r"[a-z][A-Za-z0-9]*")
 
 PRIMITIVES = {
     "string": lambda v: isinstance(v, str),

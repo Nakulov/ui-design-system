@@ -23,6 +23,7 @@ from contracts import (
     DEMOS,
     FRAMES,
     HOLE_KINDS,
+    LOWER_CAMEL,
     PREVIEW,
     ROOT,
     SCREENS,
@@ -87,7 +88,6 @@ FIGMA_VARIABLE_TYPE = {"color": "COLOR", "integer": "FLOAT", "float": "FLOAT", "
 FIGMA_FOUNDATION_FIELDS = {"$ref", "scopes", "publish"}
 FIGMA_COMPONENT_FIELDS = {"$ref", "sample", "variants", "iconSample", "properties"}
 
-LOWER_CAMEL = re.compile(r"[a-z][A-Za-z0-9]*")
 DIFF_LINES = 40  # строк диффа на файл в сообщении об устаревшем файле
 
 errors = {}

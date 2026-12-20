@@ -9,7 +9,7 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 import idea
-from contracts import DEFINITIONS, DEMOS, ROOT, SERVICE_DIRS, SERVICE_FILES, pascal
+from contracts import DEFINITIONS, DEMOS, LOWER_CAMEL, ROOT, SERVICE_DIRS, SERVICE_FILES, pascal
 from validation.problem import Problem
 from validation.repo import Repo
 from validation.stale import stale
@@ -29,7 +29,6 @@ USAGE_FORBIDDEN = {
     "html_block": "HTML",
     "html_inline": "HTML",
 }
-LOWER_CAMEL = re.compile(r"[a-z][A-Za-z0-9]*")
 PASCAL = re.compile(r"[A-Z][A-Za-z0-9]*")
 LAYER_DEPTH, ENTITY_DEPTH, ITEM_DEPTH = 2, 3, 4  # частей в пути contracts/<слой>/<сущность>/<файл>
 MARKDOWN = MarkdownIt("commonmark").enable("table")
