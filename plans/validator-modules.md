@@ -1074,14 +1074,14 @@ def _parse_status(value: str | dict[str, str]) -> tuple[str, Version | None]:
 - [x] 5. Коммит «Проверки статусов и чеклиста вынесены в модуль» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
+- [x] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
 - [ ] В описании PR названы отличия от старого поведения: порядок строк отчёта: сначала ошибки чтения, затем новые проверки, затем старые; битый `releaseChecklist.json` — строка отчёта, а не `JSONDecodeError`; файл не в UTF-8 и отсутствующая схема — строка отчёта, а не падение; «формат чеклиста не канонический» удалено: ту же ошибку сообщает JSON-FMT-1
-- [ ] Падение на битом чеклисте исправлено: запустить `pytest tests/test_load.py -k broken_json --no-cov` — `1 passed`
+- [x] Падение на битом чеклисте исправлено: запустить `pytest tests/test_load.py -k broken_json --no-cov` — `1 passed`
 
 ## PR 2: пресеты проверяет отдельный модуль с тестами
 **Объём:** `.coveragerc`, `tests/test_check_presets.py`, `tests/test_repeats.py`, `tests/test_stale.py`, `tools/contracts.py`, `tools/validate.py`, `tools/validation/check_presets.py`, `tools/validation/load.py`, `tools/validation/repeats.py`, `tools/validation/repo.py`, `tools/validation/stale.py`; 11 файлов
