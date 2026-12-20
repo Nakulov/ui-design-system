@@ -105,7 +105,7 @@ PR 3:
 - PR 1: генерация производных файлов отделена от команд
   - [x] Задача 1: `samples.py` и `idea.py` — в `generation/`
   - [x] Задача 2: генератор пресетов отделён от команды
-  - [ ] Задача 3: документация `generation/`
+  - [x] Задача 3: документация `generation/`
   - [ ] Приёмка
 - PR 2: чтение контрактов отделено от команд
   - [ ] Задача 4: `contracts.py` — в `registry/`
@@ -266,7 +266,7 @@ PR 3:
 
 Тест и проверки языка не применимы: только Markdown.
 
-- [ ] 1. В таблице «Скрипты» `docs/project/architecture/README.md` строку `tools/contracts.py`, `tools/samples.py`, `tools/idea.py` заменить двумя:
+- [x] 1. В таблице «Скрипты» `docs/project/architecture/README.md` строку `tools/contracts.py`, `tools/samples.py`, `tools/idea.py` заменить двумя:
   ```markdown
   | `tools/generation/` | содержимое производных файлов: образцов, описаний пресетов, сопоставления схем в IDE; сам код не запускается, на диск пишут команды |
   | `tools/contracts.py` | общий код скриптов, сам не запускается |
@@ -275,15 +275,15 @@ PR 3:
   ```markdown
   | `tools/presets.py` | записывает описания пресетов, которые строит `tools/generation/presets.py` |
   ```
-- [ ] 2. В `docs/project/README.md` «меняешь скрипт `tools/*.py`» → «меняешь код в `tools/`»; остальные ячейки строки прежние
-- [ ] 3. В `docs/project/figma/presets.md` начало пункта «Генератор» (до «Валидатор сравнивает»):
+- [x] 2. В `docs/project/README.md` «меняешь скрипт `tools/*.py`» → «меняешь код в `tools/`»; остальные ячейки строки прежние
+- [x] 3. В `docs/project/figma/presets.md` начало пункта «Генератор» (до «Валидатор сравнивает»):
   ```markdown
   6. **Генератор.** Большое описание можно выдавать генератором `tools/generation/presets.py`: он держит оси, таблицы и
      исключения, а описание — явный список вариантов ([Правила пресета](#правила-пресета), «Описание — явный список вариантов»).
      Файлы записывает `python3 tools/presets.py`.
   ```
-- [ ] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит
+- [x] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит
 
 ### Приёмка
 - [ ] Запустить `ruff format --check` — `files already formatted`

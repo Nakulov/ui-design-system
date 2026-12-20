@@ -29,10 +29,11 @@ contracts/ + themes/ + figma/ + screens/
 | `tools/validate.py` | проверяет репозиторий: читает его через `tools/validation/load.py`, запускает проверки из `CHECKS`, печатает ошибки |
 | `tools/validation/` | проверки `check_*.py` и их общий код, сами не запускаются; диск читает только `load.py` |
 | `tools/sync.py` | обновляет `min.json` и `max.json`, образцы в README, `.idea/jsonSchemas.xml` |
-| `tools/presets.py` | записывает описания пресетов |
+| `tools/presets.py` | записывает описания пресетов, которые строит `tools/generation/presets.py` |
 | `tools/bundle.py` | проверяет репозиторий и собирает набор для плагина |
 | `tools/validate_model.py` | проверяет одну модель по контрактам |
-| `tools/contracts.py`, `tools/samples.py`, `tools/idea.py` | общий код скриптов, сами не запускаются |
+| `tools/generation/` | содержимое производных файлов: образцов, описаний пресетов, сопоставления схем в IDE; сам код не запускается, на диск пишут команды |
+| `tools/contracts.py` | общий код скриптов, сам не запускается |
 
 ## Правила
 
