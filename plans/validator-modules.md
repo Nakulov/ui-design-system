@@ -4016,12 +4016,12 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
 - [x] 5. Коммит «Проверки образцов вынесены в модуль» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
+- [x] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
 - [ ] В описании PR названы отличия от старого поведения: «формат … не канонический» удалено: ту же ошибку сообщает JSON-FMT-1; без `Component` в реестре модели не проверяются, раньше — `KeyError`
 
 ## PR 6: отображение в Figma проверяется схемой и модулем с тестами
