@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Зависимости
@@ -28,7 +28,7 @@ jobs:
         run: python3 tools/validate.py
       - name: Набор данных плагина
         run: python3 tools/bundle.py
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: figma-plugin/.nvmrc
           cache: npm
@@ -55,13 +55,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}bundle.json
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Зависимости
         run: python3 -m pip install -r tools/requirements.txt
       - name: Набор данных плагина
         run: python3 tools/bundle.py --branch dev --out build/pages/bundle.json
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: build/pages
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
