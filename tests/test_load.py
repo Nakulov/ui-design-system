@@ -1,0 +1,113 @@
+import json
+from pathlib import Path
+
+from samples import dumps
+from validation.load import load, structure_problems
+
+CHECKLIST = Path("figma/releaseChecklist.json")
+SIZE = Path("contracts/foundation/size/Size.json")
+ITEM = {"number": 1, "kind": "auto", "text": "Собрано", "appliesTo": ["core"]}
+ENUM = {"name": "Size", "type": "enum", "description": "Размер", "values": [{"name": "m", "description": "Средний"}]}
+
+
+def write(root: Path, path: Path, text: str) -> None:
+    (root / path).parent.mkdir(parents=True, exist_ok=True)
+    (root / path).write_text(text, encoding="utf-8")
+
+
+def report(root: Path) -> list[str]:
+    return [str(problem) for problem in load(root)[1]]
+
+
+def test_valid_files_loaded(root: Path) -> None:
+    write(root, CHECKLIST, dumps({"items": [ITEM]}))
+    write(root, SIZE, dumps(ENUM))
+
+    repo, problems = load(root)
+
+    assert problems == []
+    assert repo.checklist == {"items": [ITEM]}
+    assert [contract.id for contract in repo.registry] == ["foundation/size/Size"]
+
+
+def test_broken_json_reported_and_left_out(root: Path) -> None:
+    write(root, CHECKLIST, "{")
+
+    repo, problems = load(root)
+
+    assert [str(problem) for problem in problems] == [
+        (
+            "figma/releaseChecklist.json: некорректный JSON: "
+            "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        )
+    ]
+    assert CHECKLIST in repo.files
+    assert CHECKLIST not in repo.json
+    assert repo.checklist is None
+
+
+def test_not_utf8_reported(root: Path) -> None:
+    (root / "figma").mkdir()
+    (root / CHECKLIST).write_bytes(b'"\xff"')
+
+    assert report(root)[0].startswith("figma/releaseChecklist.json: некорректный JSON: 'utf-8' codec")
+
+
+def test_field_not_allowed_here() -> None:
+    schema = {"not": {"required": ["default"]}}
+
+    assert [str(problem) for problem in structure_problems(SIZE, {"default": 1}, schema)] == [
+        f"{SIZE}: корень: поле «default» здесь не допускается"
+    ]
+
+
+def test_layout_names_first_different_line(root: Path) -> None:
+    write(root, CHECKLIST, json.dumps({"items": [ITEM]}, ensure_ascii=False, indent=4) + "\n")
+
+    assert report(root) == [
+        (
+            "figma/releaseChecklist.json:2: раскладка не по JSON-FMT-1 — "
+            'json.dumps(data, ensure_ascii=False, indent=2) + "\\n"'
+        )
+    ]
+
+
+def test_layout_extra_line_at_the_end(root: Path) -> None:
+    write(root, Path("spec-versions.json"), "{}\n\n")
+
+    assert report(root)[0].startswith("spec-versions.json:2: раскладка")
+
+
+def test_structure_error_leaves_file_out(root: Path) -> None:
+    write(root, CHECKLIST, dumps({"items": [ITEM | {"number": 0}]}))
+
+    repo, problems = load(root)
+
+    assert [str(problem) for problem in problems] == [
+        "figma/releaseChecklist.json: items/0/number: 0 is less than the minimum of 1"
+    ]
+    assert repo.checklist is None
+
+
+def test_structure_error_at_root(root: Path) -> None:
+    write(root, CHECKLIST, dumps({}))
+
+    assert report(root) == ["figma/releaseChecklist.json: корень: 'items' is a required property"]
+
+
+def test_missing_schema_reported(root: Path) -> None:
+    (root / "schemas/releaseChecklist.schema.json").unlink()
+
+    assert report(root) == [
+        "schemas/releaseChecklist.schema.json: нет схемы или она не разобралась: файлы по ней не проверены"
+    ]
+
+
+def test_skipped_folders_not_read(root: Path) -> None:
+    write(root, Path("figma-plugin/package.json"), "{")
+    write(root, Path(".idea/a.json"), "{")
+
+    repo, problems = load(root)
+
+    assert problems == []
+    assert {path.parts[0] for path in repo.files} == {"schemas"}

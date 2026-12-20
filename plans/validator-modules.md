@@ -142,7 +142,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `pytest` в CI и конвейер «загрузка → проверки → отчёт» на статусах и чеклисте
   - [x] Задача 1: Тесты Python запускаются в CI
-  - [ ] Задача 2: Репозиторий читает только `load`
+  - [x] Задача 2: Репозиторий читает только `load`
   - [ ] Задача 3: Статусы и чеклист — функции от `Repo`
   - [ ] Приёмка
 - PR 2: пресеты проверяет отдельный модуль с тестами
@@ -315,7 +315,7 @@ class Problem:
 - Создать: `tools/validation/load.py` — чтение диска и структура по схемам
 - Создать: `tests/test_load.py` — чтение, раскладка, структура
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_load.py`:
 
@@ -435,7 +435,7 @@ def test_skipped_folders_not_read(root: Path) -> None:
     assert {path.parts[0] for path in repo.files} == {"schemas"}
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/repo.py`:
 
@@ -598,9 +598,9 @@ def _reason(error: ValidationError) -> str:
     return error.message
 ````
 
-- [ ] 3. Запустить `pytest tests/test_load.py --no-cov` — `10 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Чтение репозитория отделено от проверок» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_load.py --no-cov` — `10 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Чтение репозитория отделено от проверок» — тест и код вместе
 
 ### Задача 3: Статусы и чеклист — функции от `Repo`
 
