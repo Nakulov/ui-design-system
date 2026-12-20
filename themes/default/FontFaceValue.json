@@ -12,8 +12,10 @@
     {
       "name": "weight",
       "type": "integer",
+      "min": 100,
+      "max": 900,
       "required": true,
-      "description": "Вес начертания от 100 до 900"
+      "description": "Вес начертания"
     },
     {
       "name": "source",

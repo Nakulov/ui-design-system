@@ -12,18 +12,22 @@
     {
       "name": "fontWeight",
       "type": "integer",
+      "min": 100,
+      "max": 900,
       "required": true,
-      "description": "Вес шрифта от 100 до 900: 400 — обычный, 500 — средний, 700 — жирный"
+      "description": "Вес шрифта: 400 — обычный, 500 — средний, 700 — жирный"
     },
     {
       "name": "fontSize",
       "type": "float",
+      "exclusiveMin": 0,
       "required": true,
       "description": "Размер шрифта"
     },
     {
       "name": "lineHeight",
       "type": "float",
+      "exclusiveMin": 0,
       "required": true,
       "description": "Межстрочный интервал"
     },

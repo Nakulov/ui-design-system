@@ -111,7 +111,7 @@
   - [x] Приёмка
 - PR 3: границы у величин foundation
   - [x] Задача 7: Произвольные величины не меньше нуля
-  - [ ] Задача 8: Границы стилей текста, тени и начертаний
+  - [x] Задача 8: Границы стилей текста, тени и начертаний
   - [ ] Приёмка
 
 ## PR 1: валидатор проверяет границы, записанные в контракте
@@ -822,7 +822,7 @@
 
 Тест: не применим — граница здесь данные; формат и значения тем проверяет `validate.py`.
 
-- [ ] 1. `TypographyStyle.json`:
+- [x] 1. `TypographyStyle.json`:
   ```json
     {
       "name": "fontWeight",
@@ -847,14 +847,14 @@
       "description": "Межстрочный интервал"
     },
   ```
-- [ ] 2. `ElevationStyle.json`, свойство `blur`; `offsetX`, `offsetY` и `spread` без границ — отрицательные значения осмысленны:
+- [x] 2. `ElevationStyle.json`, свойство `blur`; `offsetX`, `offsetY` и `spread` без границ — отрицательные значения осмысленны:
   ```json
       "name": "blur",
       "type": "float",
       "min": 0,
       "required": true,
   ```
-- [ ] 3. `themes/default/FontFaceValue.json`, свойство `weight`:
+- [x] 3. `themes/default/FontFaceValue.json`, свойство `weight`:
   ```json
       "name": "weight",
       "type": "integer",
@@ -863,9 +863,9 @@
       "required": true,
       "description": "Вес начертания"
   ```
-- [ ] 4. Запустить `python3 tools/sync.py` — код выхода 0, образцы не изменились (`git status --short`)
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит
+- [x] 4. Запустить `python3 tools/sync.py` — код выхода 0, образцы не изменились (`git status --short`)
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит
 
 ### Приёмка
 - [ ] Запустить `pytest` — `passed`, порог покрытия пройден
