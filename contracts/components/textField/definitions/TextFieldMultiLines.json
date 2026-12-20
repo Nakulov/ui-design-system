@@ -6,19 +6,21 @@
     {
       "name": "min",
       "type": "integer",
+      "min": 1,
       "required": true,
       "sample": 1,
-      "description": "Наименьшее число видимых строк, не меньше 1"
+      "description": "Наименьшее число видимых строк"
     },
     {
       "name": "max",
       "$ref": "components/text/MaxLines",
+      "notLessThan": "min",
       "required": true,
       "default": "unlimited",
       "sample": {
         "count": 5
       },
-      "description": "Наибольшее число видимых строк, не меньше min; дальше — вертикальная прокрутка"
+      "description": "Наибольшее число видимых строк; дальше — вертикальная прокрутка"
     }
   ]
 }

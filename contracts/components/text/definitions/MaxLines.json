@@ -6,6 +6,7 @@
     {
       "name": "count",
       "type": "integer",
+      "min": 1,
       "sample": 2
     },
     {

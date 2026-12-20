@@ -107,7 +107,7 @@
   - [x] Приёмка
 - PR 2: границы у полей компонентов
   - [x] Задача 5: Границы `ScrollList`
-  - [ ] Задача 6: Границы числа строк `Text` и `TextField`
+  - [x] Задача 6: Границы числа строк `Text` и `TextField`
   - [ ] Приёмка
 - PR 3: границы у величин foundation
   - [ ] Задача 7: Произвольные величины не меньше нуля
@@ -696,7 +696,7 @@
 - Изменить: `contracts/components/textField/README.md:1544`, `contracts/components/text/README.md:283` — фразы о границах
 - Изменить: `.coveragerc` — `fail_under`
 
-- [ ] 1. Падающий тест в `tests/test_contracts.py`. Импорты:
+- [x] 1. Падающий тест в `tests/test_contracts.py`. Импорты:
   ```python
   import json
 
@@ -715,8 +715,8 @@
           "model.TextField.lines.multi.max: 3 — меньше «min» (5)"
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает `test_text_field_lines`: `'model.TextField.lines.multi: min 5 больше max 3' != 'model.TextField.lines.multi.max: 3 — меньше «min» (5)'`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает `test_text_field_lines`: `'model.TextField.lines.multi: min 5 больше max 3' != 'model.TextField.lines.multi.max: 3 — меньше «min» (5)'`
+- [x] 3. Минимальный код.
   `TextFieldMultiLines.json`:
   ```json
     {
@@ -760,7 +760,7 @@
               if data.get("secure") is True:
                   yield f"{at}.secure: скрытый ввод только в однострочном поле"
   ```
-- [ ] 4. README. `contracts/components/textField/README.md:1544` — пункт становится таким:
+- [x] 4. README. `contracts/components/textField/README.md:1544` — пункт становится таким:
   ```md
   - В формате пока не выражаются и проверяются валидатором деревьев: одно `autofocus = true` в дереве; при `multi` —
     `secure = false` и `returnKey = default`; нет `click` во фрагментах подсказки поля; у `clearButton.button` нет
@@ -770,10 +770,10 @@
   ```md
   - Ограничение «`spans` не пуст» в формате пока не выражается.
   ```
-- [ ] 5. Запустить `python3 tools/sync.py` — код выхода 0, `min.json` и `max.json` не изменились (`git status --short`)
-- [ ] 6. Запустить `pytest` — `passed`, `Total coverage` ≈ 93,20 %; в `.coveragerc` поставить `fail_under = 93` (замер с округлением вниз)
-- [ ] 7. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 8. Коммит — тест, код и контракты вместе
+- [x] 5. Запустить `python3 tools/sync.py` — код выхода 0, `min.json` и `max.json` не изменились (`git status --short`)
+- [x] 6. Запустить `pytest` — `passed`, `Total coverage` ≈ 93,20 %; в `.coveragerc` поставить `fail_under = 93` (замер с округлением вниз)
+- [x] 7. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
+- [x] 8. Коммит — тест, код и контракты вместе
 
 ### Приёмка
 - [ ] Запустить `pytest` — `passed`, порог покрытия пройден
