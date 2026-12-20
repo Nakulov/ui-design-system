@@ -65,6 +65,12 @@ def test_wrong_type_reported_once() -> None:
         ({"low": 5, "high": "unlimited"}, []),
         ({"low": 5}, []),
         ({"high": {"count": 1}}, []),
+        ({"low": 5, "high": {"nope": 1}}, ["size.high: «nope» — не вариант с данными Rows"]),
+        ({"low": 5, "high": {"count": "x"}}, ["size.high.count: 'x' — не integer"]),
+        (
+            {"low": 5, "high": {"count": 3, "unlimited": True}},
+            ["size.high: ожидается имя варианта Rows или объект с одним ключом"],
+        ),
     ],
 )
 def test_not_less_than(value: dict, messages: list[str]) -> None:

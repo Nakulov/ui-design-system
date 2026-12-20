@@ -110,9 +110,9 @@
   - [x] Задача 6: Границы числа строк `Text` и `TextField`
   - [x] Приёмка
 - PR 3: границы у величин foundation
-  - [ ] Задача 7: Произвольные величины не меньше нуля
-  - [ ] Задача 8: Границы стилей текста, тени и начертаний
-  - [ ] Приёмка
+  - [x] Задача 7: Произвольные величины не меньше нуля
+  - [x] Задача 8: Границы стилей текста, тени и начертаний
+  - [x] Приёмка
 
 ## PR 1: валидатор проверяет границы, записанные в контракте
 **Объём:** `schemas/contract.schema.json`, `docs/project/contracts/format.md` — формат; `tools/registry/contracts.py`, `tools/validation/check_contracts.py` — проверки; три файла тестов; ≈ 7 файлов
@@ -796,24 +796,24 @@
 
 Тест: не применим — граница здесь данные; формат и значения тем проверяет `validate.py`.
 
-- [ ] 1. Во всех трёх контрактах у свойства `value`:
+- [x] 1. Во всех трёх контрактах у свойства `value`:
   ```json
       "name": "value",
       "type": "integer",
       "min": 0,
       "required": true,
   ```
-- [ ] 2. Удалить из трёх README пункт:
+- [x] 2. Удалить из трёх README пункт:
   ```md
   - Неотрицательность `custom.value` пока не выражается форматом контракта.
   ```
-- [ ] 3. В примере `SpacingCustom` в `docs/project/contracts/format.md` после `"type": "integer",` добавить строку с тем же отступом:
+- [x] 3. В примере `SpacingCustom` в `docs/project/contracts/format.md` после `"type": "integer",` добавить строку с тем же отступом:
   ```json
            "min": 0,
   ```
-- [ ] 4. Запустить `python3 tools/sync.py` — код выхода 0, образцы не изменились (`git status --short`)
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит
+- [x] 4. Запустить `python3 tools/sync.py` — код выхода 0, образцы не изменились (`git status --short`)
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит
 
 ### Задача 8: Границы стилей текста, тени и начертаний
 - Изменить: `contracts/foundation/typographyRole/definitions/TypographyStyle.json` — `fontWeight`, `fontSize`, `lineHeight`
@@ -822,7 +822,7 @@
 
 Тест: не применим — граница здесь данные; формат и значения тем проверяет `validate.py`.
 
-- [ ] 1. `TypographyStyle.json`:
+- [x] 1. `TypographyStyle.json`:
   ```json
     {
       "name": "fontWeight",
@@ -847,14 +847,14 @@
       "description": "Межстрочный интервал"
     },
   ```
-- [ ] 2. `ElevationStyle.json`, свойство `blur`; `offsetX`, `offsetY` и `spread` без границ — отрицательные значения осмысленны:
+- [x] 2. `ElevationStyle.json`, свойство `blur`; `offsetX`, `offsetY` и `spread` без границ — отрицательные значения осмысленны:
   ```json
       "name": "blur",
       "type": "float",
       "min": 0,
       "required": true,
   ```
-- [ ] 3. `themes/default/FontFaceValue.json`, свойство `weight`:
+- [x] 3. `themes/default/FontFaceValue.json`, свойство `weight`:
   ```json
       "name": "weight",
       "type": "integer",
@@ -863,19 +863,19 @@
       "required": true,
       "description": "Вес начертания"
   ```
-- [ ] 4. Запустить `python3 tools/sync.py` — код выхода 0, образцы не изменились (`git status --short`)
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит
+- [x] 4. Запустить `python3 tools/sync.py` — код выхода 0, образцы не изменились (`git status --short`)
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] Запустить `pytest` — `passed`, порог покрытия пройден
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — `dist/code.js`
-- [ ] Что даёт этот PR — проверено: границы стоят у восьми полей foundation и темы
-- [ ] Крайние случаи обработаны: ноль допустим у отступа, размера, обводки и размытия, но не у размера шрифта
-- [ ] Критерии цели К1–К6 из «Обзора» — по пунктам
+- [x] Запустить `pytest` — `passed`, порог покрытия пройден
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — `Набор собран: build/bundle.json`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — `dist/code.js`
+- [x] Что даёт этот PR — проверено: границы стоят у восьми полей foundation и темы
+- [x] Крайние случаи обработаны: ноль допустим у отступа, размера, обводки и размытия, но не у размера шрифта
+- [x] Критерии цели К1–К6 из «Обзора» — по пунктам
 
 ## Открыто
 - Нет

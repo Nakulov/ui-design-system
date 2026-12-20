@@ -168,3 +168,30 @@ def test_number_bounds_checked_by_schema(root: Path, bounds: dict, message: str 
     expected = [f"{SIZE}: properties/0{message}", f"{SPACING}: oneOf/0{message}"] if message else []
 
     assert report(root) == expected
+
+
+@pytest.mark.parametrize(
+    ("prop", "element", "expected"),
+    [
+        ({"max": 2}, {}, [f"{SIZE}: properties/0: 'type' is a required property"] * 2),
+        ({"type": "integer", "notLessThan": "low"}, {}, []),
+        (
+            {"type": "integer", "notLessThan": "low_value"},
+            {},
+            [f"{SIZE}: properties/0/notLessThan: 'low_value' does not match '^[a-z][A-Za-z0-9]*$'"],
+        ),
+        (
+            {"type": "integer"},
+            {"notLessThan": "low"},
+            [f"{SPACING}: oneOf/0: Additional properties are not allowed ('notLessThan' was unexpected)"],
+        ),
+    ],
+)
+def test_not_less_than_checked_by_schema(root: Path, prop: dict, element: dict, expected: list[str]) -> None:
+    data = {"type": "object", "description": "Размер"}
+    properties = [{"name": "value", "required": True, "description": "Число", **prop}]
+    write(root, SIZE, dumps({"name": "Size", **data, "properties": properties}))
+    variant = {"name": "value", "type": "integer", **element}
+    write(root, SPACING, dumps({"name": "Spacing", **data, "type": "oneOf", "oneOf": [variant]}))
+
+    assert report(root) == expected

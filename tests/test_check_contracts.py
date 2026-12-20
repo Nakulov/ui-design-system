@@ -228,6 +228,20 @@ def test_bounds(kind: dict, message: str) -> None:
     assert report(one_of) == [f"«a»: {message} {BOUNDS}"]
 
 
+@pytest.mark.parametrize(
+    "kind",
+    [
+        {"type": "integer", "min": 3, "max": 3},
+        {"type": "float", "exclusiveMin": 0.5, "max": 1},
+    ],
+)
+def test_bounds_valid(kind: dict) -> None:
+    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"name": "a", **kind}]})
+
+    assert report(size(prop("a", **kind))) == []
+    assert report(one_of) == []
+
+
 @pytest.mark.parametrize("low", [prop("b", type="integer"), prop("low", type="string")])
 def test_not_less_than_target(low: dict) -> None:
     assert report(size(low, prop("a", type="integer", notLessThan="low"))) == [
@@ -245,6 +259,14 @@ def test_not_less_than_without_single_number() -> None:
     numbers = [{"name": name, "type": "integer"} for name in ("count", "share")]
     source = (SOURCE, {"type": "oneOf", "oneOf": numbers})
     message = f"notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
+    names = (
+        SOURCE,
+        {"type": "oneOf", "oneOf": [{"name": "path", "type": "string"}, {"name": "url", "type": "string"}]},
+    )
+    one = (
+        SOURCE,
+        {"type": "oneOf", "oneOf": [{"name": "count", "type": "integer"}, {"name": "url", "type": "string"}]},
+    )
     contract = image(
         prop("low", type="integer"),
         prop("a", type="string", notLessThan="low"),
@@ -252,3 +274,5 @@ def test_not_less_than_without_single_number() -> None:
     )
 
     assert report(COMPONENT, APPEARANCE, source, contract) == [f"«a»: {message}", f"«b»: {message}"]
+    assert report(COMPONENT, APPEARANCE, names, contract) == [f"«a»: {message}", f"«b»: {message}"]
+    assert report(COMPONENT, APPEARANCE, one, contract) == [f"«a»: {message}"]

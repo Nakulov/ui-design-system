@@ -6,6 +6,7 @@
     {
       "name": "value",
       "type": "integer",
+      "min": 0,
       "required": true,
       "description": "Толщина обводки в условных единицах"
     }
