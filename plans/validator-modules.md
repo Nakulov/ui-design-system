@@ -157,7 +157,7 @@
   - [x] Задача 8: Раскладка и README — функции от `Repo`
   - [x] Приёмка
 - PR 5: образцы и экраны проверяет отдельный модуль с тестами
-  - [ ] Задача 9: Образцы и экраны — функции от `Repo`
+  - [x] Задача 9: Образцы и экраны — функции от `Repo`
   - [ ] Приёмка
 - PR 6: отображение в Figma проверяется схемой и модулем с тестами
   - [ ] Задача 10: Структуру `figma.json` проверяет схема
@@ -3601,7 +3601,7 @@ def _usage_problems(path: Path, tokens: list[Token]) -> Iterator[Problem]:
 - Создать: `tests/test_check_samples.py` — каждое сообщение модуля
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_samples.py`:
 
@@ -3756,7 +3756,7 @@ def test_broken_screen_reported_by_load() -> None:
     assert list(check_screens(Repo(files=frozenset({HOME}), registry=REGISTRY))) == []
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_samples.py`:
 
@@ -4011,9 +4011,9 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_samples.py --no-cov` — `20 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки образцов вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_samples.py --no-cov` — `20 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки образцов вынесены в модуль» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден

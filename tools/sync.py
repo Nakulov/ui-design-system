@@ -29,7 +29,8 @@ def main():  # noqa: ANN201, D103
 
     failed = False
     for readme in sorted(CONTRACTS.glob("*/*/README.md")):
-        text, problems = render(readme)
+        samples = {f"samples/{path.name}": path.read_text() for path in readme.parent.glob("samples/*.json")}
+        text, problems = render(readme.read_text(), samples)
         for problem in problems:
             print(f"{readme.relative_to(ROOT)}: {problem}")
         failed |= bool(problems)
