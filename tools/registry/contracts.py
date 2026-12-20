@@ -58,6 +58,9 @@ PRIMITIVES = {
     "payload": lambda v: v is not None,
 }
 
+# Типы, у которых бывают границы (docs/project/contracts/format.md, «Границы чисел»).
+NUMBERS = ("integer", "float")
+
 
 def is_contract(path):  # noqa: ANN001, ANN201
     """Контракт — <Имя>.json вне samples/, demos/, screens/ и figma/presets/, не служебный файл сущности
@@ -357,6 +360,7 @@ class Registry:  # noqa: D101
                     )
                     if mine and theirs and mine != theirs:
                         yield f"{at}.{prop['name']}: {mine}, а у «{other}» — {theirs}: реализация та же (defaultsTo)"
+            yield from self.order_errors(properties, value, at)
             appearance = value.get("appearance")
             context = kind.data.get("appearanceContext")
             if context and isinstance(appearance, dict) and len(appearance) == 1:
@@ -392,6 +396,49 @@ class Registry:  # noqa: D101
         """
         errors = list(self.value_errors(value, kind, at))
         yield from errors or bound_errors(value, bounds, at)
+
+    def order_errors(
+        self, properties: list[tuple[Contract, dict[str, Any]]], value: dict[str, Any], at: str
+    ) -> Iterator[str]:
+        """Сверяет свойства объекта с `notLessThan` (docs/project/contracts/format.md, «Границы чисел»).
+
+        Args:
+            properties: Пары (контракт, где объявлено свойство; свойство).
+            value: Объект.
+            at: Путь к объекту.
+
+        Yields:
+            По ошибке на число меньше числа соседнего свойства.
+        """
+        filled = {prop["name"]: prop["default"] for _, prop in properties if "default" in prop} | value
+        filled |= {
+            prop["name"]: filled[prop["defaultsTo"]]
+            for _, prop in properties
+            if prop["name"] not in filled and prop.get("defaultsTo") in filled
+        }
+        numbers = {prop["name"]: self.number(owner, prop, filled.get(prop["name"])) for owner, prop in properties}
+        for _, prop in properties:
+            number, least = numbers[prop["name"]], numbers.get(prop.get("notLessThan"))
+            if number is not None and least is not None and number < least:
+                yield f"{at}.{prop['name']}: {number} — меньше «{prop['notLessThan']}» ({least})"
+
+    def number(self, owner: Contract, prop: dict[str, Any], value: object) -> float | None:
+        """Находит число в значении свойства.
+
+        Args:
+            owner: Контракт, где объявлено свойство.
+            prop: Свойство.
+            value: Значение свойства; None — значения нет.
+
+        Returns:
+            Само число или число варианта `oneOf`; None — числа нет или тип неверный.
+        """
+        kind = prop.get("type")
+        target = self.resolve(owner, prop.get("$ref"))
+        if target is not None and isinstance(value, dict) and len(value) == 1:
+            name, value = next(iter(value.items()))
+            kind = next((variant.target for variant in self.variants(target) if variant.name == name), None)
+        return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
 
     def property_value_errors(self, owner, prop, value, at):  # noqa: ANN001, ANN201, D102
         if prop.get("type") != "array":

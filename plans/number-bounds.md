@@ -102,7 +102,7 @@
 - PR 1: валидатор проверяет границы, записанные в контракте
   - [x] Задача 1: Формат описывает границы
   - [x] Задача 2: Значение сверяется с границами
-  - [ ] Задача 3: Значение сверяется с соседним свойством
+  - [x] Задача 3: Значение сверяется с соседним свойством
   - [ ] Задача 4: Границы контракта согласованы
   - [ ] Приёмка
 - PR 2: границы у полей компонентов
@@ -435,7 +435,7 @@
 - Изменить: `tests/test_contracts.py` — случаи `notLessThan`
 - Изменить: `tools/registry/contracts.py` — `NUMBERS`, `order_errors`, `number`
 
-- [ ] 1. Падающие тесты в конец `tests/test_contracts.py`:
+- [x] 1. Падающие тесты в конец `tests/test_contracts.py`:
   ```python
   def test_wrong_type_reported_once() -> None:
       low, high = prop("low", type="integer", min=1), prop("high", type="integer", min=1, notLessThan="low")
@@ -471,8 +471,8 @@
       assert errors({"high": 3}, low, base, high) == ["size.high: 3 — меньше «low» (4)"]
       assert errors({"base": 4}, low, base, high) == []
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падают первый случай `test_not_less_than` и `test_not_less_than_compares_defaults`: `assert [] == ['size.high: 3 — меньше «low» (5)']`
-- [ ] 3. Минимальный код в `tools/registry/contracts.py`. После `PRIMITIVES`:
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падают первый случай `test_not_less_than` и `test_not_less_than_compares_defaults`: `assert [] == ['size.high: 3 — меньше «low» (5)']`
+- [x] 3. Минимальный код в `tools/registry/contracts.py`. После `PRIMITIVES`:
   ```python
   # Типы, у которых бывают границы (docs/project/contracts/format.md, «Границы чисел»).
   NUMBERS = ("integer", "float")
@@ -526,9 +526,9 @@
               kind = next((variant.target for variant in self.variants(target) if variant.name == name), None)
           return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
   ```
-- [ ] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `passed`, упавших нет
-- [ ] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `passed`, упавших нет
+- [x] 5. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 4: Границы контракта согласованы
 - Изменить: `tests/test_check_contracts.py` — тест на каждое сообщение

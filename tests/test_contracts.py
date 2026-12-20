@@ -43,3 +43,38 @@ def test_bound_of_property(bounds: dict, value: float, messages: list[str]) -> N
 @pytest.mark.parametrize(("value", "messages"), [(0, ["size.a.count: 0 — меньше 1"]), (1, []), (2, [])])
 def test_bound_of_variant(value: int, messages: list[str]) -> None:
     assert errors({"a": {"count": value}}, prop("a", **{"$ref": "Rows"})) == messages
+
+
+def test_wrong_type_reported_once() -> None:
+    low, high = prop("low", type="integer", min=1), prop("high", type="integer", min=1, notLessThan="low")
+
+    assert errors({"low": "s", "high": True}, low, high) == [
+        "size.low: 's' — не integer",
+        "size.high: True — не integer",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("value", "messages"),
+    [
+        ({"low": 5, "high": {"count": 3}}, ["size.high: 3 — меньше «low» (5)"]),
+        ({"low": 3, "high": {"count": 3}}, []),
+        ({"low": 3, "high": {"count": 5}}, []),
+        ({"low": 5, "high": "unlimited"}, []),
+        ({"low": 5}, []),
+        ({"high": {"count": 1}}, []),
+    ],
+)
+def test_not_less_than(value: dict, messages: list[str]) -> None:
+    high = prop("high", notLessThan="low", **{"$ref": "Rows"})
+
+    assert errors(value, prop("low", type="integer"), high) == messages
+
+
+def test_not_less_than_compares_defaults() -> None:
+    low, base = prop("low", type="integer", default=4), prop("base", type="integer", default=2)
+    high = prop("high", type="integer", notLessThan="low", defaultsTo="base")
+
+    assert errors({}, low, base, high) == ["size.high: 2 — меньше «low» (4)"]
+    assert errors({"high": 3}, low, base, high) == ["size.high: 3 — меньше «low» (4)"]
+    assert errors({"base": 4}, low, base, high) == []
