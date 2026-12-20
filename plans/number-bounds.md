@@ -106,7 +106,7 @@
   - [x] Задача 4: Границы контракта согласованы
   - [x] Приёмка
 - PR 2: границы у полей компонентов
-  - [ ] Задача 5: Границы `ScrollList`
+  - [x] Задача 5: Границы `ScrollList`
   - [ ] Задача 6: Границы числа строк `Text` и `TextField`
   - [ ] Приёмка
 - PR 3: границы у величин foundation
@@ -644,7 +644,7 @@
 
 Тест: не применим — граница здесь данные, логика проверена в PR 1; формат и образцы проверяет `validate.py`.
 
-- [ ] 1. Границы сразу после `"type"`:
+- [x] 1. Границы сразу после `"type"`:
   - `ScrollListItem.json`, свойство `viewportFraction`:
     ```json
       "name": "viewportFraction",
@@ -676,7 +676,7 @@
       "min": 1,
       "sample": 2
     ```
-- [ ] 2. Удалить из `contracts/components/scrollList/README.md` три пункта целиком:
+- [x] 2. Удалить из `contracts/components/scrollList/README.md` три пункта целиком:
   ```md
   - `viewportFraction` — в пределах `0 < значение ≤ 1`; формат это ограничение не выражает, валидатор его не
     проверяет.
@@ -684,9 +684,9 @@
     проверяет.
   - `initialPage` — не меньше 0; формат это ограничение не выражает, валидатор его не проверяет.
   ```
-- [ ] 3. Запустить `python3 tools/sync.py` — код выхода 0, `min.json` и `max.json` не изменились (`git status --short`)
-- [ ] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит
+- [x] 3. Запустить `python3 tools/sync.py` — код выхода 0, `min.json` и `max.json` не изменились (`git status --short`)
+- [x] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит
 
 ### Задача 6: Границы числа строк `Text` и `TextField`
 - Изменить: `tests/test_contracts.py` — тест на настоящем `TextField`
