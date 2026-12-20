@@ -100,7 +100,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: валидатор проверяет границы, записанные в контракте
-  - [ ] Задача 1: Формат описывает границы
+  - [x] Задача 1: Формат описывает границы
   - [ ] Задача 2: Значение сверяется с границами
   - [ ] Задача 3: Значение сверяется с соседним свойством
   - [ ] Задача 4: Границы контракта согласованы
@@ -122,7 +122,7 @@
 - Изменить: `schemas/contract.schema.json:287`, `:453` — поля границ
 - Изменить: `docs/project/contracts/format.md:167`, `:383` — правила границ
 
-- [ ] 1. Падающий тест в `tests/test_load.py`. Импорт `dumps` и константа `SIZE` в файле уже есть, добавляются две строки.
+- [x] 1. Падающий тест в `tests/test_load.py`. Импорт `dumps` и константа `SIZE` в файле уже есть, добавляются две строки.
   Отдельным блоком между `from pathlib import Path` и `from generation.samples import dumps`, с пустой строкой до и после:
   ```python
   import pytest
@@ -152,8 +152,8 @@
 
       assert report(root) == expected
   ```
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падают 3 случая `test_number_bounds_checked_by_schema`: `properties/0: Additional properties are not allowed ('min' was unexpected)`
-- [ ] 3. Минимальный код: `schemas/contract.schema.json`
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падают 3 случая `test_number_bounds_checked_by_schema`: `properties/0: Additional properties are not allowed ('min' was unexpected)`
+- [x] 3. Минимальный код: `schemas/contract.schema.json`
   В `$defs/property/properties` после `"$ref"`, до `"description"`:
   ```json
         "min": {
@@ -255,7 +255,7 @@
       }
     },
   ```
-- [ ] 4. Правила в `docs/project/contracts/format.md`.
+- [x] 4. Правила в `docs/project/contracts/format.md`.
   В таблицу полей свойства после строки `$ref`:
   ```md
   | `min`, `exclusiveMin`, `max` | Границы числа ([Границы чисел](#границы-чисел)).                                          |
@@ -296,9 +296,9 @@
      ([Образцы](files.md#образцы)).
   6. В Kotlin границы становятся `require` в конструкторе модели.
   ````
-- [ ] 5. Запустить `pytest tests/test_load.py --no-cov` — `passed`, упавших нет
-- [ ] 6. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 7. Коммит — тест, схема и правила вместе
+- [x] 5. Запустить `pytest tests/test_load.py --no-cov` — `passed`, упавших нет
+- [x] 6. Запустить `ruff format`, затем `ruff check` — `All checks passed!`, `pytest` — `passed`, порог пройден, и `python3 tools/validate.py` — `Ошибок нет`
+- [x] 7. Коммит — тест, схема и правила вместе
 
 ### Задача 2: Значение сверяется с границами
 - Создать: `tests/test_contracts.py` — тесты значений
