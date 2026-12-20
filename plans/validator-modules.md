@@ -154,8 +154,8 @@
   - [x] Задача 7: Значения — функции от `Repo`
   - [x] Приёмка
 - PR 4: раскладку и README проверяет отдельный модуль с тестами
-  - [ ] Задача 8: Раскладка и README — функции от `Repo`
-  - [ ] Приёмка
+  - [x] Задача 8: Раскладка и README — функции от `Repo`
+  - [x] Приёмка
 - PR 5: образцы и экраны проверяет отдельный модуль с тестами
   - [ ] Задача 9: Образцы и экраны — функции от `Repo`
   - [ ] Приёмка
@@ -3110,7 +3110,7 @@ README разбирает `markdown-it-py`, а не регулярные выр�
 - Изменить: `tools/requirements.txt` — зависимости
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_layout.py`:
 
@@ -3268,7 +3268,7 @@ def test_ide_schemas() -> None:
     )
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_layout.py`:
 
@@ -3574,18 +3574,18 @@ def _usage_problems(path: Path, tokens: list[Token]) -> Iterator[Problem]:
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_layout.py --no-cov` — `26 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки раскладки и README вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_layout.py --no-cov` — `26 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки раскладки и README вынесены в модуль» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
-- [ ] В описании PR названы отличия от старого поведения: пустые каталоги не видны: каталоги выводятся из списка файлов; запрещённая разметка README: одна ошибка на конструкцию, место — `README.md:<строка>:` вместо «строка N:»; заголовки внутри блока кода не считаются разделами
+- [x] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
+- [x] В описании PR названы отличия от старого поведения: пустые каталоги не видны: каталоги выводятся из списка файлов; запрещённая разметка README: одна ошибка на конструкцию, место — `README.md:<строка>:` вместо «строка N:»; заголовки внутри блока кода не считаются разделами — ✋ вручную: описание PR пишет человек при создании PR
 
 ## PR 5: образцы и экраны проверяет отдельный модуль с тестами
 **Объём:** `.coveragerc`, `tests/test_check_samples.py`, `tools/samples.py`, `tools/sync.py`, `tools/validate.py`, `tools/validation/check_samples.py`; 6 файлов

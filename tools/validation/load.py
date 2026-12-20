@@ -7,6 +7,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError, best_match
 
+import idea
 from contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_preset, is_skipped
 from samples import dumps
 from validation.problem import Problem
@@ -16,6 +17,7 @@ CONTRACT_SCHEMA = Path("schemas/contract.schema.json")
 CHECKLIST_SCHEMA = Path("schemas/releaseChecklist.schema.json")
 PRESET_SCHEMA = Path("schemas/preset.schema.json")
 VALUES_SCHEMA = Path("schemas/values.schema.json")
+IDE_SCHEMAS = idea.PATH.relative_to(ROOT)  # скрытый каталог: в Repo.files его нет
 
 
 def load(root: Path) -> tuple[Repo, list[Problem]]:
@@ -52,6 +54,8 @@ def load(root: Path) -> tuple[Repo, list[Problem]]:
         presets=_valid(presets, PRESET_SCHEMA, data, problems),
         values=_valid(values, VALUES_SCHEMA, data, problems),
         svg=_texts(root, (path for path in files if path.suffix == ".svg"), problems),
+        readmes=_texts(root, (path for path in files if path.name == "README.md"), problems),
+        ide_schemas=(root / IDE_SCHEMAS).read_text(encoding="utf-8") if (root / IDE_SCHEMAS).is_file() else "",
     )
     return repo, problems
 
