@@ -17,6 +17,7 @@ CONTRACT_SCHEMA = Path("schemas/contract.schema.json")
 CHECKLIST_SCHEMA = Path("schemas/releaseChecklist.schema.json")
 PRESET_SCHEMA = Path("schemas/preset.schema.json")
 VALUES_SCHEMA = Path("schemas/values.schema.json")
+FIGMA_SCHEMA = Path("schemas/figma.schema.json")
 IDE_SCHEMAS = idea.PATH.relative_to(ROOT)  # скрытый каталог: в Repo.files его нет
 
 
@@ -46,6 +47,7 @@ def load(root: Path) -> tuple[Repo, list[Problem]]:
     checklist = {path: value for path, value in data.items() if path == CHECKLIST_FILE}
     presets = {path: value for path, value in data.items() if is_preset(ROOT / path)}
     values = {path: value for path, value in data.items() if path.name.endswith(".values.json")}
+    figma = {path: value for path, value in data.items() if path.name == "figma.json" and path.parts[0] == "contracts"}
     repo = Repo(
         files=files,
         json=data,
@@ -53,6 +55,7 @@ def load(root: Path) -> tuple[Repo, list[Problem]]:
         checklist=_valid(checklist, CHECKLIST_SCHEMA, data, problems).get(CHECKLIST_FILE),
         presets=_valid(presets, PRESET_SCHEMA, data, problems),
         values=_valid(values, VALUES_SCHEMA, data, problems),
+        figma=_valid(figma, FIGMA_SCHEMA, data, problems),
         svg=_texts(root, (path for path in files if path.suffix == ".svg"), problems),
         readmes=_texts(root, (path for path in files if path.name == "README.md"), problems),
         ide_schemas=(root / IDE_SCHEMAS).read_text(encoding="utf-8") if (root / IDE_SCHEMAS).is_file() else "",

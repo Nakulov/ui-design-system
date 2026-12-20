@@ -105,6 +105,16 @@ def test_structure_error_at_root(root: Path) -> None:
     assert report(root) == ["figma/releaseChecklist.json: корень: 'items' is a required property"]
 
 
+def test_figma_override_as_string(root: Path) -> None:
+    path = Path("contracts/components/image/figma.json")
+    write(root, path, dumps({"$ref": "Image", "sample": "icon", "properties": {"content": "text"}}))
+
+    repo, problems = load(root)
+
+    assert [str(problem) for problem in problems] == [f"{path}: properties/content: 'text' is not of type 'object'"]
+    assert repo.figma == {}
+
+
 def test_missing_schema_reported(root: Path) -> None:
     (root / "schemas/releaseChecklist.schema.json").unlink()
 

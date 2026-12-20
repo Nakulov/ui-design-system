@@ -160,9 +160,9 @@
   - [x] Задача 9: Образцы и экраны — функции от `Repo`
   - [x] Приёмка
 - PR 6: отображение в Figma проверяется схемой и модулем с тестами
-  - [ ] Задача 10: Структуру `figma.json` проверяет схема
-  - [ ] Задача 11: Отображение в Figma — функции от `Repo`
-  - [ ] Приёмка
+  - [x] Задача 10: Структуру `figma.json` проверяет схема
+  - [x] Задача 11: Отображение в Figma — функции от `Repo`
+  - [x] Приёмка
 - PR 7: документация проверяется схемами и модулем с тестами, глобального `errors` нет
   - [ ] Задача 12: Структуру `docs.json` и шаблонов документации проверяют схемы
   - [ ] Задача 13: Документация — функции от `Repo`, глобального `errors` нет
@@ -4039,7 +4039,7 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
 - Изменить: `.idea/jsonSchemas.xml` — порождённый: схемы в IDE
 - Изменить: `docs/project/architecture/README.md` — что где лежит
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
 
 Изменить `tests/test_load.py`:
 
@@ -4061,9 +4061,9 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
      (root / "schemas/releaseChecklist.schema.json").unlink()
 ````
 
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert [] == […]` — старая `load` не сообщает об ошибке структуры
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert [] == […]` — старая `load` не сообщает об ошибке структуры
 
-- [ ] 3. Минимальный код
+- [x] 3. Минимальный код
 
 Создать `schemas/figma.schema.json`:
 
@@ -4265,9 +4265,9 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
  | `themes/` | величины foundation по темам, шрифты и символы | `contracts/foundation/` |
 ````
 
-- [ ] 4. Запустить `pytest tests/test_load.py --no-cov` — `12 passed`
-- [ ] 5. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит «Структуру figma.json проверяет схема» — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_load.py --no-cov` — `12 passed`
+- [x] 5. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит «Структуру figma.json проверяет схема» — тест и код вместе
 
 ### Задача 11: Отображение в Figma — функции от `Repo`
 
@@ -4278,7 +4278,7 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
 - Создать: `tests/test_check_figma.py` — каждое сообщение модуля
 - Изменить: `.coveragerc` — порог покрытия по замеру
 
-- [ ] 1. Тест
+- [x] 1. Тест
 
 Создать `tests/test_check_figma.py`:
 
@@ -4512,7 +4512,7 @@ def test_property_without_mapping() -> None:
     ]
 ````
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 Создать `tools/validation/check_figma.py`:
 
@@ -4869,20 +4869,20 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
  include_namespace_packages = True
 ````
 
-- [ ] 3. Запустить `pytest tests/test_check_figma.py --no-cov` — `21 passed`
-- [ ] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит «Проверки Figma вынесены в модуль» — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_check_figma.py --no-cov` — `21 passed`
+- [x] 4. Запустить `ruff format --check` — `files already formatted`, `ruff check` — `All checks passed!`, `pytest` — порог покрытия пройден, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит «Проверки Figma вынесены в модуль» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
-- [ ] В описании PR названы отличия от старого поведения: переопределение строкой — строка отчёта, а не `AttributeError`; ошибки структуры `figma.json` — текстом `jsonschema` с местом в файле; смысловые проверки такого файла не запускаются; `scope` сверяется с типом величин: «недопустим для величин integer» вместо «для переменных FLOAT»
-- [ ] Новые схемы есть в `.idea/jsonSchemas.xml`: повторный `python3 tools/sync.py` не меняет файлы
-- [ ] Падение на переопределении строкой исправлено: запустить `pytest tests/test_load.py -k override_as_string --no-cov` — `1 passed`
+- [x] Запустить `pytest` — тесты зелёные, порог `fail_under` пройден
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] В отчёте `pytest` у файлов `tools/validation/` нет непокрытых строк
+- [x] В описании PR названы отличия от старого поведения: переопределение строкой — строка отчёта, а не `AttributeError`; ошибки структуры `figma.json` — текстом `jsonschema` с местом в файле; смысловые проверки такого файла не запускаются; `scope` сверяется с типом величин: «недопустим для величин integer» вместо «для переменных FLOAT» — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Новые схемы есть в `.idea/jsonSchemas.xml`: повторный `python3 tools/sync.py` не меняет файлы
+- [x] Падение на переопределении строкой исправлено: запустить `pytest tests/test_load.py -k override_as_string --no-cov` — `1 passed`
 
 ## PR 7: документация проверяется схемами и модулем с тестами, глобального `errors` нет
 **Объём:** `.coveragerc`, `.idea/jsonSchemas.xml`, `docs/project/architecture/README.md`, `schemas/docs.schema.json`, `schemas/element.schema.json`, `tests/test_check_documentation.py`, `tests/test_load.py`, `tests/test_validate.py`, `tools/idea.py`, `tools/validate.py`, `tools/validation/check_documentation.py`, `tools/validation/load.py`, `tools/validation/repo.py`; 13 файлов
