@@ -114,7 +114,7 @@ PR 3:
 - PR 3: сборка набора вынесена в `bundling/` и покрыта тестами
   - [x] Задача 6: источник набора
   - [x] Задача 7: ссылки в никуда
-  - [ ] Задача 8: набор из `Repo`
+  - [x] Задача 8: набор из `Repo`
   - [ ] Задача 9: `bundle.py` вызывает `bundling/`
   - [ ] Приёмка
 
@@ -670,7 +670,7 @@ PR 3:
 - Создать: `tools/bundling/collect.py` — разделы набора из прочитанного репозитория
 - Создать: `tests/test_collect.py` — каждый раздел на маленьком `Repo`
 
-- [ ] 1. Тест `tests/test_collect.py`:
+- [x] 1. Тест `tests/test_collect.py`:
   ```python
   from pathlib import Path
 
@@ -838,7 +838,7 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Минимальный код `tools/bundling/collect.py`:
+- [x] 2. Минимальный код `tools/bundling/collect.py`:
   ```python
   """Набор данных плагина из прочитанного репозитория (docs/project/architecture/bundle.md)."""
 
@@ -985,9 +985,9 @@ PR 3:
           owner = next(c for c in registry if c.kind == "public" and c.layer == "components" and c.name == contract)
       return {**example, "sample": f"{owner.id}#{name}"}
   ```
-- [ ] 3. Запустить `pytest tests/test_collect.py --no-cov` — `10 passed`
-- [ ] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `pytest tests/test_collect.py --no-cov` — `10 passed`
+- [x] 4. Запустить `python3 tools/validate.py` — `Ошибок нет`; `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — все тесты зелёные, порог пройден
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 9: `bundle.py` вызывает `bundling/`
 - Изменить: `tools/bundle.py` — целиком: аргументы, проверка, вызовы зоны, печать

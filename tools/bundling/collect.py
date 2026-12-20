@@ -1,0 +1,144 @@
+"""Набор данных плагина из прочитанного репозитория (docs/project/architecture/bundle.md)."""
+
+import re
+from pathlib import Path
+
+from registry.contracts import DEFAULT_THEME, DEMOS, ICON, ROOT, SCREENS, Contract, Registry, element_id, ref_id
+from validation.repo import Json, Repo
+
+SPEC_VERSIONS = Path("spec-versions.json")
+SCREENS_DIR = SCREENS.relative_to(ROOT)
+SECTION = re.compile(r"^## (.+)$", re.MULTILINE)
+
+
+def collect(repo: Repo, source: dict[str, Json]) -> dict[str, Json]:
+    """Собирает набор.
+
+    Args:
+        repo: Содержимое проверенного репозитория.
+        source: Состояние репозитория для поля `source`.
+
+    Returns:
+        Набор; ссылки в нём — идентификаторы контрактов.
+    """
+    values = _values(repo)
+    return {
+        "specVersions": repo.json[SPEC_VERSIONS],
+        "source": source,
+        "theme": DEFAULT_THEME.name,
+        "contracts": {c.id: _rewrite_refs(c.data, c.path) for c in sorted(repo.registry, key=lambda c: c.id)},
+        "values": values,
+        "figma": _figma(repo),
+        "samples": _samples(repo),
+        "screens": {path.stem: data for path, data in sorted(repo.json.items()) if path.parent == SCREENS_DIR},
+        "presets": {path.with_suffix("").as_posix(): data for path, data in sorted(repo.presets.items())},
+        "icons": _icons(repo, values),
+        "texts": _texts(repo),
+        "documentation": {element_id(ROOT / path): data for path, data in sorted(repo.elements.items())},
+        "manifests": _manifests(repo),
+        "checklist": repo.checklist,
+    }
+
+
+def _rewrite_refs(node: Json, file: Path) -> Json:
+    """Копирует узел: $ref и extends — идентификаторы целевых контрактов (bundle.md, «Контракты»)."""
+    if isinstance(node, list):
+        return [_rewrite_refs(item, file) for item in node]
+    if not isinstance(node, dict):
+        return node
+    result = {}
+    for key, item in node.items():
+        is_ref = key in ("$ref", "extends") and isinstance(item, str)
+        result[key] = ref_id(file, item) if is_ref else _rewrite_refs(item, file)
+    return result
+
+
+def _values(repo: Repo) -> dict[str, Json]:
+    result = {}
+    for path, data in sorted(repo.values.items()):
+        if path.parent != DEFAULT_THEME:
+            continue
+        file = ROOT / path
+        result[ref_id(file, data["$ref"])] = {
+            "valueType": _rewrite_refs(data["valueType"], file),
+            "modes": [
+                {"name": mode["name"], "values": {name: _value(item, file) for name, item in mode["values"].items()}}
+                for mode in data["modes"]
+            ],
+        }
+    return result
+
+
+def _value(node: Json, file: Path) -> Json:
+    """Величина: алиас — ссылкой, пути ресурсов — от корня репозитория (bundle.md, «Значения»)."""
+    if not isinstance(node, dict):
+        return node
+    if "$ref" in node and "value" in node:
+        return {"alias": f"{ref_id(file, node['$ref'])}#{node['value']}"}
+    folder = file.parent.relative_to(ROOT)
+    return {key: (folder / item).as_posix() if key == "source" else item for key, item in node.items()}
+
+
+def _figma(repo: Repo) -> dict[str, Json]:
+    result = {}
+    for path, data in sorted(repo.figma.items()):
+        file = ROOT / path
+        content = {key: item for key, item in data.items() if key != "$ref"}
+        result[ref_id(file, data["$ref"])] = _rewrite_refs(content, file)
+    return result
+
+
+def _samples(repo: Repo) -> dict[str, Json]:
+    result = {}
+    for path, data in sorted(repo.json.items()):
+        owner = repo.registry.by_entity.get(ROOT / path.parent.parent)
+        if path.parent.name == "samples" and owner is not None:
+            result[f"{owner.id}#{path.stem}"] = data
+    return result
+
+
+def _icons(repo: Repo, values: dict[str, Json]) -> dict[str, Json]:
+    first_mode = values[ICON]["modes"][0]["values"]
+    return {
+        f"{ICON}#{name}": {"svg": repo.svg[Path(item["source"])], "mirrored": item["mirrored"]}
+        for name, item in first_mode.items()
+    }
+
+
+def _texts(repo: Repo) -> dict[str, Json]:
+    result = {}
+    for path, text in sorted(repo.readmes.items()):
+        owner = repo.registry.by_entity.get(ROOT / path.parent)
+        if owner is not None:
+            result[owner.id] = _sections(text)
+    return result
+
+
+def _sections(text: str) -> dict[str, str]:
+    """Разделы второго уровня: заголовок → текст в исходном Markdown без заголовка (bundle.md, «Тексты»)."""
+    parts = [part.strip() for part in SECTION.split(text)[1:]]  # заголовок, текст, заголовок, текст…
+    return dict(zip(parts[::2], parts[1::2], strict=True))
+
+
+def _manifests(repo: Repo) -> dict[str, Json]:
+    result = {}
+    for path, data in sorted(repo.manifests.items()):
+        owner = repo.registry.by_id[ref_id(ROOT / path, data["$ref"])]
+        result[owner.id] = {"sections": [_section(repo.registry, owner, section) for section in data["sections"]]}
+    return result
+
+
+def _section(registry: Registry, owner: Contract, section: dict[str, Json]) -> dict[str, Json]:
+    if "examples" not in section:
+        return section
+    return {**section, "examples": [_example(registry, owner, example) for example in section["examples"]]}
+
+
+def _example(registry: Registry, owner: Contract, example: dict[str, Json]) -> dict[str, Json]:
+    """Пример: demo — идентификатор демонстрации, sample — ключ образца (bundle.md, «Манифесты документации»)."""
+    if "demo" in example:
+        return {**example, "demo": element_id(owner.entity / DEMOS / f"{example['demo']}.json")}
+    contract, _, name = example["sample"].rpartition("#")
+    if contract:
+        owner = next(c for c in registry if c.kind == "public" and c.layer == "components" and c.name == contract)
+    return {**example, "sample": f"{owner.id}#{name}"}
