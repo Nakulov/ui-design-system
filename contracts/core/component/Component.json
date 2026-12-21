@@ -24,6 +24,9 @@
       "name": "padding",
       "$ref": "core/padding/Padding",
       "required": true,
+      "default": {
+        "all": "zero"
+      },
       "description": "Внутренние отступы корня компонента"
     },
     {
