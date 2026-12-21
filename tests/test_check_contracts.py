@@ -243,11 +243,14 @@ def test_extends_not_base() -> None:
             ["«appearance».default: «selectable» вне variants (plain)"],
         ),
         ([{"name": "appearance", "variants": ["plain"], "default": "plain"}], []),
+        ([*appearance("plain"), {"name": "gap", "default": "x"}], ["«gap».default: 'x' — не integer"]),
+        ([*appearance("plain"), {"name": "gap", "default": 0}], ["«gap».default: 0 — меньше 1"]),
     ],
 )
 def test_overrides(overrides: list[dict], messages: list[str]) -> None:
     path, base = COMPONENT
-    with_id = (path, base | {"properties": [*base["properties"], prop("id", required=False, type="string")]})
+    extra = [prop("id", required=False, type="string"), prop("gap", required=True, type="integer", min=1)]
+    with_id = (path, base | {"properties": [*base["properties"], *extra]})
 
     assert report(with_id, APPEARANCE, image(overrides=overrides)) == messages
 

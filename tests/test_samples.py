@@ -39,7 +39,11 @@ BADGE = {
     "name": "Badge",
     "type": "object",
     "extends": "core/component/Component",
-    "overrides": [{"name": "appearance", "variants": ["control"]}, {"name": "gap", "default": 2}],
+    "overrides": [
+        {"name": "appearance", "variants": ["control"]},
+        {"name": "gap", "default": 2},
+        {"name": "shape", "variants": ["square"]},
+    ],
 }
 
 
@@ -48,4 +52,4 @@ def test_overrides_in_component_sample(component_registry: Callable[[dict], Regi
     badge = registry.by_id["components/badge/Badge"]
 
     assert generate(registry, badge, "min") == {"Badge": {"appearance": "control"}}
-    assert generate(registry, badge, "max") == {"Badge": {"appearance": "control", "gap": 1, "shape": {"round": 1}}}
+    assert generate(registry, badge, "max") == {"Badge": {"appearance": "control", "gap": 1, "shape": {"square": 1}}}
