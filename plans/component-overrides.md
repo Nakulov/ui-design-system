@@ -114,7 +114,7 @@ PR 2:
   - [x] Задача 3: документация формата описывает overrides
   - [x] Задача 4: набор плагина версии 0.17 с полем overrides
   - [x] Задача 5: строка Component в документации Figma берёт варианты из overrides
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: Figma и README говорят об overrides
   - [ ] Задача 6: документация Figma и README говорят об overrides
   - [ ] Приёмка
@@ -644,14 +644,14 @@ PR 2:
 - [x] 3. Коммит: «Строка Component в документации Figma берёт варианты из overrides»
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден (порог не поднимаем: `.coveragerc` — в PR 2, лимит PR 1 — 20 файлов)
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `grep -rn appearanceContext schemas tools tests contracts/components/*/*.json docs/project/contracts figma-plugin/src` пусто; 7 компонентов с `overrides`
-- [ ] Крайние случаи обработаны: повтор уточнения, неизвестное поле, `variants` у не-`enum`/`oneOf`, `default` у необязательного поля и вне `variants`, вариант-объект `oneOf` вне `variants`, компонент без уточнения `appearance` и `selectable` — тесты `test_overrides`, `test_selectable_needs_selected`, `test_overrides_narrow_base_fields`
-- [ ] Документация: `format.md`, `files.md` — задача 3
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден (порог не поднимаем: `.coveragerc` — в PR 2, лимит PR 1 — 20 файлов)
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `grep -rn appearanceContext schemas tools tests contracts/components/*/*.json docs/project/contracts figma-plugin/src` пусто; 7 компонентов с `overrides`
+- [x] Крайние случаи обработаны: повтор уточнения, неизвестное поле, `variants` у не-`enum`/`oneOf`, `default` у необязательного поля и вне `variants`, вариант-объект `oneOf` вне `variants`, компонент без уточнения `appearance` и `selectable` — тесты `test_overrides`, `test_selectable_needs_selected`, `test_overrides_narrow_base_fields`
+- [x] Документация: `format.md`, `files.md` — задача 3
 
 ## PR 2: Figma и README говорят об overrides
 **Объём:** `docs/project/figma/mapping.md`, `manifest.md`, `documentation.md`, `contracts/core/appearance/README.md`, `contracts/components/scrollList/README.md` — текст; `.coveragerc` — если замер выше; ≈ 5–6 файлов
