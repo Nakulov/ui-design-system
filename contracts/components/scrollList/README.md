@@ -40,7 +40,7 @@
 ## Варианты
 
 ```
-ScrollList : Component                         appearanceContext: plain
+ScrollList : Component                         overrides: appearance plain
   contentPadding: Padding = { "all": "zero" }  отступ у содержимого
   content: ScrollListContent
 

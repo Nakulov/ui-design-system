@@ -93,7 +93,7 @@ data class AppearanceStroke(val width: BorderWidth, val color: ColorRole)
 
 ## Рекомендации по использованию
 
-- Контекст компонента объявляет его контракт полем `appearanceContext` ([Компоненты и базовая модель](../../../docs/project/contracts/format.md#компоненты-и-базовая-модель)); в Figma он
+- Варианты компонента объявляет его контракт полем `overrides` — `variants` у `appearance` ([Компоненты и базовая модель](../../../docs/project/contracts/format.md#компоненты-и-базовая-модель)); в Figma они
   задаёт variant-свойства `state` и `selected` (`docs/project/figma/mapping.md`, «Состояния оформления»).
 - Выбирайте вариант по контексту компонента: `control` для нажимаемых, `selectable` для выбираемых, `focusable` для
   полей ввода, `plain` для остальных.
