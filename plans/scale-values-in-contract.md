@@ -731,16 +731,16 @@ PR 3 — цвет тени: роль или пара цветов:
 
 Блоки кода в `plans/*.md` — код будущих задач, а не код проекта: `ruff format --check` по всему дереву на них падает.
 
-- [ ] 1. В `ruff.toml` после строки `src = ["tools"]` добавить
+- [x] 1. В `ruff.toml` после строки `src = ["tools"]` добавить
   ```toml
   # Планы — markdown с кодом будущих задач, а не код проекта: ruff их не форматирует и не проверяет.
   extend-exclude = ["plans"]
   ```
-- [ ] 2. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 3. Коммит: «Планы не форматируются ruff»
+- [x] 2. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 3. Коммит: «Планы не форматируются ruff»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff format --check` — `N files already formatted`
 - [x] Запустить `ruff check` — `All checks passed!`
 - [x] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
 - [x] Запустить `python3 tools/validate.py` — код выхода 0

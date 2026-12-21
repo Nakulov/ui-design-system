@@ -4,3 +4,5 @@
 extend = "ruff-standard.toml"
 # Скрипты импортируют друг друга по имени: без src ruff считает idea и samples сторонними пакетами.
 src = ["tools"]
+# Планы — markdown с кодом будущих задач, а не код проекта: ruff их не форматирует и не проверяет.
+extend-exclude = ["plans"]
