@@ -134,7 +134,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - PR 1: формат величин в контракте
   - [x] Задача 1: схема контракта принимает `valueType` и `value`
   - [x] Задача 2: реестр находит шкалу с величинами
-  - [ ] Задача 3: величины шкалы проверяются по `valueType`
+  - [x] Задача 3: величины шкалы проверяются по `valueType`
   - [ ] Задача 4: файл значений шкалы из контракта — ошибка, тема его не требует
   - [ ] Задача 5: `figma.json` и превью у шкалы с величинами в контракте
   - [ ] Задача 6: набор собирает величины шкалы из контракта
@@ -376,7 +376,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - Изменить: `tools/validation/check_contracts.py:29`, `:91` — константа `SCALES`, вызов и функция `_scale_messages`
 - Изменить: `tests/test_check_contracts.py` — тесты
 
-- [ ] 1. Падающий тест: в `tests/test_check_contracts.py` после `BOUNDS = …` добавить константы и в конец файла — тесты
+- [x] 1. Падающий тест: в `tests/test_check_contracts.py` после `BOUNDS = …` добавить константы и в конец файла — тесты
   ```python
   SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
   SCALE = "contracts/foundation/size/definitions/SizeScale.json"
@@ -430,8 +430,8 @@ PR 3 — цвет тени: роль или пара цветов:
           f"«v1».value.color: роль цвета в величине закрытой шкалы не допускается — только custom {SCALES}"
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov -k scale` — падает: `assert [] == ["«v1».value: 'x' — не integer", …]`
-- [ ] 3. Минимальный код: в `tools/validation/check_contracts.py` после `BOUNDS = …` (`:29`) добавить
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov -k scale` — падает: `assert [] == ["«v1».value: 'x' — не integer", …]`
+- [x] 3. Минимальный код: в `tools/validation/check_contracts.py` после `BOUNDS = …` (`:29`) добавить
   ```python
   SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
   # Роль цвета: в величине закрытой шкалы — только custom (format.md, «Перечисления»).
@@ -466,9 +466,9 @@ PR 3 — цвет тени: роль или пара цветов:
                   f"только custom {SCALES}"
               )
   ```
-- [ ] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тест и код вместе: «Величины шкалы проверяются по valueType»
+- [x] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тест и код вместе: «Величины шкалы проверяются по valueType»
 
 ### Задача 4: файл значений шкалы из контракта — ошибка, тема его не требует
 - Изменить: `tools/validation/check_values.py:41`, `:61-66` — `check_values`, `check_themes`

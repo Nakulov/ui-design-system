@@ -27,6 +27,9 @@ from validation.repo import Json, Repo, contract_path
 # (docs/project/contracts/format.md, «Ссылки на другие контракты»).
 REF = re.compile(r"([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*")
 BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
+SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
+# Роль цвета: в величине закрытой шкалы — только custom (format.md, «Перечисления»).
+COLOR_ROLE = "foundation/colorRole/ColorRole"
 
 
 def check_refs(repo: Repo) -> Iterator[Problem]:
@@ -90,6 +93,7 @@ def check_contracts(repo: Repo) -> Iterator[Problem]:
             yield Problem(contract_path(contract), "вспомогательное определение, на которое никто не ссылается")
         for message in (
             *_bound_messages(contract.data),
+            *_scale_messages(repo.registry, contract),
             *_property_messages(repo.registry, contract),
             *_variant_messages(repo.registry, contract),
             *_hint_messages(repo.registry, contract),
@@ -208,6 +212,34 @@ def _bound_messages(item: dict[str, Json]) -> Iterator[str]:
         yield f"«{item['name']}»: min {bounds['min']} больше max {bounds['max']} {BOUNDS}"
     if "exclusiveMin" in bounds and bounds["exclusiveMin"] >= bounds["max"]:
         yield f"«{item['name']}»: exclusiveMin {bounds['exclusiveMin']} не меньше max {bounds['max']} {BOUNDS}"
+
+
+def _scale_messages(registry: Registry, contract: Contract) -> Iterator[str]:
+    """Величины значений закрытой шкалы записаны по её `valueType`."""
+    if "valueType" not in contract.data:
+        return
+    kind = registry.value_type(contract)
+    if kind is None:
+        return
+    if isinstance(kind, Contract) and kind.type != "object":
+        yield f"valueType ссылается на {kind.name} типа {kind.type}, а не object {SCALES}"
+        return
+    for item in contract.data["values"]:
+        errors = list(registry.checked_errors(item["value"], kind, {}, f"«{item['name']}».value"))
+        yield from errors or _role_messages(registry, kind, item)
+
+
+def _role_messages(registry: Registry, kind: str | Contract, item: dict[str, Json]) -> Iterator[str]:
+    """Цвет в величине шкалы — пара `custom`: стиль эффекта Figma строится по цвету, а не по переменной роли."""
+    if not isinstance(kind, Contract):
+        return
+    for owner, prop in registry.declared_properties(kind):
+        target = registry.resolve(owner, prop.get("$ref"))
+        if target is not None and target.id == COLOR_ROLE and isinstance(item["value"].get(prop["name"]), str):
+            yield (
+                f"«{item['name']}».value.{prop['name']}: роль цвета в величине закрытой шкалы не допускается — "
+                f"только custom {SCALES}"
+            )
 
 
 def _not_less_than_messages(registry: Registry, contract: Contract, prop: dict[str, Json]) -> Iterator[str]:
