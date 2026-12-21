@@ -99,7 +99,7 @@
   - [x] Задача 4: Образцы со ссылкой на именованный тип
   - [x] Задача 5: Именованный `string` в Figma — как `string`
   - [x] Задача 6: Справочник формата описывает именованные типы
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: `Component.id` получает тип `ComponentId`
   - [ ] Задача 7: Контракт `ComponentId` и ссылка из `Component.id`
   - [ ] Приёмка
@@ -692,13 +692,13 @@
 - [x] 10. Коммит: «Справочник формата описывает именованные типы»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `N passed`, `Required test coverage of 93.0% reached`
-- [ ] Порог покрытия: `Total coverage` из вывода `pytest` ≥ 94 — поднять `fail_under` в `.coveragerc` до замера с округлением вниз и закоммитить «Порог покрытия поднят до замера»; меньше 94 — не трогать (правила проекта, «Тесты Python»; до плана — 93.32 %)
-- [ ] Что даёт этот PR — проверено: формат знает именованный тип, в `contracts/` его пока никто не использует, наши контракты не изменились
-- [ ] Крайние случаи обработаны: граница у `string`, чужие поля, `boolean` — схема; значение не того примитива, граница типа в массиве и варианте, `default`/`sample` вне границ типа, `defaultsTo` с примитивом, `notLessThan` — тесты задач 2–3
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `N passed`, `Required test coverage of 93.0% reached`
+- [x] Порог покрытия: `Total coverage` из вывода `pytest` ≥ 94 — поднять `fail_under` в `.coveragerc` до замера с округлением вниз и закоммитить «Порог покрытия поднят до замера»; меньше 94 — не трогать (правила проекта, «Тесты Python»; до плана — 93.32 %) — замер 93.41 %, порог не тронут
+- [x] Что даёт этот PR — проверено: формат знает именованный тип, в `contracts/` его пока никто не использует, наши контракты не изменились
+- [x] Крайние случаи обработаны: граница у `string`, чужие поля, `boolean` — схема; значение не того примитива, граница типа в массиве и варианте, `default`/`sample` вне границ типа, `defaultsTo` с примитивом, `notLessThan` — тесты задач 2–3
 
 ## PR 2: `Component.id` получает тип `ComponentId`
 **Объём:** `contracts/core/component/definitions/ComponentId.json`, `contracts/core/component/Component.json`, `contracts/core/component/README.md`, порождённые `sync.py`: 7 × `samples/max.json`, `.idea/jsonSchemas.xml`; ≈ 11 файлов
