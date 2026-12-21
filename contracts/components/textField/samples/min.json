@@ -6,11 +6,7 @@
       },
       "height": {
         "sizing": "hug"
-      },
-      "position": "flow"
-    },
-    "padding": {
-      "all": "m"
+      }
     },
     "appearance": {
       "focusable": {

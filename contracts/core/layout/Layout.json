@@ -24,6 +24,7 @@
       "name": "position",
       "$ref": "LayoutPosition",
       "required": true,
+      "default": "flow",
       "description": "Положение компонента: в потоке родителя или закреплён относительно него"
     }
   ]
