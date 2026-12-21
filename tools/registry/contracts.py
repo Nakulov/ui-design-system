@@ -363,6 +363,35 @@ class Registry:  # noqa: D101
                 result.append(Variant(name, element, target))
         return result
 
+    def scale(self, contract: Contract) -> Contract | None:
+        """Перечисление закрытой шкалы с величинами в контракте (docs/project/contracts/format.md, «Перечисления»).
+
+        Args:
+            contract: Контракт.
+
+        Returns:
+            Перечисление с `valueType`: сам контракт или перечисление, развёрнутое в нём через `inline`;
+            None — величин в контракте нет.
+        """
+        if contract.type == "enum":
+            return contract if "valueType" in contract.data else None
+        if contract.type != "oneOf":
+            return None
+        inlined = (self.resolve(contract, item["$ref"]) for item in contract.data["oneOf"] if item.get("inline"))
+        return next((target for target in inlined if target is not None and "valueType" in target.data), None)
+
+    def value_type(self, scale: Contract) -> str | Contract | None:
+        """Тип величин закрытой шкалы (docs/project/contracts/format.md, «Перечисления»).
+
+        Args:
+            scale: Перечисление с `valueType`.
+
+        Returns:
+            Примитивный тип, контракт по ссылке или None — ссылка не разрешилась.
+        """
+        kind = scale.data["valueType"]
+        return kind if isinstance(kind, str) else self.resolve(scale, kind["$ref"])
+
     def base(self, contract):  # noqa: ANN001, ANN201
         """Базовая модель по `extends`: контракт типа base, иначе None.
 

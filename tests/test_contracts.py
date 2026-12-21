@@ -210,3 +210,52 @@ def test_overrides_narrow_base_fields(
     registry = component_registry(BADGE)
 
     assert list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge")) == messages
+
+
+SCALE = {"name": "SizeScale", "type": "enum", "valueType": "integer", "values": [{"name": "m", "value": 12}]}
+INLINE = {"name": "Size", "type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}]}
+
+
+def scales(*contracts: dict) -> Registry:
+    folder = ROOT / "contracts/foundation/size"
+    return Registry(
+        [
+            Contract(folder / ("" if data["name"] == "Size" else "definitions") / f"{data['name']}.json", data)
+            for data in contracts
+        ]
+    )
+
+
+def test_scale_of_one_of_and_enum() -> None:
+    registry = scales(INLINE, SCALE)
+    scale = registry.by_id["foundation/size/SizeScale"]
+
+    assert registry.scale(registry.by_id[SIZE]) is scale
+    assert registry.scale(scale) is scale
+
+
+@pytest.mark.parametrize(
+    "contracts",
+    [
+        (INLINE, {"name": "SizeScale", "type": "enum", "values": [{"name": "m"}]}),
+        ({"name": "Size", "type": "object", "properties": []},),
+        ({"name": "Size", "type": "enum", "values": [{"name": "m"}]},),
+    ],
+)
+def test_no_scale(contracts: tuple[dict, ...]) -> None:
+    registry = scales(*contracts)
+
+    assert registry.scale(registry.by_id[SIZE]) is None
+
+
+def test_value_type() -> None:
+    style = {"name": "SizeStyle", "type": "object", "properties": []}
+    registry = scales(SCALE | {"valueType": {"$ref": "SizeStyle"}}, style)
+    scale = registry.by_id["foundation/size/SizeScale"]
+
+    primitive = scales(SCALE)
+    broken = scales(SCALE | {"valueType": {"$ref": "Nope"}})
+
+    assert primitive.value_type(primitive.by_id["foundation/size/SizeScale"]) == "integer"
+    assert registry.value_type(scale) is registry.by_id["foundation/size/SizeStyle"]
+    assert broken.value_type(broken.by_id["foundation/size/SizeScale"]) is None

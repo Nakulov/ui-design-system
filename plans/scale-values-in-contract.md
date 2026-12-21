@@ -133,7 +133,7 @@ PR 3 — цвет тени: роль или пара цветов:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат величин в контракте
   - [x] Задача 1: схема контракта принимает `valueType` и `value`
-  - [ ] Задача 2: реестр находит шкалу с величинами
+  - [x] Задача 2: реестр находит шкалу с величинами
   - [ ] Задача 3: величины шкалы проверяются по `valueType`
   - [ ] Задача 4: файл значений шкалы из контракта — ошибка, тема его не требует
   - [ ] Задача 5: `figma.json` и превью у шкалы с величинами в контракте
@@ -287,7 +287,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - Изменить: `tools/registry/contracts.py:346` — после `variants` методы `scale` и `value_type`
 - Изменить: `tests/test_contracts.py` — новые тесты
 
-- [ ] 1. Тест: в `tests/test_contracts.py` в конец файла добавить
+- [x] 1. Тест: в `tests/test_contracts.py` в конец файла добавить
   ```python
   SCALE = {"name": "SizeScale", "type": "enum", "valueType": "integer", "values": [{"name": "m", "value": 12}]}
   INLINE = {"name": "Size", "type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}]}
@@ -337,7 +337,7 @@ PR 3 — цвет тени: роль или пара цветов:
       assert registry.value_type(scale) is registry.by_id["foundation/size/SizeStyle"]
       assert broken.value_type(broken.by_id["foundation/size/SizeScale"]) is None
   ```
-- [ ] 2. Минимальный код: в `tools/registry/contracts.py` после метода `variants` (`:346-364`) добавить
+- [x] 2. Минимальный код: в `tools/registry/contracts.py` после метода `variants` (`:346-364`) добавить
   ```python
       def scale(self, contract: Contract) -> Contract | None:
           """Перечисление закрытой шкалы с величинами в контракте (docs/project/contracts/format.md, «Перечисления»).
@@ -368,9 +368,9 @@ PR 3 — цвет тени: роль или пара цветов:
           kind = scale.data["valueType"]
           return kind if isinstance(kind, str) else self.resolve(scale, kind["$ref"])
   ```
-- [ ] 3. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
-- [ ] 4. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 5. Коммит — тест и код вместе: «Реестр находит шкалу с величинами в контракте»
+- [x] 3. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
+- [x] 4. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 5. Коммит — тест и код вместе: «Реестр находит шкалу с величинами в контракте»
 
 ### Задача 3: величины шкалы проверяются по `valueType`
 - Изменить: `tools/validation/check_contracts.py:29`, `:91` — константа `SCALES`, вызов и функция `_scale_messages`
