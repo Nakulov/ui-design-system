@@ -98,7 +98,7 @@ PR 3 — значения по умолчанию компонентов (≈ 16
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин дополняет модели набора значениями по умолчанию из контрактов
   - [x] Задача 1: Дополнение моделей набора при загрузке
-  - [ ] Задача 2: Отрисовка без точечных значений по умолчанию
+  - [x] Задача 2: Отрисовка без точечных значений по умолчанию
   - [ ] Приёмка
 - PR 2: общие значения по умолчанию в базовой модели
   - [ ] Задача 3: Общие значения по умолчанию в `Component` и `Layout`
@@ -275,20 +275,20 @@ PR 3 — значения по умолчанию компонентов (≈ 16
 
 Тест: не применим — модульных тестов плагина нет (#379); значения приходят из `withDefaults` (задача 1); пропуск в дополнении теперь виден сразу — ошибкой отрисовки, а не молча.
 
-- [ ] 1. `render.ts:23` — `clip?: boolean;` заменить на:
+- [x] 1. `render.ts:23` — `clip?: boolean;` заменить на:
   ```ts
     clip: boolean;
   ```
-- [ ] 2. `render.ts:53-54` — тип `States` заменить на:
+- [x] 2. `render.ts:53-54` — тип `States` заменить на:
   ```ts
   /** Деревья состояний `Pressable`: `pressed` и `disabled` по умолчанию — `default` (contracts/components/pressable/README.md, «Варианты»). */
   type States = { default: Entry; pressed: Entry; disabled: Entry };
   ```
-- [ ] 3. `render.ts:706` — `frame.clipsContent = plain.clip === true;` заменить на:
+- [x] 3. `render.ts:706` — `frame.clipsContent = plain.clip === true;` заменить на:
   ```ts
       frame.clipsContent = plain.clip;
   ```
-- [ ] 4. `render.ts:958-968` — комментарий и метод `state` заменить на:
+- [x] 4. `render.ts:958-968` — комментарий и метод `state` заменить на:
   ```ts
     /**
      * Дерево активного состояния `Pressable`: `pressed` и `disabled` без своих деревьев дополнены копией `default`
@@ -302,25 +302,25 @@ PR 3 — значения по умолчанию компонентов (≈ 16
       await this.component(states[active], frame, kept, `${at}.states.${active}`, "state");
     }
   ```
-- [ ] 5. `render.ts:1013`, `:1075`, `:1145` — в каждой из трёх строк
+- [x] 5. `render.ts:1013`, `:1075`, `:1145` — в каждой из трёх строк
   `this.padding(content, (model.contentPadding as Record<string, unknown> | undefined) ?? { all: "zero" }, \`${at}.contentPadding\`);`
   заменить на:
   ```ts
       this.padding(content, model.contentPadding as Record<string, unknown>, `${at}.contentPadding`);
   ```
-- [ ] 6. `render.ts:1603` — `const tree = Object.values(enabled ? states.default : states.disabled ?? states.default)[0];` заменить на:
+- [x] 6. `render.ts:1603` — `const tree = Object.values(enabled ? states.default : states.disabled ?? states.default)[0];` заменить на:
   ```ts
         const tree = Object.values(enabled ? states.default : states.disabled)[0];
   ```
-- [ ] 7. `render.ts:1478` (`fieldFits`) — строку `if (Object.keys(states).some((key) => key !== "default")) return false;` заменить на:
+- [x] 7. `render.ts:1478` (`fieldFits`) — строку `if (Object.keys(states).some((key) => key !== "default")) return false;` заменить на:
   ```ts
       // Своё состояние кнопки — дерево, отличное от `default`: без своего `withDefaults` подставил копию `default`
       // (docs/project/figma/render.md, «Общие правила»).
       if (Object.entries(states).some(([key, tree]) => key !== "default" && JSON.stringify(tree) !== JSON.stringify(states.default))) return false;
   ```
-- [ ] 8. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, ошибок `error TS` нет
-- [ ] 9. Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 10. Коммит — `render.ts`
+- [x] 8. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, ошибок `error TS` нет
+- [x] 9. Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 10. Коммит — `render.ts`
 
 ### Приёмка
 - [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0

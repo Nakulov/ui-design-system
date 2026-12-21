@@ -20,7 +20,7 @@ type Plain = {
   cornerRadius?: string;
   stroke?: { width: Token; color: string };
   overlay?: Fill;
-  clip?: boolean;
+  clip: boolean;
 };
 type Base = {
   id?: string;
@@ -50,8 +50,8 @@ type ScrollGrid = {
 type ScrollPager = { gap?: Token; initialPage?: number; children?: Entry[] };
 /** Ячейка сетки по месту: строка, столбец, ширина в строках и в колонках. */
 type GridPlace = [row: number, column: number, rowSpan: number, columnSpan: number];
-/** Деревья состояний `Pressable` (contracts/components/pressable/README.md, «Варианты»). */
-type States = { default: Entry; pressed?: Entry; disabled?: Entry };
+/** Деревья состояний `Pressable`: `pressed` и `disabled` по умолчанию — `default` (contracts/components/pressable/README.md, «Варианты»). */
+type States = { default: Entry; pressed: Entry; disabled: Entry };
 type Resource = { icon: { name: string; color: string } };
 type Remote = { origin: { url: string }; scale: "fit" | "crop"; alignment: string; placeholder?: Resource; error?: Resource };
 type Span = { text: { value: string; typography?: string; color?: string; decoration?: string } } | { icon: { name: string; typography?: string; color?: string } };
@@ -703,7 +703,7 @@ export class Renderer {
       frame.strokeAlign = "INSIDE";
       this.assign(frame, "strokeWeight", BORDER_WIDTH, plain.stroke.width, at);
     }
-    frame.clipsContent = plain.clip === true;
+    frame.clipsContent = plain.clip;
   }
 
   private radius(node: FrameNode | RectangleNode, token: string, at: string) {
@@ -956,15 +956,15 @@ export class Renderer {
   }
 
   /**
-   * Дерево активного состояния `Pressable` или, если его нет, `default`; `pressed` в статичной модели не рисуется, только
-   * у корня варианта пресета с осью `state` (docs/project/figma/render.md, «Pressable»). Место дерева — `state` при любом состоянии: слой
+   * Дерево активного состояния `Pressable`: `pressed` и `disabled` без своих деревьев дополнены копией `default`
+   * (docs/project/figma/render.md, «Общие правила»); `pressed` в статичной модели не рисуется, только у корня варианта
+   * пресета с осью `state` (docs/project/figma/render.md, «Pressable»). Место дерева — `state` при любом состоянии: слой
    * переиспользуется при смене состояния, узлы с одинаковым `id` сохраняют имя слоя.
    */
   private async state(frame: FrameNode, model: Base, kept: Kept, at: string) {
     const states = model.states as States;
     const active = this.active(model) as keyof States;
-    const name = states[active] ? active : "default";
-    await this.component(states[name]!, frame, kept, `${at}.states.${name}`, "state");
+    await this.component(states[active], frame, kept, `${at}.states.${active}`, "state");
   }
 
   private async children(frame: FrameNode, model: Base, kept: Kept, at: string) {
@@ -1010,7 +1010,7 @@ export class Renderer {
     content.layoutMode = frame.layoutMode;
     content.counterAxisAlignItems = "MIN";
     content.primaryAxisAlignItems = "MIN";
-    this.padding(content, (model.contentPadding as Record<string, unknown> | undefined) ?? { all: "zero" }, `${at}.contentPadding`);
+    this.padding(content, model.contentPadding as Record<string, unknown>, `${at}.contentPadding`);
     this.assign(content, "itemSpacing", SPACING, axis.gap ?? "zero", `${at}.content.${kind}.gap`);
     content.layoutPositioning = "AUTO";
     content[along] = "HUG";
@@ -1072,7 +1072,7 @@ export class Renderer {
     content.layoutMode = "GRID";
     content.gridAutoTracks = "NONE";
     content.gridItemsPositioning = "MANUAL";
-    this.padding(content, (model.contentPadding as Record<string, unknown> | undefined) ?? { all: "zero" }, `${at}.contentPadding`);
+    this.padding(content, model.contentPadding as Record<string, unknown>, `${at}.contentPadding`);
     this.assign(content, "gridRowGap", SPACING, grid.rowGap ?? "zero", `${at}.content.${kind}.rowGap`);
     this.assign(content, "gridColumnGap", SPACING, grid.columnGap ?? "zero", `${at}.content.${kind}.columnGap`);
     content.layoutPositioning = "AUTO";
@@ -1142,7 +1142,7 @@ export class Renderer {
     content.layoutMode = frame.layoutMode;
     content.counterAxisAlignItems = "MIN";
     content.primaryAxisAlignItems = "MIN";
-    this.padding(content, (model.contentPadding as Record<string, unknown> | undefined) ?? { all: "zero" }, `${at}.contentPadding`);
+    this.padding(content, model.contentPadding as Record<string, unknown>, `${at}.contentPadding`);
     this.assign(content, "itemSpacing", SPACING, pager.gap ?? "zero", `${at}.content.${kind}.gap`);
     content.layoutPositioning = "AUTO";
     content[along] = "HUG";
@@ -1475,7 +1475,9 @@ export class Renderer {
     const button = (model.clearButton as ClearButton | undefined)?.button;
     if (!button) return true;
     const states = button.states as States;
-    if (Object.keys(states).some((key) => key !== "default")) return false;
+    // Своё состояние кнопки — дерево, отличное от `default`: без своего `withDefaults` подставил копию `default`
+    // (docs/project/figma/render.md, «Общие правила»).
+    if (Object.entries(states).some(([key, tree]) => key !== "default" && JSON.stringify(tree) !== JSON.stringify(states.default))) return false;
     const [name, tree] = Object.entries(states.default)[0];
     return name === "Image" && variant(tree.source)[0] === "resource";
   }
@@ -1600,7 +1602,7 @@ export class Renderer {
     box.name = "clearButton";
     if ((frame as SceneNode).type === "INSTANCE") {
       const states = clear.button.states as States;
-      const tree = Object.values(enabled ? states.default : states.disabled ?? states.default)[0];
+      const tree = Object.values(enabled ? states.default : states.disabled)[0];
       const image = box.findOne((n) => n.type === "INSTANCE" && ref(n) === this.tokens.component("Image")) as InstanceNode | null;
       const resource = tree && variant<Resource>(tree.source);
       if (image && resource?.[0] === "resource") {
