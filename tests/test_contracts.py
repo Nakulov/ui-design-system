@@ -1,4 +1,5 @@
 import json
+from collections.abc import Callable
 
 import pytest
 
@@ -180,21 +181,6 @@ def test_text_field_lines() -> None:
     ]
 
 
-BASE = {
-    "name": "Component",
-    "type": "base",
-    "properties": [
-        {"name": "appearance", "$ref": "Look", "required": True},
-        {"name": "gap", "type": "integer", "required": True},
-        {"name": "shape", "$ref": "Shape", "required": False},
-    ],
-}
-LOOK = {"name": "Look", "type": "enum", "values": [{"name": "plain"}, {"name": "control"}]}
-SHAPE = {
-    "name": "Shape",
-    "type": "oneOf",
-    "oneOf": [{"name": "round", "type": "integer"}, {"name": "square", "type": "integer"}],
-}
 BADGE = {
     "name": "Badge",
     "type": "object",
@@ -207,19 +193,6 @@ BADGE = {
 }
 
 
-def badge_errors(value: object) -> list[str]:
-    folder = ROOT / "contracts/core/component"
-    registry = Registry(
-        [
-            Contract(folder / "Component.json", BASE),
-            Contract(folder / "definitions/Look.json", LOOK),
-            Contract(folder / "definitions/Shape.json", SHAPE),
-            Contract(ROOT / "contracts/components/badge/Badge.json", BADGE),
-        ]
-    )
-    return list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge"))
-
-
 @pytest.mark.parametrize(
     ("value", "messages"),
     [
@@ -230,5 +203,9 @@ def badge_errors(value: object) -> list[str]:
         ({}, ["badge: нет обязательного поля «appearance»"]),
     ],
 )
-def test_overrides_narrow_base_fields(value: dict, messages: list[str]) -> None:
-    assert badge_errors(value) == messages
+def test_overrides_narrow_base_fields(
+    component_registry: Callable[[dict], Registry], value: dict, messages: list[str]
+) -> None:
+    registry = component_registry(BADGE)
+
+    assert list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge")) == messages

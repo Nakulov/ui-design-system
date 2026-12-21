@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 import pytest
 
 from generation.samples import generate
@@ -33,15 +35,6 @@ def test_named_type_sample(label: dict, expected: str) -> None:
     assert sample("max", label) == {"label": expected, "share": 1}
 
 
-BASE = {
-    "name": "Component",
-    "type": "base",
-    "properties": [
-        {"name": "appearance", "$ref": "Look", "required": True},
-        {"name": "gap", "type": "integer", "required": True},
-    ],
-}
-LOOK = {"name": "Look", "type": "enum", "values": [{"name": "plain"}, {"name": "control"}]}
 BADGE = {
     "name": "Badge",
     "type": "object",
@@ -50,16 +43,9 @@ BADGE = {
 }
 
 
-def test_overrides_in_component_sample() -> None:
-    folder = ROOT / "contracts/core/component"
-    registry = Registry(
-        [
-            Contract(folder / "Component.json", BASE),
-            Contract(folder / "definitions/Look.json", LOOK),
-            Contract(ROOT / "contracts/components/badge/Badge.json", BADGE),
-        ]
-    )
+def test_overrides_in_component_sample(component_registry: Callable[[dict], Registry]) -> None:
+    registry = component_registry(BADGE)
     badge = registry.by_id["components/badge/Badge"]
 
     assert generate(registry, badge, "min") == {"Badge": {"appearance": "control"}}
-    assert generate(registry, badge, "max") == {"Badge": {"appearance": "control", "gap": 1}}
+    assert generate(registry, badge, "max") == {"Badge": {"appearance": "control", "gap": 1, "shape": {"round": 1}}}

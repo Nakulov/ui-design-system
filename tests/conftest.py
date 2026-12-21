@@ -2,12 +2,49 @@
 
 import shutil
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 
 PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT / "tools"))
+
+from registry.contracts import ROOT, Contract, Registry  # noqa: E402
+
+BASE = {
+    "name": "Component",
+    "type": "base",
+    "properties": [
+        {"name": "appearance", "$ref": "Look", "required": True},
+        {"name": "gap", "type": "integer", "required": True},
+        {"name": "shape", "$ref": "Shape", "required": False},
+    ],
+}
+LOOK = {"name": "Look", "type": "enum", "values": [{"name": "plain"}, {"name": "control"}]}
+SHAPE = {
+    "name": "Shape",
+    "type": "oneOf",
+    "oneOf": [{"name": "round", "type": "integer"}, {"name": "square", "type": "integer"}],
+}
+
+
+@pytest.fixture
+def component_registry() -> Callable[[dict], Registry]:
+    """Сборка реестра с базой Component, её определениями и компонентом Badge."""
+
+    def build(badge: dict) -> Registry:
+        folder = ROOT / "contracts/core/component"
+        return Registry(
+            [
+                Contract(folder / "Component.json", BASE),
+                Contract(folder / "definitions/Look.json", LOOK),
+                Contract(folder / "definitions/Shape.json", SHAPE),
+                Contract(ROOT / "contracts/components/badge/Badge.json", badge),
+            ]
+        )
+
+    return build
 
 
 @pytest.fixture
