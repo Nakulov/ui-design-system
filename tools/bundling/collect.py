@@ -9,6 +9,7 @@ from validation.repo import Json, Repo
 SPEC_VERSIONS = Path("spec-versions.json")
 SCREENS_DIR = SCREENS.relative_to(ROOT)
 SECTION = re.compile(r"^## (.+)$", re.MULTILINE)
+DEFAULT_MODE = "default"  # режим величин закрытой шкалы из контракта (bundle.md, «Значения»)
 
 
 def collect(repo: Repo, source: dict[str, Json]) -> dict[str, Json]:
@@ -66,7 +67,19 @@ def _values(repo: Repo) -> dict[str, Json]:
                 for mode in data["modes"]
             ],
         }
+    for contract in repo.registry:
+        scale = repo.registry.scale(contract)
+        if contract.kind == "public" and scale is not None:
+            result[contract.id] = _scale_values(scale)
     return result
+
+
+def _scale_values(scale: Contract) -> Json:
+    """Величины закрытой шкалы из контракта — как файл значений с одним режимом (bundle.md, «Значения»)."""
+    return {
+        "valueType": _rewrite_refs(scale.data["valueType"], scale.path),
+        "modes": [{"name": DEFAULT_MODE, "values": {item["name"]: item["value"] for item in scale.data["values"]}}],
+    }
 
 
 def _value(node: Json, file: Path) -> Json:

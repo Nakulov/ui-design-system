@@ -137,7 +137,7 @@ PR 3 — цвет тени: роль или пара цветов:
   - [x] Задача 3: величины шкалы проверяются по `valueType`
   - [x] Задача 4: файл значений шкалы из контракта — ошибка, тема его не требует
   - [x] Задача 5: `figma.json` и превью у шкалы с величинами в контракте
-  - [ ] Задача 6: набор собирает величины шкалы из контракта
+  - [x] Задача 6: набор собирает величины шкалы из контракта
   - [ ] Задача 7: документация формата величин
   - [ ] Приёмка
 - PR 2: числовые шкалы несут свои величины
@@ -595,7 +595,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - Изменить: `tools/bundling/collect.py:9`, `:56-69` — константа `DEFAULT_MODE`, `_values`, новая `_scale_values`
 - Изменить: `tests/test_collect.py` — тест
 
-- [ ] 1. Падающий тест: в `tests/test_collect.py` после `test_values_of_default_theme` добавить
+- [x] 1. Падающий тест: в `tests/test_collect.py` после `test_values_of_default_theme` добавить
   ```python
   def test_values_from_contract() -> None:
       folder = ROOT / "contracts/foundation/spacing"
@@ -620,8 +620,8 @@ PR 3 — цвет тени: роль или пара цветов:
       }
       assert "foundation/spacing/SpacingScale" not in values
   ```
-- [ ] 2. Запустить `pytest tests/test_collect.py --no-cov -k from_contract` — падает: `KeyError: 'foundation/spacing/Spacing'`
-- [ ] 3. Минимальный код: в `tools/bundling/collect.py` после `SECTION = …` добавить
+- [x] 2. Запустить `pytest tests/test_collect.py --no-cov -k from_contract` — падает: `KeyError: 'foundation/spacing/Spacing'`
+- [x] 3. Минимальный код: в `tools/bundling/collect.py` после `SECTION = …` добавить
   ```python
   DEFAULT_MODE = "default"  # режим величин закрытой шкалы из контракта (bundle.md, «Значения»)
   ```
@@ -641,9 +641,9 @@ PR 3 — цвет тени: роль или пара цветов:
           "modes": [{"name": DEFAULT_MODE, "values": {item["name"]: item["value"] for item in scale.data["values"]}}],
       }
   ```
-- [ ] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тест и код вместе: «Набор собирает величины шкалы из контракта»
+- [x] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тест и код вместе: «Набор собирает величины шкалы из контракта»
 
 ### Задача 7: документация формата величин
 - Изменить: `docs/project/contracts/format.md`, `docs/project/contracts/values.md`, `docs/project/contracts/files.md`, `docs/project/contracts/new-component.md`, `docs/project/architecture/bundle.md`, `docs/project/figma/mapping.md`

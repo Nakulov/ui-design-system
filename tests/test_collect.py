@@ -130,6 +130,30 @@ def test_values_of_default_theme() -> None:
     }
 
 
+def test_values_from_contract() -> None:
+    folder = ROOT / "contracts/foundation/spacing"
+    scale = {"name": "SpacingScale", "type": "enum", "valueType": "integer"}
+    registry = Registry(
+        [
+            Contract(
+                folder / "Spacing.json",
+                {"name": "Spacing", "type": "oneOf", "oneOf": [{"$ref": "SpacingScale", "inline": True}]},
+            ),
+            Contract(
+                folder / "definitions/SpacingScale.json",
+                scale | {"values": [{"name": "s", "value": 8}, {"name": "m", "value": 12}]},
+            ),
+        ]
+    )
+    values = bundle(registry=registry)["values"]
+
+    assert values["foundation/spacing/Spacing"] == {
+        "valueType": "integer",
+        "modes": [{"name": "default", "values": {"s": 8, "m": 12}}],
+    }
+    assert "foundation/spacing/SpacingScale" not in values
+
+
 def test_icons_with_drawings() -> None:
     assert bundle()["icons"] == {f"{ICON}#check": {"svg": "<svg/>", "mirrored": False}}
 
