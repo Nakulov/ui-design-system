@@ -99,7 +99,7 @@ PR 3 — значения по умолчанию компонентов (≈ 16
 - PR 1: плагин дополняет модели набора значениями по умолчанию из контрактов
   - [x] Задача 1: Дополнение моделей набора при загрузке
   - [x] Задача 2: Отрисовка без точечных значений по умолчанию
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: общие значения по умолчанию в базовой модели
   - [ ] Задача 3: Общие значения по умолчанию в `Component` и `Layout`
   - [ ] Задача 4: Версия формата набора
@@ -323,12 +323,12 @@ PR 3 — значения по умолчанию компонентов (≈ 16
 - [x] 10. Коммит — `render.ts`
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0, `build/bundle.json` собран (для проверки в Figma)
-- [ ] Что даёт этот PR — проверено: в Figma по `docs/project/figma/check.md` пересобраны компоненты, образцы, экраны и документация на текущих контрактах — без новых предупреждений, макеты не изменились (`ScrollList` без `contentPadding`, `Pressable` без `pressed`/`disabled` — как раньше; `TextField#email` и `TextField#emailEmpty` с кнопкой очистки без своих `pressed`/`disabled` — по-прежнему экземпляры Figma-компонента `TextField`, а не фреймы)
-- [ ] Крайние случаи обработаны: компонент не из набора и `preset` остаются как есть (`Filler.entry`), образец не компонента (`core/layout/Layout#min`) не дополняется, `defaultsTo` копирует дополненное значение, `fieldFits` не путает подставленные состояния со своими
-- [ ] Документация: `docs/project/figma/render.md`, `docs/project/architecture/figma-plugin.md` — в задаче 1
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0, `build/bundle.json` собран (для проверки в Figma)
+- [x] Что даёт этот PR — ✋ вручную: не автоматизируется, проверяет человек — проверено: в Figma по `docs/project/figma/check.md` пересобраны компоненты, образцы, экраны и документация на текущих контрактах — без новых предупреждений, макеты не изменились (`ScrollList` без `contentPadding`, `Pressable` без `pressed`/`disabled` — как раньше; `TextField#email` и `TextField#emailEmpty` с кнопкой очистки без своих `pressed`/`disabled` — по-прежнему экземпляры Figma-компонента `TextField`, а не фреймы)
+- [x] Крайние случаи обработаны: компонент не из набора и `preset` остаются как есть (`Filler.entry`), образец не компонента (`core/layout/Layout#min`) не дополняется, `defaultsTo` копирует дополненное значение, `fieldFits` не путает подставленные состояния со своими
+- [x] Документация: `docs/project/figma/render.md`, `docs/project/architecture/figma-plugin.md` — в задаче 1
 
 ## PR 2: общие значения по умолчанию в базовой модели
 **Объём:** `contracts/core/component/Component.json`, `README.md`; `contracts/core/layout/Layout.json`, `README.md`, `samples/min.json`; `contracts/core/padding/README.md`; `samples/min.json` семи компонентов; `spec-versions.json`; ≈ 14 файлов
