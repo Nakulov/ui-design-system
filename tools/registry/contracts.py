@@ -459,12 +459,24 @@ class Registry:  # noqa: D101
         Returns:
             Само число, число именованного типа или число варианта `oneOf`; None — числа нет или тип неверный.
         """
-        kind = self.resolve(owner, prop.get("$ref")) or prop.get("type")
+        kind = self.primitive(owner, prop)
         if isinstance(kind, Contract) and isinstance(value, dict) and len(value) == 1:
             name, value = next(iter(value.items()))
             kind = next((variant.target for variant in self.variants(kind) if variant.name == name), None)
-        kind, _, _ = expand(kind, prop)
+            kind, _, _ = expand(kind, prop)
         return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
+
+    def primitive(self, owner: Contract, prop: dict[str, Any]) -> str | Contract | None:
+        """Тип свойства; именованный тип раскрыт в примитив (docs/project/contracts/format.md, «Именованные типы»).
+
+        Args:
+            owner: Контракт, где объявлено свойство.
+            prop: Свойство или элемент `oneOf`.
+
+        Returns:
+            Примитивный тип, контракт без раскрытия или None — ссылка не разрешилась.
+        """
+        return expand(self.resolve(owner, prop.get("$ref")) or prop.get("type"), prop)[0]
 
     def property_value_errors(self, owner, prop, value, at):  # noqa: ANN001, ANN201, D102
         if prop.get("type") != "array":

@@ -212,18 +212,13 @@ def _bound_messages(item: dict[str, Json]) -> Iterator[str]:
 
 def _not_less_than_messages(registry: Registry, contract: Contract, prop: dict[str, Json]) -> Iterator[str]:
     other = next((item for item in _properties(contract) if item["name"] == prop["notLessThan"]), None)
-    if other is None or other is prop or _primitive(registry, contract, other) not in NUMBERS:
+    if other is None or other is prop or registry.primitive(contract, other) not in NUMBERS:
         yield f"«{prop['name']}»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
     target = registry.resolve(contract, prop.get("$ref"))
     variants = registry.variants(target) if target else []
     numbers = [variant for variant in variants if expand(variant.target, {})[0] in NUMBERS]
-    if _primitive(registry, contract, prop) not in NUMBERS and len(numbers) != 1:
+    if registry.primitive(contract, prop) not in NUMBERS and len(numbers) != 1:
         yield f"«{prop['name']}»: notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
-
-
-def _primitive(registry: Registry, contract: Contract, item: dict[str, Json]) -> str | Contract | None:
-    """Тип свойства; именованный тип раскрыт в примитив (docs/project/contracts/format.md, «Именованные типы»)."""
-    return expand(registry.resolve(contract, item.get("$ref")) or item.get("type"), item)[0]
 
 
 def _variant_messages(registry: Registry, contract: Contract) -> Iterator[str]:

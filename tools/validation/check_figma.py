@@ -4,7 +4,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from registry.contracts import FRAMES, ROOT, THEMES, Contract, Registry, expand
+from registry.contracts import FRAMES, ROOT, THEMES, Contract, Registry
 from validation.problem import Problem
 from validation.repo import Json, Repo, contract_path
 
@@ -299,7 +299,7 @@ def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tupl
 
     Именованный тип отображается как его примитив (docs/project/contracts/format.md, «Именованные типы»).
     """
-    target, _, _ = expand(registry.resolve(owner, prop.get("$ref")) or prop.get("type"), prop)
+    target = registry.primitive(owner, prop)
     if not isinstance(target, Contract):
         return PRIMITIVES.get(target, (None, set()))
     if "extends" in target.data:
