@@ -117,7 +117,7 @@ PR 2:
   - [x] Приёмка
 - PR 2: Figma и README говорят об overrides
   - [x] Задача 6: документация Figma и README говорят об overrides
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка в Figma — сценарий в разделе «После завершения» в конце плана.
@@ -702,17 +702,17 @@ PR 2:
 - [x] 7. Коммит: «Документация Figma и README говорят об overrides»
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Порог покрытия: если замер `pytest` (строка `TOTAL`) выше `fail_under` в `.coveragerc` с округлением вниз — поднять `fail_under` до замера и закоммитить («Порог покрытия поднят»), PY-TEST-2
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `! grep -rqn appearanceContext --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=plans --exclude-dir=build --exclude-dir=dist .` — код выхода 0 (упоминаний нет)
-- [ ] Что даёт этот PR — проверено: строка `Component` и документы Figma говорят о `variants` из `overrides`
-- [ ] Крайние случаи обработаны: поле без уточнения выводится без скобок; компонент без `overrides` — строка без вариантов
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `mapping.md`, `manifest.md`, `documentation.md`, README `appearance` и `scrollList` — задача 6
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Порог покрытия: если замер `pytest` (строка `TOTAL`) выше `fail_under` в `.coveragerc` с округлением вниз — поднять `fail_under` до замера и закоммитить («Порог покрытия поднят»), PY-TEST-2
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `! grep -rqn appearanceContext --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=plans --exclude-dir=build --exclude-dir=dist .` — код выхода 0 (упоминаний нет)
+- [x] Что даёт этот PR — проверено: строка `Component` и документы Figma говорят о `variants` из `overrides`
+- [x] Крайние случаи обработаны: поле без уточнения выводится без скобок; компонент без `overrides` — строка без вариантов
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `mapping.md`, `manifest.md`, `documentation.md`, README `appearance` и `scrollList` — задача 6
 
 ## Открыто
 - нет
