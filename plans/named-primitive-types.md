@@ -93,7 +93,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат знает именованный тип над примитивом
-  - [ ] Задача 1: Мета-схема принимает именованный тип
+  - [x] Задача 1: Мета-схема принимает именованный тип
   - [ ] Задача 2: Реестр раскрывает именованный тип
   - [ ] Задача 3: Проверка контрактов видит границы и числа именованного типа
   - [ ] Задача 4: Образцы со ссылкой на именованный тип
@@ -116,7 +116,7 @@
 
 Изменение поведения: тест компилируется на старой схеме.
 
-- [ ] 1. Падающий тест: в `tests/test_load.py` перед `@pytest.mark.parametrize(` теста `test_not_less_than_checked_by_schema` (строка 173) вставить:
+- [x] 1. Падающий тест: в `tests/test_load.py` перед `@pytest.mark.parametrize(` теста `test_not_less_than_checked_by_schema` (строка 173) вставить:
   ```python
   @pytest.mark.parametrize(
       ("data", "messages"),
@@ -137,8 +137,8 @@
 
 
   ```
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падают случаи `data0`, `data1`, `data3`–`data6` (`data2` с `boolean` проходит и на старой схеме): например, `assert ["contracts/foundation/size/Size.json: type: 'string' is not one of ['object', 'base', 'enum', 'oneOf']"] == []` — старая схема не знает `type: string` и полей границ у контракта
-- [ ] 3. Минимальный код: в `schemas/contract.schema.json`
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падают случаи `data0`, `data1`, `data3`–`data6` (`data2` с `boolean` проходит и на старой схеме): например, `assert ["contracts/foundation/size/Size.json: type: 'string' is not one of ['object', 'base', 'enum', 'oneOf']"] == []` — старая схема не знает `type: string` и полей границ у контракта
+- [x] 3. Минимальный код: в `schemas/contract.schema.json`
   - `properties.type` (строки 15–22) заменить на:
     ```json
         "type": {
@@ -235,9 +235,9 @@
         },
     ```
   Корневой `numberBounds` требует `type` `integer` или `float` при любой границе — так границы запрещены и у `object`, `base`, `enum`, `oneOf`, `string`.
-- [ ] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет` (наши контракты по новой схеме проходят); `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тест и схема вместе: «Мета-схема принимает именованный тип над примитивом»
+- [x] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет` (наши контракты по новой схеме проходят); `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тест и схема вместе: «Мета-схема принимает именованный тип над примитивом»
 
 ### Задача 2: Реестр раскрывает именованный тип
 - Изменить: `tools/registry/contracts.py:62` — `NAMED`; `bound_errors` (:185); `expand` после класса `Variant` (:257); `value_errors` (:322); `checked_errors` (:385); `number` (:425)

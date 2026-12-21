@@ -13,11 +13,18 @@
       "$ref": "#/$defs/pascalCaseName"
     },
     "type": {
-      "enum": [
-        "object",
-        "base",
-        "enum",
-        "oneOf"
+      "anyOf": [
+        {
+          "enum": [
+            "object",
+            "base",
+            "enum",
+            "oneOf"
+          ]
+        },
+        {
+          "$ref": "#/$defs/namedType"
+        }
       ]
     },
     "description": {
@@ -29,6 +36,15 @@
       "items": {
         "$ref": "#/$defs/property"
       }
+    },
+    "min": {
+      "$ref": "#/$defs/min"
+    },
+    "exclusiveMin": {
+      "$ref": "#/$defs/exclusiveMin"
+    },
+    "max": {
+      "$ref": "#/$defs/max"
     },
     "values": {
       "type": "array",
@@ -79,6 +95,57 @@
     ]
   },
   "allOf": [
+    {
+      "$ref": "#/$defs/numberBounds"
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "$ref": "#/$defs/namedType"
+          }
+        }
+      },
+      "then": {
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "properties"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "values"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "oneOf"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "extends"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "appearanceContext"
+              ]
+            }
+          }
+        ]
+      }
+    },
     {
       "if": {
         "properties": {
@@ -271,6 +338,14 @@
         "float",
         "color",
         "payload"
+      ]
+    },
+    "namedType": {
+      "description": "Примитив именованного типа: контракт с таким type — тип над примитивом со своим именем, границами и подсказкой sample (docs/project/contracts/format.md, «Именованные типы»).",
+      "enum": [
+        "string",
+        "integer",
+        "float"
       ]
     },
     "sample": {
