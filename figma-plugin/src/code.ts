@@ -1,5 +1,6 @@
 // Основной поток плагина: доступ к документу Figma.
 import { type Bundle, type Origin, readBundle } from "./bundle";
+import { withDefaults } from "./defaults";
 import { type Checks, view } from "./checklist";
 import { ComponentsBuilder } from "./components";
 import { DocumentationBuilder } from "./documentation";
@@ -90,7 +91,8 @@ function load(text: string, origin: Origin) {
     sendChecklist();
     return;
   }
-  bundle = result.bundle;
+  // Модели набора — полные: отсутствующие поля взяли значения по умолчанию (docs/project/figma/render.md, «Общие правила»).
+  bundle = withDefaults(result.bundle);
   send({ type: "loaded", summary: result.summary });
   sendChecklist();
 }
