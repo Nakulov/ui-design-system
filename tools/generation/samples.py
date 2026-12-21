@@ -10,7 +10,7 @@ import re
 from collections.abc import Mapping
 from pathlib import PurePosixPath
 
-from registry.contracts import has_default
+from registry.contracts import NAMED, has_default
 
 # Величины-заглушки примитивных типов без подсказки sample; name — имя ближайшего свойства или варианта
 # (docs/project/contracts/files.md, «Образцы»).
@@ -55,6 +55,8 @@ def generate(registry, contract, mode):  # noqa: ANN001, ANN201, C901
             return {root.name: generate(registry, root, "min")[root.name]} if registry.base(root) is kind else None
         if "sample" in kind.data:
             return kind.data["sample"]
+        if kind.type in NAMED:
+            return PLACEHOLDERS[kind.type](name)
         if kind.type == "object":
             result = {}
             for owner, prop in registry.declared_properties(kind):

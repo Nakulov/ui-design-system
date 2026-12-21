@@ -38,6 +38,7 @@ HELPERS = [
     helper("Source", type="oneOf", oneOf=[{"name": "url", "type": "string"}, {"name": "icon", "$ref": "Scale"}]),
     helper("Fill", type="oneOf", oneOf=[{"name": "none", "$ref": "Scale", "inline": True}, {"$ref": "Frame"}]),
     helper("Frame", type="object", properties=[prop("width", type="integer")]),
+    helper("Code", type="string"),
     contract("contracts/core/event/Event.json", type="object", properties=[]),
     contract("contracts/components/text/Text.json", type="object", extends="Base", releaseVersions=HIDDEN),
 ]
@@ -103,6 +104,18 @@ def test_valid_component() -> None:
     project = {"variants": {"scale": {"fit": "fit", "none": "icon"}}, "properties": overrides}
 
     assert component(project, *properties, samples={"icon": {}, "fit": {"scale": "fit"}}) == []
+
+
+def test_named_string_shown_as_text() -> None:
+    project = {"sample": "icon", "properties": {"code": {"as": "override"}}}
+
+    assert component({"sample": "icon"}, ref("code", "Code")) == []
+    assert component(project, ref("code", "Code")) == [
+        (
+            f"{FIGMA}: properties.code: as «override» недопустимо, допустимо: нет "
+            "(docs/project/figma/mapping.md, «Отображение свойств»)"
+        )
+    ]
 
 
 def test_component_without_file() -> None:

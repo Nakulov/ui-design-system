@@ -93,13 +93,13 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат знает именованный тип над примитивом
-  - [ ] Задача 1: Мета-схема принимает именованный тип
-  - [ ] Задача 2: Реестр раскрывает именованный тип
-  - [ ] Задача 3: Проверка контрактов видит границы и числа именованного типа
-  - [ ] Задача 4: Образцы со ссылкой на именованный тип
-  - [ ] Задача 5: Именованный `string` в Figma — как `string`
-  - [ ] Задача 6: Справочник формата описывает именованные типы
-  - [ ] Приёмка
+  - [x] Задача 1: Мета-схема принимает именованный тип
+  - [x] Задача 2: Реестр раскрывает именованный тип
+  - [x] Задача 3: Проверка контрактов видит границы и числа именованного типа
+  - [x] Задача 4: Образцы со ссылкой на именованный тип
+  - [x] Задача 5: Именованный `string` в Figma — как `string`
+  - [x] Задача 6: Справочник формата описывает именованные типы
+  - [x] Приёмка
 - PR 2: `Component.id` получает тип `ComponentId`
   - [ ] Задача 7: Контракт `ComponentId` и ссылка из `Component.id`
   - [ ] Приёмка
@@ -116,7 +116,7 @@
 
 Изменение поведения: тест компилируется на старой схеме.
 
-- [ ] 1. Падающий тест: в `tests/test_load.py` перед `@pytest.mark.parametrize(` теста `test_not_less_than_checked_by_schema` (строка 173) вставить:
+- [x] 1. Падающий тест: в `tests/test_load.py` перед `@pytest.mark.parametrize(` теста `test_not_less_than_checked_by_schema` (строка 173) вставить:
   ```python
   @pytest.mark.parametrize(
       ("data", "messages"),
@@ -134,11 +134,9 @@
       write(root, SIZE, dumps({"name": "Size", "description": "Размер", **data}))
 
       assert report(root) == [f"{SIZE}: {message}" for message in messages]
-
-
   ```
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падают случаи `data0`, `data1`, `data3`–`data6` (`data2` с `boolean` проходит и на старой схеме): например, `assert ["contracts/foundation/size/Size.json: type: 'string' is not one of ['object', 'base', 'enum', 'oneOf']"] == []` — старая схема не знает `type: string` и полей границ у контракта
-- [ ] 3. Минимальный код: в `schemas/contract.schema.json`
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падают случаи `data0`, `data1`, `data3`–`data6` (`data2` с `boolean` проходит и на старой схеме): например, `assert ["contracts/foundation/size/Size.json: type: 'string' is not one of ['object', 'base', 'enum', 'oneOf']"] == []` — старая схема не знает `type: string` и полей границ у контракта
+- [x] 3. Минимальный код: в `schemas/contract.schema.json`
   - `properties.type` (строки 15–22) заменить на:
     ```json
         "type": {
@@ -235,9 +233,9 @@
         },
     ```
   Корневой `numberBounds` требует `type` `integer` или `float` при любой границе — так границы запрещены и у `object`, `base`, `enum`, `oneOf`, `string`.
-- [ ] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет` (наши контракты по новой схеме проходят); `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тест и схема вместе: «Мета-схема принимает именованный тип над примитивом»
+- [x] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет` (наши контракты по новой схеме проходят); `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тест и схема вместе: «Мета-схема принимает именованный тип над примитивом»
 
 ### Задача 2: Реестр раскрывает именованный тип
 - Изменить: `tools/registry/contracts.py:62` — `NAMED`; `bound_errors` (:185); `expand` после класса `Variant` (:257); `value_errors` (:322); `checked_errors` (:385); `number` (:425)
@@ -245,7 +243,7 @@
 
 Новый код: тест импортирует `expand`, без кода не компилируется.
 
-- [ ] 1. Тест: в `tests/test_contracts.py`
+- [x] 1. Тест: в `tests/test_contracts.py`
   - строки 5–20 (импорт, `SIZE`, `AUTO`, `errors()`) заменить на:
     ```python
     from registry.contracts import COMPONENT, CONTRACTS, ROOT, Contract, Registry, expand, load_registry
@@ -324,10 +322,8 @@
         low = prop("low", **{"$ref": "Percent"})
 
         assert errors({"low": 50, "high": high}, low, prop("high", notLessThan="low", **{"$ref": ref})) == messages
-
-
     ```
-- [ ] 2. Минимальный код в `tools/registry/contracts.py`:
+- [x] 2. Минимальный код в `tools/registry/contracts.py`:
   - после `NUMBERS = ("integer", "float")` (строка 62):
     ```python
     # Примитивы именованного типа (docs/project/contracts/format.md, «Именованные типы»).
@@ -395,9 +391,9 @@
             kind, _, _ = expand(kind, prop)
             return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
     ```
-- [ ] 3. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
-- [ ] 4. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 5. Коммит — тест и код вместе: «Реестр раскрывает именованный тип в примитив с его границами»
+- [x] 3. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
+- [x] 4. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 5. Коммит — тест и код вместе: «Реестр раскрывает именованный тип в примитив с его границами»
 
 ### Задача 3: Проверка контрактов видит границы и числа именованного типа
 - Изменить: `tools/validation/check_contracts.py:13` — импорт `expand`; `check_contracts` (:91) — границы самого контракта; `_bound_messages` (:197) — докстринг; `_not_less_than_messages` (:211); новая `_primitive`
@@ -405,7 +401,7 @@
 
 Изменение поведения. Тесты `test_default_and_sample_out_of_named_bounds` и `test_named_type_not_same_as_primitive` проходят уже после задачи 2 — фиксируют поведение через `check_contracts`; падают `test_bounds_of_named_type` и `test_not_less_than_named_number`.
 
-- [ ] 1. Падающий тест: в `tests/test_check_contracts.py`
+- [x] 1. Падающий тест: в `tests/test_check_contracts.py`
   - после `BOUNDS = …` (строка 19):
     ```python
     PERCENT = ("contracts/foundation/size/definitions/Percent.json", {"type": "integer", "min": 0, "max": 100})
@@ -453,15 +449,13 @@
         low, high = prop("low", **{"$ref": "Percent"}), prop("a", notLessThan="low", **{"$ref": "Percent"})
 
         assert report(size(low, high), PERCENT) == []
-
-
     ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `test_bounds_of_named_type` — `assert [] == ['«Size»: min 5 больше max 1 (docs/project/contracts/format.md, «Границы чисел»)']`; `test_not_less_than_named_number` — `assert ['«a»: notLessThan — соседнее числовое свойство этого объекта …', '«a»: notLessThan только у числа или oneOf с одним числовым вариантом …'] == []`
-- [ ] 3. Минимальный код в `tools/validation/check_contracts.py`:
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `test_bounds_of_named_type` — `assert [] == ['«Size»: min 5 больше max 1 (docs/project/contracts/format.md, «Границы чисел»)']`; `test_not_less_than_named_number` — `assert ['«a»: notLessThan — соседнее числовое свойство этого объекта …', '«a»: notLessThan только у числа или oneOf с одним числовым вариантом …'] == []`
+- [x] 3. Минимальный код в `tools/validation/check_contracts.py`:
   - в импорт `from registry.contracts import (…)` после `Registry,` добавить строку `expand,`
   - в `check_contracts` первой строкой кортежа `for message in (` (строка 91):
     ```python
-                *_bound_messages(contract.data),
+    (*_bound_messages(contract.data),)
     ```
   - докстринг `_bound_messages`: `"""Границы свойства, элемента `oneOf` или именованного типа записаны по его типу, нижняя — не больше верхней."""`
   - `_not_less_than_messages` (строки 211–218) целиком и новая функция после неё:
@@ -481,9 +475,9 @@
         """Тип свойства; именованный тип раскрыт в примитив (docs/project/contracts/format.md, «Именованные типы»)."""
         return expand(registry.resolve(contract, item.get("$ref")) or item.get("type"), item)[0]
     ```
-- [ ] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе: «Проверка контрактов видит границы и числа именованного типа»
+- [x] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе: «Проверка контрактов видит границы и числа именованного типа»
 
 ### Задача 4: Образцы со ссылкой на именованный тип
 - Изменить: `tools/generation/samples.py:13` — импорт `NAMED`; `:56` — заглушка именованного типа
@@ -491,7 +485,7 @@
 
 Изменение поведения: `generate` есть, тест компилируется.
 
-- [ ] 1. Падающий тест: создать `tests/test_samples.py`:
+- [x] 1. Падающий тест: создать `tests/test_samples.py`:
   ```python
   import pytest
 
@@ -527,17 +521,17 @@
       assert sample("min", label) == {"label": expected}
       assert sample("max", label) == {"label": expected, "share": 1}
   ```
-- [ ] 2. Запустить `pytest tests/test_samples.py --no-cov` — падает: `IndexError: list index out of range` в `samples.py` (`(plain or variants)[0]`) — именованный тип без `sample` уходит в ветку `oneOf`, вариантов нет. Первый случай с `sample` у `Label` падает на том же `Percent` в `max`
-- [ ] 3. Минимальный код в `tools/generation/samples.py`:
+- [x] 2. Запустить `pytest tests/test_samples.py --no-cov` — падает: `IndexError: list index out of range` в `samples.py` (`(plain or variants)[0]`) — именованный тип без `sample` уходит в ветку `oneOf`, вариантов нет. Первый случай с `sample` у `Label` падает на том же `Percent` в `max`
+- [x] 3. Минимальный код в `tools/generation/samples.py`:
   - импорт: `from registry.contracts import NAMED, has_default`
   - в `value` после `if "sample" in kind.data: return kind.data["sample"]` (строки 56–57):
     ```python
             if kind.type in NAMED:
                 return PLACEHOLDERS[kind.type](name)
     ```
-- [ ] 4. Запустить `pytest tests/test_samples.py --no-cov` — `2 passed`
-- [ ] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тест и код вместе: «Образцы подставляют sample или заглушку именованного типа»
+- [x] 4. Запустить `pytest tests/test_samples.py --no-cov` — `2 passed`
+- [x] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тест и код вместе: «Образцы подставляют sample или заглушку именованного типа»
 
 ### Задача 5: Именованный `string` в Figma — как `string`
 - Изменить: `tools/validation/check_figma.py:7` — импорт `expand`; `_mapping` (:297)
@@ -546,10 +540,10 @@
 
 Изменение поведения.
 
-- [ ] 1. Падающий тест: в `tests/test_check_figma.py`
+- [x] 1. Падающий тест: в `tests/test_check_figma.py`
   - в список `HELPERS` после `helper("Frame", …),` (строка 39):
     ```python
-        helper("Code", type="string"),
+    (helper("Code", type="string"),)
     ```
   - перед `def test_component_without_file()`:
     ```python
@@ -563,24 +557,23 @@
                 "(docs/project/figma/mapping.md, «Отображение свойств»)"
             )
         ]
-
-
     ```
-- [ ] 2. Запустить `pytest tests/test_check_figma.py --no-cov` — падает второе утверждение `test_named_string_shown_as_text`: `assert [] == ['contracts/components/image/figma.json: properties.code: as «override» недопустимо, допустимо: нет …']`. На старом `_mapping` ссылка на контракт `string` уходит в последнюю ветку (`check_figma.py:311`) и даёт `("variant", {"mode", "override"})`: `override` допустим, а первое утверждение проходит.
-- [ ] 3. Минимальный код в `tools/validation/check_figma.py`:
+- [x] 2. Запустить `pytest tests/test_check_figma.py --no-cov` — падает второе утверждение `test_named_string_shown_as_text`: `assert [] == ['contracts/components/image/figma.json: properties.code: as «override» недопустимо, допустимо: нет …']`. На старом `_mapping` ссылка на контракт `string` уходит в последнюю ветку (`check_figma.py:311`) и даёт `("variant", {"mode", "override"})`: `override` допустим, а первое утверждение проходит.
+- [x] 3. Минимальный код в `tools/validation/check_figma.py`:
   - импорт: `from registry.contracts import FRAMES, ROOT, THEMES, Contract, Registry, expand`
   - начало `_mapping` (докстринг и строки 299–303 до `if "extends" in target.data:`) заменить на:
     ```python
-        """Возвращает вид свойства Figma по умолчанию и допустимые переопределения (mapping.md, «Отображение свойств»).
+    """Возвращает вид свойства Figma по умолчанию и допустимые переопределения (mapping.md, «Отображение свойств»).
 
-        Именованный тип отображается как его примитив (docs/project/contracts/format.md, «Именованные типы»).
-        """
-        target, _, _ = expand(registry.resolve(owner, prop.get("$ref")) or prop.get("type"), prop)
-        if not isinstance(target, Contract):
-            return PRIMITIVES.get(target, (None, set()))
+    Именованный тип отображается как его примитив (docs/project/contracts/format.md, «Именованные типы»).
+    """
+
+    target, _, _ = expand(registry.resolve(owner, prop.get("$ref")) or prop.get("type"), prop)
+    if not isinstance(target, Contract):
+        return PRIMITIVES.get(target, (None, set()))
     ```
   Поведение прежних случаев сохраняется: `array`, `color`, `payload` и неразрешённая ссылка дают `(None, set())`, как раньше.
-- [ ] 4. Документация: в `docs/project/figma/mapping.md`, таблица «Отображение свойств» (строки 206–218), после строки `$ref` на `base` (строка 218) вставить:
+- [x] 4. Документация: в `docs/project/figma/mapping.md`, таблица «Отображение свойств» (строки 206–218), после строки `$ref` на `base` (строка 218) вставить:
   ```markdown
   | `$ref` на именованный тип                             | как его примитив            | как у его примитива             |
   ```
@@ -590,9 +583,9 @@
   `ComponentId` (`string`) — text, на именованный `integer` или `float` — не отображается, переопределение — variant
   или override.
   ```
-- [ ] 5. Запустить `pytest tests/test_check_figma.py --no-cov` — `N passed`
-- [ ] 6. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 7. Коммит — тест, код и `mapping.md` вместе: «Именованный string отображается в Figma как text»
+- [x] 5. Запустить `pytest tests/test_check_figma.py --no-cov` — `N passed`
+- [x] 6. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 7. Коммит — тест, код и `mapping.md` вместе: «Именованный string отображается в Figma как text»
 
 ### Задача 6: Справочник формата описывает именованные типы
 - Изменить: `docs/project/contracts/format.md` — «Структура контракта» (:23–46), «Составные типы» (после :97), «Запись значений» (:139–153), «Границы чисел» (:261–273), «Композиция типов» п. 4 (:440–445), «Типы в коде» (после :494)
@@ -600,7 +593,7 @@
 
 Тест: не применим — текст справочника; правило «изменение структурных правил меняет мета-схему в том же PR» (`format.md`, принцип 9) выполнено задачей 1. Вставленные строки таблиц выравниваются по ширине колонок соседних строк.
 
-- [ ] 1. Таблица полей «Структура контракта» (строки 23–34) — заменить на:
+- [x] 1. Таблица полей «Структура контракта» (строки 23–34) — заменить на:
   ```markdown
   | Поле                         | Назначение                                                                                                                   |
   |------------------------------|------------------------------------------------------------------------------------------------------------------------------|
@@ -616,7 +609,7 @@
   | `sample`                     | Подсказка генератору образцов (для `enum`, `oneOf` и именованного типа, [Образцы](files.md#образцы)).                        |
   | `releaseVersions`            | Описывает доступность и версии реализации на целевых платформах.                                                             |
   ```
-- [ ] 2. Таблица применимости (строки 38–43) — заменить на:
+- [x] 2. Таблица применимости (строки 38–43) — заменить на:
   ```markdown
   | `type`                       | `properties` | `values` | `oneOf` | `sample` | `extends`, `appearanceContext`                                   |
   |------------------------------|--------------|----------|---------|----------|------------------------------------------------------------------|
@@ -629,7 +622,7 @@
   Контракт с примитивным `type` — именованный тип ([Именованные типы](#именованные-типы)). Поля `min`, `exclusiveMin` и
   `max` допустимы только у именованного типа над `integer` и `float`.
   ```
-- [ ] 3. После абзаца «Тип `base` описывает базовую модель …» (заканчивается строкой 97 «… [Компоненты и базовая модель](#компоненты-и-базовая-модель).»), перед `### Независимость от платформ`, вставить:
+- [x] 3. После абзаца «Тип `base` описывает базовую модель …» (заканчивается строкой 97 «… [Компоненты и базовая модель](#компоненты-и-базовая-модель).»), перед `### Независимость от платформ`, вставить:
   ````markdown
   ### Именованные типы
 
@@ -658,18 +651,18 @@
   5. Именованных типов над `boolean`, `color` и `payload` нет: смысл логического значения выражает `enum` с именами
      значений, у цвета уже свой тип в коде платформ, а `payload` — интерфейс, который реализует приложение.
   ````
-- [ ] 4. Таблица «Запись значений»: после строки `payload` (строка 149) вставить строку:
+- [x] 4. Таблица «Запись значений»: после строки `payload` (строка 149) вставить строку:
   ```markdown
   | Именованный тип                               | Как его примитив, без обёртки.                                                         | `"checkout.payButton"`         |
   ```
-- [ ] 5. «Границы чисел»: в таблице (строки 263–265) значение колонки «Где указывается» у `min`, `exclusiveMin`, `max` — `Свойство, элемент `oneOf` и именованный тип.`; правило 1 (строка 273) — заменить на:
+- [x] 5. «Границы чисел»: в таблице (строки 263–265) значение колонки «Где указывается» у `min`, `exclusiveMin`, `max` — `Свойство, элемент `oneOf` и именованный тип.`; правило 1 (строка 273) — заменить на:
   ```markdown
   1. `min`, `exclusiveMin` и `max` указываются только вместе с `"type": "integer"` или `"type": "float"` — у свойства,
      элемента `oneOf` или именованного типа ([Именованные типы](#именованные-типы)). `min` и `exclusiveMin` вместе не
      указываются.
   ```
-- [ ] 6. «Композиция типов», правило 4 (строки 440–445): `контракт другого типа (`enum`, `oneOf`, `base`)` → `контракт другого типа (`enum`, `oneOf`, `base`, именованный тип)`; в конец правила после «`data class Fixed(val value: Size)`.» дописать: `Вариант со ссылкой на `ComponentId` — `data class Owner(val value: ComponentId)`.`
-- [ ] 7. «Типы в коде»: после абзаца «Второй вариант у объекта меняет тип полей …» (строки 493–494) вставить:
+- [x] 6. «Композиция типов», правило 4 (строки 440–445): `контракт другого типа (`enum`, `oneOf`, `base`)` → `контракт другого типа (`enum`, `oneOf`, `base`, именованный тип)`; в конец правила после «`data class Fixed(val value: Size)`.» дописать: `Вариант со ссылкой на `ComponentId` — `data class Owner(val value: ComponentId)`.`
+- [x] 7. «Типы в коде»: после абзаца «Второй вариант у объекта меняет тип полей …» (строки 493–494) вставить:
   ```markdown
   Именованный тип становится обёрткой над значением примитива с полем `value`:
 
@@ -680,7 +673,7 @@
 
   Границы именованного типа становятся `require` в конструкторе обёртки ([Границы чисел](#границы-чисел)).
   ```
-- [ ] 8. `docs/project/contracts/files.md`, «Образцы», п. 4:
+- [x] 8. `docs/project/contracts/files.md`, «Образцы», п. 4:
   - строку заглушек (строки 103–104) заменить на:
     ```markdown
        - примитивные типы — заглушки: `string` — имя свойства или варианта, `integer` и `float` — `1`, `boolean` — `true`,
@@ -688,17 +681,17 @@
          его примитива ([Именованные типы](format.md#именованные-типы));
     ```
   - во втором абзаце (строки 110–111) `ставится у контракта типа `enum` или `oneOf` (действует везде, где тип используется)` → `ставится у контракта типа `enum`, `oneOf` или у именованного типа (действует везде, где тип используется)`
-- [ ] 9. Проверка: в `format.md` нет битых якорей — `grep -n "#именованные-типы" docs/project/contracts/format.md docs/project/contracts/files.md docs/project/figma/mapping.md` находит ссылки, заголовок `### Именованные типы` в `format.md` есть ровно один
-- [ ] 10. Коммит: «Справочник формата описывает именованные типы»
+- [x] 9. Проверка: в `format.md` нет битых якорей — `grep -n "#именованные-типы" docs/project/contracts/format.md docs/project/contracts/files.md docs/project/figma/mapping.md` находит ссылки, заголовок `### Именованные типы` в `format.md` есть ровно один
+- [x] 10. Коммит: «Справочник формата описывает именованные типы»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `N passed`, `Required test coverage of 93.0% reached`
-- [ ] Порог покрытия: `Total coverage` из вывода `pytest` ≥ 94 — поднять `fail_under` в `.coveragerc` до замера с округлением вниз и закоммитить «Порог покрытия поднят до замера»; меньше 94 — не трогать (правила проекта, «Тесты Python»; до плана — 93.32 %)
-- [ ] Что даёт этот PR — проверено: формат знает именованный тип, в `contracts/` его пока никто не использует, наши контракты не изменились
-- [ ] Крайние случаи обработаны: граница у `string`, чужие поля, `boolean` — схема; значение не того примитива, граница типа в массиве и варианте, `default`/`sample` вне границ типа, `defaultsTo` с примитивом, `notLessThan` — тесты задач 2–3
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `N passed`, `Required test coverage of 93.0% reached`
+- [x] Порог покрытия: `Total coverage` из вывода `pytest` ≥ 94 — поднять `fail_under` в `.coveragerc` до замера с округлением вниз и закоммитить «Порог покрытия поднят до замера»; меньше 94 — не трогать (правила проекта, «Тесты Python»; до плана — 93.32 %) — замер 93.41 %, порог не тронут
+- [x] Что даёт этот PR — проверено: формат знает именованный тип, в `contracts/` его пока никто не использует, наши контракты не изменились
+- [x] Крайние случаи обработаны: граница у `string`, чужие поля, `boolean` — схема; значение не того примитива, граница типа в массиве и варианте, `default`/`sample` вне границ типа, `defaultsTo` с примитивом, `notLessThan` — тесты задач 2–3
 
 ## PR 2: `Component.id` получает тип `ComponentId`
 **Объём:** `contracts/core/component/definitions/ComponentId.json`, `contracts/core/component/Component.json`, `contracts/core/component/README.md`, порождённые `sync.py`: 7 × `samples/max.json`, `.idea/jsonSchemas.xml`; ≈ 11 файлов
