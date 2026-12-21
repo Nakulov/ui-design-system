@@ -95,16 +95,25 @@ def check_figma_foundation(repo: Repo) -> Iterator[Problem]:
     for contract in repo.registry:
         if contract.kind != "public" or contract.layer != "foundation":
             continue
-        values = repo.values.get((THEMES / "default").relative_to(ROOT) / f"{contract.name}.values.json")
+        kind = _value_type(repo, contract)
         path = _file(contract)
-        if values is None or not isinstance(values["valueType"], str):
+        if not isinstance(kind, str):
             if path in repo.files:
                 yield Problem(path, f"файл нужен только сущности с примитивным valueType {WHERE_FOUNDATION}")
         elif path not in repo.files:
             yield Problem(contract_path(contract), f"нет {path.name}: scopes переменных {WHERE_FOUNDATION}")
         elif path in repo.figma:
-            for message in _foundation_messages(contract, repo.figma[path], values["valueType"]):
+            for message in _foundation_messages(contract, repo.figma[path], kind):
                 yield Problem(path, message)
+
+
+def _value_type(repo: Repo, contract: Contract) -> object:
+    """Тип величин foundation-сущности: `valueType` шкалы в контракте или файла значений темы default."""
+    scale = repo.registry.scale(contract)
+    if scale is not None:
+        return repo.registry.value_type(scale)
+    values = repo.values.get((THEMES / "default").relative_to(ROOT) / f"{contract.name}.values.json")
+    return None if values is None else values["valueType"]
 
 
 def check_figma_components(repo: Repo) -> Iterator[Problem]:

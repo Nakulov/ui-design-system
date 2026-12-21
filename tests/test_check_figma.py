@@ -89,6 +89,18 @@ def test_foundation_fields() -> None:
     assert foundation({"sample": "icon"}) == [f"{SIZE_FIGMA}: нет поля scopes {FOUNDATION}"]
 
 
+def test_foundation_values_in_contract() -> None:
+    scale = contract(SIZE, type="enum", valueType="integer", values=[{"name": "m", "value": 12}])
+    figma = {SIZE_FIGMA: {"$ref": "Size", "scopes": ["GAP"]}}
+    with_file = Repo(files=frozenset(figma), figma=figma, registry=Registry([scale, *HELPERS]))
+    without_file = Repo(registry=Registry([scale, *HELPERS]))
+
+    assert [str(problem) for problem in check_figma_foundation(with_file)] == []
+    assert [str(problem) for problem in check_figma_foundation(without_file)] == [
+        f"{SIZE}: нет figma.json: scopes переменных {FOUNDATION}"
+    ]
+
+
 def test_valid_component() -> None:
     properties = [
         ref("source", "Source"),

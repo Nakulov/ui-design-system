@@ -136,7 +136,7 @@ PR 3 — цвет тени: роль или пара цветов:
   - [x] Задача 2: реестр находит шкалу с величинами
   - [x] Задача 3: величины шкалы проверяются по `valueType`
   - [x] Задача 4: файл значений шкалы из контракта — ошибка, тема его не требует
-  - [ ] Задача 5: `figma.json` и превью у шкалы с величинами в контракте
+  - [x] Задача 5: `figma.json` и превью у шкалы с величинами в контракте
   - [ ] Задача 6: набор собирает величины шкалы из контракта
   - [ ] Задача 7: документация формата величин
   - [ ] Приёмка
@@ -529,7 +529,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - Изменить: `tools/validation/check_documentation.py:61-76` — превью и у шкалы из контракта
 - Изменить: `tests/test_check_figma.py`, `tests/test_check_documentation.py` — тесты
 
-- [ ] 1. Падающие тесты: в `tests/test_check_figma.py` после `test_foundation_fields` добавить
+- [x] 1. Падающие тесты: в `tests/test_check_figma.py` после `test_foundation_fields` добавить
   ```python
   def test_foundation_values_in_contract() -> None:
       scale = contract(SIZE, type="enum", valueType="integer", values=[{"name": "m", "value": 12}])
@@ -552,8 +552,8 @@ PR 3 — цвет тени: роль или пара цветов:
           f"{SIZE}: нет превью величин {PREVIEW.as_posix()} {LIBRARY}"
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py --no-cov -k "values_in_contract"` — падают: `assert ['contracts/foundation/size/figma.json: файл нужен только сущности с примитивным valueType …'] == []` и `assert [] == ['contracts/foundation/size/Size.json: нет превью величин …']`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py --no-cov -k "values_in_contract"` — падают: `assert ['contracts/foundation/size/figma.json: файл нужен только сущности с примитивным valueType …'] == []` и `assert [] == ['contracts/foundation/size/Size.json: нет превью величин …']`
+- [x] 3. Минимальный код:
   - в `tools/validation/check_figma.py` тело цикла `check_figma_foundation` после `continue` заменить на
     ```python
             kind = _value_type(repo, contract)
@@ -584,15 +584,12 @@ PR 3 — цвет тени: роль или пара цветов:
     ```
     заменить на
     ```python
-            and (
-                DEFAULT_THEME / f"{contract.name}.values.json" in repo.values
-                or repo.registry.scale(contract) is not None
-            )
+            and (DEFAULT_THEME / f"{contract.name}.values.json" in repo.values or repo.registry.scale(contract) is not None)
     ```
     и первую строку докстринга — на `"""Проверяет, что превью есть у каждой публичной foundation-сущности с величинами и только у неё.`
-- [ ] 4. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тесты и код вместе: «figma.json и превью у шкалы с величинами в контракте»
+- [x] 4. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тесты и код вместе: «figma.json и превью у шкалы с величинами в контракте»
 
 ### Задача 6: набор собирает величины шкалы из контракта
 - Изменить: `tools/bundling/collect.py:9`, `:56-69` — константа `DEFAULT_MODE`, `_values`, новая `_scale_values`

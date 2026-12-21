@@ -103,6 +103,15 @@ def test_previews() -> None:
     ]
 
 
+def test_preview_of_values_in_contract() -> None:
+    scale = contract(SIZE, type="enum", valueType="integer", values=[])
+    repo = Repo(registry=Registry([BASE, scale]))
+
+    assert [str(problem) for problem in check_previews(repo)] == [
+        f"{SIZE}: нет превью величин {PREVIEW.as_posix()} {LIBRARY}"
+    ]
+
+
 def test_valid_manifests() -> None:
     sample, demo = {"id": "icon", "sample": "icon"}, {"id": "sizing", "demo": "sizing"}
     other = {"id": "other", "sample": "Image#icon"}
