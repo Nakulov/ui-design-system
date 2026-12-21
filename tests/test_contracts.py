@@ -178,3 +178,57 @@ def test_text_field_lines() -> None:
     assert list(registry.model_errors(model, registry.by_id[COMPONENT], "model")) == [
         "model.TextField.lines.multi.max: 3 — меньше «min» (5)"
     ]
+
+
+BASE = {
+    "name": "Component",
+    "type": "base",
+    "properties": [
+        {"name": "appearance", "$ref": "Look", "required": True},
+        {"name": "gap", "type": "integer", "required": True},
+        {"name": "shape", "$ref": "Shape", "required": False},
+    ],
+}
+LOOK = {"name": "Look", "type": "enum", "values": [{"name": "plain"}, {"name": "control"}]}
+SHAPE = {
+    "name": "Shape",
+    "type": "oneOf",
+    "oneOf": [{"name": "round", "type": "integer"}, {"name": "square", "type": "integer"}],
+}
+BADGE = {
+    "name": "Badge",
+    "type": "object",
+    "extends": "core/component/Component",
+    "overrides": [
+        {"name": "appearance", "variants": ["plain"]},
+        {"name": "gap", "default": 2},
+        {"name": "shape", "variants": ["round"]},
+    ],
+}
+
+
+def badge_errors(value: object) -> list[str]:
+    folder = ROOT / "contracts/core/component"
+    registry = Registry(
+        [
+            Contract(folder / "Component.json", BASE),
+            Contract(folder / "definitions/Look.json", LOOK),
+            Contract(folder / "definitions/Shape.json", SHAPE),
+            Contract(ROOT / "contracts/components/badge/Badge.json", BADGE),
+        ]
+    )
+    return list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge"))
+
+
+@pytest.mark.parametrize(
+    ("value", "messages"),
+    [
+        ({"appearance": "plain", "shape": {"round": 1}}, []),
+        ({"appearance": "control"}, ["badge.appearance: «control» вне variants (plain)"]),
+        ({"appearance": "plain", "shape": {"square": 1}}, ["badge.shape: «square» вне variants (round)"]),
+        ({"appearance": "glass"}, ["badge.appearance: «glass» — не вариант без данных Look"]),
+        ({}, ["badge: нет обязательного поля «appearance»"]),
+    ],
+)
+def test_overrides_narrow_base_fields(value: dict, messages: list[str]) -> None:
+    assert badge_errors(value) == messages

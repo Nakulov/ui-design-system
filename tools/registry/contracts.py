@@ -184,6 +184,41 @@ def has_default(prop):  # noqa: ANN001, ANN201
     return "default" in prop or "defaultsTo" in prop
 
 
+def narrowed(prop: dict[str, Any], override: dict[str, Any] | None) -> dict[str, Any]:
+    """Свойство базовой модели с уточнением компонента.
+
+    Уточнение сужает тип поля, но не заменяет его (docs/project/contracts/format.md, «Компоненты и базовая модель»).
+
+    Args:
+        prop: Свойство базовой модели.
+        override: Элемент `overrides` компонента с тем же именем или None.
+
+    Returns:
+        Копия свойства с `variants` и `default` уточнения; без уточнения — само свойство.
+    """
+    if override is None:
+        return prop
+    return prop | {key: override[key] for key in ("variants", "default") if key in override}
+
+
+def variant_errors(value: object, variants: list[str], at: str) -> Iterator[str]:
+    """Сверяет вариант значения с `variants` уточнения.
+
+    Компоненты — docs/project/contracts/format.md, «Компоненты и базовая модель».
+
+    Args:
+        value: Верно записанное значение `enum` или `oneOf`: имя варианта или объект с одним ключом.
+        variants: Варианты, которые поле принимает в компоненте.
+        at: Путь к значению.
+
+    Yields:
+        Ошибку, если вариант не из `variants`.
+    """
+    name = next(iter(value)) if isinstance(value, dict) else value
+    if name not in variants:
+        yield f"{at}: «{name}» вне variants ({', '.join(variants)})"
+
+
 def bound_errors(value: object, bounds: dict[str, Any], at: str, name: str | None = None) -> Iterator[str]:
     """Сверяет число с границами (docs/project/contracts/format.md, «Границы чисел»).
 
@@ -297,9 +332,15 @@ class Registry:  # noqa: D101
         return [prop for _, prop in self.declared_properties(contract)]
 
     def declared_properties(self, contract):  # noqa: ANN001, ANN201
-        """Пары (контракт, где объявлено свойство; свойство): ссылки свойства разрешаются от его контракта."""
+        """Пары (контракт, где объявлено свойство; свойство): ссылки свойства разрешаются от его контракта.
+
+        Свойство базовой модели — с уточнением `overrides` компонента (`narrowed`).
+        """
         base = self.base(contract)
-        inherited = [(base, prop) for prop in base.data["properties"]] if base else []
+        overrides = {item["name"]: item for item in contract.data.get("overrides", [])}
+        inherited = (
+            [(base, narrowed(prop, overrides.get(prop["name"]))) for prop in base.data["properties"]] if base else []
+        )
         return [*inherited, *((contract, prop) for prop in contract.data.get("properties", []))]
 
     def variants(self, contract):  # noqa: ANN001, ANN201, D102
@@ -386,12 +427,6 @@ class Registry:  # noqa: D101
                     if mine and theirs and mine != theirs:
                         yield f"{at}.{prop['name']}: {mine}, а у «{other}» — {theirs}: реализация та же (defaultsTo)"
             yield from self.order_errors(properties, value, at)
-            appearance = value.get("appearance")
-            context = kind.data.get("appearanceContext")
-            if context and isinstance(appearance, dict) and len(appearance) == 1:
-                variant = next(iter(appearance))
-                if variant not in context:
-                    yield f"{at}.appearance: «{variant}» вне appearanceContext {kind.name} ({', '.join(context)})"
         else:
             variants = {v.name: v for v in self.variants(kind)}
             if isinstance(value, str):
@@ -482,7 +517,10 @@ class Registry:  # noqa: D101
         if prop.get("type") != "array":
             kind = self.resolve(owner, prop["$ref"]) if "$ref" in prop else prop["type"]
             if kind is not None:
-                yield from self.checked_errors(value, kind, prop, at)
+                errors = list(self.checked_errors(value, kind, prop, at))
+                yield from errors
+                if not errors and "variants" in prop:
+                    yield from variant_errors(value, prop["variants"], at)
             return
         if not isinstance(value, list) or not value:
             yield f"{at}: ожидается непустой массив"

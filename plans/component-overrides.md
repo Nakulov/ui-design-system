@@ -109,7 +109,7 @@ PR 2:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: компоненты уточняют appearance правилом overrides
-  - [ ] Задача 1: реестр отдаёт свойства базовой модели с уточнением компонента
+  - [x] Задача 1: реестр отдаёт свойства базовой модели с уточнением компонента
   - [ ] Задача 2: формат контракта переходит на overrides
   - [ ] Задача 3: документация формата описывает overrides
   - [ ] Задача 4: набор плагина версии 0.17 с полем overrides
@@ -133,7 +133,7 @@ PR 2:
 
 Изменение поведения: компонент с `overrides` в текущем коде не сужает варианты и не даёт полю значение по умолчанию.
 
-- [ ] 1. Падающий тест: в конец `tests/test_contracts.py`
+- [x] 1. Падающий тест: в конец `tests/test_contracts.py`
   ```python
   BASE = {
       "name": "Component",
@@ -188,8 +188,8 @@ PR 2:
   def test_overrides_narrow_base_fields(value: dict, messages: list[str]) -> None:
       assert badge_errors(value) == messages
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov -k overrides` — падают все 5 случаев, на проверке, а не на импорте: старый код не вливает `default` уточнения, и в каждом случае есть лишняя ошибка `badge: нет обязательного поля «gap»`; например, `assert ['badge: нет обязательного поля «gap»'] == []` (первый случай), `assert ['badge: нет обязательного поля «gap»'] == ['badge.appearance: «control» вне variants (plain)']` (второй)
-- [ ] 3. Минимальный код в `tools/registry/contracts.py`.
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov -k overrides` — падают все 5 случаев, на проверке, а не на импорте: старый код не вливает `default` уточнения, и в каждом случае есть лишняя ошибка `badge: нет обязательного поля «gap»`; например, `assert ['badge: нет обязательного поля «gap»'] == []` (первый случай), `assert ['badge: нет обязательного поля «gap»'] == ['badge.appearance: «control» вне variants (plain)']` (второй)
+- [x] 3. Минимальный код в `tools/registry/contracts.py`.
   После `has_default` (строка 184) — функции:
   ```python
   def narrowed(prop: dict[str, Any], override: dict[str, Any] | None) -> dict[str, Any]:
@@ -210,7 +210,9 @@ PR 2:
 
 
   def variant_errors(value: object, variants: list[str], at: str) -> Iterator[str]:
-      """Сверяет вариант значения с `variants` уточнения (docs/project/contracts/format.md, «Компоненты и базовая модель»).
+      """Сверяет вариант значения с `variants` уточнения.
+
+      Компоненты — docs/project/contracts/format.md, «Компоненты и базовая модель».
 
       Args:
           value: Верно записанное значение `enum` или `oneOf`: имя варианта или объект с одним ключом.
@@ -233,7 +235,9 @@ PR 2:
           """
           base = self.base(contract)
           overrides = {item["name"]: item for item in contract.data.get("overrides", [])}
-          inherited = [(base, narrowed(prop, overrides.get(prop["name"]))) for prop in base.data["properties"]] if base else []
+          inherited = (
+              [(base, narrowed(prop, overrides.get(prop["name"]))) for prop in base.data["properties"]] if base else []
+          )
           return [*inherited, *((contract, prop) for prop in contract.data.get("properties", []))]
   ```
   Удалить строки 389-394 (`appearance = value.get("appearance")` … `yield f"{at}.appearance: … вне appearanceContext …"`).
@@ -248,9 +252,9 @@ PR 2:
                       yield from variant_errors(value, prop["variants"], at)
               return
   ```
-- [ ] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
-- [ ] 5. Проверки языка: `ruff format` (после правки), затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0 (контракты ещё на `appearanceContext`: реестр его больше не читает, образцы не меняются)
-- [ ] 6. Коммит — тест и код вместе: «Реестр отдаёт свойства базовой модели с уточнением компонента»
+- [x] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
+- [x] 5. Проверки языка: `ruff format` (после правки), затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0 (контракты ещё на `appearanceContext`: реестр его больше не читает, образцы не меняются)
+- [x] 6. Коммит — тест и код вместе: «Реестр отдаёт свойства базовой модели с уточнением компонента»
 
 ### Задача 2: формат контракта переходит на overrides
 - Изменить: `schemas/contract.schema.json` — `overrides` и `$defs/override`
