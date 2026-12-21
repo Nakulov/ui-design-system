@@ -113,7 +113,7 @@ PR 2:
   - [x] Задача 2: формат контракта переходит на overrides
   - [x] Задача 3: документация формата описывает overrides
   - [x] Задача 4: набор плагина версии 0.17 с полем overrides
-  - [ ] Задача 5: строка Component в документации Figma берёт варианты из overrides
+  - [x] Задача 5: строка Component в документации Figma берёт варианты из overrides
   - [ ] Приёмка
 - PR 2: Figma и README говорят об overrides
   - [ ] Задача 6: документация Figma и README говорят об overrides
@@ -623,7 +623,7 @@ PR 2:
 
 Тест: не применим — у плагина нет тестов (`figma-plugin/package.json`: только `build`, `typecheck`); проверка — `typecheck`, `build` и ручная проверка в Figma («После завершения»).
 
-- [ ] 1. `documentation.ts:184-195` — метод `base` целиком:
+- [x] 1. `documentation.ts:184-195` — метод `base` целиком:
   ```ts
     /** Строка `Component` у компонента: поля базовой модели, у уточнённых `variants` — варианты (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
     private base(contract: Contract): Model[] {
@@ -640,8 +640,8 @@ PR 2:
       })];
     }
   ```
-- [ ] 2. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/bundle.py` — код выхода 0
-- [ ] 3. Коммит: «Строка Component в документации Figma берёт варианты из overrides»
+- [x] 2. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/bundle.py` — код выхода 0
+- [x] 3. Коммит: «Строка Component в документации Figma берёт варианты из overrides»
 
 ### Приёмка
 - [ ] Запустить `pytest` — `N passed`, порог покрытия пройден (порог не поднимаем: `.coveragerc` — в PR 2, лимит PR 1 — 20 файлов)
