@@ -97,9 +97,9 @@ PR 3 — значения по умолчанию компонентов (≈ 16
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин дополняет модели набора значениями по умолчанию из контрактов
-  - [ ] Задача 1: Дополнение моделей набора при загрузке
-  - [ ] Задача 2: Отрисовка без точечных значений по умолчанию
-  - [ ] Приёмка
+  - [x] Задача 1: Дополнение моделей набора при загрузке
+  - [x] Задача 2: Отрисовка без точечных значений по умолчанию
+  - [x] Приёмка
 - PR 2: общие значения по умолчанию в базовой модели
   - [ ] Задача 3: Общие значения по умолчанию в `Component` и `Layout`
   - [ ] Задача 4: Версия формата набора
@@ -122,7 +122,7 @@ PR 3 — значения по умолчанию компонентов (≈ 16
 
 Тест: не применим — модульных тестов плагина нет (#379); проверка — `typecheck`, `build` и сборка в Figma (приёмка, «После завершения»).
 
-- [ ] 1. Создать `figma-plugin/src/defaults.ts`:
+- [x] 1. Создать `figma-plugin/src/defaults.ts`:
   ```ts
   // Дополнение моделей набора значениями по умолчанию из контрактов (docs/project/figma/render.md, «Общие правила»).
   import type { Bundle, Contract, Element, Id, Preset } from "./bundle";
@@ -240,7 +240,7 @@ PR 3 — значения по умолчанию компонентов (≈ 16
     return JSON.parse(JSON.stringify(value)) as T;
   }
   ```
-- [ ] 2. В `figma-plugin/src/code.ts` подключить дополнение при загрузке:
+- [x] 2. В `figma-plugin/src/code.ts` подключить дополнение при загрузке:
   - строка 2 — после неё добавить импорт:
     ```ts
     import { withDefaults } from "./defaults";
@@ -250,7 +250,7 @@ PR 3 — значения по умолчанию компонентов (≈ 16
     // Модели набора — полные: отсутствующие поля взяли значения по умолчанию (docs/project/figma/render.md, «Общие правила»).
     bundle = withDefaults(result.bundle);
     ```
-- [ ] 3. В `docs/project/figma/render.md` после правила 7 «Значения экземпляра» (строки 38-43) добавить правило 8:
+- [x] 3. В `docs/project/figma/render.md` после правила 7 «Значения экземпляра» (строки 38-43) добавить правило 8:
   ```md
   8. **Значения по умолчанию.** При загрузке набора плагин дополняет его модели — образцы, демо-экраны, варианты
      пресетов и элементы документации — по контрактам набора: отсутствующее поле берёт `default` или `defaultsTo`, поле
@@ -259,13 +259,13 @@ PR 3 — значения по умолчанию компонентов (≈ 16
      и документация читают полную модель; файлы и набор не меняются. Незнакомое — компонент без контракта, `preset`,
      чужой вариант — остаётся как есть, обязательное поле без значения по умолчанию ловит `tools/validate.py`.
   ```
-- [ ] 4. В `docs/project/architecture/figma-plugin.md` после строки 13 (файл `bundle.ts` — «типы набора и проверка его версии») добавить:
+- [x] 4. В `docs/project/architecture/figma-plugin.md` после строки 13 (файл `bundle.ts` — «типы набора и проверка его версии») добавить:
   ```md
   | `defaults.ts` | дополнение моделей набора значениями по умолчанию из контрактов |
   ```
-- [ ] 5. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, ошибок `error TS` нет
-- [ ] 6. Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 7. Коммит — `defaults.ts`, `code.ts`, `render.md`, `figma-plugin.md` вместе
+- [x] 5. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, ошибок `error TS` нет
+- [x] 6. Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 7. Коммит — `defaults.ts`, `code.ts`, `render.md`, `figma-plugin.md` вместе
 
 ### Задача 2: Отрисовка без точечных значений по умолчанию
 - Изменить: `figma-plugin/src/render.ts:17-24` — `clip` обязателен в `Plain`
@@ -275,20 +275,20 @@ PR 3 — значения по умолчанию компонентов (≈ 16
 
 Тест: не применим — модульных тестов плагина нет (#379); значения приходят из `withDefaults` (задача 1); пропуск в дополнении теперь виден сразу — ошибкой отрисовки, а не молча.
 
-- [ ] 1. `render.ts:23` — `clip?: boolean;` заменить на:
+- [x] 1. `render.ts:23` — `clip?: boolean;` заменить на:
   ```ts
     clip: boolean;
   ```
-- [ ] 2. `render.ts:53-54` — тип `States` заменить на:
+- [x] 2. `render.ts:53-54` — тип `States` заменить на:
   ```ts
   /** Деревья состояний `Pressable`: `pressed` и `disabled` по умолчанию — `default` (contracts/components/pressable/README.md, «Варианты»). */
   type States = { default: Entry; pressed: Entry; disabled: Entry };
   ```
-- [ ] 3. `render.ts:706` — `frame.clipsContent = plain.clip === true;` заменить на:
+- [x] 3. `render.ts:706` — `frame.clipsContent = plain.clip === true;` заменить на:
   ```ts
       frame.clipsContent = plain.clip;
   ```
-- [ ] 4. `render.ts:958-968` — комментарий и метод `state` заменить на:
+- [x] 4. `render.ts:958-968` — комментарий и метод `state` заменить на:
   ```ts
     /**
      * Дерево активного состояния `Pressable`: `pressed` и `disabled` без своих деревьев дополнены копией `default`
@@ -302,33 +302,33 @@ PR 3 — значения по умолчанию компонентов (≈ 16
       await this.component(states[active], frame, kept, `${at}.states.${active}`, "state");
     }
   ```
-- [ ] 5. `render.ts:1013`, `:1075`, `:1145` — в каждой из трёх строк
+- [x] 5. `render.ts:1013`, `:1075`, `:1145` — в каждой из трёх строк
   `this.padding(content, (model.contentPadding as Record<string, unknown> | undefined) ?? { all: "zero" }, \`${at}.contentPadding\`);`
   заменить на:
   ```ts
       this.padding(content, model.contentPadding as Record<string, unknown>, `${at}.contentPadding`);
   ```
-- [ ] 6. `render.ts:1603` — `const tree = Object.values(enabled ? states.default : states.disabled ?? states.default)[0];` заменить на:
+- [x] 6. `render.ts:1603` — `const tree = Object.values(enabled ? states.default : states.disabled ?? states.default)[0];` заменить на:
   ```ts
         const tree = Object.values(enabled ? states.default : states.disabled)[0];
   ```
-- [ ] 7. `render.ts:1478` (`fieldFits`) — строку `if (Object.keys(states).some((key) => key !== "default")) return false;` заменить на:
+- [x] 7. `render.ts:1478` (`fieldFits`) — строку `if (Object.keys(states).some((key) => key !== "default")) return false;` заменить на:
   ```ts
       // Своё состояние кнопки — дерево, отличное от `default`: без своего `withDefaults` подставил копию `default`
       // (docs/project/figma/render.md, «Общие правила»).
       if (Object.entries(states).some(([key, tree]) => key !== "default" && JSON.stringify(tree) !== JSON.stringify(states.default))) return false;
   ```
-- [ ] 8. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, ошибок `error TS` нет
-- [ ] 9. Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 10. Коммит — `render.ts`
+- [x] 8. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, ошибок `error TS` нет
+- [x] 9. Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 10. Коммит — `render.ts`
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0, `build/bundle.json` собран (для проверки в Figma)
-- [ ] Что даёт этот PR — проверено: в Figma по `docs/project/figma/check.md` пересобраны компоненты, образцы, экраны и документация на текущих контрактах — без новых предупреждений, макеты не изменились (`ScrollList` без `contentPadding`, `Pressable` без `pressed`/`disabled` — как раньше; `TextField#email` и `TextField#emailEmpty` с кнопкой очистки без своих `pressed`/`disabled` — по-прежнему экземпляры Figma-компонента `TextField`, а не фреймы)
-- [ ] Крайние случаи обработаны: компонент не из набора и `preset` остаются как есть (`Filler.entry`), образец не компонента (`core/layout/Layout#min`) не дополняется, `defaultsTo` копирует дополненное значение, `fieldFits` не путает подставленные состояния со своими
-- [ ] Документация: `docs/project/figma/render.md`, `docs/project/architecture/figma-plugin.md` — в задаче 1
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0, `build/bundle.json` собран (для проверки в Figma)
+- [x] Что даёт этот PR — ✋ вручную: не автоматизируется, проверяет человек — проверено: в Figma по `docs/project/figma/check.md` пересобраны компоненты, образцы, экраны и документация на текущих контрактах — без новых предупреждений, макеты не изменились (`ScrollList` без `contentPadding`, `Pressable` без `pressed`/`disabled` — как раньше; `TextField#email` и `TextField#emailEmpty` с кнопкой очистки без своих `pressed`/`disabled` — по-прежнему экземпляры Figma-компонента `TextField`, а не фреймы)
+- [x] Крайние случаи обработаны: компонент не из набора и `preset` остаются как есть (`Filler.entry`), образец не компонента (`core/layout/Layout#min`) не дополняется, `defaultsTo` копирует дополненное значение, `fieldFits` не путает подставленные состояния со своими
+- [x] Документация: `docs/project/figma/render.md`, `docs/project/architecture/figma-plugin.md` — в задаче 1
 
 ## PR 2: общие значения по умолчанию в базовой модели
 **Объём:** `contracts/core/component/Component.json`, `README.md`; `contracts/core/layout/Layout.json`, `README.md`, `samples/min.json`; `contracts/core/padding/README.md`; `samples/min.json` семи компонентов; `spec-versions.json`; ≈ 14 файлов

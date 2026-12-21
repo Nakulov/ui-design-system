@@ -2,6 +2,7 @@
 import { type Bundle, type Origin, readBundle } from "./bundle";
 import { type Checks, view } from "./checklist";
 import { ComponentsBuilder } from "./components";
+import { withDefaults } from "./defaults";
 import { DocumentationBuilder } from "./documentation";
 import { FoundationBuilder } from "./foundation";
 import { readImports, writeImport } from "./imports";
@@ -90,7 +91,8 @@ function load(text: string, origin: Origin) {
     sendChecklist();
     return;
   }
-  bundle = result.bundle;
+  // Модели набора — полные: отсутствующие поля взяли значения по умолчанию (docs/project/figma/render.md, «Общие правила»).
+  bundle = withDefaults(result.bundle);
   send({ type: "loaded", summary: result.summary });
   sendChecklist();
 }
