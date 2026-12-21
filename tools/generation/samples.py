@@ -70,10 +70,9 @@ def generate(registry, contract, mode):  # noqa: ANN001, ANN201, C901
                     result[prop["name"]] = [value(item, prop["name"])]
                 else:
                     target = registry.resolve(owner, prop["$ref"]) if "$ref" in prop else prop["type"]
-                    # Оформление компонента — только из его appearanceContext
+                    # Уточнение overrides сужает варианты поля базовой модели
                     # (docs/project/contracts/format.md, «Компоненты и базовая модель»).
-                    context = kind.data.get("appearanceContext") if prop["name"] == "appearance" else None
-                    result[prop["name"]] = value(target, prop["name"], allowed=context)
+                    result[prop["name"]] = value(target, prop["name"], allowed=prop.get("variants"))
             return result
         variants = [v for v in registry.variants(kind) if allowed is None or v.name in allowed]
         plain = [v for v in variants if not v.has_data]

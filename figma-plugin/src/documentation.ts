@@ -181,13 +181,15 @@ export class DocumentationBuilder {
     return this.element(`${ELEMENTS}grid`, { items });
   }
 
-  /** Строка `Component` у компонента: поля базовой модели, у `appearance` — контексты (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
+  /** Строка `Component` у компонента: поля базовой модели, у уточнённых `variants` — варианты (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
   private base(contract: Contract): Model[] {
     const base = contract.extends ? this.bundle.contracts[contract.extends] : undefined;
     if (!base) return [];
-    const context = (contract.appearanceContext ?? []) as string[];
-    const fields = (base.properties as Record<string, unknown>[]).map((prop) =>
-      prop.name === "appearance" && context.length ? `appearance (${context.join(", ")})` : String(prop.name));
+    const overrides = contract.overrides ?? [];
+    const fields = (base.properties as Record<string, unknown>[]).map((prop) => {
+      const variants = overrides.find((item) => item.name === prop.name)?.variants;
+      return variants ? `${String(prop.name)} (${variants.join(", ")})` : String(prop.name);
+    });
     return [this.element(`${ELEMENTS}propertyRow`, {
       name: base.name, type: base.name, description: `Базовая модель: ${fields.join(", ")}`,
       platforms: this.platforms(inherit({}, base.releaseVersions)),

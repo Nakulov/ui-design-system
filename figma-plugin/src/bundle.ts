@@ -14,12 +14,16 @@ export type Origin = "github" | "file";
 /** Идентификатор сущности: путь от корня репозитория без .json; вариант — после «#» (bundle.md, «Идентификаторы»). */
 export type Id = string;
 
+/** Уточнение поля базовой модели в компоненте (docs/project/contracts/format.md, «Компоненты и базовая модель»). */
+export type Override = { name: string; variants?: string[]; default?: unknown };
+
 /** Контракт с идентификаторами вместо относительных $ref и extends (bundle.md, «Контракты»). */
 export type Contract = {
   name: string;
   type: string;
   description: string;
   extends?: Id;
+  overrides?: Override[];
   [field: string]: unknown;
 };
 

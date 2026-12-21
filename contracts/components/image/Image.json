@@ -2,8 +2,13 @@
   "name": "Image",
   "type": "object",
   "extends": "core/component/Component",
-  "appearanceContext": [
-    "plain"
+  "overrides": [
+    {
+      "name": "appearance",
+      "variants": [
+        "plain"
+      ]
+    }
   ],
   "description": "Изображение: символ из словаря темы или картинка, загружаемая по адресу",
   "releaseVersions": {

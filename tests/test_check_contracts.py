@@ -9,7 +9,10 @@ from validation.repo import Repo
 IMAGE = "contracts/components/image/Image.json"
 SOURCE = "contracts/components/image/definitions/ImageSource.json"
 SIZE = "contracts/foundation/size/Size.json"
-COMPONENT = ("contracts/core/component/Component.json", {"type": "base", "properties": []})
+COMPONENT = (
+    "contracts/core/component/Component.json",
+    {"type": "base", "properties": [{"name": "appearance", "$ref": "core/appearance/Appearance", "required": True}]},
+)
 APPEARANCE = (
     "contracts/core/appearance/Appearance.json",
     {"type": "enum", "values": [{"name": "plain"}, {"name": "selectable"}]},
@@ -39,8 +42,12 @@ def prop(name: str, *, required: bool = True, **kind: object) -> dict:
     return {"name": name, "required": required, **kind}
 
 
+def appearance(*variants: str) -> list[dict]:
+    return [{"name": "appearance", "variants": list(variants)}]
+
+
 def image(*properties: dict, **changes: object) -> tuple[str, dict]:
-    data = {"type": "object", "extends": "core/component/Component", "appearanceContext": ["plain"]}
+    data = {"type": "object", "extends": "core/component/Component", "overrides": appearance("plain")}
     return IMAGE, data | {"properties": list(properties)} | changes
 
 
@@ -54,7 +61,7 @@ def test_valid_contracts() -> None:
         COMPONENT,
         APPEARANCE,
         source,
-        image(prop("source", **{"$ref": "ImageSource"}), selected, appearanceContext=["selectable"]),
+        image(prop("source", **{"$ref": "ImageSource"}), selected, overrides=appearance("selectable")),
     )
 
     assert report(*contracts) == []
@@ -198,27 +205,63 @@ def test_hints_of_wrong_type() -> None:
 
 def test_component_without_extends() -> None:
     assert report((IMAGE, {"type": "object", "properties": []})) == [
-        f"публичный контракт components/ указывает extends и appearanceContext {COMPONENTS}"
+        f"публичный контракт components/ указывает extends {COMPONENTS}"
     ]
 
 
 def test_extends_outside_components() -> None:
-    assert report(COMPONENT, APPEARANCE, size(extends="core/component/Component", appearanceContext=["plain"])) == [
+    assert report(COMPONENT, APPEARANCE, size(extends="core/component/Component", overrides=appearance("plain"))) == [
         f"extends допустим только у публичных контрактов components/ {COMPONENTS}"
     ]
 
 
-def test_extends_not_base_and_unknown_context() -> None:
-    assert report(image(extends="core/appearance/Appearance", appearanceContext=["glass"]), APPEARANCE) == [
-        f"extends ссылается только на контракт типа base {COMPONENTS}",
-        "appearanceContext: «glass» — не вариант Appearance",
+def test_extends_not_base() -> None:
+    assert report(image(extends="core/appearance/Appearance"), APPEARANCE) == [
+        f"extends ссылается только на контракт типа base {COMPONENTS}"
     ]
+
+
+@pytest.mark.parametrize(
+    ("overrides", "messages"),
+    [
+        (appearance("glass"), ["overrides «appearance»: «glass» — не вариант Appearance"]),
+        (
+            [*appearance("plain"), {"name": "size", "default": 1}],
+            [f"overrides: «size» — не поле базовой модели Component {COMPONENTS}"],
+        ),
+        (appearance("plain") * 2, [f"overrides: поле «appearance» уточняется больше одного раза {COMPONENTS}"]),
+        (
+            [*appearance("plain"), {"name": "id", "variants": ["a"]}],
+            [f"overrides «id»: variants только у поля типа enum или oneOf {COMPONENTS}"],
+        ),
+        (
+            [*appearance("plain"), {"name": "id", "default": "a"}],
+            [f"overrides «id»: default только у обязательного поля {PROPERTIES}"],
+        ),
+        (
+            [{"name": "appearance", "variants": ["plain"], "default": "selectable"}],
+            ["«appearance».default: «selectable» вне variants (plain)"],
+        ),
+        ([{"name": "appearance", "variants": ["plain"], "default": "plain"}], []),
+        ([*appearance("plain"), {"name": "gap", "default": "x"}], ["«gap».default: 'x' — не integer"]),
+        ([*appearance("plain"), {"name": "gap", "default": 0}], ["«gap».default: 0 — меньше 1"]),
+    ],
+)
+def test_overrides(overrides: list[dict], messages: list[str]) -> None:
+    path, base = COMPONENT
+    extra = [prop("id", required=False, type="string"), prop("gap", required=True, type="integer", min=1)]
+    with_id = (path, base | {"properties": [*base["properties"], *extra]})
+
+    assert report(with_id, APPEARANCE, image(overrides=overrides)) == messages
 
 
 def test_selectable_needs_selected() -> None:
-    assert report(COMPONENT, APPEARANCE, image(appearanceContext=["selectable"])) == [
-        "при контексте selectable нужно обязательное свойство selected типа boolean"
-    ]
+    message = "при варианте selectable нужно обязательное свойство selected типа boolean"
+    path, data = image()
+    without_overrides = (path, {key: value for key, value in data.items() if key != "overrides"})
+
+    assert report(COMPONENT, APPEARANCE, image(overrides=appearance("selectable"))) == [message]
+    assert report(COMPONENT, APPEARANCE, without_overrides) == [message]
 
 
 def test_default_and_sample_out_of_bounds() -> None:

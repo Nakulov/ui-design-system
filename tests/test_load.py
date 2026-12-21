@@ -188,14 +188,58 @@ def test_number_bounds_checked_by_schema(root: Path, bounds: dict, message: str 
             ["корень: поле «oneOf» здесь не допускается"],
         ),
         (
-            {"type": "integer", "extends": "core/component/Component", "appearanceContext": ["plain"]},
-            ["корень: поле «extends» здесь не допускается", "корень: поле «appearanceContext» здесь не допускается"],
+            {
+                "type": "integer",
+                "extends": "core/component/Component",
+                "overrides": [{"name": "layout", "default": {}}],
+            },
+            ["корень: поле «extends» здесь не допускается", "корень: поле «overrides» здесь не допускается"],
         ),
         ({"type": "enum", "values": ENUM["values"], "max": 1}, ["type: 'enum' is not one of ['integer', 'float']"]),
     ],
 )
 def test_named_type_checked_by_schema(root: Path, data: dict, messages: list[str]) -> None:
     write(root, SIZE, dumps({"name": "Size", "description": "Размер", **data}))
+
+    assert report(root) == [f"{SIZE}: {message}" for message in messages]
+
+
+EXTENDS = {"extends": "core/component/Component"}
+
+
+@pytest.mark.parametrize(
+    ("override", "extends", "messages"),
+    [
+        ({"name": "gap", "default": 1}, EXTENDS, []),
+        ({"name": "gap", "variants": ["a"]}, EXTENDS, []),
+        ({"name": "gap", "default": 1}, {}, ["корень: 'extends' is a dependency of 'overrides'"]),
+        ({"name": "gap", "variants": []}, EXTENDS, ["overrides/0/variants: [] should be non-empty"]),
+        (
+            {"name": "gap", "variants": ["a", "a"]},
+            EXTENDS,
+            ["overrides/0/variants: ['a', 'a'] has non-unique elements"],
+        ),
+        (
+            {"name": "gap", "default": None},
+            EXTENDS,
+            ["overrides/0/default: None should not be valid under {'type': 'null'}"],
+        ),
+        ({"name": "gap"}, EXTENDS, ["overrides/0: 'variants' is a required property"]),
+        (
+            {"name": "gap", "default": 1, "min": 0},
+            EXTENDS,
+            ["overrides/0: Additional properties are not allowed ('min' was unexpected)"],
+        ),
+        (
+            {"name": "Gap_x", "default": 1},
+            EXTENDS,
+            ["overrides/0/name: 'Gap_x' does not match '^[a-z][A-Za-z0-9]*$'"],
+        ),
+    ],
+)
+def test_overrides_checked_by_schema(root: Path, override: dict, extends: dict, messages: list[str]) -> None:
+    data = {"name": "Size", "description": "Размер", "type": "object", "overrides": [override]}
+    write(root, SIZE, dumps(data | extends))
 
     assert report(root) == [f"{SIZE}: {message}" for message in messages]
 

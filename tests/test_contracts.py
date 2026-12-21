@@ -1,4 +1,5 @@
 import json
+from collections.abc import Callable
 
 import pytest
 
@@ -178,3 +179,34 @@ def test_text_field_lines() -> None:
     assert list(registry.model_errors(model, registry.by_id[COMPONENT], "model")) == [
         "model.TextField.lines.multi.max: 3 — меньше «min» (5)"
     ]
+
+
+BADGE = {
+    "name": "Badge",
+    "type": "object",
+    "extends": "core/component/Component",
+    "overrides": [
+        {"name": "appearance", "variants": ["plain"]},
+        {"name": "gap", "default": 2},
+        {"name": "shape", "variants": ["round"]},
+    ],
+}
+
+
+@pytest.mark.parametrize(
+    ("value", "messages"),
+    [
+        ({"appearance": "plain", "shape": {"round": 1}}, []),
+        ({"appearance": "control"}, ["badge.appearance: «control» вне variants (plain)"]),
+        ({"appearance": "plain", "shape": {"square": 1}}, ["badge.shape: «square» вне variants (round)"]),
+        ({"appearance": "plain", "gap": "x"}, ["badge.gap: 'x' — не integer"]),
+        ({"appearance": "glass"}, ["badge.appearance: «glass» — не вариант без данных Look"]),
+        ({}, ["badge: нет обязательного поля «appearance»"]),
+    ],
+)
+def test_overrides_narrow_base_fields(
+    component_registry: Callable[[dict], Registry], value: dict, messages: list[str]
+) -> None:
+    registry = component_registry(BADGE)
+
+    assert list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge")) == messages

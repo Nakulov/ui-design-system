@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 import pytest
 
 from generation.samples import generate
@@ -31,3 +33,23 @@ def sample(mode: str, label: dict) -> object:
 def test_named_type_sample(label: dict, expected: str) -> None:
     assert sample("min", label) == {"label": expected}
     assert sample("max", label) == {"label": expected, "share": 1}
+
+
+BADGE = {
+    "name": "Badge",
+    "type": "object",
+    "extends": "core/component/Component",
+    "overrides": [
+        {"name": "appearance", "variants": ["control"]},
+        {"name": "gap", "default": 2},
+        {"name": "shape", "variants": ["square"]},
+    ],
+}
+
+
+def test_overrides_in_component_sample(component_registry: Callable[[dict], Registry]) -> None:
+    registry = component_registry(BADGE)
+    badge = registry.by_id["components/badge/Badge"]
+
+    assert generate(registry, badge, "min") == {"Badge": {"appearance": "control"}}
+    assert generate(registry, badge, "max") == {"Badge": {"appearance": "control", "gap": 1, "shape": {"square": 1}}}
