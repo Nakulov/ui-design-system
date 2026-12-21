@@ -96,7 +96,7 @@
   - [x] Задача 1: Мета-схема принимает именованный тип
   - [x] Задача 2: Реестр раскрывает именованный тип
   - [x] Задача 3: Проверка контрактов видит границы и числа именованного типа
-  - [ ] Задача 4: Образцы со ссылкой на именованный тип
+  - [x] Задача 4: Образцы со ссылкой на именованный тип
   - [ ] Задача 5: Именованный `string` в Figma — как `string`
   - [ ] Задача 6: Справочник формата описывает именованные типы
   - [ ] Приёмка
@@ -491,7 +491,7 @@
 
 Изменение поведения: `generate` есть, тест компилируется.
 
-- [ ] 1. Падающий тест: создать `tests/test_samples.py`:
+- [x] 1. Падающий тест: создать `tests/test_samples.py`:
   ```python
   import pytest
 
@@ -527,17 +527,17 @@
       assert sample("min", label) == {"label": expected}
       assert sample("max", label) == {"label": expected, "share": 1}
   ```
-- [ ] 2. Запустить `pytest tests/test_samples.py --no-cov` — падает: `IndexError: list index out of range` в `samples.py` (`(plain or variants)[0]`) — именованный тип без `sample` уходит в ветку `oneOf`, вариантов нет. Первый случай с `sample` у `Label` падает на том же `Percent` в `max`
-- [ ] 3. Минимальный код в `tools/generation/samples.py`:
+- [x] 2. Запустить `pytest tests/test_samples.py --no-cov` — падает: `IndexError: list index out of range` в `samples.py` (`(plain or variants)[0]`) — именованный тип без `sample` уходит в ветку `oneOf`, вариантов нет. Первый случай с `sample` у `Label` падает на том же `Percent` в `max`
+- [x] 3. Минимальный код в `tools/generation/samples.py`:
   - импорт: `from registry.contracts import NAMED, has_default`
   - в `value` после `if "sample" in kind.data: return kind.data["sample"]` (строки 56–57):
     ```python
             if kind.type in NAMED:
                 return PLACEHOLDERS[kind.type](name)
     ```
-- [ ] 4. Запустить `pytest tests/test_samples.py --no-cov` — `2 passed`
-- [ ] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тест и код вместе: «Образцы подставляют sample или заглушку именованного типа»
+- [x] 4. Запустить `pytest tests/test_samples.py --no-cov` — `2 passed`
+- [x] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тест и код вместе: «Образцы подставляют sample или заглушку именованного типа»
 
 ### Задача 5: Именованный `string` в Figma — как `string`
 - Изменить: `tools/validation/check_figma.py:7` — импорт `expand`; `_mapping` (:297)
