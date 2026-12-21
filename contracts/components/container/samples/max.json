@@ -102,21 +102,6 @@
     "children": [
       {
         "Container": {
-          "layout": {
-            "width": {
-              "sizing": "hug"
-            },
-            "height": {
-              "sizing": "hug"
-            },
-            "position": "flow"
-          },
-          "padding": {
-            "all": "m"
-          },
-          "appearance": {
-            "plain": {}
-          },
           "arrangement": {
             "horizontal": {
               "alignment": "center",
