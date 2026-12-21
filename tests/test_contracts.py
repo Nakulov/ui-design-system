@@ -2,19 +2,23 @@ import json
 
 import pytest
 
-from registry.contracts import COMPONENT, CONTRACTS, ROOT, Contract, Registry, load_registry
+from registry.contracts import COMPONENT, CONTRACTS, ROOT, Contract, Registry, expand, load_registry
 
 SIZE = "foundation/size/Size"
 AUTO = {"$ref": "Mode", "inline": True}
+LABEL = {"name": "Label", "type": "string", "sample": "Купить"}
+PERCENT = {"name": "Percent", "type": "integer", "min": 0, "max": 100}
 
 
 def errors(value: object, *properties: dict) -> list[str]:
     rows = {"name": "Rows", "type": "oneOf", "oneOf": [{"name": "count", "type": "integer", "min": 1}, AUTO]}
     size = {"name": "Size", "type": "object", "properties": list(properties)}
     mode = {"name": "Mode", "type": "enum", "values": [{"name": "unlimited"}]}
+    share = {"name": "Share", "type": "oneOf", "oneOf": [{"$ref": "Percent"}, AUTO]}
+    files = {"Size": size, "Rows": rows, "Mode": mode, "Label": LABEL, "Percent": PERCENT, "Share": share}
     contracts = [
-        Contract(ROOT / "contracts/foundation/size" / path, data)
-        for path, data in (("Size.json", size), ("definitions/Rows.json", rows), ("definitions/Mode.json", mode))
+        Contract(ROOT / "contracts/foundation/size" / ("" if name == "Size" else "definitions") / f"{name}.json", data)
+        for name, data in files.items()
     ]
     registry = Registry(contracts)
     return list(registry.value_errors(value, registry.by_id[SIZE], "size"))
@@ -77,6 +81,61 @@ def test_not_less_than(value: dict, messages: list[str]) -> None:
     high = prop("high", notLessThan="low", **{"$ref": "Rows"})
 
     assert errors(value, prop("low", type="integer"), high) == messages
+
+
+def test_expand() -> None:
+    label = Contract(ROOT / "contracts/foundation/size/definitions/Label.json", LABEL)
+    percent = Contract(ROOT / "contracts/foundation/size/definitions/Percent.json", PERCENT)
+    frame = Contract(ROOT / "contracts/foundation/size/definitions/Frame.json", {"name": "Frame", "type": "object"})
+    bounds = {"min": 1}
+
+    assert expand(label, bounds) == ("string", LABEL, "Label")
+    assert expand(percent, bounds) == ("integer", PERCENT, "Percent")
+    assert expand("integer", bounds) == ("integer", bounds, None)
+    assert expand(frame, bounds) == (frame, bounds, None)
+    assert expand(None, bounds) == (None, bounds, None)
+
+
+@pytest.mark.parametrize(("value", "messages"), [("Купить", []), (5, ["size.a: 5 — не string"])])
+def test_named_string(value: object, messages: list[str]) -> None:
+    assert errors({"a": value}, prop("a", **{"$ref": "Label"})) == messages
+
+
+@pytest.mark.parametrize(
+    ("value", "messages"),
+    [
+        (50, []),
+        (-1, ["size.a: -1 — меньше 0 (Percent)"]),
+        (101, ["size.a: 101 — больше 100 (Percent)"]),
+        (1.5, ["size.a: 1.5 — не integer"]),
+    ],
+)
+def test_named_number_bounds(value: object, messages: list[str]) -> None:
+    assert errors({"a": value}, prop("a", **{"$ref": "Percent"})) == messages
+
+
+def test_named_type_in_array_and_variant() -> None:
+    items = prop("a", type="array", items={"$ref": "Percent"})
+
+    assert errors({"a": [50, 101]}, items) == ["size.a[1]: 101 — больше 100 (Percent)"]
+    assert errors({"a": {"percent": 101}}, prop("a", **{"$ref": "Share"})) == [
+        "size.a.percent: 101 — больше 100 (Percent)"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("ref", "high", "messages"),
+    [
+        ("Percent", 40, ["size.high: 40 — меньше «low» (50)"]),
+        ("Percent", 60, []),
+        ("Share", {"percent": 40}, ["size.high: 40 — меньше «low» (50)"]),
+        ("Share", {"percent": 60}, []),
+    ],
+)
+def test_not_less_than_named_number(ref: str, high: object, messages: list[str]) -> None:
+    low = prop("low", **{"$ref": "Percent"})
+
+    assert errors({"low": 50, "high": high}, low, prop("high", notLessThan="low", **{"$ref": ref})) == messages
 
 
 def test_not_less_than_compares_defaults() -> None:

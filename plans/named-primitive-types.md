@@ -94,7 +94,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат знает именованный тип над примитивом
   - [x] Задача 1: Мета-схема принимает именованный тип
-  - [ ] Задача 2: Реестр раскрывает именованный тип
+  - [x] Задача 2: Реестр раскрывает именованный тип
   - [ ] Задача 3: Проверка контрактов видит границы и числа именованного типа
   - [ ] Задача 4: Образцы со ссылкой на именованный тип
   - [ ] Задача 5: Именованный `string` в Figma — как `string`
@@ -245,7 +245,7 @@
 
 Новый код: тест импортирует `expand`, без кода не компилируется.
 
-- [ ] 1. Тест: в `tests/test_contracts.py`
+- [x] 1. Тест: в `tests/test_contracts.py`
   - строки 5–20 (импорт, `SIZE`, `AUTO`, `errors()`) заменить на:
     ```python
     from registry.contracts import COMPONENT, CONTRACTS, ROOT, Contract, Registry, expand, load_registry
@@ -327,7 +327,7 @@
 
 
     ```
-- [ ] 2. Минимальный код в `tools/registry/contracts.py`:
+- [x] 2. Минимальный код в `tools/registry/contracts.py`:
   - после `NUMBERS = ("integer", "float")` (строка 62):
     ```python
     # Примитивы именованного типа (docs/project/contracts/format.md, «Именованные типы»).
@@ -395,9 +395,9 @@
             kind, _, _ = expand(kind, prop)
             return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
     ```
-- [ ] 3. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
-- [ ] 4. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 5. Коммит — тест и код вместе: «Реестр раскрывает именованный тип в примитив с его границами»
+- [x] 3. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
+- [x] 4. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 5. Коммит — тест и код вместе: «Реестр раскрывает именованный тип в примитив с его границами»
 
 ### Задача 3: Проверка контрактов видит границы и числа именованного типа
 - Изменить: `tools/validation/check_contracts.py:13` — импорт `expand`; `check_contracts` (:91) — границы самого контракта; `_bound_messages` (:197) — докстринг; `_not_less_than_messages` (:211); новая `_primitive`

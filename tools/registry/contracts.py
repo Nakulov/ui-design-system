@@ -60,6 +60,8 @@ PRIMITIVES = {
 
 # Типы, у которых бывают границы (docs/project/contracts/format.md, «Границы чисел»).
 NUMBERS = ("integer", "float")
+# Примитивы именованного типа (docs/project/contracts/format.md, «Именованные типы»).
+NAMED = ("string", "integer", "float")
 
 
 def is_contract(path):  # noqa: ANN001, ANN201
@@ -182,23 +184,25 @@ def has_default(prop):  # noqa: ANN001, ANN201
     return "default" in prop or "defaultsTo" in prop
 
 
-def bound_errors(value: object, bounds: dict[str, Any], at: str) -> Iterator[str]:
+def bound_errors(value: object, bounds: dict[str, Any], at: str, name: str | None = None) -> Iterator[str]:
     """Сверяет число с границами (docs/project/contracts/format.md, «Границы чисел»).
 
     Args:
         value: Число; у описания без границ — любое значение.
-        bounds: Описание свойства или элемента `oneOf`, где записаны границы.
+        bounds: Описание свойства, элемента `oneOf` или именованного типа, где записаны границы.
         at: Путь к значению.
+        name: Имя именованного типа, если границы записаны в нём; None — границы места.
 
     Yields:
-        По ошибке на нарушенную границу.
+        По ошибке на нарушенную границу; у границы именованного типа — с его именем.
     """
+    where = f" ({name})" if name else ""
     if "min" in bounds and value < bounds["min"]:
-        yield f"{at}: {value} — меньше {bounds['min']}"
+        yield f"{at}: {value} — меньше {bounds['min']}{where}"
     if "exclusiveMin" in bounds and value <= bounds["exclusiveMin"]:
-        yield f"{at}: {value} — должно быть больше {bounds['exclusiveMin']}"
+        yield f"{at}: {value} — должно быть больше {bounds['exclusiveMin']}{where}"
     if "max" in bounds and value > bounds["max"]:
-        yield f"{at}: {value} — больше {bounds['max']}"
+        yield f"{at}: {value} — больше {bounds['max']}{where}"
 
 
 @dataclass(eq=False)
@@ -253,6 +257,24 @@ class Variant:
     @property
     def has_data(self):  # noqa: ANN201, D102
         return self.target is not None
+
+
+def expand(
+    kind: str | Contract | None, bounds: dict[str, Any]
+) -> tuple[str | Contract | None, dict[str, Any], str | None]:
+    """Раскрывает именованный тип над примитивом (docs/project/contracts/format.md, «Именованные типы»).
+
+    Args:
+        kind: Примитивный тип, контракт или None — ссылка не разрешилась.
+        bounds: Описание свойства или элемента `oneOf`, где записаны границы места.
+
+    Returns:
+        У именованного типа — его примитив, описание его контракта с границами и его имя;
+        у другого типа — kind и bounds без изменений и None.
+    """
+    if isinstance(kind, Contract) and kind.type in NAMED:
+        return kind.type, kind.data, kind.name
+    return kind, bounds, None
 
 
 class Registry:  # noqa: D101
@@ -327,6 +349,9 @@ class Registry:  # noqa: D101
         if value is None:
             yield f"{at}: null не используется"
             return
+        if isinstance(kind, Contract) and kind.type in NAMED:
+            yield from self.checked_errors(value, kind, {}, at)
+            return
         if isinstance(kind, str):
             if not PRIMITIVES[kind](value):
                 yield f"{at}: {value!r} — не {kind}"
@@ -387,15 +412,16 @@ class Registry:  # noqa: D101
 
         Args:
             value: Значение.
-            kind: Примитивный тип или контракт.
+            kind: Примитивный тип или контракт; именованный тип проверяется как его примитив с его границами.
             bounds: Описание свойства или элемента `oneOf`, где записаны границы.
             at: Путь к значению.
 
         Yields:
             Ошибки записи; их нет — нарушенные границы.
         """
+        kind, bounds, name = expand(kind, bounds)
         errors = list(self.value_errors(value, kind, at))
-        yield from errors or bound_errors(value, bounds, at)
+        yield from errors or bound_errors(value, bounds, at, name)
 
     def order_errors(
         self, properties: list[tuple[Contract, dict[str, Any]]], value: dict[str, Any], at: str
@@ -431,13 +457,13 @@ class Registry:  # noqa: D101
             value: Значение свойства; None — значения нет.
 
         Returns:
-            Само число или число варианта `oneOf`; None — числа нет или тип неверный.
+            Само число, число именованного типа или число варианта `oneOf`; None — числа нет или тип неверный.
         """
-        kind = prop.get("type")
-        target = self.resolve(owner, prop.get("$ref"))
-        if target is not None and isinstance(value, dict) and len(value) == 1:
+        kind = self.resolve(owner, prop.get("$ref")) or prop.get("type")
+        if isinstance(kind, Contract) and isinstance(value, dict) and len(value) == 1:
             name, value = next(iter(value.items()))
-            kind = next((variant.target for variant in self.variants(target) if variant.name == name), None)
+            kind = next((variant.target for variant in self.variants(kind) if variant.name == name), None)
+        kind, _, _ = expand(kind, prop)
         return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
 
     def property_value_errors(self, owner, prop, value, at):  # noqa: ANN001, ANN201, D102
