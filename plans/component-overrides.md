@@ -344,7 +344,7 @@ PR 2:
   ```
 
   `tests/test_load.py:191-192`:
-  ```python
+  ```text
           (
               {"type": "integer", "extends": "core/component/Component", "overrides": [{"name": "layout", "default": {}}]},
               ["корень: поле «extends» здесь не допускается", "корень: поле «overrides» здесь не допускается"],
@@ -704,6 +704,7 @@ PR 2:
 ### Приёмка
 - [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
 - [ ] Порог покрытия: если замер `pytest` (строка `TOTAL`) выше `fail_under` в `.coveragerc` с округлением вниз — поднять `fail_under` до замера и закоммитить («Порог покрытия поднят»), PY-TEST-2
+- [ ] Запустить `ruff format --check` — `N files already formatted`
 - [ ] Запустить `python3 tools/validate.py` — код выхода 0
 - [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
 - [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
