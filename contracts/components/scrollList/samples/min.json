@@ -1,16 +1,5 @@
 {
   "ScrollList": {
-    "layout": {
-      "width": {
-        "sizing": "hug"
-      },
-      "height": {
-        "sizing": "hug"
-      }
-    },
-    "appearance": {
-      "plain": {}
-    },
     "content": {
       "vertical": {}
     }

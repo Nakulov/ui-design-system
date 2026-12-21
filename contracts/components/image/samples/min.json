@@ -1,16 +1,5 @@
 {
   "Image": {
-    "layout": {
-      "width": {
-        "sizing": "hug"
-      },
-      "height": {
-        "sizing": "hug"
-      }
-    },
-    "appearance": {
-      "plain": {}
-    },
     "source": {
       "resource": {
         "icon": {

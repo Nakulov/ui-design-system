@@ -1,16 +1,5 @@
 {
   "Text": {
-    "layout": {
-      "width": {
-        "sizing": "hug"
-      },
-      "height": {
-        "sizing": "hug"
-      }
-    },
-    "appearance": {
-      "plain": {}
-    },
     "content": {
       "plain": "Осенняя распродажа"
     },

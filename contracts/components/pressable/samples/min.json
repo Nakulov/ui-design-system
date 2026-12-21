@@ -1,13 +1,5 @@
 {
   "Pressable": {
-    "layout": {
-      "width": {
-        "sizing": "hug"
-      },
-      "height": {
-        "sizing": "hug"
-      }
-    },
     "appearance": {
       "control": {
         "default": {},

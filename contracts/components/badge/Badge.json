@@ -4,10 +4,24 @@
   "extends": "core/component/Component",
   "overrides": [
     {
+      "name": "layout",
+      "default": {
+        "width": {
+          "sizing": "hug"
+        },
+        "height": {
+          "sizing": "hug"
+        }
+      }
+    },
+    {
       "name": "appearance",
       "variants": [
         "plain"
-      ]
+      ],
+      "default": {
+        "plain": {}
+      }
     }
   ],
   "description": "Метка внимания: форма с текстом, символом или картинкой либо без содержимого. Ширина не меньше высоты: один знак — круг, длинный текст — таблетка",
