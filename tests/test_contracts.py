@@ -8,6 +8,7 @@ SIZE = "foundation/size/Size"
 AUTO = {"$ref": "Mode", "inline": True}
 LABEL = {"name": "Label", "type": "string", "sample": "Купить"}
 PERCENT = {"name": "Percent", "type": "integer", "min": 0, "max": 100}
+POSITIVE = {"name": "Positive", "type": "float", "exclusiveMin": 0}
 
 
 def errors(value: object, *properties: dict) -> list[str]:
@@ -15,7 +16,15 @@ def errors(value: object, *properties: dict) -> list[str]:
     size = {"name": "Size", "type": "object", "properties": list(properties)}
     mode = {"name": "Mode", "type": "enum", "values": [{"name": "unlimited"}]}
     share = {"name": "Share", "type": "oneOf", "oneOf": [{"$ref": "Percent"}, AUTO]}
-    files = {"Size": size, "Rows": rows, "Mode": mode, "Label": LABEL, "Percent": PERCENT, "Share": share}
+    files = {
+        "Size": size,
+        "Rows": rows,
+        "Mode": mode,
+        "Label": LABEL,
+        "Percent": PERCENT,
+        "Share": share,
+        "Positive": POSITIVE,
+    }
     contracts = [
         Contract(ROOT / "contracts/foundation/size" / ("" if name == "Size" else "definitions") / f"{name}.json", data)
         for name, data in files.items()
@@ -105,6 +114,8 @@ def test_named_string(value: object, messages: list[str]) -> None:
     ("value", "messages"),
     [
         (50, []),
+        (0, []),
+        (100, []),
         (-1, ["size.a: -1 — меньше 0 (Percent)"]),
         (101, ["size.a: 101 — больше 100 (Percent)"]),
         (1.5, ["size.a: 1.5 — не integer"]),
@@ -112,6 +123,18 @@ def test_named_string(value: object, messages: list[str]) -> None:
 )
 def test_named_number_bounds(value: object, messages: list[str]) -> None:
     assert errors({"a": value}, prop("a", **{"$ref": "Percent"})) == messages
+
+
+@pytest.mark.parametrize(
+    ("value", "messages"),
+    [
+        (0.1, []),
+        (0, ["size.a: 0 — должно быть больше 0 (Positive)"]),
+        (-1, ["size.a: -1 — должно быть больше 0 (Positive)"]),
+    ],
+)
+def test_named_number_exclusive_min(value: object, messages: list[str]) -> None:
+    assert errors({"a": value}, prop("a", **{"$ref": "Positive"})) == messages
 
 
 def test_named_type_in_array_and_variant() -> None:

@@ -266,10 +266,25 @@ def test_bounds_valid(kind: dict) -> None:
         ({"type": "integer", "min": 5, "max": 1}, "min 5 больше max 1"),
         ({"type": "float", "exclusiveMin": 1, "max": 1}, "exclusiveMin 1 не меньше max 1"),
         ({"type": "integer", "min": 0.5}, "граница 0.5 — не integer"),
+        ({"type": "integer", "exclusiveMin": 0.5}, "граница 0.5 — не integer"),
+        ({"type": "integer", "max": 1.5}, "граница 1.5 — не integer"),
+        ({"type": "float", "min": 5, "max": 1}, "min 5 больше max 1"),
     ],
 )
 def test_bounds_of_named_type(kind: dict, message: str) -> None:
     assert report((SIZE, kind)) == [f"«Size»: {message} {BOUNDS}"]
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [
+        {"type": "float", "min": 0.5, "max": 1.5},
+        {"type": "float", "exclusiveMin": 0.5},
+        {"type": "integer", "exclusiveMin": 0, "max": 3},
+    ],
+)
+def test_bounds_of_named_type_valid(kind: dict) -> None:
+    assert report((SIZE, kind)) == []
 
 
 def test_named_type_valid() -> None:
@@ -300,6 +315,15 @@ def test_not_less_than_named_number() -> None:
     low, high = prop("low", **{"$ref": "Percent"}), prop("a", notLessThan="low", **{"$ref": "Percent"})
 
     assert report(size(low, high), PERCENT) == []
+
+
+def test_not_less_than_named_string() -> None:
+    label = prop("label", **{"$ref": "Label"})
+    target = f"«a»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
+    kind = f"«b»: notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
+
+    assert report(size(label, prop("a", notLessThan="label", **{"$ref": "Percent"})), PERCENT, LABEL) == [target]
+    assert report(size(prop("low", type="integer"), prop("b", notLessThan="low", **{"$ref": "Label"})), LABEL) == [kind]
 
 
 @pytest.mark.parametrize("low", [prop("b", type="integer"), prop("low", type="string")])
