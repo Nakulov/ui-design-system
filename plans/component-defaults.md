@@ -102,8 +102,8 @@ PR 3 — значения по умолчанию компонентов (≈ 16
   - [x] Приёмка
 - PR 2: общие значения по умолчанию в базовой модели
   - [x] Задача 3: Общие значения по умолчанию в `Component` и `Layout`
-  - [ ] Задача 4: Версия формата набора
-  - [ ] Приёмка
+  - [x] Задача 4: Версия формата набора
+  - [x] Приёмка
 - PR 3: значения по умолчанию компонентов
   - [ ] Задача 5: Значения по умолчанию компонентов в `overrides`
   - [ ] Приёмка
@@ -387,19 +387,19 @@ PR 3 — значения по умолчанию компонентов (≈ 16
 
 Тест: не применим — версия формата повышается вручную, проверка его не ловит (`docs/project/contracts/release.md`, «Версия формата набора»); типы `bundle.ts` проверены — `Override.default` уже есть (`bundle.ts:18`).
 
-- [ ] 1. `spec-versions.json` — `"bundleFormat": "0.17"` заменить на `"bundleFormat": "0.18"`
-- [ ] 2. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] 3. Запустить `npm --prefix figma-plugin run build` — код выхода 0 (плагин берёт версию из `spec-versions.json`)
-- [ ] 4. Коммит — `spec-versions.json`
+- [x] 1. `spec-versions.json` — `"bundleFormat": "0.17"` заменить на `"bundleFormat": "0.18"`
+- [x] 2. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] 3. Запустить `npm --prefix figma-plugin run build` — код выхода 0 (плагин берёт версию из `spec-versions.json`)
+- [x] 4. Коммит — `spec-versions.json`
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0, `build/bundle.json` с `"bundleFormat": "0.18"`
-- [ ] Что даёт этот PR — проверено: `min.json` семи компонентов и `Layout` без `padding` и `position`; в Figma образцы `#min` рисуются без отступов, как раньше
-- [ ] Крайние случаи обработаны: прежние модели с явными `padding` и `position` валидны (`validate.py`); `max.json` не изменился
-- [ ] Документация: README `Component`, `Layout`, `Padding` — в задаче 3
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0, `build/bundle.json` с `"bundleFormat": "0.18"`
+- [x] Что даёт этот PR — проверено: `min.json` семи компонентов и `Layout` без `padding` и `position`; в Figma образцы `#min` рисуются без отступов, как раньше — ✋ вручную: часть про Figma проверяет человек
+- [x] Крайние случаи обработаны: прежние модели с явными `padding` и `position` валидны (`validate.py`); `max.json` не изменился
+- [x] Документация: README `Component`, `Layout`, `Padding` — в задаче 3
 
 ## PR 3: значения по умолчанию компонентов
 **Объём:** семь контрактов компонентов и их `samples/min.json`; `contracts/core/layout/README.md`, `contracts/core/appearance/README.md`; ≈ 16 файлов
