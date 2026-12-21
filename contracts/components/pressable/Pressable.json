@@ -2,8 +2,13 @@
   "name": "Pressable",
   "type": "object",
   "extends": "core/component/Component",
-  "appearanceContext": [
-    "control"
+  "overrides": [
+    {
+      "name": "appearance",
+      "variants": [
+        "control"
+      ]
+    }
   ],
   "description": "Нажимаемый элемент: обёртка над деревьями содержимого по состояниям — обычному, нажатому и недоступному. Рамка оформляется по состоянию (control), содержимое — деревом активного состояния. Действие — события Pressable: обрабатываются, только когда он доступен. В Figma соответствует фрейму, как Container",
   "releaseVersions": {

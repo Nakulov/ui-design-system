@@ -2,8 +2,13 @@
   "name": "TextField",
   "type": "object",
   "extends": "core/component/Component",
-  "appearanceContext": [
-    "focusable"
+  "overrides": [
+    {
+      "name": "appearance",
+      "variants": [
+        "focusable"
+      ]
+    }
   ],
   "description": "Поле ввода: область, в которой пользователь вводит и редактирует текст. Подпись, вспомогательный текст и ошибка — композиция вокруг поля. Рамка оформляется по состоянию (focusable), цвета текста и содержимое краёв — тем же состоянием",
   "releaseVersions": {

@@ -188,8 +188,12 @@ def test_number_bounds_checked_by_schema(root: Path, bounds: dict, message: str 
             ["корень: поле «oneOf» здесь не допускается"],
         ),
         (
-            {"type": "integer", "extends": "core/component/Component", "appearanceContext": ["plain"]},
-            ["корень: поле «extends» здесь не допускается", "корень: поле «appearanceContext» здесь не допускается"],
+            {
+                "type": "integer",
+                "extends": "core/component/Component",
+                "overrides": [{"name": "layout", "default": {}}],
+            },
+            ["корень: поле «extends» здесь не допускается", "корень: поле «overrides» здесь не допускается"],
         ),
         ({"type": "enum", "values": ENUM["values"], "max": 1}, ["type: 'enum' is not one of ['integer', 'float']"]),
     ],

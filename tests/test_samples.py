@@ -31,3 +31,35 @@ def sample(mode: str, label: dict) -> object:
 def test_named_type_sample(label: dict, expected: str) -> None:
     assert sample("min", label) == {"label": expected}
     assert sample("max", label) == {"label": expected, "share": 1}
+
+
+BASE = {
+    "name": "Component",
+    "type": "base",
+    "properties": [
+        {"name": "appearance", "$ref": "Look", "required": True},
+        {"name": "gap", "type": "integer", "required": True},
+    ],
+}
+LOOK = {"name": "Look", "type": "enum", "values": [{"name": "plain"}, {"name": "control"}]}
+BADGE = {
+    "name": "Badge",
+    "type": "object",
+    "extends": "core/component/Component",
+    "overrides": [{"name": "appearance", "variants": ["control"]}, {"name": "gap", "default": 2}],
+}
+
+
+def test_overrides_in_component_sample() -> None:
+    folder = ROOT / "contracts/core/component"
+    registry = Registry(
+        [
+            Contract(folder / "Component.json", BASE),
+            Contract(folder / "definitions/Look.json", LOOK),
+            Contract(ROOT / "contracts/components/badge/Badge.json", BADGE),
+        ]
+    )
+    badge = registry.by_id["components/badge/Badge"]
+
+    assert generate(registry, badge, "min") == {"Badge": {"appearance": "control"}}
+    assert generate(registry, badge, "max") == {"Badge": {"appearance": "control", "gap": 1}}

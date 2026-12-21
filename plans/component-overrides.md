@@ -110,7 +110,7 @@ PR 2:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: компоненты уточняют appearance правилом overrides
   - [x] Задача 1: реестр отдаёт свойства базовой модели с уточнением компонента
-  - [ ] Задача 2: формат контракта переходит на overrides
+  - [x] Задача 2: формат контракта переходит на overrides
   - [ ] Задача 3: документация формата описывает overrides
   - [ ] Задача 4: набор плагина версии 0.17 с полем overrides
   - [ ] Задача 5: строка Component в документации Figma берёт варианты из overrides
@@ -265,7 +265,7 @@ PR 2:
 
 Изменение поведения: схема, валидатор, образцы и контракты переходят на новое поле одним коммитом — по отдельности `validate.py` упадёт (образцы `Pressable` и `TextField` выбрали бы другой вариант `appearance`).
 
-- [ ] 1. Падающие тесты.
+- [x] 1. Падающие тесты.
   `tests/test_check_contracts.py` — фикстуры (строки 12 и 42-44):
   ```python
   COMPONENT = (
@@ -307,10 +307,19 @@ PR 2:
       ("overrides", "messages"),
       [
           (appearance("glass"), ["overrides «appearance»: «glass» — не вариант Appearance"]),
-          ([{"name": "size", "default": 1}], [f"overrides: «size» — не поле базовой модели Component {COMPONENTS}"]),
+          (
+              [*appearance("plain"), {"name": "size", "default": 1}],
+              [f"overrides: «size» — не поле базовой модели Component {COMPONENTS}"],
+          ),
           (appearance("plain") * 2, [f"overrides: поле «appearance» уточняется больше одного раза {COMPONENTS}"]),
-          ([{"name": "id", "variants": ["a"]}], [f"overrides «id»: variants только у поля типа enum или oneOf {COMPONENTS}"]),
-          ([{"name": "id", "default": "a"}], [f"overrides «id»: default только у обязательного поля {PROPERTIES}"]),
+          (
+              [*appearance("plain"), {"name": "id", "variants": ["a"]}],
+              [f"overrides «id»: variants только у поля типа enum или oneOf {COMPONENTS}"],
+          ),
+          (
+              [*appearance("plain"), {"name": "id", "default": "a"}],
+              [f"overrides «id»: default только у обязательного поля {PROPERTIES}"],
+          ),
           (
               [{"name": "appearance", "variants": ["plain"], "default": "selectable"}],
               ["«appearance».default: «selectable» вне variants (plain)"],
@@ -374,12 +383,12 @@ PR 2:
       assert generate(registry, badge, "min") == {"Badge": {"appearance": "control"}}
       assert generate(registry, badge, "max") == {"Badge": {"appearance": "control", "gap": 1}}
   ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py tests/test_load.py tests/test_samples.py --no-cov` — падают на проверках, не на импорте:
+- [x] 2. Запустить `pytest tests/test_check_contracts.py tests/test_load.py tests/test_samples.py --no-cov` — падают на проверках, не на импорте:
   - `test_component_without_extends`: `assert ['публичный контракт components/ указывает extends и appearanceContext …'] == ['публичный контракт components/ указывает extends …']`;
   - `test_overrides[...]`: `KeyError: 'appearanceContext'` в `_component_messages` — допустимая причина: старый код читает удаляемое поле;
   - `test_named_type_checked_by_schema`: сообщение `overrides` не совпало — схема не знает поля (`Additional properties …`);
   - `test_overrides_in_component_sample`: `{'Badge': {'appearance': 'plain'}} == {'Badge': {'appearance': 'control'}}`.
-- [ ] 3. Минимальный код.
+- [x] 3. Минимальный код.
   `schemas/contract.schema.json` — свойство `appearanceContext` (строки 67-80) заменить на:
   ```json
       "overrides": {
@@ -489,9 +498,7 @@ PR 2:
                   yield from _default_messages(registry, base, prop)
 
 
-  def _narrowed_variant_messages(
-      registry: Registry, base: Contract, prop: dict[str, Json], where: str
-  ) -> Iterator[str]:
+  def _narrowed_variant_messages(registry: Registry, base: Contract, prop: dict[str, Json], where: str) -> Iterator[str]:
       """`variants` уточнения — у поля типа `enum` или `oneOf` и только из вариантов этого типа."""
       target = registry.resolve(base, prop.get("$ref"))
       if target is None or target.type not in ("enum", "oneOf"):
@@ -528,10 +535,10 @@ PR 2:
       }
     ],
   ```
-- [ ] 4. После правки: `python3 tools/sync.py` — код выхода 0, `git status` не показывает изменённых `samples/min.json` и `samples/max.json` (выбор варианта `appearance` прежний); изменились — разобраться до коммита
-- [ ] 5. Запустить `pytest tests/test_check_contracts.py tests/test_load.py tests/test_samples.py tests/test_contracts.py --no-cov` — `N passed`
-- [ ] 6. Проверки языка: `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог пройден; `python3 tools/validate.py` — код выхода 0
-- [ ] 7. Коммит — тесты, код, схема и контракты вместе: «Формат контракта переходит на overrides»
+- [x] 4. После правки: `python3 tools/sync.py` — код выхода 0, `git status` не показывает изменённых `samples/min.json` и `samples/max.json` (выбор варианта `appearance` прежний); изменились — разобраться до коммита
+- [x] 5. Запустить `pytest tests/test_check_contracts.py tests/test_load.py tests/test_samples.py tests/test_contracts.py --no-cov` — `N passed`
+- [x] 6. Проверки языка: `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог пройден; `python3 tools/validate.py` — код выхода 0
+- [x] 7. Коммит — тесты, код, схема и контракты вместе: «Формат контракта переходит на overrides»
 
 ### Задача 3: документация формата описывает overrides
 - Изменить: `docs/project/contracts/format.md:33,39,364-375,405`
