@@ -102,7 +102,7 @@
   - [x] Приёмка
 - PR 2: `Component.id` получает тип `ComponentId`
   - [x] Задача 7: Контракт `ComponentId` и ссылка из `Component.id`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Генератор Kotlin (#364) выпускает `ComponentId` как `@JvmInline value class` — проверяется в задаче генератора.
@@ -735,11 +735,11 @@
 - [x] 7. Коммит — контракт, README и порождённые файлы вместе: «Component.id получает тип ComponentId»
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `N passed`
-- [ ] Что даёт этот PR — проверено: `git diff` по `contracts/` — только `ComponentId.json`, `Component.json`, README `Component` и строка `id` в 7 `max.json`; `figma-plugin/` и `spec-versions.json` не менялись
-- [ ] Крайние случаи обработаны: именованные образцы с `id` (например, `image/samples/icon.json`) по-прежнему проходят — `validate.py`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `N passed`
+- [x] Что даёт этот PR — проверено: `git diff` по `contracts/` — только `ComponentId.json`, `Component.json`, README `Component` и строка `id` в 7 `max.json`; `figma-plugin/` и `spec-versions.json` не менялись
+- [x] Крайние случаи обработаны: именованные образцы с `id` (например, `image/samples/icon.json`) по-прежнему проходят — `validate.py`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 - нет
