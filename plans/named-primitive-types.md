@@ -97,7 +97,7 @@
   - [x] Задача 2: Реестр раскрывает именованный тип
   - [x] Задача 3: Проверка контрактов видит границы и числа именованного типа
   - [x] Задача 4: Образцы со ссылкой на именованный тип
-  - [ ] Задача 5: Именованный `string` в Figma — как `string`
+  - [x] Задача 5: Именованный `string` в Figma — как `string`
   - [ ] Задача 6: Справочник формата описывает именованные типы
   - [ ] Приёмка
 - PR 2: `Component.id` получает тип `ComponentId`
@@ -546,7 +546,7 @@
 
 Изменение поведения.
 
-- [ ] 1. Падающий тест: в `tests/test_check_figma.py`
+- [x] 1. Падающий тест: в `tests/test_check_figma.py`
   - в список `HELPERS` после `helper("Frame", …),` (строка 39):
     ```python
         helper("Code", type="string"),
@@ -566,8 +566,8 @@
 
 
     ```
-- [ ] 2. Запустить `pytest tests/test_check_figma.py --no-cov` — падает второе утверждение `test_named_string_shown_as_text`: `assert [] == ['contracts/components/image/figma.json: properties.code: as «override» недопустимо, допустимо: нет …']`. На старом `_mapping` ссылка на контракт `string` уходит в последнюю ветку (`check_figma.py:311`) и даёт `("variant", {"mode", "override"})`: `override` допустим, а первое утверждение проходит.
-- [ ] 3. Минимальный код в `tools/validation/check_figma.py`:
+- [x] 2. Запустить `pytest tests/test_check_figma.py --no-cov` — падает второе утверждение `test_named_string_shown_as_text`: `assert [] == ['contracts/components/image/figma.json: properties.code: as «override» недопустимо, допустимо: нет …']`. На старом `_mapping` ссылка на контракт `string` уходит в последнюю ветку (`check_figma.py:311`) и даёт `("variant", {"mode", "override"})`: `override` допустим, а первое утверждение проходит.
+- [x] 3. Минимальный код в `tools/validation/check_figma.py`:
   - импорт: `from registry.contracts import FRAMES, ROOT, THEMES, Contract, Registry, expand`
   - начало `_mapping` (докстринг и строки 299–303 до `if "extends" in target.data:`) заменить на:
     ```python
@@ -580,7 +580,7 @@
             return PRIMITIVES.get(target, (None, set()))
     ```
   Поведение прежних случаев сохраняется: `array`, `color`, `payload` и неразрешённая ссылка дают `(None, set())`, как раньше.
-- [ ] 4. Документация: в `docs/project/figma/mapping.md`, таблица «Отображение свойств» (строки 206–218), после строки `$ref` на `base` (строка 218) вставить:
+- [x] 4. Документация: в `docs/project/figma/mapping.md`, таблица «Отображение свойств» (строки 206–218), после строки `$ref` на `base` (строка 218) вставить:
   ```markdown
   | `$ref` на именованный тип                             | как его примитив            | как у его примитива             |
   ```
@@ -590,9 +590,9 @@
   `ComponentId` (`string`) — text, на именованный `integer` или `float` — не отображается, переопределение — variant
   или override.
   ```
-- [ ] 5. Запустить `pytest tests/test_check_figma.py --no-cov` — `N passed`
-- [ ] 6. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 7. Коммит — тест, код и `mapping.md` вместе: «Именованный string отображается в Figma как text»
+- [x] 5. Запустить `pytest tests/test_check_figma.py --no-cov` — `N passed`
+- [x] 6. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 7. Коммит — тест, код и `mapping.md` вместе: «Именованный string отображается в Figma как text»
 
 ### Задача 6: Справочник формата описывает именованные типы
 - Изменить: `docs/project/contracts/format.md` — «Структура контракта» (:23–46), «Составные типы» (после :97), «Запись значений» (:139–153), «Границы чисел» (:261–273), «Композиция типов» п. 4 (:440–445), «Типы в коде» (после :494)
