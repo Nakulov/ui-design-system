@@ -109,12 +109,12 @@ PR 2:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: компоненты уточняют appearance правилом overrides
-  - [ ] Задача 1: реестр отдаёт свойства базовой модели с уточнением компонента
-  - [ ] Задача 2: формат контракта переходит на overrides
-  - [ ] Задача 3: документация формата описывает overrides
-  - [ ] Задача 4: набор плагина версии 0.17 с полем overrides
-  - [ ] Задача 5: строка Component в документации Figma берёт варианты из overrides
-  - [ ] Приёмка
+  - [x] Задача 1: реестр отдаёт свойства базовой модели с уточнением компонента
+  - [x] Задача 2: формат контракта переходит на overrides
+  - [x] Задача 3: документация формата описывает overrides
+  - [x] Задача 4: набор плагина версии 0.17 с полем overrides
+  - [x] Задача 5: строка Component в документации Figma берёт варианты из overrides
+  - [x] Приёмка
 - PR 2: Figma и README говорят об overrides
   - [ ] Задача 6: документация Figma и README говорят об overrides
   - [ ] Приёмка
@@ -133,7 +133,7 @@ PR 2:
 
 Изменение поведения: компонент с `overrides` в текущем коде не сужает варианты и не даёт полю значение по умолчанию.
 
-- [ ] 1. Падающий тест: в конец `tests/test_contracts.py`
+- [x] 1. Падающий тест: в конец `tests/test_contracts.py`
   ```python
   BASE = {
       "name": "Component",
@@ -188,8 +188,8 @@ PR 2:
   def test_overrides_narrow_base_fields(value: dict, messages: list[str]) -> None:
       assert badge_errors(value) == messages
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov -k overrides` — падают все 5 случаев, на проверке, а не на импорте: старый код не вливает `default` уточнения, и в каждом случае есть лишняя ошибка `badge: нет обязательного поля «gap»`; например, `assert ['badge: нет обязательного поля «gap»'] == []` (первый случай), `assert ['badge: нет обязательного поля «gap»'] == ['badge.appearance: «control» вне variants (plain)']` (второй)
-- [ ] 3. Минимальный код в `tools/registry/contracts.py`.
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov -k overrides` — падают все 5 случаев, на проверке, а не на импорте: старый код не вливает `default` уточнения, и в каждом случае есть лишняя ошибка `badge: нет обязательного поля «gap»`; например, `assert ['badge: нет обязательного поля «gap»'] == []` (первый случай), `assert ['badge: нет обязательного поля «gap»'] == ['badge.appearance: «control» вне variants (plain)']` (второй)
+- [x] 3. Минимальный код в `tools/registry/contracts.py`.
   После `has_default` (строка 184) — функции:
   ```python
   def narrowed(prop: dict[str, Any], override: dict[str, Any] | None) -> dict[str, Any]:
@@ -210,7 +210,9 @@ PR 2:
 
 
   def variant_errors(value: object, variants: list[str], at: str) -> Iterator[str]:
-      """Сверяет вариант значения с `variants` уточнения (docs/project/contracts/format.md, «Компоненты и базовая модель»).
+      """Сверяет вариант значения с `variants` уточнения.
+
+      Компоненты — docs/project/contracts/format.md, «Компоненты и базовая модель».
 
       Args:
           value: Верно записанное значение `enum` или `oneOf`: имя варианта или объект с одним ключом.
@@ -233,7 +235,9 @@ PR 2:
           """
           base = self.base(contract)
           overrides = {item["name"]: item for item in contract.data.get("overrides", [])}
-          inherited = [(base, narrowed(prop, overrides.get(prop["name"]))) for prop in base.data["properties"]] if base else []
+          inherited = (
+              [(base, narrowed(prop, overrides.get(prop["name"]))) for prop in base.data["properties"]] if base else []
+          )
           return [*inherited, *((contract, prop) for prop in contract.data.get("properties", []))]
   ```
   Удалить строки 389-394 (`appearance = value.get("appearance")` … `yield f"{at}.appearance: … вне appearanceContext …"`).
@@ -248,9 +252,9 @@ PR 2:
                       yield from variant_errors(value, prop["variants"], at)
               return
   ```
-- [ ] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
-- [ ] 5. Проверки языка: `ruff format` (после правки), затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0 (контракты ещё на `appearanceContext`: реестр его больше не читает, образцы не меняются)
-- [ ] 6. Коммит — тест и код вместе: «Реестр отдаёт свойства базовой модели с уточнением компонента»
+- [x] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
+- [x] 5. Проверки языка: `ruff format` (после правки), затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0 (контракты ещё на `appearanceContext`: реестр его больше не читает, образцы не меняются)
+- [x] 6. Коммит — тест и код вместе: «Реестр отдаёт свойства базовой модели с уточнением компонента»
 
 ### Задача 2: формат контракта переходит на overrides
 - Изменить: `schemas/contract.schema.json` — `overrides` и `$defs/override`
@@ -261,7 +265,7 @@ PR 2:
 
 Изменение поведения: схема, валидатор, образцы и контракты переходят на новое поле одним коммитом — по отдельности `validate.py` упадёт (образцы `Pressable` и `TextField` выбрали бы другой вариант `appearance`).
 
-- [ ] 1. Падающие тесты.
+- [x] 1. Падающие тесты.
   `tests/test_check_contracts.py` — фикстуры (строки 12 и 42-44):
   ```python
   COMPONENT = (
@@ -303,10 +307,19 @@ PR 2:
       ("overrides", "messages"),
       [
           (appearance("glass"), ["overrides «appearance»: «glass» — не вариант Appearance"]),
-          ([{"name": "size", "default": 1}], [f"overrides: «size» — не поле базовой модели Component {COMPONENTS}"]),
+          (
+              [*appearance("plain"), {"name": "size", "default": 1}],
+              [f"overrides: «size» — не поле базовой модели Component {COMPONENTS}"],
+          ),
           (appearance("plain") * 2, [f"overrides: поле «appearance» уточняется больше одного раза {COMPONENTS}"]),
-          ([{"name": "id", "variants": ["a"]}], [f"overrides «id»: variants только у поля типа enum или oneOf {COMPONENTS}"]),
-          ([{"name": "id", "default": "a"}], [f"overrides «id»: default только у обязательного поля {PROPERTIES}"]),
+          (
+              [*appearance("plain"), {"name": "id", "variants": ["a"]}],
+              [f"overrides «id»: variants только у поля типа enum или oneOf {COMPONENTS}"],
+          ),
+          (
+              [*appearance("plain"), {"name": "id", "default": "a"}],
+              [f"overrides «id»: default только у обязательного поля {PROPERTIES}"],
+          ),
           (
               [{"name": "appearance", "variants": ["plain"], "default": "selectable"}],
               ["«appearance».default: «selectable» вне variants (plain)"],
@@ -331,7 +344,7 @@ PR 2:
   ```
 
   `tests/test_load.py:191-192`:
-  ```python
+  ```text
           (
               {"type": "integer", "extends": "core/component/Component", "overrides": [{"name": "layout", "default": {}}]},
               ["корень: поле «extends» здесь не допускается", "корень: поле «overrides» здесь не допускается"],
@@ -370,12 +383,12 @@ PR 2:
       assert generate(registry, badge, "min") == {"Badge": {"appearance": "control"}}
       assert generate(registry, badge, "max") == {"Badge": {"appearance": "control", "gap": 1}}
   ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py tests/test_load.py tests/test_samples.py --no-cov` — падают на проверках, не на импорте:
+- [x] 2. Запустить `pytest tests/test_check_contracts.py tests/test_load.py tests/test_samples.py --no-cov` — падают на проверках, не на импорте:
   - `test_component_without_extends`: `assert ['публичный контракт components/ указывает extends и appearanceContext …'] == ['публичный контракт components/ указывает extends …']`;
   - `test_overrides[...]`: `KeyError: 'appearanceContext'` в `_component_messages` — допустимая причина: старый код читает удаляемое поле;
   - `test_named_type_checked_by_schema`: сообщение `overrides` не совпало — схема не знает поля (`Additional properties …`);
   - `test_overrides_in_component_sample`: `{'Badge': {'appearance': 'plain'}} == {'Badge': {'appearance': 'control'}}`.
-- [ ] 3. Минимальный код.
+- [x] 3. Минимальный код.
   `schemas/contract.schema.json` — свойство `appearanceContext` (строки 67-80) заменить на:
   ```json
       "overrides": {
@@ -485,9 +498,7 @@ PR 2:
                   yield from _default_messages(registry, base, prop)
 
 
-  def _narrowed_variant_messages(
-      registry: Registry, base: Contract, prop: dict[str, Json], where: str
-  ) -> Iterator[str]:
+  def _narrowed_variant_messages(registry: Registry, base: Contract, prop: dict[str, Json], where: str) -> Iterator[str]:
       """`variants` уточнения — у поля типа `enum` или `oneOf` и только из вариантов этого типа."""
       target = registry.resolve(base, prop.get("$ref"))
       if target is None or target.type not in ("enum", "oneOf"):
@@ -524,10 +535,10 @@ PR 2:
       }
     ],
   ```
-- [ ] 4. После правки: `python3 tools/sync.py` — код выхода 0, `git status` не показывает изменённых `samples/min.json` и `samples/max.json` (выбор варианта `appearance` прежний); изменились — разобраться до коммита
-- [ ] 5. Запустить `pytest tests/test_check_contracts.py tests/test_load.py tests/test_samples.py tests/test_contracts.py --no-cov` — `N passed`
-- [ ] 6. Проверки языка: `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог пройден; `python3 tools/validate.py` — код выхода 0
-- [ ] 7. Коммит — тесты, код, схема и контракты вместе: «Формат контракта переходит на overrides»
+- [x] 4. После правки: `python3 tools/sync.py` — код выхода 0, `git status` не показывает изменённых `samples/min.json` и `samples/max.json` (выбор варианта `appearance` прежний); изменились — разобраться до коммита
+- [x] 5. Запустить `pytest tests/test_check_contracts.py tests/test_load.py tests/test_samples.py tests/test_contracts.py --no-cov` — `N passed`
+- [x] 6. Проверки языка: `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог пройден; `python3 tools/validate.py` — код выхода 0
+- [x] 7. Коммит — тесты, код, схема и контракты вместе: «Формат контракта переходит на overrides»
 
 ### Задача 3: документация формата описывает overrides
 - Изменить: `docs/project/contracts/format.md:33,39,364-375,405`
@@ -535,12 +546,12 @@ PR 2:
 
 Тест: не применим — текст документации; проверка ссылок — `validate.py`.
 
-- [ ] 1. `format.md:33` — строка таблицы полей (столбцы выровнены по ширине соседних строк):
+- [x] 1. `format.md:33` — строка таблицы полей (столбцы выровнены по ширине соседних строк):
   ```
   | `overrides`                  | Уточнения полей базовой модели в компоненте ([Компоненты и базовая модель](#компоненты-и-базовая-модель)).                  |
   ```
   `format.md:39` — заголовок последнего столбца: `` `extends`, `overrides` `` (дополнить пробелами до ширины столбца).
-- [ ] 2. `format.md:364-375` — правила 3–6 раздела «Компоненты и базовая модель» заменить на (правило 7 со строки 376 — без изменений):
+- [x] 2. `format.md:364-375` — правила 3–6 раздела «Компоненты и базовая модель» заменить на (правило 7 со строки 376 — без изменений):
   ```
   3. Каждый публичный контракт слоя `components/` указывает `extends`. Поле `overrides` указывается только вместе с
      `extends`. Контракты других слоёв эти поля не указывают.
@@ -566,19 +577,19 @@ PR 2:
   6. Компонент, свойство `appearance` которого принимает вариант `selectable`, содержит обязательное свойство
      `selected` типа `boolean`: оно выбирает оформление `selected` или `unselected`.
   ```
-- [ ] 3. `format.md:405` — в примере `Container` строку `"appearanceContext": ["plain"],` заменить на:
+- [x] 3. `format.md:405` — в примере `Container` строку `"appearanceContext": ["plain"],` заменить на:
   ```
     "overrides": [
       { "name": "appearance", "variants": ["plain"] }
     ],
   ```
-- [ ] 4. `files.md:101` — строку заменить на:
+- [x] 4. `files.md:101` — строку заменить на:
   ```
        у свойства с `variants` из `overrides` компонента выбор идёт только среди них
        ([Компоненты и базовая модель](format.md#компоненты-и-базовая-модель));
   ```
-- [ ] 5. Запустить `python3 tools/validate.py` — код выхода 0; `grep -n appearanceContext docs/project/contracts/format.md docs/project/contracts/files.md` — пусто
-- [ ] 6. Коммит: «Документация формата описывает overrides»
+- [x] 5. Запустить `python3 tools/validate.py` — код выхода 0; `grep -n appearanceContext docs/project/contracts/format.md docs/project/contracts/files.md` — пусто
+- [x] 6. Коммит: «Документация формата описывает overrides»
 
 ### Задача 4: набор плагина версии 0.17 с полем overrides
 - Изменить: `spec-versions.json` — `"bundleFormat": "0.17"`
@@ -586,8 +597,8 @@ PR 2:
 
 Тест: не применим — версия и тип; проверка — `typecheck` и `build`.
 
-- [ ] 1. `spec-versions.json`: `"bundleFormat": "0.16"` → `"bundleFormat": "0.17"`
-- [ ] 2. `bundle.ts` — тип `Contract`:
+- [x] 1. `spec-versions.json`: `"bundleFormat": "0.16"` → `"bundleFormat": "0.17"`
+- [x] 2. `bundle.ts` — тип `Contract`:
   ```ts
   /** Уточнение поля базовой модели в компоненте (docs/project/contracts/format.md, «Компоненты и базовая модель»). */
   export type Override = { name: string; variants?: string[]; default?: unknown };
@@ -602,8 +613,8 @@ PR 2:
     [field: string]: unknown;
   };
   ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/validate.py` — код выхода 0
-- [ ] 4. Коммит: «Набор плагина версии 0.17 с полем overrides»
+- [x] 3. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/validate.py` — код выхода 0
+- [x] 4. Коммит: «Набор плагина версии 0.17 с полем overrides»
 
 ### Задача 5: строка Component в документации Figma берёт варианты из overrides
 - Изменить: `figma-plugin/src/documentation.ts:184-195`
@@ -612,7 +623,7 @@ PR 2:
 
 Тест: не применим — у плагина нет тестов (`figma-plugin/package.json`: только `build`, `typecheck`); проверка — `typecheck`, `build` и ручная проверка в Figma («После завершения»).
 
-- [ ] 1. `documentation.ts:184-195` — метод `base` целиком:
+- [x] 1. `documentation.ts:184-195` — метод `base` целиком:
   ```ts
     /** Строка `Component` у компонента: поля базовой модели, у уточнённых `variants` — варианты (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
     private base(contract: Contract): Model[] {
@@ -629,18 +640,18 @@ PR 2:
       })];
     }
   ```
-- [ ] 2. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/bundle.py` — код выхода 0
-- [ ] 3. Коммит: «Строка Component в документации Figma берёт варианты из overrides»
+- [x] 2. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/bundle.py` — код выхода 0
+- [x] 3. Коммит: «Строка Component в документации Figma берёт варианты из overrides»
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден (порог не поднимаем: `.coveragerc` — в PR 2, лимит PR 1 — 20 файлов)
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `grep -rn appearanceContext schemas tools tests contracts/components/*/*.json docs/project/contracts figma-plugin/src` пусто; 7 компонентов с `overrides`
-- [ ] Крайние случаи обработаны: повтор уточнения, неизвестное поле, `variants` у не-`enum`/`oneOf`, `default` у необязательного поля и вне `variants`, вариант-объект `oneOf` вне `variants`, компонент без уточнения `appearance` и `selectable` — тесты `test_overrides`, `test_selectable_needs_selected`, `test_overrides_narrow_base_fields`
-- [ ] Документация: `format.md`, `files.md` — задача 3
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден (порог не поднимаем: `.coveragerc` — в PR 2, лимит PR 1 — 20 файлов)
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `grep -rn appearanceContext schemas tools tests contracts/components/*/*.json docs/project/contracts figma-plugin/src` пусто; 7 компонентов с `overrides`
+- [x] Крайние случаи обработаны: повтор уточнения, неизвестное поле, `variants` у не-`enum`/`oneOf`, `default` у необязательного поля и вне `variants`, вариант-объект `oneOf` вне `variants`, компонент без уточнения `appearance` и `selectable` — тесты `test_overrides`, `test_selectable_needs_selected`, `test_overrides_narrow_base_fields`
+- [x] Документация: `format.md`, `files.md` — задача 3
 
 ## PR 2: Figma и README говорят об overrides
 **Объём:** `docs/project/figma/mapping.md`, `manifest.md`, `documentation.md`, `contracts/core/appearance/README.md`, `contracts/components/scrollList/README.md` — текст; `.coveragerc` — если замер выше; ≈ 5–6 файлов
@@ -693,6 +704,7 @@ PR 2:
 ### Приёмка
 - [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
 - [ ] Порог покрытия: если замер `pytest` (строка `TOTAL`) выше `fail_under` в `.coveragerc` с округлением вниз — поднять `fail_under` до замера и закоммитить («Порог покрытия поднят»), PY-TEST-2
+- [ ] Запустить `ruff format --check` — `N files already formatted`
 - [ ] Запустить `python3 tools/validate.py` — код выхода 0
 - [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
 - [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0

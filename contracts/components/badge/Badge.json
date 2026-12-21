@@ -2,8 +2,13 @@
   "name": "Badge",
   "type": "object",
   "extends": "core/component/Component",
-  "appearanceContext": [
-    "plain"
+  "overrides": [
+    {
+      "name": "appearance",
+      "variants": [
+        "plain"
+      ]
+    }
   ],
   "description": "Метка внимания: форма с текстом, символом или картинкой либо без содержимого. Ширина не меньше высоты: один знак — круг, длинный текст — таблетка",
   "releaseVersions": {

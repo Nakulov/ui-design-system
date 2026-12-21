@@ -252,18 +252,59 @@ def _component_messages(registry: Registry, contract: Contract) -> Iterator[str]
     is_component = contract.kind == "public" and contract.layer == "components"
     if "extends" not in contract.data:
         if is_component:
-            yield f"публичный контракт components/ указывает extends и appearanceContext {where}"
+            yield f"публичный контракт components/ указывает extends {where}"
         return
     if not is_component:
         yield f"extends допустим только у публичных контрактов components/ {where}"
-    if registry.base(contract) is None:
+    base = registry.base(contract)
+    if base is None:
         yield f"extends ссылается только на контракт типа base {where}"
-    appearance = registry.by_id.get(APPEARANCE)
-    allowed = {variant.name for variant in registry.variants(appearance)} if appearance else set()
-    for name in contract.data["appearanceContext"]:
-        if name not in allowed:
-            yield f"appearanceContext: «{name}» — не вариант Appearance"
-    if "selectable" in contract.data["appearanceContext"]:
+        return
+    yield from _override_messages(registry, contract, base)
+    if "selectable" in _appearance_variants(registry, contract):
         selected = next((prop for prop in _properties(contract) if prop["name"] == "selected"), None)
         if not selected or selected.get("type") != "boolean" or not selected["required"]:
-            yield "при контексте selectable нужно обязательное свойство selected типа boolean"
+            yield "при варианте selectable нужно обязательное свойство selected типа boolean"
+
+
+def _override_messages(registry: Registry, contract: Contract, base: Contract) -> Iterator[str]:
+    """Уточнения `overrides` называют поля базовой модели, их `variants` и `default` допустимы для типа поля."""
+    where = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
+    overrides = contract.data.get("overrides", [])
+    for name in duplicates(item["name"] for item in overrides):
+        yield f"overrides: поле «{name}» уточняется больше одного раза {where}"
+    inherited = {prop["name"]: prop for owner, prop in registry.declared_properties(contract) if owner is base}
+    for item in overrides:
+        prop = inherited.get(item["name"])
+        if prop is None:
+            yield f"overrides: «{item['name']}» — не поле базовой модели {base.name} {where}"
+            continue
+        if "variants" in item:
+            yield from _narrowed_variant_messages(registry, base, prop, where)
+        if "default" in item:
+            if not prop["required"]:
+                yield (
+                    f"overrides «{prop['name']}»: default только у обязательного поля "
+                    "(docs/project/contracts/format.md, «Свойства»)"
+                )
+            else:
+                yield from _default_messages(registry, base, prop)
+
+
+def _narrowed_variant_messages(registry: Registry, base: Contract, prop: dict[str, Json], where: str) -> Iterator[str]:
+    """`variants` уточнения — у поля типа `enum` или `oneOf` и только из вариантов этого типа."""
+    target = registry.resolve(base, prop.get("$ref"))
+    if target is None or target.type not in ("enum", "oneOf"):
+        yield f"overrides «{prop['name']}»: variants только у поля типа enum или oneOf {where}"
+        return
+    known = {variant.name for variant in registry.variants(target)}
+    for name in prop["variants"]:
+        if name not in known:
+            yield f"overrides «{prop['name']}»: «{name}» — не вариант {target.name}"
+
+
+def _appearance_variants(registry: Registry, contract: Contract) -> list[str]:
+    """Варианты оформления компонента: `variants` уточнения `appearance`, без уточнения — все варианты Appearance."""
+    field = next((prop for _, prop in registry.declared_properties(contract) if prop["name"] == "appearance"), {})
+    appearance = registry.by_id.get(APPEARANCE)
+    return field.get("variants") or ([variant.name for variant in registry.variants(appearance)] if appearance else [])

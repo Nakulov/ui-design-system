@@ -2,8 +2,13 @@
   "name": "ScrollList",
   "type": "object",
   "extends": "core/component/Component",
-  "appearanceContext": [
-    "plain"
+  "overrides": [
+    {
+      "name": "appearance",
+      "variants": [
+        "plain"
+      ]
+    }
   ],
   "description": "Прокручиваемый список: окно с содержимым, которое прокручивается вдоль одной оси. Одна модель и для содержимого, заданного в макете, и для списка из данных: данные в дерево разворачивает приложение или сервер, ленивость выбирает платформа. В Figma соответствует двум фреймам: окну и содержимому",
   "releaseVersions": {

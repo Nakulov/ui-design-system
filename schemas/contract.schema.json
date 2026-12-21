@@ -64,18 +64,12 @@
       "description": "Ссылка на базовую модель — контракт типа base (docs/project/contracts/format.md, «Компоненты и базовая модель»); тип контракта по ссылке проверяет валидатор.",
       "$ref": "#/$defs/ref"
     },
-    "appearanceContext": {
-      "description": "Контекст оформления компонента (docs/project/contracts/format.md, «Компоненты и базовая модель»).",
+    "overrides": {
+      "description": "Уточнения полей базовой модели в компоненте: тип поля сужается, а не заменяется (docs/project/contracts/format.md, «Компоненты и базовая модель»); имена полей и значения проверяет tools/validate.py.",
       "type": "array",
       "minItems": 1,
-      "uniqueItems": true,
       "items": {
-        "enum": [
-          "plain",
-          "control",
-          "selectable",
-          "focusable"
-        ]
+        "$ref": "#/$defs/override"
       }
     },
     "sample": {
@@ -87,10 +81,7 @@
   },
   "additionalProperties": false,
   "dependentRequired": {
-    "extends": [
-      "appearanceContext"
-    ],
-    "appearanceContext": [
+    "overrides": [
       "extends"
     ]
   },
@@ -139,7 +130,7 @@
           {
             "not": {
               "required": [
-                "appearanceContext"
+                "overrides"
               ]
             }
           }
@@ -221,7 +212,7 @@
           {
             "not": {
               "required": [
-                "appearanceContext"
+                "overrides"
               ]
             }
           }
@@ -265,7 +256,7 @@
           {
             "not": {
               "required": [
-                "appearanceContext"
+                "overrides"
               ]
             }
           }
@@ -309,7 +300,7 @@
           {
             "not": {
               "required": [
-                "appearanceContext"
+                "overrides"
               ]
             }
           }
@@ -497,6 +488,46 @@
           }
         ]
       }
+    },
+    "override": {
+      "description": "Уточнение поля базовой модели в компоненте (docs/project/contracts/format.md, «Компоненты и базовая модель»).",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/lowerCamelCaseName"
+        },
+        "variants": {
+          "description": "Варианты enum или oneOf, которые поле принимает в этом компоненте; что это варианты типа поля, проверяет tools/validate.py.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lowerCamelCaseName"
+          }
+        },
+        "default": {
+          "description": "Значение поля по умолчанию в этом компоненте: значение по docs/project/contracts/format.md, «Запись значений»; допустимость проверяет tools/validate.py.",
+          "not": {
+            "type": "null"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "variants"
+          ]
+        },
+        {
+          "required": [
+            "default"
+          ]
+        }
+      ]
     },
     "arrayItems": {
       "description": "Тип элементов массива: примитивный тип или ссылка, без вложенных массивов (docs/project/contracts/format.md, «Массивы»).",
