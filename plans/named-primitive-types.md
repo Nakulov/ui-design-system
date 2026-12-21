@@ -134,8 +134,6 @@
       write(root, SIZE, dumps({"name": "Size", "description": "Размер", **data}))
 
       assert report(root) == [f"{SIZE}: {message}" for message in messages]
-
-
   ```
 - [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падают случаи `data0`, `data1`, `data3`–`data6` (`data2` с `boolean` проходит и на старой схеме): например, `assert ["contracts/foundation/size/Size.json: type: 'string' is not one of ['object', 'base', 'enum', 'oneOf']"] == []` — старая схема не знает `type: string` и полей границ у контракта
 - [x] 3. Минимальный код: в `schemas/contract.schema.json`
@@ -324,8 +322,6 @@
         low = prop("low", **{"$ref": "Percent"})
 
         assert errors({"low": 50, "high": high}, low, prop("high", notLessThan="low", **{"$ref": ref})) == messages
-
-
     ```
 - [x] 2. Минимальный код в `tools/registry/contracts.py`:
   - после `NUMBERS = ("integer", "float")` (строка 62):
@@ -453,15 +449,13 @@
         low, high = prop("low", **{"$ref": "Percent"}), prop("a", notLessThan="low", **{"$ref": "Percent"})
 
         assert report(size(low, high), PERCENT) == []
-
-
     ```
 - [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `test_bounds_of_named_type` — `assert [] == ['«Size»: min 5 больше max 1 (docs/project/contracts/format.md, «Границы чисел»)']`; `test_not_less_than_named_number` — `assert ['«a»: notLessThan — соседнее числовое свойство этого объекта …', '«a»: notLessThan только у числа или oneOf с одним числовым вариантом …'] == []`
 - [x] 3. Минимальный код в `tools/validation/check_contracts.py`:
   - в импорт `from registry.contracts import (…)` после `Registry,` добавить строку `expand,`
   - в `check_contracts` первой строкой кортежа `for message in (` (строка 91):
     ```python
-                *_bound_messages(contract.data),
+    (*_bound_messages(contract.data),)
     ```
   - докстринг `_bound_messages`: `"""Границы свойства, элемента `oneOf` или именованного типа записаны по его типу, нижняя — не больше верхней."""`
   - `_not_less_than_messages` (строки 211–218) целиком и новая функция после неё:
@@ -549,7 +543,7 @@
 - [x] 1. Падающий тест: в `tests/test_check_figma.py`
   - в список `HELPERS` после `helper("Frame", …),` (строка 39):
     ```python
-        helper("Code", type="string"),
+    (helper("Code", type="string"),)
     ```
   - перед `def test_component_without_file()`:
     ```python
@@ -563,21 +557,20 @@
                 "(docs/project/figma/mapping.md, «Отображение свойств»)"
             )
         ]
-
-
     ```
 - [x] 2. Запустить `pytest tests/test_check_figma.py --no-cov` — падает второе утверждение `test_named_string_shown_as_text`: `assert [] == ['contracts/components/image/figma.json: properties.code: as «override» недопустимо, допустимо: нет …']`. На старом `_mapping` ссылка на контракт `string` уходит в последнюю ветку (`check_figma.py:311`) и даёт `("variant", {"mode", "override"})`: `override` допустим, а первое утверждение проходит.
 - [x] 3. Минимальный код в `tools/validation/check_figma.py`:
   - импорт: `from registry.contracts import FRAMES, ROOT, THEMES, Contract, Registry, expand`
   - начало `_mapping` (докстринг и строки 299–303 до `if "extends" in target.data:`) заменить на:
     ```python
-        """Возвращает вид свойства Figma по умолчанию и допустимые переопределения (mapping.md, «Отображение свойств»).
+    """Возвращает вид свойства Figma по умолчанию и допустимые переопределения (mapping.md, «Отображение свойств»).
 
-        Именованный тип отображается как его примитив (docs/project/contracts/format.md, «Именованные типы»).
-        """
-        target, _, _ = expand(registry.resolve(owner, prop.get("$ref")) or prop.get("type"), prop)
-        if not isinstance(target, Contract):
-            return PRIMITIVES.get(target, (None, set()))
+    Именованный тип отображается как его примитив (docs/project/contracts/format.md, «Именованные типы»).
+    """
+
+    target, _, _ = expand(registry.resolve(owner, prop.get("$ref")) or prop.get("type"), prop)
+    if not isinstance(target, Contract):
+        return PRIMITIVES.get(target, (None, set()))
     ```
   Поведение прежних случаев сохраняется: `array`, `color`, `payload` и неразрешённая ссылка дают `(None, set())`, как раньше.
 - [x] 4. Документация: в `docs/project/figma/mapping.md`, таблица «Отображение свойств» (строки 206–218), после строки `$ref` на `base` (строка 218) вставить:
