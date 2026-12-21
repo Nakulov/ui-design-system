@@ -196,3 +196,24 @@ def test_theme_has_modes_of_default() -> None:
     assert [str(problem) for problem in check_themes(Repo(values=found))] == [
         f"{DARK_SIZE}: нет режимов темы default: dark ({VALUES_DOC}, «Темы»)"
     ]
+
+
+SPACING = Path("themes/default/Spacing.values.json")
+SCALE_REGISTRY = Registry(
+    [
+        Contract(
+            ROOT / "contracts/foundation/spacing/Spacing.json",
+            {"name": "Spacing", "type": "enum", "valueType": "integer", "values": [{"name": "m", "value": 12}]},
+        )
+    ]
+)
+
+
+def test_scale_values_not_in_theme() -> None:
+    found = {SPACING: values("foundation/spacing/Spacing", {"default": {"m": 12}})}
+    repo = Repo(files=frozenset(found), registry=SCALE_REGISTRY, values=found)
+
+    assert [str(problem) for problem in check_values(repo)] == [
+        f"{SPACING}: величины Spacing записаны в контракте (valueType): файл значений не нужен ({VALUES_DOC}, «Темы»)"
+    ]
+    assert list(check_themes(Repo(registry=SCALE_REGISTRY))) == []

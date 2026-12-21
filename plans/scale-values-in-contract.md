@@ -135,7 +135,7 @@ PR 3 — цвет тени: роль или пара цветов:
   - [x] Задача 1: схема контракта принимает `valueType` и `value`
   - [x] Задача 2: реестр находит шкалу с величинами
   - [x] Задача 3: величины шкалы проверяются по `valueType`
-  - [ ] Задача 4: файл значений шкалы из контракта — ошибка, тема его не требует
+  - [x] Задача 4: файл значений шкалы из контракта — ошибка, тема его не требует
   - [ ] Задача 5: `figma.json` и превью у шкалы с величинами в контракте
   - [ ] Задача 6: набор собирает величины шкалы из контракта
   - [ ] Задача 7: документация формата величин
@@ -474,7 +474,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - Изменить: `tools/validation/check_values.py:41`, `:61-66` — `check_values`, `check_themes`
 - Изменить: `tests/test_check_values.py` — тест
 
-- [ ] 1. Падающий тест: в `tests/test_check_values.py` в конец файла добавить
+- [x] 1. Падающий тест: в `tests/test_check_values.py` в конец файла добавить
   ```python
   SPACING = Path("themes/default/Spacing.values.json")
   SCALE_REGISTRY = Registry(
@@ -496,8 +496,8 @@ PR 3 — цвет тени: роль или пара цветов:
       ]
       assert list(check_themes(Repo(registry=SCALE_REGISTRY))) == []
   ```
-- [ ] 2. Запустить `pytest tests/test_check_values.py --no-cov -k scale` — падает: `assert [] == ['themes/default/Spacing.values.json: величины Spacing записаны в контракте …']`
-- [ ] 3. Минимальный код: в `tools/validation/check_values.py`
+- [x] 2. Запустить `pytest tests/test_check_values.py --no-cov -k scale` — падает: `assert [] == ['themes/default/Spacing.values.json: величины Spacing записаны в контракте …']`
+- [x] 3. Минимальный код: в `tools/validation/check_values.py`
   - в `check_values` после `if target is None: continue` вставить
     ```python
             if repo.registry.scale(target) is not None:
@@ -520,9 +520,9 @@ PR 3 — цвет тени: роль или пара цветов:
             if is_foundation and not in_contract and DEFAULT_THEME / f"{contract.name}.values.json" not in repo.values:
     ```
     и первую строку докстринга `check_themes` — на `"""Проверяет темы: в default есть величины foundation без величин в контракте, в остальных — все режимы default.`
-- [ ] 4. Запустить `pytest tests/test_check_values.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тест и код вместе: «Файл значений шкалы с величинами в контракте — ошибка»
+- [x] 4. Запустить `pytest tests/test_check_values.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тест и код вместе: «Файл значений шкалы с величинами в контракте — ошибка»
 
 ### Задача 5: `figma.json` и превью у шкалы с величинами в контракте
 - Изменить: `tools/validation/check_figma.py:86-108` — тип величин через `_value_type`
