@@ -199,6 +199,7 @@ BADGE = {
         ({"appearance": "plain", "shape": {"round": 1}}, []),
         ({"appearance": "control"}, ["badge.appearance: «control» вне variants (plain)"]),
         ({"appearance": "plain", "shape": {"square": 1}}, ["badge.shape: «square» вне variants (round)"]),
+        ({"appearance": "plain", "gap": "x"}, ["badge.gap: 'x' — не integer"]),
         ({"appearance": "glass"}, ["badge.appearance: «glass» — не вариант без данных Look"]),
         ({}, ["badge: нет обязательного поля «appearance»"]),
     ],

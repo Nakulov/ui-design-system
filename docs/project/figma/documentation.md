@@ -108,8 +108,8 @@ Generated Documentation, выровненный по её левому краю.
 1. **Overview** — `heading` с `name`, `description` с `description` контракта и `grid` с одним элементом `example`:
    превью — образец основного примера, подпись — `caption`.
 2. **Properties** — таблица строк `propertyRow` собственных свойств компонента, как у core ([Страницы core](#страницы-core)), и последней
-   строкой `Component`: тип — `Component`, описание — «Базовая модель: » и поля `Component` через запятую, у
-   `appearance` — контексты `appearanceContext` в скобках; платформы — по `releaseVersions` контракта `Component`.
+   строкой `Component`: тип — `Component`, описание — «Базовая модель: » и поля `Component` через запятую, у поля с
+   `variants` в `overrides` — варианты в скобках; платформы — по `releaseVersions` контракта `Component`.
 3. **Variants** — `grid` из элементов `example`: превью — образец из `samples/`, подпись — `caption`.
 4. **Usage** — как у foundation ([Страницы foundation](#страницы-foundation)).
 5. **Platform Support** — как у core ([Страницы core](#страницы-core)).

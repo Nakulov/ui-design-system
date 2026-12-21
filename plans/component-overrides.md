@@ -116,8 +116,8 @@ PR 2:
   - [x] Задача 5: строка Component в документации Figma берёт варианты из overrides
   - [x] Приёмка
 - PR 2: Figma и README говорят об overrides
-  - [ ] Задача 6: документация Figma и README говорят об overrides
-  - [ ] Приёмка
+  - [x] Задача 6: документация Figma и README говорят об overrides
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка в Figma — сценарий в разделе «После завершения» в конце плана.
@@ -665,7 +665,7 @@ PR 2:
 
 Тест: не применим — текст; проверка — `validate.py` (ссылки, разделы README) и `sync.py`.
 
-- [ ] 1. `mapping.md:166-170`:
+- [x] 1. `mapping.md:166-170`:
   ```
   Варианты `appearance` компонента — `variants` его уточнения в `overrides`, без уточнения — все варианты `Appearance`
   ([Компоненты и базовая модель](../contracts/format.md#компоненты-и-базовая-модель)) — добавляют variant-свойства
@@ -678,41 +678,41 @@ PR 2:
   5. Если вариантов несколько, их свойства и значения объединяются в порядке таблицы. Например, `variants`
      `["plain", "control"]` даёт `state` со значениями `default`, `pressed`, `disabled`.
   ```
-- [ ] 2. `manifest.md:115-117`:
+- [x] 2. `manifest.md:115-117`:
   ```
   8. **Properties** у компонента: строки его собственных свойств, как у core, и последней строкой `Component` — базовая
      модель списком полей `Component`, у поля с `variants` в `overrides` компонента — с этими вариантами:
      «Базовая модель: id, layout, padding, appearance (plain, control), indicators, events». Поля базовой модели
   ```
-- [ ] 3. `documentation.md:111-112`:
+- [x] 3. `documentation.md:111-112`:
   ```
      строкой `Component`: тип — `Component`, описание — «Базовая модель: » и поля `Component` через запятую, у поля с
      `variants` в `overrides` — варианты в скобках; платформы — по `releaseVersions` контракта `Component`.
   ```
-- [ ] 4. `contracts/core/appearance/README.md:96`:
+- [x] 4. `contracts/core/appearance/README.md:96`:
   ```
   - Варианты компонента объявляет его контракт полем `overrides` — `variants` у `appearance` ([Компоненты и базовая модель](../../../docs/project/contracts/format.md#компоненты-и-базовая-модель)); в Figma они
   ```
   (следующая строка 97 — без изменений).
-- [ ] 5. `contracts/components/scrollList/README.md:43`:
+- [x] 5. `contracts/components/scrollList/README.md:43`:
   ```
   ScrollList : Component                         overrides: appearance plain
   ```
-- [ ] 6. Запустить `python3 tools/sync.py` — код выхода 0, README не меняются; `python3 tools/validate.py` — код выхода 0; `grep -rn appearanceContext --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=plans --exclude-dir=build --exclude-dir=dist .` — пусто
-- [ ] 7. Коммит: «Документация Figma и README говорят об overrides»
+- [x] 6. Запустить `python3 tools/sync.py` — код выхода 0, README не меняются; `python3 tools/validate.py` — код выхода 0; `grep -rn appearanceContext --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=plans --exclude-dir=build --exclude-dir=dist .` — пусто
+- [x] 7. Коммит: «Документация Figma и README говорят об overrides»
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Порог покрытия: если замер `pytest` (строка `TOTAL`) выше `fail_under` в `.coveragerc` с округлением вниз — поднять `fail_under` до замера и закоммитить («Порог покрытия поднят»), PY-TEST-2
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `! grep -rqn appearanceContext --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=plans --exclude-dir=build --exclude-dir=dist .` — код выхода 0 (упоминаний нет)
-- [ ] Что даёт этот PR — проверено: строка `Component` и документы Figma говорят о `variants` из `overrides`
-- [ ] Крайние случаи обработаны: поле без уточнения выводится без скобок; компонент без `overrides` — строка без вариантов
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `mapping.md`, `manifest.md`, `documentation.md`, README `appearance` и `scrollList` — задача 6
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Порог покрытия: если замер `pytest` (строка `TOTAL`) выше `fail_under` в `.coveragerc` с округлением вниз — поднять `fail_under` до замера и закоммитить («Порог покрытия поднят»), PY-TEST-2
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `! grep -rqn appearanceContext --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=plans --exclude-dir=build --exclude-dir=dist .` — код выхода 0 (упоминаний нет)
+- [x] Что даёт этот PR — проверено: строка `Component` и документы Figma говорят о `variants` из `overrides`
+- [x] Крайние случаи обработаны: поле без уточнения выводится без скобок; компонент без `overrides` — строка без вариантов
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `mapping.md`, `manifest.md`, `documentation.md`, README `appearance` и `scrollList` — задача 6
 
 ## Открыто
 - нет

@@ -10,7 +10,7 @@ import pytest
 PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT / "tools"))
 
-from registry.contracts import ROOT, Contract, Registry  # noqa: E402
+from registry.contracts import ROOT, Contract, Registry  # noqa: E402 импорт возможен только после добавления tools/ в sys.path
 
 BASE = {
     "name": "Component",

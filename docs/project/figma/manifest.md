@@ -113,7 +113,7 @@ Documentation Manifest — декларативный, версионируем�
 7. **Properties** у core: у объекта — строки полей, у `oneOf` — строки вариантов; имя, тип, описание и платформы,
    выпущенные по итоговому статусу `releaseVersions` ([Страницы core](documentation.md#страницы-core)).
 8. **Properties** у компонента: строки его собственных свойств, как у core, и последней строкой `Component` — базовая
-   модель списком полей `Component`, у `appearance` — с контекстами из `appearanceContext` компонента:
+   модель списком полей `Component`, у поля с `variants` в `overrides` компонента — с этими вариантами:
    «Базовая модель: id, layout, padding, appearance (plain, control), indicators, events». Поля базовой модели
    отдельными строками не выводятся: они одинаковы у всех компонентов и описаны на странице `Component`.
 9. **Platform Support** — выпуски сущности по платформам из итоговых статусов `releaseVersions` контрактов каталога:
