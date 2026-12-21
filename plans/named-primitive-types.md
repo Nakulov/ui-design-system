@@ -95,7 +95,7 @@
 - PR 1: формат знает именованный тип над примитивом
   - [x] Задача 1: Мета-схема принимает именованный тип
   - [x] Задача 2: Реестр раскрывает именованный тип
-  - [ ] Задача 3: Проверка контрактов видит границы и числа именованного типа
+  - [x] Задача 3: Проверка контрактов видит границы и числа именованного типа
   - [ ] Задача 4: Образцы со ссылкой на именованный тип
   - [ ] Задача 5: Именованный `string` в Figma — как `string`
   - [ ] Задача 6: Справочник формата описывает именованные типы
@@ -405,7 +405,7 @@
 
 Изменение поведения. Тесты `test_default_and_sample_out_of_named_bounds` и `test_named_type_not_same_as_primitive` проходят уже после задачи 2 — фиксируют поведение через `check_contracts`; падают `test_bounds_of_named_type` и `test_not_less_than_named_number`.
 
-- [ ] 1. Падающий тест: в `tests/test_check_contracts.py`
+- [x] 1. Падающий тест: в `tests/test_check_contracts.py`
   - после `BOUNDS = …` (строка 19):
     ```python
     PERCENT = ("contracts/foundation/size/definitions/Percent.json", {"type": "integer", "min": 0, "max": 100})
@@ -456,8 +456,8 @@
 
 
     ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `test_bounds_of_named_type` — `assert [] == ['«Size»: min 5 больше max 1 (docs/project/contracts/format.md, «Границы чисел»)']`; `test_not_less_than_named_number` — `assert ['«a»: notLessThan — соседнее числовое свойство этого объекта …', '«a»: notLessThan только у числа или oneOf с одним числовым вариантом …'] == []`
-- [ ] 3. Минимальный код в `tools/validation/check_contracts.py`:
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `test_bounds_of_named_type` — `assert [] == ['«Size»: min 5 больше max 1 (docs/project/contracts/format.md, «Границы чисел»)']`; `test_not_less_than_named_number` — `assert ['«a»: notLessThan — соседнее числовое свойство этого объекта …', '«a»: notLessThan только у числа или oneOf с одним числовым вариантом …'] == []`
+- [x] 3. Минимальный код в `tools/validation/check_contracts.py`:
   - в импорт `from registry.contracts import (…)` после `Registry,` добавить строку `expand,`
   - в `check_contracts` первой строкой кортежа `for message in (` (строка 91):
     ```python
@@ -481,9 +481,9 @@
         """Тип свойства; именованный тип раскрыт в примитив (docs/project/contracts/format.md, «Именованные типы»)."""
         return expand(registry.resolve(contract, item.get("$ref")) or item.get("type"), item)[0]
     ```
-- [ ] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе: «Проверка контрактов видит границы и числа именованного типа»
+- [x] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе: «Проверка контрактов видит границы и числа именованного типа»
 
 ### Задача 4: Образцы со ссылкой на именованный тип
 - Изменить: `tools/generation/samples.py:13` — импорт `NAMED`; `:56` — заглушка именованного типа
