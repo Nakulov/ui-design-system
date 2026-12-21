@@ -11,6 +11,7 @@ from registry.contracts import (
     ROOT,
     Contract,
     Registry,
+    expand,
     id_path,
     is_element,
     is_preset,
@@ -88,6 +89,7 @@ def check_contracts(repo: Repo) -> Iterator[Problem]:
         if contract.kind == "helper" and contract.id not in referenced:
             yield Problem(contract_path(contract), "вспомогательное определение, на которое никто не ссылается")
         for message in (
+            *_bound_messages(contract.data),
             *_property_messages(repo.registry, contract),
             *_variant_messages(repo.registry, contract),
             *_hint_messages(repo.registry, contract),
@@ -194,7 +196,7 @@ def _default_messages(registry: Registry, contract: Contract, prop: dict[str, Js
 
 
 def _bound_messages(item: dict[str, Json]) -> Iterator[str]:
-    """Границы свойства или элемента `oneOf` записаны по его типу, нижняя — не больше верхней."""
+    """Границы свойства, элемента `oneOf` или именованного типа записаны по его типу, нижняя — не больше верхней."""
     bounds = {key: item[key] for key in ("min", "exclusiveMin", "max") if key in item}
     if item.get("type") == "integer":
         for bound in bounds.values():
@@ -210,11 +212,12 @@ def _bound_messages(item: dict[str, Json]) -> Iterator[str]:
 
 def _not_less_than_messages(registry: Registry, contract: Contract, prop: dict[str, Json]) -> Iterator[str]:
     other = next((item for item in _properties(contract) if item["name"] == prop["notLessThan"]), None)
-    if other is None or other is prop or other.get("type") not in NUMBERS:
+    if other is None or other is prop or registry.primitive(contract, other) not in NUMBERS:
         yield f"«{prop['name']}»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
     target = registry.resolve(contract, prop.get("$ref"))
-    numbers = [variant for variant in registry.variants(target) if variant.target in NUMBERS] if target else []
-    if prop.get("type") not in NUMBERS and len(numbers) != 1:
+    variants = registry.variants(target) if target else []
+    numbers = [variant for variant in variants if expand(variant.target, {})[0] in NUMBERS]
+    if registry.primitive(contract, prop) not in NUMBERS and len(numbers) != 1:
         yield f"«{prop['name']}»: notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
 
 

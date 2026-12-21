@@ -1,6 +1,6 @@
 {
   "TextField": {
-    "id": "id",
+    "id": "checkout.payButton",
     "layout": {
       "width": {
         "sizing": "hug",

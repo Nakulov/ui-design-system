@@ -15,6 +15,7 @@
 | `Component.json`                            | Публичный контракт: поля базовой модели.                         |
 | `definitions/ComponentIndicator.json`       | Индикатор: угол, содержимое, зазор выреза.                       |
 | `definitions/ComponentIndicatorAnchor.json` | Угол носителя: `topStart`, `topEnd`, `bottomStart`, `bottomEnd`. |
+| `definitions/ComponentId.json`              | Идентификатор компонента: именованный тип над `string`.          |
 | `docs.json`                                 | Манифест документации Figma: секции страницы и примеры.          |
 | `demos/`                                    | Демонстрации для страницы документации Figma.                    |
 
@@ -22,7 +23,7 @@
 
 | Поле         | Тип                                           | Назначение                                                     |
 |--------------|-----------------------------------------------|----------------------------------------------------------------|
-| `id`         | `string`, необязательное                      | UI-тесты, источник событий, ключ элемента в списках, аналитика |
+| `id`         | `ComponentId`, необязательное                 | UI-тесты, источник событий, ключ элемента в списках, аналитика |
 | `layout`     | `Layout` (`core/layout`)                      | Размеры и положение компонента внутри родителя                 |
 | `padding`    | `Padding` (`core/padding`)                    | Внутренние отступы корня компонента                            |
 | `appearance` | `Appearance` (`core/appearance`)              | Оформление корня компонента по состояниям                      |
@@ -33,7 +34,7 @@
 
 ```kotlin
 interface Component {
-    val id: String?
+    val id: ComponentId?
 
     val layout: Layout
     val padding: Padding
@@ -49,6 +50,9 @@ data class ComponentIndicator(
 )
 
 enum class ComponentIndicatorAnchor { TopStart, TopEnd, BottomStart, BottomEnd }
+
+@JvmInline
+value class ComponentId(val value: String)
 ```
 
 Отрисовка модели генерируется для платформы отдельно и в модель не входит.

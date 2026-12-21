@@ -295,12 +295,13 @@ def _unmapped_messages(registry: Registry, own: Own, covered: set[str], at: str)
 
 
 def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tuple[str | None, set[str]]:
-    """Возвращает вид свойства Figma по умолчанию и допустимые переопределения (mapping.md, «Отображение свойств»)."""
-    if prop.get("type") in PRIMITIVES:
-        return PRIMITIVES[prop["type"]]
-    target = registry.resolve(owner, prop.get("$ref"))
-    if target is None:
-        return None, set()
+    """Возвращает вид свойства Figma по умолчанию и допустимые переопределения (mapping.md, «Отображение свойств»).
+
+    Именованный тип отображается как его примитив (docs/project/contracts/format.md, «Именованные типы»).
+    """
+    target = registry.primitive(owner, prop)
+    if not isinstance(target, Contract):
+        return PRIMITIVES.get(target, (None, set()))
     if "extends" in target.data:
         return "instanceSwap", {"layer"}
     if target.type in ("object", "base"):

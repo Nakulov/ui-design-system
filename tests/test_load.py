@@ -171,6 +171,36 @@ def test_number_bounds_checked_by_schema(root: Path, bounds: dict, message: str 
 
 
 @pytest.mark.parametrize(
+    ("data", "messages"),
+    [
+        ({"type": "string", "sample": "checkout.payButton"}, []),
+        ({"type": "integer", "min": 0, "max": 100}, []),
+        ({"type": "boolean"}, ["type: 'boolean' is not one of ['object', 'base', 'enum', 'oneOf']"]),
+        ({"type": "string", "min": 1}, ["type: 'string' is not one of ['integer', 'float']"]),
+        ({"type": "float", "min": 0, "exclusiveMin": 0}, ["корень: поле «min» здесь не допускается"]),
+        ({"type": "string", "values": [ENUM["values"][0]]}, ["корень: поле «values» здесь не допускается"]),
+        (
+            {"type": "string", "properties": [{"name": "a", "type": "string", "required": True, "description": "a"}]},
+            ["корень: поле «properties» здесь не допускается"],
+        ),
+        (
+            {"type": "string", "oneOf": [{"name": "a", "type": "string"}]},
+            ["корень: поле «oneOf» здесь не допускается"],
+        ),
+        (
+            {"type": "integer", "extends": "core/component/Component", "appearanceContext": ["plain"]},
+            ["корень: поле «extends» здесь не допускается", "корень: поле «appearanceContext» здесь не допускается"],
+        ),
+        ({"type": "enum", "values": ENUM["values"], "max": 1}, ["type: 'enum' is not one of ['integer', 'float']"]),
+    ],
+)
+def test_named_type_checked_by_schema(root: Path, data: dict, messages: list[str]) -> None:
+    write(root, SIZE, dumps({"name": "Size", "description": "Размер", **data}))
+
+    assert report(root) == [f"{SIZE}: {message}" for message in messages]
+
+
+@pytest.mark.parametrize(
     ("prop", "element", "expected"),
     [
         ({"max": 2}, {}, [f"{SIZE}: properties/0: 'type' is a required property"] * 2),
