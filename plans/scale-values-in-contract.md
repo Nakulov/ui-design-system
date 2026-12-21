@@ -157,7 +157,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - Проверка в Figma по `docs/project/figma/check.md` для PR 2 и PR 3: «Построить foundation», «Отрисовать образцы» — коллекции `Spacing`, `Size`, `BorderWidth`, `CornerRadius` с прежними величинами, `Elevation` с режимами `light` и `dark` и прежними цветами, стили `elevation/*` не изменились.
 
 ## PR 1: формат величин в контракте
-**Объём:** `schemas/contract.schema.json`, `tools/registry/contracts.py`, `tools/validation/{check_contracts,check_values,check_figma,check_documentation}.py`, `tools/bundling/collect.py`, их тесты, `docs/project/{contracts/format.md,contracts/values.md,contracts/files.md,contracts/new-component.md,architecture/bundle.md,figma/mapping.md}`, `.coveragerc` — величины в контракте допустимы, проверяются и попадают в набор; ≈ 20 файлов
+**Объём:** `schemas/contract.schema.json`, `tools/registry/contracts.py`, `tools/validation/{check_contracts,check_values,check_figma,check_documentation}.py`, `tools/bundling/collect.py`, их тесты, `docs/project/{contracts/format.md,contracts/values.md,contracts/files.md,contracts/new-component.md,architecture/bundle.md,figma/mapping.md}`, `.coveragerc`, `ruff.toml` — величины в контракте допустимы, проверяются и попадают в набор; ≈ 21 файл
 
 ### Задача 1: схема контракта принимает `valueType` и `value`
 - Изменить: `schemas/contract.schema.json` — поле `valueType` корня, поле `value` у `enumValue`, условия в `allOf`
@@ -727,8 +727,20 @@ PR 3 — цвет тени: роль или пара цветов:
 - [x] 6. `docs/project/contracts/new-component.md:11`: строку `| \`contracts/foundation/\`, \`themes/default/\` | добавить величины, если нужны новые |` заменить на `| \`contracts/foundation/\`, \`themes/default/\` | добавить величины, если нужны новые: у закрытой шкалы — полем \`value\` в контракте, у остальных — в теме |`
 - [x] 7. Коммит: «Документация формата величин в контракте»
 
+### Задача 7а: план не форматируется ruff
+
+Блоки кода в `plans/*.md` — код будущих задач, а не код проекта: `ruff format --check` по всему дереву на них падает.
+
+- [ ] 1. В `ruff.toml` после строки `src = ["tools"]` добавить
+  ```toml
+  # Планы — markdown с кодом будущих задач, а не код проекта: ruff их не форматирует и не проверяет.
+  extend-exclude = ["plans"]
+  ```
+- [ ] 2. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [ ] 3. Коммит: «Планы не форматируются ruff»
+
 ### Приёмка
-- [x] Запустить `ruff format --check` — `N files already formatted`
+- [ ] Запустить `ruff format --check` — `N files already formatted`
 - [x] Запустить `ruff check` — `All checks passed!`
 - [x] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
 - [x] Запустить `python3 tools/validate.py` — код выхода 0
