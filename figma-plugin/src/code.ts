@@ -1,8 +1,8 @@
 // Основной поток плагина: доступ к документу Figma.
 import { type Bundle, type Origin, readBundle } from "./bundle";
-import { withDefaults } from "./defaults";
 import { type Checks, view } from "./checklist";
 import { ComponentsBuilder } from "./components";
+import { withDefaults } from "./defaults";
 import { DocumentationBuilder } from "./documentation";
 import { FoundationBuilder } from "./foundation";
 import { readImports, writeImport } from "./imports";
