@@ -204,6 +204,31 @@ def test_named_type_checked_by_schema(root: Path, data: dict, messages: list[str
     assert report(root) == [f"{SIZE}: {message}" for message in messages]
 
 
+SCALE_VALUE = {"name": "m", "description": "Средний", "value": 12}
+
+
+@pytest.mark.parametrize(
+    ("data", "messages"),
+    [
+        ({"valueType": "integer", "values": [SCALE_VALUE]}, []),
+        ({"valueType": {"$ref": "SizeStyle"}, "values": [SCALE_VALUE | {"value": {}}]}, []),
+        ({"valueType": "integer"}, ["values/0: 'value' is a required property"]),
+        ({"values": [SCALE_VALUE]}, ["values/0: поле «value» здесь не допускается"]),
+    ],
+)
+def test_value_type_checked_by_schema(root: Path, data: dict, messages: list[str]) -> None:
+    write(root, SIZE, dumps(ENUM | data))
+
+    assert report(root) == [f"{SIZE}: {message}" for message in messages]
+
+
+def test_value_type_only_for_enum(root: Path) -> None:
+    data = {"name": "Size", "type": "oneOf", "description": "Размер", "valueType": "integer"}
+    write(root, SIZE, dumps(data | {"oneOf": [{"name": "a", "type": "integer"}]}))
+
+    assert report(root) == [f"{SIZE}: корень: поле «valueType» здесь не допускается"]
+
+
 EXTENDS = {"extends": "core/component/Component"}
 
 

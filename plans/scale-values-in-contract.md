@@ -132,7 +132,7 @@ PR 3 — цвет тени: роль или пара цветов:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат величин в контракте
-  - [ ] Задача 1: схема контракта принимает `valueType` и `value`
+  - [x] Задача 1: схема контракта принимает `valueType` и `value`
   - [ ] Задача 2: реестр находит шкалу с величинами
   - [ ] Задача 3: величины шкалы проверяются по `valueType`
   - [ ] Задача 4: файл значений шкалы из контракта — ошибка, тема его не требует
@@ -163,7 +163,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - Изменить: `schemas/contract.schema.json` — поле `valueType` корня, поле `value` у `enumValue`, условия в `allOf`
 - Изменить: `tests/test_load.py` — случаи схемы
 
-- [ ] 1. Падающий тест: в `tests/test_load.py` после `test_named_type_checked_by_schema` добавить
+- [x] 1. Падающий тест: в `tests/test_load.py` после `test_named_type_checked_by_schema` добавить
   ```python
   SCALE_VALUE = {"name": "m", "description": "Средний", "value": 12}
 
@@ -189,8 +189,8 @@ PR 3 — цвет тени: роль или пара цветов:
 
       assert report(root) == [f"{SIZE}: корень: поле «valueType» здесь не допускается"]
   ```
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert ["…: корень: Additional properties are not allowed ('valueType' was unexpected)"] == []` в первых двух случаях
-- [ ] 3. Минимальный код: в `schemas/contract.schema.json`
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert ["…: корень: Additional properties are not allowed ('valueType' was unexpected)"] == []` в первых двух случаях
+- [x] 3. Минимальный код: в `schemas/contract.schema.json`
   - в корневые `properties` перед `"values"` вставить
     ```json
         "valueType": {
@@ -279,9 +279,9 @@ PR 3 — цвет тени: роль или пара цветов:
           ]
         },
     ```
-- [ ] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — код выхода 0
-- [ ] 6. Коммит — тест и схема вместе: «Схема контракта принимает valueType и value»
+- [x] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — код выхода 0
+- [x] 6. Коммит — тест и схема вместе: «Схема контракта принимает valueType и value»
 
 ### Задача 2: реестр находит шкалу с величинами
 - Изменить: `tools/registry/contracts.py:346` — после `variants` методы `scale` и `value_type`
