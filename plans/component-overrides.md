@@ -112,7 +112,7 @@ PR 2:
   - [x] Задача 1: реестр отдаёт свойства базовой модели с уточнением компонента
   - [x] Задача 2: формат контракта переходит на overrides
   - [x] Задача 3: документация формата описывает overrides
-  - [ ] Задача 4: набор плагина версии 0.17 с полем overrides
+  - [x] Задача 4: набор плагина версии 0.17 с полем overrides
   - [ ] Задача 5: строка Component в документации Figma берёт варианты из overrides
   - [ ] Приёмка
 - PR 2: Figma и README говорят об overrides
@@ -597,8 +597,8 @@ PR 2:
 
 Тест: не применим — версия и тип; проверка — `typecheck` и `build`.
 
-- [ ] 1. `spec-versions.json`: `"bundleFormat": "0.16"` → `"bundleFormat": "0.17"`
-- [ ] 2. `bundle.ts` — тип `Contract`:
+- [x] 1. `spec-versions.json`: `"bundleFormat": "0.16"` → `"bundleFormat": "0.17"`
+- [x] 2. `bundle.ts` — тип `Contract`:
   ```ts
   /** Уточнение поля базовой модели в компоненте (docs/project/contracts/format.md, «Компоненты и базовая модель»). */
   export type Override = { name: string; variants?: string[]; default?: unknown };
@@ -613,8 +613,8 @@ PR 2:
     [field: string]: unknown;
   };
   ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/validate.py` — код выхода 0
-- [ ] 4. Коммит: «Набор плагина версии 0.17 с полем overrides»
+- [x] 3. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/validate.py` — код выхода 0
+- [x] 4. Коммит: «Набор плагина версии 0.17 с полем overrides»
 
 ### Задача 5: строка Component в документации Figma берёт варианты из overrides
 - Изменить: `figma-plugin/src/documentation.ts:184-195`
