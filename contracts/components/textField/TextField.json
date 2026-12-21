@@ -4,6 +4,17 @@
   "extends": "core/component/Component",
   "overrides": [
     {
+      "name": "layout",
+      "default": {
+        "width": {
+          "sizing": "fill"
+        },
+        "height": {
+          "sizing": "hug"
+        }
+      }
+    },
+    {
       "name": "appearance",
       "variants": [
         "focusable"

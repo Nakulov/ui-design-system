@@ -1,15 +1,3 @@
 {
-  "Badge": {
-    "layout": {
-      "width": {
-        "sizing": "hug"
-      },
-      "height": {
-        "sizing": "hug"
-      }
-    },
-    "appearance": {
-      "plain": {}
-    }
-  }
+  "Badge": {}
 }

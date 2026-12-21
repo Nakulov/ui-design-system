@@ -105,7 +105,7 @@ PR 3 — значения по умолчанию компонентов (≈ 16
   - [x] Задача 4: Версия формата набора
   - [x] Приёмка
 - PR 3: значения по умолчанию компонентов
-  - [ ] Задача 5: Значения по умолчанию компонентов в `overrides`
+  - [x] Задача 5: Значения по умолчанию компонентов в `overrides`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -413,7 +413,7 @@ PR 3 — значения по умолчанию компонентов (≈ 16
 
 Тест: проверка формата — `validate.py` (`overrides.default` проверяется с #378); правки без логики.
 
-- [ ] 1. `Badge.json`, `Container.json`, `Image.json` — массив `overrides` (строки 5-12) заменить на:
+- [x] 1. `Badge.json`, `Container.json`, `Image.json` — массив `overrides` (строки 5-12) заменить на:
   ```json
     "overrides": [
       {
@@ -438,9 +438,9 @@ PR 3 — значения по умолчанию компонентов (≈ 16
       }
     ],
   ```
-- [ ] 2. `ScrollList.json` — как в шаге 1, но обе оси `"sizing": "fill"`.
-- [ ] 3. `Text.json` — как в шаге 1, но `width` — `"sizing": "fill"`, `height` — `"sizing": "hug"`.
-- [ ] 4. `Pressable.json` — массив `overrides` заменить на:
+- [x] 2. `ScrollList.json` — как в шаге 1, но обе оси `"sizing": "fill"`.
+- [x] 3. `Text.json` — как в шаге 1, но `width` — `"sizing": "fill"`, `height` — `"sizing": "hug"`.
+- [x] 4. `Pressable.json` — массив `overrides` заменить на:
   ```json
     "overrides": [
       {
@@ -462,7 +462,7 @@ PR 3 — значения по умолчанию компонентов (≈ 16
       }
     ],
   ```
-- [ ] 5. `TextField.json` — массив `overrides` заменить на:
+- [x] 5. `TextField.json` — массив `overrides` заменить на:
   ```json
     "overrides": [
       {
@@ -484,17 +484,17 @@ PR 3 — значения по умолчанию компонентов (≈ 16
       }
     ],
   ```
-- [ ] 6. `contracts/core/layout/README.md:101` — строку заменить на:
+- [x] 6. `contracts/core/layout/README.md:101` — строку заменить на:
   ```md
   - Значения `layout` по умолчанию задаёт каждый компонент в `overrides` (например, текст — `fill` × `hug`, бейдж — `hug` × `hug`). Передаёте `layout` — указывайте обе оси.
   ```
-- [ ] 7. `contracts/core/appearance/README.md` — строку 113 `- Значений по умолчанию в формате пока нет, поэтому в \`Component\` поле \`appearance\` записано обязательным.` заменить на:
+- [x] 7. `contracts/core/appearance/README.md` — строку 113 `- Значений по умолчанию в формате пока нет, поэтому в \`Component\` поле \`appearance\` записано обязательным.` заменить на:
   ```md
   - Общего значения по умолчанию нет: его задаёт компонент в `overrides` — `{ "plain": {} }` у компонентов с вариантом `plain`; у `Pressable` и `TextField` значения нет, оформление по состояниям передаётся всегда.
   ```
-- [ ] 8. Запустить `python3 tools/sync.py` — код выхода 0; в `min.json` семи компонентов нет `layout`, у `Badge`, `Container`, `Image`, `ScrollList`, `Text` нет `appearance`
-- [ ] 9. Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] 10. Коммит — семь контрактов, README `Layout` и `Appearance`, пересозданные `min.json` вместе
+- [x] 8. Запустить `python3 tools/sync.py` — код выхода 0; в `min.json` семи компонентов нет `layout`, у `Badge`, `Container`, `Image`, `ScrollList`, `Text` нет `appearance`
+- [x] 9. Запустить `python3 tools/validate.py` — код выхода 0
+- [x] 10. Коммит — семь контрактов, README `Layout` и `Appearance`, пересозданные `min.json` вместе
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — код выхода 0

@@ -1,13 +1,5 @@
 {
   "TextField": {
-    "layout": {
-      "width": {
-        "sizing": "hug"
-      },
-      "height": {
-        "sizing": "hug"
-      }
-    },
     "appearance": {
       "focusable": {
         "default": {},
