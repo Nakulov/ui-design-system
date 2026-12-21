@@ -101,7 +101,7 @@
   - [x] Задача 6: Справочник формата описывает именованные типы
   - [x] Приёмка
 - PR 2: `Component.id` получает тип `ComponentId`
-  - [ ] Задача 7: Контракт `ComponentId` и ссылка из `Component.id`
+  - [x] Задача 7: Контракт `ComponentId` и ссылка из `Component.id`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -704,7 +704,7 @@
 
 Тест: не применим — данные контракта; проверка — `validate.py` (мета-схема, ссылки, образцы актуальны).
 
-- [ ] 1. Создать `contracts/core/component/definitions/ComponentId.json`:
+- [x] 1. Создать `contracts/core/component/definitions/ComponentId.json`:
   ```json
   {
     "name": "ComponentId",
@@ -713,8 +713,8 @@
     "sample": "checkout.payButton"
   }
   ```
-- [ ] 2. В `contracts/core/component/Component.json` у свойства `id` строку `"type": "string",` (строка 13) заменить на `"$ref": "ComponentId",`
-- [ ] 3. В `contracts/core/component/README.md`:
+- [x] 2. В `contracts/core/component/Component.json` у свойства `id` строку `"type": "string",` (строка 13) заменить на `"$ref": "ComponentId",`
+- [x] 3. В `contracts/core/component/README.md`:
   - в таблицу «Состав» после строки `definitions/ComponentIndicatorAnchor.json` (строка 17):
     ```markdown
     | `definitions/ComponentId.json`              | Идентификатор компонента: именованный тип над `string`.          |
@@ -729,10 +729,10 @@
     @JvmInline
     value class ComponentId(val value: String)
     ```
-- [ ] 4. Запустить `python3 tools/sync.py` (после правки) — выводит `обновлён contracts/components/<компонент>/samples/max.json` для `badge`, `container`, `image`, `pressable`, `scrollList`, `text`, `textField` и `обновлён .idea/jsonSchemas.xml`; в каждом `max.json` — `"id": "checkout.payButton"` вместо `"id": "id"`
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Запустить `pytest` — `N passed`
-- [ ] 7. Коммит — контракт, README и порождённые файлы вместе: «Component.id получает тип ComponentId»
+- [x] 4. Запустить `python3 tools/sync.py` (после правки) — выводит `обновлён contracts/components/<компонент>/samples/max.json` для `badge`, `container`, `image`, `pressable`, `scrollList`, `text`, `textField` и `обновлён .idea/jsonSchemas.xml`; в каждом `max.json` — `"id": "checkout.payButton"` вместо `"id": "id"`
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Запустить `pytest` — `N passed`
+- [x] 7. Коммит — контракт, README и порождённые файлы вместе: «Component.id получает тип ComponentId»
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
