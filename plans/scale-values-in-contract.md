@@ -139,7 +139,7 @@ PR 3 — цвет тени: роль или пара цветов:
   - [x] Задача 5: `figma.json` и превью у шкалы с величинами в контракте
   - [x] Задача 6: набор собирает величины шкалы из контракта
   - [x] Задача 7: документация формата величин
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: числовые шкалы несут свои величины
   - [ ] Задача 8: величины `Spacing`, `Size`, `BorderWidth`, `CornerRadius` в контрактах
   - [ ] Задача 9: `CornerRadius.custom`
@@ -728,12 +728,12 @@ PR 3 — цвет тени: роль или пара цветов:
 - [x] 7. Коммит: «Документация формата величин в контракте»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Что даёт этот PR — проверено: контракт с `valueType` проходит схему, его величины проверяются и попадают в `values` набора (тесты задач 1–6)
-- [ ] Крайние случаи обработаны: `value` без `valueType`, `valueType` не у `enum`, `valueType` на не-`object`, роль цвета в величине шкалы, файл значений шкалы в теме
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Что даёт этот PR — проверено: контракт с `valueType` проходит схему, его величины проверяются и попадают в `values` набора (тесты задач 1–6)
+- [x] Крайние случаи обработаны: `value` без `valueType`, `valueType` не у `enum`, `valueType` на не-`object`, роль цвета в величине шкалы, файл значений шкалы в теме
 
 ## PR 2: числовые шкалы несут свои величины
 **Объём:** 4 контракта `*Scale.json`, `CornerRadiusCustom.json`, `CornerRadius.json`, 4 README, `values.md`, `format.md`, `LayoutDimension.json`, `tools/registry/contracts.py`, `tools/validation/check_contracts.py`, 2 теста, `render.ts`, `.coveragerc`; удаляются 4 файла темы — величины `Spacing`, `Size`, `BorderWidth`, `CornerRadius` из контракта; ≈ 19 файлов
