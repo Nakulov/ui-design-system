@@ -205,7 +205,7 @@
   - [x] Приёмка
 - PR 6: поведение моделей проверено в CI
   - [x] Задача 12: поведение сгенерированных моделей
-  - [ ] Задача 13: шаг CI «Модели Kotlin»
+  - [x] Задача 13: шаг CI «Модели Kotlin»
   - [ ] Задача 14: документация зоны `kotlin/`
   - [ ] Приёмка
 
@@ -5394,7 +5394,7 @@
 
 Тест: не применим — конфигурация CI; проверка — прогон задания `check` в PR этого блока.
 
-- [ ] 1. В `.github/workflows/check.yml` у задания `check`:
+- [x] 1. В `.github/workflows/check.yml` у задания `check`:
   было
   ```yaml
       permissions:
@@ -5409,7 +5409,7 @@
         packages: read
       steps:
   ```
-- [ ] 2. После шага «Контракты и значения» вставить:
+- [x] 2. После шага «Контракты и значения» вставить:
   ```yaml
         # Модели Kotlin — только когда их вход мог измениться: в PR — по изменённым путям, в dev — всегда.
         - name: Нужны ли модели Kotlin
@@ -5438,8 +5438,8 @@
             GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
           run: ./gradlew build -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
   ```
-- [ ] 3. Запустить `ruby -ryaml -e "YAML.load_file('.github/workflows/check.yml'); puts 'ok'"` — `ok` (PyYAML в `tools/requirements.txt` нет, Ruby есть в macOS); сам шаг проверяет прогон CI в PR этого блока.
-- [ ] 4. Коммит: «CI собирает модели Kotlin при изменении контрактов».
+- [x] 3. Запустить `ruby -ryaml -e "YAML.load_file('.github/workflows/check.yml'); puts 'ok'"` — `ok` (PyYAML в `tools/requirements.txt` нет, Ruby есть в macOS); сам шаг проверяет прогон CI в PR этого блока.
+- [x] 4. Коммит: «CI собирает модели Kotlin при изменении контрактов».
 
 ### Задача 14: документация зоны `kotlin/`
 - Изменить: `docs/project/architecture/README.md` — схема, каталог, команда, правило
