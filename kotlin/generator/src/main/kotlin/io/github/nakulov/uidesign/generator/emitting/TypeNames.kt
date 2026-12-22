@@ -15,6 +15,8 @@ import io.github.nakulov.uidesign.generator.linking.Field
 import io.github.nakulov.uidesign.generator.linking.TypeUse
 import io.github.nakulov.uidesign.generator.reading.Constructs
 
+private const val PAYLOAD = "Payload"
+
 // Типы — по docs/project/contracts/format.md, «Примитивные типы», «Массивы».
 internal class TypeNames(
     private val names: KotlinNames,
@@ -61,6 +63,6 @@ internal class TypeNames(
         Constructs.INTEGER -> INT
         Constructs.FLOAT -> FLOAT
         Constructs.COLOR -> names.getRuntimeClass(KotlinNames.COLOR_VALUE)
-        else -> names.getRuntimeClass(KotlinNames.PAYLOAD)
+        else -> names.getRuntimeClass(PAYLOAD)
     }
 }

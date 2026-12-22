@@ -19,8 +19,8 @@ internal class KotlinOutput(
     private val values = ValueCode(names, types)
     private val requires = RequireCode(
         declarations = declarations.associateBy { declaration -> declaration.name },
-        types = types,
-        values = values,
+        types,
+        values,
     )
     private val fields = FieldCode(types, values)
     private val objects = ObjectEmitter(

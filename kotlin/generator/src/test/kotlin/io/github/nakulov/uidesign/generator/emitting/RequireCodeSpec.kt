@@ -11,8 +11,8 @@ class RequireCodeSpec : BehaviorSpec({
     val types = TypeNames(names)
     val code = RequireCode(
         declarations = makeOrderDeclarations(),
-        types = types,
-        values = ValueCode(names, types),
+        types,
+        ValueCode(names, types),
     )
 
     withGivens(

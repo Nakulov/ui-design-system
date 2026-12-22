@@ -10,6 +10,8 @@ import com.squareup.kotlinpoet.TypeSpec
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.reading.Constructs
 
+private const val CUSTOM_CLASS = "Custom"
+
 // `role` → `interface` с `name` и `value`, `custom` — `data class Custom` (format.md, «Типы в коде»).
 internal class RoleEmitter(
     private val names: KotlinNames,
@@ -20,8 +22,14 @@ internal class RoleEmitter(
         val role = names.getClassName(declaration.name)
         val valueType = types.getTypeName(declaration.valueType)
         val builder = TypeSpec.interfaceBuilder(role)
-            .addProperty(PropertySpec.builder(Constructs.NAME, STRING).build())
-            .addProperty(PropertySpec.builder(Constructs.VALUE, valueType).build())
+            .addProperty(
+                PropertySpec.builder(Constructs.NAME, STRING)
+                    .build(),
+            )
+            .addProperty(
+                PropertySpec.builder(Constructs.VALUE, valueType)
+                    .build(),
+            )
         if (declaration.isCustom) {
             builder.addType(makeCustom(role, valueType))
         }
@@ -48,7 +56,7 @@ internal class RoleEmitter(
             )
             .initializer(KotlinNames.STRING_FORMAT, Constructs.CUSTOM)
             .build()
-        return TypeSpec.classBuilder(KotlinNames.CUSTOM_CLASS)
+        return TypeSpec.classBuilder(CUSTOM_CLASS)
             .addModifiers(KModifier.DATA)
             .primaryConstructor(constructor)
             .addProperty(value)

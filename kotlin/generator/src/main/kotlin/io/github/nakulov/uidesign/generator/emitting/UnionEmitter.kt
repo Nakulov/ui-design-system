@@ -32,9 +32,9 @@ internal class UnionEmitter(
         declaration.variants.forEach { variant ->
             builder.addType(
                 getVariant(
-                    union = union,
-                    variant = variant,
-                    shared = shared,
+                    union,
+                    variant,
+                    shared,
                 ),
             )
         }

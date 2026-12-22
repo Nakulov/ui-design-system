@@ -56,36 +56,53 @@ internal class RequireCode(
     private fun getBoundChecks(field: Field): List<Pair<CodeBlock, String>> {
         val kind = (field.type as? TypeUse.Primitive)?.kind ?: return emptyList()
         val bounds = field.bounds
-        val name = field.name
         val min = bounds.min?.let { limit ->
-            val bound = getBound(
+            getBoundCheck(
                 field = field,
+                kind = kind,
                 operator = AT_LEAST,
-                limit = values.getNumber(limit, kind),
+                limit = limit,
+                problem = "меньше",
             )
-            bound to "$name: меньше ${getShown(limit)}"
         }
         val above = bounds.exclusiveMin?.let { limit ->
-            val bound = getBound(
+            getBoundCheck(
                 field = field,
+                kind = kind,
                 operator = ABOVE,
-                limit = values.getNumber(limit, kind),
+                limit = limit,
+                problem = "должно быть больше",
             )
-            bound to "$name: должно быть больше ${getShown(limit)}"
         }
         val max = bounds.max?.let { limit ->
-            val bound = getBound(
+            getBoundCheck(
                 field = field,
+                kind = kind,
                 operator = AT_MOST,
-                limit = values.getNumber(limit, kind),
+                limit = limit,
+                problem = "больше",
             )
-            bound to "$name: больше ${getShown(limit)}"
         }
         return listOfNotNull(
             min,
             above,
             max,
         )
+    }
+
+    private fun getBoundCheck(
+        field: Field,
+        kind: String,
+        operator: String,
+        limit: Double,
+        problem: String,
+    ): Pair<CodeBlock, String> {
+        val bound = getBound(
+            field,
+            operator,
+            values.getNumber(limit, kind),
+        )
+        return bound to "${field.name}: $problem ${values.getShortNumber(limit)}"
     }
 
     private fun getBound(
@@ -164,14 +181,14 @@ internal class RequireCode(
     }
 
     private fun getNumericVariant(union: Declaration.UnionType): ClassName {
-        val variant = union.variants.filterIsInstance<Variant.Data>()
-            .first { data -> data.fields.singleOrNull()?.type in NUMBERS }
+        val variant = union.variants
+            .filterIsInstance<Variant.Data>()
+            .first { data ->
+                val type = data.fields
+                    .singleOrNull()
+                    ?.type
+                type in NUMBERS
+            }
         return types.getClassName(TypeUse.Declared(name = union.name, variant = variant.name))
-    }
-
-    private fun getShown(limit: Double): String = if (limit % 1.0 == 0.0) {
-        limit.toLong().toString()
-    } else {
-        limit.toString()
     }
 }
