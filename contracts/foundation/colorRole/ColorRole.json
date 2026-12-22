@@ -2,6 +2,7 @@
   "name": "ColorRole",
   "type": "oneOf",
   "description": "Семантическая роль цвета: назначение цвета в интерфейсе, а не конкретный цвет. Цвета ролей задаются темой и меняются в зависимости от режима (светлый, тёмный)",
+  "sample": "primary",
   "releaseVersions": {
     "figma": "released",
     "android": "notReleased",
@@ -11,6 +12,13 @@
     {
       "$ref": "ColorRoleScale",
       "inline": true
+    },
+    {
+      "$ref": "ColorRoleCustom",
+      "name": "custom",
+      "releaseVersions": {
+        "figma": "notReleased"
+      }
     }
   ]
 }
