@@ -204,7 +204,7 @@
   - [x] Задача 11: модуль `models`, `ColorValue` и `generateModels`
   - [x] Приёмка
 - PR 6: поведение моделей проверено в CI
-  - [ ] Задача 12: поведение сгенерированных моделей
+  - [x] Задача 12: поведение сгенерированных моделей
   - [ ] Задача 13: шаг CI «Модели Kotlin»
   - [ ] Задача 14: документация зоны `kotlin/`
   - [ ] Приёмка
@@ -5129,7 +5129,7 @@
 
 Код уже есть (сгенерирован в PR 5): шаги — тест под готовое поведение, затем прогон. Порог Kover `models` не меняется: покрытие считается только по рукописному `runtime` (задача 11).
 
-- [ ] 1. `foundation/spacing/SpacingSpecData.kt` и `SpacingSpec.kt`:
+- [x] 1. `foundation/spacing/SpacingSpecData.kt` и `SpacingSpec.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.foundation.spacing
 
@@ -5150,34 +5150,35 @@
   import io.github.nakulov.kotestkit.withGivens
   import io.kotest.core.spec.style.BehaviorSpec
 
-  class SpacingSpec : BehaviorSpec({
-      withGivens(
-          nameFn = { case -> "величина: ${case.arg1}" },
-          case(
-              arg1 = "значение шкалы",
-              arg2 = Spacing.M,
-              arg3 = SPACING_M,
-          ),
-          case(
-              arg1 = "custom",
-              arg2 = makeCustomSpacing(),
-              arg3 = SPACING_CUSTOM,
-          ),
-      ) { _, spacing, expected ->
-          shouldReturnTest(expected) {
-              spacing.value
+  class SpacingSpec :
+      BehaviorSpec({
+          withGivens(
+              nameFn = { case -> "величина: ${case.arg1}" },
+              case(
+                  arg1 = "значение шкалы",
+                  arg2 = Spacing.M,
+                  arg3 = SPACING_M,
+              ),
+              case(
+                  arg1 = "custom",
+                  arg2 = makeCustomSpacing(),
+                  arg3 = SPACING_CUSTOM,
+              ),
+          ) { _, spacing, expected ->
+              shouldReturnTest(expected) {
+                  spacing.value
+              }
           }
-      }
 
-      shouldThrowWithMessageTest<IllegalArgumentException>(
-          message = "value: меньше 0",
-          options = TestOptions(name = "custom меньше 0"),
-      ) {
-          Spacing.Custom(value = -1)
-      }
-  })
+          shouldThrowWithMessageTest<IllegalArgumentException>(
+              message = "value: меньше 0",
+              options = TestOptions(name = "custom меньше 0"),
+          ) {
+              Spacing.Custom(value = -1)
+          }
+      })
   ```
-- [ ] 2. `core/layout/LayoutDimensionSpecData.kt` и `LayoutDimensionSpec.kt`:
+- [x] 2. `core/layout/LayoutDimensionSpecData.kt` и `LayoutDimensionSpec.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.core.layout
 
@@ -5203,28 +5204,29 @@
   import io.github.nakulov.uidesign.foundation.size.Size
   import io.kotest.core.spec.style.BehaviorSpec
 
-  class LayoutDimensionSpec : BehaviorSpec({
-      shouldReturnTest(makeBoundedDimension(), options = TestOptions(name = "max не меньше min")) {
-          LayoutDimension(
-              sizing = LayoutSizing.Fill,
-              min = Size.Custom(value = LAYOUT_SMALL),
-              max = Size.Custom(value = LAYOUT_LARGE),
-          )
-      }
+  class LayoutDimensionSpec :
+      BehaviorSpec({
+          shouldReturnTest(makeBoundedDimension(), options = TestOptions(name = "max не меньше min")) {
+              LayoutDimension(
+                  sizing = LayoutSizing.Fill,
+                  min = Size.Custom(value = LAYOUT_SMALL),
+                  max = Size.Custom(value = LAYOUT_LARGE),
+              )
+          }
 
-      shouldThrowWithMessageTest<IllegalArgumentException>(
-          message = "max: меньше min",
-          options = TestOptions(name = "max меньше min"),
-      ) {
-          LayoutDimension(
-              sizing = LayoutSizing.Fill,
-              min = Size.Custom(value = LAYOUT_LARGE),
-              max = Size.Custom(value = LAYOUT_SMALL),
-          )
-      }
-  })
+          shouldThrowWithMessageTest<IllegalArgumentException>(
+              message = "max: меньше min",
+              options = TestOptions(name = "max меньше min"),
+          ) {
+              LayoutDimension(
+                  sizing = LayoutSizing.Fill,
+                  min = Size.Custom(value = LAYOUT_LARGE),
+                  max = Size.Custom(value = LAYOUT_SMALL),
+              )
+          }
+      })
   ```
-- [ ] 3. `components/textfield/TextFieldLinesSpecData.kt` и `TextFieldLinesSpec.kt`:
+- [x] 3. `components/textfield/TextFieldLinesSpecData.kt` и `TextFieldLinesSpec.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.components.textfield
 
@@ -5245,30 +5247,31 @@
   import io.github.nakulov.uidesign.components.text.MaxLines
   import io.kotest.core.spec.style.BehaviorSpec
 
-  class TextFieldLinesSpec : BehaviorSpec({
-      shouldReturnTest(
-          makeUnlimitedLines(),
-          options = TestOptions(name = "max по умолчанию — unlimited, сравнение без числа проходит"),
-      ) {
-          TextFieldLines.Multi(min = LINES_MIN)
-      }
+  class TextFieldLinesSpec :
+      BehaviorSpec({
+          shouldReturnTest(
+              makeUnlimitedLines(),
+              options = TestOptions(name = "max по умолчанию — unlimited, сравнение без числа проходит"),
+          ) {
+              TextFieldLines.Multi(min = LINES_MIN)
+          }
 
-      shouldThrowWithMessageTest<IllegalArgumentException>(
-          message = "max: меньше min",
-          options = TestOptions(name = "max-число меньше min"),
-      ) {
-          TextFieldLines.Multi(min = LINES_MIN, max = MaxLines.Count(value = 2))
-      }
+          shouldThrowWithMessageTest<IllegalArgumentException>(
+              message = "max: меньше min",
+              options = TestOptions(name = "max-число меньше min"),
+          ) {
+              TextFieldLines.Multi(min = LINES_MIN, max = MaxLines.Count(value = 2))
+          }
 
-      shouldThrowWithMessageTest<IllegalArgumentException>(
-          message = "value: меньше 1",
-          options = TestOptions(name = "число строк меньше 1"),
-      ) {
-          MaxLines.Count(value = 0)
-      }
-  })
+          shouldThrowWithMessageTest<IllegalArgumentException>(
+              message = "value: меньше 1",
+              options = TestOptions(name = "число строк меньше 1"),
+          ) {
+              MaxLines.Count(value = 0)
+          }
+      })
   ```
-- [ ] 4. `foundation/colorrole/ColorRoleSpecData.kt` и `ColorRoleSpec.kt`:
+- [x] 4. `foundation/colorrole/ColorRoleSpecData.kt` и `ColorRoleSpec.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.foundation.colorrole
 
@@ -5287,13 +5290,14 @@
   import io.github.nakulov.kotestkit.shouldReturnTest
   import io.kotest.core.spec.style.BehaviorSpec
 
-  class ColorRoleSpec : BehaviorSpec({
-      shouldReturnTest(CUSTOM_ROLE, options = TestOptions(name = "custom — роль с именем custom")) {
-          ColorRole.Custom(makeThemedColor()).name
-      }
-  })
+  class ColorRoleSpec :
+      BehaviorSpec({
+          shouldReturnTest(CUSTOM_ROLE, options = TestOptions(name = "custom — роль с именем custom")) {
+              ColorRole.Custom(makeThemedColor()).name
+          }
+      })
   ```
-- [ ] 5. `components/pressable/PressableSpecData.kt` и `PressableSpec.kt` — реализация `Component` в данных — продукт, как в format.md («набор реализаций открыт»):
+- [x] 5. `components/pressable/PressableSpecData.kt` и `PressableSpec.kt` — реализация `Component` в данных — продукт, как в format.md («набор реализаций открыт»):
   ```kotlin
   package io.github.nakulov.uidesign.components.pressable
 
@@ -5362,27 +5366,28 @@
   import io.github.nakulov.kotestkit.shouldReturnTest
   import io.kotest.core.spec.style.BehaviorSpec
 
-  class PressableSpec : BehaviorSpec({
-      val leaf = makeLeaf()
+  class PressableSpec :
+      BehaviorSpec({
+          val leaf = makeLeaf()
 
-      shouldReturnTest(
-          makeStates(leaf),
-          options = TestOptions(name = "pressed и disabled по умолчанию — дерево default"),
-      ) {
-          PressableStates(default = leaf)
-      }
+          shouldReturnTest(
+              makeStates(leaf),
+              options = TestOptions(name = "pressed и disabled по умолчанию — дерево default"),
+          ) {
+              PressableStates(default = leaf)
+          }
 
-      shouldReturnTest(
-          makePressable(leaf),
-          options = TestOptions(name = "поля базовой модели и свои — по умолчанию, appearance сужен до control"),
-      ) {
-          Pressable(appearance = makeControl(), states = PressableStates(default = leaf))
-      }
-  })
+          shouldReturnTest(
+              makePressable(leaf),
+              options = TestOptions(name = "поля базовой модели и свои — по умолчанию, appearance сужен до control"),
+          ) {
+              Pressable(appearance = makeControl(), states = PressableStates(default = leaf))
+          }
+      })
   ```
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :models:desktopTest` — `BUILD SUCCESSFUL`. Не компилируется — имя или поле сгенерированного типа отличается от спеки: сверить с `kotlin/models/build/generated/contracts/commonMain/…` и поправить спеку, если отличие — в данных контракта (имя поля, вариант), а не в правиле генератора; правило генератора — остановиться и сообщить пользователю.
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
-- [ ] 8. Коммит: «Поведение сгенерированных моделей».
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :models:desktopTest` — `BUILD SUCCESSFUL`. Не компилируется — имя или поле сгенерированного типа отличается от спеки: сверить с `kotlin/models/build/generated/contracts/commonMain/…` и поправить спеку, если отличие — в данных контракта (имя поля, вариант), а не в правиле генератора; правило генератора — остановиться и сообщить пользователю.
+- [x] 7. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
+- [x] 8. Коммит: «Поведение сгенерированных моделей».
 
 ### Задача 13: шаг CI «Модели Kotlin»
 - Изменить: `.github/workflows/check.yml` — `permissions`, шаги после «Контракты и значения»
