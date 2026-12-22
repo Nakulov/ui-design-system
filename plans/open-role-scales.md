@@ -111,7 +111,7 @@ PR 2 — шкалы стали открытыми:
 - PR 2: шкалы стали открытыми
   - [x] Задача 7: три шкалы — `role`
   - [x] Задача 8: README трёх шкал
-  - [ ] Задача 9: версия набора и отображение в Figma
+  - [x] Задача 9: версия набора и отображение в Figma
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1110,15 +1110,15 @@ interface Icon {
 
 Тест: не применим — версия и текст; проверка — сборка плагина.
 
-- [ ] 1. `spec-versions.json`:
+- [x] 1. `spec-versions.json`:
 ```json
 {
   "bundleFormat": "0.19"
 }
 ```
-- [ ] 2. `docs/project/figma/mapping.md`, «Foundation-сущности», пункт 2, первое предложение: «2. Переменные создаются для вариантов с величинами; у открытой шкалы ([Открытые шкалы](../contracts/format.md#открытые-шкалы)) — для ролей темы `default`.»
-- [ ] 3. Запустить `python3 tools/validate.py` — код выхода 0; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
-- [ ] 4. Коммит: «Версия набора 0.19: в наборе контракты role».
+- [x] 2. `docs/project/figma/mapping.md`, «Foundation-сущности», пункт 2, первое предложение: «2. Переменные создаются для вариантов с величинами; у открытой шкалы ([Открытые шкалы](../contracts/format.md#открытые-шкалы)) — для ролей темы `default`.»
+- [x] 3. Запустить `python3 tools/validate.py` — код выхода 0; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
+- [x] 4. Коммит: «Версия набора 0.19: в наборе контракты role».
 
 ### Приёмка
 - [ ] Запустить `python3 tools/sync.py` и `python3 tools/presets.py` — `git status --porcelain` пуст.
