@@ -17,19 +17,23 @@ internal fun makeDiskFiles(output: Path): DiskFiles {
     val input = Path(System.getProperty(FIXTURES_PROPERTY)).resolve(/* other = */ "input")
     return DiskFiles(
         contracts = input.resolve(/* other = */ "contracts"),
-        schema = input.resolve(/* other = */ "contract.schema.json"),
+        schema = input.resolve(/* other = */ SCHEMA_FILE_NAME),
         output = output,
     )
 }
 
 internal fun writeStaleFile(output: Path) {
     val stale = output.resolve(/* other = */ "old/Stale.kt")
-    stale.parent.createDirectories()
+    stale.parent
+        .createDirectories()
     stale.writeText(text = "stale")
 }
 
 internal fun readTree(root: Path): Map<String, String> = Files.walk(root).use { paths ->
     paths.filter { path -> path.isRegularFile() }
         .toList()
-        .associate { path -> root.relativize(path).invariantSeparatorsPathString to path.readText() }
+        .associate { path ->
+            root.relativize(path)
+                .invariantSeparatorsPathString to path.readText()
+        }
 }

@@ -2,6 +2,7 @@ package io.github.nakulov.uidesign.generator
 
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.uidesign.generator.emitting.OUTPUT_PACKAGE
 import io.github.nakulov.uidesign.generator.files.GeneratorFiles
 import io.github.nakulov.uidesign.generator.reading.Problem
 import io.kotest.core.spec.IsolationMode
@@ -21,7 +22,7 @@ class GeneratorSpec : BehaviorSpec({
     }
     val generator = Generator(
         files,
-        GENERATOR_PACKAGE,
+        OUTPUT_PACKAGE,
         sections = emptyMap(),
     )
 

@@ -3,6 +3,7 @@ package io.github.nakulov.uidesign.generator.files
 const val FIXTURE_TEXT = "{}\n"
 const val OUTPUT_PATH = "io/example/A.kt"
 const val OUTPUT_TEXT = "class A\n"
+const val SCHEMA_FILE_NAME = "contract.schema.json"
 
 internal fun makeFixtureContracts(): List<TextFile> {
     return listOf(
@@ -12,7 +13,7 @@ internal fun makeFixtureContracts(): List<TextFile> {
 }
 
 internal fun makeFixtureSchema(): TextFile {
-    return TextFile(path = "contract.schema.json", text = FIXTURE_TEXT)
+    return TextFile(path = SCHEMA_FILE_NAME, text = FIXTURE_TEXT)
 }
 
 internal fun makeOutputFiles(): List<TextFile> {

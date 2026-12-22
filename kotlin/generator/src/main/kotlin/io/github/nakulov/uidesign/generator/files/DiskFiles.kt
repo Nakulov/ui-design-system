@@ -22,20 +22,27 @@ internal class DiskFiles(
             .toList()
             .map { path ->
                 TextFile(
-                    path = contracts.relativize(path).invariantSeparatorsPathString,
+                    path = contracts.relativize(path)
+                        .invariantSeparatorsPathString,
                     text = path.readText(),
                 )
             }
             .sortedBy { file -> file.path }
     }
 
-    override fun readSchema(): TextFile = TextFile(path = schema.fileName.toString(), text = schema.readText())
+    override fun readSchema(): TextFile = TextFile(
+        path = schema.fileName
+            .toString(),
+        text = schema.readText(),
+    )
 
     override fun replaceOutput(files: List<TextFile>) {
-        output.toFile().deleteRecursively()
+        output.toFile()
+            .deleteRecursively()
         files.forEach { file ->
             val target = output.resolve(file.path)
-            target.parent.createDirectories()
+            target.parent
+                .createDirectories()
             target.writeText(file.text)
         }
     }

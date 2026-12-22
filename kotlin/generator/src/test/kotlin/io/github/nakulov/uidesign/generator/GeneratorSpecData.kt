@@ -1,9 +1,9 @@
 package io.github.nakulov.uidesign.generator
 
+import io.github.nakulov.uidesign.generator.files.SCHEMA_FILE_NAME
 import io.github.nakulov.uidesign.generator.files.TextFile
 import io.github.nakulov.uidesign.generator.reading.Problem
 
-const val GENERATOR_PACKAGE = "io.github.nakulov.uidesign"
 const val SAMPLE_PATH = "core/sample/Sample.json"
 const val SAMPLE_CONTRACT = """{"name": "Sample", "type": "integer", "min": 0}"""
 const val UNKNOWN_CONTRACT = """{"name": "Sample", "type": "integer", "alias": 1}"""
@@ -24,7 +24,7 @@ public value class Sample(
 """
 
 internal fun makeGeneratorSchema(): TextFile {
-    return TextFile(path = "contract.schema.json", text = "{}")
+    return TextFile(path = SCHEMA_FILE_NAME, text = "{}")
 }
 
 internal fun makeSampleContracts(): List<TextFile> {

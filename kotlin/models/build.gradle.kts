@@ -19,8 +19,13 @@ dependencies {
 }
 
 // Вход — контракты и схема репозитория, вывод — build/: сгенерированный код в git не хранится.
-val contracts = rootProject.layout.projectDirectory.dir(/* path = */ "../contracts")
-val schema = rootProject.layout.projectDirectory.file(/* path = */ "../schemas/contract.schema.json")
+val contracts = rootProject.layout
+    .projectDirectory
+    .dir(/* path = */ "../contracts")
+val schema = rootProject.layout
+    .projectDirectory
+    .file(/* path = */ "../schemas/contract.schema.json")
+val basePackage = "io.github.nakulov.uidesign"
 val generatedDir = layout.buildDirectory.dir(/* path = */ "generated/contracts/commonMain")
 
 val generateModels = tasks.register<JavaExec>(name = "generateModels") {
@@ -32,10 +37,14 @@ val generateModels = tasks.register<JavaExec>(name = "generateModels") {
     argumentProviders.add(
         CommandLineArgumentProvider {
             listOf(
-                contracts.asFile.path,
-                schema.asFile.path,
-                generatedDir.get().asFile.path,
-                "io.github.nakulov.uidesign",
+                contracts.asFile
+                    .path,
+                schema.asFile
+                    .path,
+                generatedDir.get()
+                    .asFile
+                    .path,
+                basePackage,
             )
         },
     )
@@ -44,7 +53,7 @@ val generateModels = tasks.register<JavaExec>(name = "generateModels") {
 kotlin {
     jvm(name = "desktop")
     android {
-        namespace = "io.github.nakulov.uidesign.models"
+        namespace = "$basePackage.models"
         compileSdk = 36
         minSdk = 24
     }
@@ -67,7 +76,13 @@ tasks.named<Test>(name = "desktopTest") {
 
 // Сгенерированный код detekt не проверяет: его вид задаёт KotlinPoet, правила вывода — генератор и его тесты.
 tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
-    exclude { element -> element.file.startsWith(generatedDir.get().asFile) }
+    exclude { element ->
+        element.file
+            .startsWith(
+                generatedDir.get()
+                    .asFile,
+            )
+    }
 }
 
 // Покрытие — только рукописного runtime: сгенерированные модели — данные, их поведение проверяют спеки desktopTest.
@@ -75,7 +90,7 @@ kover {
     reports {
         filters {
             includes {
-                packages("io.github.nakulov.uidesign.runtime")
+                packages("$basePackage.runtime")
             }
         }
     }

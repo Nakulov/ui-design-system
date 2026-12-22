@@ -17,7 +17,10 @@ tasks.test {
     useJUnitPlatform()
     systemProperty(
         /* name = */ "generator.fixtures",
-        /* value = */ layout.projectDirectory.dir(/* path = */ "src/test/fixtures").asFile.path,
+        /* value = */ layout.projectDirectory
+            .dir(/* path = */ "src/test/fixtures")
+            .asFile
+            .path,
     )
 }
 
