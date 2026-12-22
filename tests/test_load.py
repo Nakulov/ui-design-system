@@ -204,6 +204,41 @@ def test_named_type_checked_by_schema(root: Path, data: dict, messages: list[str
     assert report(root) == [f"{SIZE}: {message}" for message in messages]
 
 
+SCALE_VALUE = {"name": "m", "description": "Средний", "value": 12}
+PRIMITIVE_NAMES = "['string', 'boolean', 'integer', 'float', 'color', 'payload']"
+
+
+@pytest.mark.parametrize(
+    ("data", "messages"),
+    [
+        ({"valueType": "integer", "values": [SCALE_VALUE]}, []),
+        ({"valueType": {"$ref": "SizeStyle"}, "values": [SCALE_VALUE | {"value": {}}]}, []),
+        ({"valueType": "integer"}, ["values/0: 'value' is a required property"]),
+        ({"values": [SCALE_VALUE]}, ["values/0: поле «value» здесь не допускается"]),
+        (
+            {"valueType": "integer", "values": [SCALE_VALUE | {"value": None}]},
+            ["values/0/value: None should not be valid under {'type': 'null'}"],
+        ),
+        ({"valueType": "bogus", "values": [SCALE_VALUE]}, [f"valueType: 'bogus' is not one of {PRIMITIVE_NAMES}"]),
+        (
+            {"valueType": {"$ref": "SizeStyle", "extra": 1}, "values": [SCALE_VALUE | {"value": {}}]},
+            [f"valueType: {{'$ref': 'SizeStyle', 'extra': 1}} is not one of {PRIMITIVE_NAMES}"],
+        ),
+    ],
+)
+def test_value_type_checked_by_schema(root: Path, data: dict, messages: list[str]) -> None:
+    write(root, SIZE, dumps(ENUM | data))
+
+    assert report(root) == [f"{SIZE}: {message}" for message in messages]
+
+
+def test_value_type_only_for_enum(root: Path) -> None:
+    data = {"name": "Size", "type": "oneOf", "description": "Размер", "valueType": "integer"}
+    write(root, SIZE, dumps(data | {"oneOf": [{"name": "a", "type": "integer"}]}))
+
+    assert report(root) == [f"{SIZE}: корень: поле «valueType» здесь не допускается"]
+
+
 EXTENDS = {"extends": "core/component/Component"}
 
 

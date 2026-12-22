@@ -20,6 +20,12 @@ APPEARANCE = (
 PROPERTIES = "(docs/project/contracts/format.md, «Свойства»)"
 COMPONENTS = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
 BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
+SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
+SCALE = "contracts/foundation/size/definitions/SizeScale.json"
+STYLE = (
+    "contracts/foundation/size/definitions/SizeStyle.json",
+    {"type": "object", "properties": [{"name": "blur", "type": "float", "min": 0, "required": True}]},
+)
 PERCENT = ("contracts/foundation/size/definitions/Percent.json", {"type": "integer", "min": 0, "max": 100})
 LABEL = ("contracts/foundation/size/definitions/Label.json", {"type": "string"})
 
@@ -363,7 +369,7 @@ def test_not_less_than_named_number() -> None:
 def test_not_less_than_named_string() -> None:
     label = prop("label", **{"$ref": "Label"})
     target = f"«a»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
-    kind = f"«b»: notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
+    kind = f"«b»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}"
 
     assert report(size(label, prop("a", notLessThan="label", **{"$ref": "Percent"})), PERCENT, LABEL) == [target]
     assert report(size(prop("low", type="integer"), prop("b", notLessThan="low", **{"$ref": "Label"})), LABEL) == [kind]
@@ -382,24 +388,109 @@ def test_not_less_than_itself() -> None:
     ]
 
 
-def test_not_less_than_without_single_number() -> None:
+def test_not_less_than_without_number() -> None:
+    message = f"notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}"
     numbers = [{"name": name, "type": "integer"} for name in ("count", "share")]
-    source = (SOURCE, {"type": "oneOf", "oneOf": numbers})
-    message = f"notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
-    names = (
-        SOURCE,
-        {"type": "oneOf", "oneOf": [{"name": "path", "type": "string"}, {"name": "url", "type": "string"}]},
-    )
-    one = (
-        SOURCE,
-        {"type": "oneOf", "oneOf": [{"name": "count", "type": "integer"}, {"name": "url", "type": "string"}]},
-    )
+    names = [{"name": name, "type": "string"} for name in ("path", "url")]
     contract = image(
         prop("low", type="integer"),
         prop("a", type="string", notLessThan="low"),
         prop("b", notLessThan="low", **{"$ref": "ImageSource"}),
     )
 
-    assert report(COMPONENT, APPEARANCE, source, contract) == [f"«a»: {message}", f"«b»: {message}"]
-    assert report(COMPONENT, APPEARANCE, names, contract) == [f"«a»: {message}", f"«b»: {message}"]
-    assert report(COMPONENT, APPEARANCE, one, contract) == [f"«a»: {message}"]
+    assert report(COMPONENT, APPEARANCE, (SOURCE, {"type": "oneOf", "oneOf": numbers}), contract) == [f"«a»: {message}"]
+    assert report(COMPONENT, APPEARANCE, (SOURCE, {"type": "oneOf", "oneOf": names}), contract) == [
+        f"«a»: {message}",
+        f"«b»: {message}",
+    ]
+
+
+SIZE_CUSTOM = "contracts/foundation/size/definitions/SizeCustom.json"
+SIZE_REF = {"$ref": "foundation/size/Size"}
+
+
+def between_scales(scale_type: object, value: object, custom: dict | None = None) -> list[str]:
+    elements = [{"$ref": "SizeScale", "inline": True}]
+    others = []
+    if custom is not None:
+        elements.append({"$ref": "SizeCustom", "name": "custom"})
+        others.append((SIZE_CUSTOM, custom))
+    main = (SIZE, {"type": "oneOf", "oneOf": elements})
+    scale = (SCALE, {"type": "enum", "valueType": scale_type, "values": [{"name": "s", "value": value}]})
+    contract = image(prop("low", **SIZE_REF), prop("high", notLessThan="low", **SIZE_REF))
+    return report(COMPONENT, APPEARANCE, main, scale, contract, *others)
+
+
+NUMBER_CUSTOM = {"type": "object", "properties": [prop("value", type="integer")]}
+
+
+@pytest.mark.parametrize(
+    ("scale_type", "value", "custom"),
+    [
+        ("integer", 8, NUMBER_CUSTOM),
+        ("string", "s", NUMBER_CUSTOM),
+        ("integer", 8, {"type": "object", "properties": [prop("value", type="string")]}),
+    ],
+)
+def test_not_less_than_between_scales(scale_type: object, value: object, custom: dict) -> None:
+    assert between_scales(scale_type, value, custom) == []
+
+
+@pytest.mark.parametrize(
+    ("scale_type", "value", "custom"),
+    [
+        ("string", "s", None),
+        ("string", "s", {"type": "object", "properties": [prop("value", type="string")]}),
+        ("string", "s", {"type": "object", "properties": [prop("amount", type="integer")]}),
+    ],
+)
+def test_not_less_than_between_scales_without_number(scale_type: object, value: object, custom: dict | None) -> None:
+    assert between_scales(scale_type, value, custom) == [
+        f"«high»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}",
+        f"«high»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}",
+    ]
+
+
+def scale(kind: object, values: list[object], *others: tuple[str, dict]) -> list[str]:
+    items = [{"name": f"v{number}", "value": value} for number, value in enumerate(values)]
+    main = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}]})
+    return report(main, (SCALE, {"type": "enum", "valueType": kind, "values": items}), *others)
+
+
+def test_scale_values_of_value_type() -> None:
+    assert scale("integer", [12, "x", 1.5]) == ["«v1».value: 'x' — не integer", "«v2».value: 1.5 — не integer"]
+    assert scale({"$ref": "SizeStyle"}, [{"blur": 2}, {"blur": -1}, {}], STYLE) == [
+        "«v1».value.blur: -1 — меньше 0",
+        "«v2».value: нет обязательного поля «blur»",
+    ]
+
+
+def test_scale_value_type_not_object() -> None:
+    assert scale({"$ref": "Percent"}, [1], PERCENT) == [
+        f"valueType ссылается на Percent типа integer, а не object {SCALES}"
+    ]
+
+
+def test_scale_color_only_custom() -> None:
+    roles = "contracts/foundation/colorRole"
+    role = (
+        f"{roles}/ColorRole.json",
+        {
+            "type": "oneOf",
+            "oneOf": [{"$ref": "ColorRoleScale", "inline": True}, {"$ref": "ColorRoleCustom", "name": "custom"}],
+        },
+    )
+    names = (f"{roles}/definitions/ColorRoleScale.json", {"type": "enum", "values": [{"name": "shadow"}]})
+    pair = (
+        f"{roles}/definitions/ColorRoleCustom.json",
+        {"type": "object", "properties": [prop("light", type="color"), prop("dark", type="color")]},
+    )
+    shadow = (
+        "contracts/foundation/size/definitions/SizeStyle.json",
+        {"type": "object", "properties": [prop("color", **{"$ref": "foundation/colorRole/ColorRole"})]},
+    )
+    custom = {"color": {"custom": {"light": "#000000", "dark": "#FFFFFF"}}}
+
+    assert scale({"$ref": "SizeStyle"}, [custom, {"color": "shadow"}], shadow, role, names, pair) == [
+        f"«v1».value.color: роль цвета в величине закрытой шкалы не допускается — только custom {SCALES}"
+    ]

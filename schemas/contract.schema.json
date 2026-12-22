@@ -46,6 +46,9 @@
     "max": {
       "$ref": "#/$defs/max"
     },
+    "valueType": {
+      "$ref": "#/$defs/valueType"
+    },
     "values": {
       "type": "array",
       "minItems": 1,
@@ -88,6 +91,53 @@
   "allOf": [
     {
       "$ref": "#/$defs/numberBounds"
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "enum"
+          }
+        }
+      },
+      "then": {
+        "if": {
+          "required": [
+            "valueType"
+          ]
+        },
+        "then": {
+          "properties": {
+            "values": {
+              "items": {
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "values": {
+              "items": {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "valueType"
+          ]
+        }
+      }
     },
     {
       "if": {
@@ -331,6 +381,26 @@
         "payload"
       ]
     },
+    "valueType": {
+      "description": "Тип величин закрытой шкалы: примитив или ссылка на контракт типа object (docs/project/contracts/format.md, «Перечисления»); тип контракта по ссылке проверяет tools/validate.py.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/primitiveType"
+        },
+        {
+          "type": "object",
+          "required": [
+            "$ref"
+          ],
+          "properties": {
+            "$ref": {
+              "$ref": "#/$defs/ref"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "namedType": {
       "description": "Примитив именованного типа: контракт с таким type — тип над примитивом со своим именем, границами и подсказкой sample (docs/project/contracts/format.md, «Именованные типы»).",
       "enum": [
@@ -567,6 +637,12 @@
         },
         "description": {
           "$ref": "#/$defs/description"
+        },
+        "value": {
+          "description": "Величина значения закрытой шкалы, записанная по valueType перечисления (docs/project/contracts/format.md, «Перечисления»); запись проверяет tools/validate.py.",
+          "not": {
+            "type": "null"
+          }
         },
         "releaseVersions": {
           "$ref": "#/$defs/releaseVersions"

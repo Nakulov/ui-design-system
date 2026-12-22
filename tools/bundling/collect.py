@@ -3,12 +3,24 @@
 import re
 from pathlib import Path
 
-from registry.contracts import DEFAULT_THEME, DEMOS, ICON, ROOT, SCREENS, Contract, Registry, element_id, ref_id
+from registry.contracts import (
+    COLOR_ROLE,
+    DEFAULT_THEME,
+    DEMOS,
+    ICON,
+    ROOT,
+    SCREENS,
+    Contract,
+    Registry,
+    element_id,
+    ref_id,
+)
 from validation.repo import Json, Repo
 
 SPEC_VERSIONS = Path("spec-versions.json")
 SCREENS_DIR = SCREENS.relative_to(ROOT)
 SECTION = re.compile(r"^## (.+)$", re.MULTILINE)
+DEFAULT_MODE = "default"  # режим величин закрытой шкалы из контракта (bundle.md, «Значения»)
 
 
 def collect(repo: Repo, source: dict[str, Json]) -> dict[str, Json]:
@@ -66,7 +78,43 @@ def _values(repo: Repo) -> dict[str, Json]:
                 for mode in data["modes"]
             ],
         }
+    for contract in repo.registry:
+        scale = repo.registry.scale(contract)
+        if contract.kind == "public" and scale is not None:
+            result[contract.id] = _scale_values(repo.registry, scale)
     return result
+
+
+def _scale_values(registry: Registry, scale: Contract) -> Json:
+    """Величины закрытой шкалы из контракта — как файл значений (bundle.md, «Значения»).
+
+    Режимы — `default`, а если в величине есть цвет `ColorRole` — режимы его пары `custom`.
+    """
+    colors = registry.color_fields(registry.value_type(scale))
+    modes = _color_modes(registry) if colors else [DEFAULT_MODE]
+    return {
+        "valueType": _rewrite_refs(scale.data["valueType"], scale.path),
+        "modes": [
+            {
+                "name": mode,
+                "values": {item["name"]: _in_mode(item["value"], colors, mode) for item in scale.data["values"]},
+            }
+            for mode in modes
+        ],
+    }
+
+
+def _color_modes(registry: Registry) -> list[str]:
+    """Режимы цвета — свойства варианта `custom` у `ColorRole`."""
+    custom = next(variant.target for variant in registry.variants(registry.by_id[COLOR_ROLE]) if variant.has_data)
+    return [prop["name"] for prop in registry.properties(custom)]
+
+
+def _in_mode(value: Json, colors: set[str], mode: str) -> Json:
+    """Величина в режиме: пара `custom` заменена цветом режима; роль в величине шкалы запрещает валидатор."""
+    if not colors:
+        return value
+    return {key: item["custom"][mode] if key in colors else item for key, item in value.items()}
 
 
 def _value(node: Json, file: Path) -> Json:

@@ -1,0 +1,19 @@
+{
+  "name": "ColorRoleCustom",
+  "type": "object",
+  "description": "Произвольный цвет вне ролей: отдельно для светлого и тёмного режима",
+  "properties": [
+    {
+      "name": "light",
+      "type": "color",
+      "required": true,
+      "description": "Цвет в светлом режиме"
+    },
+    {
+      "name": "dark",
+      "type": "color",
+      "required": true,
+      "description": "Цвет в тёмном режиме"
+    }
+  ]
+}

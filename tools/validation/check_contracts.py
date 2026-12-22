@@ -11,7 +11,6 @@ from registry.contracts import (
     ROOT,
     Contract,
     Registry,
-    expand,
     id_path,
     is_element,
     is_preset,
@@ -27,6 +26,7 @@ from validation.repo import Json, Repo, contract_path
 # (docs/project/contracts/format.md, «Ссылки на другие контракты»).
 REF = re.compile(r"([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*")
 BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
+SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
 
 
 def check_refs(repo: Repo) -> Iterator[Problem]:
@@ -90,6 +90,7 @@ def check_contracts(repo: Repo) -> Iterator[Problem]:
             yield Problem(contract_path(contract), "вспомогательное определение, на которое никто не ссылается")
         for message in (
             *_bound_messages(contract.data),
+            *_scale_messages(repo.registry, contract),
             *_property_messages(repo.registry, contract),
             *_variant_messages(repo.registry, contract),
             *_hint_messages(repo.registry, contract),
@@ -210,15 +211,45 @@ def _bound_messages(item: dict[str, Json]) -> Iterator[str]:
         yield f"«{item['name']}»: exclusiveMin {bounds['exclusiveMin']} не меньше max {bounds['max']} {BOUNDS}"
 
 
+def _scale_messages(registry: Registry, contract: Contract) -> Iterator[str]:
+    """Величины значений закрытой шкалы записаны по её `valueType`."""
+    if "valueType" not in contract.data:
+        return
+    kind = registry.value_type(contract)
+    if kind is None:
+        return
+    if isinstance(kind, Contract) and kind.type != "object":
+        yield f"valueType ссылается на {kind.name} типа {kind.type}, а не object {SCALES}"
+        return
+    for item in contract.data["values"]:
+        errors = list(registry.checked_errors(item["value"], kind, {}, f"«{item['name']}».value"))
+        yield from errors or _role_messages(registry, kind, item)
+
+
+def _role_messages(registry: Registry, kind: str | Contract, item: dict[str, Json]) -> Iterator[str]:
+    """Цвет в величине шкалы — пара `custom`: стиль эффекта Figma строится по цвету, а не по переменной роли."""
+    for name in sorted(registry.color_fields(kind)):
+        if isinstance(item["value"].get(name), str):
+            yield (
+                f"«{item['name']}».value.{name}: роль цвета в величине закрытой шкалы не допускается — "
+                f"только custom {SCALES}"
+            )
+
+
 def _not_less_than_messages(registry: Registry, contract: Contract, prop: dict[str, Json]) -> Iterator[str]:
     other = next((item for item in _properties(contract) if item["name"] == prop["notLessThan"]), None)
-    if other is None or other is prop or registry.primitive(contract, other) not in NUMBERS:
+    if other is None or other is prop or not _has_number(registry, contract, other):
         yield f"«{prop['name']}»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
-    target = registry.resolve(contract, prop.get("$ref"))
-    variants = registry.variants(target) if target else []
-    numbers = [variant for variant in variants if expand(variant.target, {})[0] in NUMBERS]
-    if registry.primitive(contract, prop) not in NUMBERS and len(numbers) != 1:
-        yield f"«{prop['name']}»: notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
+    if not _has_number(registry, contract, prop):
+        yield f"«{prop['name']}»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}"
+
+
+def _has_number(registry: Registry, contract: Contract, prop: dict[str, Json]) -> bool:
+    """Свойство — число или `oneOf` с вариантом, который несёт число (format.md, «Границы чисел»)."""
+    kind = registry.primitive(contract, prop)
+    if isinstance(kind, Contract):
+        return kind.type == "oneOf" and any(registry.carries_number(variant) for variant in registry.variants(kind))
+    return kind in NUMBERS
 
 
 def _variant_messages(registry: Registry, contract: Contract) -> Iterator[str]:

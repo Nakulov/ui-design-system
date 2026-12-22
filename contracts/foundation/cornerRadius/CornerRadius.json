@@ -12,6 +12,13 @@
     {
       "$ref": "CornerRadiusScale",
       "inline": true
+    },
+    {
+      "$ref": "CornerRadiusCustom",
+      "name": "custom",
+      "releaseVersions": {
+        "figma": "notReleased"
+      }
     }
   ]
 }

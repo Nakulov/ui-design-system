@@ -59,7 +59,7 @@ def check_elements(repo: Repo) -> Iterator[Problem]:
 
 
 def check_previews(repo: Repo) -> Iterator[Problem]:
-    """Проверяет, что превью есть у каждой публичной foundation-сущности с файлом значений и только у неё.
+    """Проверяет, что превью есть у каждой публичной foundation-сущности с величинами и только у неё.
 
     Args:
         repo: Содержимое репозитория.
@@ -72,7 +72,7 @@ def check_previews(repo: Repo) -> Iterator[Problem]:
         for contract in repo.registry
         if contract.kind == "public"
         and contract.layer == "foundation"
-        and DEFAULT_THEME / f"{contract.name}.values.json" in repo.values
+        and (DEFAULT_THEME / f"{contract.name}.values.json" in repo.values or repo.registry.scale(contract) is not None)
     }
     for path, contract in sorted(expected.items()):
         if path not in repo.files:

@@ -19,11 +19,11 @@
 | `figma.json`                         | Отображение в Figma: области применения переменных.        |
 | `preview.json`                       | Превью величины на странице документации Figma.            |
 
-Величины шкалы задаются в темах: по умолчанию — `themes/default/BorderWidth.values.json`.
+Величины шкалы записаны в контракте: поле `value` значений `definitions/BorderWidthScale.json`. Тема их не меняет.
 
 ## Варианты
 
-Величины справочные: источником истины является `themes/default/BorderWidth.values.json`.
+Величины справочные: источником истины является `definitions/BorderWidthScale.json`.
 
 | Вариант  | Величина по умолчанию |
 |----------|-----------------------|
@@ -37,16 +37,17 @@
 
 ```kotlin
 sealed interface BorderWidth {
-    data object Zero : BorderWidth
-    data object S : BorderWidth
-    data object M : BorderWidth
-    data object L : BorderWidth
-    data class Custom(val value: Int) : BorderWidth
+    val value: Int
+
+    data object Zero : BorderWidth { override val value = 0 }
+    data object S : BorderWidth { override val value = 1 }
+    data object M : BorderWidth { override val value = 2 }
+    data object L : BorderWidth { override val value = 4 }
+    data class Custom(override val value: Int) : BorderWidth
 }
 ```
 
-Величины значений шкалы не входят в тип: они генерируются из темы и берутся из неё, например
-`LocalBorderWidthValues.current.of(BorderWidth.S)`. `Custom` несёт собственную величину.
+Величина входит в тип: общее поле `value`, у `Custom` — собственная, например `BorderWidth.S.value`.
 
 ## Рекомендации по использованию
 

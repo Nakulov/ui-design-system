@@ -17,7 +17,22 @@ def errors(value: object, *properties: dict) -> list[str]:
     size = {"name": "Size", "type": "object", "properties": list(properties)}
     mode = {"name": "Mode", "type": "enum", "values": [{"name": "unlimited"}]}
     share = {"name": "Share", "type": "oneOf", "oneOf": [{"$ref": "Percent"}, AUTO]}
+    scale = {"name": "Scale", "type": "enum", "valueType": "integer"}
+    scale["values"] = [{"name": "none"}, {"name": "s", "value": 8}, {"name": "l", "value": 16}]
+    step = {
+        "name": "Step",
+        "type": "oneOf",
+        "oneOf": [{"$ref": "Scale", "inline": True}, {"$ref": "Custom", "name": "custom"}],
+    }
+    custom = {
+        "name": "Custom",
+        "type": "object",
+        "properties": [{"name": "value", "type": "integer", "required": True}],
+    }
     files = {
+        "Scale": scale,
+        "Step": step,
+        "Custom": custom,
         "Size": size,
         "Rows": rows,
         "Mode": mode,
@@ -91,6 +106,22 @@ def test_not_less_than(value: dict, messages: list[str]) -> None:
     high = prop("high", notLessThan="low", **{"$ref": "Rows"})
 
     assert errors(value, prop("low", type="integer"), high) == messages
+
+
+@pytest.mark.parametrize(
+    ("value", "messages"),
+    [
+        ({"low": "l", "high": "s"}, ["size.high: 8 — меньше «low» (16)"]),
+        ({"low": "s", "high": "l"}, []),
+        ({"low": "l", "high": {"custom": {"value": 8}}}, ["size.high: 8 — меньше «low» (16)"]),
+        ({"low": {"custom": {"value": 8}}, "high": "l"}, []),
+        ({"low": "l", "high": "none"}, []),
+    ],
+)
+def test_not_less_than_between_scales(value: dict, messages: list[str]) -> None:
+    low, high = prop("low", **{"$ref": "Step"}), prop("high", notLessThan="low", **{"$ref": "Step"})
+
+    assert errors(value, low, high) == messages
 
 
 def test_expand() -> None:
@@ -210,3 +241,52 @@ def test_overrides_narrow_base_fields(
     registry = component_registry(BADGE)
 
     assert list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge")) == messages
+
+
+SCALE = {"name": "SizeScale", "type": "enum", "valueType": "integer", "values": [{"name": "m", "value": 12}]}
+INLINE = {"name": "Size", "type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}]}
+
+
+def scales(*contracts: dict) -> Registry:
+    folder = ROOT / "contracts/foundation/size"
+    return Registry(
+        [
+            Contract(folder / ("" if data["name"] == "Size" else "definitions") / f"{data['name']}.json", data)
+            for data in contracts
+        ]
+    )
+
+
+def test_scale_of_one_of_and_enum() -> None:
+    registry = scales(INLINE, SCALE)
+    scale = registry.by_id["foundation/size/SizeScale"]
+
+    assert registry.scale(registry.by_id[SIZE]) is scale
+    assert registry.scale(scale) is scale
+
+
+@pytest.mark.parametrize(
+    "contracts",
+    [
+        (INLINE, {"name": "SizeScale", "type": "enum", "values": [{"name": "m"}]}),
+        ({"name": "Size", "type": "object", "properties": []},),
+        ({"name": "Size", "type": "enum", "values": [{"name": "m"}]},),
+    ],
+)
+def test_no_scale(contracts: tuple[dict, ...]) -> None:
+    registry = scales(*contracts)
+
+    assert registry.scale(registry.by_id[SIZE]) is None
+
+
+def test_value_type() -> None:
+    style = {"name": "SizeStyle", "type": "object", "properties": []}
+    registry = scales(SCALE | {"valueType": {"$ref": "SizeStyle"}}, style)
+    scale = registry.by_id["foundation/size/SizeScale"]
+
+    primitive = scales(SCALE)
+    broken = scales(SCALE | {"valueType": {"$ref": "Nope"}})
+
+    assert primitive.value_type(primitive.by_id["foundation/size/SizeScale"]) == "integer"
+    assert registry.value_type(scale) is registry.by_id["foundation/size/SizeStyle"]
+    assert broken.value_type(broken.by_id["foundation/size/SizeScale"]) is None

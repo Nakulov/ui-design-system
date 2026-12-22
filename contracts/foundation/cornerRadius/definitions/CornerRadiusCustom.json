@@ -1,0 +1,14 @@
+{
+  "name": "CornerRadiusCustom",
+  "type": "object",
+  "description": "Произвольный радиус скругления вне шкалы",
+  "properties": [
+    {
+      "name": "value",
+      "type": "integer",
+      "min": 0,
+      "required": true,
+      "description": "Радиус скругления в условных единицах"
+    }
+  ]
+}

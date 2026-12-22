@@ -130,6 +130,74 @@ def test_values_of_default_theme() -> None:
     }
 
 
+def test_values_from_contract() -> None:
+    folder = ROOT / "contracts/foundation/spacing"
+    scale = {"name": "SpacingScale", "type": "enum", "valueType": "integer"}
+    registry = Registry(
+        [
+            Contract(
+                folder / "Spacing.json",
+                {"name": "Spacing", "type": "oneOf", "oneOf": [{"$ref": "SpacingScale", "inline": True}]},
+            ),
+            Contract(
+                folder / "definitions/SpacingScale.json",
+                scale | {"values": [{"name": "s", "value": 8}, {"name": "m", "value": 12}]},
+            ),
+        ]
+    )
+    values = bundle(registry=registry)["values"]
+
+    assert values["foundation/spacing/Spacing"] == {
+        "valueType": "integer",
+        "modes": [{"name": "default", "values": {"s": 8, "m": 12}}],
+    }
+    assert "foundation/spacing/SpacingScale" not in values
+
+
+def foundation(path: str, **data: Json) -> Contract:
+    return Contract(ROOT / "contracts/foundation" / path, {"name": Path(path).stem} | data)
+
+
+SHADOW = {"blur": 3, "color": {"custom": {"light": "#0000001F", "dark": "#00000052"}}}
+SHADOWS = Registry(
+    [
+        foundation(
+            "colorRole/ColorRole.json",
+            type="oneOf",
+            oneOf=[{"$ref": "ColorRoleScale", "inline": True}, {"$ref": "ColorRoleCustom", "name": "custom"}],
+        ),
+        foundation("colorRole/definitions/ColorRoleScale.json", type="enum", values=[{"name": "shadow"}]),
+        foundation(
+            "colorRole/definitions/ColorRoleCustom.json",
+            type="object",
+            properties=[{"name": "light", "type": "color"}, {"name": "dark", "type": "color"}],
+        ),
+        foundation("elevation/Elevation.json", type="oneOf", oneOf=[{"$ref": "ElevationScale", "inline": True}]),
+        foundation(
+            "elevation/definitions/ElevationScale.json",
+            type="enum",
+            valueType={"$ref": "ElevationStyle"},
+            values=[{"name": "s", "value": SHADOW}],
+        ),
+        foundation(
+            "elevation/definitions/ElevationStyle.json",
+            type="object",
+            properties=[{"name": "blur", "type": "float"}, {"name": "color", "$ref": "foundation/colorRole/ColorRole"}],
+        ),
+    ]
+)
+
+
+def test_scale_colors_by_mode() -> None:
+    assert bundle(registry=SHADOWS)["values"]["foundation/elevation/Elevation"] == {
+        "valueType": {"$ref": "foundation/elevation/ElevationStyle"},
+        "modes": [
+            {"name": "light", "values": {"s": {"blur": 3, "color": "#0000001F"}}},
+            {"name": "dark", "values": {"s": {"blur": 3, "color": "#00000052"}}},
+        ],
+    }
+
+
 def test_icons_with_drawings() -> None:
     assert bundle()["icons"] == {f"{ICON}#check": {"svg": "<svg/>", "mirrored": False}}
 
