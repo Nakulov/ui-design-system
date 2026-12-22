@@ -206,7 +206,7 @@
 - PR 6: поведение моделей проверено в CI
   - [x] Задача 12: поведение сгенерированных моделей
   - [x] Задача 13: шаг CI «Модели Kotlin»
-  - [ ] Задача 14: документация зоны `kotlin/`
+  - [x] Задача 14: документация зоны `kotlin/`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -5447,7 +5447,7 @@
 
 Тест: не применим — документация.
 
-- [ ] 1. `docs/project/architecture/README.md`:
+- [x] 1. `docs/project/architecture/README.md`:
   - в схему под первой строкой `contracts/ + …` добавить вторую:
     ```
     contracts/ + schemas/ → kotlin/generator → kotlin/models (модели Kotlin, KMP)
@@ -5464,22 +5464,22 @@
     ```markdown
     - `kotlin/` читает `contracts/` и `schemas/` и ничего в них не пишет. Модель в коде неверна — правится генератор или контракт, а не вывод в `build/`. Новая конструкция формата — сначала генератор (`Constructs` и таблица конструкций), иначе генерация падает с ошибкой «генератор не знает».
     ```
-- [ ] 2. `docs/project/README.md`:
+- [x] 2. `docs/project/README.md`:
   - в таблицу после строки «меняешь код в `tools/`»:
     ```markdown
     | меняешь генератор или модели в `kotlin/` | [architecture/README.md](architecture/README.md), [contracts/format.md](contracts/format.md) | `kotlin build` |
     ```
   - в блок «Команды» последней строкой: `kotlin/gradlew -p kotlin build                     # генератор и модели Kotlin`
   - абзац под блоком: было «CI запускает то же в задании `check`, кроме `sync.py`, `presets.py` и `validate_model.py`.» стало «CI запускает то же в задании `check`, кроме `sync.py`, `presets.py` и `validate_model.py`; `kotlin build` — в PR, который меняет `contracts/`, `schemas/`, `kotlin/` или `check.yml`, и на каждом слиянии в `dev`.»
-- [ ] 3. Коммит: «Зона kotlin/ в правилах проекта».
+- [x] 3. Коммит: «Зона kotlin/ в правилах проекта».
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
 - [ ] Что даёт этот PR — проверено: шаг «Модели Kotlin» прошёл в CI этого PR (`gh pr checks` — `check` зелёный)
-- [ ] Крайние случаи обработаны: PR без изменений `contracts/`, `schemas/`, `kotlin/` пропускает шаг; push в `dev` — всегда
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `docs/project/architecture/README.md`, `docs/project/README.md`
+- [x] Крайние случаи обработаны: PR без изменений `contracts/`, `schemas/`, `kotlin/` пропускает шаг; push в `dev` — всегда
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `docs/project/architecture/README.md`, `docs/project/README.md`
 
 ## Открыто
 - Ожидаемые тексты `KotlinOutputSpecData` и `GeneratorSpecData` записаны по исходникам KotlinPoet 2.5.0, без прогона: расхождение в пробелах или порядке членов правит исполнитель (задача 8, шаг 8, ⚠️ в «Прогрессе»), в типах или значениях — останавливается и сообщает пользователю — до приёмки PR 4.
