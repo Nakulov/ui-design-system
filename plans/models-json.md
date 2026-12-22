@@ -284,7 +284,7 @@
   - [x] Приёмка
 - PR 6: образцы контрактов проходят разбор и запись
   - [x] Задача 16: генератор читает тему и пишет спеку образцов
-  - [ ] Задача 17: CI и устройство репозитория описывают чтение темы
+  - [x] Задача 17: CI и устройство репозитория описывают чтение темы
   - [ ] Приёмка
 - PR 7: long-ветка содержит свежий `dev`
   - [ ] Задача 18: свежий `dev` влит в long-ветку
@@ -4411,22 +4411,22 @@
 
 Тест: не применим — текст правил и фильтр путей без логики. Фильтр проверит CI этого PR: в PR меняется `check.yml`, поэтому `kotlin build` запустится.
 
-- [ ] 1. Строка 8:
+- [x] 1. Строка 8:
   ```
   contracts/ + schemas/ + themes/default → kotlin/generator → kotlin/models (модели Kotlin, KMP, и спека образцов)
   ```
-- [ ] 2. Строка 24, колонка «От чего зависит»: `` `contracts/`, `schemas/`, имена ролей `themes/default/*.values.json` ``. В колонке «Что в нём» после «и в git не хранится» добавить «; там же — спека образцов `desktopTest`».
-- [ ] 3. Строка 47 — правило:
+- [x] 2. Строка 24, колонка «От чего зависит»: `` `contracts/`, `schemas/`, имена ролей `themes/default/*.values.json` ``. В колонке «Что в нём» после «и в git не хранится» добавить «; там же — спека образцов `desktopTest`».
+- [x] 3. Строка 47 — правило:
   ```markdown
   - `kotlin/` читает `contracts/`, `schemas/` и имена ролей `themes/default/*.values.json` и ничего в них не пишет. Имена ролей нужны только спеке образцов: библиотека ролей не содержит, роли задаёт продукт. Модель в коде неверна — правится генератор или контракт, а не вывод в `build/`. Новая конструкция формата — сначала генератор (`Constructs` и таблица конструкций), иначе генерация падает с ошибкой «генератор не знает».
   - `Json` моделей — `UiDesignJson`: строгий разбор до #354 (`ignoreUnknownKeys = false`, `coerceInputValues = false`). Это отступление от KT-KIT-11 банка: формат контрактов закрыт, незнакомый ключ — ошибка контракта, а не поле нового сервера. Спека образцов берёт этот же `Json` в `withJson`.
   ```
-- [ ] 4. `.github/workflows/check.yml:38` — в `git diff` после `schemas` добавить `themes`:
+- [x] 4. `.github/workflows/check.yml:38` — в `git diff` после `schemas` добавить `themes`:
   ```yaml
             if [ "$EVENT" != "pull_request" ] || git diff --name-only "origin/$BASE...HEAD" -- contracts schemas themes kotlin .github/workflows/check.yml | grep -q .; then
   ```
-- [ ] 5. `docs/project/README.md:42` — «в PR, который меняет `contracts/`, `schemas/`, `kotlin/` или `check.yml`» заменить на «в PR, который меняет `contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`».
-- [ ] 6. Коммит «CI и устройство репозитория: kotlin читает имена ролей темы»
+- [x] 5. `docs/project/README.md:42` — «в PR, который меняет `contracts/`, `schemas/`, `kotlin/` или `check.yml`» заменить на «в PR, который меняет `contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`».
+- [x] 6. Коммит «CI и устройство репозитория: kotlin читает имена ролей темы»
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL

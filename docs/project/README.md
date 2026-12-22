@@ -39,7 +39,7 @@ npm --prefix figma-plugin run build
 kotlin/gradlew -p kotlin build                     # генератор и модели Kotlin
 ```
 
-CI запускает то же в задании `check`, кроме `sync.py`, `presets.py` и `validate_model.py`; `kotlin build` — в PR, который меняет `contracts/`, `schemas/`, `kotlin/` или `check.yml`, и на каждом слиянии в `dev`. Забытый запуск первых двух ловит `validate.py`.
+CI запускает то же в задании `check`, кроме `sync.py`, `presets.py` и `validate_model.py`; `kotlin build` — в PR, который меняет `contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`, и на каждом слиянии в `dev`. Забытый запуск первых двух ловит `validate.py`.
 
 ## Тесты Python
 
