@@ -29,6 +29,26 @@ public value class Sample(
     }
 }
 """
+const val SAMPLE_ENTRY_KOTLIN = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign
+
+import io.github.nakulov.uidesign.runtime.json.UiDesignJsonBuilder
+import kotlinx.serialization.json.Json
+
+/**
+ * Json моделей дизайн-системы: реализации библиотеки уже зарегистрированы, продукт добавляет
+ * свои в [configureConsumer] — `component<…>()`, роли шкал, `payload<…>()`. Повтор регистрации —
+ * [IllegalArgumentException]; ошибки разбора и записи — `SerializationException`, наследник
+ * [IllegalArgumentException].
+ */
+public object UiDesignJson {
+    public operator fun invoke(configureConsumer: UiDesignJsonBuilder.() -> Unit = {}): Json {
+        val builder = UiDesignJsonBuilder()
+        configureConsumer(builder)
+        return builder.build()
+    }
+}
+"""
 
 internal fun makeGeneratorSchema(): TextFile {
     return TextFile(path = SCHEMA_FILE_NAME, text = "{}")
@@ -63,7 +83,10 @@ internal fun makeSampleContracts(): List<TextFile> {
 }
 
 internal fun makeSampleOutput(): List<TextFile> {
-    return listOf(TextFile(path = "io/github/nakulov/uidesign/core/sample/Sample.kt", text = SAMPLE_KOTLIN))
+    return listOf(
+        TextFile(path = "io/github/nakulov/uidesign/UiDesignJson.kt", text = SAMPLE_ENTRY_KOTLIN),
+        TextFile(path = "io/github/nakulov/uidesign/core/sample/Sample.kt", text = SAMPLE_KOTLIN),
+    )
 }
 
 internal fun makeUnknownContracts(): List<TextFile> {

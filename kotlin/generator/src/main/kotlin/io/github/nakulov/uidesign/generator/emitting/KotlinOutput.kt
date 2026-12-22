@@ -7,6 +7,8 @@ import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Name
 import io.github.nakulov.uidesign.generator.linking.TypeUse
 
+private const val REGISTRATION = "Registration"
+
 // Файлы — по пути: вывод детерминирован.
 internal class KotlinOutput(
     basePackage: String,
@@ -54,6 +56,7 @@ internal class KotlinOutput(
         annotations,
     )
     private val serializers = SerializerEmitter(names, types)
+    private val registration = RegistrationEmitter(names, types)
     private val named = NamedEmitter(
         fields,
         requires,
@@ -65,8 +68,32 @@ internal class KotlinOutput(
             getTypes(declaration).map { type -> makeTypeFile(declaration.name, type) }
         }
         val narrowed = getNarrowedTypes().map { (union, type) -> makeTypeFile(union, type) }
-        return (own + narrowed).map { spec -> files.toTextFile(spec) }
+        val registrations = declarations.mapNotNull { declaration -> findRegistrationFile(declaration) }
+        return (own + narrowed + registrations + makeEntryFile()).map { spec -> files.toTextFile(spec) }
             .sortedBy { file -> file.path }
+    }
+
+    // Функция регистрации — у базовой модели и у роли: `ComponentRegistration.kt`, `ColorRoleRegistration.kt`.
+    private fun findRegistrationFile(declaration: Declaration): FileSpec? {
+        val function = when (declaration) {
+            is Declaration.BaseType -> registration.getBase(declaration)
+            is Declaration.RoleType -> registration.getRole(declaration)
+            else -> return null
+        }
+        val simple = "${declaration.name.simple}$REGISTRATION"
+        return files.makeSpec(names.getPackage(declaration.name), simple)
+            .addFunction(function)
+            .build()
+    }
+
+    // `UiDesignJson` в корневом пакете: регистрирует каждую реализацию базовой модели — `Text` → `Component`.
+    private fun makeEntryFile(): FileSpec {
+        val implementations = declarations.filterIsInstance<Declaration.ObjectType>()
+            .mapNotNull { declaration -> declaration.parent?.let { parent -> declaration.name to parent } }
+        val entry = names.getRootClass(KotlinNames.ENTRY)
+        return files.makeSpec(entry.packageName, entry.simpleName)
+            .addType(registration.getEntry(implementations))
+            .build()
     }
 
     // Рядом с типом — его сериализатор формата: у `oneOf`, `base` и роли.

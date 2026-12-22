@@ -275,7 +275,7 @@
   - [x] Приёмка
 - PR 4: нарушения формата — ошибки, продукт регистрирует свои модели
   - [x] Задача 11: смешение реализаций и пустой массив — ошибки
-  - [ ] Задача 12: функции регистрации и точка входа `UiDesignJson`
+  - [x] Задача 12: функции регистрации и точка входа `UiDesignJson`
   - [ ] Задача 13: правила формата описывают регистрацию
   - [ ] Приёмка
 - PR 5: генератор собирает спеку образцов
@@ -3091,7 +3091,7 @@
 - Изменить: `kotlin/generator/src/test/.../GeneratorSpecData.kt` — точка входа в выводе.
 - Создать: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/ProductBanner.kt`, `UiDesignJsonSpec.kt`, `UiDesignJsonSpecData.kt` — регистрация продукта на сгенерированном коде.
 
-- [ ] 1. Падающий тест. `KotlinOutputSpecData.kt` — добавить:
+- [x] 1. Падающий тест. `KotlinOutputSpecData.kt` — добавить:
   ````kotlin
   const val ENTRY_TEXT = """// Сгенерировано из contracts/: не править.
   package io.github.nakulov.uidesign
@@ -3332,8 +3332,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — падает: `expected:<[TextFile(path=io/github/nakulov/uidesign/UiDesignJson.kt, …` but was список без `UiDesignJson.kt`.
-- [ ] 3. Минимальный код. `KotlinNames.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — падает: `expected:<[TextFile(path=io/github/nakulov/uidesign/UiDesignJson.kt, …` but was список без `UiDesignJson.kt`.
+- [x] 3. Минимальный код. `KotlinNames.kt`:
   - после `private const val SERIALIZER_SUFFIX = "Serializer"` добавить
     ```kotlin
     private const val PLURAL = "s"
@@ -3524,9 +3524,9 @@
         }
     ```
   - добавить импорт `com.squareup.kotlinpoet.FileSpec`, если его нет.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Продукт регистрирует компоненты и роли в UiDesignJson» — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Продукт регистрирует компоненты и роли в UiDesignJson» — тест и код вместе
 
 ### Задача 13: правила формата описывают регистрацию
 - Изменить: `docs/project/contracts/format.md:85-86,407-408,457,617,623`.
