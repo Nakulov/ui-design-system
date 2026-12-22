@@ -82,8 +82,9 @@
 | iOS       | `protocol Payload`; приложение реализует его своими типами, поле — `any Payload`. |
 
 1. `Payload` — общий тип дизайн-системы без членов. Генераторы используют его для всех свойств типа `payload`.
-2. Разбор `payload` из JSON выполняет приложение: регистрирует свои реализации `Payload` для полиморфной десериализации
-   (например, `polymorphic(Payload::class)` в kotlinx.serialization). Дизайн-система формат данных не ограничивает.
+2. Разбор `payload` из JSON выполняет приложение: регистрирует сериализатор своего типа —
+   `UiDesignJson { payload<ShopAction>() }` в Kotlin. Данные без своего типа — `JsonPayload` с деревом JSON. `payload`
+   в JSON без регистрации — ошибка разбора. Дизайн-система формат данных не ограничивает.
 3. Реализации `Payload` сравниваются по значению (`data class` и `data object` в Kotlin, `Hashable` в Swift), чтобы
    модели с одинаковыми данными были равны.
 
@@ -404,8 +405,9 @@
 | Kotlin    | `interface Component`     | `data class Container(...) : Component` |
 | Swift     | `protocol Component`      | `struct Container: Component`           |
 
-Разбор реализаций — регистрацией, как у `payload` ([Примитивные типы](#примитивные-типы)): реализации библиотеки
-регистрирует сгенерированный код, реализации продукта — продукт.
+Разбор реализаций — регистрацией: реализации библиотеки регистрирует сгенерированный код, реализации продукта —
+продукт (`UiDesignJson { component<Banner>() }` в Kotlin). Незнакомое имя реализации в JSON и повтор регистрации —
+ошибки.
 
 1. Контракт компонента указывает поле `extends` со ссылкой на `Component` по правилам раздела
    [Ссылки на другие контракты](#ссылки-на-другие-контракты). Компонент получает свойства `Component` перед
@@ -454,7 +456,8 @@
    | Swift     | `struct PressableStates<T>` без ограничения, в `init` — `pressed ?? default`             | `states: PressableStates<any Component>`     |
 
    В Swift ограничение `T: Component` не ставится: `PressableStates<any Component>` при нём объявить нельзя. Обобщение
-   ловит смешение компонентов, только когда тип известен компилятору; основная гарантия — валидатор деревьев.
+   ловит смешение компонентов, только когда тип известен компилятору; в Kotlin `PressableStates` проверяет
+   `require(pressed::class == default::class)` при создании и разборе; основная гарантия — валидатор деревьев.
 
 **Пример:**
 
@@ -615,12 +618,13 @@ sealed interface Spacing {
 
 | Платформа | В коде                                                                                                                   |
 |-----------|--------------------------------------------------------------------------------------------------------------------------|
-| Kotlin    | `interface ColorRole { val name: String; val value: ThemedColor }`; при `custom` — вложенный `data class Custom(override val value: ThemedColor) : ColorRole` с `name = "custom"` |
+| Kotlin    | `interface ColorRole : Role { val value: ThemedColor }` (`name` — из `Role`); при `custom` — вложенный `data class Custom(override val value: ThemedColor) : ColorRole` с `name = "custom"` |
 | Swift     | `protocol ColorRole { var name: String { get }; var value: ThemedColor { get } }`; представление `custom` пока не определено |
 
 Роли продукт реализует как удобно — `enum`, `object`, класс: интерфейс вид реализации не задаёт. В JSON роль
-записывается своим `name`. Для разбора продукт регистрирует роли списком; незнакомое имя, повтор имени и роль с именем
-`custom` при регистрации — ошибки разбора. Генератор — #364, разбор — #365.
+записывается своим `name`. Для разбора продукт регистрирует роли списком
+(`UiDesignJson { colorRoles(Primary, OnPrimary) }` в Kotlin); незнакомое имя, повтор имени и роль с именем `custom` при
+регистрации — ошибки разбора. Генератор — #364, разбор — #365.
 
 ## Именование
 
