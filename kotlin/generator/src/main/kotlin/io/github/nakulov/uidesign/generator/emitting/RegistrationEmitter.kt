@@ -43,7 +43,8 @@ internal class RegistrationEmitter(
         val base = names.getClassName(declaration.name)
         val implementation = TypeVariableName(KotlinNames.PARAMETER, base)
             .copy(reified = true)
-        return FunSpec.builder(names.getBaseFunction(declaration.name).simpleName)
+        val function = names.getBaseFunction(declaration.name)
+        return FunSpec.builder(function.simpleName)
             .addModifiers(KModifier.INLINE)
             .addTypeVariable(implementation)
             .receiver(names.getJsonClass(BUILDER))
@@ -72,7 +73,8 @@ internal class RegistrationEmitter(
             CodeBlock.builder()
                 .build()
         }
-        return FunSpec.builder(names.getRolesFunction(declaration.name).simpleName)
+        val function = names.getRolesFunction(declaration.name)
+        return FunSpec.builder(function.simpleName)
             .receiver(names.getJsonClass(BUILDER))
             .addParameter(
                 ROLES,
@@ -82,7 +84,7 @@ internal class RegistrationEmitter(
             .addCode(
                 ROLES_FORMAT,
                 role,
-                declaration.name.simple,
+                names.getSerialName(declaration.name),
                 custom,
             )
             .build()

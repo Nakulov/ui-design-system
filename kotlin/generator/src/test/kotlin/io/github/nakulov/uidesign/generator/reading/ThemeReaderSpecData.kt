@@ -8,6 +8,8 @@ const val TINT_VALUES =
     """{"modes": [{"name": "light", "values": {"warm": "#FF0000", "cold": "#0000FF"}}, {"name": "dark", "values": {}}]}"""
 const val BROKEN_VALUES = "{"
 const val MODELESS_VALUES = """{"values": {"warm": "#FF0000"}}"""
+const val EMPTY_VALUES = """{"modes": [{"name": "light", "values": {}}]}"""
+const val EMPTY_MODES = """{"modes": []}"""
 
 internal fun makeTintThemes(): List<TextFile> {
     return listOf(TextFile(path = TINT_VALUES_PATH, text = TINT_VALUES))
@@ -23,6 +25,14 @@ internal fun makeBrokenThemes(): List<TextFile> {
 
 internal fun makeModelessThemes(): List<TextFile> {
     return listOf(TextFile(path = TINT_VALUES_PATH, text = MODELESS_VALUES))
+}
+
+internal fun makeEmptyValuesThemes(): List<TextFile> {
+    return listOf(TextFile(path = TINT_VALUES_PATH, text = EMPTY_VALUES))
+}
+
+internal fun makeEmptyModesThemes(): List<TextFile> {
+    return listOf(TextFile(path = TINT_VALUES_PATH, text = EMPTY_MODES))
 }
 
 internal fun makeTintNames(): Checked<Map<String, List<String>>> {

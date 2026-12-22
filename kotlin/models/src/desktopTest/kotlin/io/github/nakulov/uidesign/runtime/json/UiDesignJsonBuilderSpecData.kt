@@ -10,6 +10,7 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.serializer
 
 const val BUILDER_PAYLOAD_JSON = """{"sku":"A1"}"""
+const val UNKNOWN_KEY_BOX_JSON = """{"Box":{"side":3,"color":1}}"""
 const val REPEATED_IMPLEMENTATION_MESSAGE = "реализация «Box» уже зарегистрирована"
 const val REPEATED_SCALE_MESSAGE = "Tone: роли уже зарегистрированы"
 const val REPEATED_NAMES_MESSAGE = "Tone: имена ролей повторяются — warm"

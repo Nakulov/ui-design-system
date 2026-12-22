@@ -72,6 +72,35 @@ public sealed interface Spacing {
     }
 }
 """
+const val MARK_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.mark
+
+import kotlinx.serialization.Serializable
+
+@Serializable(with = MarkSerializer::class)
+public sealed interface Mark {
+    @Serializable
+    public data object Blank : Mark
+}
+"""
+const val MARK_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.mark
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+import kotlinx.serialization.serializer
+
+public object MarkSerializer : OneOfSerializer<Mark>(
+    serialName = "core/mark/Mark",
+    variants = listOf(
+        OneOfVariant.Data(
+            name = "blank",
+            type = Mark.Blank::class,
+            serializer = serializer<Mark.Blank>(),
+        ),
+    ),
+)
+"""
 const val TINT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.foundation.colorrole
 
@@ -265,6 +294,7 @@ package io.github.nakulov.uidesign.components.feed
 import io.github.nakulov.uidesign.components.banner.Banner
 import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.runtime.Payload
+import io.github.nakulov.uidesign.runtime.json.UniqueVariantsSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -273,6 +303,7 @@ public data class Feed<T : Component>(
     @SerialName("items")
     public val items: List<T>,
     @SerialName("tags")
+    @Serializable(with = UniqueVariantsSerializer::class)
     public val tags: Set<String>,
     @SerialName("payload")
     public val payload: Payload? = null,
@@ -344,7 +375,7 @@ import kotlinx.serialization.serializer
 public fun UiDesignJsonBuilder.tints(vararg roles: Tint) {
     roles(
         type = Tint::class,
-        scale = "Tint",
+        scale = "foundation/colorRole/Tint",
         roles = roles.toList(),
         custom = CustomRole(
             serializer = serializer<ColorValue>(),
@@ -486,6 +517,21 @@ internal fun makeSpacingDeclaration(): Declaration {
 
 internal fun makeSpacingFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/foundation/spacing/Spacing.kt", text = SPACING_TEXT)
+}
+
+internal fun makeMarkDeclaration(): Declaration {
+    return Declaration.UnionType(
+        name = Name(entity = "core/mark", simple = "Mark"),
+        variants = listOf(Variant.Data(name = "blank", fields = emptyList())),
+    )
+}
+
+internal fun makeMarkFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/mark/Mark.kt", text = MARK_TEXT)
+}
+
+internal fun makeMarkSerializerFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/mark/MarkSerializer.kt", text = MARK_SERIALIZER_TEXT)
 }
 
 internal fun makeTintDeclaration(): Declaration {

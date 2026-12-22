@@ -17,6 +17,8 @@ const val WARM_AS_OBJECT_MESSAGE = "Tone: роль «warm» записывает
 const val CUSTOM_NOT_ALLOWED_MESSAGE = "Tone: роль «custom» записывается строкой"
 const val OTHER_MESSAGE = "Tone: роль «other» не зарегистрирована"
 const val NO_ROLES_MESSAGE = "test/Tone: роли не зарегистрированы"
+const val FOREIGN_LEVEL = 2
+const val FOREIGN_WARM_MESSAGE = "Tone: роль «warm» не зарегистрирована"
 
 fun makeToneSerializer(): RoleSerializer<Tone> {
     return RoleSerializer(serialName = TONE_NAME, roleClass = Tone::class)
@@ -51,6 +53,10 @@ fun makeWarm(): Tone {
 
 fun makeCustomTone(): Tone {
     return Tone.Custom(level = CUSTOM_LEVEL)
+}
+
+fun makeForeignWarm(): Tone {
+    return Tone.Named(name = WARM, level = FOREIGN_LEVEL)
 }
 
 fun makeOtherTone(): Tone {

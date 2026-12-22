@@ -32,8 +32,8 @@ private val NUMBERS = setOf(TypeUse.Primitive(kind = Constructs.INTEGER), TypeUs
 
 // Границы чисел — `require` в конструкторе (docs/project/contracts/format.md, «Границы чисел», правило 6). У
 // `notLessThan` сравниваются числа: вариант без числа даёт бесконечность и подходит всегда (правило 3).
-// `defaultsTo` у параметра — та же реализация, что у поля по умолчанию (format.md:457); необязательный массив —
-// не пустой (правило 5 «Записи значений»).
+// `defaultsTo` у параметра — та же реализация, что у поля по умолчанию («Компоненты и базовая модель»);
+// необязательный массив — не пустой (правило 5 «Записи значений»).
 internal class RequireCode(
     private val declarations: Map<Name, Declaration>,
     private val types: TypeNames,

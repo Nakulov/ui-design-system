@@ -1,6 +1,5 @@
 package io.github.nakulov.uidesign.runtime.json
 
-import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
@@ -34,40 +33,25 @@ class RoleSerializerSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> "ошибка разбора: ${case.arg1}" },
-        case(arg1 = COLD_JSON, arg2 = COLD_MESSAGE),
-        case(arg1 = WARM_AS_OBJECT_JSON, arg2 = WARM_AS_OBJECT_MESSAGE),
-    ) { text, message ->
+        nameFn = { case -> "ошибка разбора: ${case.arg2} — ${case.arg3}" },
+        case(arg1 = json, arg2 = COLD_JSON, arg3 = COLD_MESSAGE),
+        case(arg1 = json, arg2 = WARM_AS_OBJECT_JSON, arg3 = WARM_AS_OBJECT_MESSAGE),
+        case(arg1 = makePlainToneJson(), arg2 = CUSTOM_TONE_JSON, arg3 = CUSTOM_NOT_ALLOWED_MESSAGE),
+        case(arg1 = Json, arg2 = WARM_JSON, arg3 = NO_ROLES_MESSAGE),
+    ) { toneJson, text, message ->
         shouldThrowWithMessageTest<SerializationException>(message = message) {
-            json.decodeFromString(serializer, text)
+            toneJson.decodeFromString(serializer, text)
         }
     }
 
-    shouldThrowWithMessageTest<SerializationException>(
-        message = CUSTOM_NOT_ALLOWED_MESSAGE,
-        options = TestOptions(name = "custom у шкалы без величин вне ролей — ошибка"),
-    ) {
-        makePlainToneJson().decodeFromString(serializer, CUSTOM_TONE_JSON)
-    }
-
-    shouldThrowWithMessageTest<SerializationException>(
-        message = OTHER_MESSAGE,
-        options = TestOptions(name = "запись незарегистрированной роли — ошибка"),
-    ) {
-        json.encodeToString(serializer, makeOtherTone())
-    }
-
-    shouldThrowWithMessageTest<SerializationException>(
-        message = NO_ROLES_MESSAGE,
-        options = TestOptions(name = "разбор без ролей — ошибка"),
-    ) {
-        Json.decodeFromString(serializer, WARM_JSON)
-    }
-
-    shouldThrowWithMessageTest<SerializationException>(
-        message = NO_ROLES_MESSAGE,
-        options = TestOptions(name = "запись без ролей — ошибка"),
-    ) {
-        Json.encodeToString(serializer, makeWarm())
+    withGivens(
+        nameFn = { case -> "ошибка записи: ${case.arg2} — ${case.arg3}" },
+        case(arg1 = json, arg2 = makeOtherTone(), arg3 = OTHER_MESSAGE),
+        case(arg1 = json, arg2 = makeForeignWarm(), arg3 = FOREIGN_WARM_MESSAGE),
+        case(arg1 = Json, arg2 = makeWarm(), arg3 = NO_ROLES_MESSAGE),
+    ) { toneJson, tone, message ->
+        shouldThrowWithMessageTest<SerializationException>(message = message) {
+            toneJson.encodeToString(serializer, tone)
+        }
     }
 })
