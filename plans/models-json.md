@@ -94,8 +94,8 @@
   - вход `themes/default`, тестовый вывод и ресурсы образцов — PR 6.
 
 `runtime` (commonMain, `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/`):
-- Изменить: `ColorValue.kt` — `parse` и `toHex`; в JSON — строка.
-- Создать: `ColorValueSerializer.kt` — цвет в JSON строкой; вход `ColorValue.parse(hex: String): ColorValue`.
+- Изменить: `ColorValue.kt` — конструктор из строки и `toHex`; в JSON — строка.
+- Создать: `ColorValueSerializer.kt` — цвет в JSON строкой; вход `ColorValue(hex: String)`.
 - Изменить: `Payload.kt` — `@Serializable(with = PayloadSerializer::class)`.
 - Создать: `PayloadSerializer.kt` — `payload` сериализатором зарегистрированного типа.
 - Создать: `RegisteredPayload.kt` — тип приложения под общим типом `Payload`; вход `RegisteredPayload(type: KClass<P>, serializer: KSerializer<P>)`.
@@ -118,7 +118,7 @@
   - `serializersModule { … }`.
 
 Тесты `runtime` (`kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/runtime/`):
-- Изменить: `ColorValueSpec.kt`, `ColorValueSpecData.kt` — `parse` и `toHex`.
+- Изменить: `ColorValueSpec.kt`, `ColorValueSpecData.kt` — конструктор из строки и `toHex`.
 - Создать: `ColorValueSerializerSpec.kt`, `ColorValueSerializerSpecData.kt` — цвет в JSON.
 - Создать: `PayloadSerializerSpec.kt`, `PayloadSerializerSpecData.kt` — регистрация `payload`, её отсутствие и чужой тип.
 - Создать: `JsonPayloadSpec.kt`, `JsonPayloadSpecData.kt` — `null` запрещён.
@@ -256,7 +256,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: значения моделей записываются в JSON
   - [x] Задача 1: сборка знает kotlinx.serialization
-  - [ ] Задача 2: цвет читается из строки и пишется в неё
+  - [x] Задача 2: цвет читается из строки и пишется в неё
   - [ ] Задача 3: цвет в JSON — строка
   - [ ] Задача 4: `payload` без своего типа — дерево JSON
   - [ ] Задача 5: `payload` — тип, зарегистрированный приложением
@@ -340,10 +340,10 @@
 - [x] 5. Коммит «Сборка моделей знает kotlinx.serialization»
 
 ### Задача 2: цвет читается из строки и пишется в неё
-- Изменить: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ColorValue.kt` — `parse`, `toHex`.
+- Изменить: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ColorValue.kt` — конструктор из строки, `toHex`.
 - Изменить: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/runtime/ColorValueSpec.kt`, `ColorValueSpecData.kt` — случаи записи.
 
-- [ ] 1. Тест: `parse` у `#RRGGBB` и `#RRGGBBAA`, ошибка у нижнего регистра и короткой записи, кратчайшая запись `toHex`.
+- [x] 1. Тест: `ColorValue(hex = …)` у `#RRGGBB` и `#RRGGBBAA`, ошибка у нижнего регистра и короткой записи, кратчайшая запись `toHex`.
   `ColorValueSpecData.kt` — добавить в конец:
   ```kotlin
   const val OPAQUE_ARGB = 0xFF112233L
@@ -372,7 +372,7 @@
           case(arg1 = TRANSLUCENT_HEX, arg2 = makeTranslucentColor()),
       ) { hex, expected ->
           shouldReturnTest(expected) {
-              ColorValue.parse(hex)
+              ColorValue(hex)
           }
       }
 
@@ -382,7 +382,7 @@
           case(arg1 = SHORT_HEX, arg2 = SHORT_MESSAGE),
       ) { hex, message ->
           shouldThrowWithMessageTest<IllegalArgumentException>(message = message) {
-              ColorValue.parse(hex)
+              ColorValue(hex)
           }
       }
 
@@ -397,7 +397,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код — `ColorValue.kt` целиком:
+- [x] 2. Минимальный код — `ColorValue.kt` целиком:
   ```kotlin
   package io.github.nakulov.uidesign.runtime
 
@@ -420,21 +420,12 @@
       val argb: Long,
   ) {
 
-      companion object {
-
-          /** Разбирает `#RRGGBB` (прозрачность `FF`) или `#RRGGBBAA` в верхнем регистре; другая запись — ошибка. */
-          fun parse(hex: String): ColorValue {
-              require(HEX.matches(hex)) { "цвет «$hex»: ожидается #RRGGBB или #RRGGBBAA в верхнем регистре" }
-              val alpha = hex.drop(n = RGB_END)
-                  .ifEmpty { OPAQUE }
-              val rgb = hex.substring(startIndex = 1, endIndex = RGB_END)
-              return ColorValue(argb = (alpha + rgb).toLong(radix = HEX_RADIX))
-          }
-      }
-
       init {
           require(argb in 0..MAX_ARGB) { "argb: вне 0x00000000..0xFFFFFFFF" }
       }
+
+      /** Разбирает `#RRGGBB` (прозрачность `FF`) или `#RRGGBBAA` в верхнем регистре; другая запись — ошибка. */
+      constructor(hex: String) : this(argb = parseArgb(hex = hex))
 
       /** Кратчайшая запись: `#RRGGBB` у непрозрачного цвета, иначе `#RRGGBBAA`. */
       fun toHex(): String {
@@ -450,10 +441,18 @@
           }
       }
   }
+
+  private fun parseArgb(hex: String): Long {
+      require(HEX.matches(hex)) { "цвет «$hex»: ожидается #RRGGBB или #RRGGBBAA в верхнем регистре" }
+      val alpha = hex.drop(n = RGB_END)
+          .ifEmpty { OPAQUE }
+      val rgb = hex.substring(startIndex = 1, endIndex = RGB_END)
+      return (alpha + rgb).toLong(radix = HEX_RADIX)
+  }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*ColorValueSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Цвет читается из строки #RRGGBB(AA) и пишется в неё» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*ColorValueSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Цвет читается из строки #RRGGBB(AA) и пишется в неё» — тест и код вместе
 
 ### Задача 3: цвет в JSON — строка
 - Создать: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ColorValueSerializer.kt`.
@@ -493,7 +492,7 @@
           Json.decodeFromString(serializer<ColorValue>(), SERIALIZED_COLOR_JSON)
       }
 
-      // Ошибку `parse` kotlinx.serialization оборачивает в JsonDecodingException — наследника IllegalArgumentException.
+      // Ошибку разбора строки kotlinx.serialization оборачивает в JsonDecodingException — наследника IllegalArgumentException.
       shouldThrowTest<IllegalArgumentException>(options = TestOptions(name = "разбор: нижний регистр — ошибка")) {
           Json.decodeFromString(serializer<ColorValue>(), LOWERCASE_COLOR_JSON)
       }
@@ -510,7 +509,7 @@
   import kotlinx.serialization.encoding.Decoder
   import kotlinx.serialization.encoding.Encoder
 
-  /** Цвет в JSON — строка `#RRGGBB` или `#RRGGBBAA`: [ColorValue.parse] и [ColorValue.toHex]. */
+  /** Цвет в JSON — строка `#RRGGBB` или `#RRGGBBAA`: разбирает конструктор [ColorValue], пишет [ColorValue.toHex]. */
   object ColorValueSerializer : KSerializer<ColorValue> {
 
       override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor(
@@ -522,7 +521,7 @@
           encoder.encodeString(value.toHex())
       }
 
-      override fun deserialize(decoder: Decoder): ColorValue = ColorValue.parse(decoder.decodeString())
+      override fun deserialize(decoder: Decoder): ColorValue = ColorValue(hex = decoder.decodeString())
   }
   ```
   `ColorValue.kt`: добавить импорт `kotlinx.serialization.Serializable`, между `@JvmInline` и `value class` — строку `@Serializable(with = ColorValueSerializer::class)`.
