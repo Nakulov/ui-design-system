@@ -105,7 +105,7 @@ PR 2 — шкалы стали открытыми:
   - [x] Задача 2: реестр знает роли темы
   - [x] Задача 3: валидатор читает роли из темы
   - [x] Задача 4: проверки контракта со ссылкой на `role`
-  - [ ] Задача 5: проверки файла значений `role`
+  - [x] Задача 5: проверки файла значений `role`
   - [ ] Задача 6: документы формата и значений
   - [ ] Приёмка
 - PR 2: шкалы стали открытыми
@@ -625,7 +625,7 @@ def _default_messages(registry: Registry, contract: Contract, prop: dict[str, Js
 
 Изменение поведения: для файла `role` сейчас нет проверок `custom` и связи типов.
 
-- [ ] 1. Падающие тесты: в конец `tests/test_check_values.py`
+- [x] 1. Падающие тесты: в конец `tests/test_check_values.py`
 ```python
 COLORS = Path("themes/default/ColorRole.values.json")
 TYPES = Path("themes/default/Type.values.json")
@@ -645,9 +645,13 @@ def role_registry(colors: tuple[str, ...] = ("primary",)) -> Registry:
     }
     return Registry(
         [
-            Contract(folder / "ColorRole.json", {"name": "ColorRole", "type": "role", "valueType": {"$ref": "ThemedColor"}}),
+            Contract(
+                folder / "ColorRole.json", {"name": "ColorRole", "type": "role", "valueType": {"$ref": "ThemedColor"}}
+            ),
             Contract(folder / "definitions/ThemedColor.json", themed),
-            Contract(ROOT / "contracts/foundation/type/Type.json", {"name": "Type", "type": "role", "valueType": "integer"}),
+            Contract(
+                ROOT / "contracts/foundation/type/Type.json", {"name": "Type", "type": "role", "valueType": "integer"}
+            ),
         ],
         {"foundation/colorRole/ColorRole": list(colors), "foundation/type/Type": ["body"]},
     )
@@ -716,8 +720,8 @@ def test_role_needs_default_theme_file() -> None:
         f"contracts/foundation/type/Type.json: нет файла значений в теме default ({VALUES_DOC}, «Темы»)",
     ]
 ```
-- [ ] 2. Запустить `pytest tests/test_check_values.py --no-cov` — падают `test_role_custom_name_taken`, `test_role_one_mode_type_differs`, `test_role_modes_need_object`, `test_role_modes_differ_from_properties`, `test_role_mode_property_type_differs`: `assert [] == [...]`. `test_role_values_valid` и `test_role_needs_default_theme_file` проходят сразу.
-- [ ] 3. Минимальный код: `tools/validation/check_values.py`
+- [x] 2. Запустить `pytest tests/test_check_values.py --no-cov` — падают `test_role_custom_name_taken`, `test_role_one_mode_type_differs`, `test_role_modes_need_object`, `test_role_modes_differ_from_properties`, `test_role_mode_property_type_differs`: `assert [] == [...]`. `test_role_values_valid` и `test_role_needs_default_theme_file` проходят сразу.
+- [x] 3. Минимальный код: `tools/validation/check_values.py`
   - импорт (строка 8): `from registry.contracts import DEFAULT_THEME, ICON, ROLE_CUSTOM, ROOT, THEMES, Contract, ref_id`
   - после `SVG_GRADIENTS = …` (строка 16): `ROLE_FILES = "(docs/project/contracts/values.md, «Открытая шкала»)"`
   - в `check_values` (строка 57) — проверки `role` последними:
@@ -768,9 +772,9 @@ def _role_type_messages(
         if name in modes and kind != own:
             yield f"режим «{name}»: тип свойства {expected.name}.{name} отличается от valueType файла {ROLE_FILES}"
 ```
-- [ ] 4. Запустить `pytest tests/test_check_values.py --no-cov` — `N passed`.
-- [ ] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
-- [ ] 6. Коммит: «Файл значений открытой шкалы связан с её valueType».
+- [x] 4. Запустить `pytest tests/test_check_values.py --no-cov` — `N passed`.
+- [x] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
+- [x] 6. Коммит: «Файл значений открытой шкалы связан с её valueType».
 
 ### Задача 6: документы формата и значений
 - Изменить: `docs/project/contracts/format.md` — вид `role`
