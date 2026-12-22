@@ -183,7 +183,7 @@
 - PR 1: репозиторий контрактов готов к генератору Kotlin
   - [x] Задача 1: `Elevation.custom` с общей величиной
   - [x] Задача 2: правило 7 и проверка валидатора
-  - [ ] Задача 3: валидатор не читает `kotlin/`
+  - [x] Задача 3: валидатор не читает `kotlin/`
   - [ ] Приёмка
 - PR 2: проект Gradle читает контракты и сверяет схему
   - [ ] Задача 4: проект `kotlin/` и модуль `generator`
@@ -479,7 +479,7 @@
 
 Проект Gradle `kotlin/` (PR 2) держит JSON, которые не контракты: данные тестов генератора и `build/`. `load.py:109` и `load_registry` (`contracts.py:141`) пропускают только то, что пропускает `is_skipped`.
 
-- [ ] 1. Падающий тест — в `tests/test_load.py` функцию `test_skipped_folders_not_read` заменить:
+- [x] 1. Падающий тест — в `tests/test_load.py` функцию `test_skipped_folders_not_read` заменить:
   ```python
   def test_skipped_folders_not_read(root: Path) -> None:
       write(root, Path("figma-plugin/package.json"), "{")
@@ -492,8 +492,8 @@
       assert problems == []
       assert {path.parts[0] for path in repo.files} == {"schemas"}
   ```
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov -k skipped_folders` — падает: `assert [...] == []` — две ошибки «некорректный JSON» у файлов `kotlin/…`.
-- [ ] 3. В `tools/registry/contracts.py`:
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov -k skipped_folders` — падает: `assert [...] == []` — две ошибки «некорректный JSON» у файлов `kotlin/…`.
+- [x] 3. В `tools/registry/contracts.py`:
   было
   ```python
   SKIPPED = {"build", "figma-plugin"}  # верхние каталоги без контрактов
@@ -511,9 +511,9 @@
   ```python
       """Не файлы репозитория контрактов: скрытые каталоги, производный build/, плагин и kotlin/ со своими JSON."""
   ```
-- [ ] 4. Запустить `pytest tests/test_load.py --no-cov` — `passed`, без `failed`.
-- [ ] 5. Запустить `ruff format --check` — «files already formatted»; `ruff check` — «All checks passed!»; `pytest` — `passed`, покрытие не ниже `fail_under`; `python3 tools/validate.py` — код выхода 0.
-- [ ] 6. Коммит: «Валидатор не читает проект Gradle kotlin/» — тест и код вместе.
+- [x] 4. Запустить `pytest tests/test_load.py --no-cov` — `passed`, без `failed`.
+- [x] 5. Запустить `ruff format --check` — «files already formatted»; `ruff check` — «All checks passed!»; `pytest` — `passed`, покрытие не ниже `fail_under`; `python3 tools/validate.py` — код выхода 0.
+- [x] 6. Коммит: «Валидатор не читает проект Gradle kotlin/» — тест и код вместе.
 
 ### Приёмка
 - [ ] Запустить `pytest` — `passed`, код выхода 0

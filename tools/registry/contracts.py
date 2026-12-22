@@ -50,7 +50,7 @@ FRAMES = {CONTAINER, PRESSABLE, "components/scrollList/ScrollList"}
 # Объекты деревьев состояний: деревья одного объекта — состояния одного элемента
 # (contracts/components/pressable/README.md и textField/README.md, «Варианты»).
 STATE_TREES = {"components/pressable/PressableStates", "components/textField/TextFieldStates"}
-SKIPPED = {"build", "figma-plugin"}  # верхние каталоги без контрактов
+SKIPPED = {"build", "figma-plugin", "kotlin"}  # верхние каталоги без контрактов
 LOWER_CAMEL = re.compile(r"[a-z][A-Za-z0-9]*")
 
 PRIMITIVES = {
@@ -128,7 +128,7 @@ def fill(node, values):  # noqa: ANN001, ANN201
 
 
 def is_skipped(path):  # noqa: ANN001, ANN201
-    """Не файлы репозитория контрактов: скрытые каталоги, производный build/ и плагин со своими JSON (npm, manifest)."""
+    """Не файлы репозитория контрактов: скрытые каталоги, производный build/, плагин и kotlin/ со своими JSON."""
     parts = path.relative_to(ROOT).parts
     return any(part.startswith(".") for part in parts) or parts[0] in SKIPPED
 

@@ -143,6 +143,8 @@ def test_missing_schema_reported(root: Path) -> None:
 def test_skipped_folders_not_read(root: Path) -> None:
     write(root, Path("figma-plugin/package.json"), "{")
     write(root, Path(".idea/a.json"), "{")
+    write(root, Path("kotlin/generator/src/test/fixtures/input/contracts/core/sample/Sample.json"), "{")
+    write(root, Path("kotlin/models/build/generated/a.json"), "{")
 
     repo, problems = load(root)
 
