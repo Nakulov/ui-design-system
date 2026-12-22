@@ -362,3 +362,12 @@ def test_theme_roles_from_default_theme() -> None:
     }
 
     assert theme_roles(files) == {"foundation/colorRole/ColorRole": ["primary", "outline"]}
+
+
+def test_role_typo_in_real_contracts() -> None:
+    registry = load_registry()
+    colors = registry.by_id["foundation/colorRole/ColorRole"]
+
+    assert list(registry.value_errors("outlne", colors, "sample")) == [
+        "sample: роли «outlne» нет в themes/default/ColorRole.values.json"
+    ]

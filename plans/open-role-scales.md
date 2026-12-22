@@ -109,7 +109,7 @@ PR 2 — шкалы стали открытыми:
   - [x] Задача 6: документы формата и значений
   - [x] Приёмка
 - PR 2: шкалы стали открытыми
-  - [ ] Задача 7: три шкалы — `role`
+  - [x] Задача 7: три шкалы — `role`
   - [ ] Задача 8: README трёх шкал
   - [ ] Задача 9: версия набора и отображение в Figma
   - [ ] Приёмка
@@ -884,8 +884,8 @@ def _role_type_messages(
 
 Изменение поведения: на прежнем `oneOf` опечатка даёт другое сообщение.
 
-- [ ] 1. Перед правкой: `python3 tools/bundle.py`, затем `cp build/bundle.json build/bundle-before.json` — эталон `bundle.values`.
-- [ ] 2. Падающий тест: в конец `tests/test_contracts.py`
+- [x] 1. Перед правкой: `python3 tools/bundle.py`, затем `cp build/bundle.json build/bundle-before.json` — эталон `bundle.values`.
+- [x] 2. Падающий тест: в конец `tests/test_contracts.py`
 ```python
 def test_role_typo_in_real_contracts() -> None:
     registry = load_registry()
@@ -895,8 +895,8 @@ def test_role_typo_in_real_contracts() -> None:
         "sample: роли «outlne» нет в themes/default/ColorRole.values.json"
     ]
 ```
-- [ ] 3. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `assert ['sample: «outlne» — не вариант без данных ColorRole'] == ['sample: роли «outlne» нет в themes/default/ColorRole.values.json']`.
-- [ ] 4. Минимальный код:
+- [x] 3. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `assert ['sample: «outlne» — не вариант без данных ColorRole'] == ['sample: роли «outlne» нет в themes/default/ColorRole.values.json']`.
+- [x] 4. Минимальный код:
   - `contracts/foundation/colorRole/definitions/ThemedColor.json`:
 ```json
 {
@@ -971,11 +971,11 @@ def test_role_typo_in_real_contracts() -> None:
 }
 ```
   - удалить четыре файла шкал: `git rm contracts/foundation/colorRole/definitions/ColorRoleScale.json contracts/foundation/colorRole/definitions/ColorRoleCustom.json contracts/foundation/typographyRole/definitions/TypographyRoleScale.json contracts/foundation/icon/definitions/IconScale.json`.
-- [ ] 5. Запустить `python3 tools/sync.py` (после правки) — `git status --porcelain` из порождённых показывает только `.idea/jsonSchemas.xml` (`ThemedColor.json` добавлен, четыре шкалы убраны); изменённые `samples/` или README-блоки — разобраться: генератор берёт первую роль темы, у `Icon` это `image`, как раньше.
-- [ ] 6. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`; затем `pytest` — `N passed`, порог покрытия пройден.
-- [ ] 7. Запустить `python3 tools/validate.py` — код выхода 0; `python3 tools/bundle.py`, затем `python3 -c "import json,sys; a,b=(json.load(open(p))['values'] for p in sys.argv[1:]); sys.exit(a != b)" build/bundle-before.json build/bundle.json` — код выхода 0 (`bundle.values`, в том числе `ColorRole`, не изменились).
-- [ ] 8. Запустить `ruff format --check`, `ruff check` — `All checks passed!`.
-- [ ] 9. Коммит — тест, контракты, удаления и `.idea/jsonSchemas.xml` вместе: «ColorRole, TypographyRole и Icon — открытые шкалы».
+- [x] 5. Запустить `python3 tools/sync.py` (после правки) — `git status --porcelain` из порождённых показывает только `.idea/jsonSchemas.xml` (`ThemedColor.json` добавлен, четыре шкалы убраны); изменённые `samples/` или README-блоки — разобраться: генератор берёт первую роль темы, у `Icon` это `image`, как раньше.
+- [x] 6. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`; затем `pytest` — `N passed`, порог покрытия пройден.
+- [x] 7. Запустить `python3 tools/validate.py` — код выхода 0; `python3 tools/bundle.py`, затем `python3 -c "import json,sys; a,b=(json.load(open(p))['values'] for p in sys.argv[1:]); sys.exit(a != b)" build/bundle-before.json build/bundle.json` — код выхода 0 (`bundle.values`, в том числе `ColorRole`, не изменились).
+- [x] 8. Запустить `ruff format --check`, `ruff check` — `All checks passed!`.
+- [x] 9. Коммит — тест, контракты, удаления и `.idea/jsonSchemas.xml` вместе: «ColorRole, TypographyRole и Icon — открытые шкалы».
 
 ### Задача 8: README трёх шкал
 - Изменить: `contracts/foundation/colorRole/README.md`, `typographyRole/README.md`, `icon/README.md`

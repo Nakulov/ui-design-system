@@ -1,17 +1,14 @@
 {
   "name": "TypographyRole",
-  "type": "oneOf",
-  "description": "Семантическая роль текста: назначение стиля текста в интерфейсе. Параметры стиля (шрифт, размер, межстрочный интервал) задаются темой",
+  "type": "role",
+  "description": "Семантическая роль текста: назначение стиля текста в интерфейсе. Роли и параметры стиля (шрифт, размер, межстрочный интервал) задаёт продукт в своей теме",
+  "valueType": {
+    "$ref": "TypographyStyle"
+  },
   "sample": "bodyMedium",
   "releaseVersions": {
     "figma": "released",
     "android": "notReleased",
     "ios": "notReleased"
-  },
-  "oneOf": [
-    {
-      "$ref": "TypographyRoleScale",
-      "inline": true
-    }
-  ]
+  }
 }

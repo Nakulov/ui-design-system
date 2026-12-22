@@ -1,7 +1,7 @@
 {
-  "name": "ColorRoleCustom",
+  "name": "ThemedColor",
   "type": "object",
-  "description": "Произвольный цвет вне ролей: отдельно для светлого и тёмного режима",
+  "description": "Цвет для светлого и тёмного режима: величина роли цвета и произвольный цвет вне ролей",
   "properties": [
     {
       "name": "light",
