@@ -10,10 +10,7 @@ const val SCHEMA_NO_SECTION_TEXT = """{"properties": {"name": {}, "type": {}}}""
 const val SCHEMA_BROKEN_TEXT = "{"
 
 fun makeSchemaSections(): Map<String, Set<String>> {
-    return mapOf(
-        SCHEMA_ROOT_POINTER to setOf("name", "type"),
-        SCHEMA_KIND_POINTER to setOf("object", "enum"),
-    )
+    return mapOf(SCHEMA_ROOT_POINTER to setOf("name", "type"), SCHEMA_KIND_POINTER to setOf("object", "enum"))
 }
 
 internal fun makeNewSchemaProblems(): List<Problem> {

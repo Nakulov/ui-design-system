@@ -1,5 +1,7 @@
 package io.github.nakulov.uidesign.generator.reading
 
+private const val ID_SEPARATOR = '/'
+
 // Прочитанный контракт: идентификатор `<слой>/<сущность>/<Имя>` — как у ссылок формата.
 internal data class ContractSource(
     val id: String,
@@ -8,8 +10,8 @@ internal data class ContractSource(
 ) {
 
     val entity: String
-        get() = id.substringBeforeLast(delimiter = '/')
+        get() = id.substringBeforeLast(ID_SEPARATOR)
 
     val name: String
-        get() = id.substringAfterLast(delimiter = '/')
+        get() = id.substringAfterLast(ID_SEPARATOR)
 }

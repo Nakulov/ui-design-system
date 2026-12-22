@@ -70,7 +70,10 @@ internal class SchemaCheck(
 
     private fun findNames(section: JsonElement?): Set<String>? = when (section) {
         is JsonObject -> section.keys
-        is JsonArray -> section.mapNotNull { item -> (item as? JsonPrimitive)?.content }.toSet()
+
+        is JsonArray -> section.mapNotNull { item -> (item as? JsonPrimitive)?.content }
+            .toSet()
+
         else -> null
     }
 }

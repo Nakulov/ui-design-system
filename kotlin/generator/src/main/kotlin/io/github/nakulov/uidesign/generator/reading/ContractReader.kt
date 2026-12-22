@@ -9,6 +9,7 @@ private const val DEFINITIONS = "definitions"
 private const val ROOT_DEPTH = 3
 private const val DEFINITION_DEPTH = 4
 private const val NOT_OBJECT = "не JSON-объект"
+private const val PATH_SEPARATOR = '/'
 private val SERVICE_FILES = setOf(
     "figma.json",
     "docs.json",
@@ -34,8 +35,9 @@ internal class ContractReader {
     }
 
     private fun isContract(path: String): Boolean {
-        val parts = path.split('/')
-        val isJson = parts.last().endsWith(JSON)
+        val parts = path.split(PATH_SEPARATOR)
+        val isJson = parts.last()
+            .endsWith(JSON)
         return when (parts.size) {
             ROOT_DEPTH -> isJson && parts.last() !in SERVICE_FILES
             DEFINITION_DEPTH -> isJson && parts[2] == DEFINITIONS
@@ -48,7 +50,9 @@ internal class ContractReader {
         val json = runCatching { Json.parseToJsonElement(file.text) }
             .getOrNull() as? JsonObject
             ?: return Checked(value = null, problems = listOf(makeNotObjectProblem(path)))
-        val parts = file.path.removeSuffix(JSON).split('/')
+        val parts = file.path
+            .removeSuffix(JSON)
+            .split(PATH_SEPARATOR)
         val root = Node(
             json = json,
             file = path,
@@ -71,10 +75,14 @@ internal class ContractReader {
 
     private fun findRootProblems(root: Node): List<Problem> = findKeyProblems(root, Constructs.rootKeys) +
         findTypeProblems(root, Constructs.kinds + Constructs.named) +
-        root.getChildren(Constructs.PROPERTIES).flatMap { prop -> findPropertyProblems(prop) } +
-        root.getChildren(Constructs.OVERRIDES).flatMap { item -> findKeyProblems(item, Constructs.overrideKeys) } +
-        root.getChildren(Constructs.VALUES).flatMap { value -> findValueProblems(value) } +
-        root.getChildren(Constructs.ONE_OF).flatMap { element -> findElementProblems(element) } +
+        root.getChildren(Constructs.PROPERTIES)
+            .flatMap { prop -> findPropertyProblems(prop) } +
+        root.getChildren(Constructs.OVERRIDES)
+            .flatMap { item -> findKeyProblems(item, Constructs.overrideKeys) } +
+        root.getChildren(Constructs.VALUES)
+            .flatMap { value -> findValueProblems(value) } +
+        root.getChildren(Constructs.ONE_OF)
+            .flatMap { element -> findElementProblems(element) } +
         findValueTypeProblems(root) +
         findReleaseProblems(root)
 
@@ -113,7 +121,8 @@ internal class ContractReader {
     private fun findReleaseProblems(node: Node): List<Problem> {
         val release = node.findChild(Constructs.RELEASE_VERSIONS) ?: return emptyList()
         return findKeyProblems(release, Constructs.platforms) +
-            release.keys.flatMap { platform -> findStatusProblems(release, platform) }
+            release.keys
+                .flatMap { platform -> findStatusProblems(release, platform) }
     }
 
     private fun findStatusProblems(release: Node, platform: String): List<Problem> {

@@ -33,8 +33,8 @@ internal fun makeReaderSources(): Checked<List<ContractSource>> {
         id = "foundation/spacing/Spacing",
         root = Node(
             json = buildJsonObject {
-                put(key = "name", value = "Spacing")
-                put(key = "type", value = "integer")
+                put(key = Constructs.NAME, value = "Spacing")
+                put(key = Constructs.TYPE, value = "integer")
                 put(key = "min", value = 0)
             },
             file = "contracts/$READER_SPACING_PATH",
@@ -46,11 +46,11 @@ internal fun makeReaderSources(): Checked<List<ContractSource>> {
         id = "foundation/spacing/SpacingKind",
         root = Node(
             json = buildJsonObject {
-                put(key = "name", value = "SpacingKind")
-                put(key = "type", value = "enum")
+                put(key = Constructs.NAME, value = "SpacingKind")
+                put(key = Constructs.TYPE, value = "enum")
                 putJsonArray(key = "values") {
                     addJsonObject {
-                        put(key = "name", value = "zero")
+                        put(key = Constructs.NAME, value = "zero")
                         put(key = "description", value = "Ноль")
                     }
                 }

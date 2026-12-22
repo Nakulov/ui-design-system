@@ -30,7 +30,8 @@ internal data class Node(
     fun findString(key: String): String? = (json[key] as? JsonPrimitive)?.takeIf { primitive -> primitive.isString }
         ?.content
 
-    fun getText(key: String): String = findString(key) ?: error(message = "$file, ${getPlace(key)}: нет строки")
+    fun getText(key: String): String = findString(key)
+        ?: error(message = makeProblem(message = "нет строки", key = key).toLine())
 
     fun isFlag(key: String): Boolean = (json[key] as? JsonPrimitive)?.booleanOrNull == true
 
@@ -44,7 +45,8 @@ internal data class Node(
         )
     }
 
-    fun getChild(key: String): Node = findChild(key) ?: error(message = "$file, ${getPlace(key)}: нет объекта")
+    fun getChild(key: String): Node = findChild(key)
+        ?: error(message = makeProblem(message = "нет объекта", key = key).toLine())
 
     fun getChildren(key: String): List<Node> = (json[key] as? JsonArray).orEmpty()
         .mapIndexedNotNull { index, item ->
