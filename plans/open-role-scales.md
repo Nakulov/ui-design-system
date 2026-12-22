@@ -101,7 +101,7 @@ PR 2 — шкалы стали открытыми:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат знает открытую шкалу
-  - [ ] Задача 1: мета-схема принимает `role`
+  - [x] Задача 1: мета-схема принимает `role`
   - [ ] Задача 2: реестр знает роли темы
   - [ ] Задача 3: валидатор читает роли из темы
   - [ ] Задача 4: проверки контракта со ссылкой на `role`
@@ -126,7 +126,7 @@ PR 2 — шкалы стали открытыми:
 
 Новый код (вид контракта, которого не было): тест — затем схема.
 
-- [ ] 1. Тест: в конец `tests/test_load.py`
+- [x] 1. Тест: в конец `tests/test_load.py`
 ```python
 ROLE = {"name": "Size", "type": "role", "description": "Размер"}
 ROLE_PROPERTY = {"name": "m", "type": "integer", "required": True, "description": "Средний"}
@@ -161,7 +161,7 @@ def test_custom_only_for_role(root: Path) -> None:
 
     assert report(root) == [f"{SIZE}: корень: поле «custom» здесь не допускается"]
 ```
-- [ ] 2. Минимальный код: `schemas/contract.schema.json`
+- [x] 2. Минимальный код: `schemas/contract.schema.json`
   - строка 22, в `type.anyOf[0].enum` после `"oneOf"` — `"role"`:
 ```json
           "enum": [
@@ -270,9 +270,9 @@ def test_custom_only_for_role(root: Path) -> None:
 ```python
         ({"type": "boolean"}, ["type: 'boolean' is not one of ['object', 'base', 'enum', 'oneOf', 'role']"]),
 ```
-- [ ] 3. Запустить `pytest tests/test_load.py --no-cov` — `N passed`. Сообщение jsonschema отличается от ожидаемого (другой текст `required`/`const`) — разобраться, это ошибка плана: поправить ожидание в тесте и записать в план.
-- [ ] 4. Запустить `ruff format`, затем `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
-- [ ] 5. Коммит — тест и схема вместе: «Мета-схема принимает открытую шкалу role».
+- [x] 3. Запустить `pytest tests/test_load.py --no-cov` — `N passed`. Сообщение jsonschema отличается от ожидаемого (другой текст `required`/`const`) — разобраться, это ошибка плана: поправить ожидание в тесте и записать в план.
+- [x] 4. Запустить `ruff format`, затем `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
+- [x] 5. Коммит — тест и схема вместе: «Мета-схема принимает открытую шкалу role».
 
 ### Задача 2: реестр знает роли темы
 - Изменить: `tools/registry/contracts.py` — `ROLE_CUSTOM`, `theme_roles`, `Registry.roles`, `role_variants`, `role_errors`, `load_registry`

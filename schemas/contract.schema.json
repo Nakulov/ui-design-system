@@ -19,7 +19,8 @@
             "object",
             "base",
             "enum",
-            "oneOf"
+            "oneOf",
+            "role"
           ]
         },
         {
@@ -48,6 +49,10 @@
     },
     "valueType": {
       "$ref": "#/$defs/valueType"
+    },
+    "custom": {
+      "description": "Произвольная величина вне ролей открытой шкалы: значение { \"custom\": <величина по valueType> } (docs/project/contracts/format.md, «Открытые шкалы»).",
+      "const": true
     },
     "values": {
       "type": "array",
@@ -132,10 +137,19 @@
         }
       },
       "else": {
-        "not": {
-          "required": [
-            "valueType"
-          ]
+        "if": {
+          "properties": {
+            "type": {
+              "const": "role"
+            }
+          }
+        },
+        "else": {
+          "not": {
+            "required": [
+              "valueType"
+            ]
+          }
         }
       }
     },
@@ -356,6 +370,64 @@
           }
         ]
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "role"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "valueType"
+        ],
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "properties"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "values"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "oneOf"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "extends"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "overrides"
+              ]
+            }
+          }
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "custom"
+          ]
+        }
+      }
     }
   ],
   "$defs": {
@@ -382,7 +454,7 @@
       ]
     },
     "valueType": {
-      "description": "Тип величин закрытой шкалы: примитив или ссылка на контракт типа object (docs/project/contracts/format.md, «Перечисления»); тип контракта по ссылке проверяет tools/validate.py.",
+      "description": "Тип величин шкалы: примитив или ссылка на контракт типа object (docs/project/contracts/format.md, «Перечисления», «Открытые шкалы»); тип контракта по ссылке проверяет tools/validate.py.",
       "anyOf": [
         {
           "$ref": "#/$defs/primitiveType"

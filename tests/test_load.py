@@ -175,7 +175,7 @@ def test_number_bounds_checked_by_schema(root: Path, bounds: dict, message: str 
     [
         ({"type": "string", "sample": "checkout.payButton"}, []),
         ({"type": "integer", "min": 0, "max": 100}, []),
-        ({"type": "boolean"}, ["type: 'boolean' is not one of ['object', 'base', 'enum', 'oneOf']"]),
+        ({"type": "boolean"}, ["type: 'boolean' is not one of ['object', 'base', 'enum', 'oneOf', 'role']"]),
         ({"type": "string", "min": 1}, ["type: 'string' is not one of ['integer', 'float']"]),
         ({"type": "float", "min": 0, "exclusiveMin": 0}, ["корень: поле «min» здесь не допускается"]),
         ({"type": "string", "values": [ENUM["values"][0]]}, ["корень: поле «values» здесь не допускается"]),
@@ -304,3 +304,37 @@ def test_not_less_than_checked_by_schema(root: Path, prop: dict, element: dict, 
     write(root, SPACING, dumps({"name": "Spacing", **data, "type": "oneOf", "oneOf": [variant]}))
 
     assert report(root) == expected
+
+
+ROLE = {"name": "Size", "type": "role", "description": "Размер"}
+ROLE_PROPERTY = {"name": "m", "type": "integer", "required": True, "description": "Средний"}
+
+
+@pytest.mark.parametrize(
+    ("data", "messages"),
+    [
+        ({"valueType": "integer"}, []),
+        ({"valueType": {"$ref": "SizeStyle"}, "custom": True, "sample": "m"}, []),
+        ({}, ["корень: 'valueType' is a required property"]),
+        (
+            {"valueType": "integer", "values": [{"name": "m", "description": "Средний"}]},
+            ["корень: поле «values» здесь не допускается"],
+        ),
+        (
+            {"valueType": "integer", "oneOf": [{"name": "a", "type": "integer"}]},
+            ["корень: поле «oneOf» здесь не допускается"],
+        ),
+        ({"valueType": "integer", "properties": [ROLE_PROPERTY]}, ["корень: поле «properties» здесь не допускается"]),
+        ({"valueType": "integer", "custom": False}, ["custom: True was expected"]),
+    ],
+)
+def test_role_checked_by_schema(root: Path, data: dict, messages: list[str]) -> None:
+    write(root, SIZE, dumps(ROLE | data))
+
+    assert report(root) == [f"{SIZE}: {message}" for message in messages]
+
+
+def test_custom_only_for_role(root: Path) -> None:
+    write(root, SIZE, dumps(ENUM | {"custom": True}))
+
+    assert report(root) == [f"{SIZE}: корень: поле «custom» здесь не допускается"]
