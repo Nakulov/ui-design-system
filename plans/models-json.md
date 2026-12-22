@@ -255,7 +255,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: значения моделей записываются в JSON
-  - [ ] Задача 1: сборка знает kotlinx.serialization
+  - [x] Задача 1: сборка знает kotlinx.serialization
   - [ ] Задача 2: цвет читается из строки и пишется в неё
   - [ ] Задача 3: цвет в JSON — строка
   - [ ] Задача 4: `payload` без своего типа — дерево JSON
@@ -302,7 +302,7 @@
 
 Тест: не применим — настройка сборки без логики; проверка — сборка.
 
-- [ ] 1. Каталог версий: после строки `kotestkit = { module = "io.github.nakulov:kotestkit", version.ref = "kotestkit" }` добавить
+- [x] 1. Каталог версий: после строки `kotestkit = { module = "io.github.nakulov:kotestkit", version.ref = "kotestkit" }` добавить
   ```toml
   kotestkit-serialization = { module = "io.github.nakulov:kotestkit-serialization", version.ref = "kotestkit" }
   ```
@@ -310,11 +310,11 @@
   ```toml
   kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
   ```
-- [ ] 2. `kotlin/build.gradle.kts`: после `alias(libs.plugins.kotlin.multiplatform) apply false` добавить
+- [x] 2. `kotlin/build.gradle.kts`: после `alias(libs.plugins.kotlin.multiplatform) apply false` добавить
   ```kotlin
       alias(libs.plugins.kotlin.serialization) apply false
   ```
-- [ ] 3. `kotlin/models/build.gradle.kts`: в `plugins { … }` после `alias(libs.plugins.android.kotlin.multiplatform.library)` добавить
+- [x] 3. `kotlin/models/build.gradle.kts`: в `plugins { … }` после `alias(libs.plugins.android.kotlin.multiplatform.library)` добавить
   ```kotlin
       alias(libs.plugins.kotlin.serialization)
   ```
@@ -336,8 +336,8 @@
           }
       }
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Сборка моделей знает kotlinx.serialization»
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Сборка моделей знает kotlinx.serialization»
 
 ### Задача 2: цвет читается из строки и пишется в неё
 - Изменить: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ColorValue.kt` — `parse`, `toHex`.
