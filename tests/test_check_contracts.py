@@ -20,6 +20,12 @@ APPEARANCE = (
 PROPERTIES = "(docs/project/contracts/format.md, «Свойства»)"
 COMPONENTS = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
 BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
+SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
+SCALE = "contracts/foundation/size/definitions/SizeScale.json"
+STYLE = (
+    "contracts/foundation/size/definitions/SizeStyle.json",
+    {"type": "object", "properties": [{"name": "blur", "type": "float", "min": 0, "required": True}]},
+)
 PERCENT = ("contracts/foundation/size/definitions/Percent.json", {"type": "integer", "min": 0, "max": 100})
 LABEL = ("contracts/foundation/size/definitions/Label.json", {"type": "string"})
 
@@ -403,3 +409,48 @@ def test_not_less_than_without_single_number() -> None:
     assert report(COMPONENT, APPEARANCE, source, contract) == [f"«a»: {message}", f"«b»: {message}"]
     assert report(COMPONENT, APPEARANCE, names, contract) == [f"«a»: {message}", f"«b»: {message}"]
     assert report(COMPONENT, APPEARANCE, one, contract) == [f"«a»: {message}"]
+
+
+def scale(kind: object, values: list[object], *others: tuple[str, dict]) -> list[str]:
+    items = [{"name": f"v{number}", "value": value} for number, value in enumerate(values)]
+    main = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}]})
+    return report(main, (SCALE, {"type": "enum", "valueType": kind, "values": items}), *others)
+
+
+def test_scale_values_of_value_type() -> None:
+    assert scale("integer", [12, "x", 1.5]) == ["«v1».value: 'x' — не integer", "«v2».value: 1.5 — не integer"]
+    assert scale({"$ref": "SizeStyle"}, [{"blur": 2}, {"blur": -1}, {}], STYLE) == [
+        "«v1».value.blur: -1 — меньше 0",
+        "«v2».value: нет обязательного поля «blur»",
+    ]
+
+
+def test_scale_value_type_not_object() -> None:
+    assert scale({"$ref": "Percent"}, [1], PERCENT) == [
+        f"valueType ссылается на Percent типа integer, а не object {SCALES}"
+    ]
+
+
+def test_scale_color_only_custom() -> None:
+    roles = "contracts/foundation/colorRole"
+    role = (
+        f"{roles}/ColorRole.json",
+        {
+            "type": "oneOf",
+            "oneOf": [{"$ref": "ColorRoleScale", "inline": True}, {"$ref": "ColorRoleCustom", "name": "custom"}],
+        },
+    )
+    names = (f"{roles}/definitions/ColorRoleScale.json", {"type": "enum", "values": [{"name": "shadow"}]})
+    pair = (
+        f"{roles}/definitions/ColorRoleCustom.json",
+        {"type": "object", "properties": [prop("light", type="color"), prop("dark", type="color")]},
+    )
+    shadow = (
+        "contracts/foundation/size/definitions/SizeStyle.json",
+        {"type": "object", "properties": [prop("color", **{"$ref": "foundation/colorRole/ColorRole"})]},
+    )
+    custom = {"color": {"custom": {"light": "#000000", "dark": "#FFFFFF"}}}
+
+    assert scale({"$ref": "SizeStyle"}, [custom, {"color": "shadow"}], shadow, role, names, pair) == [
+        f"«v1».value.color: роль цвета в величине закрытой шкалы не допускается — только custom {SCALES}"
+    ]

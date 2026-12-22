@@ -132,14 +132,14 @@ PR 3 — цвет тени: роль или пара цветов:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат величин в контракте
-  - [ ] Задача 1: схема контракта принимает `valueType` и `value`
-  - [ ] Задача 2: реестр находит шкалу с величинами
-  - [ ] Задача 3: величины шкалы проверяются по `valueType`
-  - [ ] Задача 4: файл значений шкалы из контракта — ошибка, тема его не требует
-  - [ ] Задача 5: `figma.json` и превью у шкалы с величинами в контракте
-  - [ ] Задача 6: набор собирает величины шкалы из контракта
-  - [ ] Задача 7: документация формата величин
-  - [ ] Приёмка
+  - [x] Задача 1: схема контракта принимает `valueType` и `value`
+  - [x] Задача 2: реестр находит шкалу с величинами
+  - [x] Задача 3: величины шкалы проверяются по `valueType`
+  - [x] Задача 4: файл значений шкалы из контракта — ошибка, тема его не требует
+  - [x] Задача 5: `figma.json` и превью у шкалы с величинами в контракте
+  - [x] Задача 6: набор собирает величины шкалы из контракта
+  - [x] Задача 7: документация формата величин
+  - [x] Приёмка
 - PR 2: числовые шкалы несут свои величины
   - [ ] Задача 8: величины `Spacing`, `Size`, `BorderWidth`, `CornerRadius` в контрактах
   - [ ] Задача 9: `CornerRadius.custom`
@@ -157,13 +157,13 @@ PR 3 — цвет тени: роль или пара цветов:
 - Проверка в Figma по `docs/project/figma/check.md` для PR 2 и PR 3: «Построить foundation», «Отрисовать образцы» — коллекции `Spacing`, `Size`, `BorderWidth`, `CornerRadius` с прежними величинами, `Elevation` с режимами `light` и `dark` и прежними цветами, стили `elevation/*` не изменились.
 
 ## PR 1: формат величин в контракте
-**Объём:** `schemas/contract.schema.json`, `tools/registry/contracts.py`, `tools/validation/{check_contracts,check_values,check_figma,check_documentation}.py`, `tools/bundling/collect.py`, их тесты, `docs/project/{contracts/format.md,contracts/values.md,contracts/files.md,contracts/new-component.md,architecture/bundle.md,figma/mapping.md}`, `.coveragerc` — величины в контракте допустимы, проверяются и попадают в набор; ≈ 20 файлов
+**Объём:** `schemas/contract.schema.json`, `tools/registry/contracts.py`, `tools/validation/{check_contracts,check_values,check_figma,check_documentation}.py`, `tools/bundling/collect.py`, их тесты, `docs/project/{contracts/format.md,contracts/values.md,contracts/files.md,contracts/new-component.md,architecture/bundle.md,figma/mapping.md}`, `.coveragerc`, `ruff.toml` — величины в контракте допустимы, проверяются и попадают в набор; ≈ 21 файл
 
 ### Задача 1: схема контракта принимает `valueType` и `value`
 - Изменить: `schemas/contract.schema.json` — поле `valueType` корня, поле `value` у `enumValue`, условия в `allOf`
 - Изменить: `tests/test_load.py` — случаи схемы
 
-- [ ] 1. Падающий тест: в `tests/test_load.py` после `test_named_type_checked_by_schema` добавить
+- [x] 1. Падающий тест: в `tests/test_load.py` после `test_named_type_checked_by_schema` добавить
   ```python
   SCALE_VALUE = {"name": "m", "description": "Средний", "value": 12}
 
@@ -189,8 +189,8 @@ PR 3 — цвет тени: роль или пара цветов:
 
       assert report(root) == [f"{SIZE}: корень: поле «valueType» здесь не допускается"]
   ```
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert ["…: корень: Additional properties are not allowed ('valueType' was unexpected)"] == []` в первых двух случаях
-- [ ] 3. Минимальный код: в `schemas/contract.schema.json`
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert ["…: корень: Additional properties are not allowed ('valueType' was unexpected)"] == []` в первых двух случаях
+- [x] 3. Минимальный код: в `schemas/contract.schema.json`
   - в корневые `properties` перед `"values"` вставить
     ```json
         "valueType": {
@@ -279,15 +279,15 @@ PR 3 — цвет тени: роль или пара цветов:
           ]
         },
     ```
-- [ ] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — код выхода 0
-- [ ] 6. Коммит — тест и схема вместе: «Схема контракта принимает valueType и value»
+- [x] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — код выхода 0
+- [x] 6. Коммит — тест и схема вместе: «Схема контракта принимает valueType и value»
 
 ### Задача 2: реестр находит шкалу с величинами
 - Изменить: `tools/registry/contracts.py:346` — после `variants` методы `scale` и `value_type`
 - Изменить: `tests/test_contracts.py` — новые тесты
 
-- [ ] 1. Тест: в `tests/test_contracts.py` в конец файла добавить
+- [x] 1. Тест: в `tests/test_contracts.py` в конец файла добавить
   ```python
   SCALE = {"name": "SizeScale", "type": "enum", "valueType": "integer", "values": [{"name": "m", "value": 12}]}
   INLINE = {"name": "Size", "type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}]}
@@ -337,7 +337,7 @@ PR 3 — цвет тени: роль или пара цветов:
       assert registry.value_type(scale) is registry.by_id["foundation/size/SizeStyle"]
       assert broken.value_type(broken.by_id["foundation/size/SizeScale"]) is None
   ```
-- [ ] 2. Минимальный код: в `tools/registry/contracts.py` после метода `variants` (`:346-364`) добавить
+- [x] 2. Минимальный код: в `tools/registry/contracts.py` после метода `variants` (`:346-364`) добавить
   ```python
       def scale(self, contract: Contract) -> Contract | None:
           """Перечисление закрытой шкалы с величинами в контракте (docs/project/contracts/format.md, «Перечисления»).
@@ -368,15 +368,15 @@ PR 3 — цвет тени: роль или пара цветов:
           kind = scale.data["valueType"]
           return kind if isinstance(kind, str) else self.resolve(scale, kind["$ref"])
   ```
-- [ ] 3. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
-- [ ] 4. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 5. Коммит — тест и код вместе: «Реестр находит шкалу с величинами в контракте»
+- [x] 3. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
+- [x] 4. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 5. Коммит — тест и код вместе: «Реестр находит шкалу с величинами в контракте»
 
 ### Задача 3: величины шкалы проверяются по `valueType`
 - Изменить: `tools/validation/check_contracts.py:29`, `:91` — константа `SCALES`, вызов и функция `_scale_messages`
 - Изменить: `tests/test_check_contracts.py` — тесты
 
-- [ ] 1. Падающий тест: в `tests/test_check_contracts.py` после `BOUNDS = …` добавить константы и в конец файла — тесты
+- [x] 1. Падающий тест: в `tests/test_check_contracts.py` после `BOUNDS = …` добавить константы и в конец файла — тесты
   ```python
   SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
   SCALE = "contracts/foundation/size/definitions/SizeScale.json"
@@ -430,8 +430,8 @@ PR 3 — цвет тени: роль или пара цветов:
           f"«v1».value.color: роль цвета в величине закрытой шкалы не допускается — только custom {SCALES}"
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov -k scale` — падает: `assert [] == ["«v1».value: 'x' — не integer", …]`
-- [ ] 3. Минимальный код: в `tools/validation/check_contracts.py` после `BOUNDS = …` (`:29`) добавить
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov -k scale` — падает: `assert [] == ["«v1».value: 'x' — не integer", …]`
+- [x] 3. Минимальный код: в `tools/validation/check_contracts.py` после `BOUNDS = …` (`:29`) добавить
   ```python
   SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
   # Роль цвета: в величине закрытой шкалы — только custom (format.md, «Перечисления»).
@@ -466,15 +466,15 @@ PR 3 — цвет тени: роль или пара цветов:
                   f"только custom {SCALES}"
               )
   ```
-- [ ] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тест и код вместе: «Величины шкалы проверяются по valueType»
+- [x] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тест и код вместе: «Величины шкалы проверяются по valueType»
 
 ### Задача 4: файл значений шкалы из контракта — ошибка, тема его не требует
 - Изменить: `tools/validation/check_values.py:41`, `:61-66` — `check_values`, `check_themes`
 - Изменить: `tests/test_check_values.py` — тест
 
-- [ ] 1. Падающий тест: в `tests/test_check_values.py` в конец файла добавить
+- [x] 1. Падающий тест: в `tests/test_check_values.py` в конец файла добавить
   ```python
   SPACING = Path("themes/default/Spacing.values.json")
   SCALE_REGISTRY = Registry(
@@ -496,8 +496,8 @@ PR 3 — цвет тени: роль или пара цветов:
       ]
       assert list(check_themes(Repo(registry=SCALE_REGISTRY))) == []
   ```
-- [ ] 2. Запустить `pytest tests/test_check_values.py --no-cov -k scale` — падает: `assert [] == ['themes/default/Spacing.values.json: величины Spacing записаны в контракте …']`
-- [ ] 3. Минимальный код: в `tools/validation/check_values.py`
+- [x] 2. Запустить `pytest tests/test_check_values.py --no-cov -k scale` — падает: `assert [] == ['themes/default/Spacing.values.json: величины Spacing записаны в контракте …']`
+- [x] 3. Минимальный код: в `tools/validation/check_values.py`
   - в `check_values` после `if target is None: continue` вставить
     ```python
             if repo.registry.scale(target) is not None:
@@ -520,16 +520,16 @@ PR 3 — цвет тени: роль или пара цветов:
             if is_foundation and not in_contract and DEFAULT_THEME / f"{contract.name}.values.json" not in repo.values:
     ```
     и первую строку докстринга `check_themes` — на `"""Проверяет темы: в default есть величины foundation без величин в контракте, в остальных — все режимы default.`
-- [ ] 4. Запустить `pytest tests/test_check_values.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тест и код вместе: «Файл значений шкалы с величинами в контракте — ошибка»
+- [x] 4. Запустить `pytest tests/test_check_values.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тест и код вместе: «Файл значений шкалы с величинами в контракте — ошибка»
 
 ### Задача 5: `figma.json` и превью у шкалы с величинами в контракте
 - Изменить: `tools/validation/check_figma.py:86-108` — тип величин через `_value_type`
 - Изменить: `tools/validation/check_documentation.py:61-76` — превью и у шкалы из контракта
 - Изменить: `tests/test_check_figma.py`, `tests/test_check_documentation.py` — тесты
 
-- [ ] 1. Падающие тесты: в `tests/test_check_figma.py` после `test_foundation_fields` добавить
+- [x] 1. Падающие тесты: в `tests/test_check_figma.py` после `test_foundation_fields` добавить
   ```python
   def test_foundation_values_in_contract() -> None:
       scale = contract(SIZE, type="enum", valueType="integer", values=[{"name": "m", "value": 12}])
@@ -552,8 +552,8 @@ PR 3 — цвет тени: роль или пара цветов:
           f"{SIZE}: нет превью величин {PREVIEW.as_posix()} {LIBRARY}"
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py --no-cov -k "values_in_contract"` — падают: `assert ['contracts/foundation/size/figma.json: файл нужен только сущности с примитивным valueType …'] == []` и `assert [] == ['contracts/foundation/size/Size.json: нет превью величин …']`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py --no-cov -k "values_in_contract"` — падают: `assert ['contracts/foundation/size/figma.json: файл нужен только сущности с примитивным valueType …'] == []` и `assert [] == ['contracts/foundation/size/Size.json: нет превью величин …']`
+- [x] 3. Минимальный код:
   - в `tools/validation/check_figma.py` тело цикла `check_figma_foundation` после `continue` заменить на
     ```python
             kind = _value_type(repo, contract)
@@ -584,21 +584,18 @@ PR 3 — цвет тени: роль или пара цветов:
     ```
     заменить на
     ```python
-            and (
-                DEFAULT_THEME / f"{contract.name}.values.json" in repo.values
-                or repo.registry.scale(contract) is not None
-            )
+            and (DEFAULT_THEME / f"{contract.name}.values.json" in repo.values or repo.registry.scale(contract) is not None)
     ```
     и первую строку докстринга — на `"""Проверяет, что превью есть у каждой публичной foundation-сущности с величинами и только у неё.`
-- [ ] 4. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тесты и код вместе: «figma.json и превью у шкалы с величинами в контракте»
+- [x] 4. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тесты и код вместе: «figma.json и превью у шкалы с величинами в контракте»
 
 ### Задача 6: набор собирает величины шкалы из контракта
 - Изменить: `tools/bundling/collect.py:9`, `:56-69` — константа `DEFAULT_MODE`, `_values`, новая `_scale_values`
 - Изменить: `tests/test_collect.py` — тест
 
-- [ ] 1. Падающий тест: в `tests/test_collect.py` после `test_values_of_default_theme` добавить
+- [x] 1. Падающий тест: в `tests/test_collect.py` после `test_values_of_default_theme` добавить
   ```python
   def test_values_from_contract() -> None:
       folder = ROOT / "contracts/foundation/spacing"
@@ -623,8 +620,8 @@ PR 3 — цвет тени: роль или пара цветов:
       }
       assert "foundation/spacing/SpacingScale" not in values
   ```
-- [ ] 2. Запустить `pytest tests/test_collect.py --no-cov -k from_contract` — падает: `KeyError: 'foundation/spacing/Spacing'`
-- [ ] 3. Минимальный код: в `tools/bundling/collect.py` после `SECTION = …` добавить
+- [x] 2. Запустить `pytest tests/test_collect.py --no-cov -k from_contract` — падает: `KeyError: 'foundation/spacing/Spacing'`
+- [x] 3. Минимальный код: в `tools/bundling/collect.py` после `SECTION = …` добавить
   ```python
   DEFAULT_MODE = "default"  # режим величин закрытой шкалы из контракта (bundle.md, «Значения»)
   ```
@@ -644,16 +641,16 @@ PR 3 — цвет тени: роль или пара цветов:
           "modes": [{"name": DEFAULT_MODE, "values": {item["name"]: item["value"] for item in scale.data["values"]}}],
       }
   ```
-- [ ] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Коммит — тест и код вместе: «Набор собирает величины шкалы из контракта»
+- [x] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Коммит — тест и код вместе: «Набор собирает величины шкалы из контракта»
 
 ### Задача 7: документация формата величин
 - Изменить: `docs/project/contracts/format.md`, `docs/project/contracts/values.md`, `docs/project/contracts/files.md`, `docs/project/contracts/new-component.md`, `docs/project/architecture/bundle.md`, `docs/project/figma/mapping.md`
 
 Тест: не применим — текст документации без логики.
 
-- [ ] 1. `docs/project/contracts/format.md`:
+- [x] 1. `docs/project/contracts/format.md`:
   - принцип 8 заменить на `8. Контракт описывает тип сущности. Величины значений записывает только закрытая шкала — перечисление, величины которого задаёт дизайн-система ([Перечисления](#перечисления)); остальные величины задаются темами ([Значения](values.md)).`
   - в таблицу «Структура контракта» после строки `values` добавить строку `| \`valueType\` | Тип величин значений закрытой шкалы (для \`enum\`, [Перечисления](#перечисления)). |`
   - после абзаца «Контракт с примитивным `type` — именованный тип …» добавить предложение `Поле \`valueType\` допустимо только у \`enum\`.`
@@ -681,7 +678,7 @@ PR 3 — цвет тени: роль или пара цветов:
       ]
     }
     ```
-- [ ] 2. `docs/project/contracts/values.md`:
+- [x] 2. `docs/project/contracts/values.md`:
   - первый абзац заменить на
     ```
     Контракт описывает тип сущности: набор вариантов, значений и свойств. Конкретные величины (например, цвет роли
@@ -714,29 +711,41 @@ PR 3 — цвет тени: роль или пара цветов:
     }
     ```
   - правило 2 «Тем» заменить на `2. Тема \`default\` является темой по умолчанию и содержит файлы значений для всех публичных контрактов, у которых есть величины, кроме закрытых шкал: их величины записаны в контракте ([Перечисления](format.md#перечисления)). Файл значений закрытой шкалы в любой теме — ошибка.`
-- [ ] 3. `docs/project/contracts/files.md`:
+- [x] 3. `docs/project/contracts/files.md`:
   - правило 4 заменить на `4. Величины публичных сущностей хранятся не в каталоге сущности, а в темах ([Темы](values.md#темы)); исключение — закрытые шкалы: их величины записаны в контракте ([Перечисления](format.md#перечисления)).`
   - в таблице слоёв «Базовые сущности дизайн-системы с величинами в темах: отступы, цвета, типографика и т. д.» заменить на «Базовые сущности дизайн-системы с величинами: отступы, цвета, типографика и т. д.»
   - в дереве структуры каталогов строку `    Spacing.values.json` заменить на `    ColorRole.values.json`
-- [ ] 4. `docs/project/architecture/bundle.md`:
+- [x] 4. `docs/project/architecture/bundle.md`:
   - описание строки `values` таблицы набора заменить на «Величины по идентификатору контракта: файлы значений темы и закрытые шкалы из контрактов ([Значения](#значения)).»
   - правило 1 «Значений» дополнить: «…для внутреннего контракта темы, или идентификатор публичного контракта закрытой шкалы ([Перечисления](../contracts/format.md#перечисления)).»
   - в конец «Значений» добавить `6. Величины закрытой шкалы собираются из полей \`value\` её перечисления: \`valueType\` — \`valueType\` перечисления, режим один — \`default\`.`
-- [ ] 5. `docs/project/figma/mapping.md`:
+- [x] 5. `docs/project/figma/mapping.md`:
   - строку «Ответственность» `| Файл значений | Величины foundation-сущностей по режимам ([Значения](../contracts/values.md)). |` заменить на `| Файл значений, поле \`value\` | Величины foundation-сущностей: в темах по режимам ([Значения](../contracts/values.md)), у закрытых шкал — в контракте. |` (выравнивание столбцов — по таблице)
   - в «Соответствии сущностей» «Foundation-сущность с файлом значений» → «Foundation-сущность с величинами», «Контракт, файл значений темы, `figma.json`» → «Контракт, величины ([Значения](../architecture/bundle.md#значения)), `figma.json`»
   - правило 1 «Foundation-сущностей» заменить на `1. Каждая foundation-сущность с величинами отображается в одну коллекцию переменных Figma. Величины берутся из набора: тема \`default\` или поле \`value\` закрытой шкалы ([Значения](../architecture/bundle.md#значения)).`
   - в правиле 2 «для вариантов из файла значений» → «для вариантов с величинами»; в правиле 3 «`modes` файла значений» → «режимам величин в наборе»; последнюю строку раздела «…напрямую из контракта и файла значений…» → «…напрямую из контракта и его величин…»
-- [ ] 6. `docs/project/contracts/new-component.md:11`: строку `| \`contracts/foundation/\`, \`themes/default/\` | добавить величины, если нужны новые |` заменить на `| \`contracts/foundation/\`, \`themes/default/\` | добавить величины, если нужны новые: у закрытой шкалы — полем \`value\` в контракте, у остальных — в теме |`
-- [ ] 7. Коммит: «Документация формата величин в контракте»
+- [x] 6. `docs/project/contracts/new-component.md:11`: строку `| \`contracts/foundation/\`, \`themes/default/\` | добавить величины, если нужны новые |` заменить на `| \`contracts/foundation/\`, \`themes/default/\` | добавить величины, если нужны новые: у закрытой шкалы — полем \`value\` в контракте, у остальных — в теме |`
+- [x] 7. Коммит: «Документация формата величин в контракте»
+
+### Задача 7а: план не форматируется ruff
+
+Блоки кода в `plans/*.md` — код будущих задач, а не код проекта: `ruff format --check` по всему дереву на них падает.
+
+- [x] 1. В `ruff.toml` после строки `src = ["tools"]` добавить
+  ```toml
+  # Планы — markdown с кодом будущих задач, а не код проекта: ruff их не форматирует и не проверяет.
+  extend-exclude = ["plans"]
+  ```
+- [x] 2. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 3. Коммит: «Планы не форматируются ruff»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Что даёт этот PR — проверено: контракт с `valueType` проходит схему, его величины проверяются и попадают в `values` набора (тесты задач 1–6)
-- [ ] Крайние случаи обработаны: `value` без `valueType`, `valueType` не у `enum`, `valueType` на не-`object`, роль цвета в величине шкалы, файл значений шкалы в теме
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Что даёт этот PR — проверено: контракт с `valueType` проходит схему, его величины проверяются и попадают в `values` набора (тесты задач 1–6)
+- [x] Крайние случаи обработаны: `value` без `valueType`, `valueType` не у `enum`, `valueType` на не-`object`, роль цвета в величине шкалы, файл значений шкалы в теме
 
 ## PR 2: числовые шкалы несут свои величины
 **Объём:** 4 контракта `*Scale.json`, `CornerRadiusCustom.json`, `CornerRadius.json`, 4 README, `values.md`, `format.md`, `LayoutDimension.json`, `tools/registry/contracts.py`, `tools/validation/check_contracts.py`, 2 теста, `render.ts`, `.coveragerc`; удаляются 4 файла темы — величины `Spacing`, `Size`, `BorderWidth`, `CornerRadius` из контракта; ≈ 19 файлов

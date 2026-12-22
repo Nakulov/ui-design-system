@@ -41,6 +41,13 @@ def check_values(repo: Repo) -> Iterator[Problem]:
         target = repo.registry.by_id.get(ref_id(ROOT / path, data["$ref"]))
         if target is None:
             continue
+        if repo.registry.scale(target) is not None:
+            yield Problem(
+                path,
+                f"величины {target.name} записаны в контракте (valueType): файл значений не нужен "
+                "(docs/project/contracts/values.md, «Темы»)",
+            )
+            continue
         for message in _location_messages(path, target):
             yield Problem(path, message)
         kind = _value_type(repo, path)
@@ -52,7 +59,7 @@ def check_values(repo: Repo) -> Iterator[Problem]:
 
 
 def check_themes(repo: Repo) -> Iterator[Problem]:
-    """Проверяет темы: в default есть все величины foundation, в остальных — все режимы default.
+    """Проверяет темы: в default есть величины foundation без величин в контракте, в остальных — все режимы default.
 
     Args:
         repo: Содержимое репозитория.
@@ -62,7 +69,8 @@ def check_themes(repo: Repo) -> Iterator[Problem]:
     """
     for contract in repo.registry:
         is_foundation = contract.kind == "public" and contract.layer == "foundation"
-        if is_foundation and DEFAULT_THEME / f"{contract.name}.values.json" not in repo.values:
+        in_contract = repo.registry.scale(contract) is not None
+        if is_foundation and not in_contract and DEFAULT_THEME / f"{contract.name}.values.json" not in repo.values:
             yield Problem(
                 contract_path(contract), "нет файла значений в теме default (docs/project/contracts/values.md, «Темы»)"
             )
