@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      # standards.kotlin и KotestKit — из GitHub Packages.
+      packages: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,6 +28,32 @@ jobs:
         run: pytest
       - name: Контракты и значения
         run: python3 tools/validate.py
+      # Модели Kotlin — только когда их вход мог измениться: в PR — по изменённым путям, в dev — всегда.
+      - name: Нужны ли модели Kotlin
+        id: kotlin
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT" != "pull_request" ] || git diff --name-only "origin/$BASE...HEAD" -- contracts schemas kotlin .github/workflows/check.yml | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-java@v6
+        if: steps.kotlin.outputs.changed == 'true'
+        with:
+          distribution: corretto
+          java-version: |
+            17
+            21
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.kotlin.outputs.changed == 'true'
+      - name: Модели Kotlin
+        if: steps.kotlin.outputs.changed == 'true'
+        working-directory: kotlin
+        env:
+          GPR_USER: ${{ github.actor }}
+          GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew build -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
       - name: Набор данных плагина
         run: python3 tools/bundle.py
       - uses: actions/setup-node@v7

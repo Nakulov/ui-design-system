@@ -55,6 +55,46 @@ class GeneratorSpec : BehaviorSpec({
         }
     }
 
+    given(name = "незнакомая конструкция в схеме при верных контрактах: ошибка, вывод не тронут") {
+        every { files.readSchema() } returns makeUnknownSchema()
+        every { files.readContracts() } returns makeSampleContracts()
+        val checking = Generator(
+            files,
+            OUTPUT_PACKAGE,
+            sections = makeGeneratorSections(),
+        )
+        `when` {
+            val problems = checking.generate()
+            then {
+                problems shouldBe makeSchemaProblems()
+                verifySequence {
+                    files.readSchema()
+                    files.readContracts()
+                }
+            }
+        }
+    }
+
+    given(name = "незнакомая конструкция в схеме и неизвестное поле: обе ошибки, вывод не тронут") {
+        every { files.readSchema() } returns makeUnknownSchema()
+        every { files.readContracts() } returns makeUnknownContracts()
+        val checking = Generator(
+            files,
+            OUTPUT_PACKAGE,
+            sections = makeGeneratorSections(),
+        )
+        `when` {
+            val problems = checking.generate()
+            then {
+                problems shouldBe makeSchemaAndReadProblems()
+                verifySequence {
+                    files.readSchema()
+                    files.readContracts()
+                }
+            }
+        }
+    }
+
     given(name = "битая ссылка: ошибка связывания, вывод не тронут") {
         every { files.readContracts() } returns makeBrokenContracts()
         `when` {

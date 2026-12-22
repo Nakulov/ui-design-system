@@ -2,6 +2,7 @@ package io.github.nakulov.uidesign.generator.linking
 
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.uidesign.generator.reading.Checked
 import io.github.nakulov.uidesign.generator.reading.Problem
@@ -39,5 +40,9 @@ class LinkerSpec : BehaviorSpec({
         shouldReturnTest(expected) {
             Linker().makeDeclarations(sources)
         }
+    }
+
+    shouldThrowWithMessageTest<IllegalStateException>(message = NO_VALUE_MESSAGE) {
+        Linker().makeDeclarations(makeValuelessSources())
     }
 })

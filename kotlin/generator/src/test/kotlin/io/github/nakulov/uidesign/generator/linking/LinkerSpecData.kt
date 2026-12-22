@@ -38,6 +38,13 @@ const val BROKEN_FILE = "contracts/core/a/A.json"
 const val UNRELEASED_REF = "core/b/B"
 const val FIRST_PROP = "x"
 const val SECOND_PROP = "y"
+const val THIRD_PROP = "z"
+const val SKIPPED_REF = "core/d/D"
+const val RELEASED = "released"
+const val NOT_RELEASED = "notReleased"
+const val OFFSET_TYPE = "Offset"
+const val OFFSET = "offset"
+const val NO_VALUE_MESSAGE = "contracts/core/g/G.json, values[0]: у значения нет value"
 const val KEPT = "kept"
 const val DROPPED = "dropped"
 const val TONE_ENTITY = "core/tone"
@@ -319,43 +326,62 @@ internal fun makeBrokenProblems(): List<Problem> {
 
 internal fun makeSkippedSources(): List<ContractSource> {
     return listOf(
-        makeSource(id = "core/c/C", isPublic = true) {
+        makeSkippedPropsSource(),
+        makeSource(id = SKIPPED_REF, isPublic = true) {
             put(key = Constructs.TYPE, value = Constructs.OBJECT)
-            putJsonArray(key = Constructs.PROPERTIES) {
-                add(makeProp(name = FIRST_PROP) { put(key = Constructs.TYPE, value = Constructs.INTEGER) })
-                add(
-                    makeProp(name = SECOND_PROP) {
-                        put(key = Constructs.TYPE, value = Constructs.INTEGER)
-                        putJsonObject(key = Constructs.RELEASE_VERSIONS) {
-                            putJsonObject(key = Constructs.ANDROID) {
-                                put(key = Constructs.STATUS, value = Constructs.WILL_NOT_BE_RELEASED)
-                            }
-                        }
-                    },
-                )
-            }
-        },
-        makeSource(id = "core/d/D", isPublic = true) {
-            put(key = Constructs.TYPE, value = Constructs.OBJECT)
-            putJsonObject(key = Constructs.RELEASE_VERSIONS) {
-                put(key = Constructs.ANDROID, value = Constructs.WILL_NOT_BE_RELEASED)
-            }
+            put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(Constructs.WILL_NOT_BE_RELEASED))
         },
         makeSource(id = "core/e/E", isPublic = true) {
             put(key = Constructs.TYPE, value = Constructs.ENUM)
             putJsonArray(key = Constructs.VALUES) {
-                add(buildJsonObject { put(key = Constructs.NAME, value = KEPT) })
+                add(
+                    buildJsonObject {
+                        put(key = Constructs.NAME, value = KEPT)
+                        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidVersioned(NOT_RELEASED))
+                    },
+                )
                 add(makeSkippedNamed(name = DROPPED))
             }
         },
         makeSource(id = "core/f/F", isPublic = true) {
             put(key = Constructs.TYPE, value = Constructs.ONE_OF)
             putJsonArray(key = Constructs.ONE_OF) {
-                add(makeIntegerElement(name = KEPT))
+                add(makeReleasedIntegerElement(name = KEPT))
                 add(makeSkippedNamed(name = DROPPED))
             }
         },
     )
+}
+
+// `released` и `notReleased` строкой и объектом остаются; пропущенное свойство ссылается на пропущенный контракт.
+private fun makeSkippedPropsSource(): ContractSource {
+    return makeSource(id = "core/c/C", isPublic = true) {
+        put(key = Constructs.TYPE, value = Constructs.OBJECT)
+        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(RELEASED))
+        putJsonArray(key = Constructs.PROPERTIES) {
+            add(
+                makeProp(name = FIRST_PROP) {
+                    put(key = Constructs.TYPE, value = Constructs.INTEGER)
+                    put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidVersioned(RELEASED))
+                },
+            )
+            add(
+                makeProp(name = SECOND_PROP) {
+                    put(key = Constructs.REF, value = SKIPPED_REF)
+                    put(
+                        key = Constructs.RELEASE_VERSIONS,
+                        element = makeAndroidVersioned(Constructs.WILL_NOT_BE_RELEASED),
+                    )
+                },
+            )
+            add(
+                makeProp(name = THIRD_PROP) {
+                    put(key = Constructs.TYPE, value = Constructs.INTEGER)
+                    put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(NOT_RELEASED))
+                },
+            )
+        }
+    }
 }
 
 internal fun makeSkippedDeclarations(): List<Declaration> {
@@ -367,7 +393,7 @@ internal fun makeSkippedDeclarations(): List<Declaration> {
     return listOf(
         Declaration.ObjectType(
             name = Name(entity = "core/c", simple = "C"),
-            fields = listOf(integer.copy(name = FIRST_PROP)),
+            fields = listOf(integer.copy(name = FIRST_PROP), integer.copy(name = THIRD_PROP)),
         ),
         Declaration.EnumType(
             name = Name(entity = "core/e", simple = "E"),
@@ -380,10 +406,21 @@ internal fun makeSkippedDeclarations(): List<Declaration> {
     )
 }
 
-private fun makeIntegerElement(name: String): JsonObject {
+private fun makeReleasedIntegerElement(name: String): JsonObject {
     return buildJsonObject {
         put(key = Constructs.NAME, value = name)
         put(key = Constructs.TYPE, value = Constructs.INTEGER)
+        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(RELEASED))
+    }
+}
+
+private fun makeAndroidStatus(status: String): JsonObject {
+    return buildJsonObject { put(key = Constructs.ANDROID, value = status) }
+}
+
+private fun makeAndroidVersioned(status: String): JsonObject {
+    return buildJsonObject {
+        putJsonObject(key = Constructs.ANDROID) { put(key = Constructs.STATUS, value = status) }
     }
 }
 
@@ -391,10 +428,20 @@ private fun makeIntegerElement(name: String): JsonObject {
 private fun makeSkippedNamed(name: String): JsonObject {
     return buildJsonObject {
         put(key = Constructs.NAME, value = name)
-        putJsonObject(key = Constructs.RELEASE_VERSIONS) {
-            put(key = Constructs.ANDROID, value = Constructs.WILL_NOT_BE_RELEASED)
-        }
+        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(Constructs.WILL_NOT_BE_RELEASED))
     }
+}
+
+internal fun makeValuelessSources(): List<ContractSource> {
+    return listOf(
+        makeSource(id = "core/g/G", isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.ENUM)
+            put(key = Constructs.VALUE_TYPE, value = Constructs.INTEGER)
+            putJsonArray(key = Constructs.VALUES) {
+                add(buildJsonObject { put(key = Constructs.NAME, value = KEPT) })
+            }
+        },
+    )
 }
 
 internal fun makeToneSources(): List<ContractSource> {
@@ -405,13 +452,16 @@ internal fun makeToneSources(): List<ContractSource> {
         makePaletteSource(),
         makeWeightSource(id = "$TONE_ENTITY/$SIZE_TYPE", name = WIDTH),
         makeWeightSource(id = "$TONE_ENTITY/$BORDER_TYPE", name = WEIGHT),
+        makeWeightSource(id = "$TONE_ENTITY/$OFFSET_TYPE", name = WEIGHT),
         makeSideSource(id = "$TONE_ENTITY/$LEFT_TYPE") {
             add(makeElement(ref = SIZE_TYPE, name = SIZE))
             add(buildJsonObject { put(key = Constructs.REF, value = ALPHA_TYPE) })
             add(makeElement(ref = BORDER_TYPE, name = BORDER))
+            add(makeElement(ref = OFFSET_TYPE, name = OFFSET))
         },
         makeSideSource(id = "$TONE_ENTITY/$RIGHT_TYPE") {
             add(makeElement(ref = SIZE_TYPE, name = SIZE))
+            add(makeElement(ref = OFFSET_TYPE, name = OFFSET))
         },
     )
 }
@@ -431,7 +481,10 @@ internal fun makeToneDeclarations(): List<Declaration> {
         makePaletteDeclaration(),
         Declaration.UnionType(
             name = makeToneName(simple = RIGHT_TYPE),
-            variants = listOf(Variant.Data(name = SIZE, fields = listOf(makeWeightField(name = WIDTH)))),
+            variants = listOf(
+                Variant.Data(name = SIZE, fields = listOf(makeWeightField(name = WIDTH))),
+                Variant.Data(name = OFFSET, fields = listOf(makeWeightField(name = WEIGHT))),
+            ),
         ),
         Declaration.ObjectType(
             name = makeToneName(simple = SIZE_TYPE),
@@ -547,6 +600,7 @@ private fun makeLeftDeclaration(): Declaration {
             Variant.Data(name = SIZE, fields = listOf(makeWeightField(name = WIDTH))),
             Variant.Data(name = "alpha", fields = listOf(alpha)),
             Variant.Data(name = BORDER, fields = listOf(makeWeightField(name = WEIGHT))),
+            Variant.Data(name = OFFSET, fields = listOf(makeWeightField(name = WEIGHT))),
         ),
     )
 }
@@ -559,7 +613,12 @@ private fun makePaletteDeclaration(): Declaration {
     )
     return Declaration.ObjectType(
         name = makeToneName(simple = PALETTE_TYPE),
-        fields = listOf(makeTitleField().copy(isOverride = true), tones, makeSizeField(), makeBorderField()),
+        fields = listOf(
+            makeTitleField().copy(isOverride = true),
+            tones,
+            makeSizeField(),
+            makeBorderField(),
+        ),
         parent = makeToneName(simple = NAMED_TYPE),
     )
 }

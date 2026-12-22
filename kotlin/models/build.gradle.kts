@@ -74,6 +74,12 @@ tasks.named<Test>(name = "desktopTest") {
     useJUnitPlatform()
 }
 
+// Правила проекта поверх стандарта: тестовые source set'ы KMP (`desktopTest`) не попадают под маску
+// `**/test/**` стандарта.
+detekt {
+    config.from(rootProject.file(/* path = */ "detekt-project.yml"))
+}
+
 // Сгенерированный код detekt не проверяет: его вид задаёт KotlinPoet, правила вывода — генератор и его тесты.
 tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
     exclude { element ->

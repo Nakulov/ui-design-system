@@ -1,7 +1,7 @@
 package io.github.nakulov.uidesign.generator.emitting
 
-import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.CodeBlock
+import com.squareup.kotlinpoet.joinToCode
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Field
 import io.github.nakulov.uidesign.generator.linking.Name
@@ -16,7 +16,9 @@ private const val ORDER_FORMAT = "%L·>=·%L"
 private const val ELVIS_FORMAT = "(%L·?:·%L)"
 private const val NUMBER_FORMAT = "%N%LtoDouble()"
 private const val VALUE_FORMAT = "%N%Lvalue%LtoDouble()"
-private const val VARIANT_FORMAT = "(%N·as?·%T)?.value?.toDouble()"
+private const val VARIANT_FORMAT = "(%N·as?·%T)%L?.toDouble()"
+private const val VALUE_STEP = "?.value"
+private const val ELVIS_SEPARATOR = "·?:·"
 private const val UPPER = "Double.POSITIVE_INFINITY"
 private const val LOWER = "Double.NEGATIVE_INFINITY"
 private const val AT_LEAST = ">="
@@ -170,25 +172,54 @@ internal class RequireCode(
                 call,
             ) to !field.isRequired
 
-            declaration is Declaration.UnionType -> CodeBlock.of(
-                VARIANT_FORMAT,
-                field.name,
-                getNumericVariant(declaration),
-            ) to true
+            declaration is Declaration.UnionType -> getVariantsAccess(field.name, declaration) to true
 
             else -> error(message = "${field.name}: notLessThan у поля без числа")
         }
     }
 
-    private fun getNumericVariant(union: Declaration.UnionType): ClassName {
-        val variant = union.variants
+    // Выбран один вариант из всех: число берётся у первого приведения, которое подошло.
+    private fun getVariantsAccess(name: String, union: Declaration.UnionType): CodeBlock {
+        val accesses = union.variants
             .filterIsInstance<Variant.Data>()
-            .first { data ->
-                val type = data.fields
-                    .singleOrNull()
-                    ?.type
-                type in NUMBERS
-            }
-        return types.getClassName(TypeUse.Declared(name = union.name, variant = variant.name))
+            .mapNotNull { data -> findVariantAccess(name, union, data) }
+        if (accesses.isEmpty()) {
+            val path = "${union.name.entity}/${union.name.simple}"
+            error(message = "$name: notLessThan у oneOf «$path» без числового варианта")
+        }
+        return accesses.joinToCode(separator = ELVIS_SEPARATOR)
+    }
+
+    private fun findVariantAccess(
+        name: String,
+        union: Declaration.UnionType,
+        data: Variant.Data,
+    ): CodeBlock? {
+        val type = data.fields
+            .firstOrNull { field -> field.name == Constructs.VALUE }
+            ?.type
+        val path = when {
+            type in NUMBERS -> VALUE_STEP
+            type is TypeUse.Declared && isNumberWrapper(type) -> VALUE_STEP + VALUE_STEP
+            else -> return null
+        }
+        return CodeBlock.of(
+            VARIANT_FORMAT,
+            name,
+            types.getClassName(TypeUse.Declared(name = union.name, variant = data.name)),
+            path,
+        )
+    }
+
+    // Именованный тип над числом или объект со свойством `value`-числом: число лежит в их `value`.
+    private fun isNumberWrapper(type: TypeUse.Declared): Boolean = when (val declaration = declarations[type.name]) {
+        is Declaration.NamedType ->
+            TypeUse.Primitive(kind = declaration.kind) in NUMBERS
+
+        is Declaration.ObjectType ->
+            declaration.fields
+                .any { field -> field.name == Constructs.VALUE && field.type in NUMBERS }
+
+        else -> false
     }
 }

@@ -457,10 +457,15 @@ def test_shared_value_of_object() -> None:
         {"type": "object", "properties": [prop("amount", type="integer")]},
         {"type": "object", "properties": [prop("value", type="integer"), prop("extra", type="integer")]},
         {"type": "enum", "values": [{"name": "a"}]},
+        {"type": "object", "properties": [prop("value", required=False, type="integer")]},
     ],
 )
 def test_shared_value_without_carrier(custom: dict) -> None:
     assert shared_value("integer", 8, CUSTOM, others=((SIZE_CUSTOM, custom),)) == [f"«custom»: {CARRIER} {SHARED}"]
+
+
+def test_shared_value_unresolved_element() -> None:
+    assert shared_value("integer", 8, {"$ref": "SizeMissing", "name": "custom"}) == []
 
 
 def test_shared_value_primitive_element() -> None:

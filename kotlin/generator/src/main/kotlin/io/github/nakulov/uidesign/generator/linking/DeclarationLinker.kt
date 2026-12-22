@@ -68,22 +68,21 @@ internal class DeclarationLinker(
         )
     }
 
-    private fun makeEntries(source: ContractSource, valueType: TypeUse?): List<Variant.Empty> =
-        source.root.getChildren(Constructs.VALUES)
-            .filterNot { value -> value.isSkipped }
-            .map { value ->
-                Variant.Empty(
-                    name = value.getText(Constructs.NAME),
-                    value = valueType?.let { type -> makeScaleValue(value, type) },
-                )
-            }
+    private fun makeEntries(source: ContractSource, valueType: TypeUse?): List<Variant.Empty> = source.root
+        .getUnskippedChildren(Constructs.VALUES)
+        .map { value ->
+            Variant.Empty(
+                name = value.getText(Constructs.NAME),
+                value = valueType?.let { type -> makeScaleValue(value, type) },
+            )
+        }
 
     private fun makeScaleValue(value: Node, type: TypeUse): Value {
         val json = value.findElement(Constructs.VALUE)
             ?: error(message = value.makeProblem(message = "у значения нет value").toLine())
         return values.makeValue(
-            json = json,
-            type = type,
+            json,
+            type,
             at = value,
         )
     }
@@ -99,9 +98,9 @@ internal class DeclarationLinker(
             name = index.getName(union),
             variants = elements.flatMap { element ->
                 makeVariants(
-                    union = union,
-                    element = element,
-                    shared = shared,
+                    union,
+                    element,
+                    shared,
                 )
             },
             shared = shared,

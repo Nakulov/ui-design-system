@@ -20,15 +20,15 @@ internal class ValueLinker(
         at: Node,
     ): Value = when (type) {
         is TypeUse.Primitive -> makeLiteral(
-            json = json,
-            kind = type.kind,
-            at = at,
+            json,
+            type.kind,
+            at,
         )
 
         is TypeUse.Declared -> makeDeclared(
-            json = json,
-            type = type,
-            at = at,
+            json,
+            type,
+            at,
         )
 
         is TypeUse.Items, TypeUse.Parameter -> fail(at, message = "у массива и параметра типа значения нет")
@@ -52,9 +52,9 @@ internal class ValueLinker(
         at: Node,
     ): Value {
         val variant = type.variant ?: return makeByKind(
-            json = json,
-            type = type,
-            at = at,
+            json,
+            type,
+            at,
         )
         return makeVariant(
             union = index.getSourceByName(type.name),
@@ -84,23 +84,23 @@ internal class ValueLinker(
             Constructs.ENUM -> Value.Single(type = type.copy(variant = makeText(json, at)))
 
             Constructs.ONE_OF -> makeUnion(
-                union = source,
-                json = json,
-                at = at,
+                source,
+                json,
+                at,
             )
 
             Constructs.ROLE -> makeCustom(
-                role = source,
-                json = json,
-                at = at,
+                source,
+                json,
+                at,
             )
 
             in Constructs.named -> makeWrapped(
                 type,
                 makeLiteral(
-                    json = json,
-                    kind = kind,
-                    at = at,
+                    json,
+                    kind,
+                    at,
                 ),
             )
 
@@ -149,9 +149,9 @@ internal class ValueLinker(
         val target = ref?.let { reference -> index.getSource(union, reference) }
         val value = when {
             kind != null -> makeLiteral(
-                json = inner,
-                kind = kind,
-                at = at,
+                inner,
+                kind,
+                at,
             )
 
             ref == null || target == null -> fail(at, message = "у варианта «$variant» нет типа")
@@ -164,9 +164,9 @@ internal class ValueLinker(
             )
 
             else -> makeValue(
-                json = inner,
-                type = resolver.getDeclared(union, ref),
-                at = at,
+                inner,
+                resolver.getDeclared(union, ref),
+                at,
             )
         }
         return makeWrapped(type, value)
@@ -185,9 +185,9 @@ internal class ValueLinker(
             .map { prop ->
                 val name = prop.getText(Constructs.NAME)
                 name to makeValue(
-                    json = values.getValue(name),
-                    type = resolver.getType(source, prop),
-                    at = at,
+                    values.getValue(name),
+                    resolver.getType(source, prop),
+                    at,
                 )
             }
         return if (props.isEmpty()) {
@@ -207,9 +207,9 @@ internal class ValueLinker(
         val valueType = resolver.findValueType(role) ?: fail(at, message = "у роли нет valueType")
         val type = TypeUse.Declared(name = index.getName(role), variant = Constructs.CUSTOM)
         val value = makeValue(
-            json = custom,
-            type = valueType,
-            at = at,
+            custom,
+            valueType,
+            at,
         )
         return makeWrapped(type, value)
     }

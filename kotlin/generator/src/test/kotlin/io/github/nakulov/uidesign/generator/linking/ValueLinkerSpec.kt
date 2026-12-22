@@ -2,6 +2,7 @@ package io.github.nakulov.uidesign.generator.linking
 
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.uidesign.generator.reading.Constructs
 import io.kotest.core.spec.style.BehaviorSpec
@@ -66,6 +67,60 @@ class ValueLinkerSpec : BehaviorSpec({
         ),
     ) { _, json, type, expected ->
         shouldReturnTest(expected) {
+            linker.makeValue(
+                json = json,
+                type = type,
+                at = makeChoiceAt(),
+            )
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "нарушение формата: ${case.arg1}" },
+        case(
+            arg1 = "нет варианта",
+            arg2 = makeVariantJson(variant = MISSING_VARIANT, inner = JsonPrimitive(value = 1)),
+            arg3 = makeChoiceType(simple = CHOICE_TYPE),
+            arg4 = NO_VARIANT_MESSAGE,
+        ),
+        case(
+            arg1 = "не вариант",
+            arg2 = buildJsonObject {},
+            arg3 = makeChoiceType(simple = CHOICE_TYPE),
+            arg4 = NOT_VARIANT_MESSAGE,
+        ),
+        case(
+            arg1 = "не объект",
+            arg2 = JsonPrimitive(value = 3),
+            arg3 = makeChoiceType(simple = BOX_TYPE),
+            arg4 = NOT_OBJECT_MESSAGE,
+        ),
+        case(
+            arg1 = "не имя значения",
+            arg2 = JsonPrimitive(value = 1),
+            arg3 = makeChoiceType(simple = KIND_TYPE),
+            arg4 = NOT_ENTRY_MESSAGE,
+        ),
+        case(
+            arg1 = "значение payload",
+            arg2 = JsonPrimitive(value = 1),
+            arg3 = TypeUse.Primitive(kind = Constructs.PAYLOAD),
+            arg4 = PAYLOAD_MESSAGE,
+        ),
+        case(
+            arg1 = "значение массива",
+            arg2 = JsonPrimitive(value = 1),
+            arg3 = makeIntegerItems(),
+            arg4 = ITEMS_MESSAGE,
+        ),
+        case(
+            arg1 = "роль по имени",
+            arg2 = JsonPrimitive(value = ROLE_NAME),
+            arg3 = makeChoiceType(simple = TINT_TYPE),
+            arg4 = ROLE_MESSAGE,
+        ),
+    ) { _, json, type, message ->
+        shouldThrowWithMessageTest<IllegalStateException>(message) {
             linker.makeValue(
                 json = json,
                 type = type,

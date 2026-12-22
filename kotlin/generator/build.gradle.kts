@@ -33,8 +33,7 @@ kover {
     reports {
         filters {
             excludes {
-                // Точка входа: exitProcess завершает JVM, в тестах её не вызвать (KT-TEST-7); проверяется задачей
-                // :models:generateModels на настоящих контрактах и на контракте с ошибкой (задача 11).
+                // Точка входа: exitProcess завершает JVM, в тестах её не вызвать (KT-TEST-7).
                 classes("io.github.nakulov.uidesign.generator.MainKt")
             }
         }

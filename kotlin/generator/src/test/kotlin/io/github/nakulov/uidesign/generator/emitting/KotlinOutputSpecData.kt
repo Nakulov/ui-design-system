@@ -2,6 +2,8 @@ package io.github.nakulov.uidesign.generator.emitting
 
 import io.github.nakulov.uidesign.generator.files.TextFile
 import io.github.nakulov.uidesign.generator.linking.Bounds
+import io.github.nakulov.uidesign.generator.linking.COMPONENT_ENTITY
+import io.github.nakulov.uidesign.generator.linking.COMPONENT_TYPE
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Field
 import io.github.nakulov.uidesign.generator.linking.Name
@@ -125,11 +127,11 @@ public data class Feed<T : Component>(
 
 internal fun makeComponentDeclaration(): Declaration {
     return Declaration.BaseType(
-        name = Name(entity = "core/component", simple = "Component"),
+        name = Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE),
         fields = listOf(
             Field(
                 name = "id",
-                type = TypeUse.Declared(name = Name(entity = "core/component", simple = "ComponentId")),
+                type = TypeUse.Declared(name = Name(entity = COMPONENT_ENTITY, simple = "ComponentId")),
                 isRequired = false,
             ),
         ),
@@ -173,7 +175,7 @@ internal fun makeDividerFile(): TextFile {
 }
 
 internal fun makeFeedDeclaration(): Declaration {
-    val component = Name(entity = "core/component", simple = "Component")
+    val component = Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE)
     val banner = Name(entity = "components/banner", simple = "Banner")
     return Declaration.ObjectType(
         name = Name(entity = "components/feed", simple = "Feed"),
@@ -269,13 +271,13 @@ internal fun makeTintFile(): TextFile {
 }
 
 internal fun makeBoxDeclaration(): Declaration {
-    val component = Name(entity = "core/component", simple = "Component")
+    val component = Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE)
     return Declaration.ObjectType(
         name = Name(entity = "components/box", simple = "Box"),
         fields = listOf(
             Field(
                 name = "id",
-                type = TypeUse.Declared(name = Name(entity = "core/component", simple = "ComponentId")),
+                type = TypeUse.Declared(name = Name(entity = COMPONENT_ENTITY, simple = "ComponentId")),
                 isRequired = false,
                 isOverride = true,
             ),

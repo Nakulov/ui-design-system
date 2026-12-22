@@ -74,8 +74,8 @@ internal class FieldLinker(
 
     private fun findDefault(node: Node, type: TypeUse): Value? = node.findElement(Constructs.DEFAULT)?.let { json ->
         values.makeValue(
-            json = json,
-            type = type,
+            json,
+            type,
             at = node,
         )
     }

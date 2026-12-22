@@ -5,6 +5,7 @@
 ```
 contracts/ + themes/ + figma/ + screens/
   → tools/bundle.py → build/bundle.json → figma-plugin/ → Figma
+contracts/ + schemas/ → kotlin/generator → kotlin/models (модели Kotlin, KMP)
 ```
 
 ## Каталоги
@@ -20,6 +21,7 @@ contracts/ + themes/ + figma/ + screens/
 | `tools/` | проверка, генерация образцов и пресетов, сборка набора | `schemas/` и все данные выше |
 | `tests/` | тесты Python | `tools/`, `schemas/` |
 | `figma-plugin/` | плагин Figma — [figma-plugin.md](figma-plugin.md) | только набор `build/bundle.json` и `spec-versions.json` при сборке |
+| `kotlin/` | проект Gradle: генератор `generator/` (JVM) и модели `models/` (KMP: Android и desktop); код моделей генерируется при сборке в `models/build/` и в git не хранится | `contracts/`, `schemas/` |
 | `docs/project/` | правила проекта | — |
 
 ## Скрипты
@@ -35,9 +37,11 @@ contracts/ + themes/ + figma/ + screens/
 | `tools/validate_model.py` | проверяет одну модель по контрактам |
 | `tools/generation/` | содержимое производных файлов: образцов, описаний пресетов, сопоставления схем в IDE; сам код не запускается, на диск пишут команды |
 | `tools/registry/` | чтение контрактов: разрешение ссылок, варианты, запись значений; сам код не запускается |
+| `kotlin/gradlew -p kotlin build` | собирает генератор, генерирует модели из `contracts/` (`:models:generateModels`), компилирует их для Android и desktop и проверяет |
 
 ## Правила
 
 - Плагин не читает файлы репозитория: всё, что ему нужно, попадает в набор. Исключение — `bundleFormat` из `spec-versions.json`: версия вшивается при сборке плагина. Новые данные — сначала [bundle.md](bundle.md) и `tools/bundling/`, затем плагин.
 - `build/` и `figma-plugin/dist/` в git не хранятся.
 - В корне `tools/` — только команды: файл в корне запускается, файл в папке только импортируется. Из корня импортируют только тесты. Папка — одна зона ответственности, без `__init__.py`. Зависимости — только вниз: команды → `bundling/` → `validation/` → `generation/` → `registry/`.
+- `kotlin/` читает `contracts/` и `schemas/` и ничего в них не пишет. Модель в коде неверна — правится генератор или контракт, а не вывод в `build/`. Новая конструкция формата — сначала генератор (`Constructs` и таблица конструкций), иначе генерация падает с ошибкой «генератор не знает».
