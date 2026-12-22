@@ -7,7 +7,7 @@
 import json
 import re
 from collections import Counter
-from collections.abc import Collection, Iterator
+from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -36,6 +36,8 @@ SERVICE_DIRS = {DEFINITIONS, "samples", DEMOS}
 COMPONENT = "core/component/Component"
 # Роль цвета: в величине закрытой шкалы — только custom (docs/project/contracts/format.md, «Перечисления»).
 COLOR_ROLE = "foundation/colorRole/ColorRole"
+# Занятое имя роли открытой шкалы: вариант вне ролей (docs/project/contracts/format.md, «Открытые шкалы»).
+ROLE_CUSTOM = "custom"
 APPEARANCE = "core/appearance/Appearance"
 PRESSABLE = "components/pressable/Pressable"
 CONTAINER = "components/container/Container"
@@ -132,9 +134,16 @@ def is_skipped(path):  # noqa: ANN001, ANN201
 
 
 def load_registry():  # noqa: ANN201
-    """Контракты репозитория без проверки структуры — для инструментов, работающих с проверенным репозиторием."""
+    """Контракты репозитория без проверки структуры и роли открытых шкал из темы default.
+
+    Для инструментов, работающих с проверенным репозиторием.
+    """
     paths = [p for p in sorted(ROOT.rglob("*.json")) if is_contract(p) and not is_skipped(p)]
-    return Registry([Contract(p, json.loads(p.read_text())) for p in paths])
+    themes = {
+        path.relative_to(ROOT): json.loads(path.read_text())
+        for path in sorted((ROOT / DEFAULT_THEME).glob("*.values.json"))
+    }
+    return Registry([Contract(p, json.loads(p.read_text())) for p in paths], theme_roles(themes))
 
 
 def scope(path):  # noqa: ANN001, ANN201
@@ -153,6 +162,24 @@ def ref_id(file, ref):  # noqa: ANN001, ANN201
     Ссылки — docs/project/contracts/format.md, «Ссылки на другие контракты».
     """
     return ref if "/" in ref else f"{scope(file)}/{ref}"
+
+
+def theme_roles(values: Mapping[Path, Any]) -> dict[str, list[str]]:
+    """Имена ролей открытых шкал: ключи первого режима файлов значений темы default.
+
+    Открытые шкалы — docs/project/contracts/format.md, «Открытые шкалы».
+
+    Args:
+        values: Файлы значений с верной структурой; пути от корня репозитория.
+
+    Returns:
+        Идентификатор контракта → имена ролей в порядке файла.
+    """
+    return {
+        ref_id(ROOT / path, data["$ref"]): list(data["modes"][0]["values"])
+        for path, data in values.items()
+        if path.parent == DEFAULT_THEME
+    }
 
 
 def id_path(ident: str, files: Collection[Path]) -> Path | None:
@@ -315,10 +342,11 @@ def expand(
 
 
 class Registry:  # noqa: D101
-    def __init__(self, contracts):  # noqa: ANN001, ANN204, D107
+    def __init__(self, contracts, roles: Mapping[str, list[str]] | None = None):  # noqa: ANN001, ANN204, D107
         self.by_path = {c.path: c for c in contracts}
         self.by_id = {c.id: c for c in sorted(contracts, key=lambda c: c.kind == "public")}  # при совпадении — главный
         self.by_entity = {c.entity: c for c in contracts if c.kind == "public"}
+        self.roles = dict(roles or {})  # роли открытых шкал по идентификатору контракта (theme_roles)
 
     def __iter__(self):  # noqa: ANN204, D105
         return iter(self.by_path.values())
@@ -365,6 +393,8 @@ class Registry:  # noqa: D101
     def variants(self, contract):  # noqa: ANN001, ANN201, D102
         if contract.type == "enum":
             return [Variant(v["name"], v, None) for v in contract.data["values"]]
+        if contract.type == "role":
+            return self.role_variants(contract)
         if contract.type != "oneOf":
             return []
         result = []
@@ -380,6 +410,21 @@ class Registry:  # noqa: D101
             else:
                 name = element.get("name") or target.name[:1].lower() + target.name[1:]
                 result.append(Variant(name, element, target))
+        return result
+
+    def role_variants(self, role: Contract) -> list[Variant]:
+        """Варианты открытой шкалы (docs/project/contracts/format.md, «Открытые шкалы»).
+
+        Args:
+            role: Контракт типа `role`.
+
+        Returns:
+            Роли темы default без данных в порядке файла; при `"custom": true` — ещё вариант `custom` с величиной
+            по `valueType`.
+        """
+        result = [Variant(name, {"name": name}, None) for name in self.roles.get(role.id, [])]
+        if role.data.get("custom"):
+            result.append(Variant(ROLE_CUSTOM, {"name": ROLE_CUSTOM}, self.value_type(role)))
         return result
 
     def scale(self, contract: Contract) -> Contract | None:
@@ -400,10 +445,13 @@ class Registry:  # noqa: D101
         return next((target for target in inlined if target is not None and "valueType" in target.data), None)
 
     def value_type(self, scale: Contract) -> str | Contract | None:
-        """Тип величин закрытой шкалы (docs/project/contracts/format.md, «Перечисления»).
+        """Тип величин шкалы.
+
+        Шкала — закрытая (`enum`, docs/project/contracts/format.md, «Перечисления») или открытая (`role`,
+        «Открытые шкалы»).
 
         Args:
-            scale: Перечисление с `valueType`.
+            scale: Перечисление с `valueType` или контракт типа `role`.
 
         Returns:
             Примитивный тип, контракт по ссылке или None — ссылка не разрешилась.
@@ -475,6 +523,8 @@ class Registry:  # noqa: D101
                     if mine and theirs and mine != theirs:
                         yield f"{at}.{prop['name']}: {mine}, а у «{other}» — {theirs}: реализация та же (defaultsTo)"
             yield from self.order_errors(properties, value, at)
+        elif kind.type == "role":
+            yield from self.role_errors(value, kind, at)
         else:
             variants = {v.name: v for v in self.variants(kind)}
             if isinstance(value, str):
@@ -489,6 +539,29 @@ class Registry:  # noqa: D101
                     yield from self.checked_errors(data, variant.target, variant.element, f"{at}.{name}")
             else:
                 yield f"{at}: ожидается имя варианта {kind.name} или объект с одним ключом"
+
+    def role_errors(self, value: object, kind: Contract, at: str) -> Iterator[str]:
+        """Проверяет запись значения открытой шкалы (docs/project/contracts/format.md, «Запись значений»).
+
+        Args:
+            value: Имя роли или `{ "custom": <величина> }`.
+            kind: Контракт типа `role`.
+            at: Путь к значению.
+
+        Yields:
+            Ошибку имени роли, `custom` или записи величины `custom`.
+        """
+        if isinstance(value, str):
+            if value not in self.roles.get(kind.id, []):
+                yield f"{at}: роли «{value}» нет в {(DEFAULT_THEME / f'{kind.name}.values.json').as_posix()}"
+        elif isinstance(value, dict) and list(value) == [ROLE_CUSTOM]:
+            target = self.value_type(kind)
+            if not kind.data.get("custom"):
+                yield f"{at}: у {kind.name} нет {ROLE_CUSTOM}"
+            elif target is not None:
+                yield from self.checked_errors(value[ROLE_CUSTOM], target, {}, f"{at}.{ROLE_CUSTOM}")
+        else:
+            yield f"{at}: ожидается имя роли {kind.name} или объект с одним ключом {ROLE_CUSTOM}"
 
     def checked_errors(self, value: object, kind: str | Contract, bounds: dict[str, Any], at: str) -> Iterator[str]:
         """Проверяет запись значения, а у верно записанного — и границы.

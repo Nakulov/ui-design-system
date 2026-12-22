@@ -30,14 +30,14 @@ PERCENT = ("contracts/foundation/size/definitions/Percent.json", {"type": "integ
 LABEL = ("contracts/foundation/size/definitions/Label.json", {"type": "string"})
 
 
-def repo(*contracts: tuple[str, dict]) -> Repo:
+def repo(*contracts: tuple[str, dict], roles: dict[str, list[str]] | None = None) -> Repo:
     data = {Path(path): {"name": Path(path).stem, **value} for path, value in contracts}
-    registry = Registry([Contract(ROOT / path, value) for path, value in data.items()])
+    registry = Registry([Contract(ROOT / path, value) for path, value in data.items()], roles)
     return Repo(files=frozenset(data), json=data, registry=registry)
 
 
-def report(*contracts: tuple[str, dict]) -> list[str]:
-    return [problem.message for problem in check_contracts(repo(*contracts))]
+def report(*contracts: tuple[str, dict], roles: dict[str, list[str]] | None = None) -> list[str]:
+    return [problem.message for problem in check_contracts(repo(*contracts, roles=roles))]
 
 
 def size(*properties: dict, **changes: object) -> tuple[str, dict]:
@@ -493,4 +493,39 @@ def test_scale_color_only_custom() -> None:
 
     assert scale({"$ref": "SizeStyle"}, [custom, {"color": "shadow"}], shadow, role, names, pair) == [
         f"«v1».value.color: роль цвета в величине закрытой шкалы не допускается — только custom {SCALES}"
+    ]
+
+
+ROLES = "(docs/project/contracts/format.md, «Открытые шкалы»)"
+COLOR_ROLE = ("contracts/foundation/colorRole/ColorRole.json", {"type": "role", "valueType": "color"})
+COLOR_REF = {"$ref": "foundation/colorRole/ColorRole"}
+
+
+def test_role_default_not_allowed() -> None:
+    assert report(size(prop("color", default="primary", **COLOR_REF)), COLOR_ROLE) == [
+        f"«color»: default не указывается у ссылки на открытую шкалу: имена ролей задаёт продукт {ROLES}"
+    ]
+
+
+def test_role_value_type_not_object() -> None:
+    role = (COLOR_ROLE[0], {"type": "role", "valueType": {"$ref": "Percent"}})
+    percent = ("contracts/foundation/colorRole/definitions/Percent.json", PERCENT[1])
+
+    assert report(role, percent) == [f"valueType ссылается на Percent типа integer, а не object {SCALES}"]
+
+
+def test_role_not_inline() -> None:
+    assert report((SIZE, {"type": "oneOf", "oneOf": [COLOR_REF | {"inline": True}]}), COLOR_ROLE) == [
+        (
+            "«foundation/colorRole/ColorRole»: inline ссылается только на enum "
+            "(docs/project/contracts/format.md, «Композиция типов»)"
+        )
+    ]
+
+
+def test_role_sample_by_theme_names() -> None:
+    role = (COLOR_ROLE[0], COLOR_ROLE[1] | {"sample": "outlne"})
+
+    assert report(role, roles={"foundation/colorRole/ColorRole": ["outline"]}) == [
+        "sample: роли «outlne» нет в themes/default/ColorRole.values.json"
     ]

@@ -53,9 +53,9 @@ def alias(value: str) -> dict:
     return {"$ref": "themes/default/Palette", "value": value}
 
 
-def report(files: dict[Path, dict], svg: str | None = None) -> list[str]:
+def report(files: dict[Path, dict], svg: str | None = None, *, registry: Registry = REGISTRY) -> list[str]:
     drawings = {} if svg is None else {SVG: svg}
-    repo = Repo(files=frozenset(files.keys() | drawings.keys()), registry=REGISTRY, values=files, svg=drawings)
+    repo = Repo(files=frozenset(files.keys() | drawings.keys()), registry=registry, values=files, svg=drawings)
     return [str(problem) for problem in check_values(repo)]
 
 
@@ -239,3 +239,94 @@ def test_scale_values_not_in_theme(registry: Registry, path: Path) -> None:
         f"{path}: величины Spacing записаны в контракте (valueType): файл значений не нужен ({VALUES_DOC}, «Темы»)"
     ]
     assert list(check_themes(Repo(registry=registry))) == []
+
+
+COLORS = Path("themes/default/ColorRole.values.json")
+TYPES = Path("themes/default/Type.values.json")
+ROLE_FILES = "(docs/project/contracts/values.md, «Открытая шкала»)"
+LIGHT_DARK = {"light": {"primary": "#000000"}, "dark": {"primary": "#FFFFFF"}}
+
+
+def role_registry(colors: tuple[str, ...] = ("primary",)) -> Registry:
+    folder = ROOT / "contracts/foundation/colorRole"
+    themed = {
+        "name": "ThemedColor",
+        "type": "object",
+        "properties": [
+            {"name": "light", "type": "color", "required": True},
+            {"name": "dark", "type": "color", "required": True},
+        ],
+    }
+    return Registry(
+        [
+            Contract(
+                folder / "ColorRole.json", {"name": "ColorRole", "type": "role", "valueType": {"$ref": "ThemedColor"}}
+            ),
+            Contract(folder / "definitions/ThemedColor.json", themed),
+            Contract(
+                ROOT / "contracts/foundation/type/Type.json", {"name": "Type", "type": "role", "valueType": "integer"}
+            ),
+        ],
+        {"foundation/colorRole/ColorRole": list(colors), "foundation/type/Type": ["body"]},
+    )
+
+
+def colors(modes: dict[str, dict], kind: object = "color") -> dict:
+    return values("foundation/colorRole/ColorRole", modes, kind)
+
+
+def types(modes: dict[str, dict], kind: object = "integer") -> dict:
+    return values("foundation/type/Type", modes, kind)
+
+
+def test_role_values_valid() -> None:
+    files = {COLORS: colors(LIGHT_DARK), TYPES: types({"default": {"body": 14}})}
+
+    assert report(files, registry=role_registry()) == []
+
+
+def test_role_custom_name_taken() -> None:
+    modes = {name: mode | {"custom": "#000000"} for name, mode in LIGHT_DARK.items()}
+
+    assert report({COLORS: colors(modes)}, registry=role_registry(("primary", "custom"))) == [
+        f"{COLORS}: режим «light»: имя custom занято {ROLE_FILES}",
+        f"{COLORS}: режим «dark»: имя custom занято {ROLE_FILES}",
+    ]
+
+
+def test_role_one_mode_type_differs() -> None:
+    assert report({TYPES: types({"default": {"body": 1.5}}, "float")}, registry=role_registry()) == [
+        f"{TYPES}: valueType файла отличается от valueType Type {ROLE_FILES}"
+    ]
+
+
+def test_role_modes_need_object() -> None:
+    assert report({TYPES: types({"a": {"body": 1}, "b": {"body": 2}})}, registry=role_registry()) == [
+        f"{TYPES}: режимов несколько: valueType Type — не объект со свойствами-режимами {ROLE_FILES}"
+    ]
+
+
+def test_role_modes_differ_from_properties() -> None:
+    modes = {"light": {"primary": "#000000"}, "dim": {"primary": "#FFFFFF"}}
+
+    assert report({COLORS: colors(modes)}, registry=role_registry()) == [
+        f"{COLORS}: режимы light, dim не совпадают со свойствами ThemedColor: light, dark {ROLE_FILES}"
+    ]
+
+
+def test_role_mode_property_type_differs() -> None:
+    modes = {"light": {"primary": 1}, "dark": {"primary": 2}}
+
+    assert report({COLORS: colors(modes, "integer")}, registry=role_registry()) == [
+        f"{COLORS}: режим «light»: тип свойства ThemedColor.light отличается от valueType файла {ROLE_FILES}",
+        f"{COLORS}: режим «dark»: тип свойства ThemedColor.dark отличается от valueType файла {ROLE_FILES}",
+    ]
+
+
+def test_role_needs_default_theme_file() -> None:
+    problems = [str(problem) for problem in check_themes(Repo(registry=role_registry()))]
+
+    assert problems == [
+        f"contracts/foundation/colorRole/ColorRole.json: нет файла значений в теме default ({VALUES_DOC}, «Темы»)",
+        f"contracts/foundation/type/Type.json: нет файла значений в теме default ({VALUES_DOC}, «Темы»)",
+    ]

@@ -101,13 +101,13 @@ PR 2 — шкалы стали открытыми:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат знает открытую шкалу
-  - [ ] Задача 1: мета-схема принимает `role`
-  - [ ] Задача 2: реестр знает роли темы
-  - [ ] Задача 3: валидатор читает роли из темы
-  - [ ] Задача 4: проверки контракта со ссылкой на `role`
-  - [ ] Задача 5: проверки файла значений `role`
-  - [ ] Задача 6: документы формата и значений
-  - [ ] Приёмка
+  - [x] Задача 1: мета-схема принимает `role`
+  - [x] Задача 2: реестр знает роли темы
+  - [x] Задача 3: валидатор читает роли из темы
+  - [x] Задача 4: проверки контракта со ссылкой на `role`
+  - [x] Задача 5: проверки файла значений `role`
+  - [x] Задача 6: документы формата и значений
+  - [x] Приёмка
 - PR 2: шкалы стали открытыми
   - [ ] Задача 7: три шкалы — `role`
   - [ ] Задача 8: README трёх шкал
@@ -126,7 +126,7 @@ PR 2 — шкалы стали открытыми:
 
 Новый код (вид контракта, которого не было): тест — затем схема.
 
-- [ ] 1. Тест: в конец `tests/test_load.py`
+- [x] 1. Тест: в конец `tests/test_load.py`
 ```python
 ROLE = {"name": "Size", "type": "role", "description": "Размер"}
 ROLE_PROPERTY = {"name": "m", "type": "integer", "required": True, "description": "Средний"}
@@ -161,7 +161,7 @@ def test_custom_only_for_role(root: Path) -> None:
 
     assert report(root) == [f"{SIZE}: корень: поле «custom» здесь не допускается"]
 ```
-- [ ] 2. Минимальный код: `schemas/contract.schema.json`
+- [x] 2. Минимальный код: `schemas/contract.schema.json`
   - строка 22, в `type.anyOf[0].enum` после `"oneOf"` — `"role"`:
 ```json
           "enum": [
@@ -270,9 +270,9 @@ def test_custom_only_for_role(root: Path) -> None:
 ```python
         ({"type": "boolean"}, ["type: 'boolean' is not one of ['object', 'base', 'enum', 'oneOf', 'role']"]),
 ```
-- [ ] 3. Запустить `pytest tests/test_load.py --no-cov` — `N passed`. Сообщение jsonschema отличается от ожидаемого (другой текст `required`/`const`) — разобраться, это ошибка плана: поправить ожидание в тесте и записать в план.
-- [ ] 4. Запустить `ruff format`, затем `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
-- [ ] 5. Коммит — тест и схема вместе: «Мета-схема принимает открытую шкалу role».
+- [x] 3. Запустить `pytest tests/test_load.py --no-cov` — `N passed`. Сообщение jsonschema отличается от ожидаемого (другой текст `required`/`const`) — разобраться, это ошибка плана: поправить ожидание в тесте и записать в план.
+- [x] 4. Запустить `ruff format`, затем `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
+- [x] 5. Коммит — тест и схема вместе: «Мета-схема принимает открытую шкалу role».
 
 ### Задача 2: реестр знает роли темы
 - Изменить: `tools/registry/contracts.py` — `ROLE_CUSTOM`, `theme_roles`, `Registry.roles`, `role_variants`, `role_errors`, `load_registry`
@@ -282,7 +282,7 @@ def test_custom_only_for_role(root: Path) -> None:
 
 Новый код: `Registry(..., roles)` и `theme_roles` без кода не существуют.
 
-- [ ] 1. Тесты:
+- [x] 1. Тесты:
   - `tests/test_contracts.py`: импорт — `from pathlib import Path` и `theme_roles` в строку `from registry.contracts import …`; в конец файла:
 ```python
 ROLES = ROOT / "contracts/foundation/colorRole"
@@ -365,7 +365,9 @@ CARD = {
 COLOR_ROLE = {"name": "ColorRole", "type": "role", "valueType": "color"}
 
 
-@pytest.mark.parametrize(("role", "expected"), [(COLOR_ROLE, "primary"), (COLOR_ROLE | {"sample": "outline"}, "outline")])
+@pytest.mark.parametrize(
+    ("role", "expected"), [(COLOR_ROLE, "primary"), (COLOR_ROLE | {"sample": "outline"}, "outline")]
+)
 def test_role_sample(role: dict, expected: str) -> None:
     card = Contract(FOLDER / "Size.json", CARD)
     colors = Contract(ROOT / "contracts/foundation/colorRole/ColorRole.json", role)
@@ -400,7 +402,7 @@ SHADOWS = Registry(
     {"foundation/colorRole/ColorRole": ["shadow"]},
 )
 ```
-- [ ] 2. Минимальный код: `tools/registry/contracts.py`
+- [x] 2. Минимальный код: `tools/registry/contracts.py`
   - импорт: `from collections.abc import Collection, Iterator, Mapping`
   - после `COLOR_ROLE = …` (строка 38):
 ```python
@@ -502,9 +504,9 @@ class Registry:  # noqa: D101
         else:
             yield f"{at}: ожидается имя роли {kind.name} или объект с одним ключом {ROLE_CUSTOM}"
 ```
-- [ ] 3. Запустить `pytest tests/test_contracts.py tests/test_samples.py tests/test_collect.py --no-cov` — `N passed`.
-- [ ] 4. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
-- [ ] 5. Коммит — тесты и реестр вместе: «Реестр знает роли открытой шкалы из темы default».
+- [x] 3. Запустить `pytest tests/test_contracts.py tests/test_samples.py tests/test_collect.py --no-cov` — `N passed`.
+- [x] 4. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
+- [x] 5. Коммит — тесты и реестр вместе: «Реестр знает роли открытой шкалы из темы default».
 
 ### Задача 3: валидатор читает роли из темы
 - Изменить: `tools/validation/load.py:43-70` — реестр с `theme_roles(values)`
@@ -512,7 +514,7 @@ class Registry:  # noqa: D101
 
 Изменение поведения: тест компилируется на старом коде (у `Registry` нет `roles` до задачи 2, но задача 2 уже влита).
 
-- [ ] 1. Падающий тест: в конец `tests/test_load.py`
+- [x] 1. Падающий тест: в конец `tests/test_load.py`
 ```python
 def test_role_names_from_default_theme(root: Path) -> None:
     sizes = {"$ref": "foundation/size/Size", "valueType": "integer", "modes": [{"name": "default", "values": {"m": 1}}]}
@@ -520,8 +522,8 @@ def test_role_names_from_default_theme(root: Path) -> None:
 
     assert load(root)[0].registry.roles == {"foundation/size/Size": ["m"]}
 ```
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert {} == {'foundation/size/Size': ['m']}`.
-- [ ] 3. Минимальный код: `tools/validation/load.py`
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert {} == {'foundation/size/Size': ['m']}`.
+- [x] 3. Минимальный код: `tools/validation/load.py`
   - импорт: `from registry.contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_element, is_preset, is_skipped, theme_roles` (перенос строки — как сделает `ruff format`)
   - строки 57-70 (вызов `Repo(...)`; словари `checklist` … `manifests` в строках 46-56 не трогаются): файлы, которые нужны реестру, проверяются до его сборки, порядок ошибок прежний:
 ```python
@@ -544,9 +546,9 @@ def test_role_names_from_default_theme(root: Path) -> None:
         ide_schemas=(root / IDE_SCHEMAS).read_text(encoding="utf-8") if (root / IDE_SCHEMAS).is_file() else "",
     )
 ```
-- [ ] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`.
-- [ ] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
-- [ ] 6. Коммит: «Валидатор берёт роли открытых шкал из темы default».
+- [x] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`.
+- [x] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
+- [x] 6. Коммит: «Валидатор берёт роли открытых шкал из темы default».
 
 ### Задача 4: проверки контракта со ссылкой на `role`
 - Изменить: `tools/validation/check_contracts.py:188-226`
@@ -554,7 +556,7 @@ def test_role_names_from_default_theme(root: Path) -> None:
 
 Изменение поведения: `default` у ссылки на `role` сейчас проверяется как значение; `_scale_messages` у `role` падает на `contract.data["values"]`.
 
-- [ ] 1. Падающие тесты: в конец `tests/test_check_contracts.py`
+- [x] 1. Падающие тесты: в конец `tests/test_check_contracts.py`
 ```python
 ROLES = "(docs/project/contracts/format.md, «Открытые шкалы»)"
 COLOR_ROLE = ("contracts/foundation/colorRole/ColorRole.json", {"type": "role", "valueType": "color"})
@@ -576,8 +578,10 @@ def test_role_value_type_not_object() -> None:
 
 def test_role_not_inline() -> None:
     assert report((SIZE, {"type": "oneOf", "oneOf": [COLOR_REF | {"inline": True}]}), COLOR_ROLE) == [
-        "«foundation/colorRole/ColorRole»: inline ссылается только на enum "
-        "(docs/project/contracts/format.md, «Композиция типов»)"
+        (
+            "«foundation/colorRole/ColorRole»: inline ссылается только на enum "
+            "(docs/project/contracts/format.md, «Композиция типов»)"
+        )
     ]
 
 
@@ -588,14 +592,14 @@ def test_role_sample_by_theme_names() -> None:
         {"foundation/colorRole/ColorRole": ["outline"]},
     )
 
-    assert [problem.message for problem in check_contracts(Repo(files=frozenset(data), json=data, registry=registry))] == [
-        "sample: роли «outlne» нет в themes/default/ColorRole.values.json"
-    ]
+    assert [
+        problem.message for problem in check_contracts(Repo(files=frozenset(data), json=data, registry=registry))
+    ] == ["sample: роли «outlne» нет в themes/default/ColorRole.values.json"]
 ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падают `test_role_default_not_allowed`, `test_role_not_inline`, `test_role_sample_by_theme_names`: `KeyError: 'values'` в `_scale_messages` (`check_contracts.py:224`) — у `role` есть `valueType`, но нет `values`. `test_role_value_type_not_object` проходит сразу: `_scale_messages` выходит на строке 223 до цикла.
-- [ ] 3. Минимальный код, шаг 1: `_scale_messages` (строки 214-226) — докстринг «`valueType` шкалы — примитив или object; величины значений закрытой шкалы записаны по нему.»; цикл — `for item in contract.data.get("values", []):` (у `role` значений нет).
-- [ ] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает только `test_role_default_not_allowed` на проверке: `assert ['«color».default: роли «primary» нет в themes/default/ColorRole.values.json'] == ['«color»: default не указывается у ссылки на открытую шкалу: …']`.
-- [ ] 5. Минимальный код, шаг 2: `tools/validation/check_contracts.py`
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падают `test_role_default_not_allowed`, `test_role_not_inline`, `test_role_sample_by_theme_names`: `KeyError: 'values'` в `_scale_messages` (`check_contracts.py:224`) — у `role` есть `valueType`, но нет `values`. `test_role_value_type_not_object` проходит сразу: `_scale_messages` выходит на строке 223 до цикла.
+- [x] 3. Минимальный код, шаг 1: `_scale_messages` (строки 214-226) — докстринг «`valueType` шкалы — примитив или object; величины значений закрытой шкалы записаны по нему.»; цикл — `for item in contract.data.get("values", []):` (у `role` значений нет).
+- [x] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает только `test_role_default_not_allowed` на проверке: `assert ['«color».default: роли «primary» нет в themes/default/ColorRole.values.json'] == ['«color»: default не указывается у ссылки на открытую шкалу: …']`.
+- [x] 5. Минимальный код, шаг 2: `tools/validation/check_contracts.py`
   - после `SCALES = …` (строка 29): `ROLES = "(docs/project/contracts/format.md, «Открытые шкалы»)"`
   - `_default_messages` (строки 188-196):
 ```python
@@ -611,9 +615,9 @@ def _default_messages(registry: Registry, contract: Contract, prop: dict[str, Js
     else:
         yield from registry.property_value_errors(contract, prop, prop["default"], f"«{prop['name']}».default")
 ```
-- [ ] 6. Запустить `pytest tests/test_check_contracts.py --no-cov` — `N passed`.
-- [ ] 7. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
-- [ ] 8. Коммит: «Ссылка на открытую шкалу без default, valueType role проверяется».
+- [x] 6. Запустить `pytest tests/test_check_contracts.py --no-cov` — `N passed`.
+- [x] 7. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
+- [x] 8. Коммит: «Ссылка на открытую шкалу без default, valueType role проверяется».
 
 ### Задача 5: проверки файла значений `role`
 - Изменить: `tools/validation/check_values.py:8,31-58` — `_role_messages`, `_role_type_messages`
@@ -621,7 +625,7 @@ def _default_messages(registry: Registry, contract: Contract, prop: dict[str, Js
 
 Изменение поведения: для файла `role` сейчас нет проверок `custom` и связи типов.
 
-- [ ] 1. Падающие тесты: в конец `tests/test_check_values.py`
+- [x] 1. Падающие тесты: в конец `tests/test_check_values.py`
 ```python
 COLORS = Path("themes/default/ColorRole.values.json")
 TYPES = Path("themes/default/Type.values.json")
@@ -641,9 +645,13 @@ def role_registry(colors: tuple[str, ...] = ("primary",)) -> Registry:
     }
     return Registry(
         [
-            Contract(folder / "ColorRole.json", {"name": "ColorRole", "type": "role", "valueType": {"$ref": "ThemedColor"}}),
+            Contract(
+                folder / "ColorRole.json", {"name": "ColorRole", "type": "role", "valueType": {"$ref": "ThemedColor"}}
+            ),
             Contract(folder / "definitions/ThemedColor.json", themed),
-            Contract(ROOT / "contracts/foundation/type/Type.json", {"name": "Type", "type": "role", "valueType": "integer"}),
+            Contract(
+                ROOT / "contracts/foundation/type/Type.json", {"name": "Type", "type": "role", "valueType": "integer"}
+            ),
         ],
         {"foundation/colorRole/ColorRole": list(colors), "foundation/type/Type": ["body"]},
     )
@@ -712,8 +720,8 @@ def test_role_needs_default_theme_file() -> None:
         f"contracts/foundation/type/Type.json: нет файла значений в теме default ({VALUES_DOC}, «Темы»)",
     ]
 ```
-- [ ] 2. Запустить `pytest tests/test_check_values.py --no-cov` — падают `test_role_custom_name_taken`, `test_role_one_mode_type_differs`, `test_role_modes_need_object`, `test_role_modes_differ_from_properties`, `test_role_mode_property_type_differs`: `assert [] == [...]`. `test_role_values_valid` и `test_role_needs_default_theme_file` проходят сразу.
-- [ ] 3. Минимальный код: `tools/validation/check_values.py`
+- [x] 2. Запустить `pytest tests/test_check_values.py --no-cov` — падают `test_role_custom_name_taken`, `test_role_one_mode_type_differs`, `test_role_modes_need_object`, `test_role_modes_differ_from_properties`, `test_role_mode_property_type_differs`: `assert [] == [...]`. `test_role_values_valid` и `test_role_needs_default_theme_file` проходят сразу.
+- [x] 3. Минимальный код: `tools/validation/check_values.py`
   - импорт (строка 8): `from registry.contracts import DEFAULT_THEME, ICON, ROLE_CUSTOM, ROOT, THEMES, Contract, ref_id`
   - после `SVG_GRADIENTS = …` (строка 16): `ROLE_FILES = "(docs/project/contracts/values.md, «Открытая шкала»)"`
   - в `check_values` (строка 57) — проверки `role` последними:
@@ -764,9 +772,9 @@ def _role_type_messages(
         if name in modes and kind != own:
             yield f"режим «{name}»: тип свойства {expected.name}.{name} отличается от valueType файла {ROLE_FILES}"
 ```
-- [ ] 4. Запустить `pytest tests/test_check_values.py --no-cov` — `N passed`.
-- [ ] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
-- [ ] 6. Коммит: «Файл значений открытой шкалы связан с её valueType».
+- [x] 4. Запустить `pytest tests/test_check_values.py --no-cov` — `N passed`.
+- [x] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
+- [x] 6. Коммит: «Файл значений открытой шкалы связан с её valueType».
 
 ### Задача 6: документы формата и значений
 - Изменить: `docs/project/contracts/format.md` — вид `role`
@@ -775,7 +783,7 @@ def _role_type_messages(
 
 Тест: не применим — текст правил; проверки языка не применимы.
 
-- [ ] 1. `docs/project/contracts/format.md`:
+- [x] 1. `docs/project/contracts/format.md`:
   - принцип 8 (строка 15): «8. Контракт описывает тип сущности. Величины значений записывает только закрытая шкала — перечисление, величины которого задаёт дизайн-система ([Перечисления](#перечисления)); величины открытой шкалы ([Открытые шкалы](#открытые-шкалы)) и остальные величины задаются темами ([Значения](values.md)).»
   - таблица полей: строка `valueType` (30) — «Тип величин шкалы (для `enum` — [Перечисления](#перечисления), для `role` — [Открытые шкалы](#открытые-шкалы)).»; после неё строка `custom` — «Разрешает величину вне ролей (для `role`, [Открытые шкалы](#открытые-шкалы)).»; строка `sample` (35) — «(для `enum`, `oneOf`, `role` и именованного типа, …)»
   - таблица применимости (40-46): строка `| \`role\` | нет | нет | нет | да | нет |` после `oneOf`
@@ -828,7 +836,7 @@ def _role_type_messages(
 `custom` при регистрации — ошибки разбора. Генератор и разбор — #364 и #356.
 ````
   - «Именование» (строка 571): «Свойство, значение enum, вариант, роль»
-- [ ] 2. `docs/project/contracts/values.md`:
+- [x] 2. `docs/project/contracts/values.md`:
   - «Правила величин», пункт 1 — в конец: «У открытой шкалы ключи — роли ([Открытая шкала](#открытая-шкала)).»
   - «Правила величин», пункт 2 — в начало: «У закрытого набора вариантов (`enum`, `oneOf`)» … дальше прежний текст; в конец: «У открытой шкалы — роли продукта.»
   - после «Правила величин», перед «## Алиасы» — раздел:
@@ -851,18 +859,18 @@ def _role_type_messages(
 ```
   - «Правила величин», пункт 6 — в конец: «У открытой шкалы порядок ролей задаёт порядок ключей первого режима файла темы `default`: по нему генератор выбирает роль образца без подсказки `sample`.»
   - «Темы», пункт 2 — в конец: «Файла значений нет только у закрытой шкалы — перечисления с `valueType`; у открытой шкалы файл в теме `default` обязателен ([Открытая шкала](#открытая-шкала)).»
-- [ ] 3. `docs/project/contracts/files.md`, «Образцы», пункт 4:
+- [x] 3. `docs/project/contracts/files.md`, «Образцы», пункт 4:
   - строка 99: «`oneOf`, `enum` и `role`: в `min` — первый вариант без данных, …» (у `role` варианты — роли темы `default` в порядке файла, затем `custom`);
   - строка 113: «ставится у контракта типа `enum`, `oneOf`, `role` или у именованного типа …».
-- [ ] 4. Запустить `python3 tools/validate.py` — код выхода 0 (ссылки в документах проверяет `check_documentation`, если касается; иначе — без ошибок).
-- [ ] 5. Коммит: «Формат описывает открытую шкалу role».
+- [x] 4. Запустить `python3 tools/validate.py` — код выхода 0 (ссылки в документах проверяет `check_documentation`, если касается; иначе — без ошибок).
+- [x] 5. Коммит: «Формат описывает открытую шкалу role».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/sync.py` — `git status --porcelain` пуст после него (образцы не изменились).
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` в отчёте, округлённый вниз, больше `fail_under = 94` в `.coveragerc` — поднять `fail_under` до него и закоммитить «Порог покрытия поднят».
-- [ ] Запустить `ruff format --check && ruff check && pytest -q && python3 tools/validate.py` — код выхода 0
-- [ ] Что даёт этот PR — проверено: контракт `role` проходит схему и валидатор (тесты задач 1-5), настоящие шкалы не изменились.
-- [ ] Крайние случаи обработаны: `custom` без `"custom": true`, режимы и свойства расходятся, ключ `custom` в теме, `inline` и `default` на `role`.
+- [x] Запустить `python3 tools/sync.py` — `git status --porcelain` пуст после него (образцы не изменились).
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` в отчёте, округлённый вниз, больше `fail_under = 94` в `.coveragerc` — поднять `fail_under` до него и закоммитить «Порог покрытия поднят».
+- [x] Запустить `ruff format --check && ruff check && pytest -q && python3 tools/validate.py` — код выхода 0
+- [x] Что даёт этот PR — проверено: контракт `role` проходит схему и валидатор (тесты задач 1-5), настоящие шкалы не изменились.
+- [x] Крайние случаи обработаны: `custom` без `"custom": true`, режимы и свойства расходятся, ключ `custom` в теме, `inline` и `default` на `role`.
 
 ## PR 2: шкалы стали открытыми
 **Объём:** три контракта, `ThemedColor.json`, три README, `tests/test_contracts.py`, `.idea/jsonSchemas.xml`, `spec-versions.json`, `docs/project/figma/mapping.md`; ≈ 11 файлов, 4 удалённых

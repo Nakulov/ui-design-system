@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from registry.contracts import DEFAULT_THEME, ICON, ROOT, THEMES, Contract, ref_id
+from registry.contracts import DEFAULT_THEME, ICON, ROLE_CUSTOM, ROOT, THEMES, Contract, ref_id
 from validation.problem import Problem
 from validation.repeats import duplicates
 from validation.repo import Json, Repo, contract_path
@@ -14,6 +14,7 @@ THEMES_DIR = THEMES.relative_to(ROOT)
 SVG_PAINTS = ("fill", "stroke", "stop-color", "color")
 SVG_NO_PAINT = {"none", "currentcolor", "inherit", "transparent"}
 SVG_GRADIENTS = {"linearGradient", "radialGradient", "pattern"}
+ROLE_FILES = "(docs/project/contracts/values.md, «Открытая шкала»)"
 
 
 @dataclass(frozen=True)
@@ -54,7 +55,11 @@ def check_values(repo: Repo) -> Iterator[Problem]:
         if isinstance(kind, Contract) and kind.type != "object":
             yield Problem(path, f"valueType ссылается на {kind.name} типа {kind.type}, а не object")
             continue
-        for message in (*_mode_messages(repo, target, data), *_value_messages(repo, path, target)):
+        for message in (
+            *_mode_messages(repo, target, data),
+            *_value_messages(repo, path, target),
+            *_role_messages(repo, path, target, data),
+        ):
             yield Problem(path, message)
 
 
@@ -124,6 +129,44 @@ def _value_messages(repo: Repo, path: Path, target: Contract) -> Iterator[str]:
                     yield f"режим «{mode['name']}»: {message}"
                 if isinstance(value, dict) and isinstance(value.get("source"), str):
                     yield from _resource_messages(repo, place, value["source"], is_icon=target.id == ICON)
+
+
+def _role_messages(repo: Repo, path: Path, target: Contract, data: dict[str, Json]) -> Iterator[str]:
+    """Файл значений открытой шкалы: имя `custom` занято, `valueType` связан с контрактом."""
+    if target.type != "role":
+        return
+    for mode in data["modes"]:
+        if ROLE_CUSTOM in mode["values"]:
+            yield f"режим «{mode['name']}»: имя {ROLE_CUSTOM} занято {ROLE_FILES}"
+    own, expected = _value_type(repo, path), repo.registry.value_type(target)
+    if own is not None and expected is not None:
+        yield from _role_type_messages(repo, target, [mode["name"] for mode in data["modes"]], own, expected)
+
+
+def _role_type_messages(
+    repo: Repo, target: Contract, modes: list[str], own: str | Contract, expected: str | Contract
+) -> Iterator[str]:
+    """Сверяет `valueType` файла с `valueType` контракта открытой шкалы.
+
+    Один режим — типы равны; несколько — `valueType` контракта — объект, свойства которого названы режимами и имеют
+    тип файла (docs/project/contracts/values.md, «Открытая шкала»).
+    """
+    if len(modes) == 1:
+        if own != expected:
+            yield f"valueType файла отличается от valueType {target.name} {ROLE_FILES}"
+        return
+    if not isinstance(expected, Contract) or expected.type != "object":
+        yield f"режимов несколько: valueType {target.name} — не объект со свойствами-режимами {ROLE_FILES}"
+        return
+    props = {
+        prop["name"]: repo.registry.resolve(owner, prop.get("$ref")) or prop.get("type")
+        for owner, prop in repo.registry.declared_properties(expected)
+    }
+    if set(props) != set(modes):
+        yield f"режимы {', '.join(modes)} не совпадают со свойствами {expected.name}: {', '.join(props)} {ROLE_FILES}"
+    for name, kind in props.items():
+        if name in modes and kind != own:
+            yield f"режим «{name}»: тип свойства {expected.name}.{name} отличается от valueType файла {ROLE_FILES}"
 
 
 def _alias_messages(repo: Repo, place: _Place, alias: dict[str, str]) -> Iterator[str]:
