@@ -184,7 +184,7 @@
   - [x] Задача 1: `Elevation.custom` с общей величиной
   - [x] Задача 2: правило 7 и проверка валидатора
   - [x] Задача 3: валидатор не читает `kotlin/`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: проект Gradle читает контракты и сверяет схему
   - [ ] Задача 4: проект `kotlin/` и модуль `generator`
   - [ ] Задача 5: сверка схемы с конструкциями
@@ -516,16 +516,16 @@
 - [x] 6. Коммит: «Валидатор не читает проект Gradle kotlin/» — тест и код вместе.
 
 ### Приёмка
-- [ ] Запустить `pytest` — `passed`, код выхода 0
-- [ ] Запустить `ruff format --check` — код выхода 0
-- [ ] Запустить `ruff check` — код выхода 0
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0 (ловит и забытый `sync.py`: `docs/project/README.md`, «Команды»)
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `Spacing`, `Size` и другие шкалы проходят правило 7, `Elevation` — после `ElevationCustom`; JSON в `kotlin/` валидатор не читает
-- [ ] Крайние случаи обработаны: элемент с `type`, второй `inline` с другим `valueType`, неразрешённая ссылка (молчит — её ловит `check_refs`)
-- [ ] Документация: `format.md` — правило 7, пример, #365; README `Elevation`
+- [x] Запустить `pytest` — `passed`, код выхода 0
+- [x] Запустить `ruff format --check` — код выхода 0
+- [x] Запустить `ruff check` — код выхода 0
+- [x] Запустить `python3 tools/validate.py` — код выхода 0 (ловит и забытый `sync.py`: `docs/project/README.md`, «Команды»)
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `Spacing`, `Size` и другие шкалы проходят правило 7, `Elevation` — после `ElevationCustom`; JSON в `kotlin/` валидатор не читает
+- [x] Крайние случаи обработаны: элемент с `type`, второй `inline` с другим `valueType`, неразрешённая ссылка (молчит — её ловит `check_refs`)
+- [x] Документация: `format.md` — правило 7, пример, #365; README `Elevation`
 
 ## PR 2: проект Gradle читает контракты и сверяет схему
 **Объём:** `kotlin/` — проект Gradle, обёртка, модуль `generator` с пакетами `files` и `reading`; 20 файлов
