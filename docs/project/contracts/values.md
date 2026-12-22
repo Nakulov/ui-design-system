@@ -103,7 +103,6 @@ themes/
     ColorPalette.json
     ColorPalette.values.json
     ColorRole.values.json
-    Elevation.values.json
     FontFace.json
     FontFace.values.json
     FontFaceValue.json

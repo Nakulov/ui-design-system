@@ -149,7 +149,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - PR 3: цвет тени — роль или пара цветов
   - [x] Задача 12: `ColorRole.custom`
   - [x] Задача 13: набор раскладывает цвет-пару по режимам
-  - [ ] Задача 14: величины `Elevation` в контракте
+  - [x] Задача 14: величины `Elevation` в контракте
   - [ ] Задача 15: плагин рисует цвет `custom` и тень с ролью
   - [ ] Приёмка
 
@@ -1215,7 +1215,7 @@ PR 3 — цвет тени: роль или пара цветов:
 
 Тест: не применим — данные; проверка формата `validate.py`, сверка набора — шаг 7.
 
-- [ ] 1. `ElevationStyle.json`: свойство `color` заменить на
+- [x] 1. `ElevationStyle.json`: свойство `color` заменить на
   ```json
       {
         "name": "color",
@@ -1224,7 +1224,7 @@ PR 3 — цвет тени: роль или пара цветов:
         "description": "Цвет тени: роль или пара цветов для светлого и тёмного режима"
       }
   ```
-- [ ] 2. `ElevationScale.json` целиком:
+- [x] 2. `ElevationScale.json` целиком:
   ```json
   {
     "name": "ElevationScale",
@@ -1312,9 +1312,9 @@ PR 3 — цвет тени: роль или пара цветов:
     ]
   }
   ```
-- [ ] 3. `Elevation.json`: `description` → «Уровень приподнятости элемента над поверхностью, передаваемый тенью. Параметры тени уровней записаны в контракте»
-- [ ] 4. Удалить `themes/default/Elevation.values.json`; в дереве «Тем» `values.md` убрать строку `Elevation.values.json`.
-- [ ] 5. README `elevation`:
+- [x] 3. `Elevation.json`: `description` → «Уровень приподнятости элемента над поверхностью, передаваемый тенью. Параметры тени уровней записаны в контракте»
+- [x] 4. Удалить `themes/default/Elevation.values.json`; в дереве «Тем» `values.md` убрать строку `Elevation.values.json`.
+- [x] 5. README `elevation`:
   - «Компоненты используют только уровни; параметры тени задаются темой.» → «Компоненты используют только уровни; параметры тени уровней записаны в контракте.»
   - «Параметры уровней задаются в темах: по умолчанию — `themes/default/Elevation.values.json`.» → «Параметры уровней записаны в контракте: поле `value` значений `definitions/ElevationScale.json`. Тема их не меняет. Геометрия одна на оба режима, цвет — пара `light` и `dark` (`ColorRole.custom`).»
   - «Параметры справочные: источником истины является `themes/default/Elevation.values.json`.» → «Параметры справочные: источником истины является `definitions/ElevationScale.json`.»
@@ -1322,9 +1322,9 @@ PR 3 — цвет тени: роль или пара цветов:
   - в модели Kotlin `val color: Color,` → `val color: ColorRole,`
   - «Параметры тени не входят в тип: они генерируются из темы и берутся из неё, например `LocalElevationValues.current.of(Elevation.M)`. `Custom` несёт собственные параметры.» → «Параметры уровней записаны в контракте и генерируются в код; цвет пары выбирается по режиму темы. `Custom` несёт собственные параметры.»
   - «Не превышайте размытие 24 в собственных темах и в `custom`» → «Не превышайте размытие 24 в `custom`»
-- [ ] 6. Запустить `python3 tools/sync.py` — код выхода 0, образцы не меняются (`"sample": "s"` у `Elevation`); `python3 tools/validate.py` — код выхода 0
-- [ ] 7. Запустить `python3 tools/bundle.py`, затем `python3 -c "import json; v = json.load(open('build/bundle.json'))['values']['foundation/elevation/Elevation']; print([m['name'] for m in v['modes']], v['modes'][1]['values']['s'])"` — `['light', 'dark'] {'offsetX': 0, 'offsetY': 1, 'blur': 3, 'color': '#00000052'}`
-- [ ] 8. Коммит: «Величины Elevation в контракте, цвет — пара light и dark»
+- [x] 6. Запустить `python3 tools/sync.py` — код выхода 0, образцы не меняются (`"sample": "s"` у `Elevation`); `python3 tools/validate.py` — код выхода 0
+- [x] 7. Запустить `python3 tools/bundle.py`, затем `python3 -c "import json; v = json.load(open('build/bundle.json'))['values']['foundation/elevation/Elevation']; print([m['name'] for m in v['modes']], v['modes'][1]['values']['s'])"` — `['light', 'dark'] {'offsetX': 0, 'offsetY': 1, 'blur': 3, 'color': '#00000052'}`
+- [x] 8. Коммит: «Величины Elevation в контракте, цвет — пара light и dark»
 
 ### Задача 15: плагин рисует цвет `custom` и тень с ролью
 - Изменить: `figma-plugin/src/render.ts:16`, `:577`, `:688-693` — тип `Color`, `paint`, тень `custom`, новый `shadowColor`
