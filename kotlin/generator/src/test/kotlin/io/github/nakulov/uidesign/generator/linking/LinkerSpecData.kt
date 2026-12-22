@@ -238,6 +238,7 @@ private fun makePressableDeclaration(): Declaration {
                 type = plain,
                 isRequired = true,
                 isOverride = true,
+                isNarrowed = true,
                 default = Value.Construct(type = plain, arguments = emptyList()),
             ),
             Field(
@@ -286,7 +287,7 @@ private fun makeAppearanceDeclaration(): Declaration {
         name = makeAppearanceName(),
         variants = listOf(
             Variant.Data(name = PLAIN, fields = listOf(clip)),
-            Variant.Data(name = FILL_VARIANT, fields = listOf(fill)),
+            Variant.Data(name = FILL_VARIANT, fields = listOf(fill), isValue = true),
         ),
     )
 }
@@ -401,7 +402,7 @@ internal fun makeSkippedDeclarations(): List<Declaration> {
         ),
         Declaration.UnionType(
             name = Name(entity = "core/f", simple = "F"),
-            variants = listOf(Variant.Data(name = KEPT, fields = listOf(integer))),
+            variants = listOf(Variant.Data(name = KEPT, fields = listOf(integer), isValue = true)),
         ),
     )
 }
@@ -598,7 +599,7 @@ private fun makeLeftDeclaration(): Declaration {
         name = makeToneName(simple = LEFT_TYPE),
         variants = listOf(
             Variant.Data(name = SIZE, fields = listOf(makeWeightField(name = WIDTH))),
-            Variant.Data(name = "alpha", fields = listOf(alpha)),
+            Variant.Data(name = "alpha", fields = listOf(alpha), isValue = true),
             Variant.Data(name = BORDER, fields = listOf(makeWeightField(name = WEIGHT))),
             Variant.Data(name = OFFSET, fields = listOf(makeWeightField(name = WEIGHT))),
         ),

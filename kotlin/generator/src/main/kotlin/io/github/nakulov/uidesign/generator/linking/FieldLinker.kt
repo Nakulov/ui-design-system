@@ -69,6 +69,7 @@ internal class FieldLinker(
             type = narrowed,
             isOverride = true,
             default = findDefault(override, type) ?: field.default,
+            isNarrowed = narrowed != type,
         )
     }
 

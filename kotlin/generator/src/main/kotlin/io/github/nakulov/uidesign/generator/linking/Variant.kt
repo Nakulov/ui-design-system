@@ -10,8 +10,10 @@ internal sealed interface Variant {
         val value: Value? = null,
     ) : Variant
 
+    // `isValue` — вариант с одним значением без своего объекта (`{ "fixed": "m" }`): в JSON — значение поля `value`.
     data class Data(
         override val name: String,
         val fields: List<Field>,
+        val isValue: Boolean = false,
     ) : Variant
 }

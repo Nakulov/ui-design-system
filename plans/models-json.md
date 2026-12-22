@@ -269,7 +269,7 @@
   - [x] Задача 7: регистрация продукта — реализации `base`, роли, `payload`
   - [x] Приёмка
 - PR 3: генератор выпускает модели, готовые к записи в JSON
-  - [ ] Задача 8: связывание отмечает вариант-значение и суженное поле
+  - [x] Задача 8: связывание отмечает вариант-значение и суженное поле
   - [ ] Задача 9: модели помечены для kotlinx.serialization
   - [ ] Задача 10: свои сериализаторы `oneOf`, `base`, ролей и суженных полей
   - [ ] Приёмка
@@ -1890,14 +1890,14 @@
 - Изменить: `.../linking/FieldLinker.kt:56-73` — `makeNarrowed`.
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/linking/LinkerSpecData.kt:236,290,405,600` — ожидаемые флаги.
 
-- [ ] 1. Тест — правки `LinkerSpecData.kt`:
+- [x] 1. Тест — правки `LinkerSpecData.kt`:
   - `makePressableDeclaration`, поле `APPEARANCE_PROP` с `type = plain`: после `isOverride = true,` добавить `isNarrowed = true,`;
   - `Variant.Data(name = FILL_VARIANT, fields = listOf(fill))` → `Variant.Data(name = FILL_VARIANT, fields = listOf(fill), isValue = true)`;
   - объявление `core/f/F`: `Variant.Data(name = KEPT, fields = listOf(integer))` → `Variant.Data(name = KEPT, fields = listOf(integer), isValue = true)`;
   - `makeLeftDeclaration`: `Variant.Data(name = "alpha", fields = listOf(alpha))` → `Variant.Data(name = "alpha", fields = listOf(alpha), isValue = true)`.
 
   Варианты-объекты (`PLAIN`, `SIZE`, `BORDER`, `OFFSET`, `custom` у Spacing) остаются без флага. Поле-ссылка на класс варианта `makeBorderField` остаётся без `isNarrowed`.
-- [ ] 2. Минимальный код. `Variant.kt` — `Data`:
+- [x] 2. Минимальный код. `Variant.kt` — `Data`:
   ```kotlin
       // `isValue` — вариант с одним значением без своего объекта (`{ "fixed": "m" }`): в JSON — значение поля `value`.
       data class Data(
@@ -1936,9 +1936,9 @@
               isNarrowed = narrowed != type,
           )
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Связывание отмечает вариант-значение и суженное поле» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Связывание отмечает вариант-значение и суженное поле» — тест и код вместе
 
 ### Задача 9: модели помечены для kotlinx.serialization
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/KotlinNames.kt` — имена kotlinx.serialization и сериализаторов.

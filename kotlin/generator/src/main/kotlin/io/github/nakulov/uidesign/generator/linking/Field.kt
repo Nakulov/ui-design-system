@@ -9,4 +9,6 @@ internal data class Field(
     val default: Value? = null,
     val defaultsTo: String? = null,
     val notLessThan: String? = null,
+    // Поле базовой модели сужено до одного варианта oneOf: в JSON остаётся обёртка варианта.
+    val isNarrowed: Boolean = false,
 )
