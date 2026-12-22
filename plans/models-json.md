@@ -271,8 +271,8 @@
 - PR 3: генератор выпускает модели, готовые к записи в JSON
   - [x] Задача 8: связывание отмечает вариант-значение и суженное поле
   - [x] Задача 9: модели помечены для kotlinx.serialization
-  - [ ] Задача 10: свои сериализаторы `oneOf`, `base`, ролей и суженных полей
-  - [ ] Приёмка
+  - [x] Задача 10: свои сериализаторы `oneOf`, `base`, ролей и суженных полей
+  - [x] Приёмка
 - PR 4: нарушения формата — ошибки, продукт регистрирует свои модели
   - [ ] Задача 11: смешение реализаций и пустой массив — ошибки
   - [ ] Задача 12: функции регистрации и точка входа `UiDesignJson`
@@ -2395,7 +2395,7 @@
   - файлы сериализаторов;
   - случай «шкала с вариантом-значением и суженное поле».
 
-- [ ] 1. Падающий тест. `KotlinOutputSpecData.kt`:
+- [x] 1. Падающий тест. `KotlinOutputSpecData.kt`:
   - заменить `SPACING_TEXT`, `TINT_TEXT`, `COMPONENT_TEXT`;
   - добавить константы и функции ниже;
   - добавить импорт `io.github.nakulov.uidesign.generator.linking.Field`, если его нет.
@@ -2673,8 +2673,8 @@
           ),
   ```
   Случай «вариант-значение…» ставится перед последним. Список из трёх и больше файлов — каждый файл на своей строке (KT-FMT-11).
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает: `expected:<[TextFile(path=…/Spacing.kt, text=…@Serializable(with = SpacingSerializer::class)…), TextFile(path=…/SpacingSerializer.kt…` but was один файл без `with`.
-- [ ] 3. Минимальный код. `SerializerEmitter.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает: `expected:<[TextFile(path=…/Spacing.kt, text=…@Serializable(with = SpacingSerializer::class)…), TextFile(path=…/SpacingSerializer.kt…` but was один файл без `with`.
+- [x] 3. Минимальный код. `SerializerEmitter.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -2929,17 +2929,17 @@
         }
     ```
   - добавить импорт `io.github.nakulov.uidesign.generator.linking.TypeUse`.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Генератор выпускает сериализаторы oneOf, base, ролей и суженных полей» — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Генератор выпускает сериализаторы oneOf, base, ролей и суженных полей» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
-- [ ] Что даёт этот PR — проверено:
+- [x] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
+- [x] Что даёт этот PR — проверено:
   - сгенерированные модели `kotlin/models/build/generated/contracts/commonMain` компилируются с плагином сериализации;
   - есть `AppearancePlainSerializer.kt` и `AppearanceControlSerializer.kt`;
   - у `Text.appearance` стоит `@Serializable(with = AppearancePlainSerializer::class)`.
-- [ ] Крайние случаи обработаны:
+- [x] Крайние случаи обработаны:
   - вариант-объект без полей (`data object` с `@Serializable`);
   - вариант-значение без `@Serializable`;
   - одно сужение на несколько полей — один сериализатор;

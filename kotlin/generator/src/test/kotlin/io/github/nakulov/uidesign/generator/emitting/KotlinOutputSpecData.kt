@@ -49,7 +49,9 @@ const val SPACING_TEXT = """// Сгенерировано из contracts/: не 
 package io.github.nakulov.uidesign.foundation.spacing
 
 import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable(with = SpacingSerializer::class)
 public sealed interface Spacing {
     public val `value`: Int
 
@@ -57,6 +59,7 @@ public sealed interface Spacing {
         override val `value`: Int = 0
     }
 
+    @Serializable
     public data class Custom(
         @SerialName("value")
         override val `value`: Int,
@@ -71,10 +74,11 @@ const val TINT_TEXT = """// Сгенерировано из contracts/: не п�
 package io.github.nakulov.uidesign.foundation.colorrole
 
 import io.github.nakulov.uidesign.runtime.ColorValue
+import io.github.nakulov.uidesign.runtime.Role
+import kotlinx.serialization.Serializable
 
-public interface Tint {
-    public val name: String
-
+@Serializable(with = TintSerializer::class)
+public interface Tint : Role {
     public val `value`: ColorValue
 
     public data class Custom(
@@ -83,6 +87,35 @@ public interface Tint {
         override val name: String = "custom"
     }
 }
+"""
+const val SPACING_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.foundation.spacing
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+import kotlinx.serialization.serializer
+
+public object SpacingSerializer : OneOfSerializer<Spacing>(
+    serialName = "foundation/spacing/Spacing",
+    variants = listOf(
+        OneOfVariant.Empty(name = "zero", value = Spacing.Zero),
+        OneOfVariant.Data(
+            name = "custom",
+            type = Spacing.Custom::class,
+            serializer = serializer<Spacing.Custom>(),
+        ),
+    ),
+)
+"""
+const val TINT_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.foundation.colorrole
+
+import io.github.nakulov.uidesign.runtime.json.RoleSerializer
+
+public object TintSerializer : RoleSerializer<Tint>(
+    serialName = "foundation/colorRole/Tint",
+    roleClass = Tint::class,
+)
 """
 const val BOX_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.components.box
@@ -110,9 +143,94 @@ public data class Box(
 const val COMPONENT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.component
 
+import kotlinx.serialization.Serializable
+
+@Serializable(with = ComponentSerializer::class)
 public interface Component {
     public val id: ComponentId?
 }
+"""
+const val COMPONENT_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.component
+
+import io.github.nakulov.uidesign.runtime.json.BaseSerializer
+
+public object ComponentSerializer : BaseSerializer<Component>(
+    serialName = "core/component/Component",
+    baseClass = Component::class,
+)
+"""
+const val SIZE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.size
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable(with = SizeSerializer::class)
+public sealed interface Size {
+    public data object Hug : Size
+
+    public data class Fixed(
+        @SerialName("value")
+        public val `value`: Int,
+    ) : Size
+}
+"""
+const val SIZE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.size
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+import kotlinx.serialization.serializer
+
+public object SizeSerializer : OneOfSerializer<Size>(
+    serialName = "core/size/Size",
+    variants = listOf(
+        OneOfVariant.Empty(name = "hug", value = Size.Hug),
+        OneOfVariant.Value(
+            name = "fixed",
+            type = Size.Fixed::class,
+            serializer = serializer<Int>(),
+            variantFunction = { value -> Size.Fixed(value = value) },
+            valueFunction = { variant -> variant.value },
+        ),
+    ),
+)
+"""
+const val SIZE_FIXED_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.size
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+import kotlinx.serialization.serializer
+
+public object SizeFixedSerializer : OneOfSerializer<Size.Fixed>(
+    serialName = "core/size/Size",
+    variants = listOf(
+        OneOfVariant.Value(
+            name = "fixed",
+            type = Size.Fixed::class,
+            serializer = serializer<Int>(),
+            variantFunction = { value -> Size.Fixed(value = value) },
+            valueFunction = { variant -> variant.value },
+        ),
+    ),
+)
+"""
+const val FRAME_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.frame
+
+import io.github.nakulov.uidesign.core.size.Size
+import io.github.nakulov.uidesign.core.size.SizeFixedSerializer
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+public data class Frame(
+    @SerialName("size")
+    @Serializable(with = SizeFixedSerializer::class)
+    public val size: Size.Fixed,
+)
 """
 const val WEIGHT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.text
@@ -336,4 +454,75 @@ internal fun makeBoxDeclaration(): Declaration {
 
 internal fun makeBoxFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/components/box/Box.kt", text = BOX_TEXT)
+}
+
+internal fun makeSpacingSerializerFile(): TextFile {
+    return TextFile(
+        path = "io/github/nakulov/uidesign/foundation/spacing/SpacingSerializer.kt",
+        text = SPACING_SERIALIZER_TEXT,
+    )
+}
+
+internal fun makeTintSerializerFile(): TextFile {
+    return TextFile(
+        path = "io/github/nakulov/uidesign/foundation/colorrole/TintSerializer.kt",
+        text = TINT_SERIALIZER_TEXT,
+    )
+}
+
+internal fun makeComponentSerializerFile(): TextFile {
+    return TextFile(
+        path = "io/github/nakulov/uidesign/core/component/ComponentSerializer.kt",
+        text = COMPONENT_SERIALIZER_TEXT,
+    )
+}
+
+internal fun makeSizeDeclaration(): Declaration {
+    return Declaration.UnionType(
+        name = makeSizeTypeName(),
+        variants = listOf(
+            Variant.Empty(name = "hug"),
+            Variant.Data(
+                name = "fixed",
+                fields = listOf(
+                    Field(
+                        name = Constructs.VALUE,
+                        type = TypeUse.Primitive(kind = Constructs.INTEGER),
+                        isRequired = true,
+                    ),
+                ),
+                isValue = true,
+            ),
+        ),
+    )
+}
+
+internal fun makeFrameDeclaration(): Declaration {
+    return Declaration.ObjectType(
+        name = Name(entity = "core/frame", simple = "Frame"),
+        fields = listOf(
+            Field(
+                name = "size",
+                type = TypeUse.Declared(name = makeSizeTypeName(), variant = "fixed"),
+                isRequired = true,
+                isNarrowed = true,
+            ),
+        ),
+    )
+}
+
+internal fun makeFrameFiles(): List<TextFile> {
+    return listOf(
+        TextFile(path = "io/github/nakulov/uidesign/core/frame/Frame.kt", text = FRAME_TEXT),
+        TextFile(path = "io/github/nakulov/uidesign/core/size/Size.kt", text = SIZE_TEXT),
+        TextFile(
+            path = "io/github/nakulov/uidesign/core/size/SizeFixedSerializer.kt",
+            text = SIZE_FIXED_SERIALIZER_TEXT,
+        ),
+        TextFile(path = "io/github/nakulov/uidesign/core/size/SizeSerializer.kt", text = SIZE_SERIALIZER_TEXT),
+    )
+}
+
+private fun makeSizeTypeName(): Name {
+    return Name(entity = "core/size", simple = "Size")
 }
