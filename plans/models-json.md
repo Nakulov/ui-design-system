@@ -262,7 +262,7 @@
   - [x] Задача 2: цвет читается из строки и пишется в неё
   - [x] Задача 3: цвет в JSON — строка
   - [x] Задача 4: `payload` без своего типа — дерево JSON
-  - [ ] Задача 5: `payload` — тип, зарегистрированный приложением
+  - [x] Задача 5: `payload` — тип, зарегистрированный приложением
   - [ ] Приёмка
 - PR 2: формат `oneOf`, `base` и ролей разбирают рукописные сериализаторы
   - [ ] Задача 6: запись `oneOf`
@@ -701,7 +701,7 @@
 - Изменить: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/Payload.kt` — `@Serializable(with = PayloadSerializer::class)`.
 - Создать: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/runtime/PayloadSerializerSpec.kt`, `PayloadSerializerSpecData.kt`.
 
-- [ ] 1. Тест:
+- [x] 1. Тест:
   - зарегистрированный тип разбирается и пишется;
   - без регистрации — ошибка с подсказкой;
   - чужой тип при записи — ошибка.
@@ -777,7 +777,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `PayloadSerializer.kt`:
+- [x] 2. Минимальный код. `PayloadSerializer.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime
 
@@ -855,9 +855,9 @@
   @Serializable(with = PayloadSerializer::class)
   interface Payload
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*PayloadSerializerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Payload разбирается типом, зарегистрированным приложением» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*PayloadSerializerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Payload разбирается типом, зарегистрированным приложением» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
