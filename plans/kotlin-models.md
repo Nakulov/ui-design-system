@@ -182,7 +182,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: репозиторий контрактов готов к генератору Kotlin
   - [x] Задача 1: `Elevation.custom` с общей величиной
-  - [ ] Задача 2: правило 7 и проверка валидатора
+  - [x] Задача 2: правило 7 и проверка валидатора
   - [ ] Задача 3: валидатор не читает `kotlin/`
   - [ ] Приёмка
 - PR 2: проект Gradle читает контракты и сверяет схему
@@ -313,7 +313,7 @@
 - Изменить: `tools/validation/check_contracts.py:97`, после `:268` — `_shared_value_messages`
 - Изменить: `docs/project/contracts/format.md:547`, `:562-570`, `:611`
 
-- [ ] 1. Падающий тест. В `tests/test_check_contracts.py` после `NUMBER_CUSTOM` (строка 424) добавить константы и помощник, а тесты `test_not_less_than_between_scales` и `test_not_less_than_between_scales_without_number` заменить:
+- [x] 1. Падающий тест. В `tests/test_check_contracts.py` после `NUMBER_CUSTOM` (строка 424) добавить константы и помощник, а тесты `test_not_less_than_between_scales` и `test_not_less_than_between_scales_without_number` заменить:
   ```python
   SHARED = "(docs/project/contracts/format.md, «Композиция типов»)"
   CARRIER = "вариант шкалы с величинами — объект с одним свойством value типа valueType"
@@ -405,8 +405,8 @@
           f"«high»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}",
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov -k "shared_value or between_scales"` — падает: `assert [] == ['«custom»: вариант шкалы с величинами — объект с одним свойством value типа valueType (docs/project/contracts/format.md, «Композиция типов»)']` (и такие же у `fixed`, `SizeOther`).
-- [ ] 3. Код. В `tools/validation/check_contracts.py`:
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov -k "shared_value or between_scales"` — падает: `assert [] == ['«custom»: вариант шкалы с величинами — объект с одним свойством value типа valueType (docs/project/contracts/format.md, «Композиция типов»)']` (и такие же у `fixed`, `SizeOther`).
+- [x] 3. Код. В `tools/validation/check_contracts.py`:
   - в кортеж проверок `check_contracts` после `*_variant_messages(repo.registry, contract),` (строка 97) добавить `*_shared_value_messages(repo.registry, contract),`;
   - после `_variant_messages` (после строки 268) добавить:
   ```python
@@ -443,7 +443,7 @@
       return (registry.resolve(target, prop["$ref"]) if "$ref" in prop else prop.get("type")) == kind
   ```
   Константу `SHARED` поднять к остальным константам модуля, если они вверху файла (`grep -n '^[A-Z_]* = ' tools/validation/check_contracts.py`).
-- [ ] 4. `docs/project/contracts/format.md`:
+- [x] 4. `docs/project/contracts/format.md`:
   - после правила 6 (строка 547) добавить:
     ```markdown
     7. Если `inline` разворачивает закрытую шкалу с `valueType` ([Перечисления](#перечисления)), величина — общее поле
@@ -468,10 +468,10 @@
     }
     ```
   - строка 611: было «Генератор и разбор — #364 и #356.» стало «Генератор — #364, разбор — #365.»
-- [ ] 5. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`, без `failed`.
-- [ ] 6. Запустить `python3 tools/validate.py` — код выхода 0 (все шкалы контрактов уже по правилу 7 после задачи 1).
-- [ ] 7. Запустить `ruff format` (переносит длинные строки теста), затем `ruff format --check` — «files already formatted»; `ruff check` — «All checks passed!»; `pytest` — `passed`, покрытие не ниже `fail_under`.
-- [ ] 8. Коммит: «Правило 7: общая величина шкалы в `oneOf`» — тест, проверка и формат вместе.
+- [x] 5. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`, без `failed`.
+- [x] 6. Запустить `python3 tools/validate.py` — код выхода 0 (все шкалы контрактов уже по правилу 7 после задачи 1).
+- [x] 7. Запустить `ruff format` (переносит длинные строки теста), затем `ruff format --check` — «files already formatted»; `ruff check` — «All checks passed!»; `pytest` — `passed`, покрытие не ниже `fail_under`.
+- [x] 8. Коммит: «Правило 7: общая величина шкалы в `oneOf`» — тест, проверка и формат вместе.
 
 ### Задача 3: валидатор не читает `kotlin/`
 - Изменить: `tools/registry/contracts.py:53` — `SKIPPED` с `kotlin`; `:131` — описание `is_skipped`

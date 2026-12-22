@@ -424,12 +424,69 @@ def between_scales(scale_type: object, value: object, custom: dict | None = None
 NUMBER_CUSTOM = {"type": "object", "properties": [prop("value", type="integer")]}
 
 
+SHARED = "(docs/project/contracts/format.md, «Композиция типов»)"
+CARRIER = "вариант шкалы с величинами — объект с одним свойством value типа valueType"
+INLINE = "inline у шкалы с величинами — перечисление с тем же valueType"
+OTHER = "contracts/foundation/size/definitions/SizeOther.json"
+VALUE_STRING = {"type": "object", "properties": [prop("value", type="string")]}
+
+
+def shared_value(kind: object, value: object, *elements: dict, others: tuple[tuple[str, dict], ...] = ()) -> list[str]:
+    main = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}, *elements]})
+    scale = (SCALE, {"type": "enum", "valueType": kind, "values": [{"name": "s", "value": value}]})
+    return report(main, scale, *others)
+
+
+CUSTOM = {"$ref": "SizeCustom", "name": "custom"}
+
+
+def test_shared_value() -> None:
+    assert shared_value("integer", 8, CUSTOM, others=((SIZE_CUSTOM, NUMBER_CUSTOM),)) == []
+
+
+def test_shared_value_of_object() -> None:
+    custom = {"type": "object", "properties": [prop("value", **{"$ref": "SizeStyle"})]}
+    kind = {"$ref": "SizeStyle"}
+    assert shared_value(kind, {"blur": 1}, CUSTOM, others=((SIZE_CUSTOM, custom), STYLE)) == []
+
+
+@pytest.mark.parametrize(
+    "custom",
+    [
+        VALUE_STRING,
+        {"type": "object", "properties": [prop("amount", type="integer")]},
+        {"type": "object", "properties": [prop("value", type="integer"), prop("extra", type="integer")]},
+        {"type": "enum", "values": [{"name": "a"}]},
+    ],
+)
+def test_shared_value_without_carrier(custom: dict) -> None:
+    assert shared_value("integer", 8, CUSTOM, others=((SIZE_CUSTOM, custom),)) == [f"«custom»: {CARRIER} {SHARED}"]
+
+
+def test_shared_value_primitive_element() -> None:
+    assert shared_value("integer", 8, {"name": "fixed", "type": "integer"}) == [f"«fixed»: {CARRIER} {SHARED}"]
+
+
+@pytest.mark.parametrize(
+    ("other", "expected"),
+    [
+        ({"type": "enum", "valueType": "integer", "values": [{"name": "t", "value": 4}]}, []),
+        (
+            {"type": "enum", "valueType": "float", "values": [{"name": "t", "value": 1.5}]},
+            [f"«SizeOther»: {INLINE} {SHARED}"],
+        ),
+        ({"type": "enum", "values": [{"name": "t"}]}, [f"«SizeOther»: {INLINE} {SHARED}"]),
+    ],
+)
+def test_shared_value_other_inline(other: dict, expected: list[str]) -> None:
+    assert shared_value("integer", 8, {"$ref": "SizeOther", "inline": True}, others=((OTHER, other),)) == expected
+
+
 @pytest.mark.parametrize(
     ("scale_type", "value", "custom"),
     [
         ("integer", 8, NUMBER_CUSTOM),
-        ("string", "s", NUMBER_CUSTOM),
-        ("integer", 8, {"type": "object", "properties": [prop("value", type="string")]}),
+        ("float", 1.5, {"type": "object", "properties": [prop("value", type="float")]}),
     ],
 )
 def test_not_less_than_between_scales(scale_type: object, value: object, custom: dict) -> None:
@@ -438,14 +495,24 @@ def test_not_less_than_between_scales(scale_type: object, value: object, custom:
 
 @pytest.mark.parametrize(
     ("scale_type", "value", "custom"),
-    [
-        ("string", "s", None),
-        ("string", "s", {"type": "object", "properties": [prop("value", type="string")]}),
-        ("string", "s", {"type": "object", "properties": [prop("amount", type="integer")]}),
-    ],
+    [("string", "s", NUMBER_CUSTOM), ("integer", 8, VALUE_STRING)],
 )
-def test_not_less_than_between_scales_without_number(scale_type: object, value: object, custom: dict | None) -> None:
-    assert between_scales(scale_type, value, custom) == [
+def test_not_less_than_between_scales_with_other_value(scale_type: object, value: object, custom: dict) -> None:
+    assert between_scales(scale_type, value, custom) == [f"«custom»: {CARRIER} {SHARED}"]
+
+
+@pytest.mark.parametrize("custom", [None, VALUE_STRING])
+def test_not_less_than_between_scales_without_number(custom: dict | None) -> None:
+    assert between_scales("string", "s", custom) == [
+        f"«high»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}",
+        f"«high»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}",
+    ]
+
+
+def test_not_less_than_between_scales_without_value() -> None:
+    custom = {"type": "object", "properties": [prop("amount", type="integer")]}
+    assert between_scales("string", "s", custom) == [
+        f"«custom»: {CARRIER} {SHARED}",
         f"«high»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}",
         f"«high»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}",
     ]
