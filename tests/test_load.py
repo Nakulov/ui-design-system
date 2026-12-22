@@ -338,3 +338,10 @@ def test_custom_only_for_role(root: Path) -> None:
     write(root, SIZE, dumps(ENUM | {"custom": True}))
 
     assert report(root) == [f"{SIZE}: корень: поле «custom» здесь не допускается"]
+
+
+def test_role_names_from_default_theme(root: Path) -> None:
+    sizes = {"$ref": "foundation/size/Size", "valueType": "integer", "modes": [{"name": "default", "values": {"m": 1}}]}
+    write(root, Path("themes/default/Size.values.json"), dumps(sizes))
+
+    assert load(root)[0].registry.roles == {"foundation/size/Size": ["m"]}

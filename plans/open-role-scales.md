@@ -103,7 +103,7 @@ PR 2 — шкалы стали открытыми:
 - PR 1: формат знает открытую шкалу
   - [x] Задача 1: мета-схема принимает `role`
   - [x] Задача 2: реестр знает роли темы
-  - [ ] Задача 3: валидатор читает роли из темы
+  - [x] Задача 3: валидатор читает роли из темы
   - [ ] Задача 4: проверки контракта со ссылкой на `role`
   - [ ] Задача 5: проверки файла значений `role`
   - [ ] Задача 6: документы формата и значений
@@ -514,7 +514,7 @@ class Registry:  # noqa: D101
 
 Изменение поведения: тест компилируется на старом коде (у `Registry` нет `roles` до задачи 2, но задача 2 уже влита).
 
-- [ ] 1. Падающий тест: в конец `tests/test_load.py`
+- [x] 1. Падающий тест: в конец `tests/test_load.py`
 ```python
 def test_role_names_from_default_theme(root: Path) -> None:
     sizes = {"$ref": "foundation/size/Size", "valueType": "integer", "modes": [{"name": "default", "values": {"m": 1}}]}
@@ -522,8 +522,8 @@ def test_role_names_from_default_theme(root: Path) -> None:
 
     assert load(root)[0].registry.roles == {"foundation/size/Size": ["m"]}
 ```
-- [ ] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert {} == {'foundation/size/Size': ['m']}`.
-- [ ] 3. Минимальный код: `tools/validation/load.py`
+- [x] 2. Запустить `pytest tests/test_load.py --no-cov` — падает: `assert {} == {'foundation/size/Size': ['m']}`.
+- [x] 3. Минимальный код: `tools/validation/load.py`
   - импорт: `from registry.contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_element, is_preset, is_skipped, theme_roles` (перенос строки — как сделает `ruff format`)
   - строки 57-70 (вызов `Repo(...)`; словари `checklist` … `manifests` в строках 46-56 не трогаются): файлы, которые нужны реестру, проверяются до его сборки, порядок ошибок прежний:
 ```python
@@ -546,9 +546,9 @@ def test_role_names_from_default_theme(root: Path) -> None:
         ide_schemas=(root / IDE_SCHEMAS).read_text(encoding="utf-8") if (root / IDE_SCHEMAS).is_file() else "",
     )
 ```
-- [ ] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`.
-- [ ] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
-- [ ] 6. Коммит: «Валидатор берёт роли открытых шкал из темы default».
+- [x] 4. Запустить `pytest tests/test_load.py --no-cov` — `N passed`.
+- [x] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
+- [x] 6. Коммит: «Валидатор берёт роли открытых шкал из темы default».
 
 ### Задача 4: проверки контракта со ссылкой на `role`
 - Изменить: `tools/validation/check_contracts.py:188-226`
