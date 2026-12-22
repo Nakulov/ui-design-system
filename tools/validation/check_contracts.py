@@ -28,7 +28,7 @@ REF = re.compile(r"([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*")
 BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
 ROLES = "(docs/project/contracts/format.md, «Открытые шкалы»)"
-SHARED = "(docs/project/contracts/format.md, «Композиция типов»)"
+COMPOSITION = "(docs/project/contracts/format.md, «Композиция типов»)"
 
 
 def check_refs(repo: Repo) -> Iterator[Problem]:
@@ -261,10 +261,7 @@ def _variant_messages(registry: Registry, contract: Contract) -> Iterator[str]:
     for element in contract.data.get("oneOf", []):
         target = registry.resolve(contract, element.get("$ref"))
         if element.get("inline") and target and target.type != "enum":
-            yield (
-                f"«{element['$ref']}»: inline ссылается только на enum "
-                "(docs/project/contracts/format.md, «Композиция типов»)"
-            )
+            yield f"«{element['$ref']}»: inline ссылается только на enum {COMPOSITION}"
         yield from _bound_messages(element)
     for name in duplicates(variant.name for variant in registry.variants(contract)):
         yield f"вариант «{name}» после разворачивания встречается больше одного раза"
@@ -280,10 +277,12 @@ def _shared_value_messages(registry: Registry, contract: Contract) -> Iterator[s
         target = registry.resolve(contract, element.get("$ref"))
         if element.get("inline"):
             if target is not None and target.type == "enum" and _scale_kind(registry, target) != kind:
-                yield f"«{element['$ref']}»: inline у шкалы с величинами — перечисление с тем же valueType {SHARED}"
+                yield (
+                    f"«{element['$ref']}»: inline у шкалы с величинами — перечисление с тем же valueType {COMPOSITION}"
+                )
         elif not ("$ref" in element and target is None) and not _carries_value(registry, target, kind):
             name = element.get("name") or element["$ref"]
-            yield f"«{name}»: вариант шкалы с величинами — объект с одним свойством value типа valueType {SHARED}"
+            yield f"«{name}»: вариант шкалы с величинами — объект с одним свойством value типа valueType {COMPOSITION}"
 
 
 def _scale_kind(registry: Registry, scale: Contract) -> str | Contract | None:
