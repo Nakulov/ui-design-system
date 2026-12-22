@@ -11,8 +11,13 @@ dependencies {
 }
 
 // Kotest — на JUnit Platform: плагин standards.kotlin его не включает, без строки Gradle не найдёт спеки.
+// DiskFilesSpec читает настоящие папки: путь к данным тестов — свойством.
 tasks.test {
     useJUnitPlatform()
+    systemProperty(
+        /* name = */ "generator.fixtures",
+        /* value = */ layout.projectDirectory.dir(/* path = */ "src/test/fixtures").asFile.path,
+    )
 }
 
 // Порог — замер после вывода Kotlin с округлением вниз (KT-TEST-7). Поднимается, не снижается.

@@ -199,7 +199,7 @@
   - [x] Задача 8: имена, значения, границы и конструкции Kotlin
   - [x] Приёмка
 - PR 5: модели собираются из контрактов задачей Gradle
-  - [ ] Задача 9: файлы на диске
+  - [x] Задача 9: файлы на диске
   - [ ] Задача 10: генератор и точка входа
   - [ ] Задача 11: модуль `models`, `ColorValue` и `generateModels`
   - [ ] Приёмка
@@ -4519,11 +4519,11 @@
 
 `DiskFiles` ничего не фильтрует, кроме расширения `.json`: что из файлов контракт, решает `ContractReader` (задача 6). Содержимое данных тестов не важно — проверяются пути и текст.
 
-- [ ] 1. Данные тестов — три файла с текстом `{}` и переводом строки в конце (JSON-FMT-1: пустой объект — одной строкой):
+- [x] 1. Данные тестов — три файла с текстом `{}` и переводом строки в конце (JSON-FMT-1: пустой объект — одной строкой):
   - `kotlin/generator/src/test/fixtures/input/contracts/core/sample/Sample.json`
   - `kotlin/generator/src/test/fixtures/input/contracts/core/sample/definitions/SampleKind.json`
   - `kotlin/generator/src/test/fixtures/input/contract.schema.json`
-- [ ] 2. В `kotlin/generator/build.gradle.kts` блок `tasks.test` заменить:
+- [x] 2. В `kotlin/generator/build.gradle.kts` блок `tasks.test` заменить:
   ```kotlin
   // Kotest — на JUnit Platform: плагин standards.kotlin его не включает, без строки Gradle не найдёт спеки.
   // DiskFilesSpec читает настоящие папки: путь к данным тестов — свойством.
@@ -4535,7 +4535,7 @@
       )
   }
   ```
-- [ ] 3. Тест `files/DiskFilesSpecData.kt`:
+- [x] 3. Тест `files/DiskFilesSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.files
 
@@ -4594,12 +4594,11 @@
       stale.writeText(text = "stale")
   }
 
-  internal fun readTree(root: Path): Map<String, String> =
-      Files.walk(root).use { paths ->
-          paths.filter { path -> path.isRegularFile() }
-              .toList()
-              .associate { path -> root.relativize(path).invariantSeparatorsPathString to path.readText() }
-      }
+  internal fun readTree(root: Path): Map<String, String> = Files.walk(root).use { paths ->
+      paths.filter { path -> path.isRegularFile() }
+          .toList()
+          .associate { path -> root.relativize(path).invariantSeparatorsPathString to path.readText() }
+  }
   ```
   `files/DiskFilesSpec.kt`:
   ```kotlin
@@ -4639,7 +4638,7 @@
       }
   })
   ```
-- [ ] 4. Код `files/GeneratorFiles.kt`:
+- [x] 4. Код `files/GeneratorFiles.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.files
 
@@ -4673,18 +4672,17 @@
       private val output: Path,
   ) : GeneratorFiles {
 
-      override fun readContracts(): List<TextFile> =
-          Files.walk(contracts).use { paths ->
-              paths.filter { path -> path.isRegularFile() && path.extension == JSON }
-                  .toList()
-                  .map { path ->
-                      TextFile(
-                          path = contracts.relativize(path).invariantSeparatorsPathString,
-                          text = path.readText(),
-                      )
-                  }
-                  .sortedBy { file -> file.path }
-          }
+      override fun readContracts(): List<TextFile> = Files.walk(contracts).use { paths ->
+          paths.filter { path -> path.isRegularFile() && path.extension == JSON }
+              .toList()
+              .map { path ->
+                  TextFile(
+                      path = contracts.relativize(path).invariantSeparatorsPathString,
+                      text = path.readText(),
+                  )
+              }
+              .sortedBy { file -> file.path }
+      }
 
       override fun readSchema(): TextFile = TextFile(path = schema.fileName.toString(), text = schema.readText())
 
@@ -4698,9 +4696,9 @@
       }
   }
   ```
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*DiskFilesSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
-- [ ] 7. Коммит: «Генератор читает вход и заменяет вывод на диске».
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*DiskFilesSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
+- [x] 7. Коммит: «Генератор читает вход и заменяет вывод на диске».
 
 ### Задача 10: генератор и точка входа
 - Создать: `Generator.kt`, `Main.kt` (пакет `io.github.nakulov.uidesign.generator`)
