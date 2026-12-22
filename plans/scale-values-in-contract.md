@@ -145,7 +145,7 @@ PR 3 — цвет тени: роль или пара цветов:
   - [x] Задача 9: `CornerRadius.custom`
   - [x] Задача 10: `notLessThan` сравнивает варианты шкал
   - [x] Задача 11: `LayoutDimension.max` не меньше `min`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: цвет тени — роль или пара цветов
   - [ ] Задача 12: `ColorRole.custom`
   - [ ] Задача 13: набор раскладывает цвет-пару по режимам
@@ -1045,16 +1045,16 @@ PR 3 — цвет тени: роль или пара цветов:
 - [x] 3. Коммит: «LayoutDimension.max не меньше min»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: четырёх файлов темы нет, величины в наборе прежние (задача 8, шаг 9)
-- [ ] Крайние случаи обработаны: `full` = 9999 сохранён; вариант без числа в `notLessThan` подходит; образцы не изменились
-- [ ] В «Вручную» PR — сценарий проверки в Figma (`check.md`): «Построить foundation» — коллекции `Spacing`, `Size`, `BorderWidth`, `CornerRadius` с прежними величинами
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: четырёх файлов темы нет, величины в наборе прежние (задача 8, шаг 9)
+- [x] Крайние случаи обработаны: `full` = 9999 сохранён; вариант без числа в `notLessThan` подходит; образцы не изменились
+- [x] В «Вручную» PR — сценарий проверки в Figma (`check.md`): «Построить foundation» — коллекции `Spacing`, `Size`, `BorderWidth`, `CornerRadius` с прежними величинами — ✋ вручную: не автоматизируется, проверяет человек
 
 ## PR 3: цвет тени — роль или пара цветов
 **Объём:** `ColorRoleCustom.json`, `ColorRole.json`, README `colorRole` и `elevation`, `ElevationStyle.json`, `ElevationScale.json`, `Elevation.json`, `collect.py`, `test_collect.py`, `bundle.md`, `values.md`, `render.ts`, `render.md`, `.coveragerc`; удаляется `themes/default/Elevation.values.json` — величины `Elevation` в контракте с цветом по режимам; ≈ 14 файлов
