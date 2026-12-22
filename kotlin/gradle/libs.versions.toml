@@ -2,7 +2,7 @@
 [versions]
 kotlin = "2.4.21"
 agp = "9.4.1"
-standards = "1.4.0"
+standards = "2.0.0"
 kotestkit = "2.3.1"
 kotlinpoet = "2.5.0"
 kotlinx-serialization = "1.12.0"
