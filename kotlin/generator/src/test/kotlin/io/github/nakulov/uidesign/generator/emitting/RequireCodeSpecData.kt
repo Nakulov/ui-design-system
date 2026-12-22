@@ -95,6 +95,47 @@ internal fun makeNoNumberVariantOrderFields(): List<Field> {
     )
 }
 
+const val SAME_IMPLEMENTATION_CODE =
+    "require(pressed::class == default::class) { \"pressed: другая реализация, чем default\" }\n"
+const val NOT_EMPTY_CODE = "require(items == null || items.isNotEmpty()) { \"items: пустой массив\" }\n"
+const val NO_CHECK_CODE = ""
+
+internal fun makeStatesFields(): List<Field> {
+    return listOf(
+        Field(
+            name = "default",
+            type = TypeUse.Parameter,
+            isRequired = true,
+        ),
+        Field(
+            name = "pressed",
+            type = TypeUse.Parameter,
+            isRequired = true,
+            defaultsTo = "default",
+        ),
+    )
+}
+
+internal fun makeOptionalItemsFields(): List<Field> {
+    return listOf(
+        Field(
+            name = "items",
+            type = TypeUse.Items(item = TypeUse.Primitive(kind = Constructs.STRING), isUnique = false),
+            isRequired = false,
+        ),
+    )
+}
+
+internal fun makeRequiredItemsFields(): List<Field> {
+    return listOf(
+        Field(
+            name = "items",
+            type = TypeUse.Items(item = TypeUse.Primitive(kind = Constructs.STRING), isUnique = false),
+            isRequired = true,
+        ),
+    )
+}
+
 private fun makeCountName(): Name {
     return Name(entity = "core/text", simple = "Count")
 }

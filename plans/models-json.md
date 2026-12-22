@@ -274,7 +274,7 @@
   - [x] Задача 10: свои сериализаторы `oneOf`, `base`, ролей и суженных полей
   - [x] Приёмка
 - PR 4: нарушения формата — ошибки, продукт регистрирует свои модели
-  - [ ] Задача 11: смешение реализаций и пустой массив — ошибки
+  - [x] Задача 11: смешение реализаций и пустой массив — ошибки
   - [ ] Задача 12: функции регистрации и точка входа `UiDesignJson`
   - [ ] Задача 13: правила формата описывают регистрацию
   - [ ] Приёмка
@@ -2962,7 +2962,7 @@
 - Изменить: `kotlin/generator/src/test/.../emitting/RequireCodeSpec.kt`, `RequireCodeSpecData.kt` — случаи.
 - Изменить: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/components/pressable/PressableSpec.kt`, `PressableSpecData.kt` — смешение в модели.
 
-- [ ] 1. Падающий тест. `RequireCodeSpecData.kt` — добавить:
+- [x] 1. Падающий тест. `RequireCodeSpecData.kt` — добавить:
   ```kotlin
   const val SAME_IMPLEMENTATION_CODE =
       "require(pressed::class == default::class) { \"pressed: другая реализация, чем default\" }\n"
@@ -3047,14 +3047,18 @@
           PressableStates(default = leaf, pressed = makeOtherLeaf())
       }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*'` — падает: `expected:<require(pressed::class == default::class) {…}> but was:<>`
-- [ ] 3. Минимальный код — `RequireCode.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*'` — падает: `expected:<require(pressed::class == default::class) {…}> but was:<>`
+- [x] 3. Минимальный код — `RequireCode.kt`:
   - константы после `REQUIRE_FORMAT`:
     ```kotlin
     private const val SAME_CLASS_FORMAT = "%N::class·==·%N::class"
     private const val NOT_EMPTY_FORMAT = "%N·==·null·||·%N.isNotEmpty()"
     ```
-  - комментарий класса дополнить строкой: `// \`defaultsTo\` у параметра — та же реализация, что у поля по умолчанию (format.md:457); необязательный массив — не пустой (правило 5 «Записи значений»).`
+  - комментарий класса дополнить строками:
+    ```kotlin
+    // `defaultsTo` у параметра — та же реализация, что у поля по умолчанию (format.md:457); необязательный массив —
+    // не пустой (правило 5 «Записи значений»).
+    ```
   - `getChecks` целиком:
     ```kotlin
         private fun getChecks(field: Field, fields: List<Field>): List<Pair<CodeBlock, String>> {
@@ -3075,9 +3079,9 @@
             return getBoundChecks(field) + listOfNotNull(order, sameImplementation, notEmpty)
         }
     ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*'` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :models:desktopTest --tests '*PressableSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Смешение реализаций и пустой массив — ошибки разбора» — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*'` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :models:desktopTest --tests '*PressableSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Смешение реализаций и пустой массив — ошибки разбора» — тест и код вместе
 
 ### Задача 12: функции регистрации и точка входа `UiDesignJson`
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/KotlinNames.kt` — `toCamel`, корневой пакет, функции регистрации, `ENTRY`, `JSON`.

@@ -29,6 +29,19 @@ fun makeLeaf(): Component {
     }
 }
 
+const val MIXED_MESSAGE = "pressed: другая реализация, чем default"
+
+fun makeOtherLeaf(): Component {
+    return object : Component {
+        override val id: ComponentId? = null
+        override val layout: Layout = makeHugLayout()
+        override val padding: Padding = Padding.All(value = Spacing.Zero)
+        override val appearance: Appearance = Appearance.Plain()
+        override val indicators: List<ComponentIndicator>? = null
+        override val events: Set<Event>? = null
+    }
+}
+
 fun makeControl(): Appearance.Control {
     return Appearance.Control(
         default = Appearance.Plain(),
