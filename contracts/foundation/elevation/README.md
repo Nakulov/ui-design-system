@@ -13,12 +13,13 @@
 
 ## Состав
 
-| Файл                              | Роль                                                      |
-|-----------------------------------|-----------------------------------------------------------|
-| `Elevation.json`                  | Публичный контракт: уровни и произвольная тень.           |
-| `definitions/ElevationScale.json` | Вспомогательное перечисление: именованные уровни.         |
-| `definitions/ElevationStyle.json` | Вспомогательный объект: параметры тени уровня и `custom`. |
-| `preview.json`                    | Превью величины на странице документации Figma.           |
+| Файл                               | Роль                                                      |
+|------------------------------------|-----------------------------------------------------------|
+| `Elevation.json`                   | Публичный контракт: уровни и произвольная тень.           |
+| `definitions/ElevationScale.json`  | Вспомогательное перечисление: именованные уровни.         |
+| `definitions/ElevationStyle.json`  | Вспомогательный объект: параметры тени уровня и `custom`. |
+| `definitions/ElevationCustom.json` | Вспомогательный объект: вариант `custom` с полем `value`. |
+| `preview.json`                     | Превью величины на странице документации Figma.           |
 
 Параметры уровней записаны в контракте: поле `value` значений `definitions/ElevationScale.json`. Тема их не меняет.
 Геометрия одна на оба режима, цвет — пара `light` и `dark` (`ColorRole.custom`).
@@ -36,31 +37,37 @@
 | `l`     | 4         | 16     | `#00000029` (16 %)  | `#00000066` (40 %)  |
 | `xl`    | 8         | 24     | `#0000002E` (18 %)  | `#00000070` (44 %)  |
 
-`custom` — произвольная тень с собственными параметрами `ElevationStyle`; цвет — роль `ColorRole` или пара
-`custom { light, dark }`.
+`custom` — произвольная тень: параметры `ElevationStyle` в поле `value`, `{ "custom": { "value": { … } } }`;
+цвет — роль `ColorRole` или пара `custom { light, dark }`.
 
 Ожидаемая модель на Kotlin:
 
 ```kotlin
 sealed interface Elevation {
-    data object Zero : Elevation
-    data object S : Elevation
-    data object M : Elevation
-    data object L : Elevation
-    data object Xl : Elevation
-    data class Custom(
-        val offsetX: Float,
-        val offsetY: Float,
-        val blur: Float,
-        val spread: Float = 0f,
-        val color: ColorRole,
-    ) : Elevation
+    val value: ElevationStyle
+
+    data object Zero : Elevation {
+        override val value = ElevationStyle(
+            offsetX = 0f,
+            offsetY = 0f,
+            blur = 0f,
+            color = …,
+        )
+    }
+
+    data object S : Elevation { … }
+    data object M : Elevation { … }
+    data object L : Elevation { … }
+    data object Xl : Elevation { … }
+
+    data class Custom(override val value: ElevationStyle) : Elevation
 }
 ```
 
-Параметры уровней записаны в контракте и генерируются в код; цвет пары выбирается по режиму темы. `Custom` несёт
-собственные параметры. На Android тень рисуется через `Modifier.dropShadow` (Compose 1.9+), на
-iOS — через `.shadow(color:radius:x:y:)`; генераторы пересчитывают размытие в единицы платформы.
+Параметры уровней записаны в контракте и генерируются в код; цвет пары выбирается по режиму темы. Величина `value` —
+у каждого уровня и у `Custom`: код рисует тень по `elevation.value`, не разбирая варианты. На Android тень рисуется
+через `Modifier.dropShadow` (Compose 1.9+), на iOS — через `.shadow(color:radius:x:y:)`; генераторы пересчитывают
+размытие в единицы платформы.
 
 ## Рекомендации по использованию
 

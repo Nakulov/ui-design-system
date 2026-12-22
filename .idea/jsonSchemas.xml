@@ -467,6 +467,10 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
+                    <option name="path" value="contracts/foundation/elevation/definitions/ElevationCustom.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
                     <option name="path" value="contracts/foundation/elevation/definitions/ElevationScale.json" />
                     <option name="mappingKind" value="File" />
                   </Item>

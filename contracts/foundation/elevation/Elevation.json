@@ -14,7 +14,7 @@
       "inline": true
     },
     {
-      "$ref": "ElevationStyle",
+      "$ref": "ElevationCustom",
       "name": "custom"
     }
   ]

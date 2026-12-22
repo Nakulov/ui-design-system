@@ -545,6 +545,10 @@
    `{ "name": "plain", "type": "string" }` в Kotlin становится `data class Plain(val value: String)`, а запись
    значения — `{ "plain": "Привет" }`.
 6. Имена вариантов после разворачивания уникальны.
+7. Если `inline` разворачивает закрытую шкалу с `valueType` ([Перечисления](#перечисления)), величина — общее поле
+   сущности: генераторы выпускают его полем `value` родителя, и `notLessThan` читает его без разбора вариантов.
+   Тогда остальные элементы ссылаются на объекты с одним свойством `value` типа `valueType` (как `SpacingCustom`),
+   а другие перечисления с `inline` — с тем же `valueType`. Элемент с `type` в такой сущности не используется.
 
 **Пример:**
 
@@ -563,9 +567,17 @@
 
 ```kotlin
 sealed interface Spacing {
-    data object Zero : Spacing
-    data object Xs2 : Spacing
-    data class Custom(val value: Int) : Spacing
+    val value: Int
+
+    data object Zero : Spacing {
+        override val value = 0
+    }
+
+    data object Xs2 : Spacing {
+        override val value = 2
+    }
+
+    data class Custom(override val value: Int) : Spacing
 }
 ```
 
@@ -608,7 +620,7 @@ sealed interface Spacing {
 
 Роли продукт реализует как удобно — `enum`, `object`, класс: интерфейс вид реализации не задаёт. В JSON роль
 записывается своим `name`. Для разбора продукт регистрирует роли списком; незнакомое имя, повтор имени и роль с именем
-`custom` при регистрации — ошибки разбора. Генератор и разбор — #364 и #356.
+`custom` при регистрации — ошибки разбора. Генератор — #364, разбор — #365.
 
 ## Именование
 
