@@ -1,9 +1,10 @@
 import json
 from collections.abc import Callable
+from pathlib import Path
 
 import pytest
 
-from registry.contracts import COMPONENT, CONTRACTS, ROOT, Contract, Registry, expand, load_registry
+from registry.contracts import COMPONENT, CONTRACTS, ROOT, Contract, Registry, expand, load_registry, theme_roles
 
 SIZE = "foundation/size/Size"
 AUTO = {"$ref": "Mode", "inline": True}
@@ -290,3 +291,84 @@ def test_value_type() -> None:
     assert primitive.value_type(primitive.by_id["foundation/size/SizeScale"]) == "integer"
     assert registry.value_type(scale) is registry.by_id["foundation/size/SizeStyle"]
     assert broken.value_type(broken.by_id["foundation/size/SizeScale"]) is None
+
+
+COLOR_FOLDER = ROOT / "contracts/foundation/colorRole"
+THEMED = {
+    "name": "ThemedColor",
+    "type": "object",
+    "properties": [
+        {"name": "light", "type": "color", "required": True},
+        {"name": "dark", "type": "color", "required": True},
+    ],
+}
+
+
+def color_roles(*, custom: bool = True) -> Registry:
+    role = {"name": "ColorRole", "type": "role", "valueType": {"$ref": "ThemedColor"}}
+    return Registry(
+        [
+            Contract(COLOR_FOLDER / "ColorRole.json", role | ({"custom": True} if custom else {})),
+            Contract(COLOR_FOLDER / "definitions/ThemedColor.json", THEMED),
+        ],
+        {"foundation/colorRole/ColorRole": ["primary", "outline"]},
+    )
+
+
+def role_errors(value: object, *, custom: bool = True) -> list[str]:
+    registry = color_roles(custom=custom)
+    return list(registry.value_errors(value, registry.by_id["foundation/colorRole/ColorRole"], "color"))
+
+
+def test_role_value() -> None:
+    assert role_errors("outline") == []
+    assert role_errors({"custom": {"light": "#000000", "dark": "#FFFFFF"}}) == []
+
+
+@pytest.mark.parametrize(
+    ("value", "custom", "message"),
+    [
+        ("outlne", True, "color: роли «outlne» нет в themes/default/ColorRole.values.json"),
+        ({"custom": {"light": "#000000", "dark": "#FFFFFF"}}, False, "color: у ColorRole нет custom"),
+        ({"custom": {"light": "#000000"}}, True, "color.custom: нет обязательного поля «dark»"),
+        (1, True, "color: ожидается имя роли ColorRole или объект с одним ключом custom"),
+        ({"primary": {}}, True, "color: ожидается имя роли ColorRole или объект с одним ключом custom"),
+    ],
+)
+def test_role_value_errors(value: object, custom: bool, message: str) -> None:  # noqa: FBT001 параметр parametrize
+    assert role_errors(value, custom=custom) == [message]
+
+
+def test_role_variants() -> None:
+    registry = color_roles()
+    variants = registry.variants(registry.by_id["foundation/colorRole/ColorRole"])
+
+    assert [(variant.name, variant.has_data) for variant in variants] == [
+        ("primary", False),
+        ("outline", False),
+        ("custom", True),
+    ]
+    assert variants[-1].target is registry.by_id["foundation/colorRole/ThemedColor"]
+
+
+def test_theme_roles_from_default_theme() -> None:
+    def colors(*names: str) -> dict:
+        light = {"name": "light", "values": dict.fromkeys(names, "#000000")}
+        return {"$ref": "foundation/colorRole/ColorRole", "valueType": "color", "modes": [light]}
+
+    files = {
+        Path("themes/default/ColorRole.values.json"): colors("primary", "outline"),
+        Path("themes/dark/ColorRole.values.json"): colors("other"),
+    }
+
+    assert theme_roles(files) == {"foundation/colorRole/ColorRole": ["primary", "outline"]}
+
+
+def test_role_typo_in_real_contracts() -> None:
+    registry = load_registry()
+    colors = registry.by_id["foundation/colorRole/ColorRole"]
+
+    assert list(registry.value_errors("primary", colors, "sample")) == []
+    assert list(registry.value_errors("outlne", colors, "sample")) == [
+        "sample: роли «outlne» нет в themes/default/ColorRole.values.json"
+    ]

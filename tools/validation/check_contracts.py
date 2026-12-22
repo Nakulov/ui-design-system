@@ -27,6 +27,7 @@ from validation.repo import Json, Repo, contract_path
 REF = re.compile(r"([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*")
 BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
+ROLES = "(docs/project/contracts/format.md, «Открытые шкалы»)"
 
 
 def check_refs(repo: Repo) -> Iterator[Problem]:
@@ -192,6 +193,8 @@ def _default_messages(registry: Registry, contract: Contract, prop: dict[str, Js
             f"«{prop['name']}»: default не указывается у array, ссылки на base и payload "
             "(docs/project/contracts/format.md, «Свойства»)"
         )
+    elif target is not None and target.type == "role":
+        yield f"«{prop['name']}»: default не указывается у ссылки на открытую шкалу: имена ролей задаёт продукт {ROLES}"
     else:
         yield from registry.property_value_errors(contract, prop, prop["default"], f"«{prop['name']}».default")
 
@@ -212,7 +215,7 @@ def _bound_messages(item: dict[str, Json]) -> Iterator[str]:
 
 
 def _scale_messages(registry: Registry, contract: Contract) -> Iterator[str]:
-    """Величины значений закрытой шкалы записаны по её `valueType`."""
+    """`valueType` шкалы — примитив или object; величины значений закрытой шкалы записаны по нему."""
     if "valueType" not in contract.data:
         return
     kind = registry.value_type(contract)
@@ -221,7 +224,7 @@ def _scale_messages(registry: Registry, contract: Contract) -> Iterator[str]:
     if isinstance(kind, Contract) and kind.type != "object":
         yield f"valueType ссылается на {kind.name} типа {kind.type}, а не object {SCALES}"
         return
-    for item in contract.data["values"]:
+    for item in contract.data.get("values", []):
         errors = list(registry.checked_errors(item["value"], kind, {}, f"«{item['name']}».value"))
         yield from errors or _role_messages(registry, kind, item)
 

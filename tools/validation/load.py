@@ -9,7 +9,17 @@ from jsonschema.exceptions import ValidationError, best_match
 
 from generation import idea
 from generation.samples import dumps
-from registry.contracts import CHECKLIST_FILE, ROOT, Contract, Registry, is_contract, is_element, is_preset, is_skipped
+from registry.contracts import (
+    CHECKLIST_FILE,
+    ROOT,
+    Contract,
+    Registry,
+    is_contract,
+    is_element,
+    is_preset,
+    is_skipped,
+    theme_roles,
+)
 from validation.problem import Problem
 from validation.repo import Json, Repo
 
@@ -54,13 +64,17 @@ def load(root: Path) -> tuple[Repo, list[Problem]]:
     manifests = {
         path: value for path, value in data.items() if path.name == "docs.json" and path.parts[0] == "contracts"
     }
+    valid_checklist = _valid(checklist, CHECKLIST_SCHEMA, data, problems).get(CHECKLIST_FILE)
+    valid_presets = _valid(presets, PRESET_SCHEMA, data, problems)
+    valid_values = _valid(values, VALUES_SCHEMA, data, problems)
+    contracts_found = [Contract(ROOT / path, value) for path, value in valid_contracts.items()]
     repo = Repo(
         files=files,
         json=data,
-        registry=Registry([Contract(ROOT / path, value) for path, value in valid_contracts.items()]),
-        checklist=_valid(checklist, CHECKLIST_SCHEMA, data, problems).get(CHECKLIST_FILE),
-        presets=_valid(presets, PRESET_SCHEMA, data, problems),
-        values=_valid(values, VALUES_SCHEMA, data, problems),
+        registry=Registry(contracts_found, theme_roles(valid_values)),
+        checklist=valid_checklist,
+        presets=valid_presets,
+        values=valid_values,
         figma=_valid(figma, FIGMA_SCHEMA, data, problems),
         elements=_valid(elements, ELEMENT_SCHEMA, data, problems),
         manifests=_valid(manifests, DOCS_SCHEMA, data, problems),

@@ -53,3 +53,23 @@ def test_overrides_in_component_sample(component_registry: Callable[[dict], Regi
 
     assert generate(registry, badge, "min") == {"Badge": {"appearance": "control"}}
     assert generate(registry, badge, "max") == {"Badge": {"appearance": "control", "gap": 1, "shape": {"square": 1}}}
+
+
+CARD = {
+    "name": "Size",
+    "type": "object",
+    "properties": [{"name": "color", "$ref": "foundation/colorRole/ColorRole", "required": True}],
+}
+COLOR_ROLE = {"name": "ColorRole", "type": "role", "valueType": "color"}
+
+
+@pytest.mark.parametrize(
+    ("role", "expected"), [(COLOR_ROLE, "primary"), (COLOR_ROLE | {"sample": "outline"}, "outline")]
+)
+def test_role_sample(role: dict, expected: str) -> None:
+    card = Contract(FOLDER / "Size.json", CARD)
+    colors = Contract(ROOT / "contracts/foundation/colorRole/ColorRole.json", role)
+    registry = Registry([card, colors], {"foundation/colorRole/ColorRole": ["primary", "outline"]})
+
+    assert generate(registry, card, "min") == {"color": expected}
+    assert generate(registry, card, "max") == {"color": expected}

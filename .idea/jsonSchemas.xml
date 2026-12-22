@@ -447,11 +447,7 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/foundation/colorRole/definitions/ColorRoleCustom.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/foundation/colorRole/definitions/ColorRoleScale.json" />
+                    <option name="path" value="contracts/foundation/colorRole/definitions/ThemedColor.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
@@ -480,10 +476,6 @@
                   </Item>
                   <Item>
                     <option name="path" value="contracts/foundation/icon/Icon.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/foundation/icon/definitions/IconScale.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
@@ -516,10 +508,6 @@
                   </Item>
                   <Item>
                     <option name="path" value="contracts/foundation/typographyRole/TypographyRole.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/foundation/typographyRole/definitions/TypographyRoleScale.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
