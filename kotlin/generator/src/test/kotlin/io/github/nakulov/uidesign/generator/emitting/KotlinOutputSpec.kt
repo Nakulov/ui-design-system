@@ -21,12 +21,12 @@ class KotlinOutputSpec : BehaviorSpec({
         case(
             arg1 = "шкала с общей величиной",
             arg2 = listOf(makeSpacingDeclaration()),
-            arg3 = listOf(makeSpacingFile()),
+            arg3 = listOf(makeSpacingFile(), makeSpacingSerializerFile()),
         ),
         case(
             arg1 = "роль с custom",
             arg2 = listOf(makeTintDeclaration()),
-            arg3 = listOf(makeTintFile()),
+            arg3 = listOf(makeTintFile(), makeTintSerializerFile()),
         ),
         case(
             arg1 = "реализация базовой модели",
@@ -36,7 +36,7 @@ class KotlinOutputSpec : BehaviorSpec({
         case(
             arg1 = "базовая модель",
             arg2 = listOf(makeComponentDeclaration()),
-            arg3 = listOf(makeComponentFile()),
+            arg3 = listOf(makeComponentFile(), makeComponentSerializerFile()),
         ),
         case(
             arg1 = "перечисление с величиной",
@@ -54,9 +54,18 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeFeedFile()),
         ),
         case(
+            arg1 = "вариант-значение и поле, суженное до него",
+            arg2 = listOf(makeSizeDeclaration(), makeFrameDeclaration()),
+            arg3 = makeFrameFiles(),
+        ),
+        case(
             arg1 = "файлы — по пути, не по порядку описаний",
             arg2 = listOf(makeSpacingDeclaration(), makeCountDeclaration()),
-            arg3 = listOf(makeCountFile(), makeSpacingFile()),
+            arg3 = listOf(
+                makeCountFile(),
+                makeSpacingFile(),
+                makeSpacingSerializerFile(),
+            ),
         ),
     ) { _, declarations, expected ->
         shouldReturnTest(expected) {

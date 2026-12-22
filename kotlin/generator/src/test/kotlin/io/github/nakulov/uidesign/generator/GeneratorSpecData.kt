@@ -15,9 +15,13 @@ const val SAMPLE_KOTLIN = """// Сгенерировано из contracts/: не
 package io.github.nakulov.uidesign.core.sample
 
 import kotlin.jvm.JvmInline
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
 @JvmInline
+@Serializable
 public value class Sample(
+    @SerialName("value")
     public val `value`: Int,
 ) {
     init {

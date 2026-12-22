@@ -7,13 +7,16 @@ import com.squareup.kotlinpoet.ParameterSpec
 import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeSpec
 import io.github.nakulov.uidesign.generator.linking.Field
+import io.github.nakulov.uidesign.generator.linking.TypeUse
 
 private const val NULL_FORMAT = "null"
 
-// Поле в коде (format.md, «Свойства»): необязательное — `T? = null`, `default` и `defaultsTo` — значение.
+// Поле в коде (format.md, «Свойства»): необязательное — `T? = null`, `default` и `defaultsTo` — значение; ключ JSON —
+// `@SerialName`, поле, суженное до варианта, — сериализатор варианта.
 internal class FieldCode(
     private val types: TypeNames,
     private val values: ValueCode,
+    private val annotations: SerialAnnotations,
 ) {
 
     fun getParameter(field: Field): ParameterSpec {
@@ -29,6 +32,11 @@ internal class FieldCode(
         }
         if (!isAbstract) {
             builder.initializer(KotlinNames.NAME_FORMAT, field.name)
+                .addAnnotation(annotations.getSerialName(field.name))
+        }
+        val type = field.type
+        if (field.isNarrowed && type is TypeUse.Declared) {
+            builder.addAnnotation(annotations.getSerializableWith(type.name, type.variant))
         }
         return builder.build()
     }

@@ -269,10 +269,10 @@
   - [x] Задача 7: регистрация продукта — реализации `base`, роли, `payload`
   - [x] Приёмка
 - PR 3: генератор выпускает модели, готовые к записи в JSON
-  - [ ] Задача 8: связывание отмечает вариант-значение и суженное поле
-  - [ ] Задача 9: модели помечены для kotlinx.serialization
-  - [ ] Задача 10: свои сериализаторы `oneOf`, `base`, ролей и суженных полей
-  - [ ] Приёмка
+  - [x] Задача 8: связывание отмечает вариант-значение и суженное поле
+  - [x] Задача 9: модели помечены для kotlinx.serialization
+  - [x] Задача 10: свои сериализаторы `oneOf`, `base`, ролей и суженных полей
+  - [x] Приёмка
 - PR 4: нарушения формата — ошибки, продукт регистрирует свои модели
   - [ ] Задача 11: смешение реализаций и пустой массив — ошибки
   - [ ] Задача 12: функции регистрации и точка входа `UiDesignJson`
@@ -1890,14 +1890,14 @@
 - Изменить: `.../linking/FieldLinker.kt:56-73` — `makeNarrowed`.
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/linking/LinkerSpecData.kt:236,290,405,600` — ожидаемые флаги.
 
-- [ ] 1. Тест — правки `LinkerSpecData.kt`:
+- [x] 1. Тест — правки `LinkerSpecData.kt`:
   - `makePressableDeclaration`, поле `APPEARANCE_PROP` с `type = plain`: после `isOverride = true,` добавить `isNarrowed = true,`;
   - `Variant.Data(name = FILL_VARIANT, fields = listOf(fill))` → `Variant.Data(name = FILL_VARIANT, fields = listOf(fill), isValue = true)`;
   - объявление `core/f/F`: `Variant.Data(name = KEPT, fields = listOf(integer))` → `Variant.Data(name = KEPT, fields = listOf(integer), isValue = true)`;
   - `makeLeftDeclaration`: `Variant.Data(name = "alpha", fields = listOf(alpha))` → `Variant.Data(name = "alpha", fields = listOf(alpha), isValue = true)`.
 
   Варианты-объекты (`PLAIN`, `SIZE`, `BORDER`, `OFFSET`, `custom` у Spacing) остаются без флага. Поле-ссылка на класс варианта `makeBorderField` остаётся без `isNarrowed`.
-- [ ] 2. Минимальный код. `Variant.kt` — `Data`:
+- [x] 2. Минимальный код. `Variant.kt` — `Data`:
   ```kotlin
       // `isValue` — вариант с одним значением без своего объекта (`{ "fixed": "m" }`): в JSON — значение поля `value`.
       data class Data(
@@ -1936,19 +1936,41 @@
               isNarrowed = narrowed != type,
           )
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Связывание отмечает вариант-значение и суженное поле» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Связывание отмечает вариант-значение и суженное поле» — тест и код вместе
 
 ### Задача 9: модели помечены для kotlinx.serialization
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/KotlinNames.kt` — имена kotlinx.serialization и сериализаторов.
 - Создать: `.../emitting/SerialAnnotations.kt`, `.../emitting/KotlinFiles.kt`.
 - Изменить: `.../emitting/FieldCode.kt`, `ObjectEmitter.kt`, `EnumEmitter.kt`, `NamedEmitter.kt`, `KotlinOutput.kt`.
-- Изменить: `kotlin/generator/src/test/.../emitting/KotlinOutputSpecData.kt` — тексты `COUNT_TEXT`, `SIZING_TEXT`, `BOX_TEXT`, `WEIGHT_TEXT`, `DIVIDER_TEXT`, `FEED_TEXT`.
+- Изменить: `kotlin/generator/src/test/.../emitting/KotlinOutputSpecData.kt` — тексты `SPACING_TEXT`, `COUNT_TEXT`, `SIZING_TEXT`, `BOX_TEXT`, `WEIGHT_TEXT`, `DIVIDER_TEXT`, `FEED_TEXT`.
 - Изменить: `kotlin/generator/src/test/.../GeneratorSpecData.kt` — `SAMPLE_KOTLIN`.
 
-- [ ] 1. Падающий тест — в `KotlinOutputSpecData.kt` заменить константы:
+- [x] 1. Падающий тест — в `KotlinOutputSpecData.kt` заменить константы (`SPACING_TEXT` — промежуточный вариант: `FieldCode` уже ставит `@SerialName` свойству варианта `oneOf`, `@Serializable` добавит задача 10):
   ````kotlin
+  const val SPACING_TEXT = """// Сгенерировано из contracts/: не править.
+  package io.github.nakulov.uidesign.foundation.spacing
+
+  import kotlinx.serialization.SerialName
+
+  public sealed interface Spacing {
+      public val `value`: Int
+
+      public data object Zero : Spacing {
+          override val `value`: Int = 0
+      }
+
+      public data class Custom(
+          @SerialName("value")
+          override val `value`: Int,
+      ) : Spacing {
+          init {
+              require(`value` >= 0) { "value: меньше 0" }
+          }
+      }
+  }
+  """
   const val COUNT_TEXT = """// Сгенерировано из contracts/: не править.
   package io.github.nakulov.uidesign.core.text
 
@@ -2072,8 +2094,8 @@
   }
   """
   ````
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — падает: `expected:<[TextFile(path=io/github/nakulov/uidesign/core/text/Count.kt, text=// Сгенерировано… import kotlin.jvm.JvmInline\nimport kotlinx.serialization.SerialName…` but was без `kotlinx.serialization`.
-- [ ] 3. Минимальный код. `KotlinNames.kt` целиком:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — падает: `expected:<[TextFile(path=io/github/nakulov/uidesign/core/text/Count.kt, text=// Сгенерировано… import kotlin.jvm.JvmInline\nimport kotlinx.serialization.SerialName…` but was без `kotlinx.serialization`.
+- [x] 3. Минимальный код. `KotlinNames.kt` целиком:
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -2360,9 +2382,9 @@
   }
   ```
   `UnionEmitter`, `BaseEmitter` и `RoleEmitter` получают аннотации в задаче 10.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Модели помечены @Serializable и @SerialName» — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Модели помечены @Serializable и @SerialName» — тест и код вместе
 
 ### Задача 10: свои сериализаторы `oneOf`, `base`, ролей и суженных полей
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/UnionEmitter.kt`, `BaseEmitter.kt`, `RoleEmitter.kt` — `@Serializable(with = …)`, `Role`.
@@ -2373,7 +2395,7 @@
   - файлы сериализаторов;
   - случай «шкала с вариантом-значением и суженное поле».
 
-- [ ] 1. Падающий тест. `KotlinOutputSpecData.kt`:
+- [x] 1. Падающий тест. `KotlinOutputSpecData.kt`:
   - заменить `SPACING_TEXT`, `TINT_TEXT`, `COMPONENT_TEXT`;
   - добавить константы и функции ниже;
   - добавить импорт `io.github.nakulov.uidesign.generator.linking.Field`, если его нет.
@@ -2651,8 +2673,8 @@
           ),
   ```
   Случай «вариант-значение…» ставится перед последним. Список из трёх и больше файлов — каждый файл на своей строке (KT-FMT-11).
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает: `expected:<[TextFile(path=…/Spacing.kt, text=…@Serializable(with = SpacingSerializer::class)…), TextFile(path=…/SpacingSerializer.kt…` but was один файл без `with`.
-- [ ] 3. Минимальный код. `SerializerEmitter.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает: `expected:<[TextFile(path=…/Spacing.kt, text=…@Serializable(with = SpacingSerializer::class)…), TextFile(path=…/SpacingSerializer.kt…` but was один файл без `with`.
+- [x] 3. Минимальный код. `SerializerEmitter.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -2907,17 +2929,17 @@
         }
     ```
   - добавить импорт `io.github.nakulov.uidesign.generator.linking.TypeUse`.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Генератор выпускает сериализаторы oneOf, base, ролей и суженных полей» — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Генератор выпускает сериализаторы oneOf, base, ролей и суженных полей» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
-- [ ] Что даёт этот PR — проверено:
+- [x] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
+- [x] Что даёт этот PR — проверено:
   - сгенерированные модели `kotlin/models/build/generated/contracts/commonMain` компилируются с плагином сериализации;
   - есть `AppearancePlainSerializer.kt` и `AppearanceControlSerializer.kt`;
   - у `Text.appearance` стоит `@Serializable(with = AppearancePlainSerializer::class)`.
-- [ ] Крайние случаи обработаны:
+- [x] Крайние случаи обработаны:
   - вариант-объект без полей (`data object` с `@Serializable`);
   - вариант-значение без `@Serializable`;
   - одно сужение на несколько полей — один сериализатор;
