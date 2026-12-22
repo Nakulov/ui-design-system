@@ -102,7 +102,7 @@ PR 2 — шкалы стали открытыми:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат знает открытую шкалу
   - [x] Задача 1: мета-схема принимает `role`
-  - [ ] Задача 2: реестр знает роли темы
+  - [x] Задача 2: реестр знает роли темы
   - [ ] Задача 3: валидатор читает роли из темы
   - [ ] Задача 4: проверки контракта со ссылкой на `role`
   - [ ] Задача 5: проверки файла значений `role`
@@ -282,7 +282,7 @@ def test_custom_only_for_role(root: Path) -> None:
 
 Новый код: `Registry(..., roles)` и `theme_roles` без кода не существуют.
 
-- [ ] 1. Тесты:
+- [x] 1. Тесты:
   - `tests/test_contracts.py`: импорт — `from pathlib import Path` и `theme_roles` в строку `from registry.contracts import …`; в конец файла:
 ```python
 ROLES = ROOT / "contracts/foundation/colorRole"
@@ -365,7 +365,9 @@ CARD = {
 COLOR_ROLE = {"name": "ColorRole", "type": "role", "valueType": "color"}
 
 
-@pytest.mark.parametrize(("role", "expected"), [(COLOR_ROLE, "primary"), (COLOR_ROLE | {"sample": "outline"}, "outline")])
+@pytest.mark.parametrize(
+    ("role", "expected"), [(COLOR_ROLE, "primary"), (COLOR_ROLE | {"sample": "outline"}, "outline")]
+)
 def test_role_sample(role: dict, expected: str) -> None:
     card = Contract(FOLDER / "Size.json", CARD)
     colors = Contract(ROOT / "contracts/foundation/colorRole/ColorRole.json", role)
@@ -400,7 +402,7 @@ SHADOWS = Registry(
     {"foundation/colorRole/ColorRole": ["shadow"]},
 )
 ```
-- [ ] 2. Минимальный код: `tools/registry/contracts.py`
+- [x] 2. Минимальный код: `tools/registry/contracts.py`
   - импорт: `from collections.abc import Collection, Iterator, Mapping`
   - после `COLOR_ROLE = …` (строка 38):
 ```python
@@ -502,9 +504,9 @@ class Registry:  # noqa: D101
         else:
             yield f"{at}: ожидается имя роли {kind.name} или объект с одним ключом {ROLE_CUSTOM}"
 ```
-- [ ] 3. Запустить `pytest tests/test_contracts.py tests/test_samples.py tests/test_collect.py --no-cov` — `N passed`.
-- [ ] 4. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
-- [ ] 5. Коммит — тесты и реестр вместе: «Реестр знает роли открытой шкалы из темы default».
+- [x] 3. Запустить `pytest tests/test_contracts.py tests/test_samples.py tests/test_collect.py --no-cov` — `N passed`.
+- [x] 4. Запустить `ruff format`, затем `ruff format --check`, `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
+- [x] 5. Коммит — тесты и реестр вместе: «Реестр знает роли открытой шкалы из темы default».
 
 ### Задача 3: валидатор читает роли из темы
 - Изменить: `tools/validation/load.py:43-70` — реестр с `theme_roles(values)`
