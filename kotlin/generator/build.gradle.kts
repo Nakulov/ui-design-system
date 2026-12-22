@@ -16,5 +16,5 @@ tasks.test {
 
 // Порог — замер после чтения контрактов с округлением вниз (KT-TEST-7). Поднимается, не снижается.
 standards {
-    coverageMinBound = 0
+    coverageMinBound = 93
 }
