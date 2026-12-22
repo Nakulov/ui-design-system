@@ -1,0 +1,46 @@
+package io.github.nakulov.uidesign.generator.emitting
+
+import com.squareup.kotlinpoet.FunSpec
+import com.squareup.kotlinpoet.PropertySpec
+import com.squareup.kotlinpoet.TypeSpec
+import io.github.nakulov.uidesign.generator.linking.Declaration
+import io.github.nakulov.uidesign.generator.linking.Variant
+import io.github.nakulov.uidesign.generator.reading.Constructs
+
+// `enum` → `enum class`; с `valueType` — величина в поле `value` каждого значения.
+internal class EnumEmitter(
+    private val types: TypeNames,
+    private val values: ValueCode,
+) {
+
+    fun getType(declaration: Declaration.EnumType): TypeSpec {
+        val builder = TypeSpec.enumBuilder(declaration.name.simple)
+        declaration.valueType?.let { valueType ->
+            val type = types.getTypeName(valueType)
+            val constructor = FunSpec.constructorBuilder()
+                .addParameter(Constructs.VALUE, type)
+                .build()
+            val property = PropertySpec.builder(Constructs.VALUE, type)
+                .initializer(KotlinNames.NAME_FORMAT, Constructs.VALUE)
+                .build()
+            builder.primaryConstructor(constructor)
+                .addProperty(property)
+        }
+        declaration.entries.forEach { entry ->
+            builder.addEnumConstant(KotlinNames.toPascal(entry.name), makeConstant(entry))
+        }
+        return builder.build()
+    }
+
+    private fun makeConstant(entry: Variant.Empty): TypeSpec {
+        val constant = TypeSpec.anonymousClassBuilder()
+        entry.value?.let { value ->
+            constant.addSuperclassConstructorParameter(
+                KotlinNames.ARGUMENT_FORMAT,
+                Constructs.VALUE,
+                values.getCode(value),
+            )
+        }
+        return constant.build()
+    }
+}

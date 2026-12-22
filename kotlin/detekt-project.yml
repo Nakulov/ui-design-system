@@ -1,0 +1,12 @@
+ktlint:
+  ClassSignature: # KT-FMT-1; спеки — `class … : BehaviorSpec({` одной строкой, в том числе в тестовых source set'ах KMP
+    forceMultilineWhenParameterCountGreaterOrEqualThan: '1'
+    excludes: ['**/test/**', '**/*Test/**']
+
+standards:
+  BehaviorSpecOnly: # KT-KIT-1; тесты KMP лежат в commonTest, desktopTest
+    includes: ['**/test/**', '**/*Test/**']
+  SpecDataContent: # KT-TEST-2, KT-TEST-3, KT-TEST-5; тесты KMP лежат в commonTest, desktopTest
+    includes: ['**/test/**', '**/*Test/**']
+  StubsInMockBlock: # KT-KIT-13; тесты KMP лежат в commonTest, desktopTest
+    includes: ['**/test/**', '**/*Test/**']

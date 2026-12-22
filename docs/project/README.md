@@ -13,6 +13,7 @@
 | меняешь пресет в `figma/presets/` | [figma/presets.md](figma/presets.md) | `presets.py`, `validate.py` |
 | меняешь плагин в `figma-plugin/` | [architecture/figma-plugin.md](architecture/figma-plugin.md), [figma/mapping.md](figma/mapping.md), [figma/update.md](figma/update.md), [figma/render.md](figma/render.md) | `typecheck`, `build` |
 | меняешь код в `tools/` | [architecture/README.md](architecture/README.md) | `ruff format`, `ruff check`, `pytest`, `validate.py` |
+| меняешь генератор или модели в `kotlin/` | [architecture/README.md](architecture/README.md), [contracts/format.md](contracts/format.md) | `kotlin build` |
 | меняешь то, что рисует плагин | [figma/check.md](figma/check.md), [figma/plugin.md](figma/plugin.md) | `bundle.py`, `build`, затем проверка в Figma |
 | заводишь задачу или новую сущность в `contracts/` | [board.md](board.md) | — |
 | ищешь, где что лежит | [architecture/README.md](architecture/README.md) | — |
@@ -35,9 +36,10 @@ ruff check
 pytest
 npm --prefix figma-plugin run typecheck
 npm --prefix figma-plugin run build
+kotlin/gradlew -p kotlin build                     # генератор и модели Kotlin
 ```
 
-CI запускает то же в задании `check`, кроме `sync.py`, `presets.py` и `validate_model.py`. Забытый запуск первых двух ловит `validate.py`.
+CI запускает то же в задании `check`, кроме `sync.py`, `presets.py` и `validate_model.py`; `kotlin build` — в PR, который меняет `contracts/`, `schemas/`, `kotlin/` или `check.yml`, и на каждом слиянии в `dev`. Забытый запуск первых двух ловит `validate.py`.
 
 ## Тесты Python
 

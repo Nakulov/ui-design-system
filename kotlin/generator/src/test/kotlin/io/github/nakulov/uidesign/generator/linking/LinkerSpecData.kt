@@ -1,0 +1,644 @@
+package io.github.nakulov.uidesign.generator.linking
+
+import io.github.nakulov.uidesign.generator.reading.Constructs
+import io.github.nakulov.uidesign.generator.reading.ContractSource
+import io.github.nakulov.uidesign.generator.reading.Problem
+import kotlinx.serialization.json.JsonArrayBuilder
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
+import kotlinx.serialization.json.putJsonObject
+
+const val SPACING_ENTITY = "foundation/spacing"
+const val SPACING_TYPE = "Spacing"
+const val SPACING_SCALE_TYPE = "SpacingScale"
+const val SPACING_CUSTOM_TYPE = "SpacingCustom"
+const val ZERO_ENTRY = "zero"
+const val XS2_ENTRY = "xs2"
+const val COMPONENT_ENTITY = "core/component"
+const val COMPONENT_TYPE = "Component"
+const val COMPONENT_REF = "$COMPONENT_ENTITY/$COMPONENT_TYPE"
+const val APPEARANCE_ENTITY = "core/appearance"
+const val APPEARANCE_TYPE = "Appearance"
+const val APPEARANCE_REF = "$APPEARANCE_ENTITY/$APPEARANCE_TYPE"
+const val APPEARANCE_PLAIN_TYPE = "AppearancePlain"
+const val APPEARANCE_PROP = "appearance"
+const val PLAIN = "plain"
+const val FILL_VARIANT = "fill"
+const val CLIP_PROP = "clip"
+const val PRESSABLE_ENTITY = "components/pressable"
+const val PRESSABLE_TYPE = "Pressable"
+const val PRESSABLE_STATES_TYPE = "PressableStates"
+const val STATES_PROP = "states"
+const val PRESSED_PROP = "pressed"
+const val BROKEN_FILE = "contracts/core/a/A.json"
+const val UNRELEASED_REF = "core/b/B"
+const val FIRST_PROP = "x"
+const val SECOND_PROP = "y"
+const val THIRD_PROP = "z"
+const val SKIPPED_REF = "core/d/D"
+const val RELEASED = "released"
+const val NOT_RELEASED = "notReleased"
+const val OFFSET_TYPE = "Offset"
+const val OFFSET = "offset"
+const val NO_VALUE_MESSAGE = "contracts/core/g/G.json, values[0]: у значения нет value"
+const val KEPT = "kept"
+const val DROPPED = "dropped"
+const val TONE_ENTITY = "core/tone"
+const val TONE_TYPE = "Tone"
+const val TONES_PROP = "tones"
+const val ALPHA_TYPE = "Alpha"
+const val NAMED_TYPE = "Named"
+const val TITLE_PROP = "title"
+const val PALETTE_TYPE = "Palette"
+const val SIZE_TYPE = "Size"
+const val SIZE = "size"
+const val BORDER_TYPE = "Border"
+const val BORDER = "border"
+const val WEIGHT = "weight"
+const val LEFT_TYPE = "Left"
+const val RIGHT_TYPE = "Right"
+
+internal fun makeSpacingSources(): List<ContractSource> {
+    return listOf(
+        makeSource(id = "$SPACING_ENTITY/$SPACING_TYPE", isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.ONE_OF)
+            putJsonArray(key = Constructs.ONE_OF) {
+                add(makeInlineElement(ref = SPACING_SCALE_TYPE))
+                add(makeElement(ref = SPACING_CUSTOM_TYPE, name = Constructs.CUSTOM))
+            }
+        },
+        makeSource(id = "$SPACING_ENTITY/$SPACING_SCALE_TYPE") {
+            put(key = Constructs.TYPE, value = Constructs.ENUM)
+            put(key = Constructs.VALUE_TYPE, value = Constructs.INTEGER)
+            putJsonArray(key = Constructs.VALUES) {
+                add(
+                    buildJsonObject {
+                        put(key = Constructs.NAME, value = ZERO_ENTRY)
+                        put(key = Constructs.VALUE, value = 0)
+                    },
+                )
+                add(
+                    buildJsonObject {
+                        put(key = Constructs.NAME, value = XS2_ENTRY)
+                        put(key = Constructs.VALUE, value = 2)
+                    },
+                )
+            }
+        },
+        makeSource(id = "$SPACING_ENTITY/$SPACING_CUSTOM_TYPE") {
+            put(key = Constructs.TYPE, value = Constructs.OBJECT)
+            putJsonArray(key = Constructs.PROPERTIES) {
+                add(
+                    makeProp(name = Constructs.VALUE) {
+                        put(key = Constructs.TYPE, value = Constructs.INTEGER)
+                        put(key = Constructs.MIN, value = 0)
+                    },
+                )
+            }
+        },
+    )
+}
+
+internal fun makeSpacingDeclarations(): List<Declaration> {
+    val value = Field(
+        name = Constructs.VALUE,
+        type = TypeUse.Primitive(kind = Constructs.INTEGER),
+        isRequired = true,
+        bounds = Bounds(min = 0.0),
+        isOverride = true,
+    )
+    return listOf(
+        Declaration.UnionType(
+            name = Name(entity = SPACING_ENTITY, simple = SPACING_TYPE),
+            variants = listOf(
+                Variant.Empty(name = ZERO_ENTRY, value = makeIntegerLiteral(number = 0)),
+                Variant.Empty(name = XS2_ENTRY, value = makeIntegerLiteral(number = 2)),
+                Variant.Data(name = Constructs.CUSTOM, fields = listOf(value)),
+            ),
+            shared = TypeUse.Primitive(kind = Constructs.INTEGER),
+        ),
+    )
+}
+
+internal fun makeComponentSources(): List<ContractSource> {
+    return listOf(
+        makeSource(id = COMPONENT_REF, isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.BASE)
+            putJsonArray(key = Constructs.PROPERTIES) {
+                add(makeProp(name = APPEARANCE_PROP) { put(key = Constructs.REF, value = APPEARANCE_REF) })
+            }
+        },
+        makeAppearanceSource(),
+        makeSource(id = "$APPEARANCE_ENTITY/$APPEARANCE_PLAIN_TYPE") {
+            put(key = Constructs.TYPE, value = Constructs.OBJECT)
+            putJsonArray(key = Constructs.PROPERTIES) {
+                add(
+                    makeProp(name = CLIP_PROP) {
+                        put(key = Constructs.TYPE, value = Constructs.BOOLEAN)
+                        put(key = Constructs.DEFAULT, value = false)
+                    },
+                )
+            }
+        },
+        makePressableSource(),
+        makeStatesSource(),
+    )
+}
+
+internal fun makeComponentDeclarations(): List<Declaration> {
+    return listOf(
+        makePressableDeclaration(),
+        makeStatesDeclaration(),
+        makeAppearanceDeclaration(),
+        Declaration.BaseType(
+            name = makeComponentName(),
+            fields = listOf(
+                Field(
+                    name = APPEARANCE_PROP,
+                    type = TypeUse.Declared(name = makeAppearanceName()),
+                    isRequired = true,
+                ),
+            ),
+        ),
+    )
+}
+
+private fun makeAppearanceSource(): ContractSource {
+    return makeSource(id = APPEARANCE_REF, isPublic = true) {
+        put(key = Constructs.TYPE, value = Constructs.ONE_OF)
+        putJsonArray(key = Constructs.ONE_OF) {
+            add(makeElement(ref = APPEARANCE_PLAIN_TYPE, name = PLAIN))
+            add(
+                buildJsonObject {
+                    put(key = Constructs.NAME, value = FILL_VARIANT)
+                    put(key = Constructs.TYPE, value = Constructs.COLOR)
+                },
+            )
+        }
+    }
+}
+
+private fun makePressableSource(): ContractSource {
+    return makeSource(id = "$PRESSABLE_ENTITY/$PRESSABLE_TYPE", isPublic = true) {
+        put(key = Constructs.TYPE, value = Constructs.OBJECT)
+        put(key = Constructs.EXTENDS, value = COMPONENT_REF)
+        putJsonArray(key = Constructs.OVERRIDES) {
+            add(
+                buildJsonObject {
+                    put(key = Constructs.NAME, value = APPEARANCE_PROP)
+                    putJsonArray(key = Constructs.VARIANTS) { add(PLAIN) }
+                    putJsonObject(key = Constructs.DEFAULT) { putJsonObject(key = PLAIN) {} }
+                },
+            )
+        }
+        putJsonArray(key = Constructs.PROPERTIES) {
+            add(makeProp(name = STATES_PROP) { put(key = Constructs.REF, value = PRESSABLE_STATES_TYPE) })
+        }
+    }
+}
+
+private fun makeStatesSource(): ContractSource {
+    return makeSource(id = "$PRESSABLE_ENTITY/$PRESSABLE_STATES_TYPE") {
+        put(key = Constructs.TYPE, value = Constructs.OBJECT)
+        putJsonArray(key = Constructs.PROPERTIES) {
+            add(makeProp(name = Constructs.DEFAULT) { put(key = Constructs.REF, value = COMPONENT_REF) })
+            add(
+                makeProp(name = PRESSED_PROP) {
+                    put(key = Constructs.REF, value = COMPONENT_REF)
+                    put(key = Constructs.DEFAULTS_TO, value = Constructs.DEFAULT)
+                },
+            )
+        }
+    }
+}
+
+private fun makeComponentName(): Name {
+    return Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE)
+}
+
+private fun makeAppearanceName(): Name {
+    return Name(entity = APPEARANCE_ENTITY, simple = APPEARANCE_TYPE)
+}
+
+private fun makeStatesName(): Name {
+    return Name(entity = PRESSABLE_ENTITY, simple = PRESSABLE_STATES_TYPE)
+}
+
+private fun makePressableDeclaration(): Declaration {
+    val plain = TypeUse.Declared(name = makeAppearanceName(), variant = PLAIN)
+    return Declaration.ObjectType(
+        name = Name(entity = PRESSABLE_ENTITY, simple = PRESSABLE_TYPE),
+        fields = listOf(
+            Field(
+                name = APPEARANCE_PROP,
+                type = plain,
+                isRequired = true,
+                isOverride = true,
+                default = Value.Construct(type = plain, arguments = emptyList()),
+            ),
+            Field(
+                name = STATES_PROP,
+                type = TypeUse.Declared(name = makeStatesName(), bound = makeComponentName()),
+                isRequired = true,
+            ),
+        ),
+        parent = makeComponentName(),
+    )
+}
+
+private fun makeStatesDeclaration(): Declaration {
+    return Declaration.ObjectType(
+        name = makeStatesName(),
+        fields = listOf(
+            Field(
+                name = Constructs.DEFAULT,
+                type = TypeUse.Parameter,
+                isRequired = true,
+            ),
+            Field(
+                name = PRESSED_PROP,
+                type = TypeUse.Parameter,
+                isRequired = true,
+                defaultsTo = Constructs.DEFAULT,
+            ),
+        ),
+        bound = makeComponentName(),
+    )
+}
+
+private fun makeAppearanceDeclaration(): Declaration {
+    val clip = Field(
+        name = CLIP_PROP,
+        type = TypeUse.Primitive(kind = Constructs.BOOLEAN),
+        isRequired = true,
+        default = Value.Literal(kind = Constructs.BOOLEAN, json = JsonPrimitive(value = false)),
+    )
+    val fill = Field(
+        name = Constructs.VALUE,
+        type = TypeUse.Primitive(kind = Constructs.COLOR),
+        isRequired = true,
+    )
+    return Declaration.UnionType(
+        name = makeAppearanceName(),
+        variants = listOf(
+            Variant.Data(name = PLAIN, fields = listOf(clip)),
+            Variant.Data(name = FILL_VARIANT, fields = listOf(fill)),
+        ),
+    )
+}
+
+internal fun makeBrokenSources(): List<ContractSource> {
+    return listOf(
+        makeSource(id = "core/a/A", isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.OBJECT)
+            putJsonArray(key = Constructs.PROPERTIES) {
+                add(makeProp(name = FIRST_PROP) { put(key = Constructs.REF, value = "Missing") })
+                add(makeProp(name = SECOND_PROP) { put(key = Constructs.REF, value = UNRELEASED_REF) })
+            }
+        },
+        makeSource(id = UNRELEASED_REF) {
+            put(key = Constructs.TYPE, value = Constructs.OBJECT)
+            putJsonObject(key = Constructs.RELEASE_VERSIONS) {
+                put(key = Constructs.ANDROID, value = Constructs.WILL_NOT_BE_RELEASED)
+            }
+        },
+    )
+}
+
+internal fun makeBrokenProblems(): List<Problem> {
+    return listOf(
+        Problem(
+            file = BROKEN_FILE,
+            place = "properties[0]",
+            message = "контракт «Missing» не найден",
+        ),
+        Problem(
+            file = BROKEN_FILE,
+            place = "properties[1]",
+            message = "«$UNRELEASED_REF» не выпускается на Android (willNotBeReleased)",
+        ),
+    )
+}
+
+internal fun makeSkippedSources(): List<ContractSource> {
+    return listOf(
+        makeSkippedPropsSource(),
+        makeSource(id = SKIPPED_REF, isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.OBJECT)
+            put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(Constructs.WILL_NOT_BE_RELEASED))
+        },
+        makeSource(id = "core/e/E", isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.ENUM)
+            putJsonArray(key = Constructs.VALUES) {
+                add(
+                    buildJsonObject {
+                        put(key = Constructs.NAME, value = KEPT)
+                        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidVersioned(NOT_RELEASED))
+                    },
+                )
+                add(makeSkippedNamed(name = DROPPED))
+            }
+        },
+        makeSource(id = "core/f/F", isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.ONE_OF)
+            putJsonArray(key = Constructs.ONE_OF) {
+                add(makeReleasedIntegerElement(name = KEPT))
+                add(makeSkippedNamed(name = DROPPED))
+            }
+        },
+    )
+}
+
+// `released` и `notReleased` строкой и объектом остаются; пропущенное свойство ссылается на пропущенный контракт.
+private fun makeSkippedPropsSource(): ContractSource {
+    return makeSource(id = "core/c/C", isPublic = true) {
+        put(key = Constructs.TYPE, value = Constructs.OBJECT)
+        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(RELEASED))
+        putJsonArray(key = Constructs.PROPERTIES) {
+            add(
+                makeProp(name = FIRST_PROP) {
+                    put(key = Constructs.TYPE, value = Constructs.INTEGER)
+                    put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidVersioned(RELEASED))
+                },
+            )
+            add(
+                makeProp(name = SECOND_PROP) {
+                    put(key = Constructs.REF, value = SKIPPED_REF)
+                    put(
+                        key = Constructs.RELEASE_VERSIONS,
+                        element = makeAndroidVersioned(Constructs.WILL_NOT_BE_RELEASED),
+                    )
+                },
+            )
+            add(
+                makeProp(name = THIRD_PROP) {
+                    put(key = Constructs.TYPE, value = Constructs.INTEGER)
+                    put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(NOT_RELEASED))
+                },
+            )
+        }
+    }
+}
+
+internal fun makeSkippedDeclarations(): List<Declaration> {
+    val integer = Field(
+        name = Constructs.VALUE,
+        type = TypeUse.Primitive(kind = Constructs.INTEGER),
+        isRequired = true,
+    )
+    return listOf(
+        Declaration.ObjectType(
+            name = Name(entity = "core/c", simple = "C"),
+            fields = listOf(integer.copy(name = FIRST_PROP), integer.copy(name = THIRD_PROP)),
+        ),
+        Declaration.EnumType(
+            name = Name(entity = "core/e", simple = "E"),
+            entries = listOf(Variant.Empty(name = KEPT)),
+        ),
+        Declaration.UnionType(
+            name = Name(entity = "core/f", simple = "F"),
+            variants = listOf(Variant.Data(name = KEPT, fields = listOf(integer))),
+        ),
+    )
+}
+
+private fun makeReleasedIntegerElement(name: String): JsonObject {
+    return buildJsonObject {
+        put(key = Constructs.NAME, value = name)
+        put(key = Constructs.TYPE, value = Constructs.INTEGER)
+        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(RELEASED))
+    }
+}
+
+private fun makeAndroidStatus(status: String): JsonObject {
+    return buildJsonObject { put(key = Constructs.ANDROID, value = status) }
+}
+
+private fun makeAndroidVersioned(status: String): JsonObject {
+    return buildJsonObject {
+        putJsonObject(key = Constructs.ANDROID) { put(key = Constructs.STATUS, value = status) }
+    }
+}
+
+// Элемент `oneOf` или значение `enum` с `willNotBeReleased` у Android: в описании его нет.
+private fun makeSkippedNamed(name: String): JsonObject {
+    return buildJsonObject {
+        put(key = Constructs.NAME, value = name)
+        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(Constructs.WILL_NOT_BE_RELEASED))
+    }
+}
+
+internal fun makeValuelessSources(): List<ContractSource> {
+    return listOf(
+        makeSource(id = "core/g/G", isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.ENUM)
+            put(key = Constructs.VALUE_TYPE, value = Constructs.INTEGER)
+            putJsonArray(key = Constructs.VALUES) {
+                add(buildJsonObject { put(key = Constructs.NAME, value = KEPT) })
+            }
+        },
+    )
+}
+
+internal fun makeToneSources(): List<ContractSource> {
+    return listOf(
+        makeToneRoleSource(),
+        makeAlphaSource(),
+        makeNamedBaseSource(),
+        makePaletteSource(),
+        makeWeightSource(id = "$TONE_ENTITY/$SIZE_TYPE", name = WIDTH),
+        makeWeightSource(id = "$TONE_ENTITY/$BORDER_TYPE", name = WEIGHT),
+        makeWeightSource(id = "$TONE_ENTITY/$OFFSET_TYPE", name = WEIGHT),
+        makeSideSource(id = "$TONE_ENTITY/$LEFT_TYPE") {
+            add(makeElement(ref = SIZE_TYPE, name = SIZE))
+            add(buildJsonObject { put(key = Constructs.REF, value = ALPHA_TYPE) })
+            add(makeElement(ref = BORDER_TYPE, name = BORDER))
+            add(makeElement(ref = OFFSET_TYPE, name = OFFSET))
+        },
+        makeSideSource(id = "$TONE_ENTITY/$RIGHT_TYPE") {
+            add(makeElement(ref = SIZE_TYPE, name = SIZE))
+            add(makeElement(ref = OFFSET_TYPE, name = OFFSET))
+        },
+    )
+}
+
+internal fun makeToneDeclarations(): List<Declaration> {
+    return listOf(
+        Declaration.NamedType(
+            name = makeToneName(simple = ALPHA_TYPE),
+            kind = Constructs.FLOAT,
+            bounds = Bounds(min = 0.0, max = 1.0),
+        ),
+        makeLeftDeclaration(),
+        Declaration.BaseType(
+            name = makeToneName(simple = NAMED_TYPE),
+            fields = listOf(makeTitleField()),
+        ),
+        makePaletteDeclaration(),
+        Declaration.UnionType(
+            name = makeToneName(simple = RIGHT_TYPE),
+            variants = listOf(
+                Variant.Data(name = SIZE, fields = listOf(makeWeightField(name = WIDTH))),
+                Variant.Data(name = OFFSET, fields = listOf(makeWeightField(name = WEIGHT))),
+            ),
+        ),
+        Declaration.ObjectType(
+            name = makeToneName(simple = SIZE_TYPE),
+            fields = listOf(makeWeightField(name = WIDTH)),
+        ),
+        Declaration.RoleType(
+            name = makeToneName(simple = TONE_TYPE),
+            valueType = TypeUse.Primitive(kind = Constructs.COLOR),
+            isCustom = true,
+        ),
+    )
+}
+
+private fun makeToneRoleSource(): ContractSource {
+    return makeSource(id = "$TONE_ENTITY/$TONE_TYPE", isPublic = true) {
+        put(key = Constructs.TYPE, value = Constructs.ROLE)
+        put(key = Constructs.VALUE_TYPE, value = Constructs.COLOR)
+        put(key = Constructs.CUSTOM, value = true)
+    }
+}
+
+private fun makeAlphaSource(): ContractSource {
+    return makeSource(id = "$TONE_ENTITY/$ALPHA_TYPE", isPublic = true) {
+        put(key = Constructs.TYPE, value = Constructs.FLOAT)
+        put(key = Constructs.MIN, value = 0)
+        put(key = Constructs.MAX, value = 1)
+    }
+}
+
+private fun makeNamedBaseSource(): ContractSource {
+    return makeSource(id = "$TONE_ENTITY/$NAMED_TYPE", isPublic = true) {
+        put(key = Constructs.TYPE, value = Constructs.BASE)
+        putJsonArray(key = Constructs.PROPERTIES) {
+            add(makeProp(name = TITLE_PROP) { put(key = Constructs.TYPE, value = Constructs.STRING) })
+        }
+    }
+}
+
+// `tones` — массив, `size` — копия полей со своим классом, `border` — класс варианта; у обоих значения по умолчанию.
+private fun makePaletteSource(): ContractSource {
+    return makeSource(id = "$TONE_ENTITY/$PALETTE_TYPE", isPublic = true) {
+        put(key = Constructs.TYPE, value = Constructs.OBJECT)
+        put(key = Constructs.EXTENDS, value = NAMED_TYPE)
+        putJsonArray(key = Constructs.PROPERTIES) {
+            add(
+                makeProp(name = TONES_PROP) {
+                    put(key = Constructs.TYPE, value = Constructs.ARRAY)
+                    putJsonObject(key = Constructs.ITEMS) { put(key = Constructs.REF, value = TONE_TYPE) }
+                    put(key = Constructs.UNIQUE_VARIANTS, value = true)
+                },
+            )
+            add(
+                makeProp(name = SIZE) {
+                    put(key = Constructs.REF, value = SIZE_TYPE)
+                    putJsonObject(key = Constructs.DEFAULT) { put(key = WIDTH, value = 1) }
+                },
+            )
+            add(
+                makeProp(name = BORDER) {
+                    put(key = Constructs.REF, value = BORDER_TYPE)
+                    putJsonObject(key = Constructs.DEFAULT) { put(key = WEIGHT, value = 2) }
+                },
+            )
+        }
+    }
+}
+
+private fun makeWeightSource(id: String, name: String): ContractSource {
+    return makeSource(id = id) {
+        put(key = Constructs.TYPE, value = Constructs.OBJECT)
+        putJsonArray(key = Constructs.PROPERTIES) {
+            add(makeProp(name = name) { put(key = Constructs.TYPE, value = Constructs.INTEGER) })
+        }
+    }
+}
+
+private fun makeSideSource(id: String, contentConsumer: JsonArrayBuilder.() -> Unit): ContractSource {
+    return makeSource(id = id, isPublic = true) {
+        put(key = Constructs.TYPE, value = Constructs.ONE_OF)
+        putJsonArray(key = Constructs.ONE_OF, builderAction = contentConsumer)
+    }
+}
+
+private fun makeToneName(simple: String): Name {
+    return Name(entity = TONE_ENTITY, simple = simple)
+}
+
+private fun makeTitleField(): Field {
+    return Field(
+        name = TITLE_PROP,
+        type = TypeUse.Primitive(kind = Constructs.STRING),
+        isRequired = true,
+    )
+}
+
+private fun makeWeightField(name: String): Field {
+    return Field(
+        name = name,
+        type = TypeUse.Primitive(kind = Constructs.INTEGER),
+        isRequired = true,
+    )
+}
+
+private fun makeLeftDeclaration(): Declaration {
+    val alpha = Field(
+        name = Constructs.VALUE,
+        type = TypeUse.Declared(name = makeToneName(simple = ALPHA_TYPE)),
+        isRequired = true,
+    )
+    return Declaration.UnionType(
+        name = makeToneName(simple = LEFT_TYPE),
+        variants = listOf(
+            Variant.Data(name = SIZE, fields = listOf(makeWeightField(name = WIDTH))),
+            Variant.Data(name = "alpha", fields = listOf(alpha)),
+            Variant.Data(name = BORDER, fields = listOf(makeWeightField(name = WEIGHT))),
+            Variant.Data(name = OFFSET, fields = listOf(makeWeightField(name = WEIGHT))),
+        ),
+    )
+}
+
+private fun makePaletteDeclaration(): Declaration {
+    val tones = Field(
+        name = TONES_PROP,
+        type = TypeUse.Items(item = TypeUse.Declared(name = makeToneName(simple = TONE_TYPE)), isUnique = true),
+        isRequired = true,
+    )
+    return Declaration.ObjectType(
+        name = makeToneName(simple = PALETTE_TYPE),
+        fields = listOf(
+            makeTitleField().copy(isOverride = true),
+            tones,
+            makeSizeField(),
+            makeBorderField(),
+        ),
+        parent = makeToneName(simple = NAMED_TYPE),
+    )
+}
+
+private fun makeSizeField(): Field {
+    val size = TypeUse.Declared(name = makeToneName(simple = SIZE_TYPE))
+    return Field(
+        name = SIZE,
+        type = size,
+        isRequired = true,
+        default = Value.Construct(type = size, arguments = listOf(WIDTH to makeIntegerLiteral(number = 1))),
+    )
+}
+
+private fun makeBorderField(): Field {
+    val border = TypeUse.Declared(name = makeToneName(simple = LEFT_TYPE), variant = BORDER)
+    return Field(
+        name = BORDER,
+        type = border,
+        isRequired = true,
+        default = Value.Construct(type = border, arguments = listOf(WEIGHT to makeIntegerLiteral(number = 2))),
+    )
+}

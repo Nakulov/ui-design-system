@@ -28,6 +28,7 @@ REF = re.compile(r"([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*")
 BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
 ROLES = "(docs/project/contracts/format.md, «Открытые шкалы»)"
+COMPOSITION = "(docs/project/contracts/format.md, «Композиция типов»)"
 
 
 def check_refs(repo: Repo) -> Iterator[Problem]:
@@ -94,6 +95,7 @@ def check_contracts(repo: Repo) -> Iterator[Problem]:
             *_scale_messages(repo.registry, contract),
             *_property_messages(repo.registry, contract),
             *_variant_messages(repo.registry, contract),
+            *_shared_value_messages(repo.registry, contract),
             *_hint_messages(repo.registry, contract),
             *_component_messages(repo.registry, contract),
         ):
@@ -259,13 +261,42 @@ def _variant_messages(registry: Registry, contract: Contract) -> Iterator[str]:
     for element in contract.data.get("oneOf", []):
         target = registry.resolve(contract, element.get("$ref"))
         if element.get("inline") and target and target.type != "enum":
-            yield (
-                f"«{element['$ref']}»: inline ссылается только на enum "
-                "(docs/project/contracts/format.md, «Композиция типов»)"
-            )
+            yield f"«{element['$ref']}»: inline ссылается только на enum {COMPOSITION}"
         yield from _bound_messages(element)
     for name in duplicates(variant.name for variant in registry.variants(contract)):
         yield f"вариант «{name}» после разворачивания встречается больше одного раза"
+
+
+def _shared_value_messages(registry: Registry, contract: Contract) -> Iterator[str]:
+    """Шкала с величинами в `oneOf`: каждый вариант несёт `value` её типа (format.md, «Композиция типов», правило 7)."""
+    scale = registry.scale(contract) if contract.type == "oneOf" else None
+    kind = registry.value_type(scale) if scale is not None else None
+    if kind is None:
+        return
+    for element in contract.data["oneOf"]:
+        target = registry.resolve(contract, element.get("$ref"))
+        if element.get("inline"):
+            if target is not None and target.type == "enum" and _scale_kind(registry, target) != kind:
+                yield (
+                    f"«{element['$ref']}»: inline у шкалы с величинами — перечисление с тем же valueType {COMPOSITION}"
+                )
+        elif not ("$ref" in element and target is None) and not _carries_value(registry, target, kind):
+            name = element.get("name") or element["$ref"]
+            yield f"«{name}»: вариант шкалы с величинами — объект с одним свойством value типа valueType {COMPOSITION}"
+
+
+def _scale_kind(registry: Registry, scale: Contract) -> str | Contract | None:
+    return registry.value_type(scale) if "valueType" in scale.data else None
+
+
+def _carries_value(registry: Registry, target: Contract | None, kind: str | Contract) -> bool:
+    if target is None or target.type != "object":
+        return False
+    props = registry.properties(target)
+    if len(props) != 1 or props[0]["name"] != "value" or not props[0].get("required"):
+        return False
+    prop = props[0]
+    return (registry.resolve(target, prop["$ref"]) if "$ref" in prop else prop.get("type")) == kind
 
 
 def _hint_messages(registry: Registry, contract: Contract) -> Iterator[str]:

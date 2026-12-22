@@ -1,0 +1,44 @@
+package io.github.nakulov.uidesign.generator.linking
+
+// Описание типа без Kotlin: по одному на тип, который получает свой класс.
+internal sealed interface Declaration {
+
+    val name: Name
+
+    data class ObjectType(
+        override val name: Name,
+        val fields: List<Field>,
+        val parent: Name? = null,
+        val bound: Name? = null,
+    ) : Declaration
+
+    data class BaseType(
+        override val name: Name,
+        val fields: List<Field>,
+    ) : Declaration
+
+    data class EnumType(
+        override val name: Name,
+        val entries: List<Variant.Empty>,
+        val valueType: TypeUse? = null,
+    ) : Declaration
+
+    // `shared` — тип общей величины шкалы (format.md, «Композиция типов», правило 7).
+    data class UnionType(
+        override val name: Name,
+        val variants: List<Variant>,
+        val shared: TypeUse? = null,
+    ) : Declaration
+
+    data class RoleType(
+        override val name: Name,
+        val valueType: TypeUse,
+        val isCustom: Boolean,
+    ) : Declaration
+
+    data class NamedType(
+        override val name: Name,
+        val kind: String,
+        val bounds: Bounds,
+    ) : Declaration
+}
