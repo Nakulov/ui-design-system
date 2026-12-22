@@ -128,6 +128,7 @@
 - Отклонение от объёма — обнови план. Всё — не молча: сообщай пользователю.
 - План синхронен с фактической работой.
 - ⚠️ Задача 7: после связывания покрытие было 92.1% при пороге 93 — в `LinkerSpec` добавлен случай `makeToneSources` (KT-TEST-7), порог поднят до 97.
+- ⚠️ Задача 8: со спеками плана покрытие было 95.7% при пороге 97 — добавлены случаи (KT-TEST-7): в `KotlinOutputSpec` — базовая модель, перечисление с величиной (KotlinPoet ставит `;` после значений), объект без полей, обобщённый объект с коллекциями; в `RequireCodeSpec` — дробная граница и `notLessThan` у поля без числа; порог поднят до 98.
 
 ## Обзор решения
 - Подходы: из груминга — генератор на JVM в три шага (чтение → связывание → вывод через таблицу конструкций), модуль `models` KMP, шаг CI в задании `check` с фильтром путей.
@@ -195,8 +196,8 @@
   - [x] Задача 7: описание типов, граф, значения и поля контрактов
   - [x] Приёмка
 - PR 4: описание типов выводится в Kotlin
-  - [ ] Задача 8: имена, значения, границы и конструкции Kotlin
-  - [ ] Приёмка
+  - [x] Задача 8: имена, значения, границы и конструкции Kotlin
+  - [x] Приёмка
 - PR 5: модели собираются из контрактов задачей Gradle
   - [ ] Задача 9: файлы на диске
   - [ ] Задача 10: генератор и точка входа
@@ -3180,11 +3181,11 @@
 
 Тест: `ValueCodeSpec` (шаг 2), `RequireCodeSpec` (шаг 4), `KotlinOutputSpec` (шаг 6). Имена и типы Kotlin (`KotlinNames`, `TypeNames`) и `FieldCode` видны через них; задача одна, чтобы `check` с порогом Kover шёл один раз — со всеми тремя спеками.
 
-- [ ] 1. В `kotlin/generator/build.gradle.kts` в `dependencies` после `implementation(libs.kotlinx.serialization.json)` добавить:
+- [x] 1. В `kotlin/generator/build.gradle.kts` в `dependencies` после `implementation(libs.kotlinx.serialization.json)` добавить:
   ```kotlin
       implementation(libs.kotlinpoet)
   ```
-- [ ] 2. Тест `emitting/ValueCodeSpecData.kt`:
+- [x] 2. Тест `emitting/ValueCodeSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -3305,7 +3306,7 @@
       }
   })
   ```
-- [ ] 3. Код `emitting/KotlinNames.kt`:
+- [x] 3. Код `emitting/KotlinNames.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -3333,8 +3334,7 @@
 
       private val runtimePackage = "$basePackage.$RUNTIME"
 
-      fun getPackage(name: Name): String =
-          "$basePackage.${name.entity.lowercase().replace(oldChar = '/', newChar = '.')}"
+      fun getPackage(name: Name): String = "$basePackage.${name.entity.lowercase().replace(oldChar = '/', newChar = '.')}"
 
       fun getClassName(name: Name): ClassName = ClassName(getPackage(name), name.simple)
 
@@ -3365,13 +3365,12 @@
       private val names: KotlinNames,
   ) {
 
-      fun getTypeName(type: TypeUse): TypeName =
-          when (type) {
-              is TypeUse.Primitive -> getPrimitive(type.kind)
-              is TypeUse.Declared -> getDeclared(type)
-              is TypeUse.Items -> getCollection(type).parameterizedBy(getTypeName(type.item))
-              TypeUse.Parameter -> TypeVariableName(KotlinNames.PARAMETER)
-          }
+      fun getTypeName(type: TypeUse): TypeName = when (type) {
+          is TypeUse.Primitive -> getPrimitive(type.kind)
+          is TypeUse.Declared -> getDeclared(type)
+          is TypeUse.Items -> getCollection(type).parameterizedBy(getTypeName(type.item))
+          TypeUse.Parameter -> TypeVariableName(KotlinNames.PARAMETER)
+      }
 
       fun getFieldType(field: Field): TypeName = getTypeName(field.type).copy(nullable = !field.isRequired)
 
@@ -3395,22 +3394,20 @@
           }
       }
 
-      private fun getCollection(items: TypeUse.Items): ClassName =
-          if (items.isUnique) {
-              SET
-          } else {
-              LIST
-          }
+      private fun getCollection(items: TypeUse.Items): ClassName = if (items.isUnique) {
+          SET
+      } else {
+          LIST
+      }
 
-      private fun getPrimitive(kind: String): TypeName =
-          when (kind) {
-              Constructs.STRING -> STRING
-              Constructs.BOOLEAN -> BOOLEAN
-              Constructs.INTEGER -> INT
-              Constructs.FLOAT -> FLOAT
-              Constructs.COLOR -> names.getRuntimeClass(KotlinNames.COLOR_VALUE)
-              else -> names.getRuntimeClass(KotlinNames.PAYLOAD)
-          }
+      private fun getPrimitive(kind: String): TypeName = when (kind) {
+          Constructs.STRING -> STRING
+          Constructs.BOOLEAN -> BOOLEAN
+          Constructs.INTEGER -> INT
+          Constructs.FLOAT -> FLOAT
+          Constructs.COLOR -> names.getRuntimeClass(KotlinNames.COLOR_VALUE)
+          else -> names.getRuntimeClass(KotlinNames.PAYLOAD)
+      }
   }
   ```
   `emitting/ValueCode.kt`:
@@ -3437,43 +3434,45 @@
       private val types: TypeNames,
   ) {
 
-      fun getCode(value: Value): CodeBlock =
-          when (value) {
-              is Value.Literal -> getLiteral(value)
-              is Value.Single -> CodeBlock.of(TYPE_FORMAT, types.getClassName(value.type))
-              is Value.Construct -> CodeBlock.of(
-                  CALL_FORMAT,
-                  types.getClassName(value.type),
-                  value.arguments.map { (name, argument) -> getArgument(name, argument) }
-                      .joinToCode(separator = SEPARATOR),
-              )
-          }
+      fun getCode(value: Value): CodeBlock = when (value) {
+          is Value.Literal -> getLiteral(value)
+
+          is Value.Single -> CodeBlock.of(TYPE_FORMAT, types.getClassName(value.type))
+
+          is Value.Construct -> CodeBlock.of(
+              CALL_FORMAT,
+              types.getClassName(value.type),
+              value.arguments.map { (name, argument) -> getArgument(name, argument) }
+                  .joinToCode(separator = SEPARATOR),
+          )
+      }
 
       // `float` — с суффиксом `f`: иначе литерал Kotlin — Double.
-      fun getNumber(number: Double, kind: String): String =
-          when {
-              kind == Constructs.INTEGER -> number.toLong().toString()
-              number % 1.0 == 0.0 -> "${number.toLong()}f"
-              else -> "${number}f"
-          }
+      fun getNumber(number: Double, kind: String): String = when {
+          kind == Constructs.INTEGER -> number.toLong().toString()
+          number % 1.0 == 0.0 -> "${number.toLong()}f"
+          else -> "${number}f"
+      }
 
-      private fun getArgument(name: String, argument: Value): CodeBlock =
-          CodeBlock.of(
-              KotlinNames.ARGUMENT_FORMAT,
-              name,
-              getCode(argument),
-          )
+      private fun getArgument(name: String, argument: Value): CodeBlock = CodeBlock.of(
+          KotlinNames.ARGUMENT_FORMAT,
+          name,
+          getCode(argument),
+      )
 
       private fun getLiteral(literal: Value.Literal): CodeBlock {
           val content = literal.json.content
           return when (literal.kind) {
               Constructs.STRING -> CodeBlock.of(KotlinNames.STRING_FORMAT, content)
+
               Constructs.FLOAT -> CodeBlock.of(LITERAL_FORMAT, getNumber(content.toDouble(), Constructs.FLOAT))
+
               Constructs.COLOR -> CodeBlock.of(
                   COLOR_FORMAT,
                   names.getRuntimeClass(KotlinNames.COLOR_VALUE),
                   getArgb(content),
               )
+
               else -> CodeBlock.of(LITERAL_FORMAT, content)
           }
       }
@@ -3489,7 +3488,7 @@
       }
   }
   ```
-- [ ] 4. Тест `emitting/RequireCodeSpecData.kt`:
+- [x] 4. Тест `emitting/RequireCodeSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -3669,7 +3668,7 @@
       }
   })
   ```
-- [ ] 5. Код `emitting/RequireCode.kt`:
+- [x] 5. Код `emitting/RequireCode.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -3783,12 +3782,11 @@
           }
       }
 
-      private fun getOrder(upper: Field, lower: Field): CodeBlock =
-          CodeBlock.of(
-              ORDER_FORMAT,
-              getNumber(upper, UPPER),
-              getNumber(lower, LOWER),
-          )
+      private fun getOrder(upper: Field, lower: Field): CodeBlock = CodeBlock.of(
+          ORDER_FORMAT,
+          getNumber(upper, UPPER),
+          getNumber(lower, LOWER),
+      )
 
       private fun getNumber(field: Field, fallback: String): CodeBlock {
           val (access, isNullable) = getAccess(field)
@@ -3819,17 +3817,20 @@
                   field.name,
                   call,
               ) to !field.isRequired
+
               isShared -> CodeBlock.of(
                   VALUE_FORMAT,
                   field.name,
                   call,
                   call,
               ) to !field.isRequired
+
               declaration is Declaration.UnionType -> CodeBlock.of(
                   VARIANT_FORMAT,
                   field.name,
                   getNumericVariant(declaration),
               ) to true
+
               else -> error(message = "${field.name}: notLessThan у поля без числа")
           }
       }
@@ -3840,15 +3841,14 @@
           return types.getClassName(TypeUse.Declared(name = union.name, variant = variant.name))
       }
 
-      private fun getShown(limit: Double): String =
-          if (limit % 1.0 == 0.0) {
-              limit.toLong().toString()
-          } else {
-              limit.toString()
-          }
+      private fun getShown(limit: Double): String = if (limit % 1.0 == 0.0) {
+          limit.toLong().toString()
+      } else {
+          limit.toString()
+      }
   }
   ```
-- [ ] 6. Тест `emitting/KotlinOutputSpecData.kt` (строки сырых строк — с начала строки, без отступа плана):
+- [x] 6. Тест `emitting/KotlinOutputSpecData.kt` (строки сырых строк — с начала строки, без отступа плана):
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -4080,7 +4080,7 @@
       }
   })
   ```
-- [ ] 7. Код `emitting/FieldCode.kt`:
+- [x] 7. Код `emitting/FieldCode.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -4470,9 +4470,8 @@
       private val roles = RoleEmitter(names, types)
       private val named = NamedEmitter(fields, requires)
 
-      fun makeFiles(): List<TextFile> =
-          declarations.map { declaration -> makeFile(declaration) }
-              .sortedBy { file -> file.path }
+      fun makeFiles(): List<TextFile> = declarations.map { declaration -> makeFile(declaration) }
+          .sortedBy { file -> file.path }
 
       private fun makeFile(declaration: Declaration): TextFile {
           val packageName = names.getPackage(declaration.name)
@@ -4489,26 +4488,25 @@
           )
       }
 
-      private fun getType(declaration: Declaration): TypeSpec =
-          when (declaration) {
-              is Declaration.ObjectType -> objects.getType(declaration)
-              is Declaration.BaseType -> bases.getType(declaration)
-              is Declaration.EnumType -> enums.getType(declaration)
-              is Declaration.UnionType -> unions.getType(declaration)
-              is Declaration.RoleType -> roles.getType(declaration)
-              is Declaration.NamedType -> named.getType(declaration)
-          }
+      private fun getType(declaration: Declaration): TypeSpec = when (declaration) {
+          is Declaration.ObjectType -> objects.getType(declaration)
+          is Declaration.BaseType -> bases.getType(declaration)
+          is Declaration.EnumType -> enums.getType(declaration)
+          is Declaration.UnionType -> unions.getType(declaration)
+          is Declaration.RoleType -> roles.getType(declaration)
+          is Declaration.NamedType -> named.getType(declaration)
+      }
   }
   ```
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ValueCodeSpec*' --tests '*RequireCodeSpec*' --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`. Падение на тексте — сверить `expected`/`actual` построчно: расхождение в пробелах или порядке членов — вывод KotlinPoet, поправить ожидание в `KotlinOutputSpecData.kt` и записать отличие в «Прогресс» ⚠️; расхождение в типах, значениях или `require` — ошибка кода, разобраться до коммита.
-- [ ] 9. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :generator:koverLog` — `application line coverage: N%`; поднять `coverageMinBound` до N с округлением вниз, комментарий — «замер после вывода Kotlin»; снова `:generator:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` — непокрытые строки в `kotlin/generator/build/reports/kover/html`: на каждую — случай в спеке её класса (KT-TEST-7), порог не снижать, ⚠️ в «Прогресс».
-- [ ] 10. Коммит: «Описание типов выводится в Kotlin» — тесты и код вместе.
+- [x] 8. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ValueCodeSpec*' --tests '*RequireCodeSpec*' --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`. Падение на тексте — сверить `expected`/`actual` построчно: расхождение в пробелах или порядке членов — вывод KotlinPoet, поправить ожидание в `KotlinOutputSpecData.kt` и записать отличие в «Прогресс» ⚠️; расхождение в типах, значениях или `require` — ошибка кода, разобраться до коммита.
+- [x] 9. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :generator:koverLog` — `application line coverage: N%`; поднять `coverageMinBound` до N с округлением вниз, комментарий — «замер после вывода Kotlin»; снова `:generator:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` — непокрытые строки в `kotlin/generator/build/reports/kover/html`: на каждую — случай в спеке её класса (KT-TEST-7), порог не снижать, ⚠️ в «Прогресс».
+- [x] 10. Коммит: «Описание типов выводится в Kotlin» — тесты и код вместе.
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: все шесть конструкций таблицы выводятся (`KotlinOutputSpec` — пять, `base` — через `BaseEmitter` в PR 5 на реальных контрактах)
-- [ ] Крайние случаи обработаны: ключевое слово `value` в именах, цвет без прозрачности, необязательное поле с границей, `notLessThan` у шкалы и у `oneOf` с числовым вариантом
-- [ ] Документация: не нужна — вывод описывает таблица конструкций этого плана, правила — format.md
+- [x] Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: все шесть конструкций таблицы выводятся (`KotlinOutputSpec` — пять, `base` — через `BaseEmitter` в PR 5 на реальных контрактах)
+- [x] Крайние случаи обработаны: ключевое слово `value` в именах, цвет без прозрачности, необязательное поле с границей, `notLessThan` у шкалы и у `oneOf` с числовым вариантом
+- [x] Документация: не нужна — вывод описывает таблица конструкций этого плана, правила — format.md
 
 ## PR 5: модели собираются из контрактов задачей Gradle
 **Объём:** `kotlin/generator/` — файлы на диске, `Generator`, `Main`, данные тестов; `kotlin/models/` — модуль KMP, `runtime`, задача `generateModels`; `kotlin/settings.gradle.kts`; 19 файлов
