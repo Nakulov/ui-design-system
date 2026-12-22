@@ -1,0 +1,71 @@
+package io.github.nakulov.uidesign.generator
+
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.uidesign.generator.emitting.OUTPUT_PACKAGE
+import io.github.nakulov.uidesign.generator.files.GeneratorFiles
+import io.github.nakulov.uidesign.generator.reading.Problem
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
+import io.mockk.every
+import io.mockk.justRun
+import io.mockk.mockk
+import io.mockk.verifySequence
+
+class GeneratorSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    val files = mockk<GeneratorFiles> {
+        every { readSchema() } returns makeGeneratorSchema()
+        justRun { replaceOutput(any()) }
+    }
+    val generator = Generator(
+        files,
+        OUTPUT_PACKAGE,
+        sections = emptyMap(),
+    )
+
+    given(name = "контракты верны: вывод заменён файлами Kotlin") {
+        every { files.readContracts() } returns makeSampleContracts()
+        `when` {
+            val problems = generator.generate()
+            then {
+                problems shouldBe emptyList<Problem>()
+                verifySequence {
+                    files.readSchema()
+                    files.readContracts()
+                    files.replaceOutput(makeSampleOutput())
+                }
+            }
+        }
+    }
+
+    given(name = "неизвестное поле: ошибка с местом, вывод не тронут") {
+        every { files.readContracts() } returns makeUnknownContracts()
+        `when` {
+            val problems = generator.generate()
+            then {
+                problems shouldBe makeUnknownProblems()
+                verifySequence {
+                    files.readSchema()
+                    files.readContracts()
+                }
+            }
+        }
+    }
+
+    given(name = "битая ссылка: ошибка связывания, вывод не тронут") {
+        every { files.readContracts() } returns makeBrokenContracts()
+        `when` {
+            val problems = generator.generate()
+            then {
+                problems shouldBe makeBrokenGeneratorProblems()
+                verifySequence {
+                    files.readSchema()
+                    files.readContracts()
+                }
+            }
+        }
+    }
+})

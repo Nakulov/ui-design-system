@@ -199,10 +199,10 @@
   - [x] Задача 8: имена, значения, границы и конструкции Kotlin
   - [x] Приёмка
 - PR 5: модели собираются из контрактов задачей Gradle
-  - [ ] Задача 9: файлы на диске
-  - [ ] Задача 10: генератор и точка входа
-  - [ ] Задача 11: модуль `models`, `ColorValue` и `generateModels`
-  - [ ] Приёмка
+  - [x] Задача 9: файлы на диске
+  - [x] Задача 10: генератор и точка входа
+  - [x] Задача 11: модуль `models`, `ColorValue` и `generateModels`
+  - [x] Приёмка
 - PR 6: поведение моделей проверено в CI
   - [ ] Задача 12: поведение сгенерированных моделей
   - [ ] Задача 13: шаг CI «Модели Kotlin»
@@ -4519,11 +4519,11 @@
 
 `DiskFiles` ничего не фильтрует, кроме расширения `.json`: что из файлов контракт, решает `ContractReader` (задача 6). Содержимое данных тестов не важно — проверяются пути и текст.
 
-- [ ] 1. Данные тестов — три файла с текстом `{}` и переводом строки в конце (JSON-FMT-1: пустой объект — одной строкой):
+- [x] 1. Данные тестов — три файла с текстом `{}` и переводом строки в конце (JSON-FMT-1: пустой объект — одной строкой):
   - `kotlin/generator/src/test/fixtures/input/contracts/core/sample/Sample.json`
   - `kotlin/generator/src/test/fixtures/input/contracts/core/sample/definitions/SampleKind.json`
   - `kotlin/generator/src/test/fixtures/input/contract.schema.json`
-- [ ] 2. В `kotlin/generator/build.gradle.kts` блок `tasks.test` заменить:
+- [x] 2. В `kotlin/generator/build.gradle.kts` блок `tasks.test` заменить:
   ```kotlin
   // Kotest — на JUnit Platform: плагин standards.kotlin его не включает, без строки Gradle не найдёт спеки.
   // DiskFilesSpec читает настоящие папки: путь к данным тестов — свойством.
@@ -4535,7 +4535,7 @@
       )
   }
   ```
-- [ ] 3. Тест `files/DiskFilesSpecData.kt`:
+- [x] 3. Тест `files/DiskFilesSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.files
 
@@ -4594,12 +4594,11 @@
       stale.writeText(text = "stale")
   }
 
-  internal fun readTree(root: Path): Map<String, String> =
-      Files.walk(root).use { paths ->
-          paths.filter { path -> path.isRegularFile() }
-              .toList()
-              .associate { path -> root.relativize(path).invariantSeparatorsPathString to path.readText() }
-      }
+  internal fun readTree(root: Path): Map<String, String> = Files.walk(root).use { paths ->
+      paths.filter { path -> path.isRegularFile() }
+          .toList()
+          .associate { path -> root.relativize(path).invariantSeparatorsPathString to path.readText() }
+  }
   ```
   `files/DiskFilesSpec.kt`:
   ```kotlin
@@ -4639,7 +4638,7 @@
       }
   })
   ```
-- [ ] 4. Код `files/GeneratorFiles.kt`:
+- [x] 4. Код `files/GeneratorFiles.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.files
 
@@ -4673,18 +4672,17 @@
       private val output: Path,
   ) : GeneratorFiles {
 
-      override fun readContracts(): List<TextFile> =
-          Files.walk(contracts).use { paths ->
-              paths.filter { path -> path.isRegularFile() && path.extension == JSON }
-                  .toList()
-                  .map { path ->
-                      TextFile(
-                          path = contracts.relativize(path).invariantSeparatorsPathString,
-                          text = path.readText(),
-                      )
-                  }
-                  .sortedBy { file -> file.path }
-          }
+      override fun readContracts(): List<TextFile> = Files.walk(contracts).use { paths ->
+          paths.filter { path -> path.isRegularFile() && path.extension == JSON }
+              .toList()
+              .map { path ->
+                  TextFile(
+                      path = contracts.relativize(path).invariantSeparatorsPathString,
+                      text = path.readText(),
+                  )
+              }
+              .sortedBy { file -> file.path }
+      }
 
       override fun readSchema(): TextFile = TextFile(path = schema.fileName.toString(), text = schema.readText())
 
@@ -4698,16 +4696,16 @@
       }
   }
   ```
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*DiskFilesSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
-- [ ] 7. Коммит: «Генератор читает вход и заменяет вывод на диске».
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*DiskFilesSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
+- [x] 7. Коммит: «Генератор читает вход и заменяет вывод на диске».
 
 ### Задача 10: генератор и точка входа
 - Создать: `Generator.kt`, `Main.kt` (пакет `io.github.nakulov.uidesign.generator`)
 - Создать: `GeneratorSpec.kt`, `GeneratorSpecData.kt`
 - Изменить: `kotlin/generator/build.gradle.kts` — mockk, исключение `MainKt`, порог
 
-- [ ] 1. В `kotlin/generator/build.gradle.kts`: в `dependencies` добавить `testImplementation(libs.mockk)`; в конец файла:
+- [x] 1. В `kotlin/generator/build.gradle.kts`: в `dependencies` добавить `testImplementation(libs.mockk)`; в конец файла:
   ```kotlin
   kover {
       reports {
@@ -4721,7 +4719,7 @@
       }
   }
   ```
-- [ ] 2. Тест `GeneratorSpecData.kt` (строки сырой строки `SAMPLE_KOTLIN` — с начала строки, без отступа плана):
+- [x] 2. Тест `GeneratorSpecData.kt` (строки сырой строки `SAMPLE_KOTLIN` — с начала строки, без отступа плана):
   ```kotlin
   package io.github.nakulov.uidesign.generator
 
@@ -4862,7 +4860,7 @@
   })
   ```
   `any()` — член `MockKMatcherScope` в блоках `every` и `justRun`, импорт не нужен.
-- [ ] 3. Код `Generator.kt`:
+- [x] 3. Код `Generator.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator
 
@@ -4912,7 +4910,8 @@
           System.err.println(USAGE)
           exitProcess(status = 1)
       }
-      val (contracts, schema, output, basePackage) = args
+      val (contracts, schema, output) = args
+      val basePackage = args.last()
       val files = DiskFiles(
           contracts = Path(contracts),
           schema = Path(schema),
@@ -4930,9 +4929,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :generator:koverLog` — `application line coverage: N%`; поднять `coverageMinBound` до N с округлением вниз, комментарий — «замер после генератора»; снова `:generator:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит: «Генератор: чтение, связывание и вывод с кодом выхода».
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :generator:koverLog` — `application line coverage: N%`; поднять `coverageMinBound` до N с округлением вниз, комментарий — «замер после генератора»; снова `:generator:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит: «Генератор: чтение, связывание и вывод с кодом выхода».
 
 ### Задача 11: модуль `models`, `ColorValue` и `generateModels`
 - Изменить: `kotlin/settings.gradle.kts` — `include("models")`
@@ -4942,8 +4941,8 @@
 
 Тест: `ColorValueSpec` — граница `argb`; генерация по настоящим контрактам, код выхода 1 на контракте с ошибкой и компиляция для Android и desktop — командами шагов 6–9; поведение сгенерированных моделей — задача 12.
 
-- [ ] 1. В `kotlin/settings.gradle.kts` после `include("generator")` добавить `include("models")`.
-- [ ] 2. Тест `runtime/ColorValueSpecData.kt` и `runtime/ColorValueSpec.kt` (в `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/`):
+- [x] 1. В `kotlin/settings.gradle.kts` после `include("generator")` добавить `include("models")`.
+- [x] 2. Тест `runtime/ColorValueSpecData.kt` и `runtime/ColorValueSpec.kt` (в `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/`):
   ```kotlin
   package io.github.nakulov.uidesign.runtime
 
@@ -4966,23 +4965,24 @@
   import io.github.nakulov.kotestkit.withGivens
   import io.kotest.core.spec.style.BehaviorSpec
 
-  class ColorValueSpec : BehaviorSpec({
-      shouldReturnTest(makeOpaqueBlack(), options = TestOptions(name = "argb в пределах 32 бит")) {
-          ColorValue(OPAQUE_BLACK)
-      }
-
-      withGivens(
-          nameFn = { case -> "argb вне 32 бит: ${case.arg1}" },
-          case(arg1 = ARGB_ABOVE),
-          case(arg1 = ARGB_NEGATIVE),
-      ) { argb ->
-          shouldThrowWithMessageTest<IllegalArgumentException>(message = ARGB_MESSAGE) {
-              ColorValue(argb)
+  class ColorValueSpec :
+      BehaviorSpec({
+          shouldReturnTest(makeOpaqueBlack(), options = TestOptions(name = "argb в пределах 32 бит")) {
+              ColorValue(OPAQUE_BLACK)
           }
-      }
-  })
+
+          withGivens(
+              nameFn = { case -> "argb вне 32 бит: ${case.arg1}" },
+              case(arg1 = ARGB_ABOVE),
+              case(arg1 = ARGB_NEGATIVE),
+          ) { argb ->
+              shouldThrowWithMessageTest<IllegalArgumentException>(message = ARGB_MESSAGE) {
+                  ColorValue(argb)
+              }
+          }
+      })
   ```
-- [ ] 3. Код `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ColorValue.kt`:
+- [x] 3. Код `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ColorValue.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime
 
@@ -5008,7 +5008,7 @@
   /** Данные приложения: реализуют модели приложения (docs/project/contracts/format.md, «Примитивные типы»). */
   interface Payload
   ```
-- [ ] 4. `kotlin/models/build.gradle.kts`:
+- [x] 4. `kotlin/models/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.multiplatform)
@@ -5093,27 +5093,27 @@
       }
   }
 
-  // Порог — замер после рукописного runtime с округлением вниз (KT-TEST-7). Поднимается, не снижается.
+  // Порог — замер после ColorValue с округлением вниз (KT-TEST-7). Поднимается, не снижается.
   standards {
-      coverageMinBound = 0
+      coverageMinBound = 100
   }
   ```
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*ColorValueSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :models:generateModels` — `BUILD SUCCESSFUL`, в `kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/` — папки `foundation/`, `core/`, `components/`. Падает с ошибками `contracts/…, место: сообщение` — конструкция настоящих контрактов, которую план не учёл: остановиться и сообщить пользователю (ошибка плана).
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin :models:generateModels --rerun-tasks` и `git -C kotlin status --short` — пусто: сгенерированное в `build/`, в git ничего не появилось.
-- [ ] 8. Код выхода 1 и нетронутый вывод на контракте с ошибкой:
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*ColorValueSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :models:generateModels` — `BUILD SUCCESSFUL`, в `kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/` — папки `foundation/`, `core/`, `components/`. Падает с ошибками `contracts/…, место: сообщение` — конструкция настоящих контрактов, которую план не учёл: остановиться и сообщить пользователю (ошибка плана).
+- [x] 7. Запустить `kotlin/gradlew -p kotlin :models:generateModels --rerun-tasks` и `git -C kotlin status --short` — пусто: сгенерированное в `build/`, в git ничего не появилось.
+- [x] 8. Код выхода 1 и нетронутый вывод на контракте с ошибкой:
   - в `contracts/foundation/spacing/Spacing.json` временно добавить в корень поле `"alias": 1`;
   - запустить `kotlin/gradlew -p kotlin :models:generateModels` — `BUILD FAILED`, в выводе строка `contracts/foundation/spacing/Spacing.json, alias: неизвестное поле «alias»` и `finished with non-zero exit value 1`;
   - запустить `ls kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign` — `components`, `core`, `foundation`: вывод прошлого запуска на месте;
   - вернуть файл: `git checkout -- contracts/foundation/spacing/Spacing.json`, затем `git status --short contracts` — пусто.
-- [ ] 9. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: компиляция `commonMain` для Android и desktop, `check` обоих модулей. Ошибка компиляции сгенерированного кода — ошибка генератора: остановиться и сообщить пользователю с первой ошибкой компилятора. Затем `kotlin/gradlew -p kotlin :models:koverLog` — `application line coverage: N%`; в `kotlin/models/build.gradle.kts` `coverageMinBound = N` с округлением вниз, комментарий — «замер после ColorValue»; снова `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
-- [ ] 10. Коммит: «Модуль models собирается из контрактов» — тест `ColorValue` и код вместе.
+- [x] 9. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: компиляция `commonMain` для Android и desktop, `check` обоих модулей. Ошибка компиляции сгенерированного кода — ошибка генератора: остановиться и сообщить пользователю с первой ошибкой компилятора. Затем `kotlin/gradlew -p kotlin :models:koverLog` — `application line coverage: N%`; в `kotlin/models/build.gradle.kts` `coverageMinBound = N` с округлением вниз, комментарий — «замер после ColorValue»; снова `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
+- [x] 10. Коммит: «Модуль models собирается из контрактов» — тест `ColorValue` и код вместе.
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `generateModels` генерирует модели из `contracts/`, `models` компилируется для Android и desktop
-- [ ] Крайние случаи обработаны: ошибки чтения и связывания не трогают вывод (`GeneratorSpec`, шаг 8 задачи 11), код выхода 1 (шаг 8 задачи 11), вывод заменяется целиком (`DiskFilesSpec`), `argb` вне 32 бит (`ColorValueSpec`)
-- [ ] Документация: зона `kotlin/` — в PR 6
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `generateModels` генерирует модели из `contracts/`, `models` компилируется для Android и desktop
+- [x] Крайние случаи обработаны: ошибки чтения и связывания не трогают вывод (`GeneratorSpec`, шаг 8 задачи 11), код выхода 1 (шаг 8 задачи 11), вывод заменяется целиком (`DiskFilesSpec`), `argb` вне 32 бит (`ColorValueSpec`)
+- [x] Документация: зона `kotlin/` — в PR 6
 
 ## PR 6: поведение моделей проверено в CI
 **Объём:** `kotlin/models/src/desktopTest/` — спеки моделей; `.github/workflows/check.yml` — шаг «Модели Kotlin»; `docs/project/architecture/README.md`, `docs/project/README.md` — зона `kotlin/`; 13 файлов
