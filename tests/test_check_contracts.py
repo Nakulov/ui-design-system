@@ -369,7 +369,7 @@ def test_not_less_than_named_number() -> None:
 def test_not_less_than_named_string() -> None:
     label = prop("label", **{"$ref": "Label"})
     target = f"«a»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
-    kind = f"«b»: notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
+    kind = f"«b»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}"
 
     assert report(size(label, prop("a", notLessThan="label", **{"$ref": "Percent"})), PERCENT, LABEL) == [target]
     assert report(size(prop("low", type="integer"), prop("b", notLessThan="low", **{"$ref": "Label"})), LABEL) == [kind]
@@ -388,27 +388,40 @@ def test_not_less_than_itself() -> None:
     ]
 
 
-def test_not_less_than_without_single_number() -> None:
+def test_not_less_than_without_number() -> None:
+    message = f"notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}"
     numbers = [{"name": name, "type": "integer"} for name in ("count", "share")]
-    source = (SOURCE, {"type": "oneOf", "oneOf": numbers})
-    message = f"notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
-    names = (
-        SOURCE,
-        {"type": "oneOf", "oneOf": [{"name": "path", "type": "string"}, {"name": "url", "type": "string"}]},
-    )
-    one = (
-        SOURCE,
-        {"type": "oneOf", "oneOf": [{"name": "count", "type": "integer"}, {"name": "url", "type": "string"}]},
-    )
+    names = [{"name": name, "type": "string"} for name in ("path", "url")]
     contract = image(
         prop("low", type="integer"),
         prop("a", type="string", notLessThan="low"),
         prop("b", notLessThan="low", **{"$ref": "ImageSource"}),
     )
 
-    assert report(COMPONENT, APPEARANCE, source, contract) == [f"«a»: {message}", f"«b»: {message}"]
-    assert report(COMPONENT, APPEARANCE, names, contract) == [f"«a»: {message}", f"«b»: {message}"]
-    assert report(COMPONENT, APPEARANCE, one, contract) == [f"«a»: {message}"]
+    assert report(COMPONENT, APPEARANCE, (SOURCE, {"type": "oneOf", "oneOf": numbers}), contract) == [f"«a»: {message}"]
+    assert report(COMPONENT, APPEARANCE, (SOURCE, {"type": "oneOf", "oneOf": names}), contract) == [
+        f"«a»: {message}",
+        f"«b»: {message}",
+    ]
+
+
+def test_not_less_than_between_scales() -> None:
+    main = (
+        SIZE,
+        {
+            "type": "oneOf",
+            "oneOf": [{"$ref": "SizeScale", "inline": True}, {"$ref": "SizeCustom", "name": "custom"}],
+        },
+    )
+    scale = (SCALE, {"type": "enum", "valueType": "integer", "values": [{"name": "s", "value": 8}]})
+    custom = (
+        "contracts/foundation/size/definitions/SizeCustom.json",
+        {"type": "object", "properties": [prop("value", type="integer")]},
+    )
+    size_ref = {"$ref": "foundation/size/Size"}
+    contract = image(prop("low", **size_ref), prop("high", notLessThan="low", **size_ref))
+
+    assert report(COMPONENT, APPEARANCE, main, scale, custom, contract) == []
 
 
 def scale(kind: object, values: list[object], *others: tuple[str, dict]) -> list[str]:

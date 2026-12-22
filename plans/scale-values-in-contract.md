@@ -143,7 +143,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - PR 2: числовые шкалы несут свои величины
   - [x] Задача 8: величины `Spacing`, `Size`, `BorderWidth`, `CornerRadius` в контрактах
   - [x] Задача 9: `CornerRadius.custom`
-  - [ ] Задача 10: `notLessThan` сравнивает варианты шкал
+  - [x] Задача 10: `notLessThan` сравнивает варианты шкал
   - [ ] Задача 11: `LayoutDimension.max` не меньше `min`
   - [ ] Приёмка
 - PR 3: цвет тени — роль или пара цветов
@@ -890,7 +890,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - Изменить: `tests/test_contracts.py`, `tests/test_check_contracts.py`
 - Изменить: `docs/project/contracts/format.md` — правила 3 и 6 «Границ чисел»
 
-- [ ] 1. Падающие тесты:
+- [x] 1. Падающие тесты:
   - `tests/test_contracts.py`: в `errors` в словарь `files` добавить три контракта
     ```python
         scale = {"name": "Scale", "type": "enum", "valueType": "integer"}
@@ -946,8 +946,8 @@ PR 3 — цвет тени: роль или пара цветов:
         assert report(COMPONENT, APPEARANCE, main, scale, custom, contract) == []
     ```
     (длинные строки разнесёт `ruff format`)
-- [ ] 2. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov -k not_less_than` — падают: `assert [] == ['size.high: 8 — меньше «low» (16)']` и `assert ['«low»…', '«high»: notLessThan только у числа или oneOf с одним числовым вариантом …'] == []`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov -k not_less_than` — падают: `assert [] == ['size.high: 8 — меньше «low» (16)']` и `assert ['«low»…', '«high»: notLessThan только у числа или oneOf с одним числовым вариантом …'] == []`
+- [x] 3. Минимальный код:
   - `tools/registry/contracts.py`: метод `number` заменить на
     ```python
         def number(self, owner: Contract, prop: dict[str, Any], value: object) -> float | None:
@@ -1023,8 +1023,8 @@ PR 3 — цвет тени: роль или пара цветов:
             return kind.type == "oneOf" and any(registry.carries_number(variant) for variant in registry.variants(kind))
         return kind in NUMBERS
     ```
-- [ ] 4. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — `N passed`
-- [ ] 5. `docs/project/contracts/format.md`, «Границы чисел»: правило 3 заменить на
+- [x] 4. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — `N passed`
+- [x] 5. `docs/project/contracts/format.md`, «Границы чисел»: правило 3 заменить на
   ```
   3. `notLessThan` называет другое свойство того же объекта. Оба свойства — число или `oneOf`, в котором есть вариант
      с числом: значение закрытой шкалы с числовым `valueType` несёт свою величину `value`
@@ -1032,8 +1032,8 @@ PR 3 — цвет тени: роль или пара цветов:
      `integer` или `float`. Сравниваются числа выбранных вариантов; вариант без числа подходит всегда.
   ```
   правило 6 — дополнить: «У `notLessThan` между шкалами сравниваются их поля `value`: `require(max.value >= min.value)`.»
-- [ ] 6. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — код выхода 0
-- [ ] 7. Коммит — тесты и код вместе: «notLessThan сравнивает варианты шкал»
+- [x] 6. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — код выхода 0
+- [x] 7. Коммит — тесты и код вместе: «notLessThan сравнивает варианты шкал»
 
 ### Задача 11: `LayoutDimension.max` не меньше `min`
 - Изменить: `contracts/core/layout/definitions/LayoutDimension.json` — `notLessThan` у `max`

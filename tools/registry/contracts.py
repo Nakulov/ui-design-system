@@ -521,14 +521,52 @@ class Registry:  # noqa: D101
             value: Значение свойства; None — значения нет.
 
         Returns:
-            Само число, число именованного типа или число варианта `oneOf`; None — числа нет или тип неверный.
+            Само число, число именованного типа или число варианта `oneOf` (`variant_number`);
+            None — числа нет или тип неверный.
         """
         kind = self.primitive(owner, prop)
-        if isinstance(kind, Contract) and isinstance(value, dict) and len(value) == 1:
-            name, value = next(iter(value.items()))
-            kind = next((variant.target for variant in self.variants(kind) if variant.name == name), None)
-            kind, _, _ = expand(kind, prop)
-        return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
+        if not isinstance(kind, Contract):
+            return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
+        has_data = isinstance(value, dict) and len(value) == 1
+        name = next(iter(value)) if has_data else value
+        variant = next((v for v in self.variants(kind) if v.name == name and v.has_data == has_data), None)
+        return None if variant is None else self.variant_number(variant, value[name] if has_data else None)
+
+    def carries_number(self, variant: Variant) -> bool:
+        """Несёт ли вариант число для `notLessThan` (docs/project/contracts/format.md, «Границы чисел»).
+
+        Args:
+            variant: Вариант `oneOf`.
+
+        Returns:
+            True у значения закрытой шкалы с числовой величиной `value`, у числа, у именованного типа над числом
+            и у объекта со свойством `value` типа `integer` или `float`.
+        """
+        if not variant.has_data:
+            return PRIMITIVES["float"](variant.element.get("value"))
+        if isinstance(variant.target, Contract) and variant.target.type == "object":
+            return any(
+                prop["name"] == "value" and self.primitive(owner, prop) in NUMBERS
+                for owner, prop in self.declared_properties(variant.target)
+            )
+        return expand(variant.target, variant.element)[0] in NUMBERS
+
+    def variant_number(self, variant: Variant, data: object) -> float | None:
+        """Число варианта `oneOf` для `notLessThan` (docs/project/contracts/format.md, «Границы чисел»).
+
+        Args:
+            variant: Вариант.
+            data: Данные варианта; у варианта без данных — None.
+
+        Returns:
+            Величина `value` значения шкалы, данные-число или поле `value` объекта; None — числа нет или тип неверный.
+        """
+        if not self.carries_number(variant):
+            return None
+        if not variant.has_data:
+            return variant.element["value"]
+        number = data.get("value") if isinstance(data, dict) else data
+        return number if PRIMITIVES["float"](number) else None
 
     def primitive(self, owner: Contract, prop: dict[str, Any]) -> str | Contract | None:
         """Тип свойства; именованный тип раскрыт в примитив (docs/project/contracts/format.md, «Именованные типы»).

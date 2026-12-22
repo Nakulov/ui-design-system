@@ -11,7 +11,6 @@ from registry.contracts import (
     ROOT,
     Contract,
     Registry,
-    expand,
     id_path,
     is_element,
     is_preset,
@@ -244,13 +243,18 @@ def _role_messages(registry: Registry, kind: str | Contract, item: dict[str, Jso
 
 def _not_less_than_messages(registry: Registry, contract: Contract, prop: dict[str, Json]) -> Iterator[str]:
     other = next((item for item in _properties(contract) if item["name"] == prop["notLessThan"]), None)
-    if other is None or other is prop or registry.primitive(contract, other) not in NUMBERS:
+    if other is None or other is prop or not _has_number(registry, contract, other):
         yield f"«{prop['name']}»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
-    target = registry.resolve(contract, prop.get("$ref"))
-    variants = registry.variants(target) if target else []
-    numbers = [variant for variant in variants if expand(variant.target, {})[0] in NUMBERS]
-    if registry.primitive(contract, prop) not in NUMBERS and len(numbers) != 1:
-        yield f"«{prop['name']}»: notLessThan только у числа или oneOf с одним числовым вариантом {BOUNDS}"
+    if not _has_number(registry, contract, prop):
+        yield f"«{prop['name']}»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}"
+
+
+def _has_number(registry: Registry, contract: Contract, prop: dict[str, Json]) -> bool:
+    """Свойство — число или `oneOf` с вариантом, который несёт число (format.md, «Границы чисел»)."""
+    kind = registry.primitive(contract, prop)
+    if isinstance(kind, Contract):
+        return kind.type == "oneOf" and any(registry.carries_number(variant) for variant in registry.variants(kind))
+    return kind in NUMBERS
 
 
 def _variant_messages(registry: Registry, contract: Contract) -> Iterator[str]:
