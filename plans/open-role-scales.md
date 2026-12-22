@@ -112,7 +112,7 @@ PR 2 — шкалы стали открытыми:
   - [x] Задача 7: три шкалы — `role`
   - [x] Задача 8: README трёх шкал
   - [x] Задача 9: версия набора и отображение в Figma
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка в Figma в открытом PR 2, до слияния (`docs/project/figma/check.md`): «Построить foundation» и «Построить документацию» из `build/bundle.json` ветки; страницы `ColorRole`, `TypographyRole`, `Icon` — все роли с величинами; коллекция `ColorRole` — режимы `light` и `dark`, переключение меняет цвета на странице `Samples`; стиль эффекта тени с `custom` — цвет есть.
@@ -1121,12 +1121,12 @@ interface Icon {
 - [x] 4. Коммит: «Версия набора 0.19: в наборе контракты role».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/sync.py` и `python3 tools/presets.py` — `git status --porcelain` пуст.
-- [ ] Запустить `ruff format --check && ruff check && pytest -q && python3 tools/validate.py && npm --prefix figma-plugin run typecheck && npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `grep -rn "ColorRoleScale\|ColorRoleCustom\|TypographyRoleScale\|IconScale" contracts schemas tools docs/project figma themes screens` — пусто.
-- [ ] Крайние случаи обработаны: тень `custom` (`ElevationScale`) проходит валидатор, `bundle.values` совпал с эталоном (задача 7, шаг 7).
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам; проверка в Figma — в «После завершения».
-- [ ] Документация: README трёх шкал, `format.md`, `values.md`, `mapping.md` — обновлены; `build/bundle-before.json` удалён.
+- [x] Запустить `python3 tools/sync.py` и `python3 tools/presets.py` — `git status --porcelain` пуст.
+- [x] Запустить `ruff format --check && ruff check && pytest -q && python3 tools/validate.py && npm --prefix figma-plugin run typecheck && npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `grep -rn "ColorRoleScale\|ColorRoleCustom\|TypographyRoleScale\|IconScale" contracts schemas tools docs/project figma themes screens` — пусто.
+- [x] Крайние случаи обработаны: тень `custom` (`ElevationScale`) проходит валидатор, `bundle.values` совпал с эталоном (задача 7, шаг 7).
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам; проверка в Figma — в «После завершения».
+- [x] Документация: README трёх шкал, `format.md`, `values.md`, `mapping.md` — обновлены; `build/bundle-before.json` удалён.
 
 ## Открыто
 - нет
