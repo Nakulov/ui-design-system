@@ -59,6 +59,9 @@ internal data class Node(
             }
         }
 
+    fun getUnskippedChildren(key: String): List<Node> = getChildren(key)
+        .filterNot { child -> child.isSkipped }
+
     fun makeProblem(message: String, key: String? = null): Problem = Problem(
         file = file,
         place = key?.let { name -> getPlace(name) } ?: place,

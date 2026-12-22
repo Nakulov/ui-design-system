@@ -1,0 +1,36 @@
+package io.github.nakulov.uidesign.generator.linking
+
+import io.github.nakulov.uidesign.generator.reading.Checked
+import io.github.nakulov.uidesign.generator.reading.ContractSource
+
+// Битые ссылки — ошибки, тогда описаний нет: вывод не пишется по неполному графу.
+internal class Linker {
+
+    fun makeDeclarations(sources: List<ContractSource>): Checked<List<Declaration>> {
+        val index = ContractIndex(sources)
+        val graph = ContractGraph(index, sources)
+        val problems = graph.findProblems()
+        if (problems.isNotEmpty()) {
+            return Checked(value = emptyList(), problems = problems)
+        }
+        val resolver = TypeResolver(index, graph)
+        val values = ValueLinker(index, resolver)
+        val fields = FieldLinker(
+            index = index,
+            graph = graph,
+            resolver = resolver,
+            values = values,
+        )
+        val declarations = DeclarationLinker(
+            index = index,
+            graph = graph,
+            resolver = resolver,
+            fields = fields,
+            values = values,
+        )
+        return Checked(
+            value = graph.getReachable().mapNotNull { source -> declarations.findDeclaration(source) },
+            problems = emptyList(),
+        )
+    }
+}
