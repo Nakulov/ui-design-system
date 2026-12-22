@@ -102,7 +102,7 @@ kover {
     reports {
         filters {
             includes {
-                packages("$basePackage.runtime")
+                packages("$basePackage.runtime", "$basePackage.runtime.json")
             }
             excludes {
                 // KotlinValueClassFilter (intellij-coverage) не скрывает геттер value class, когда у класса есть
