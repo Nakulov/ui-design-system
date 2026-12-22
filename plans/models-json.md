@@ -261,7 +261,7 @@
   - [x] Задача 1: сборка знает kotlinx.serialization
   - [x] Задача 2: цвет читается из строки и пишется в неё
   - [x] Задача 3: цвет в JSON — строка
-  - [ ] Задача 4: `payload` без своего типа — дерево JSON
+  - [x] Задача 4: `payload` без своего типа — дерево JSON
   - [ ] Задача 5: `payload` — тип, зарегистрированный приложением
   - [ ] Приёмка
 - PR 2: формат `oneOf`, `base` и ролей разбирают рукописные сериализаторы
@@ -576,7 +576,7 @@
 - Создать: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/JsonPayload.kt`, `JsonPayloadSerializer.kt`.
 - Создать: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/runtime/JsonPayloadSpec.kt`, `JsonPayloadSpecData.kt`, `JsonPayloadSerializerSpec.kt`, `JsonPayloadSerializerSpecData.kt`.
 
-- [ ] 1. Тест: `null` запрещён; дерево разбирается и пишется как есть.
+- [x] 1. Тест: `null` запрещён; дерево разбирается и пишется как есть.
   `JsonPayloadSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime
@@ -642,7 +642,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `JsonPayload.kt`:
+- [x] 2. Минимальный код. `JsonPayload.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime
 
@@ -692,9 +692,9 @@
           JsonPayload(json = (decoder as JsonDecoder).decodeJsonElement())
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*JsonPayload*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Payload без своего типа — дерево JSON» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*JsonPayload*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Payload без своего типа — дерево JSON» — тест и код вместе
 
 ### Задача 5: `payload` — тип, зарегистрированный приложением
 - Создать: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/PayloadSerializer.kt`, `RegisteredPayload.kt`.
