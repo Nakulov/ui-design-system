@@ -1,0 +1,81 @@
+package io.github.nakulov.uidesign.runtime.json
+
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlin.reflect.KClass
+import kotlin.reflect.cast
+
+/**
+ * Вариант `oneOf` для [OneOfSerializer]: имя в JSON и вид записи (docs/project/contracts/format.md, «Запись
+ * значений»).
+ */
+sealed class OneOfVariant<T : Any>(
+    val name: String,
+) {
+
+    internal abstract fun isChosen(value: T): Boolean
+
+    internal abstract fun read(json: Json, data: JsonElement?): T
+
+    internal abstract fun write(json: Json, value: T): JsonElement
+
+    protected fun requireData(data: JsonElement?): JsonElement =
+        data ?: throw SerializationException(message = "«$name»: вариант с данными записывается объектом")
+
+    /** Вариант без данных — строка с именем: `"xs2"`. */
+    class Empty<T : Any>(
+        name: String,
+        private val value: T,
+    ) : OneOfVariant<T>(name) {
+
+        override fun isChosen(value: T): Boolean = value == this.value
+
+        override fun read(json: Json, data: JsonElement?): T {
+            if (data != null) {
+                throw SerializationException(message = "«$name»: вариант без данных записывается строкой")
+            }
+            return value
+        }
+
+        override fun write(json: Json, value: T): JsonElement = JsonPrimitive(value = name)
+    }
+
+    /** Вариант-объект — `{ "custom": { "value": 6 } }`: поля пишет сериализатор класса варианта. */
+    class Data<T : Any, V : T>(
+        name: String,
+        private val type: KClass<V>,
+        private val serializer: KSerializer<V>,
+    ) : OneOfVariant<T>(name) {
+
+        override fun isChosen(value: T): Boolean = type.isInstance(value)
+
+        override fun read(json: Json, data: JsonElement?): T = json.decodeFromJsonElement(serializer, requireData(data))
+
+        override fun write(json: Json, value: T): JsonElement = buildJsonObject {
+            put(key = name, element = json.encodeToJsonElement(serializer, type.cast(value)))
+        }
+    }
+
+    /** Вариант с одним значением — `{ "fixed": "m" }`: класс варианта хранит его в поле `value`. */
+    class Value<T : Any, V : T, I>(
+        name: String,
+        private val type: KClass<V>,
+        private val serializer: KSerializer<I>,
+        private val variantFunction: (I) -> V,
+        private val valueFunction: (V) -> I,
+    ) : OneOfVariant<T>(name) {
+
+        override fun isChosen(value: T): Boolean = type.isInstance(value)
+
+        override fun read(json: Json, data: JsonElement?): T =
+            variantFunction(json.decodeFromJsonElement(serializer, requireData(data)))
+
+        override fun write(json: Json, value: T): JsonElement = buildJsonObject {
+            put(key = name, element = json.encodeToJsonElement(serializer, valueFunction(type.cast(value))))
+        }
+    }
+}

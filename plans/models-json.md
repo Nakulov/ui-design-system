@@ -265,7 +265,7 @@
   - [x] Задача 5: `payload` — тип, зарегистрированный приложением
   - [x] Приёмка
 - PR 2: формат `oneOf`, `base` и ролей разбирают рукописные сериализаторы
-  - [ ] Задача 6: запись `oneOf`
+  - [x] Задача 6: запись `oneOf`
   - [ ] Задача 7: регистрация продукта — реализации `base`, роли, `payload`
   - [ ] Приёмка
 - PR 3: генератор выпускает модели, готовые к записи в JSON
@@ -882,7 +882,7 @@
 - Изменить: `kotlin/models/build.gradle.kts:106-114` — покрытие `runtime.json`.
 - Создать: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/runtime/json/Shape.kt`, `OneOfSerializerSpec.kt`, `OneOfSerializerSpecData.kt`.
 
-- [ ] 1. Тест:
+- [x] 1. Тест:
   - три вида вариантов разбираются и пишутся;
   - ошибки формы записи, незнакомого варианта и не-обёртки.
 
@@ -1016,7 +1016,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `JsonWrapper.kt`:
+- [x] 2. Минимальный код. `JsonWrapper.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime.json
 
@@ -1029,9 +1029,10 @@
   internal fun readWrapper(element: JsonElement, owner: String): Pair<String, JsonElement?> = when {
       element is JsonPrimitive && element.isString -> element.content to null
 
-      element is JsonObject && element.size == 1 -> element.entries
-          .single()
-          .toPair()
+      element is JsonObject && element.size == 1 ->
+          element.entries
+              .single()
+              .toPair()
 
       else -> throw SerializationException(
           message = "$owner: ожидается строка или объект с одним ключом, а не $element",
@@ -1095,8 +1096,7 @@
 
           override fun isChosen(value: T): Boolean = type.isInstance(value)
 
-          override fun read(json: Json, data: JsonElement?): T =
-              json.decodeFromJsonElement(serializer, requireData(data))
+          override fun read(json: Json, data: JsonElement?): T = json.decodeFromJsonElement(serializer, requireData(data))
 
           override fun write(json: Json, value: T): JsonElement = buildJsonObject {
               put(key = name, element = json.encodeToJsonElement(serializer, type.cast(value)))
@@ -1173,13 +1173,18 @@
               includes {
                   packages("$basePackage.runtime", "$basePackage.runtime.json")
               }
+              excludes {
+                  // KotlinValueClassFilter (intellij-coverage) не скрывает геттер value class, когда у класса есть
+                  // статическое поле Companion (его даёт @Serializable). Снять, когда это исправят в intellij-coverage.
+                  annotatedBy("$basePackage.runtime.ValueClassGetter")
+              }
           }
       }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*OneOfSerializerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «oneOf записывается строкой или объектом с одним ключом» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*OneOfSerializerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «oneOf записывается строкой или объектом с одним ключом» — тест и код вместе
 
 ### Задача 7: регистрация продукта — реализации `base`, роли, `payload`
 Одна задача: построитель регистрирует сразу реализации, роли и `payload`, а покрытие 100 проверяется на каждом `check`. Код без спеки этот порог не прошёл бы.
