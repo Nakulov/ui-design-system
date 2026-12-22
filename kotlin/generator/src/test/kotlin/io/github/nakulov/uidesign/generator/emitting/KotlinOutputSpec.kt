@@ -1,0 +1,66 @@
+package io.github.nakulov.uidesign.generator.emitting
+
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.withGivens
+import io.kotest.core.spec.style.BehaviorSpec
+
+class KotlinOutputSpec : BehaviorSpec({
+    withGivens(
+        nameFn = { case -> "вывод: ${case.arg1}" },
+        case(
+            arg1 = "именованный тип с границей",
+            arg2 = listOf(makeCountDeclaration()),
+            arg3 = listOf(makeCountFile()),
+        ),
+        case(
+            arg1 = "перечисление",
+            arg2 = listOf(makeSizingDeclaration()),
+            arg3 = listOf(makeSizingFile()),
+        ),
+        case(
+            arg1 = "шкала с общей величиной",
+            arg2 = listOf(makeSpacingDeclaration()),
+            arg3 = listOf(makeSpacingFile()),
+        ),
+        case(
+            arg1 = "роль с custom",
+            arg2 = listOf(makeTintDeclaration()),
+            arg3 = listOf(makeTintFile()),
+        ),
+        case(
+            arg1 = "реализация базовой модели",
+            arg2 = listOf(makeBoxDeclaration()),
+            arg3 = listOf(makeBoxFile()),
+        ),
+        case(
+            arg1 = "базовая модель",
+            arg2 = listOf(makeComponentDeclaration()),
+            arg3 = listOf(makeComponentFile()),
+        ),
+        case(
+            arg1 = "перечисление с величиной",
+            arg2 = listOf(makeWeightDeclaration()),
+            arg3 = listOf(makeWeightFile()),
+        ),
+        case(
+            arg1 = "объект без полей",
+            arg2 = listOf(makeDividerDeclaration()),
+            arg3 = listOf(makeDividerFile()),
+        ),
+        case(
+            arg1 = "обобщённый объект с коллекциями",
+            arg2 = listOf(makeFeedDeclaration()),
+            arg3 = listOf(makeFeedFile()),
+        ),
+        case(
+            arg1 = "файлы — по пути, не по порядку описаний",
+            arg2 = listOf(makeSpacingDeclaration(), makeCountDeclaration()),
+            arg3 = listOf(makeCountFile(), makeSpacingFile()),
+        ),
+    ) { _, declarations, expected ->
+        shouldReturnTest(expected) {
+            KotlinOutput(basePackage = OUTPUT_PACKAGE, declarations = declarations).makeFiles()
+        }
+    }
+})

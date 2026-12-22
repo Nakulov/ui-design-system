@@ -6,6 +6,7 @@ plugins {
 dependencies {
     // Дерево JsonElement без плагина сериализации: генератор читает контракты как дерево, классов под них нет.
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinpoet)
     testImplementation(libs.kotestkit)
 }
 
@@ -14,7 +15,7 @@ tasks.test {
     useJUnitPlatform()
 }
 
-// Порог — замер после связывания с округлением вниз (KT-TEST-7). Поднимается, не снижается.
+// Порог — замер после вывода Kotlin с округлением вниз (KT-TEST-7). Поднимается, не снижается.
 standards {
-    coverageMinBound = 97
+    coverageMinBound = 98
 }

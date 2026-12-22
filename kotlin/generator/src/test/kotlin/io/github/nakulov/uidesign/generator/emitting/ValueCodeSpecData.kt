@@ -1,0 +1,44 @@
+package io.github.nakulov.uidesign.generator.emitting
+
+import com.squareup.kotlinpoet.CodeBlock
+import io.github.nakulov.uidesign.generator.linking.Name
+import io.github.nakulov.uidesign.generator.linking.TypeUse
+import io.github.nakulov.uidesign.generator.linking.Value
+import io.github.nakulov.uidesign.generator.reading.Constructs
+import kotlinx.serialization.json.JsonPrimitive
+
+const val OUTPUT_PACKAGE = "io.github.nakulov.uidesign"
+const val PADDING_CODE = "io.github.nakulov.uidesign.core.padding.Padding.All(`value` = " +
+    "io.github.nakulov.uidesign.foundation.spacing.Spacing.Zero)"
+const val TRANSLUCENT_CODE = "io.github.nakulov.uidesign.runtime.ColorValue(argb = 0x141E2B44L)"
+const val OPAQUE_CODE = "io.github.nakulov.uidesign.runtime.ColorValue(argb = 0xFFC9A227L)"
+const val PLAIN_CODE = "io.github.nakulov.uidesign.core.appearance.Appearance.Plain()"
+
+// `CodeBlock` равен другому по тексту: `equals` KotlinPoet сравнивает `toString`.
+fun makeCode(text: String): CodeBlock {
+    return CodeBlock.of(text)
+}
+
+internal fun makeLiteral(kind: String, json: JsonPrimitive): Value {
+    return Value.Literal(kind = kind, json = json)
+}
+
+internal fun makeSpacingZero(): Value {
+    return Value.Single(
+        type = TypeUse.Declared(name = Name(entity = "foundation/spacing", simple = "Spacing"), variant = "zero"),
+    )
+}
+
+internal fun makePaddingValue(): Value {
+    return Value.Construct(
+        type = TypeUse.Declared(name = Name(entity = "core/padding", simple = "Padding"), variant = "all"),
+        arguments = listOf(Constructs.VALUE to makeSpacingZero()),
+    )
+}
+
+internal fun makePlainValue(): Value {
+    return Value.Construct(
+        type = TypeUse.Declared(name = Name(entity = "core/appearance", simple = "Appearance"), variant = "plain"),
+        arguments = emptyList(),
+    )
+}
