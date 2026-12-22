@@ -16,6 +16,10 @@ internal fun makeFixtureSchema(): TextFile {
     return TextFile(path = SCHEMA_FILE_NAME, text = FIXTURE_TEXT)
 }
 
+internal fun makeFixtureThemes(): List<TextFile> {
+    return listOf(TextFile(path = "Tint.values.json", text = FIXTURE_TEXT))
+}
+
 internal fun makeOutputFiles(): List<TextFile> {
     return listOf(TextFile(path = OUTPUT_PATH, text = OUTPUT_TEXT))
 }

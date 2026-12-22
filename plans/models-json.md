@@ -283,7 +283,7 @@
   - [x] Задача 15: спека образцов
   - [x] Приёмка
 - PR 6: образцы контрактов проходят разбор и запись
-  - [ ] Задача 16: генератор читает тему и пишет спеку образцов
+  - [x] Задача 16: генератор читает тему и пишет спеку образцов
   - [ ] Задача 17: CI и устройство репозитория описывают чтение темы
   - [ ] Приёмка
 - PR 7: long-ветка содержит свежий `dev`
@@ -4038,7 +4038,7 @@
 - Создать: `kotlin/generator/src/test/fixtures/input/themes/default/Tint.values.json`, `Palette.json` — по одной строке `{}`.
 - Изменить: `kotlin/models/build.gradle.kts` — вход темы, тестовый вывод, ресурсы образцов.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   Фикстуры `Tint.values.json` и `Palette.json` — текст `{}` и перевод строки.
 
   `DiskFilesSpecData.kt` — добавить:
@@ -4164,7 +4164,7 @@
             }
         }
     ```
-- [ ] 2. Минимальный код. `GeneratorFiles.kt`:
+- [x] 2. Минимальный код. `GeneratorFiles.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.files
 
@@ -4400,9 +4400,9 @@
         }
     }
     ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :models:desktopTest --tests '*SamplesSpec*'` — `BUILD SUCCESSFUL`, 57 тестов: 48 с `Component`, 7 с `Event`, 2 с `Layout`. Если образец падает — ⚠️ стоп: показать путь поля из отчёта пользователю. Это ошибка генератора или образца; образец не править. Если генерация падает на `getValue` в `SamplesSpecOutput`, значит, у сущности с образцами публичный тип назван не по имени сущности — ⚠️ стоп, сообщить пользователю.
-- [ ] 5. Коммит «Образцы контрактов проходят разбор и запись» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :models:desktopTest --tests '*SamplesSpec*'` — `BUILD SUCCESSFUL`, 57 тестов: 48 с `Component`, 7 с `Event`, 2 с `Layout`. Если образец падает — ⚠️ стоп: показать путь поля из отчёта пользователю. Это ошибка генератора или образца; образец не править. Если генерация падает на `getValue` в `SamplesSpecOutput`, значит, у сущности с образцами публичный тип назван не по имени сущности — ⚠️ стоп, сообщить пользователю.
+- [x] 5. Коммит «Образцы контрактов проходят разбор и запись» — тест и код вместе
 
 ### Задача 17: CI и устройство репозитория описывают чтение темы
 - Изменить: `docs/project/architecture/README.md:8,24,47`.

@@ -10,7 +10,8 @@ import io.kotest.matchers.shouldBe
 
 class DiskFilesSpec : BehaviorSpec({
     val output = tempdir().toPath()
-    val files = makeDiskFiles(output)
+    val testOutput = tempdir().toPath()
+    val files = makeDiskFiles(output, testOutput)
 
     shouldReturnTest(
         makeFixtureContracts(),
@@ -23,12 +24,29 @@ class DiskFilesSpec : BehaviorSpec({
         files.readSchema()
     }
 
+    shouldReturnTest(
+        makeFixtureThemes(),
+        options = TestOptions(name = "папка темы: только файлы <Роль>.values.json"),
+    ) {
+        files.readThemes()
+    }
+
     given(name = "в папке вывода старый файл") {
         writeStaleFile(output)
         `when` {
             files.replaceOutput(makeOutputFiles())
             then {
                 readTree(output) shouldBe makeReplacedTree()
+            }
+        }
+    }
+
+    given(name = "в папке тестового вывода старый файл") {
+        writeStaleFile(testOutput)
+        `when` {
+            files.replaceTestOutput(makeOutputFiles())
+            then {
+                readTree(testOutput) shouldBe makeReplacedTree()
             }
         }
     }

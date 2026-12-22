@@ -18,7 +18,9 @@ class GeneratorSpec : BehaviorSpec({
 
     val files = mockk<GeneratorFiles> {
         every { readSchema() } returns makeGeneratorSchema()
+        every { readThemes() } returns emptyList()
         justRun { replaceOutput(any()) }
+        justRun { replaceTestOutput(any()) }
     }
     val generator = Generator(
         files,
@@ -35,7 +37,9 @@ class GeneratorSpec : BehaviorSpec({
                 verifySequence {
                     files.readSchema()
                     files.readContracts()
+                    files.readThemes()
                     files.replaceOutput(makeSampleOutput())
+                    files.replaceTestOutput(makeSampleTestOutput())
                 }
             }
         }
@@ -104,6 +108,21 @@ class GeneratorSpec : BehaviorSpec({
                 verifySequence {
                     files.readSchema()
                     files.readContracts()
+                }
+            }
+        }
+    }
+
+    given(name = "роль без имён в теме: ошибка, вывод не тронут") {
+        every { files.readContracts() } returns makeRoleContracts()
+        `when` {
+            val problems = generator.generate()
+            then {
+                problems shouldBe makeThemeProblems()
+                verifySequence {
+                    files.readSchema()
+                    files.readContracts()
+                    files.readThemes()
                 }
             }
         }

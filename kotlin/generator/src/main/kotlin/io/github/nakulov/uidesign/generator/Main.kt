@@ -5,21 +5,32 @@ import io.github.nakulov.uidesign.generator.reading.Constructs
 import kotlin.io.path.Path
 import kotlin.system.exitProcess
 
-private const val ARGUMENT_COUNT = 4
-private const val USAGE = "Запуск: generator <папка contracts> <contract.schema.json> <папка вывода> <пакет>"
+private const val ARGUMENT_COUNT = 6
+private const val CONTRACTS_INDEX = 0
+private const val SCHEMA_INDEX = 1
+private const val THEMES_INDEX = 2
+private const val OUTPUT_INDEX = 3
+private const val TEST_OUTPUT_INDEX = 4
+private const val PACKAGE_INDEX = 5
+private const val USAGE = "Запуск: generator <папка contracts> <contract.schema.json> <папка темы> <папка вывода> " +
+    "<папка тестового вывода> <пакет>"
 
-/** Генератор моделей Kotlin: контракты и схема → файлы Kotlin в папке вывода; ошибки — в stderr и код 1. */
+/**
+ * Генератор моделей Kotlin: контракты, схема и имена ролей темы → модели в папке вывода и спека образцов в папке
+ * тестового вывода; ошибки — в stderr и код 1.
+ */
 fun main(args: Array<String>) {
     if (args.size != ARGUMENT_COUNT) {
         System.err.println(USAGE)
         exitProcess(status = 1)
     }
-    val (contracts, schema, output) = args
-    val basePackage = args.last()
+    val basePackage = args[PACKAGE_INDEX]
     val files = DiskFiles(
-        contracts = Path(contracts),
-        schema = Path(schema),
-        output = Path(output),
+        contracts = Path(args[CONTRACTS_INDEX]),
+        schema = Path(args[SCHEMA_INDEX]),
+        themes = Path(args[THEMES_INDEX]),
+        output = Path(args[OUTPUT_INDEX]),
+        testOutput = Path(args[TEST_OUTPUT_INDEX]),
     )
     val generator = Generator(
         files,

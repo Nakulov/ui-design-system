@@ -50,6 +50,43 @@ public object UiDesignJson {
 }
 """
 
+const val ROLE_PATH = "foundation/tint/Tint.json"
+const val ROLE_CONTRACT = """{"name": "Tint", "type": "role", "valueType": "color"}"""
+const val SAMPLE_SPEC_KOTLIN = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign
+
+import io.github.nakulov.kotestkit.serialization.withJson
+import io.github.nakulov.uidesign.runtime.JsonPayload
+import io.kotest.core.spec.style.BehaviorSpec
+
+public class SamplesSpec : BehaviorSpec({
+    withJson(
+        json = UiDesignJson {
+            payload<JsonPayload>()
+        },
+    ) {
+    }
+})
+"""
+
+internal fun makeSampleTestOutput(): List<TextFile> {
+    return listOf(TextFile(path = "io/github/nakulov/uidesign/SamplesSpec.kt", text = SAMPLE_SPEC_KOTLIN))
+}
+
+internal fun makeRoleContracts(): List<TextFile> {
+    return listOf(TextFile(path = ROLE_PATH, text = ROLE_CONTRACT))
+}
+
+internal fun makeThemeProblems(): List<Problem> {
+    return listOf(
+        Problem(
+            file = "themes/default/Tint.values.json",
+            place = "",
+            message = "нет имён ролей: ожидается modes[0].values",
+        ),
+    )
+}
+
 internal fun makeGeneratorSchema(): TextFile {
     return TextFile(path = SCHEMA_FILE_NAME, text = "{}")
 }
