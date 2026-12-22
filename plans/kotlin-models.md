@@ -200,7 +200,7 @@
   - [x] Приёмка
 - PR 5: модели собираются из контрактов задачей Gradle
   - [x] Задача 9: файлы на диске
-  - [ ] Задача 10: генератор и точка входа
+  - [x] Задача 10: генератор и точка входа
   - [ ] Задача 11: модуль `models`, `ColorValue` и `generateModels`
   - [ ] Приёмка
 - PR 6: поведение моделей проверено в CI
@@ -4705,7 +4705,7 @@
 - Создать: `GeneratorSpec.kt`, `GeneratorSpecData.kt`
 - Изменить: `kotlin/generator/build.gradle.kts` — mockk, исключение `MainKt`, порог
 
-- [ ] 1. В `kotlin/generator/build.gradle.kts`: в `dependencies` добавить `testImplementation(libs.mockk)`; в конец файла:
+- [x] 1. В `kotlin/generator/build.gradle.kts`: в `dependencies` добавить `testImplementation(libs.mockk)`; в конец файла:
   ```kotlin
   kover {
       reports {
@@ -4719,7 +4719,7 @@
       }
   }
   ```
-- [ ] 2. Тест `GeneratorSpecData.kt` (строки сырой строки `SAMPLE_KOTLIN` — с начала строки, без отступа плана):
+- [x] 2. Тест `GeneratorSpecData.kt` (строки сырой строки `SAMPLE_KOTLIN` — с начала строки, без отступа плана):
   ```kotlin
   package io.github.nakulov.uidesign.generator
 
@@ -4860,7 +4860,7 @@
   })
   ```
   `any()` — член `MockKMatcherScope` в блоках `every` и `justRun`, импорт не нужен.
-- [ ] 3. Код `Generator.kt`:
+- [x] 3. Код `Generator.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator
 
@@ -4910,7 +4910,8 @@
           System.err.println(USAGE)
           exitProcess(status = 1)
       }
-      val (contracts, schema, output, basePackage) = args
+      val (contracts, schema, output) = args
+      val basePackage = args.last()
       val files = DiskFiles(
           contracts = Path(contracts),
           schema = Path(schema),
@@ -4928,9 +4929,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :generator:koverLog` — `application line coverage: N%`; поднять `coverageMinBound` до N с округлением вниз, комментарий — «замер после генератора»; снова `:generator:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит: «Генератор: чтение, связывание и вывод с кодом выхода».
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :generator:koverLog` — `application line coverage: N%`; поднять `coverageMinBound` до N с округлением вниз, комментарий — «замер после генератора»; снова `:generator:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит: «Генератор: чтение, связывание и вывод с кодом выхода».
 
 ### Задача 11: модуль `models`, `ColorValue` и `generateModels`
 - Изменить: `kotlin/settings.gradle.kts` — `include("models")`

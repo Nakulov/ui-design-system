@@ -1,0 +1,64 @@
+package io.github.nakulov.uidesign.generator
+
+import io.github.nakulov.uidesign.generator.files.TextFile
+import io.github.nakulov.uidesign.generator.reading.Problem
+
+const val GENERATOR_PACKAGE = "io.github.nakulov.uidesign"
+const val SAMPLE_PATH = "core/sample/Sample.json"
+const val SAMPLE_CONTRACT = """{"name": "Sample", "type": "integer", "min": 0}"""
+const val UNKNOWN_CONTRACT = """{"name": "Sample", "type": "integer", "alias": 1}"""
+const val BROKEN_CONTRACT = """{"name": "Broken", "type": "object", "extends": "Missing"}"""
+const val SAMPLE_KOTLIN = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.sample
+
+import kotlin.jvm.JvmInline
+
+@JvmInline
+public value class Sample(
+    public val `value`: Int,
+) {
+    init {
+        require(`value` >= 0) { "value: меньше 0" }
+    }
+}
+"""
+
+internal fun makeGeneratorSchema(): TextFile {
+    return TextFile(path = "contract.schema.json", text = "{}")
+}
+
+internal fun makeSampleContracts(): List<TextFile> {
+    return listOf(TextFile(path = SAMPLE_PATH, text = SAMPLE_CONTRACT))
+}
+
+internal fun makeSampleOutput(): List<TextFile> {
+    return listOf(TextFile(path = "io/github/nakulov/uidesign/core/sample/Sample.kt", text = SAMPLE_KOTLIN))
+}
+
+internal fun makeUnknownContracts(): List<TextFile> {
+    return listOf(TextFile(path = SAMPLE_PATH, text = UNKNOWN_CONTRACT))
+}
+
+internal fun makeUnknownProblems(): List<Problem> {
+    return listOf(
+        Problem(
+            file = "contracts/$SAMPLE_PATH",
+            place = "alias",
+            message = "неизвестное поле «alias»",
+        ),
+    )
+}
+
+internal fun makeBrokenContracts(): List<TextFile> {
+    return listOf(TextFile(path = "core/broken/Broken.json", text = BROKEN_CONTRACT))
+}
+
+internal fun makeBrokenGeneratorProblems(): List<Problem> {
+    return listOf(
+        Problem(
+            file = "contracts/core/broken/Broken.json",
+            place = "",
+            message = "контракт «Missing» не найден",
+        ),
+    )
+}
