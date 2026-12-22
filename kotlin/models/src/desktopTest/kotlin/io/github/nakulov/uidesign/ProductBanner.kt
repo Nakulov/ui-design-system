@@ -19,8 +19,6 @@ import kotlinx.serialization.Serializable
 data class ProductBanner(
     @SerialName("title")
     val title: String,
-    @SerialName("id")
-    override val id: ComponentId? = null,
     @SerialName("layout")
     override val layout: Layout = Layout(
         width = LayoutDimension(sizing = LayoutSizing.Hug),
@@ -30,6 +28,8 @@ data class ProductBanner(
     override val padding: Padding = Padding.All(value = Spacing.Zero),
     @SerialName("appearance")
     override val appearance: Appearance = Appearance.Plain(),
+    @SerialName("id")
+    override val id: ComponentId? = null,
     @SerialName("indicators")
     override val indicators: List<ComponentIndicator>? = null,
     @SerialName("events")

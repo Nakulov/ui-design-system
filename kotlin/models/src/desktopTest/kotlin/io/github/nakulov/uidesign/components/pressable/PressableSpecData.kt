@@ -11,6 +11,8 @@ import io.github.nakulov.uidesign.core.layout.LayoutSizing
 import io.github.nakulov.uidesign.core.padding.Padding
 import io.github.nakulov.uidesign.foundation.spacing.Spacing
 
+const val MIXED_MESSAGE = "pressed: другая реализация, чем default"
+
 fun makeHugLayout(): Layout {
     return Layout(
         width = LayoutDimension(sizing = LayoutSizing.Hug),
@@ -28,8 +30,6 @@ fun makeLeaf(): Component {
         override val events: Set<Event>? = null
     }
 }
-
-const val MIXED_MESSAGE = "pressed: другая реализация, чем default"
 
 fun makeOtherLeaf(): Component {
     return object : Component {

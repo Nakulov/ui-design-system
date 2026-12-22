@@ -27,6 +27,10 @@ const val SEVERAL_VARIANTS_ORDER_CODE = "require(((max as? io.github.nakulov.uid
     ".toDouble() ?: (max as? io.github.nakulov.uidesign.components.text.Length.Box)?.value?.toDouble() ?: " +
     "Double.POSITIVE_INFINITY) >= min.toDouble()) { \"max: меньше min\" }\n"
 const val NO_NUMBER_MESSAGE = "max: notLessThan у oneOf «components/text/Label» без числового варианта"
+const val SAME_IMPLEMENTATION_CODE =
+    "require(pressed::class == default::class) { \"pressed: другая реализация, чем default\" }\n"
+const val NOT_EMPTY_CODE = "require(items == null || items.isNotEmpty()) { \"items: пустой массив\" }\n"
+const val NO_CHECK_CODE = ""
 
 internal fun makeNamedOrderFields(): List<Field> {
     val count = TypeUse.Declared(name = makeCountName())
@@ -94,11 +98,6 @@ internal fun makeNoNumberVariantOrderFields(): List<Field> {
         ),
     )
 }
-
-const val SAME_IMPLEMENTATION_CODE =
-    "require(pressed::class == default::class) { \"pressed: другая реализация, чем default\" }\n"
-const val NOT_EMPTY_CODE = "require(items == null || items.isNotEmpty()) { \"items: пустой массив\" }\n"
-const val NO_CHECK_CODE = ""
 
 internal fun makeStatesFields(): List<Field> {
     return listOf(

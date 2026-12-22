@@ -13,7 +13,6 @@ import io.github.nakulov.uidesign.generator.linking.Name
 
 private const val BUILDER = "UiDesignJsonBuilder"
 private const val CUSTOM_ROLE = "CustomRole"
-private const val CUSTOM_CLASS = "Custom"
 private const val ROLES = "roles"
 private const val CONFIGURE = "configureConsumer"
 private const val INVOKE = "invoke"
@@ -67,7 +66,7 @@ internal class RegistrationEmitter(
                 names.getJsonClass(CUSTOM_ROLE),
                 KotlinNames.SERIALIZER,
                 types.getTypeName(declaration.valueType),
-                role.nestedClass(CUSTOM_CLASS),
+                role.nestedClass(KotlinNames.CUSTOM_CLASS),
             )
         } else {
             CodeBlock.builder()

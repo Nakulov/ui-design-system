@@ -28,16 +28,15 @@ internal class KotlinNames(
         const val NAME_FORMAT = "%N"
         const val STRING_FORMAT = "%S"
         const val ARGUMENT_FORMAT = "%N·=·%L"
+        const val ENTRY = "UiDesignJson"
+        const val CUSTOM_CLASS = "Custom"
 
         val SERIALIZABLE = ClassName(SERIALIZATION, SERIALIZABLE_CLASS)
         val SERIAL_NAME = ClassName(SERIALIZATION, SERIAL_NAME_CLASS)
+        val JSON = ClassName(JSON_PACKAGE, JSON_CLASS)
         val SERIALIZER = MemberName(SERIALIZATION, SERIALIZER_FUNCTION)
 
         fun toPascal(name: String): String = name.replaceFirstChar { char -> char.uppercaseChar() }
-
-        const val ENTRY = "UiDesignJson"
-
-        val JSON = ClassName(JSON_PACKAGE, JSON_CLASS)
 
         fun toCamel(name: String): String = name.replaceFirstChar { char -> char.lowercaseChar() }
     }
