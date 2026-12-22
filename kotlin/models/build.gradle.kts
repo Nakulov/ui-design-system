@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kotlin.multiplatform.library)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.standards.kotlin)
 }
 
@@ -60,10 +61,15 @@ kotlin {
     sourceSets {
         commonMain {
             kotlin.srcDir(generateModels)
+            // Модели — в API модуля: продукт разбирает их тем же kotlinx.serialization.
+            dependencies {
+                api(libs.kotlinx.serialization.json)
+            }
         }
         named(/* name = */ "desktopTest") {
             dependencies {
                 implementation(libs.kotestkit)
+                implementation(libs.kotestkit.serialization)
             }
         }
     }
@@ -97,6 +103,11 @@ kover {
         filters {
             includes {
                 packages("$basePackage.runtime")
+            }
+            excludes {
+                // KotlinValueClassFilter (intellij-coverage) не скрывает геттер value class, когда у класса есть
+                // статическое поле Companion (его даёт @Serializable). Снять, когда это исправят в intellij-coverage.
+                annotatedBy("$basePackage.runtime.ValueClassGetter")
             }
         }
     }

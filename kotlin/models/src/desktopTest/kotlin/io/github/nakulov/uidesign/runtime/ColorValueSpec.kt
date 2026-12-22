@@ -27,4 +27,35 @@ class ColorValueSpec : BehaviorSpec({
             ColorValue(argb)
         }
     }
+
+    withGivens(
+        nameFn = { case -> "запись цвета: ${case.arg1}" },
+        case(arg1 = OPAQUE_HEX, arg2 = makeOpaqueColor()),
+        case(arg1 = TRANSLUCENT_HEX, arg2 = makeTranslucentColor()),
+    ) { hex, expected ->
+        shouldReturnTest(expected) {
+            ColorValue(hex)
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "запись не по формату: ${case.arg1}" },
+        case(arg1 = LOWERCASE_HEX, arg2 = LOWERCASE_MESSAGE),
+        case(arg1 = SHORT_HEX, arg2 = SHORT_MESSAGE),
+    ) { hex, message ->
+        shouldThrowWithMessageTest<IllegalArgumentException>(message = message) {
+            ColorValue(hex)
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "кратчайшая запись: ${case.arg2}" },
+        case(arg1 = makeOpaqueColor(), arg2 = OPAQUE_HEX),
+        case(arg1 = makeTranslucentColor(), arg2 = TRANSLUCENT_HEX),
+        case(arg1 = makeLowestColor(), arg2 = TRANSPARENT_HEX),
+    ) { color, expected ->
+        shouldReturnTest(expected) {
+            color.toHex()
+        }
+    }
 })
