@@ -14,6 +14,7 @@ import io.github.nakulov.uidesign.generator.reading.Constructs
 import kotlinx.serialization.json.JsonPrimitive
 
 const val SIZE_FIXED_VARIANT = "fixed"
+const val ENTRY_PATH = "io/github/nakulov/uidesign/UiDesignJson.kt"
 const val COUNT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.text
 
@@ -279,6 +280,80 @@ public data class Feed<T : Component>(
     public val banner: Banner<out Component>? = null,
 )
 """
+const val ENTRY_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign
+
+import io.github.nakulov.uidesign.runtime.json.UiDesignJsonBuilder
+import kotlinx.serialization.json.Json
+
+/**
+ * Json моделей дизайн-системы: реализации библиотеки уже зарегистрированы, продукт добавляет
+ * свои в [configureConsumer] — `component<…>()`, роли шкал, `payload<…>()`. Повтор регистрации —
+ * [IllegalArgumentException]; ошибки разбора и записи — `SerializationException`, наследник
+ * [IllegalArgumentException].
+ */
+public object UiDesignJson {
+    public operator fun invoke(configureConsumer: UiDesignJsonBuilder.() -> Unit = {}): Json {
+        val builder = UiDesignJsonBuilder()
+        configureConsumer(builder)
+        return builder.build()
+    }
+}
+"""
+const val BOX_ENTRY_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign
+
+import io.github.nakulov.uidesign.components.box.Box
+import io.github.nakulov.uidesign.core.component.component
+import io.github.nakulov.uidesign.runtime.json.UiDesignJsonBuilder
+import kotlinx.serialization.json.Json
+
+/**
+ * Json моделей дизайн-системы: реализации библиотеки уже зарегистрированы, продукт добавляет
+ * свои в [configureConsumer] — `component<…>()`, роли шкал, `payload<…>()`. Повтор регистрации —
+ * [IllegalArgumentException]; ошибки разбора и записи — `SerializationException`, наследник
+ * [IllegalArgumentException].
+ */
+public object UiDesignJson {
+    public operator fun invoke(configureConsumer: UiDesignJsonBuilder.() -> Unit = {}): Json {
+        val builder = UiDesignJsonBuilder()
+        builder.component<Box>()
+        configureConsumer(builder)
+        return builder.build()
+    }
+}
+"""
+const val COMPONENT_REGISTRATION_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.component
+
+import io.github.nakulov.uidesign.runtime.json.UiDesignJsonBuilder
+import kotlinx.serialization.serializer
+
+public inline fun <reified T : Component> UiDesignJsonBuilder.component() {
+    implementation(base = Component::class, type = T::class, serializer = serializer<T>())
+}
+"""
+const val TINT_REGISTRATION_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.foundation.colorrole
+
+import io.github.nakulov.uidesign.runtime.ColorValue
+import io.github.nakulov.uidesign.runtime.json.CustomRole
+import io.github.nakulov.uidesign.runtime.json.UiDesignJsonBuilder
+import kotlinx.serialization.serializer
+
+public fun UiDesignJsonBuilder.tints(vararg roles: Tint) {
+    roles(
+        type = Tint::class,
+        scale = "Tint",
+        roles = roles.toList(),
+        custom = CustomRole(
+            serializer = serializer<ColorValue>(),
+            roleFunction = { value -> Tint.Custom(value = value) },
+            valueFunction = { role -> role.value },
+        ),
+    )
+}
+"""
 
 internal fun makeComponentDeclaration(): Declaration {
     return Declaration.BaseType(
@@ -521,6 +596,28 @@ internal fun makeFrameFiles(): List<TextFile> {
             text = SIZE_FIXED_SERIALIZER_TEXT,
         ),
         TextFile(path = "io/github/nakulov/uidesign/core/size/SizeSerializer.kt", text = SIZE_SERIALIZER_TEXT),
+    )
+}
+
+internal fun makeEntryFile(): TextFile {
+    return TextFile(path = ENTRY_PATH, text = ENTRY_TEXT)
+}
+
+internal fun makeBoxEntryFile(): TextFile {
+    return TextFile(path = ENTRY_PATH, text = BOX_ENTRY_TEXT)
+}
+
+internal fun makeComponentRegistrationFile(): TextFile {
+    return TextFile(
+        path = "io/github/nakulov/uidesign/core/component/ComponentRegistration.kt",
+        text = COMPONENT_REGISTRATION_TEXT,
+    )
+}
+
+internal fun makeTintRegistrationFile(): TextFile {
+    return TextFile(
+        path = "io/github/nakulov/uidesign/foundation/colorrole/TintRegistration.kt",
+        text = TINT_REGISTRATION_TEXT,
     )
 }
 

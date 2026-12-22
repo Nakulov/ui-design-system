@@ -10,6 +10,8 @@ import io.github.nakulov.uidesign.generator.linking.Variant
 import io.github.nakulov.uidesign.generator.reading.Constructs
 
 private const val REQUIRE_FORMAT = "require(%L)·{·%S·}"
+private const val SAME_CLASS_FORMAT = "%N::class·==·%N::class"
+private const val NOT_EMPTY_FORMAT = "%N·==·null·||·%N.isNotEmpty()"
 private const val COMPARISON_FORMAT = "%N·%L·%L"
 private const val OPTIONAL_FORMAT = "%N·==·null·||·%L"
 private const val ORDER_FORMAT = "%L·>=·%L"
@@ -30,6 +32,8 @@ private val NUMBERS = setOf(TypeUse.Primitive(kind = Constructs.INTEGER), TypeUs
 
 // Границы чисел — `require` в конструкторе (docs/project/contracts/format.md, «Границы чисел», правило 6). У
 // `notLessThan` сравниваются числа: вариант без числа даёт бесконечность и подходит всегда (правило 3).
+// `defaultsTo` у параметра — та же реализация, что у поля по умолчанию (format.md:457); необязательный массив —
+// не пустой (правило 5 «Записи значений»).
 internal class RequireCode(
     private val declarations: Map<Name, Declaration>,
     private val types: TypeNames,
@@ -52,7 +56,19 @@ internal class RequireCode(
     private fun getChecks(field: Field, fields: List<Field>): List<Pair<CodeBlock, String>> {
         val order = fields.firstOrNull { sibling -> sibling.name == field.notLessThan }
             ?.let { lower -> getOrder(field, lower) to "${field.name}: меньше ${lower.name}" }
-        return getBoundChecks(field) + listOfNotNull(order)
+        val sameImplementation = fields.firstOrNull { sibling ->
+            field.type == TypeUse.Parameter && sibling.name == field.defaultsTo
+        }
+            ?.let { default ->
+                CodeBlock.of(SAME_CLASS_FORMAT, field.name, default.name) to
+                    "${field.name}: другая реализация, чем ${default.name}"
+            }
+        val notEmpty = if (!field.isRequired && field.type is TypeUse.Items) {
+            CodeBlock.of(NOT_EMPTY_FORMAT, field.name, field.name) to "${field.name}: пустой массив"
+        } else {
+            null
+        }
+        return getBoundChecks(field) + listOfNotNull(order, sameImplementation, notEmpty)
     }
 
     private fun getBoundChecks(field: Field): List<Pair<CodeBlock, String>> {

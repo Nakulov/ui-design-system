@@ -274,10 +274,10 @@
   - [x] Задача 10: свои сериализаторы `oneOf`, `base`, ролей и суженных полей
   - [x] Приёмка
 - PR 4: нарушения формата — ошибки, продукт регистрирует свои модели
-  - [ ] Задача 11: смешение реализаций и пустой массив — ошибки
-  - [ ] Задача 12: функции регистрации и точка входа `UiDesignJson`
-  - [ ] Задача 13: правила формата описывают регистрацию
-  - [ ] Приёмка
+  - [x] Задача 11: смешение реализаций и пустой массив — ошибки
+  - [x] Задача 12: функции регистрации и точка входа `UiDesignJson`
+  - [x] Задача 13: правила формата описывают регистрацию
+  - [x] Приёмка
 - PR 5: генератор собирает спеку образцов
   - [ ] Задача 14: имена ролей демо-темы
   - [ ] Задача 15: спека образцов
@@ -285,6 +285,9 @@
 - PR 6: образцы контрактов проходят разбор и запись
   - [ ] Задача 16: генератор читает тему и пишет спеку образцов
   - [ ] Задача 17: CI и устройство репозитория описывают чтение темы
+  - [ ] Приёмка
+- PR 7: long-ветка содержит свежий `dev`
+  - [ ] Задача 18: свежий `dev` влит в long-ветку
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2959,7 +2962,7 @@
 - Изменить: `kotlin/generator/src/test/.../emitting/RequireCodeSpec.kt`, `RequireCodeSpecData.kt` — случаи.
 - Изменить: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/components/pressable/PressableSpec.kt`, `PressableSpecData.kt` — смешение в модели.
 
-- [ ] 1. Падающий тест. `RequireCodeSpecData.kt` — добавить:
+- [x] 1. Падающий тест. `RequireCodeSpecData.kt` — добавить:
   ```kotlin
   const val SAME_IMPLEMENTATION_CODE =
       "require(pressed::class == default::class) { \"pressed: другая реализация, чем default\" }\n"
@@ -3044,14 +3047,18 @@
           PressableStates(default = leaf, pressed = makeOtherLeaf())
       }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*'` — падает: `expected:<require(pressed::class == default::class) {…}> but was:<>`
-- [ ] 3. Минимальный код — `RequireCode.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*'` — падает: `expected:<require(pressed::class == default::class) {…}> but was:<>`
+- [x] 3. Минимальный код — `RequireCode.kt`:
   - константы после `REQUIRE_FORMAT`:
     ```kotlin
     private const val SAME_CLASS_FORMAT = "%N::class·==·%N::class"
     private const val NOT_EMPTY_FORMAT = "%N·==·null·||·%N.isNotEmpty()"
     ```
-  - комментарий класса дополнить строкой: `// \`defaultsTo\` у параметра — та же реализация, что у поля по умолчанию (format.md:457); необязательный массив — не пустой (правило 5 «Записи значений»).`
+  - комментарий класса дополнить строками:
+    ```kotlin
+    // `defaultsTo` у параметра — та же реализация, что у поля по умолчанию (format.md:457); необязательный массив —
+    // не пустой (правило 5 «Записи значений»).
+    ```
   - `getChecks` целиком:
     ```kotlin
         private fun getChecks(field: Field, fields: List<Field>): List<Pair<CodeBlock, String>> {
@@ -3072,9 +3079,9 @@
             return getBoundChecks(field) + listOfNotNull(order, sameImplementation, notEmpty)
         }
     ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*'` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :models:desktopTest --tests '*PressableSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Смешение реализаций и пустой массив — ошибки разбора» — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*'` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :models:desktopTest --tests '*PressableSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Смешение реализаций и пустой массив — ошибки разбора» — тест и код вместе
 
 ### Задача 12: функции регистрации и точка входа `UiDesignJson`
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/KotlinNames.kt` — `toCamel`, корневой пакет, функции регистрации, `ENTRY`, `JSON`.
@@ -3084,7 +3091,7 @@
 - Изменить: `kotlin/generator/src/test/.../GeneratorSpecData.kt` — точка входа в выводе.
 - Создать: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/ProductBanner.kt`, `UiDesignJsonSpec.kt`, `UiDesignJsonSpecData.kt` — регистрация продукта на сгенерированном коде.
 
-- [ ] 1. Падающий тест. `KotlinOutputSpecData.kt` — добавить:
+- [x] 1. Падающий тест. `KotlinOutputSpecData.kt` — добавить:
   ````kotlin
   const val ENTRY_TEXT = """// Сгенерировано из contracts/: не править.
   package io.github.nakulov.uidesign
@@ -3325,8 +3332,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — падает: `expected:<[TextFile(path=io/github/nakulov/uidesign/UiDesignJson.kt, …` but was список без `UiDesignJson.kt`.
-- [ ] 3. Минимальный код. `KotlinNames.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — падает: `expected:<[TextFile(path=io/github/nakulov/uidesign/UiDesignJson.kt, …` but was список без `UiDesignJson.kt`.
+- [x] 3. Минимальный код. `KotlinNames.kt`:
   - после `private const val SERIALIZER_SUFFIX = "Serializer"` добавить
     ```kotlin
     private const val PLURAL = "s"
@@ -3517,44 +3524,44 @@
         }
     ```
   - добавить импорт `com.squareup.kotlinpoet.FileSpec`, если его нет.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Продукт регистрирует компоненты и роли в UiDesignJson» — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Продукт регистрирует компоненты и роли в UiDesignJson» — тест и код вместе
 
 ### Задача 13: правила формата описывают регистрацию
 - Изменить: `docs/project/contracts/format.md:85-86,407-408,457,617,623`.
 
 Тест: не применим — текст правил без логики.
 
-- [ ] 1. `format.md:85-86` — пункт 2 заменить на
+- [x] 1. `format.md:85-86` — пункт 2 заменить на
   ```markdown
   2. Разбор `payload` из JSON выполняет приложение: регистрирует сериализатор своего типа —
      `UiDesignJson { payload<ShopAction>() }` в Kotlin. Данные без своего типа — `JsonPayload` с деревом JSON. `payload`
      в JSON без регистрации — ошибка разбора. Дизайн-система формат данных не ограничивает.
   ```
-- [ ] 2. `format.md:407-408` — абзац «Разбор реализаций — регистрацией…» заменить на
+- [x] 2. `format.md:407-408` — абзац «Разбор реализаций — регистрацией…» заменить на
   ```markdown
   Разбор реализаций — регистрацией: реализации библиотеки регистрирует сгенерированный код, реализации продукта —
   продукт (`UiDesignJson { component<Banner>() }` в Kotlin). Незнакомое имя реализации в JSON и повтор регистрации —
   ошибки.
   ```
-- [ ] 3. `format.md:457` — фразу «основная гарантия — валидатор деревьев.» заменить на «в Kotlin `PressableStates` проверяет `require(pressed::class == default::class)` при создании и разборе; основная гарантия — валидатор деревьев.»
-- [ ] 4. `format.md:617` — в строке Kotlin `` `interface ColorRole { val name: String; val value: ThemedColor }` `` заменить на `` `interface ColorRole : Role { val value: ThemedColor }` (`name` — из `Role`) ``.
-- [ ] 5. `format.md:623` — предложение «Для разбора продукт регистрирует роли списком;» заменить на «Для разбора продукт регистрирует роли списком (`UiDesignJson { colorRoles(Primary, OnPrimary) }` в Kotlin);».
-- [ ] 6. Коммит «Правила формата описывают регистрацию в UiDesignJson»
+- [x] 3. `format.md:457` — фразу «основная гарантия — валидатор деревьев.» заменить на «в Kotlin `PressableStates` проверяет `require(pressed::class == default::class)` при создании и разборе; основная гарантия — валидатор деревьев.»
+- [x] 4. `format.md:617` — в строке Kotlin `` `interface ColorRole { val name: String; val value: ThemedColor }` `` заменить на `` `interface ColorRole : Role { val value: ThemedColor }` (`name` — из `Role`) ``.
+- [x] 5. `format.md:623` — предложение «Для разбора продукт регистрирует роли списком;» заменить на «Для разбора продукт регистрирует роли списком (`UiDesignJson { colorRoles(Primary, OnPrimary) }` в Kotlin);».
+- [x] 6. Коммит «Правила формата описывают регистрацию в UiDesignJson»
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
-- [ ] Что даёт этот PR — проверено:
+- [x] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
+- [x] Что даёт этот PR — проверено:
   - продукт регистрирует свой компонент и роли;
   - смешение реализаций и пустой массив — ошибки;
   - сгенерированный `UiDesignJson.kt` регистрирует все реализации `Component`.
-- [ ] Крайние случаи обработаны:
+- [x] Крайние случаи обработаны:
   - компонент продукта без регистрации;
   - повтор регистрации;
   - роль с именем `custom`;
   - обязательный массив без проверки.
-- [ ] Документация: `docs/project/contracts/format.md` — регистрация `payload`, `base` и ролей.
+- [x] Документация: `docs/project/contracts/format.md` — регистрация `payload`, `base` и ролей.
 
 ## PR 5: генератор собирает спеку образцов
 **Объём:**
@@ -4437,6 +4444,22 @@
 - [ ] Документация:
   - `docs/project/architecture/README.md` — чтение темы и отступление от KT-KIT-11;
   - `docs/project/README.md` — CI запускает `kotlin build` и при изменении `themes/`.
+
+## PR 7: long-ветка содержит свежий `dev`
+**Объём:**
+- слияние `origin/dev` в ветку блока — один коммит слияния;
+- правки кода ветки — только если без них не проходит сборка на свежем `dev` (правила detekt, версии стандарта).
+
+### Задача 18: свежий `dev` влит в long-ветку
+- [ ] 1. Запустить `git fetch origin dev`.
+- [ ] 2. Запустить `git merge --no-ff --no-commit origin/dev`. Если есть конфликты, разрешить их так, чтобы сохранились изменения обеих сторон. Если неясно, как совместить, — ⚠️ стоп: показать пользователю файлы и куски с конфликтом.
+- [ ] 3. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`. Если сборка падает из-за изменений `dev`, поправить код ветки под них. Если причина другая — ⚠️ стоп, сообщить пользователю.
+- [ ] 4. Коммит слияния «Свежий dev влит в long-ветку» вместе с правками из шага 3.
+
+### Приёмка
+- [ ] Запустить `git merge-base --is-ancestor origin/dev HEAD` — код 0
+- [ ] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
+- [ ] Что даёт этот PR — проверено: итоговый PR `task/365-final` → `dev` не конфликтует; `SamplesSpec` после слияния выполняет 57 тестов, все зелёные.
 
 ## Открыто
 - Нет.
