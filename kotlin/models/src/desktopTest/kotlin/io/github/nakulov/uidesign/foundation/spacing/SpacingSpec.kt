@@ -7,30 +7,29 @@ import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
 import io.kotest.core.spec.style.BehaviorSpec
 
-class SpacingSpec :
-    BehaviorSpec({
-        withGivens(
-            nameFn = { case -> "величина: ${case.arg1}" },
-            case(
-                arg1 = "значение шкалы",
-                arg2 = Spacing.M,
-                arg3 = SPACING_M,
-            ),
-            case(
-                arg1 = "custom",
-                arg2 = makeCustomSpacing(),
-                arg3 = SPACING_CUSTOM,
-            ),
-        ) { _, spacing, expected ->
-            shouldReturnTest(expected) {
-                spacing.value
-            }
+class SpacingSpec : BehaviorSpec({
+    withGivens(
+        nameFn = { case -> "величина: ${case.arg1}" },
+        case(
+            arg1 = "значение шкалы",
+            arg2 = Spacing.M,
+            arg3 = SPACING_M,
+        ),
+        case(
+            arg1 = "custom",
+            arg2 = makeCustomSpacing(),
+            arg3 = SPACING_CUSTOM,
+        ),
+    ) { _, spacing, expected ->
+        shouldReturnTest(expected) {
+            spacing.value
         }
+    }
 
-        shouldThrowWithMessageTest<IllegalArgumentException>(
-            message = "value: меньше 0",
-            options = TestOptions(name = "custom меньше 0"),
-        ) {
-            Spacing.Custom(value = -1)
-        }
-    })
+    shouldThrowWithMessageTest<IllegalArgumentException>(
+        message = "value: меньше 0",
+        options = TestOptions(name = "custom меньше 0"),
+    ) {
+        Spacing.Custom(value = -1)
+    }
+})
