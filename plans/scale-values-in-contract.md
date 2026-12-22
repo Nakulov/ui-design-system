@@ -142,7 +142,7 @@ PR 3 — цвет тени: роль или пара цветов:
   - [x] Приёмка
 - PR 2: числовые шкалы несут свои величины
   - [x] Задача 8: величины `Spacing`, `Size`, `BorderWidth`, `CornerRadius` в контрактах
-  - [ ] Задача 9: `CornerRadius.custom`
+  - [x] Задача 9: `CornerRadius.custom`
   - [ ] Задача 10: `notLessThan` сравнивает варианты шкал
   - [ ] Задача 11: `LayoutDimension.max` не меньше `min`
   - [ ] Приёмка
@@ -851,7 +851,7 @@ PR 3 — цвет тени: роль или пара цветов:
 
 Тест: не применим к контракту — проверка формата `validate.py`; плагин — `typecheck`.
 
-- [ ] 1. Создать `CornerRadiusCustom.json`:
+- [x] 1. Создать `CornerRadiusCustom.json`:
   ```json
   {
     "name": "CornerRadiusCustom",
@@ -868,7 +868,7 @@ PR 3 — цвет тени: роль или пара цветов:
     ]
   }
   ```
-- [ ] 2. В `CornerRadius.json` в `oneOf` после элемента `CornerRadiusScale` добавить
+- [x] 2. В `CornerRadius.json` в `oneOf` после элемента `CornerRadiusScale` добавить
   ```json
       {
         "$ref": "CornerRadiusCustom",
@@ -878,11 +878,11 @@ PR 3 — цвет тени: роль или пара цветов:
         }
       }
   ```
-- [ ] 3. README `cornerRadius`: в «Состав» строку `| \`definitions/CornerRadiusCustom.json\` | Вспомогательный объект: произвольный радиус вне шкалы. |`; в таблицу вариантов строку `| \`custom\` | произвольное целое |`; в модель Kotlin `data class Custom(override val value: Int) : CornerRadius`; абзац «Контракт имеет тип `oneOf` с одним развёрнутым перечислением, чтобы произвольный радиус (`custom`) можно было добавить …» и пункт ограничений «Произвольный радиус вне шкалы (`custom`) пока не предусмотрен.» — убрать; в «Рекомендации» добавить «- `custom` используйте только в исключительных случаях, когда ни одно значение шкалы не подходит.»
-- [ ] 4. В `figma-plugin/src/render.ts`: `cornerRadius?: string;` → `cornerRadius?: Token;`; `private radius(node: FrameNode | RectangleNode, token: string, at: string)` → `private radius(node: FrameNode | RectangleNode, token: Token, at: string)` (`assign` уже принимает `Token`, `render.ts:566`)
-- [ ] 5. Запустить `python3 tools/sync.py` — код выхода 0, образцы не меняются (`"sample": "m"` у `CornerRadius`)
-- [ ] 6. Запустить `python3 tools/validate.py` — код выхода 0; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 7. Коммит: «Произвольный радиус скругления CornerRadius.custom»
+- [x] 3. README `cornerRadius`: в «Состав» строку `| \`definitions/CornerRadiusCustom.json\` | Вспомогательный объект: произвольный радиус вне шкалы. |`; в таблицу вариантов строку `| \`custom\` | произвольное целое |`; в модель Kotlin `data class Custom(override val value: Int) : CornerRadius`; абзац «Контракт имеет тип `oneOf` с одним развёрнутым перечислением, чтобы произвольный радиус (`custom`) можно было добавить …» и пункт ограничений «Произвольный радиус вне шкалы (`custom`) пока не предусмотрен.» — убрать; в «Рекомендации» добавить «- `custom` используйте только в исключительных случаях, когда ни одно значение шкалы не подходит.»
+- [x] 4. В `figma-plugin/src/render.ts`: `cornerRadius?: string;` → `cornerRadius?: Token;`; `private radius(node: FrameNode | RectangleNode, token: string, at: string)` → `private radius(node: FrameNode | RectangleNode, token: Token, at: string)` (`assign` уже принимает `Token`, `render.ts:566`)
+- [x] 5. Запустить `python3 tools/sync.py` — код выхода 0, образцы не меняются (`"sample": "m"` у `CornerRadius`)
+- [x] 6. Запустить `python3 tools/validate.py` — код выхода 0; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 7. Коммит: «Произвольный радиус скругления CornerRadius.custom»
 
 ### Задача 10: `notLessThan` сравнивает варианты шкал
 - Изменить: `tools/registry/contracts.py:486-502` — `number`; новые `carries_number`, `variant_number`
