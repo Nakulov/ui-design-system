@@ -186,7 +186,7 @@
   - [x] Задача 3: валидатор не читает `kotlin/`
   - [x] Приёмка
 - PR 2: проект Gradle читает контракты и сверяет схему
-  - [ ] Задача 4: проект `kotlin/` и модуль `generator`
+  - [x] Задача 4: проект `kotlin/` и модуль `generator`
   - [ ] Задача 5: сверка схемы с конструкциями
   - [ ] Задача 6: чтение контрактов
   - [ ] Приёмка
@@ -539,7 +539,7 @@
 
 Тест: не применим — сборка и типы-данные без логики; проверка — `check` модуля (задачи 5–6 добавляют тесты к этим типам).
 
-- [ ] 1. `kotlin/gradle/libs.versions.toml`:
+- [x] 1. `kotlin/gradle/libs.versions.toml`:
   ```toml
   # Каталог версий проекта kotlin/: генератор моделей и модели.
   [versions]
@@ -563,7 +563,7 @@
   kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
   standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }
   ```
-- [ ] 2. `kotlin/settings.gradle.kts`:
+- [x] 2. `kotlin/settings.gradle.kts`:
   ```kotlin
   pluginManagement {
       repositories {
@@ -613,7 +613,7 @@
 
   include("generator")
   ```
-- [ ] 3. `kotlin/build.gradle.kts`:
+- [x] 3. `kotlin/build.gradle.kts`:
   ```kotlin
   // Плагины модулей — один раз на сборку: без apply false каждый модуль грузит Kotlin Gradle Plugin своим загрузчиком
   // классов, и модули видят разные копии плагина.
@@ -624,7 +624,7 @@
       alias(libs.plugins.standards.kotlin) apply false
   }
   ```
-- [ ] 4. `kotlin/generator/build.gradle.kts`:
+- [x] 4. `kotlin/generator/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
@@ -647,8 +647,8 @@
       coverageMinBound = 0
   }
   ```
-- [ ] 5. Обёртка: запустить `/Users/nakulov/.claude/plugins/cache/engineering-standards/engineering-standards/944f57463207/gradlew -p kotlin wrapper --gradle-version 9.8.2` — `BUILD SUCCESSFUL`; появились `kotlin/gradlew`, `kotlin/gradlew.bat`, `kotlin/gradle/wrapper/gradle-wrapper.jar`, `kotlin/gradle/wrapper/gradle-wrapper.properties` (в последнем `gradle-9.8.2-bin.zip`). Падает на `401` при разрешении `standards.kotlin` — нет `gpr.user`/`gpr.key` в `~/.gradle/gradle.properties`: остановиться и сообщить пользователю.
-- [ ] 6. `files/TextFile.kt`:
+- [x] 5. Обёртка: запустить `/Users/nakulov/.claude/plugins/cache/engineering-standards/engineering-standards/944f57463207/gradlew -p kotlin wrapper --gradle-version 9.8.2` — `BUILD SUCCESSFUL`; появились `kotlin/gradlew`, `kotlin/gradlew.bat`, `kotlin/gradle/wrapper/gradle-wrapper.jar`, `kotlin/gradle/wrapper/gradle-wrapper.properties` (в последнем `gradle-9.8.2-bin.zip`). Падает на `401` при разрешении `standards.kotlin` — нет `gpr.user`/`gpr.key` в `~/.gradle/gradle.properties`: остановиться и сообщить пользователю.
+- [x] 6. `files/TextFile.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.files
 
@@ -657,7 +657,7 @@
       val text: String,
   )
   ```
-- [ ] 7. `reading/Problem.kt`:
+- [x] 7. `reading/Problem.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -667,15 +667,14 @@
       val message: String,
   ) {
 
-      fun toLine(): String =
-          if (place.isEmpty()) {
-              "$file: $message"
-          } else {
-              "$file, $place: $message"
-          }
+      fun toLine(): String = if (place.isEmpty()) {
+          "$file: $message"
+      } else {
+          "$file, $place: $message"
+      }
   }
   ```
-- [ ] 8. `reading/Checked.kt`:
+- [x] 8. `reading/Checked.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -684,8 +683,8 @@
       val problems: List<Problem>,
   )
   ```
-- [ ] 9. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
-- [ ] 10. Коммит: «Проект Gradle `kotlin/` и модуль генератора».
+- [x] 9. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
+- [x] 10. Коммит: «Проект Gradle `kotlin/` и модуль генератора».
 
 ### Задача 5: сверка схемы с конструкциями
 - Создать: `reading/Constructs.kt` — конструкции формата

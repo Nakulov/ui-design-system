@@ -1,0 +1,20 @@
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.standards.kotlin)
+}
+
+dependencies {
+    // Дерево JsonElement без плагина сериализации: генератор читает контракты как дерево, классов под них нет.
+    implementation(libs.kotlinx.serialization.json)
+    testImplementation(libs.kotestkit)
+}
+
+// Kotest — на JUnit Platform: плагин standards.kotlin его не включает, без строки Gradle не найдёт спеки.
+tasks.test {
+    useJUnitPlatform()
+}
+
+// Порог — замер после чтения контрактов с округлением вниз (KT-TEST-7). Поднимается, не снижается.
+standards {
+    coverageMinBound = 0
+}
