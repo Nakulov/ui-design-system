@@ -1,0 +1,37 @@
+package io.github.nakulov.uidesign.generator.linking
+
+import io.github.nakulov.uidesign.generator.reading.Constructs
+import io.github.nakulov.uidesign.generator.reading.ContractSource
+import io.github.nakulov.uidesign.generator.reading.Node
+
+// Ссылки — по docs/project/contracts/format.md, «Ссылки на другие контракты».
+internal class ContractIndex(
+    sources: List<ContractSource>,
+) {
+
+    private val byId = sources.associateBy { source -> source.id }
+
+    fun findSource(from: ContractSource, ref: String): ContractSource? = byId[getId(from, ref)]
+
+    fun getSource(from: ContractSource, ref: String): ContractSource =
+        findSource(from, ref) ?: error(message = "${from.root.file}: контракт «$ref» не найден")
+
+    fun getSourceByName(name: Name): ContractSource = byId.getValue(key = "${name.entity}/${name.simple}")
+
+    fun getName(source: ContractSource): Name = Name(entity = source.entity, simple = source.name)
+
+    // Имя варианта: `name` элемента или имя контракта с маленькой буквы («Композиция типов», правило 2).
+    fun getVariantName(union: ContractSource, element: Node): String = element.findString(Constructs.NAME)
+        ?: getSource(union, element.getText(Constructs.REF)).name
+            .replaceFirstChar { char -> char.lowercaseChar() }
+
+    // Объект из `definitions/`: в варианте `oneOf` его поля становятся данными варианта («Типы в коде»).
+    fun isVariantObject(source: ContractSource): Boolean =
+        source.root.findString(Constructs.TYPE) == Constructs.OBJECT && !source.isPublic
+
+    private fun getId(from: ContractSource, ref: String): String = if ('/' in ref) {
+        ref
+    } else {
+        "${from.entity}/$ref"
+    }
+}

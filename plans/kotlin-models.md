@@ -127,6 +127,7 @@
 - `[x]` — сразу после завершения; ➕ — новая задача (только с согласия пользователя); ⚠️ — проблема или блокер.
 - Отклонение от объёма — обнови план. Всё — не молча: сообщай пользователю.
 - План синхронен с фактической работой.
+- ⚠️ Задача 7: после связывания покрытие было 92.1% при пороге 93 — в `LinkerSpec` добавлен случай `makeToneSources` (KT-TEST-7), порог поднят до 97.
 
 ## Обзор решения
 - Подходы: из груминга — генератор на JVM в три шага (чтение → связывание → вывод через таблицу конструкций), модуль `models` KMP, шаг CI в задании `check` с фильтром путей.
@@ -191,8 +192,8 @@
   - [x] Задача 6: чтение контрактов
   - [x] Приёмка
 - PR 3: контракты связываются в описание типов
-  - [ ] Задача 7: описание типов, граф, значения и поля контрактов
-  - [ ] Приёмка
+  - [x] Задача 7: описание типов, граф, значения и поля контрактов
+  - [x] Приёмка
 - PR 4: описание типов выводится в Kotlin
   - [ ] Задача 8: имена, значения, границы и конструкции Kotlin
   - [ ] Приёмка
@@ -1426,7 +1427,7 @@
 
 Тест: `ValueLinkerSpec` (шаг 5) и `LinkerSpec` (шаг 7). Индекс, граф и резолвер наружу видны только через связывание — их проверяет `LinkerSpec`; поэтому задача одна: порог Kover из PR 2 держится только с обеими спеками.
 
-- [ ] 1. Типы-данные. `linking/Name.kt`:
+- [x] 1. Типы-данные. `linking/Name.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
@@ -1597,7 +1598,7 @@
       ) : Placement
   }
   ```
-- [ ] 2. `linking/ContractIndex.kt`:
+- [x] 2. `linking/ContractIndex.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
@@ -1617,29 +1618,27 @@
       fun getSource(from: ContractSource, ref: String): ContractSource =
           findSource(from, ref) ?: error(message = "${from.root.file}: контракт «$ref» не найден")
 
-      fun getSourceByName(name: Name): ContractSource = byId.getValue("${name.entity}/${name.simple}")
+      fun getSourceByName(name: Name): ContractSource = byId.getValue(key = "${name.entity}/${name.simple}")
 
       fun getName(source: ContractSource): Name = Name(entity = source.entity, simple = source.name)
 
       // Имя варианта: `name` элемента или имя контракта с маленькой буквы («Композиция типов», правило 2).
-      fun getVariantName(union: ContractSource, element: Node): String =
-          element.findString(Constructs.NAME)
-              ?: getSource(union, element.getText(Constructs.REF)).name
-                  .replaceFirstChar { char -> char.lowercaseChar() }
+      fun getVariantName(union: ContractSource, element: Node): String = element.findString(Constructs.NAME)
+          ?: getSource(union, element.getText(Constructs.REF)).name
+              .replaceFirstChar { char -> char.lowercaseChar() }
 
       // Объект из `definitions/`: в варианте `oneOf` его поля становятся данными варианта («Типы в коде»).
       fun isVariantObject(source: ContractSource): Boolean =
           source.root.findString(Constructs.TYPE) == Constructs.OBJECT && !source.isPublic
 
-      private fun getId(from: ContractSource, ref: String): String =
-          if ('/' in ref) {
-              ref
-          } else {
-              "${from.entity}/$ref"
-          }
+      private fun getId(from: ContractSource, ref: String): String = if ('/' in ref) {
+          ref
+      } else {
+          "${from.entity}/$ref"
+      }
   }
   ```
-- [ ] 3. `linking/ContractGraph.kt`:
+- [x] 3. `linking/ContractGraph.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
@@ -1654,33 +1653,34 @@
       private val sources: List<ContractSource>,
   ) {
 
-      private val reachable: List<ContractSource> by lazy { findReachable() }
+      private val reachableSources: List<ContractSource> by lazy { findReachable() }
       private val uses: List<Pair<ContractSource, Node>> by lazy {
-          reachable.flatMap { union -> findElements(union).map { element -> union to element } }
+          reachableSources.flatMap { union -> findElements(union).map { element -> union to element } }
               .filterNot { (_, element) -> element.isFlag(Constructs.INLINE) }
       }
 
       // Порядок идентификаторов: от него зависит порядок вывода.
-      fun getReachable(): List<ContractSource> = reachable
+      fun getReachable(): List<ContractSource> = reachableSources
 
-      fun findProblems(): List<Problem> =
-          reachable.flatMap { source ->
-              findRefs(source, isInlineIncluded = true).mapNotNull { use -> findRefProblem(source, use) }
-          }
+      fun findProblems(): List<Problem> = reachableSources.flatMap { source ->
+          findRefs(source, isInlineIncluded = true).mapNotNull { use -> findRefProblem(source, use) }
+      }
 
       // Свой класс — у публичного типа или у того, на который ссылаются не через `inline`.
       fun isEmitted(source: ContractSource): Boolean =
-          source.isPublic || reachable.any { owner -> source in findTargets(owner, isInlineIncluded = false) }
+          source.isPublic || reachableSources.any { owner -> source in findTargets(owner, isInlineIncluded = false) }
 
       fun getPlacement(source: ContractSource): Placement {
           val variantUses = uses.filter { (union, element) -> findTarget(union, element) == source }
           val use = variantUses.singleOrNull()
           return when {
               source.isPublic || variantUses.isEmpty() -> Placement.Own
+
               use != null -> Placement.AsVariant(
                   union = use.first,
                   variant = index.getVariantName(use.first, use.second),
               )
+
               else -> Placement.Copied(hasOwnClass = isFieldTarget(source))
           }
       }
@@ -1694,11 +1694,10 @@
           return isLinked && findTarget(owner, prop)?.root?.findString(Constructs.TYPE) == Constructs.BASE
       }
 
-      fun findBound(source: ContractSource): Name? =
-          source.root.getChildren(Constructs.PROPERTIES)
-              .firstOrNull { prop -> isParameter(source, prop) }
-              ?.let { prop -> findTarget(source, prop) }
-              ?.let { base -> index.getName(base) }
+      fun findBound(source: ContractSource): Name? = source.root.getChildren(Constructs.PROPERTIES)
+          .firstOrNull { prop -> isParameter(source, prop) }
+          ?.let { prop -> findTarget(source, prop) }
+          ?.let { base -> index.getName(base) }
 
       private fun findReachable(): List<ContractSource> {
           val found = sources.filter { source -> source.isPublic && !source.root.isSkipped }
@@ -1724,10 +1723,9 @@
           return parent + nodes.mapNotNull { node -> node.findString(Constructs.REF)?.let { ref -> node to ref } }
       }
 
-      private fun findFieldNodes(source: ContractSource): List<Node> =
-          source.root.getChildren(Constructs.PROPERTIES)
-              .filterNot { prop -> prop.isSkipped }
-              .flatMap { prop -> listOfNotNull(prop, prop.findChild(Constructs.ITEMS)) }
+      private fun findFieldNodes(source: ContractSource): List<Node> = source.root.getChildren(Constructs.PROPERTIES)
+          .filterNot { prop -> prop.isSkipped }
+          .flatMap { prop -> listOfNotNull(prop, prop.findChild(Constructs.ITEMS)) }
 
       private fun findElements(source: ContractSource): List<Node> =
           source.root.getChildren(Constructs.ONE_OF).filterNot { element -> element.isSkipped }
@@ -1736,7 +1734,7 @@
           node.findString(Constructs.REF)?.let { ref -> index.findSource(owner, ref) }
 
       private fun isFieldTarget(source: ContractSource): Boolean =
-          reachable.any { owner -> findFieldNodes(owner).any { node -> findTarget(owner, node) == source } }
+          reachableSources.any { owner -> findFieldNodes(owner).any { node -> findTarget(owner, node) == source } }
 
       private fun findRefProblem(source: ContractSource, use: Pair<Node, String>): Problem? {
           val (node, ref) = use
@@ -1749,7 +1747,7 @@
       }
   }
   ```
-- [ ] 4. `linking/TypeResolver.kt`:
+- [x] 4. `linking/TypeResolver.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
@@ -1766,10 +1764,12 @@
           val kind = node.findString(Constructs.TYPE)
           return when (kind) {
               null -> getDeclared(owner, node.getText(Constructs.REF))
+
               Constructs.ARRAY -> TypeUse.Items(
                   item = getType(owner, node.getChild(Constructs.ITEMS)),
                   isUnique = node.isFlag(Constructs.UNIQUE_VARIANTS),
               )
+
               else -> TypeUse.Primitive(kind = kind)
           }
       }
@@ -1783,6 +1783,7 @@
                   name = index.getName(placement.union),
                   variant = placement.variant,
               )
+
               else -> TypeUse.Declared(name = index.getName(target), bound = graph.findBound(target))
           }
       }
@@ -1800,7 +1801,7 @@
       }
   }
   ```
-- [ ] 5. Тест `linking/ValueLinkerSpecData.kt` — сущность `core/choice`: перечисление, `oneOf` со всеми видами вариантов, именованный тип, пустой объект, объект, роль:
+- [x] 5. Тест `linking/ValueLinkerSpecData.kt` — сущность `core/choice`: перечисление, `oneOf` со всеми видами вариантов, именованный тип, пустой объект, объект, роль:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
@@ -2051,7 +2052,7 @@
       }
   })
   ```
-- [ ] 6. Код `linking/ValueLinker.kt`:
+- [x] 6. Код `linking/ValueLinker.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
@@ -2073,20 +2074,21 @@
           json: JsonElement,
           type: TypeUse,
           at: Node,
-      ): Value =
-          when (type) {
-              is TypeUse.Primitive -> makeLiteral(
-                  json = json,
-                  kind = type.kind,
-                  at = at,
-              )
-              is TypeUse.Declared -> makeDeclared(
-                  json = json,
-                  type = type,
-                  at = at,
-              )
-              is TypeUse.Items, TypeUse.Parameter -> fail(at, message = "у массива и параметра типа значения нет")
-          }
+      ): Value = when (type) {
+          is TypeUse.Primitive -> makeLiteral(
+              json = json,
+              kind = type.kind,
+              at = at,
+          )
+
+          is TypeUse.Declared -> makeDeclared(
+              json = json,
+              type = type,
+              at = at,
+          )
+
+          is TypeUse.Items, TypeUse.Parameter -> fail(at, message = "у массива и параметра типа значения нет")
+      }
 
       private fun makeLiteral(
           json: JsonElement,
@@ -2131,17 +2133,21 @@
                   json = json,
                   at = at,
               )
+
               Constructs.ENUM -> Value.Single(type = type.copy(variant = makeText(json, at)))
+
               Constructs.ONE_OF -> makeUnion(
                   union = source,
                   json = json,
                   at = at,
               )
+
               Constructs.ROLE -> makeCustom(
                   role = source,
                   json = json,
                   at = at,
               )
+
               in Constructs.named -> makeWrapped(
                   type,
                   makeLiteral(
@@ -2150,6 +2156,7 @@
                       at = at,
                   ),
               )
+
               else -> fail(at, message = "у базовой модели значения нет")
           }
       }
@@ -2196,13 +2203,16 @@
                   kind = kind,
                   at = at,
               )
+
               ref == null || target == null -> fail(at, message = "у варианта «$variant» нет типа")
+
               index.isVariantObject(target) -> return makeObject(
                   source = target,
                   type = type,
                   json = inner,
                   at = at,
               )
+
               else -> makeValue(
                   json = inner,
                   type = resolver.getDeclared(union, ref),
@@ -2259,13 +2269,14 @@
       private fun fail(at: Node, message: String): Nothing = error(message = "${at.file}, ${at.place}: $message")
   }
   ```
-- [ ] 7. Тест `linking/LinkerSpecData.kt` — четыре набора: шкала с общей величиной, компонент с обобщённым объектом и уточнением, битые ссылки, пропуск `willNotBeReleased` у контракта, свойства, значения `enum` и элемента `oneOf`:
+- [x] 7. Тест `linking/LinkerSpecData.kt` — четыре набора: шкала с общей величиной, компонент с обобщённым объектом и уточнением, битые ссылки, пропуск `willNotBeReleased` у контракта, свойства, значения `enum` и элемента `oneOf`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
   import io.github.nakulov.uidesign.generator.reading.Constructs
   import io.github.nakulov.uidesign.generator.reading.ContractSource
   import io.github.nakulov.uidesign.generator.reading.Problem
+  import kotlinx.serialization.json.JsonArrayBuilder
   import kotlinx.serialization.json.JsonObject
   import kotlinx.serialization.json.JsonPrimitive
   import kotlinx.serialization.json.add
@@ -2281,6 +2292,7 @@
   const val BROKEN_FILE = "contracts/core/a/A.json"
   const val KEPT = "kept"
   const val DROPPED = "dropped"
+  const val TONE_ENTITY = "core/tone"
 
   internal fun makeSpacingSources(): List<ContractSource> {
       return listOf(
@@ -2623,6 +2635,196 @@
           }
       }
   }
+
+  internal fun makeToneSources(): List<ContractSource> {
+      return listOf(
+          makeToneRoleSource(),
+          makeAlphaSource(),
+          makeNamedBaseSource(),
+          makePaletteSource(),
+          makeWeightSource(id = "$TONE_ENTITY/Size", name = "width"),
+          makeWeightSource(id = "$TONE_ENTITY/Border", name = "weight"),
+          makeSideSource(id = "$TONE_ENTITY/Left") {
+              add(makeElement(ref = "Size", name = "size"))
+              add(buildJsonObject { put(key = Constructs.REF, value = "Alpha") })
+              add(makeElement(ref = "Border", name = "border"))
+          },
+          makeSideSource(id = "$TONE_ENTITY/Right") {
+              add(makeElement(ref = "Size", name = "size"))
+          },
+      )
+  }
+
+  internal fun makeToneDeclarations(): List<Declaration> {
+      return listOf(
+          Declaration.NamedType(
+              name = makeToneName(simple = "Alpha"),
+              kind = Constructs.FLOAT,
+              bounds = Bounds(min = 0.0, max = 1.0),
+          ),
+          makeLeftDeclaration(),
+          Declaration.BaseType(
+              name = makeToneName(simple = "Named"),
+              fields = listOf(makeTitleField()),
+          ),
+          makePaletteDeclaration(),
+          Declaration.UnionType(
+              name = makeToneName(simple = "Right"),
+              variants = listOf(Variant.Data(name = "size", fields = listOf(makeWeightField(name = "width")))),
+          ),
+          Declaration.ObjectType(
+              name = makeToneName(simple = "Size"),
+              fields = listOf(makeWeightField(name = "width")),
+          ),
+          Declaration.RoleType(
+              name = makeToneName(simple = "Tone"),
+              valueType = TypeUse.Primitive(kind = Constructs.COLOR),
+              isCustom = true,
+          ),
+      )
+  }
+
+  private fun makeToneRoleSource(): ContractSource {
+      return makeSource(id = "$TONE_ENTITY/Tone", isPublic = true) {
+          put(key = Constructs.TYPE, value = Constructs.ROLE)
+          put(key = Constructs.VALUE_TYPE, value = Constructs.COLOR)
+          put(key = Constructs.CUSTOM, value = true)
+      }
+  }
+
+  private fun makeAlphaSource(): ContractSource {
+      return makeSource(id = "$TONE_ENTITY/Alpha", isPublic = true) {
+          put(key = Constructs.TYPE, value = Constructs.FLOAT)
+          put(key = Constructs.MIN, value = 0)
+          put(key = Constructs.MAX, value = 1)
+      }
+  }
+
+  private fun makeNamedBaseSource(): ContractSource {
+      return makeSource(id = "$TONE_ENTITY/Named", isPublic = true) {
+          put(key = Constructs.TYPE, value = Constructs.BASE)
+          putJsonArray(key = Constructs.PROPERTIES) {
+              add(makeProp(name = "title") { put(key = Constructs.TYPE, value = Constructs.STRING) })
+          }
+      }
+  }
+
+  // `tones` — массив, `size` — копия полей со своим классом, `border` — класс варианта; у обоих значения по умолчанию.
+  private fun makePaletteSource(): ContractSource {
+      return makeSource(id = "$TONE_ENTITY/Palette", isPublic = true) {
+          put(key = Constructs.TYPE, value = Constructs.OBJECT)
+          put(key = Constructs.EXTENDS, value = "Named")
+          putJsonArray(key = Constructs.PROPERTIES) {
+              add(
+                  makeProp(name = "tones") {
+                      put(key = Constructs.TYPE, value = Constructs.ARRAY)
+                      putJsonObject(key = Constructs.ITEMS) { put(key = Constructs.REF, value = "Tone") }
+                      put(key = Constructs.UNIQUE_VARIANTS, value = true)
+                  },
+              )
+              add(
+                  makeProp(name = "size") {
+                      put(key = Constructs.REF, value = "Size")
+                      putJsonObject(key = Constructs.DEFAULT) { put(key = "width", value = 1) }
+                  },
+              )
+              add(
+                  makeProp(name = "border") {
+                      put(key = Constructs.REF, value = "Border")
+                      putJsonObject(key = Constructs.DEFAULT) { put(key = "weight", value = 2) }
+                  },
+              )
+          }
+      }
+  }
+
+  private fun makeWeightSource(id: String, name: String): ContractSource {
+      return makeSource(id = id) {
+          put(key = Constructs.TYPE, value = Constructs.OBJECT)
+          putJsonArray(key = Constructs.PROPERTIES) {
+              add(makeProp(name = name) { put(key = Constructs.TYPE, value = Constructs.INTEGER) })
+          }
+      }
+  }
+
+  private fun makeSideSource(id: String, contentConsumer: JsonArrayBuilder.() -> Unit): ContractSource {
+      return makeSource(id = id, isPublic = true) {
+          put(key = Constructs.TYPE, value = Constructs.ONE_OF)
+          putJsonArray(key = Constructs.ONE_OF, builderAction = contentConsumer)
+      }
+  }
+
+  private fun makeToneName(simple: String): Name {
+      return Name(entity = TONE_ENTITY, simple = simple)
+  }
+
+  private fun makeTitleField(): Field {
+      return Field(
+          name = "title",
+          type = TypeUse.Primitive(kind = Constructs.STRING),
+          isRequired = true,
+      )
+  }
+
+  private fun makeWeightField(name: String): Field {
+      return Field(
+          name = name,
+          type = TypeUse.Primitive(kind = Constructs.INTEGER),
+          isRequired = true,
+      )
+  }
+
+  private fun makeLeftDeclaration(): Declaration {
+      val alpha = Field(
+          name = Constructs.VALUE,
+          type = TypeUse.Declared(name = makeToneName(simple = "Alpha")),
+          isRequired = true,
+      )
+      return Declaration.UnionType(
+          name = makeToneName(simple = "Left"),
+          variants = listOf(
+              Variant.Data(name = "size", fields = listOf(makeWeightField(name = "width"))),
+              Variant.Data(name = "alpha", fields = listOf(alpha)),
+              Variant.Data(name = "border", fields = listOf(makeWeightField(name = "weight"))),
+          ),
+      )
+  }
+
+  private fun makePaletteDeclaration(): Declaration {
+      val tones = Field(
+          name = "tones",
+          type = TypeUse.Items(
+              item = TypeUse.Declared(name = makeToneName(simple = "Tone")),
+              isUnique = true,
+          ),
+          isRequired = true,
+      )
+      return Declaration.ObjectType(
+          name = makeToneName(simple = "Palette"),
+          fields = listOf(makeTitleField().copy(isOverride = true), tones, makeSizeField(), makeBorderField()),
+          parent = makeToneName(simple = "Named"),
+      )
+  }
+
+  private fun makeSizeField(): Field {
+      val size = TypeUse.Declared(name = makeToneName(simple = "Size"))
+      return Field(
+          name = "size",
+          type = size,
+          isRequired = true,
+          default = Value.Construct(type = size, arguments = listOf("width" to makeIntegerLiteral(number = 1))),
+      )
+  }
+
+  private fun makeBorderField(): Field {
+      val border = TypeUse.Declared(name = makeToneName(simple = "Left"), variant = "border")
+      return Field(
+          name = "border",
+          type = border,
+          isRequired = true,
+          default = Value.Construct(type = border, arguments = listOf("weight" to makeIntegerLiteral(number = 2))),
+      )
+  }
   ```
   `linking/LinkerSpec.kt`:
   ```kotlin
@@ -2658,6 +2860,11 @@
               arg2 = makeSkippedSources(),
               arg3 = Checked(value = makeSkippedDeclarations(), problems = emptyList()),
           ),
+          case(
+              arg1 = "роль, именованный тип, массив, копия полей, класс варианта, поле базовой модели без уточнения",
+              arg2 = makeToneSources(),
+              arg3 = Checked(value = makeToneDeclarations(), problems = emptyList()),
+          ),
       ) { _, sources, expected ->
           shouldReturnTest(expected) {
               Linker().makeDeclarations(sources)
@@ -2665,7 +2872,7 @@
       }
   })
   ```
-- [ ] 8. Код `linking/FieldLinker.kt`:
+- [x] 8. Код `linking/FieldLinker.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
@@ -2693,17 +2900,15 @@
           return inherited + getOwnFields(source)
       }
 
-      fun getOwnFields(source: ContractSource): List<Field> =
-          source.root.getChildren(Constructs.PROPERTIES)
-              .filterNot { prop -> prop.isSkipped }
-              .map { prop -> makeField(source, prop) }
+      fun getOwnFields(source: ContractSource): List<Field> = source.root.getChildren(Constructs.PROPERTIES)
+          .filterNot { prop -> prop.isSkipped }
+          .map { prop -> makeField(source, prop) }
 
-      fun makeBounds(node: Node): Bounds =
-          Bounds(
-              min = node.findNumber(Constructs.MIN),
-              exclusiveMin = node.findNumber(Constructs.EXCLUSIVE_MIN),
-              max = node.findNumber(Constructs.MAX),
-          )
+      fun makeBounds(node: Node): Bounds = Bounds(
+          min = node.findNumber(Constructs.MIN),
+          exclusiveMin = node.findNumber(Constructs.EXCLUSIVE_MIN),
+          max = node.findNumber(Constructs.MAX),
+      )
 
       private fun makeField(source: ContractSource, prop: Node): Field {
           val type = if (graph.isParameter(source, prop)) {
@@ -2742,14 +2947,13 @@
           )
       }
 
-      private fun findDefault(node: Node, type: TypeUse): Value? =
-          node.findElement(Constructs.DEFAULT)?.let { json ->
-              values.makeValue(
-                  json = json,
-                  type = type,
-                  at = node,
-              )
-          }
+      private fun findDefault(node: Node, type: TypeUse): Value? = node.findElement(Constructs.DEFAULT)?.let { json ->
+          values.makeValue(
+              json = json,
+              type = type,
+              at = node,
+          )
+      }
 
       private fun isUnion(type: TypeUse.Declared): Boolean =
           index.getSourceByName(type.name).root.findString(Constructs.TYPE) == Constructs.ONE_OF
@@ -2780,14 +2984,19 @@
           val root = source.root
           return when (val kind = root.getText(Constructs.TYPE)) {
               Constructs.OBJECT -> findObject(source)
+
               Constructs.BASE -> Declaration.BaseType(name = name, fields = fields.getOwnFields(source))
+
               Constructs.ENUM -> makeEnum(source)
+
               Constructs.ONE_OF -> makeUnion(source)
+
               Constructs.ROLE -> Declaration.RoleType(
                   name = name,
                   valueType = resolver.findValueType(source) ?: error(message = "${root.file}: у роли нет valueType"),
                   isCustom = root.isFlag(Constructs.CUSTOM),
               )
+
               else -> Declaration.NamedType(
                   name = name,
                   kind = kind,
@@ -2948,15 +3157,15 @@
       }
   }
   ```
-- [ ] 9. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL` (`LinkerSpec` и `ValueLinkerSpec`).
-- [ ] 10. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :generator:koverLog` — `application line coverage: N%`; поднять `coverageMinBound` в `kotlin/generator/build.gradle.kts` до N с округлением вниз, комментарий — «замер после связывания»; снова `:generator:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` (покрытие ниже порога PR 2) — непокрытые строки в `kotlin/generator/build/reports/kover/html`: на каждую — случай в `LinkerSpecData.kt` (KT-TEST-7), порог не снижать, ⚠️ в «Прогресс».
-- [ ] 11. Коммит: «Контракты связываются в описание типов» — тесты и код вместе.
+- [x] 9. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL` (`LinkerSpec` и `ValueLinkerSpec`).
+- [x] 10. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :generator:koverLog` — `application line coverage: N%`; поднять `coverageMinBound` в `kotlin/generator/build.gradle.kts` до N с округлением вниз, комментарий — «замер после связывания»; снова `:generator:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` (покрытие ниже порога PR 2) — непокрытые строки в `kotlin/generator/build/reports/kover/html`: на каждую — случай в `LinkerSpecData.kt` (KT-TEST-7), порог не снижать, ⚠️ в «Прогресс».
+- [x] 11. Коммит: «Контракты связываются в описание типов» — тесты и код вместе.
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: шкала, компонент, обобщение, сужение, пропуски и ошибки ссылок — в `LinkerSpec`, значения — в `ValueLinkerSpec`
-- [ ] Крайние случаи обработаны: объект-вариант без полей, `custom` роли, именованный тип в варианте, статус объектом с `status`, пропущенные значение `enum` и элемент `oneOf`
-- [ ] Документация: не нужна — описание типов внутреннее
+- [x] Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: шкала, компонент, обобщение, сужение, пропуски и ошибки ссылок — в `LinkerSpec`, значения — в `ValueLinkerSpec`
+- [x] Крайние случаи обработаны: объект-вариант без полей, `custom` роли, именованный тип в варианте, статус объектом с `status`, пропущенные значение `enum` и элемент `oneOf`
+- [x] Документация: не нужна — описание типов внутреннее
 
 ## PR 4: описание типов выводится в Kotlin
 **Объём:** `kotlin/generator/…/emitting/` — имена, типы, значения, границы, конструкции, файлы, тесты; `kotlin/generator/build.gradle.kts` — KotlinPoet и порог; 19 файлов
