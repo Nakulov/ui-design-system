@@ -21,7 +21,7 @@ sealed class OneOfVariant<T : Any>(
 
     internal abstract fun read(json: Json, data: JsonElement?): T
 
-    internal abstract fun write(json: Json, value: T): JsonElement
+    internal abstract fun toJson(json: Json, value: T): JsonElement
 
     protected fun requireData(data: JsonElement?): JsonElement =
         data ?: throw SerializationException(message = "«$name»: вариант с данными записывается объектом")
@@ -41,7 +41,7 @@ sealed class OneOfVariant<T : Any>(
             return value
         }
 
-        override fun write(json: Json, value: T): JsonElement = JsonPrimitive(value = name)
+        override fun toJson(json: Json, value: T): JsonElement = JsonPrimitive(name)
     }
 
     /** Вариант-объект — `{ "custom": { "value": 6 } }`: поля пишет сериализатор класса варианта. */
@@ -55,7 +55,7 @@ sealed class OneOfVariant<T : Any>(
 
         override fun read(json: Json, data: JsonElement?): T = json.decodeFromJsonElement(serializer, requireData(data))
 
-        override fun write(json: Json, value: T): JsonElement = buildJsonObject {
+        override fun toJson(json: Json, value: T): JsonElement = buildJsonObject {
             put(key = name, element = json.encodeToJsonElement(serializer, type.cast(value)))
         }
     }
@@ -74,7 +74,7 @@ sealed class OneOfVariant<T : Any>(
         override fun read(json: Json, data: JsonElement?): T =
             variantFunction(json.decodeFromJsonElement(serializer, requireData(data)))
 
-        override fun write(json: Json, value: T): JsonElement = buildJsonObject {
+        override fun toJson(json: Json, value: T): JsonElement = buildJsonObject {
             put(key = name, element = json.encodeToJsonElement(serializer, valueFunction(type.cast(value))))
         }
     }

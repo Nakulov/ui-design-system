@@ -9,9 +9,6 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.serializer
 
-const val BUILDER_SCALE = "Tone"
-const val BUILDER_WARM = "warm"
-const val BUILDER_LEVEL = 1
 const val BUILDER_PAYLOAD_JSON = """{"sku":"A1"}"""
 const val REPEATED_IMPLEMENTATION_MESSAGE = "реализация «Box» уже зарегистрирована"
 const val REPEATED_SCALE_MESSAGE = "Tone: роли уже зарегистрированы"
@@ -33,8 +30,8 @@ fun makeToneBuilder(): UiDesignJsonBuilder {
     val builder = UiDesignJsonBuilder()
     builder.roles(
         type = Tone::class,
-        scale = BUILDER_SCALE,
-        roles = listOf(makeBuilderWarm()),
+        scale = TONE_SCALE,
+        roles = listOf(makeWarm()),
     )
     return builder
 }
@@ -51,12 +48,8 @@ fun makeExtendedJson(): Json {
     return builder.build()
 }
 
-fun makeBuilderWarm(): Tone {
-    return Tone.Named(name = BUILDER_WARM, level = BUILDER_LEVEL)
-}
-
 fun makeBuilderCustomName(): Tone {
-    return Tone.Named(name = CustomRole.NAME, level = BUILDER_LEVEL)
+    return Tone.Named(name = CustomRole.NAME, level = WARM_LEVEL)
 }
 
 fun makeBuilderPayload(): Payload {

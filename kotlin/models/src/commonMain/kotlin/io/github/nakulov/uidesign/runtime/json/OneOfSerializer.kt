@@ -24,7 +24,7 @@ open class OneOfSerializer<T : Any>(
     override fun serialize(encoder: Encoder, value: T) {
         val json = encoder as JsonEncoder
         val variant = variants.first { variant -> variant.isChosen(value) }
-        json.encodeJsonElement(variant.write(json.json, value))
+        json.encodeJsonElement(variant.toJson(json.json, value))
     }
 
     override fun deserialize(decoder: Decoder): T {

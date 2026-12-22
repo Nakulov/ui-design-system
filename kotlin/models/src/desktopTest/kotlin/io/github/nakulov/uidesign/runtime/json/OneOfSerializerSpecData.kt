@@ -25,7 +25,11 @@ fun makeShapeSerializer(): OneOfSerializer<Shape> {
         serialName = SHAPE_NAME,
         variants = listOf(
             OneOfVariant.Empty(name = "dot", value = Shape.Dot),
-            OneOfVariant.Data(name = "box", type = Shape.Box::class, serializer = serializer<Shape.Box>()),
+            OneOfVariant.Data(
+                name = "box",
+                type = Shape.Box::class,
+                serializer = serializer<Shape.Box>(),
+            ),
             OneOfVariant.Value(
                 name = "label",
                 type = Shape.Label::class,

@@ -34,13 +34,7 @@ fun makeToneJson(): Json {
 }
 
 fun makePlainToneJson(): Json {
-    val builder = UiDesignJsonBuilder()
-    builder.roles(
-        type = Tone::class,
-        scale = TONE_SCALE,
-        roles = listOf(makeWarm()),
-    )
-    return builder.build()
+    return makeToneBuilder().build()
 }
 
 fun makeToneCustom(): CustomRole<Tone, Int> {

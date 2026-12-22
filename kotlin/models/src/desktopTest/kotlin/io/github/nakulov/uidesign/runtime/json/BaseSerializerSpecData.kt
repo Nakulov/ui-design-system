@@ -1,9 +1,7 @@
 package io.github.nakulov.uidesign.runtime.json
 
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.serializer
 
-const val BASE_NAME = "test/Shape"
 const val REGISTERED_SIDE = 3
 const val REGISTERED_BOX_JSON = """{"Box":{"side":3}}"""
 const val CIRCLE_BASE_JSON = """{"Circle":{"side":3}}"""
@@ -13,17 +11,11 @@ const val BOX_NAME_MESSAGE = "test/Shape: «Box» записывается об�
 const val DOT_NOT_REGISTERED_MESSAGE = "test/Shape: Dot не зарегистрирован"
 
 fun makeShapeBaseSerializer(): BaseSerializer<Shape> {
-    return BaseSerializer(serialName = BASE_NAME, baseClass = Shape::class)
+    return BaseSerializer(serialName = SHAPE_NAME, baseClass = Shape::class)
 }
 
 fun makeShapeJson(): Json {
-    val builder = UiDesignJsonBuilder()
-    builder.implementation(
-        base = Shape::class,
-        type = Shape.Box::class,
-        serializer = serializer<Shape.Box>(),
-    )
-    return builder.build()
+    return makeBoxBuilder().build()
 }
 
 fun makeRegisteredBox(): Shape {

@@ -29,8 +29,11 @@ open class BaseSerializer<B : Any>(
             ?: throw SerializationException(
                 message = "${descriptor.serialName}: ${value::class.simpleName} не зарегистрирован",
             )
-        val data = json.json.encodeToJsonElement(serializer, value)
-        json.encodeJsonElement(buildJsonObject { put(key = serializer.descriptor.serialName, element = data) })
+        val data = json.json
+            .encodeToJsonElement(serializer, value)
+        val name = serializer.descriptor
+            .serialName
+        json.encodeJsonElement(buildJsonObject { put(key = name, element = data) })
     }
 
     override fun deserialize(decoder: Decoder): B {
@@ -40,6 +43,7 @@ open class BaseSerializer<B : Any>(
         val serializer = json.serializersModule.getPolymorphic(baseClass, name)
             ?: throw SerializationException(message = "$owner: «$name» не зарегистрирован")
         val fields = data ?: throw SerializationException(message = "$owner: «$name» записывается объектом")
-        return json.json.decodeFromJsonElement(serializer, fields)
+        return json.json
+            .decodeFromJsonElement(serializer, fields)
     }
 }

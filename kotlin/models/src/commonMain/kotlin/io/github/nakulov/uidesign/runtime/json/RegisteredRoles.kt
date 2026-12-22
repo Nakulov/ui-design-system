@@ -27,7 +27,7 @@ internal class RegisteredRoles<R : Role>(
     // Модели записываются только в JSON: другой формат — ClassCastException на приведении.
     override fun serialize(encoder: Encoder, value: R) {
         val json = encoder as JsonEncoder
-        json.encodeJsonElement(write(json, value))
+        json.encodeJsonElement(toJson(json, value))
     }
 
     override fun deserialize(decoder: Decoder): R {
@@ -40,14 +40,14 @@ internal class RegisteredRoles<R : Role>(
         }
     }
 
-    private fun write(json: JsonEncoder, value: R): JsonElement {
+    private fun toJson(json: JsonEncoder, value: R): JsonElement {
         val name = value.name
         return when {
             name == CustomRole.NAME && custom != null -> buildJsonObject {
-                put(key = name, element = custom.write(json.json, value))
+                put(key = name, element = custom.toJson(json.json, value))
             }
 
-            byName[name] == value -> JsonPrimitive(value = name)
+            byName[name] == value -> JsonPrimitive(name)
 
             else -> throw SerializationException(message = "$scale: роль «$name» не зарегистрирована")
         }

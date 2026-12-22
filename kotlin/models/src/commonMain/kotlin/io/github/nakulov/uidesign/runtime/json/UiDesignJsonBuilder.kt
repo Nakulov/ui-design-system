@@ -30,7 +30,8 @@ class UiDesignJsonBuilder internal constructor() {
         type: KClass<T>,
         serializer: KSerializer<T>,
     ) {
-        val name = serializer.descriptor.serialName
+        val name = serializer.descriptor
+            .serialName
         require(name !in implementations) { "реализация «$name» уже зарегистрирована" }
         implementations.add(name)
         moduleConsumers.add { module -> module.polymorphic(base) { subclass(type, serializer) } }
@@ -53,9 +54,9 @@ class UiDesignJsonBuilder internal constructor() {
         require(CustomRole.NAME !in names) { "$scale: имя роли «${CustomRole.NAME}» занято" }
         scales.add(type)
         val registered = RegisteredRoles(
-            scale = scale,
-            roles = roles,
-            custom = custom,
+            scale,
+            roles,
+            custom,
         )
         moduleConsumers.add { module -> module.contextual(type, registered) }
     }

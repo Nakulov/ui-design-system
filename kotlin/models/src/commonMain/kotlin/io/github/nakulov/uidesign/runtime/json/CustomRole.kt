@@ -22,5 +22,5 @@ class CustomRole<R : Role, I>(
 
     internal fun read(json: Json, data: JsonElement): R = roleFunction(json.decodeFromJsonElement(serializer, data))
 
-    internal fun write(json: Json, role: R): JsonElement = json.encodeToJsonElement(serializer, valueFunction(role))
+    internal fun toJson(json: Json, role: R): JsonElement = json.encodeToJsonElement(serializer, valueFunction(role))
 }

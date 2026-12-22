@@ -24,20 +24,20 @@ class UiDesignJsonBuilderSpec : BehaviorSpec({
     shouldThrowWithMessageTest<IllegalArgumentException>(message = REPEATED_SCALE_MESSAGE) {
         makeToneBuilder().roles(
             type = Tone::class,
-            scale = BUILDER_SCALE,
-            roles = listOf(makeBuilderWarm()),
+            scale = TONE_SCALE,
+            roles = listOf(makeWarm()),
         )
     }
 
     withGivens(
         nameFn = { case -> "ошибка регистрации ролей: ${case.arg2}" },
-        case(arg1 = listOf(makeBuilderWarm(), makeBuilderWarm()), arg2 = REPEATED_NAMES_MESSAGE),
+        case(arg1 = listOf(makeWarm(), makeWarm()), arg2 = REPEATED_NAMES_MESSAGE),
         case(arg1 = listOf(makeBuilderCustomName()), arg2 = CUSTOM_NAME_MESSAGE),
     ) { roles, message ->
         shouldThrowWithMessageTest<IllegalArgumentException>(message = message) {
             UiDesignJsonBuilder().roles(
                 type = Tone::class,
-                scale = BUILDER_SCALE,
+                scale = TONE_SCALE,
                 roles = roles,
             )
         }
