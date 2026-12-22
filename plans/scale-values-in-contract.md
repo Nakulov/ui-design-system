@@ -144,7 +144,7 @@ PR 3 — цвет тени: роль или пара цветов:
   - [x] Задача 8: величины `Spacing`, `Size`, `BorderWidth`, `CornerRadius` в контрактах
   - [x] Задача 9: `CornerRadius.custom`
   - [x] Задача 10: `notLessThan` сравнивает варианты шкал
-  - [ ] Задача 11: `LayoutDimension.max` не меньше `min`
+  - [x] Задача 11: `LayoutDimension.max` не меньше `min`
   - [ ] Приёмка
 - PR 3: цвет тени — роль или пара цветов
   - [ ] Задача 12: `ColorRole.custom`
@@ -1040,9 +1040,9 @@ PR 3 — цвет тени: роль или пара цветов:
 
 Тест: не применим — данные; правило проверено тестами задачи 10, контракт и модели проверяет `validate.py`.
 
-- [ ] 1. В свойство `max` после `"$ref": "foundation/size/Size",` вставить `"notLessThan": "min",`
-- [ ] 2. Запустить `python3 tools/sync.py` — код выхода 0; `python3 tools/validate.py` — код выхода 0 (ни одна модель не задаёт `min` больше `max`; есть — ⚠️ и вопрос пользователю, модели не правим молча)
-- [ ] 3. Коммит: «LayoutDimension.max не меньше min»
+- [x] 1. В свойство `max` после `"$ref": "foundation/size/Size",` вставить `"notLessThan": "min",`
+- [x] 2. Запустить `python3 tools/sync.py` — код выхода 0; `python3 tools/validate.py` — код выхода 0 (ни одна модель не задаёт `min` больше `max`; есть — ⚠️ и вопрос пользователю, модели не правим молча)
+- [x] 3. Коммит: «LayoutDimension.max не меньше min»
 
 ### Приёмка
 - [ ] Запустить `ruff format --check` — `N files already formatted`

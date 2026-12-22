@@ -19,6 +19,7 @@
     {
       "name": "max",
       "$ref": "foundation/size/Size",
+      "notLessThan": "min",
       "required": false,
       "sample": {
         "custom": {
