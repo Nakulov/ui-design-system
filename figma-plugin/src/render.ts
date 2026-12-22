@@ -12,8 +12,10 @@ type Dimension = { sizing: Sizing; min?: Token; max?: Token };
 type Pin = Record<string, { offset: Token } | Record<string, Token>>;
 type Pinned = { horizontal: Pin; vertical: Pin; relativeTo?: "edge" | "content" };
 type Layout = { width: Dimension; height: Dimension; position: "flow" | { pinned: Pinned } };
+/** Цвет: роль или пара цветов режимов `custom` (contracts/foundation/colorRole/README.md, «Варианты»). */
+type Color = string | { custom: { light: string; dark: string } };
 type Fill = { solid: string };
-type ElevationStyle = { offsetX: number; offsetY: number; blur: number; spread?: number; color: string };
+type ElevationStyle = { offsetX: number; offsetY: number; blur: number; spread?: number; color: Color };
 type Plain = {
   background?: Fill;
   shadow?: string | { custom: ElevationStyle };
@@ -574,12 +576,24 @@ export class Renderer {
     else this.warn(at, `нет переменной ${contract.split("/").pop()}#${token}`);
   }
 
-  private paint(color: string, at: string): SolidPaint {
+  private paint(color: Color, at: string): SolidPaint {
+    if (typeof color !== "string") {
+      const { r, g, b, a } = rgba(color.custom.light);
+      return { type: "SOLID", color: { r, g, b }, opacity: a };
+    }
     const paint: SolidPaint = { type: "SOLID", color: { r: 0.5, g: 0.5, b: 0.5 } };
     const variable = this.tokens.variable(COLOR, color);
     if (variable) return figma.variables.setBoundVariableForPaint(paint, "color", variable);
     this.warn(at, `нет переменной color/${color}`);
     return paint;
+  }
+
+  /** Цвет тени `custom` с ролью — переменная роли (docs/project/figma/render.md, «Общие правила»). */
+  private shadowColor(shadow: DropShadowEffect, role: string, at: string): Effect {
+    const variable = this.tokens.variable(COLOR, role);
+    if (variable) return figma.variables.setBoundVariableForEffect(shadow, "color", variable);
+    this.warn(at, `нет переменной color/${role}`);
+    return shadow;
   }
 
   // Базовая модель (docs/project/figma/render.md, «Базовая модель»).
@@ -687,10 +701,12 @@ export class Renderer {
     if (plain.shadow) {
       const [kind, value] = variant<ElevationStyle>(plain.shadow);
       if (kind === "custom") {
-        frame.effects = [{
-          type: "DROP_SHADOW", visible: true, blendMode: "NORMAL", showShadowBehindNode: false, color: rgba(value.color),
+        const shadow: DropShadowEffect = {
+          type: "DROP_SHADOW", visible: true, blendMode: "NORMAL", showShadowBehindNode: false,
+          color: typeof value.color === "string" ? { r: 0, g: 0, b: 0, a: 1 } : rgba(value.color.custom.light),
           offset: { x: value.offsetX, y: value.offsetY }, radius: value.blur, spread: value.spread ?? 0,
-        }];
+        };
+        frame.effects = [typeof value.color === "string" ? this.shadowColor(shadow, value.color, at) : shadow];
       } else {
         const style = this.tokens.effectStyle(kind);
         if (style) await frame.setEffectStyleIdAsync(style.id);
