@@ -2,26 +2,84 @@
   "name": "ElevationScale",
   "type": "enum",
   "description": "Именованные уровни приподнятости",
+  "valueType": {
+    "$ref": "ElevationStyle"
+  },
   "values": [
     {
       "name": "zero",
-      "description": "Без тени"
+      "description": "Без тени",
+      "value": {
+        "offsetX": 0,
+        "offsetY": 0,
+        "blur": 0,
+        "color": {
+          "custom": {
+            "light": "#00000000",
+            "dark": "#00000000"
+          }
+        }
+      }
     },
     {
       "name": "s",
-      "description": "Слабая тень: карточки"
+      "description": "Слабая тень: карточки",
+      "value": {
+        "offsetX": 0,
+        "offsetY": 1,
+        "blur": 3,
+        "color": {
+          "custom": {
+            "light": "#0000001F",
+            "dark": "#00000052"
+          }
+        }
+      }
     },
     {
       "name": "m",
-      "description": "Средняя тень: плавающие кнопки, приподнятые элементы"
+      "description": "Средняя тень: плавающие кнопки, приподнятые элементы",
+      "value": {
+        "offsetX": 0,
+        "offsetY": 2,
+        "blur": 8,
+        "color": {
+          "custom": {
+            "light": "#00000024",
+            "dark": "#0000005C"
+          }
+        }
+      }
     },
     {
       "name": "l",
-      "description": "Заметная тень: меню, выпадающие списки"
+      "description": "Заметная тень: меню, выпадающие списки",
+      "value": {
+        "offsetX": 0,
+        "offsetY": 4,
+        "blur": 16,
+        "color": {
+          "custom": {
+            "light": "#00000029",
+            "dark": "#00000066"
+          }
+        }
+      }
     },
     {
       "name": "xl",
-      "description": "Сильная тень: диалоги, нижние листы"
+      "description": "Сильная тень: диалоги, нижние листы",
+      "value": {
+        "offsetX": 0,
+        "offsetY": 8,
+        "blur": 24,
+        "color": {
+          "custom": {
+            "light": "#0000002E",
+            "dark": "#00000070"
+          }
+        }
+      }
     }
   ]
 }

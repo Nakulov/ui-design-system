@@ -147,11 +147,11 @@ PR 3 — цвет тени: роль или пара цветов:
   - [x] Задача 11: `LayoutDimension.max` не меньше `min`
   - [x] Приёмка
 - PR 3: цвет тени — роль или пара цветов
-  - [ ] Задача 12: `ColorRole.custom`
-  - [ ] Задача 13: набор раскладывает цвет-пару по режимам
-  - [ ] Задача 14: величины `Elevation` в контракте
-  - [ ] Задача 15: плагин рисует цвет `custom` и тень с ролью
-  - [ ] Приёмка
+  - [x] Задача 12: `ColorRole.custom`
+  - [x] Задача 13: набор раскладывает цвет-пару по режимам
+  - [x] Задача 14: величины `Elevation` в контракте
+  - [x] Задача 15: плагин рисует цвет `custom` и тень с ролью
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка в Figma по `docs/project/figma/check.md` для PR 2 и PR 3: «Построить foundation», «Отрисовать образцы» — коллекции `Spacing`, `Size`, `BorderWidth`, `CornerRadius` с прежними величинами, `Elevation` с режимами `light` и `dark` и прежними цветами, стили `elevation/*` не изменились.
@@ -1066,7 +1066,7 @@ PR 3 — цвет тени: роль или пара цветов:
 
 Тест: не применим — данные; проверка формата `validate.py`, неизменность образцов — `sync.py`.
 
-- [ ] 1. Создать `ColorRoleCustom.json`:
+- [x] 1. Создать `ColorRoleCustom.json`:
   ```json
   {
     "name": "ColorRoleCustom",
@@ -1088,7 +1088,7 @@ PR 3 — цвет тени: роль или пара цветов:
     ]
   }
   ```
-- [ ] 2. В `ColorRole.json` после `"description"` вставить `"sample": "primary",`; в `oneOf` после элемента `ColorRoleScale` добавить
+- [x] 2. В `ColorRole.json` после `"description"` вставить `"sample": "primary",`; в `oneOf` после элемента `ColorRoleScale` добавить
   ```json
       {
         "$ref": "ColorRoleCustom",
@@ -1098,16 +1098,16 @@ PR 3 — цвет тени: роль или пара цветов:
         }
       }
   ```
-- [ ] 3. README `colorRole`: в «Состав» строку `| \`definitions/ColorRoleCustom.json\` | Вспомогательный объект: пара цветов вне ролей. |`; после таблицы ролей абзац «`custom` — произвольный цвет вне ролей: пара `light` и `dark`, например `{ "custom": { "light": "#0000001F", "dark": "#00000052" } }`; в файл значений не входит. Одиночного цвета нет: у каждого цвета есть тёмный вариант.»; в модель Kotlin перед `// …` строку `data class Custom(val light: Color, val dark: Color) : ColorRole`; в «Рекомендации» «- `custom` используйте только для цвета без роли, например цвета тени `Elevation`.»; пункт ограничений «Произвольный цвет вне ролей (`custom`) пока не предусмотрен; добавляется новым элементом `oneOf`.» заменить на «В Figma цвет `custom` рисуется цветом режима `light` без привязки к переменной: тёмный режим его не переключает.»
-- [ ] 4. Запустить `python3 tools/sync.py` — код выхода 0; `git status --short contracts` — изменены только файлы `colorRole/` (образцы 8 контрактов со ссылкой на `ColorRole` не меняются)
-- [ ] 5. Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] 6. Коммит: «Произвольный цвет ColorRole.custom: пара light и dark»
+- [x] 3. README `colorRole`: в «Состав» строку `| \`definitions/ColorRoleCustom.json\` | Вспомогательный объект: пара цветов вне ролей. |`; после таблицы ролей абзац «`custom` — произвольный цвет вне ролей: пара `light` и `dark`, например `{ "custom": { "light": "#0000001F", "dark": "#00000052" } }`; в файл значений не входит. Одиночного цвета нет: у каждого цвета есть тёмный вариант.»; в модель Kotlin перед `// …` строку `data class Custom(val light: Color, val dark: Color) : ColorRole`; в «Рекомендации» «- `custom` используйте только для цвета без роли, например цвета тени `Elevation`.»; пункт ограничений «Произвольный цвет вне ролей (`custom`) пока не предусмотрен; добавляется новым элементом `oneOf`.» заменить на «В Figma цвет `custom` рисуется цветом режима `light` без привязки к переменной: тёмный режим его не переключает.»
+- [x] 4. Запустить `python3 tools/sync.py` — код выхода 0; `git status --short contracts` — изменены только файлы `colorRole/` (образцы 8 контрактов со ссылкой на `ColorRole` не меняются)
+- [x] 5. Запустить `python3 tools/validate.py` — код выхода 0
+- [x] 6. Коммит: «Произвольный цвет ColorRole.custom: пара light и dark»
 
 ### Задача 13: набор раскладывает цвет-пару по режимам
 - Изменить: `tools/bundling/collect.py` — `_scale_values` с реестром, новые `_color_fields`, `_color_modes`, `_in_mode`
 - Изменить: `tests/test_collect.py` — тест
 
-- [ ] 1. Падающий тест: в `tests/test_collect.py` после `test_values_from_contract` добавить
+- [x] 1. Падающий тест: в `tests/test_collect.py` после `test_values_from_contract` добавить
   ```python
   def foundation(path: str, **data: Json) -> Contract:
       return Contract(ROOT / "contracts/foundation" / path, {"name": Path(path).stem} | data)
@@ -1152,8 +1152,8 @@ PR 3 — цвет тени: роль или пара цветов:
           ],
       }
   ```
-- [ ] 2. Запустить `pytest tests/test_collect.py --no-cov -k colors_by_mode` — падает: `assert {… 'modes': [{'name': 'default', …}]} == {… 'modes': [{'name': 'light', …}, …]}`
-- [ ] 3. Минимальный код: в `tools/bundling/collect.py`
+- [x] 2. Запустить `pytest tests/test_collect.py --no-cov -k colors_by_mode` — падает: `assert {… 'modes': [{'name': 'default', …}]} == {… 'modes': [{'name': 'light', …}, …]}`
+- [x] 3. Минимальный код: в `tools/bundling/collect.py`
   - после `DEFAULT_MODE = …` добавить
     ```python
     COLOR_ROLE = "foundation/colorRole/ColorRole"  # цвет-пара раскладывается по режимам (bundle.md, «Значения»)
@@ -1203,10 +1203,10 @@ PR 3 — цвет тени: роль или пара цветов:
             return value
         return {key: item["custom"][mode] if key in colors else item for key, item in value.items()}
     ```
-- [ ] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`
-- [ ] 5. `docs/project/architecture/bundle.md`, «Значения»: правило 6 дополнить: «Если тип величины — объект со свойством-ссылкой на `ColorRole`, режимы — свойства варианта `custom` у `ColorRole` (`light`, `dark`): пара цветов `custom` даёт цвет своего режима. Роли в величине закрытой шкалы нет — её запрещает валидатор ([Перечисления](../contracts/format.md#перечисления)).»
-- [ ] 6. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 7. Коммит — тест и код вместе: «Набор раскладывает цвет-пару шкалы по режимам»
+- [x] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`
+- [x] 5. `docs/project/architecture/bundle.md`, «Значения»: правило 6 дополнить: «Если тип величины — объект со свойством-ссылкой на `ColorRole`, режимы — свойства варианта `custom` у `ColorRole` (`light`, `dark`): пара цветов `custom` даёт цвет своего режима. Роли в величине закрытой шкалы нет — её запрещает валидатор ([Перечисления](../contracts/format.md#перечисления)).»
+- [x] 6. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 7. Коммит — тест и код вместе: «Набор раскладывает цвет-пару шкалы по режимам»
 
 ### Задача 14: величины `Elevation` в контракте
 - Изменить: `contracts/foundation/elevation/definitions/ElevationStyle.json`, `ElevationScale.json`, `Elevation.json`, `README.md`
@@ -1215,7 +1215,7 @@ PR 3 — цвет тени: роль или пара цветов:
 
 Тест: не применим — данные; проверка формата `validate.py`, сверка набора — шаг 7.
 
-- [ ] 1. `ElevationStyle.json`: свойство `color` заменить на
+- [x] 1. `ElevationStyle.json`: свойство `color` заменить на
   ```json
       {
         "name": "color",
@@ -1224,7 +1224,7 @@ PR 3 — цвет тени: роль или пара цветов:
         "description": "Цвет тени: роль или пара цветов для светлого и тёмного режима"
       }
   ```
-- [ ] 2. `ElevationScale.json` целиком:
+- [x] 2. `ElevationScale.json` целиком:
   ```json
   {
     "name": "ElevationScale",
@@ -1312,9 +1312,9 @@ PR 3 — цвет тени: роль или пара цветов:
     ]
   }
   ```
-- [ ] 3. `Elevation.json`: `description` → «Уровень приподнятости элемента над поверхностью, передаваемый тенью. Параметры тени уровней записаны в контракте»
-- [ ] 4. Удалить `themes/default/Elevation.values.json`; в дереве «Тем» `values.md` убрать строку `Elevation.values.json`.
-- [ ] 5. README `elevation`:
+- [x] 3. `Elevation.json`: `description` → «Уровень приподнятости элемента над поверхностью, передаваемый тенью. Параметры тени уровней записаны в контракте»
+- [x] 4. Удалить `themes/default/Elevation.values.json`; в дереве «Тем» `values.md` убрать строку `Elevation.values.json`.
+- [x] 5. README `elevation`:
   - «Компоненты используют только уровни; параметры тени задаются темой.» → «Компоненты используют только уровни; параметры тени уровней записаны в контракте.»
   - «Параметры уровней задаются в темах: по умолчанию — `themes/default/Elevation.values.json`.» → «Параметры уровней записаны в контракте: поле `value` значений `definitions/ElevationScale.json`. Тема их не меняет. Геометрия одна на оба режима, цвет — пара `light` и `dark` (`ColorRole.custom`).»
   - «Параметры справочные: источником истины является `themes/default/Elevation.values.json`.» → «Параметры справочные: источником истины является `definitions/ElevationScale.json`.»
@@ -1322,9 +1322,9 @@ PR 3 — цвет тени: роль или пара цветов:
   - в модели Kotlin `val color: Color,` → `val color: ColorRole,`
   - «Параметры тени не входят в тип: они генерируются из темы и берутся из неё, например `LocalElevationValues.current.of(Elevation.M)`. `Custom` несёт собственные параметры.» → «Параметры уровней записаны в контракте и генерируются в код; цвет пары выбирается по режиму темы. `Custom` несёт собственные параметры.»
   - «Не превышайте размытие 24 в собственных темах и в `custom`» → «Не превышайте размытие 24 в `custom`»
-- [ ] 6. Запустить `python3 tools/sync.py` — код выхода 0, образцы не меняются (`"sample": "s"` у `Elevation`); `python3 tools/validate.py` — код выхода 0
-- [ ] 7. Запустить `python3 tools/bundle.py`, затем `python3 -c "import json; v = json.load(open('build/bundle.json'))['values']['foundation/elevation/Elevation']; print([m['name'] for m in v['modes']], v['modes'][1]['values']['s'])"` — `['light', 'dark'] {'offsetX': 0, 'offsetY': 1, 'blur': 3, 'color': '#00000052'}`
-- [ ] 8. Коммит: «Величины Elevation в контракте, цвет — пара light и dark»
+- [x] 6. Запустить `python3 tools/sync.py` — код выхода 0, образцы не меняются (`"sample": "s"` у `Elevation`); `python3 tools/validate.py` — код выхода 0
+- [x] 7. Запустить `python3 tools/bundle.py`, затем `python3 -c "import json; v = json.load(open('build/bundle.json'))['values']['foundation/elevation/Elevation']; print([m['name'] for m in v['modes']], v['modes'][1]['values']['s'])"` — `['light', 'dark'] {'offsetX': 0, 'offsetY': 1, 'blur': 3, 'color': '#00000052'}`
+- [x] 8. Коммит: «Величины Elevation в контракте, цвет — пара light и dark»
 
 ### Задача 15: плагин рисует цвет `custom` и тень с ролью
 - Изменить: `figma-plugin/src/render.ts:16`, `:577`, `:688-693` — тип `Color`, `paint`, тень `custom`, новый `shadowColor`
@@ -1332,7 +1332,7 @@ PR 3 — цвет тени: роль или пара цветов:
 
 Тест: у плагина нет тестов — проверка `typecheck` и Figma (`check.md`).
 
-- [ ] 1. В `render.ts`:
+- [x] 1. В `render.ts`:
   - перед `type Fill` добавить
     ```ts
     /** Цвет: роль или пара цветов режимов `custom` (contracts/foundation/colorRole/README.md, «Варианты»). */
@@ -1374,22 +1374,22 @@ PR 3 — цвет тени: роль или пара цветов:
         return shadow;
       }
     ```
-- [ ] 2. `render.md`, «Общие правила», правило 3: после «Варианты со свойствами (например, `custom`) задаются числом без привязки.» вставить «Цвет `custom` — пара `light` и `dark` — задаётся цветом режима `light` без привязки: тёмный режим его не переключает. Тень `custom` с ролью цвета привязывает цвет эффекта к переменной роли.»
-- [ ] 3. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 4. Коммит: «Плагин рисует цвет custom и тень с ролью цвета»
+- [x] 2. `render.md`, «Общие правила», правило 3: после «Варианты со свойствами (например, `custom`) задаются числом без привязки.» вставить «Цвет `custom` — пара `light` и `dark` — задаётся цветом режима `light` без привязки: тёмный режим его не переключает. Тень `custom` с ролью цвета привязывает цвет эффекта к переменной роли.»
+- [x] 3. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 4. Коммит: «Плагин рисует цвет custom и тень с ролью цвета»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `Elevation` в наборе с режимами `light` и `dark` и прежними параметрами (задача 14, шаг 7)
-- [ ] Крайние случаи обработаны: роль цвета в величине шкалы — ошибка валидатора (тест задачи 3); тень `custom` в модели с ролью и с парой в плагине
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам: величины пяти шкал полем `value` (задачи 8, 14); пяти файлов темы нет; `validate.py` и `bundle.py` проходят; величины в наборе прежние (задача 8 шаг 9, задача 14 шаг 7)
-- [ ] В «Вручную» PR — сценарий проверки в Figma (`check.md`): «Построить foundation» — коллекция `Elevation` с режимами `light`/`dark`, стили `elevation/*` прежние; переключение режима у страницы `Samples` меняет цвет тени
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `Elevation` в наборе с режимами `light` и `dark` и прежними параметрами (задача 14, шаг 7)
+- [x] Крайние случаи обработаны: роль цвета в величине шкалы — ошибка валидатора (тест задачи 3); тень `custom` в модели с ролью и с парой в плагине
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам: величины пяти шкал полем `value` (задачи 8, 14); пяти файлов темы нет; `validate.py` и `bundle.py` проходят; величины в наборе прежние (задача 8 шаг 9, задача 14 шаг 7)
+- [x] В «Вручную» PR — сценарий проверки в Figma (`check.md`): «Построить foundation» — коллекция `Elevation` с режимами `light`/`dark`, стили `elevation/*` прежние; переключение режима у страницы `Samples` меняет цвет тени — ✋ вручную: не автоматизируется, проверяет человек
 
 ## Открыто
 - нет

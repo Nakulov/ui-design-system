@@ -209,11 +209,33 @@ SCALE_REGISTRY = Registry(
 )
 
 
-def test_scale_values_not_in_theme() -> None:
-    found = {SPACING: values("foundation/spacing/Spacing", {"default": {"m": 12}})}
-    repo = Repo(files=frozenset(found), registry=SCALE_REGISTRY, values=found)
+INLINE_REGISTRY = Registry(
+    [
+        Contract(
+            ROOT / "contracts/foundation/spacing/Spacing.json",
+            {"name": "Spacing", "type": "oneOf", "oneOf": [{"$ref": "SpacingScale", "inline": True}]},
+        ),
+        Contract(
+            ROOT / "contracts/foundation/spacing/definitions/SpacingScale.json",
+            {"name": "SpacingScale", "type": "enum", "valueType": "integer", "values": [{"name": "m", "value": 12}]},
+        ),
+    ]
+)
+
+
+@pytest.mark.parametrize(
+    ("registry", "path"),
+    [
+        (SCALE_REGISTRY, SPACING),
+        (SCALE_REGISTRY, Path("themes/dark/Spacing.values.json")),
+        (INLINE_REGISTRY, SPACING),
+    ],
+)
+def test_scale_values_not_in_theme(registry: Registry, path: Path) -> None:
+    found = {path: values("foundation/spacing/Spacing", {"default": {"m": 12}})}
+    repo = Repo(files=frozenset(found), registry=registry, values=found)
 
     assert [str(problem) for problem in check_values(repo)] == [
-        f"{SPACING}: величины Spacing записаны в контракте (valueType): файл значений не нужен ({VALUES_DOC}, «Темы»)"
+        f"{path}: величины Spacing записаны в контракте (valueType): файл значений не нужен ({VALUES_DOC}, «Темы»)"
     ]
-    assert list(check_themes(Repo(registry=SCALE_REGISTRY))) == []
+    assert list(check_themes(Repo(registry=registry))) == []

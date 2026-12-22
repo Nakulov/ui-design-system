@@ -205,6 +205,7 @@ def test_named_type_checked_by_schema(root: Path, data: dict, messages: list[str
 
 
 SCALE_VALUE = {"name": "m", "description": "Средний", "value": 12}
+PRIMITIVE_NAMES = "['string', 'boolean', 'integer', 'float', 'color', 'payload']"
 
 
 @pytest.mark.parametrize(
@@ -214,6 +215,15 @@ SCALE_VALUE = {"name": "m", "description": "Средний", "value": 12}
         ({"valueType": {"$ref": "SizeStyle"}, "values": [SCALE_VALUE | {"value": {}}]}, []),
         ({"valueType": "integer"}, ["values/0: 'value' is a required property"]),
         ({"values": [SCALE_VALUE]}, ["values/0: поле «value» здесь не допускается"]),
+        (
+            {"valueType": "integer", "values": [SCALE_VALUE | {"value": None}]},
+            ["values/0/value: None should not be valid under {'type': 'null'}"],
+        ),
+        ({"valueType": "bogus", "values": [SCALE_VALUE]}, [f"valueType: 'bogus' is not one of {PRIMITIVE_NAMES}"]),
+        (
+            {"valueType": {"$ref": "SizeStyle", "extra": 1}, "values": [SCALE_VALUE | {"value": {}}]},
+            [f"valueType: {{'$ref': 'SizeStyle', 'extra': 1}} is not one of {PRIMITIVE_NAMES}"],
+        ),
     ],
 )
 def test_value_type_checked_by_schema(root: Path, data: dict, messages: list[str]) -> None:

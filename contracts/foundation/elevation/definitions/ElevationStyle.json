@@ -31,9 +31,9 @@
     },
     {
       "name": "color",
-      "type": "color",
+      "$ref": "foundation/colorRole/ColorRole",
       "required": true,
-      "description": "Цвет тени с прозрачностью"
+      "description": "Цвет тени: роль или пара цветов для светлого и тёмного режима"
     }
   ]
 }

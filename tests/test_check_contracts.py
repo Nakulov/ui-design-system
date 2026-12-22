@@ -405,23 +405,50 @@ def test_not_less_than_without_number() -> None:
     ]
 
 
-def test_not_less_than_between_scales() -> None:
-    main = (
-        SIZE,
-        {
-            "type": "oneOf",
-            "oneOf": [{"$ref": "SizeScale", "inline": True}, {"$ref": "SizeCustom", "name": "custom"}],
-        },
-    )
-    scale = (SCALE, {"type": "enum", "valueType": "integer", "values": [{"name": "s", "value": 8}]})
-    custom = (
-        "contracts/foundation/size/definitions/SizeCustom.json",
-        {"type": "object", "properties": [prop("value", type="integer")]},
-    )
-    size_ref = {"$ref": "foundation/size/Size"}
-    contract = image(prop("low", **size_ref), prop("high", notLessThan="low", **size_ref))
+SIZE_CUSTOM = "contracts/foundation/size/definitions/SizeCustom.json"
+SIZE_REF = {"$ref": "foundation/size/Size"}
 
-    assert report(COMPONENT, APPEARANCE, main, scale, custom, contract) == []
+
+def between_scales(scale_type: object, value: object, custom: dict | None = None) -> list[str]:
+    elements = [{"$ref": "SizeScale", "inline": True}]
+    others = []
+    if custom is not None:
+        elements.append({"$ref": "SizeCustom", "name": "custom"})
+        others.append((SIZE_CUSTOM, custom))
+    main = (SIZE, {"type": "oneOf", "oneOf": elements})
+    scale = (SCALE, {"type": "enum", "valueType": scale_type, "values": [{"name": "s", "value": value}]})
+    contract = image(prop("low", **SIZE_REF), prop("high", notLessThan="low", **SIZE_REF))
+    return report(COMPONENT, APPEARANCE, main, scale, contract, *others)
+
+
+NUMBER_CUSTOM = {"type": "object", "properties": [prop("value", type="integer")]}
+
+
+@pytest.mark.parametrize(
+    ("scale_type", "value", "custom"),
+    [
+        ("integer", 8, NUMBER_CUSTOM),
+        ("string", "s", NUMBER_CUSTOM),
+        ("integer", 8, {"type": "object", "properties": [prop("value", type="string")]}),
+    ],
+)
+def test_not_less_than_between_scales(scale_type: object, value: object, custom: dict) -> None:
+    assert between_scales(scale_type, value, custom) == []
+
+
+@pytest.mark.parametrize(
+    ("scale_type", "value", "custom"),
+    [
+        ("string", "s", None),
+        ("string", "s", {"type": "object", "properties": [prop("value", type="string")]}),
+        ("string", "s", {"type": "object", "properties": [prop("amount", type="integer")]}),
+    ],
+)
+def test_not_less_than_between_scales_without_number(scale_type: object, value: object, custom: dict | None) -> None:
+    assert between_scales(scale_type, value, custom) == [
+        f"«high»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}",
+        f"«high»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}",
+    ]
 
 
 def scale(kind: object, values: list[object], *others: tuple[str, dict]) -> list[str]:
