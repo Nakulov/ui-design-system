@@ -279,7 +279,7 @@
   - [x] Задача 13: правила формата описывают регистрацию
   - [x] Приёмка
 - PR 5: генератор собирает спеку образцов
-  - [ ] Задача 14: имена ролей демо-темы
+  - [x] Задача 14: имена ролей демо-темы
   - [ ] Задача 15: спека образцов
   - [ ] Приёмка
 - PR 6: образцы контрактов проходят разбор и запись
@@ -3575,7 +3575,7 @@
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/reading/ThemeReader.kt`.
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/reading/ThemeReaderSpec.kt`, `ThemeReaderSpecData.kt`.
 
-- [ ] 1. Тест. `ThemeReaderSpecData.kt`:
+- [x] 1. Тест. `ThemeReaderSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -3650,7 +3650,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `ThemeReader.kt`:
+- [x] 2. Минимальный код. `ThemeReader.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -3695,9 +3695,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ThemeReaderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Генератор читает имена ролей демо-темы» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ThemeReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Генератор читает имена ролей демо-темы» — тест и код вместе
 
 ### Задача 15: спека образцов
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/SamplesSpecOutput.kt`.
