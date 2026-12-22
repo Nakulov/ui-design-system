@@ -148,7 +148,7 @@ PR 3 — цвет тени: роль или пара цветов:
   - [x] Приёмка
 - PR 3: цвет тени — роль или пара цветов
   - [x] Задача 12: `ColorRole.custom`
-  - [ ] Задача 13: набор раскладывает цвет-пару по режимам
+  - [x] Задача 13: набор раскладывает цвет-пару по режимам
   - [ ] Задача 14: величины `Elevation` в контракте
   - [ ] Задача 15: плагин рисует цвет `custom` и тень с ролью
   - [ ] Приёмка
@@ -1107,7 +1107,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - Изменить: `tools/bundling/collect.py` — `_scale_values` с реестром, новые `_color_fields`, `_color_modes`, `_in_mode`
 - Изменить: `tests/test_collect.py` — тест
 
-- [ ] 1. Падающий тест: в `tests/test_collect.py` после `test_values_from_contract` добавить
+- [x] 1. Падающий тест: в `tests/test_collect.py` после `test_values_from_contract` добавить
   ```python
   def foundation(path: str, **data: Json) -> Contract:
       return Contract(ROOT / "contracts/foundation" / path, {"name": Path(path).stem} | data)
@@ -1152,8 +1152,8 @@ PR 3 — цвет тени: роль или пара цветов:
           ],
       }
   ```
-- [ ] 2. Запустить `pytest tests/test_collect.py --no-cov -k colors_by_mode` — падает: `assert {… 'modes': [{'name': 'default', …}]} == {… 'modes': [{'name': 'light', …}, …]}`
-- [ ] 3. Минимальный код: в `tools/bundling/collect.py`
+- [x] 2. Запустить `pytest tests/test_collect.py --no-cov -k colors_by_mode` — падает: `assert {… 'modes': [{'name': 'default', …}]} == {… 'modes': [{'name': 'light', …}, …]}`
+- [x] 3. Минимальный код: в `tools/bundling/collect.py`
   - после `DEFAULT_MODE = …` добавить
     ```python
     COLOR_ROLE = "foundation/colorRole/ColorRole"  # цвет-пара раскладывается по режимам (bundle.md, «Значения»)
@@ -1203,10 +1203,10 @@ PR 3 — цвет тени: роль или пара цветов:
             return value
         return {key: item["custom"][mode] if key in colors else item for key, item in value.items()}
     ```
-- [ ] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`
-- [ ] 5. `docs/project/architecture/bundle.md`, «Значения»: правило 6 дополнить: «Если тип величины — объект со свойством-ссылкой на `ColorRole`, режимы — свойства варианта `custom` у `ColorRole` (`light`, `dark`): пара цветов `custom` даёт цвет своего режима. Роли в величине закрытой шкалы нет — её запрещает валидатор ([Перечисления](../contracts/format.md#перечисления)).»
-- [ ] 6. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 7. Коммит — тест и код вместе: «Набор раскладывает цвет-пару шкалы по режимам»
+- [x] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`
+- [x] 5. `docs/project/architecture/bundle.md`, «Значения»: правило 6 дополнить: «Если тип величины — объект со свойством-ссылкой на `ColorRole`, режимы — свойства варианта `custom` у `ColorRole` (`light`, `dark`): пара цветов `custom` даёт цвет своего режима. Роли в величине закрытой шкалы нет — её запрещает валидатор ([Перечисления](../contracts/format.md#перечисления)).»
+- [x] 6. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 7. Коммит — тест и код вместе: «Набор раскладывает цвет-пару шкалы по режимам»
 
 ### Задача 14: величины `Elevation` в контракте
 - Изменить: `contracts/foundation/elevation/definitions/ElevationStyle.json`, `ElevationScale.json`, `Elevation.json`, `README.md`
