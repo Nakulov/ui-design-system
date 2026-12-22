@@ -27,15 +27,15 @@ value class ColorValue(
     }
 
     /** Разбирает `#RRGGBB` (прозрачность `FF`) или `#RRGGBBAA` в верхнем регистре; другая запись — ошибка. */
-    constructor(hex: String) : this(argb = parseArgb(hex = hex))
+    constructor(hex: String) : this(argb = parseArgb(hex))
 
     /** Кратчайшая запись: `#RRGGBB` у непрозрачного цвета, иначе `#RRGGBBAA`. */
     fun toHex(): String {
         val digits = argb.toString(radix = HEX_RADIX)
             .uppercase()
             .padStart(length = ARGB_DIGITS, padChar = '0')
-        val alpha = digits.take(n = ALPHA_DIGITS)
-        val rgb = digits.drop(n = ALPHA_DIGITS)
+        val alpha = digits.take(ALPHA_DIGITS)
+        val rgb = digits.drop(ALPHA_DIGITS)
         return if (alpha == OPAQUE) {
             "#$rgb"
         } else {
@@ -46,7 +46,7 @@ value class ColorValue(
 
 private fun parseArgb(hex: String): Long {
     require(HEX.matches(hex)) { "цвет «$hex»: ожидается #RRGGBB или #RRGGBBAA в верхнем регистре" }
-    val alpha = hex.drop(n = RGB_END)
+    val alpha = hex.drop(RGB_END)
         .ifEmpty { OPAQUE }
     val rgb = hex.substring(startIndex = 1, endIndex = RGB_END)
     return (alpha + rgb).toLong(radix = HEX_RADIX)
