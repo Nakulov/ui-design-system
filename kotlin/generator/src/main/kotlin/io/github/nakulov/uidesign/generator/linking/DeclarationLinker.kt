@@ -80,7 +80,7 @@ internal class DeclarationLinker(
 
     private fun makeScaleValue(value: Node, type: TypeUse): Value {
         val json = value.findElement(Constructs.VALUE)
-            ?: error(message = "${value.file}, ${value.place}: у значения нет value")
+            ?: error(message = value.makeProblem(message = "у значения нет value").toLine())
         return values.makeValue(
             json = json,
             type = type,
@@ -89,7 +89,8 @@ internal class DeclarationLinker(
     }
 
     private fun makeUnion(union: ContractSource): Declaration.UnionType {
-        val elements = union.root.getChildren(Constructs.ONE_OF).filterNot { element -> element.isSkipped }
+        val elements = union.root
+            .getUnskippedChildren(Constructs.ONE_OF)
         val shared = elements.filter { element -> element.isFlag(Constructs.INLINE) }
             .firstNotNullOfOrNull { element ->
                 resolver.findValueType(index.getSource(union, element.getText(Constructs.REF)))
@@ -117,7 +118,7 @@ internal class DeclarationLinker(
             return makeEntries(source, resolver.findValueType(source))
         }
         val kind = element.findString(Constructs.TYPE)
-        val data = if (kind == null) {
+        val elementFields = if (kind == null) {
             makeReferenceFields(union, element)
         } else {
             listOf(
@@ -130,9 +131,9 @@ internal class DeclarationLinker(
             )
         }
         val variantFields = if (shared == null) {
-            data
+            elementFields
         } else {
-            data.map { field -> field.copy(isOverride = true) }
+            elementFields.map { field -> field.copy(isOverride = true) }
         }
         return listOf(Variant.Data(name = index.getVariantName(union, element), fields = variantFields))
     }

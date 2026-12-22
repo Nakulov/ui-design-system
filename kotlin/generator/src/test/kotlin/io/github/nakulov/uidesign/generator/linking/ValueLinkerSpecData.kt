@@ -15,6 +15,19 @@ import kotlinx.serialization.json.putJsonObject
 
 const val CHOICE_ENTITY = "core/choice"
 const val CHOICE_COLOR = "#C9A227"
+const val CHOICE_TYPE = "Choice"
+const val KIND_TYPE = "Kind"
+const val KIND_PROP = "kind"
+const val KIND_ENTRY = "a"
+const val PERCENT_TYPE = "Percent"
+const val EMPTY_TYPE = "Empty"
+const val BOX_TYPE = "Box"
+const val BOX_VARIANT = "box"
+const val TINT_TYPE = "Tint"
+const val COUNT_VARIANT = "count"
+const val RATIO_VARIANT = "ratio"
+const val NONE_VARIANT = "none"
+const val WIDTH = "width"
 
 internal fun makeSource(
     id: String,
@@ -57,26 +70,26 @@ internal fun makeInlineElement(ref: String): JsonObject {
 internal fun makeChoiceSources(): List<ContractSource> {
     return listOf(
         makeChoiceSource(),
-        makeSource(id = "$CHOICE_ENTITY/Kind") {
+        makeSource(id = "$CHOICE_ENTITY/$KIND_TYPE") {
             put(key = Constructs.TYPE, value = Constructs.ENUM)
             putJsonArray(key = Constructs.VALUES) {
-                add(buildJsonObject { put(key = Constructs.NAME, value = "a") })
+                add(buildJsonObject { put(key = Constructs.NAME, value = KIND_ENTRY) })
             }
         },
-        makeSource(id = "$CHOICE_ENTITY/Percent") {
+        makeSource(id = "$CHOICE_ENTITY/$PERCENT_TYPE") {
             put(key = Constructs.TYPE, value = Constructs.INTEGER)
         },
-        makeSource(id = "$CHOICE_ENTITY/Empty") {
+        makeSource(id = "$CHOICE_ENTITY/$EMPTY_TYPE") {
             put(key = Constructs.TYPE, value = Constructs.OBJECT)
         },
-        makeSource(id = "$CHOICE_ENTITY/Box") {
+        makeSource(id = "$CHOICE_ENTITY/$BOX_TYPE") {
             put(key = Constructs.TYPE, value = Constructs.OBJECT)
             putJsonArray(key = Constructs.PROPERTIES) {
-                add(makeProp(name = "width") { put(key = Constructs.TYPE, value = Constructs.INTEGER) })
-                add(makeProp(name = "kind") { put(key = Constructs.REF, value = "Kind") })
+                add(makeProp(name = WIDTH) { put(key = Constructs.TYPE, value = Constructs.INTEGER) })
+                add(makeProp(name = KIND_PROP) { put(key = Constructs.REF, value = KIND_TYPE) })
             }
         },
-        makeSource(id = "$CHOICE_ENTITY/Tint") {
+        makeSource(id = "$CHOICE_ENTITY/$TINT_TYPE") {
             put(key = Constructs.TYPE, value = Constructs.ROLE)
             put(key = Constructs.VALUE_TYPE, value = Constructs.COLOR)
             put(key = Constructs.CUSTOM, value = true)
@@ -85,19 +98,19 @@ internal fun makeChoiceSources(): List<ContractSource> {
 }
 
 private fun makeChoiceSource(): ContractSource {
-    return makeSource(id = "$CHOICE_ENTITY/Choice", isPublic = true) {
+    return makeSource(id = "$CHOICE_ENTITY/$CHOICE_TYPE", isPublic = true) {
         put(key = Constructs.TYPE, value = Constructs.ONE_OF)
         putJsonArray(key = Constructs.ONE_OF) {
-            add(makeInlineElement(ref = "Kind"))
+            add(makeInlineElement(ref = KIND_TYPE))
             add(
                 buildJsonObject {
-                    put(key = Constructs.NAME, value = "count")
+                    put(key = Constructs.NAME, value = COUNT_VARIANT)
                     put(key = Constructs.TYPE, value = Constructs.INTEGER)
                 },
             )
-            add(makeElement(ref = "Percent", name = "ratio"))
-            add(makeElement(ref = "Empty", name = "none"))
-            add(makeElement(ref = "Box", name = "box"))
+            add(makeElement(ref = PERCENT_TYPE, name = RATIO_VARIANT))
+            add(makeElement(ref = EMPTY_TYPE, name = NONE_VARIANT))
+            add(makeElement(ref = BOX_TYPE, name = BOX_VARIANT))
         }
     }
 }
@@ -124,7 +137,7 @@ internal fun makeVariantJson(variant: String, inner: JsonElement): JsonObject {
 
 internal fun makeBoxJson(): JsonObject {
     return buildJsonObject {
-        putJsonObject(key = "box") { put(key = "kind", value = "a") }
+        putJsonObject(key = BOX_VARIANT) { put(key = KIND_PROP, value = KIND_ENTRY) }
     }
 }
 
@@ -138,32 +151,32 @@ internal fun makeColorLiteral(): Value.Literal {
 
 internal fun makeCountValue(): Value {
     return Value.Construct(
-        type = makeChoiceType(simple = "Choice", variant = "count"),
+        type = makeChoiceType(simple = CHOICE_TYPE, variant = COUNT_VARIANT),
         arguments = listOf(Constructs.VALUE to makeIntegerLiteral(number = 3)),
     )
 }
 
 internal fun makeRatioValue(): Value {
     val percent = Value.Construct(
-        type = makeChoiceType(simple = "Percent"),
+        type = makeChoiceType(simple = PERCENT_TYPE),
         arguments = listOf(Constructs.VALUE to makeIntegerLiteral(number = 5)),
     )
     return Value.Construct(
-        type = makeChoiceType(simple = "Choice", variant = "ratio"),
+        type = makeChoiceType(simple = CHOICE_TYPE, variant = RATIO_VARIANT),
         arguments = listOf(Constructs.VALUE to percent),
     )
 }
 
 internal fun makeBoxValue(): Value {
     return Value.Construct(
-        type = makeChoiceType(simple = "Choice", variant = "box"),
-        arguments = listOf("kind" to Value.Single(type = makeChoiceType(simple = "Kind", variant = "a"))),
+        type = makeChoiceType(simple = CHOICE_TYPE, variant = BOX_VARIANT),
+        arguments = listOf(KIND_PROP to Value.Single(type = makeChoiceType(simple = KIND_TYPE, variant = KIND_ENTRY))),
     )
 }
 
 internal fun makeTintValue(): Value {
     return Value.Construct(
-        type = makeChoiceType(simple = "Tint", variant = Constructs.CUSTOM),
+        type = makeChoiceType(simple = TINT_TYPE, variant = Constructs.CUSTOM),
         arguments = listOf(Constructs.VALUE to makeColorLiteral()),
     )
 }

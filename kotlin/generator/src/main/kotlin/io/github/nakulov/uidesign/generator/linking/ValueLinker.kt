@@ -70,7 +70,10 @@ internal class ValueLinker(
         at: Node,
     ): Value {
         val source = index.getSourceByName(type.name)
-        return when (val kind = source.root.getText(Constructs.TYPE)) {
+        return when (
+            val kind = source.root
+                .getText(Constructs.TYPE)
+        ) {
             Constructs.OBJECT -> makeObject(
                 source = source,
                 type = type,
@@ -118,7 +121,9 @@ internal class ValueLinker(
         if (json is JsonPrimitive) {
             return Value.Single(type = TypeUse.Declared(name = index.getName(union), variant = makeText(json, at)))
         }
-        val entry = (json as? JsonObject)?.entries?.singleOrNull() ?: fail(at, message = "«$json» — не вариант")
+        val entry = (json as? JsonObject)?.entries
+            ?.singleOrNull()
+            ?: fail(at, message = "«$json» — не вариант")
         return makeVariant(
             union = union,
             variant = entry.key,
@@ -133,7 +138,8 @@ internal class ValueLinker(
         inner: JsonElement,
         at: Node,
     ): Value {
-        val element = union.root.getChildren(Constructs.ONE_OF)
+        val element = union.root
+            .getChildren(Constructs.ONE_OF)
             .filterNot { item -> item.isFlag(Constructs.INLINE) }
             .firstOrNull { item -> index.getVariantName(union, item) == variant }
             ?: fail(at, message = "нет варианта «$variant»")
@@ -173,7 +179,8 @@ internal class ValueLinker(
         at: Node,
     ): Value {
         val values = json as? JsonObject ?: fail(at, message = "«$json» — не объект")
-        val props = source.root.getChildren(Constructs.PROPERTIES).filterNot { prop -> prop.isSkipped }
+        val props = source.root
+            .getUnskippedChildren(Constructs.PROPERTIES)
         val arguments = props.filter { prop -> prop.getText(Constructs.NAME) in values }
             .map { prop ->
                 val name = prop.getText(Constructs.NAME)
@@ -210,5 +217,5 @@ internal class ValueLinker(
     private fun makeWrapped(type: TypeUse.Declared, value: Value): Value =
         Value.Construct(type = type, arguments = listOf(Constructs.VALUE to value))
 
-    private fun fail(at: Node, message: String): Nothing = error(message = "${at.file}, ${at.place}: $message")
+    private fun fail(at: Node, message: String): Nothing = error(message = at.makeProblem(message).toLine())
 }

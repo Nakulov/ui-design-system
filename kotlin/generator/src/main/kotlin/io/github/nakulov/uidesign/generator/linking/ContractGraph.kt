@@ -33,12 +33,7 @@ internal class ContractGraph(
         val use = variantUses.singleOrNull()
         return when {
             source.isPublic || variantUses.isEmpty() -> Placement.Own
-
-            use != null -> Placement.AsVariant(
-                union = use.first,
-                variant = index.getVariantName(use.first, use.second),
-            )
-
+            use != null -> Placement.AsVariant(union = use.first, variant = index.getVariantName(use.first, use.second))
             else -> Placement.Copied(hasOwnClass = isFieldTarget(source))
         }
     }
@@ -47,12 +42,14 @@ internal class ContractGraph(
     fun isParameter(owner: ContractSource, prop: Node): Boolean {
         val name = prop.findString(Constructs.NAME)
         val isLinked = prop.findString(Constructs.DEFAULTS_TO) != null ||
-            owner.root.getChildren(Constructs.PROPERTIES)
+            owner.root
+                .getChildren(Constructs.PROPERTIES)
                 .any { sibling -> sibling.findString(Constructs.DEFAULTS_TO) == name }
         return isLinked && findTarget(owner, prop)?.root?.findString(Constructs.TYPE) == Constructs.BASE
     }
 
-    fun findBound(source: ContractSource): Name? = source.root.getChildren(Constructs.PROPERTIES)
+    fun findBound(source: ContractSource): Name? = source.root
+        .getChildren(Constructs.PROPERTIES)
         .firstOrNull { prop -> isParameter(source, prop) }
         ?.let { prop -> findTarget(source, prop) }
         ?.let { base -> index.getName(base) }
@@ -81,12 +78,12 @@ internal class ContractGraph(
         return parent + nodes.mapNotNull { node -> node.findString(Constructs.REF)?.let { ref -> node to ref } }
     }
 
-    private fun findFieldNodes(source: ContractSource): List<Node> = source.root.getChildren(Constructs.PROPERTIES)
-        .filterNot { prop -> prop.isSkipped }
+    private fun findFieldNodes(source: ContractSource): List<Node> = source.root
+        .getUnskippedChildren(Constructs.PROPERTIES)
         .flatMap { prop -> listOfNotNull(prop, prop.findChild(Constructs.ITEMS)) }
 
-    private fun findElements(source: ContractSource): List<Node> =
-        source.root.getChildren(Constructs.ONE_OF).filterNot { element -> element.isSkipped }
+    private fun findElements(source: ContractSource): List<Node> = source.root
+        .getUnskippedChildren(Constructs.ONE_OF)
 
     private fun findTarget(owner: ContractSource, node: Node): ContractSource? =
         node.findString(Constructs.REF)?.let { ref -> index.findSource(owner, ref) }
@@ -99,7 +96,10 @@ internal class ContractGraph(
         val target = index.findSource(source, ref)
         return when {
             target == null -> node.makeProblem(message = "контракт «$ref» не найден")
-            target.root.isSkipped -> node.makeProblem(message = "«$ref» не выпускается на Android (willNotBeReleased)")
+
+            target.root
+                .isSkipped -> node.makeProblem(message = "«$ref» не выпускается на Android (willNotBeReleased)")
+
             else -> null
         }
     }

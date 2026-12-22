@@ -26,8 +26,8 @@ internal class ContractIndex(
             .replaceFirstChar { char -> char.lowercaseChar() }
 
     // Объект из `definitions/`: в варианте `oneOf` его поля становятся данными варианта («Типы в коде»).
-    fun isVariantObject(source: ContractSource): Boolean =
-        source.root.findString(Constructs.TYPE) == Constructs.OBJECT && !source.isPublic
+    fun isVariantObject(source: ContractSource): Boolean = source.root
+        .findString(Constructs.TYPE) == Constructs.OBJECT && !source.isPublic
 
     private fun getId(from: ContractSource, ref: String): String = if ('/' in ref) {
         ref

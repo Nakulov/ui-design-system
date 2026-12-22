@@ -16,7 +16,8 @@ internal class FieldLinker(
 
     fun getFields(source: ContractSource): List<Field> {
         val root = source.root
-        val overrides = root.getChildren(Constructs.OVERRIDES).associateBy { item -> item.getText(Constructs.NAME) }
+        val overrides = root.getChildren(Constructs.OVERRIDES)
+            .associateBy { item -> item.getText(Constructs.NAME) }
         val inherited = root.findString(Constructs.EXTENDS)
             ?.let { ref -> getOwnFields(index.getSource(source, ref)) }
             .orEmpty()
@@ -24,8 +25,8 @@ internal class FieldLinker(
         return inherited + getOwnFields(source)
     }
 
-    fun getOwnFields(source: ContractSource): List<Field> = source.root.getChildren(Constructs.PROPERTIES)
-        .filterNot { prop -> prop.isSkipped }
+    fun getOwnFields(source: ContractSource): List<Field> = source.root
+        .getUnskippedChildren(Constructs.PROPERTIES)
         .map { prop -> makeField(source, prop) }
 
     fun makeBounds(node: Node): Bounds = Bounds(
@@ -79,6 +80,7 @@ internal class FieldLinker(
         )
     }
 
-    private fun isUnion(type: TypeUse.Declared): Boolean =
-        index.getSourceByName(type.name).root.findString(Constructs.TYPE) == Constructs.ONE_OF
+    private fun isUnion(type: TypeUse.Declared): Boolean = index.getSourceByName(type.name)
+        .root
+        .findString(Constructs.TYPE) == Constructs.ONE_OF
 }
