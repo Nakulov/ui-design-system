@@ -187,7 +187,7 @@
   - [x] Приёмка
 - PR 2: проект Gradle читает контракты и сверяет схему
   - [x] Задача 4: проект `kotlin/` и модуль `generator`
-  - [ ] Задача 5: сверка схемы с конструкциями
+  - [x] Задача 5: сверка схемы с конструкциями
   - [ ] Задача 6: чтение контрактов
   - [ ] Приёмка
 - PR 3: контракты связываются в описание типов
@@ -691,7 +691,7 @@
 - Создать: `reading/SchemaCheck.kt` — сверка разделов схемы
 - Создать: `reading/SchemaCheckSpec.kt`, `reading/SchemaCheckSpecData.kt`
 
-- [ ] 1. Тест `reading/SchemaCheckSpecData.kt`:
+- [x] 1. Тест `reading/SchemaCheckSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -774,7 +774,7 @@
       }
   })
   ```
-- [ ] 2. Код `reading/Constructs.kt` — все конструкции формата, которые знает генератор, и разделы схемы, где они перечислены:
+- [x] 2. Код `reading/Constructs.kt` — все конструкции формата, которые знает генератор, и разделы схемы, где они перечислены:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -992,28 +992,26 @@
           }
       }
 
-      private fun findSection(json: JsonElement, pointer: String): JsonElement? =
-          pointer.split('/')
-              .drop(n = 1)
-              .fold<String, JsonElement?>(initial = json) { node, segment ->
-                  when (node) {
-                      is JsonObject -> node[segment]
-                      is JsonArray -> segment.toIntOrNull()?.let { index -> node.getOrNull(index) }
-                      else -> null
-                  }
+      private fun findSection(json: JsonElement, pointer: String): JsonElement? = pointer.split('/')
+          .drop(n = 1)
+          .fold<String, JsonElement?>(initial = json) { node, segment ->
+              when (node) {
+                  is JsonObject -> node[segment]
+                  is JsonArray -> segment.toIntOrNull()?.let { index -> node.getOrNull(index) }
+                  else -> null
               }
-
-      private fun findNames(section: JsonElement?): Set<String>? =
-          when (section) {
-              is JsonObject -> section.keys
-              is JsonArray -> section.mapNotNull { item -> (item as? JsonPrimitive)?.content }.toSet()
-              else -> null
           }
+
+      private fun findNames(section: JsonElement?): Set<String>? = when (section) {
+          is JsonObject -> section.keys
+          is JsonArray -> section.mapNotNull { item -> (item as? JsonPrimitive)?.content }.toSet()
+          else -> null
+      }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SchemaCheckSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
-- [ ] 5. Коммит: «Генератор сверяет схему контракта со своими конструкциями».
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SchemaCheckSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
+- [x] 5. Коммит: «Генератор сверяет схему контракта со своими конструкциями».
 
 ### Задача 6: чтение контрактов
 - Создать: `reading/Node.kt`, `reading/ContractSource.kt`, `reading/ContractReader.kt`
