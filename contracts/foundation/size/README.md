@@ -22,11 +22,11 @@ Figma-компонента (`figma.json`).
 | `figma.json`                  | Отображение в Figma: области применения переменных.       |
 | `preview.json`                | Превью величины на странице документации Figma.           |
 
-Величины шкалы задаются в темах: по умолчанию — `themes/default/Size.values.json`.
+Величины шкалы записаны в контракте: поле `value` значений `definitions/SizeScale.json`. Тема их не меняет.
 
 ## Варианты
 
-Величины справочные: источником истины является `themes/default/Size.values.json`.
+Величины справочные: источником истины является `definitions/SizeScale.json`.
 
 | Вариант  | Величина по умолчанию |
 |----------|-----------------------|
@@ -45,21 +45,22 @@ Figma-компонента (`figma.json`).
 
 ```kotlin
 sealed interface Size {
-    data object Zero : Size
-    data object Xs2 : Size
-    data object Xs : Size
-    data object S : Size
-    data object M : Size
-    data object L : Size
-    data object Xl : Size
-    data object Xl2 : Size
-    data object Xl3 : Size
-    data class Custom(val value: Int) : Size
+    val value: Int
+
+    data object Zero : Size { override val value = 0 }
+    data object Xs2 : Size { override val value = 12 }
+    data object Xs : Size { override val value = 16 }
+    data object S : Size { override val value = 24 }
+    data object M : Size { override val value = 32 }
+    data object L : Size { override val value = 40 }
+    data object Xl : Size { override val value = 48 }
+    data object Xl2 : Size { override val value = 56 }
+    data object Xl3 : Size { override val value = 64 }
+    data class Custom(override val value: Int) : Size
 }
 ```
 
-Величины значений шкалы не входят в тип: они генерируются из темы и берутся из неё, например
-`LocalSizeValues.current.of(Size.M)`. `Custom` несёт собственную величину.
+Величина входит в тип: общее поле `value`, у `Custom` — собственная, например `Size.M.value`.
 
 ## Рекомендации по использованию
 

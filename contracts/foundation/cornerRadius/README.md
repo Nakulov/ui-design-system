@@ -18,11 +18,11 @@
 | `figma.json`                         | Отображение в Figma: области применения переменных.       |
 | `preview.json`                       | Превью величины на странице документации Figma.           |
 
-Величины шкалы задаются в темах: по умолчанию — `themes/default/CornerRadius.values.json`.
+Величины шкалы записаны в контракте: поле `value` значений `definitions/CornerRadiusScale.json`. Тема их не меняет.
 
 ## Варианты
 
-Величины справочные: источником истины является `themes/default/CornerRadius.values.json`.
+Величины справочные: источником истины является `definitions/CornerRadiusScale.json`.
 
 | Вариант | Величина по умолчанию |
 |---------|-----------------------|
@@ -41,18 +41,19 @@
 
 ```kotlin
 sealed interface CornerRadius {
-    data object Zero : CornerRadius
-    data object Xs : CornerRadius
-    data object S : CornerRadius
-    data object M : CornerRadius
-    data object L : CornerRadius
-    data object Xl : CornerRadius
-    data object Full : CornerRadius
+    val value: Int
+
+    data object Zero : CornerRadius { override val value = 0 }
+    data object Xs : CornerRadius { override val value = 4 }
+    data object S : CornerRadius { override val value = 8 }
+    data object M : CornerRadius { override val value = 12 }
+    data object L : CornerRadius { override val value = 16 }
+    data object Xl : CornerRadius { override val value = 24 }
+    data object Full : CornerRadius { override val value = 9999 }
 }
 ```
 
-Величины не входят в тип: они генерируются из файла значений и берутся из темы, например
-`LocalCornerRadiusValues.current.of(CornerRadius.M)`.
+Величина входит в тип: общее поле `value`, например `CornerRadius.M.value`.
 
 Контракт имеет тип `oneOf` с одним развёрнутым перечислением, чтобы произвольный радиус (`custom`) можно было добавить
 новым элементом `oneOf` без несовместимых изменений.

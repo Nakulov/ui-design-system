@@ -141,7 +141,7 @@ PR 3 — цвет тени: роль или пара цветов:
   - [x] Задача 7: документация формата величин
   - [x] Приёмка
 - PR 2: числовые шкалы несут свои величины
-  - [ ] Задача 8: величины `Spacing`, `Size`, `BorderWidth`, `CornerRadius` в контрактах
+  - [x] Задача 8: величины `Spacing`, `Size`, `BorderWidth`, `CornerRadius` в контрактах
   - [ ] Задача 9: `CornerRadius.custom`
   - [ ] Задача 10: `notLessThan` сравнивает варианты шкал
   - [ ] Задача 11: `LayoutDimension.max` не меньше `min`
@@ -757,7 +757,7 @@ PR 3 — цвет тени: роль или пара цветов:
 
 Тест: не применим — данные без логики; проверка формата — `validate.py` (схема и `_scale_messages` задачи 3) и сверка набора.
 
-- [ ] 1. `SpacingScale.json` целиком:
+- [x] 1. `SpacingScale.json` целиком:
   ```json
   {
     "name": "SpacingScale",
@@ -813,11 +813,11 @@ PR 3 — цвет тени: роль или пара цветов:
     ]
   }
   ```
-- [ ] 2. `SizeScale.json` — та же раскладка, `"valueType": "integer"`, значения (имя — описание — величина): `zero` — «Нулевой размер» — 0; `xs2` — «Минимальный размер» — 12; `xs` — «Очень маленький размер» — 16; `s` — «Маленький размер» — 24; `m` — «Средний размер» — 32; `l` — «Большой размер» — 40; `xl` — «Очень большой размер» — 48; `xl2` — «Крупный размер» — 56; `xl3` — «Максимальный размер шкалы» — 64. `description` контракта — прежнее.
-- [ ] 3. `BorderWidthScale.json` — та же раскладка, `"valueType": "integer"`: `zero` — «Без обводки» — 0; `s` — «Обычная обводка и разделители» — 1; `m` — «Выделение: фокус, выбранный элемент» — 2; `l` — «Акцентная обводка и индикаторы» — 4.
-- [ ] 4. `CornerRadiusScale.json` — та же раскладка, `"valueType": "integer"`: `zero` — «Без скругления» — 0; `xs` — «Минимальное скругление» — 4; `s` — «Малое скругление» — 8; `m` — «Среднее скругление» — 12; `l` — «Большое скругление» — 16; `xl` — «Очень большое скругление» — 24; `full` — описание прежнее (в нём поведение, а не число) — 9999.
-- [ ] 5. Удалить `themes/default/Spacing.values.json`, `Size.values.json`, `BorderWidth.values.json`, `CornerRadius.values.json`; в дереве «Тем» `docs/project/contracts/values.md` убрать строки `BorderWidth.values.json`, `CornerRadius.values.json`, `Size.values.json`, `Spacing.values.json`.
-- [ ] 6. README четырёх шкал (`<Имя>` — `Spacing`, `Size`, `BorderWidth`, `CornerRadius`):
+- [x] 2. `SizeScale.json` — та же раскладка, `"valueType": "integer"`, значения (имя — описание — величина): `zero` — «Нулевой размер» — 0; `xs2` — «Минимальный размер» — 12; `xs` — «Очень маленький размер» — 16; `s` — «Маленький размер» — 24; `m` — «Средний размер» — 32; `l` — «Большой размер» — 40; `xl` — «Очень большой размер» — 48; `xl2` — «Крупный размер» — 56; `xl3` — «Максимальный размер шкалы» — 64. `description` контракта — прежнее.
+- [x] 3. `BorderWidthScale.json` — та же раскладка, `"valueType": "integer"`: `zero` — «Без обводки» — 0; `s` — «Обычная обводка и разделители» — 1; `m` — «Выделение: фокус, выбранный элемент» — 2; `l` — «Акцентная обводка и индикаторы» — 4.
+- [x] 4. `CornerRadiusScale.json` — та же раскладка, `"valueType": "integer"`: `zero` — «Без скругления» — 0; `xs` — «Минимальное скругление» — 4; `s` — «Малое скругление» — 8; `m` — «Среднее скругление» — 12; `l` — «Большое скругление» — 16; `xl` — «Очень большое скругление» — 24; `full` — описание прежнее (в нём поведение, а не число) — 9999.
+- [x] 5. Удалить `themes/default/Spacing.values.json`, `Size.values.json`, `BorderWidth.values.json`, `CornerRadius.values.json`; в дереве «Тем» `docs/project/contracts/values.md` убрать строки `BorderWidth.values.json`, `CornerRadius.values.json`, `Size.values.json`, `Spacing.values.json`.
+- [x] 6. README четырёх шкал (`<Имя>` — `Spacing`, `Size`, `BorderWidth`, `CornerRadius`):
   - строку «Величины шкалы задаются в темах: по умолчанию — `themes/default/<Имя>.values.json`.» заменить на «Величины шкалы записаны в контракте: поле `value` значений `definitions/<Имя>Scale.json`. Тема их не меняет.»
   - строку «Величины справочные: источником истины является `themes/default/<Имя>.values.json`.» заменить на «Величины справочные: источником истины является `definitions/<Имя>Scale.json`.»
   - модель Kotlin: у интерфейса — общее поле `val value: Int`, у каждого `data object` — `{ override val value = <величина> }`, у `Custom` — `override val value: Int`; образец для `Spacing`:
@@ -838,10 +838,10 @@ PR 3 — цвет тени: роль или пара цветов:
     }
     ```
   - абзац после модели («Величины значений шкалы не входят в тип: …») заменить: `Spacing` — «Величина входит в тип: общее поле `value`, у `Custom` — собственная.» и блок кода `val Spacing.dp: Dp get() = value.dp` вместо `when`; `Size`, `BorderWidth` — «Величина входит в тип: общее поле `value`, у `Custom` — собственная, например `Size.M.value`.»; `CornerRadius` — «Величина входит в тип: общее поле `value`, например `CornerRadius.M.value`.» (без «генерируются из файла значений»)
-- [ ] 7. Запустить `python3 tools/sync.py` — код выхода 0; `git status --short contracts` — изменены только файлы этой задачи (образцы не меняются)
-- [ ] 8. Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] 9. Запустить `python3 tools/bundle.py`, затем `python3 -c "import json; v = json.load(open('build/bundle.json'))['values']; print(v['foundation/spacing/Spacing'], v['foundation/cornerRadius/CornerRadius']['modes'][0]['values']['full'])"` — `{'valueType': 'integer', 'modes': [{'name': 'default', 'values': {'zero': 0, 'xs2': 2, 'xs': 4, 's': 8, 'm': 12, 'l': 16, 'xl': 24, 'xl2': 32, 'xl3': 48}}]} 9999`
-- [ ] 10. Коммит: «Величины Spacing, Size, BorderWidth и CornerRadius в контрактах»
+- [x] 7. Запустить `python3 tools/sync.py` — код выхода 0; `git status --short contracts` — изменены только файлы этой задачи (образцы не меняются)
+- [x] 8. Запустить `python3 tools/validate.py` — код выхода 0
+- [x] 9. Запустить `python3 tools/bundle.py`, затем `python3 -c "import json; v = json.load(open('build/bundle.json'))['values']; print(v['foundation/spacing/Spacing'], v['foundation/cornerRadius/CornerRadius']['modes'][0]['values']['full'])"` — `{'valueType': 'integer', 'modes': [{'name': 'default', 'values': {'zero': 0, 'xs2': 2, 'xs': 4, 's': 8, 'm': 12, 'l': 16, 'xl': 24, 'xl2': 32, 'xl3': 48}}]} 9999`
+- [x] 10. Коммит: «Величины Spacing, Size, BorderWidth и CornerRadius в контрактах»
 
 ### Задача 9: `CornerRadius.custom`
 - Создать: `contracts/foundation/cornerRadius/definitions/CornerRadiusCustom.json` — произвольный радиус

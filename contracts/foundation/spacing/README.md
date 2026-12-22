@@ -17,11 +17,11 @@
 | `figma.json`                     | Отображение в Figma: области применения переменных.       |
 | `preview.json`                   | Превью величины на странице документации Figma.           |
 
-Величины шкалы задаются в темах: по умолчанию — `themes/default/Spacing.values.json`.
+Величины шкалы записаны в контракте: поле `value` значений `definitions/SpacingScale.json`. Тема их не меняет.
 
 ## Варианты
 
-Величины справочные: источником истины является `themes/default/Spacing.values.json`.
+Величины справочные: источником истины является `definitions/SpacingScale.json`.
 
 | Вариант  | Величина по умолчанию |
 |----------|-----------------------|
@@ -40,28 +40,25 @@
 
 ```kotlin
 sealed interface Spacing {
-    data object Zero : Spacing
-    data object Xs2 : Spacing
-    data object Xs : Spacing
-    data object S : Spacing
-    data object M : Spacing
-    data object L : Spacing
-    data object Xl : Spacing
-    data object Xl2 : Spacing
-    data object Xl3 : Spacing
-    data class Custom(val value: Int) : Spacing
+    val value: Int
+
+    data object Zero : Spacing { override val value = 0 }
+    data object Xs2 : Spacing { override val value = 2 }
+    data object Xs : Spacing { override val value = 4 }
+    data object S : Spacing { override val value = 8 }
+    data object M : Spacing { override val value = 12 }
+    data object L : Spacing { override val value = 16 }
+    data object Xl : Spacing { override val value = 24 }
+    data object Xl2 : Spacing { override val value = 32 }
+    data object Xl3 : Spacing { override val value = 48 }
+    data class Custom(override val value: Int) : Spacing
 }
 ```
 
-Величины значений шкалы не входят в тип: они генерируются из файла значений и берутся из темы, что позволяет иметь
-разные величины для разных режимов. `Custom` несёт собственную величину:
+Величина входит в тип: общее поле `value`, у `Custom` — собственная.
 
 ```kotlin
-val Spacing.dp: Dp
-    @Composable get() = when (this) {
-        is Spacing.Custom -> value.dp
-        else -> LocalSpacingValues.current.of(this)
-    }
+val Spacing.dp: Dp get() = value.dp
 
 Modifier.padding(Spacing.M.dp)
 ```

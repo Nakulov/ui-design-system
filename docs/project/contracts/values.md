@@ -102,15 +102,11 @@ themes/
   default/
     ColorPalette.json
     ColorPalette.values.json
-    BorderWidth.values.json
     ColorRole.values.json
-    CornerRadius.values.json
     Elevation.values.json
     FontFace.json
     FontFace.values.json
     FontFaceValue.json
-    Size.values.json
-    Spacing.values.json
     TypographyRole.values.json
     fonts/
 ```
