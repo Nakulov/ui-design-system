@@ -266,8 +266,8 @@
   - [x] Приёмка
 - PR 2: формат `oneOf`, `base` и ролей разбирают рукописные сериализаторы
   - [x] Задача 6: запись `oneOf`
-  - [ ] Задача 7: регистрация продукта — реализации `base`, роли, `payload`
-  - [ ] Приёмка
+  - [x] Задача 7: регистрация продукта — реализации `base`, роли, `payload`
+  - [x] Приёмка
 - PR 3: генератор выпускает модели, готовые к записи в JSON
   - [ ] Задача 8: связывание отмечает вариант-значение и суженное поле
   - [ ] Задача 9: модели помечены для kotlinx.serialization
@@ -1195,7 +1195,7 @@
 
 У `OneOfVariant` и `CustomRole` публичны только конструкторы. Их поведение (`internal`) проверяют спеки сериализаторов (KT-TEST-1 — спека на файл с публичным вызовом).
 
-- [ ] 1. Тест. `Tone.kt`:
+- [x] 1. Тест. `Tone.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime.json
 
@@ -1577,7 +1577,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `Role.kt`:
+- [x] 2. Минимальный код. `Role.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime
 
@@ -1858,14 +1858,14 @@
       }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*SerializerSpec*' --tests '*UiDesignJsonBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`. Kover может не засчитать тело `inline payload<P>()`. Тогда ⚠️: сообщить пользователю, порог не снижать.
-- [ ] 5. Коммит «Продукт регистрирует реализации base, роли и payload» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*SerializerSpec*' --tests '*UiDesignJsonBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`. Kover может не засчитать тело `inline payload<P>()`. Тогда ⚠️: сообщить пользователю, порог не снижать.
+- [x] 5. Коммит «Продукт регистрирует реализации base, роли и payload» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
-- [ ] Что даёт этот PR — проверено: `oneOf`, `base` и роли пишутся и читаются в формате контрактов, ошибки называют путь контракта.
-- [ ] Крайние случаи обработаны:
+- [x] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
+- [x] Что даёт этот PR — проверено: `oneOf`, `base` и роли пишутся и читаются в формате контрактов, ошибки называют путь контракта.
+- [x] Крайние случаи обработаны:
   - вариант не в той форме;
   - объект из двух ключей;
   - число вместо обёртки;
