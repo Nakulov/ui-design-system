@@ -280,7 +280,7 @@
   - [x] Приёмка
 - PR 5: генератор собирает спеку образцов
   - [x] Задача 14: имена ролей демо-темы
-  - [ ] Задача 15: спека образцов
+  - [x] Задача 15: спека образцов
   - [ ] Приёмка
 - PR 6: образцы контрактов проходят разбор и запись
   - [ ] Задача 16: генератор читает тему и пишет спеку образцов
@@ -3703,7 +3703,7 @@
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/SamplesSpecOutput.kt`.
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/SamplesSpecOutputSpec.kt`, `SamplesSpecOutputSpecData.kt`.
 
-- [ ] 1. Тест. `SamplesSpecOutputSpecData.kt`:
+- [x] 1. Тест. `SamplesSpecOutputSpecData.kt`:
   ````kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -3726,9 +3726,7 @@
       override val name: String,
   ) : Tint {
       override val `value`: ColorValue
-          get() {
-              throw UnsupportedOperationException("образцы проверяют только имена ролей")
-          }
+          get() = throw UnsupportedOperationException("образцы проверяют только имена ролей")
   }
   """
   const val SAMPLES_SPEC_TEXT = """// Сгенерировано из contracts/: не править.
@@ -3834,7 +3832,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `SamplesSpecOutput.kt`:
+- [x] 2. Минимальный код. `SamplesSpecOutput.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -4012,9 +4010,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Генератор выпускает спеку образцов» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Генератор выпускает спеку образцов» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
