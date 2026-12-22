@@ -109,10 +109,10 @@ PR 2 — шкалы стали открытыми:
   - [x] Задача 6: документы формата и значений
   - [x] Приёмка
 - PR 2: шкалы стали открытыми
-  - [ ] Задача 7: три шкалы — `role`
-  - [ ] Задача 8: README трёх шкал
-  - [ ] Задача 9: версия набора и отображение в Figma
-  - [ ] Приёмка
+  - [x] Задача 7: три шкалы — `role`
+  - [x] Задача 8: README трёх шкал
+  - [x] Задача 9: версия набора и отображение в Figma
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка в Figma в открытом PR 2, до слияния (`docs/project/figma/check.md`): «Построить foundation» и «Построить документацию» из `build/bundle.json` ветки; страницы `ColorRole`, `TypographyRole`, `Icon` — все роли с величинами; коллекция `ColorRole` — режимы `light` и `dark`, переключение меняет цвета на странице `Samples`; стиль эффекта тени с `custom` — цвет есть.
@@ -884,8 +884,8 @@ def _role_type_messages(
 
 Изменение поведения: на прежнем `oneOf` опечатка даёт другое сообщение.
 
-- [ ] 1. Перед правкой: `python3 tools/bundle.py`, затем `cp build/bundle.json build/bundle-before.json` — эталон `bundle.values`.
-- [ ] 2. Падающий тест: в конец `tests/test_contracts.py`
+- [x] 1. Перед правкой: `python3 tools/bundle.py`, затем `cp build/bundle.json build/bundle-before.json` — эталон `bundle.values`.
+- [x] 2. Падающий тест: в конец `tests/test_contracts.py`
 ```python
 def test_role_typo_in_real_contracts() -> None:
     registry = load_registry()
@@ -895,8 +895,8 @@ def test_role_typo_in_real_contracts() -> None:
         "sample: роли «outlne» нет в themes/default/ColorRole.values.json"
     ]
 ```
-- [ ] 3. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `assert ['sample: «outlne» — не вариант без данных ColorRole'] == ['sample: роли «outlne» нет в themes/default/ColorRole.values.json']`.
-- [ ] 4. Минимальный код:
+- [x] 3. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `assert ['sample: «outlne» — не вариант без данных ColorRole'] == ['sample: роли «outlne» нет в themes/default/ColorRole.values.json']`.
+- [x] 4. Минимальный код:
   - `contracts/foundation/colorRole/definitions/ThemedColor.json`:
 ```json
 {
@@ -971,18 +971,18 @@ def test_role_typo_in_real_contracts() -> None:
 }
 ```
   - удалить четыре файла шкал: `git rm contracts/foundation/colorRole/definitions/ColorRoleScale.json contracts/foundation/colorRole/definitions/ColorRoleCustom.json contracts/foundation/typographyRole/definitions/TypographyRoleScale.json contracts/foundation/icon/definitions/IconScale.json`.
-- [ ] 5. Запустить `python3 tools/sync.py` (после правки) — `git status --porcelain` из порождённых показывает только `.idea/jsonSchemas.xml` (`ThemedColor.json` добавлен, четыре шкалы убраны); изменённые `samples/` или README-блоки — разобраться: генератор берёт первую роль темы, у `Icon` это `image`, как раньше.
-- [ ] 6. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`; затем `pytest` — `N passed`, порог покрытия пройден.
-- [ ] 7. Запустить `python3 tools/validate.py` — код выхода 0; `python3 tools/bundle.py`, затем `python3 -c "import json,sys; a,b=(json.load(open(p))['values'] for p in sys.argv[1:]); sys.exit(a != b)" build/bundle-before.json build/bundle.json` — код выхода 0 (`bundle.values`, в том числе `ColorRole`, не изменились).
-- [ ] 8. Запустить `ruff format --check`, `ruff check` — `All checks passed!`.
-- [ ] 9. Коммит — тест, контракты, удаления и `.idea/jsonSchemas.xml` вместе: «ColorRole, TypographyRole и Icon — открытые шкалы».
+- [x] 5. Запустить `python3 tools/sync.py` (после правки) — `git status --porcelain` из порождённых показывает только `.idea/jsonSchemas.xml` (`ThemedColor.json` добавлен, четыре шкалы убраны); изменённые `samples/` или README-блоки — разобраться: генератор берёт первую роль темы, у `Icon` это `image`, как раньше.
+- [x] 6. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`; затем `pytest` — `N passed`, порог покрытия пройден.
+- [x] 7. Запустить `python3 tools/validate.py` — код выхода 0; `python3 tools/bundle.py`, затем `python3 -c "import json,sys; a,b=(json.load(open(p))['values'] for p in sys.argv[1:]); sys.exit(a != b)" build/bundle-before.json build/bundle.json` — код выхода 0 (`bundle.values`, в том числе `ColorRole`, не изменились).
+- [x] 8. Запустить `ruff format --check`, `ruff check` — `All checks passed!`.
+- [x] 9. Коммит — тест, контракты, удаления и `.idea/jsonSchemas.xml` вместе: «ColorRole, TypographyRole и Icon — открытые шкалы».
 
 ### Задача 8: README трёх шкал
 - Изменить: `contracts/foundation/colorRole/README.md`, `typographyRole/README.md`, `icon/README.md`
 
 Тест: не применим — текст; проверка формата README — `validate.py` (`check_layout`).
 
-- [ ] 1. `contracts/foundation/colorRole/README.md`:
+- [x] 1. `contracts/foundation/colorRole/README.md`:
   - «Назначение», после первого абзаца: «`ColorRole` — открытая шкала ([Открытые шкалы](../../../docs/project/contracts/format.md#открытые-шкалы)): роли и их цвета задаёт продукт в своей теме. Роли ниже — роли демонстрационного продукта темы `default`.»
   - «Состав»: строка `ColorRole.json` — «Публичный контракт: открытая шкала ролей цвета.»; строку `definitions/ColorRoleScale.json` удалить; строку `definitions/ColorRoleCustom.json` заменить на `| \`definitions/ThemedColor.json\` | Вспомогательный объект: цвет для светлого и тёмного режима — величина роли и \`custom\`. |`
   - «Варианты», таблица — с колонкой «Смысл» (описания — из удаляемого `ColorRoleScale.json`, дословно):
@@ -1055,7 +1055,7 @@ data class ThemedColor(val light: Color, val dark: Color)
 ([Типы в коде](../../../docs/project/contracts/format.md#типы-в-коде)). Алиасы на палитру генератор ролей продукта
 заменяет итоговыми цветами.
 ````
-- [ ] 2. `contracts/foundation/typographyRole/README.md`:
+- [x] 2. `contracts/foundation/typographyRole/README.md`:
   - «Назначение», после первого абзаца: «`TypographyRole` — открытая шкала ([Открытые шкалы](../../../docs/project/contracts/format.md#открытые-шкалы)): роли и параметры стиля задаёт продукт в своей теме. Роли ниже — роли демонстрационного продукта темы `default`.»
   - «Состав»: строка `TypographyRole.json` — «Публичный контракт: открытая шкала ролей текста.»; строку `definitions/TypographyRoleScale.json` удалить; строка `TypographyStyle.json` — «Вспомогательный объект: параметры стиля текста — величина роли.»
   - «Варианты», таблица — с колонкой «Смысл» (из удаляемого `TypographyRoleScale.json`):
@@ -1088,7 +1088,7 @@ interface TypographyRole {
     val value: TypographyStyle
 }
 ```
-- [ ] 3. `contracts/foundation/icon/README.md`:
+- [x] 3. `contracts/foundation/icon/README.md`:
   - «Назначение», абзац «Устройство такое же, как у `Spacing` и `TypographyRole`: …» — заменить на: «`Icon` — открытая шкала, как `ColorRole` и `TypographyRole` ([Открытые шкалы](../../../docs/project/contracts/format.md#открытые-шкалы)): имена символов и рисунки задаёт продукт в своей теме. Тема `default` содержит служебные символы, без которых не работают компоненты дизайн-системы.»
   - «Состав»: строка `Icon.json` — «Публичный контракт: открытая шкала символов.»; строку `definitions/IconScale.json` удалить; строка `IconValue.json` — «Вспомогательный объект: рисунок символа — величина роли: файл SVG и отражение при письме справа налево.»
   - «Варианты» — таблица уже со смыслом, не меняется.
@@ -1101,8 +1101,8 @@ interface Icon {
 ```
   - строку «Рисунок не входит в тип: генераторы строят ресурсы платформ из файлов темы.» — заменить на «Рисунок — величина роли (`IconValue`): генераторы строят ресурсы платформ из файлов темы.»
   - «Ограничения и открытые вопросы», пункт 1 — заменить на: «1. Тема `default` содержит только служебные символы; новые добавляются вместе с компонентами, которым они нужны. Символы продукта задаются в теме продукта.»
-- [ ] 4. Запустить `python3 tools/sync.py` (после правки) и `python3 tools/validate.py` — код выхода 0.
-- [ ] 5. Коммит: «README шкал описывают роли демонстрационного продукта».
+- [x] 4. Запустить `python3 tools/sync.py` (после правки) и `python3 tools/validate.py` — код выхода 0.
+- [x] 5. Коммит: «README шкал описывают роли демонстрационного продукта».
 
 ### Задача 9: версия набора и отображение в Figma
 - Изменить: `spec-versions.json` — `"bundleFormat": "0.19"`
@@ -1110,23 +1110,23 @@ interface Icon {
 
 Тест: не применим — версия и текст; проверка — сборка плагина.
 
-- [ ] 1. `spec-versions.json`:
+- [x] 1. `spec-versions.json`:
 ```json
 {
   "bundleFormat": "0.19"
 }
 ```
-- [ ] 2. `docs/project/figma/mapping.md`, «Foundation-сущности», пункт 2, первое предложение: «2. Переменные создаются для вариантов с величинами; у открытой шкалы ([Открытые шкалы](../contracts/format.md#открытые-шкалы)) — для ролей темы `default`.»
-- [ ] 3. Запустить `python3 tools/validate.py` — код выхода 0; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
-- [ ] 4. Коммит: «Версия набора 0.19: в наборе контракты role».
+- [x] 2. `docs/project/figma/mapping.md`, «Foundation-сущности», пункт 2, первое предложение: «2. Переменные создаются для вариантов с величинами; у открытой шкалы ([Открытые шкалы](../contracts/format.md#открытые-шкалы)) — для ролей темы `default`.»
+- [x] 3. Запустить `python3 tools/validate.py` — код выхода 0; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
+- [x] 4. Коммит: «Версия набора 0.19: в наборе контракты role».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/sync.py` и `python3 tools/presets.py` — `git status --porcelain` пуст.
-- [ ] Запустить `ruff format --check && ruff check && pytest -q && python3 tools/validate.py && npm --prefix figma-plugin run typecheck && npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `grep -rn "ColorRoleScale\|ColorRoleCustom\|TypographyRoleScale\|IconScale" contracts schemas tools docs/project figma themes screens` — пусто.
-- [ ] Крайние случаи обработаны: тень `custom` (`ElevationScale`) проходит валидатор, `bundle.values` совпал с эталоном (задача 7, шаг 7).
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам; проверка в Figma — в «После завершения».
-- [ ] Документация: README трёх шкал, `format.md`, `values.md`, `mapping.md` — обновлены; `build/bundle-before.json` удалён.
+- [x] Запустить `python3 tools/sync.py` и `python3 tools/presets.py` — `git status --porcelain` пуст.
+- [x] Запустить `ruff format --check && ruff check && pytest -q && python3 tools/validate.py && npm --prefix figma-plugin run typecheck && npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `grep -rn "ColorRoleScale\|ColorRoleCustom\|TypographyRoleScale\|IconScale" contracts schemas tools docs/project figma themes screens` — пусто.
+- [x] Крайние случаи обработаны: тень `custom` (`ElevationScale`) проходит валидатор, `bundle.values` совпал с эталоном (задача 7, шаг 7).
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам; проверка в Figma — в «После завершения».
+- [x] Документация: README трёх шкал, `format.md`, `values.md`, `mapping.md` — обновлены; `build/bundle-before.json` удалён.
 
 ## Открыто
 - нет

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from registry.contracts import ROOT, Contract, Registry
+from registry.contracts import ROOT, Contract, Registry, theme_roles
 from validation.check_values import check_themes, check_values
 from validation.repo import Repo
 
@@ -291,6 +291,17 @@ def test_role_custom_name_taken() -> None:
     assert report({COLORS: colors(modes)}, registry=role_registry(("primary", "custom"))) == [
         f"{COLORS}: режим «light»: имя custom занято {ROLE_FILES}",
         f"{COLORS}: режим «dark»: имя custom занято {ROLE_FILES}",
+    ]
+
+
+def test_role_set_differs_from_first_mode_of_default_theme() -> None:
+    modes = {"light": {"primary": "#000000", "outline": "#000000"}, "dark": {"primary": "#FFFFFF", "accent": "#FFFFFF"}}
+    files = {COLORS: colors(modes)}
+    roles = theme_roles(files)["foundation/colorRole/ColorRole"]
+
+    assert report(files, registry=role_registry(tuple(roles))) == [
+        f"{COLORS}: режим «dark»: нет величин вариантов outline",
+        f"{COLORS}: режим «dark»: не варианты без данных ColorRole: accent",
     ]
 
 

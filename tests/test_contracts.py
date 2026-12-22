@@ -293,7 +293,7 @@ def test_value_type() -> None:
     assert broken.value_type(broken.by_id["foundation/size/SizeScale"]) is None
 
 
-ROLES = ROOT / "contracts/foundation/colorRole"
+COLOR_FOLDER = ROOT / "contracts/foundation/colorRole"
 THEMED = {
     "name": "ThemedColor",
     "type": "object",
@@ -308,8 +308,8 @@ def color_roles(*, custom: bool = True) -> Registry:
     role = {"name": "ColorRole", "type": "role", "valueType": {"$ref": "ThemedColor"}}
     return Registry(
         [
-            Contract(ROLES / "ColorRole.json", role | ({"custom": True} if custom else {})),
-            Contract(ROLES / "definitions/ThemedColor.json", THEMED),
+            Contract(COLOR_FOLDER / "ColorRole.json", role | ({"custom": True} if custom else {})),
+            Contract(COLOR_FOLDER / "definitions/ThemedColor.json", THEMED),
         ],
         {"foundation/colorRole/ColorRole": ["primary", "outline"]},
     )
@@ -362,3 +362,13 @@ def test_theme_roles_from_default_theme() -> None:
     }
 
     assert theme_roles(files) == {"foundation/colorRole/ColorRole": ["primary", "outline"]}
+
+
+def test_role_typo_in_real_contracts() -> None:
+    registry = load_registry()
+    colors = registry.by_id["foundation/colorRole/ColorRole"]
+
+    assert list(registry.value_errors("primary", colors, "sample")) == []
+    assert list(registry.value_errors("outlne", colors, "sample")) == [
+        "sample: роли «outlne» нет в themes/default/ColorRole.values.json"
+    ]

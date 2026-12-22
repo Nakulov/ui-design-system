@@ -5,6 +5,9 @@
 `ColorRole` задаёт семантические роли цвета: назначение цвета в интерфейсе (основной акцент, фон, текст, обводка,
 ошибка), а не конкретный цвет. Компоненты используют только роли; конкретные цвета задаются темой.
 
+`ColorRole` — открытая шкала ([Открытые шкалы](../../../docs/project/contracts/format.md#открытые-шкалы)): роли и их
+цвета задаёт продукт в своей теме. Роли ниже — роли демонстрационного продукта темы `default`.
+
 Тема содержит режимы `light` и `dark`: одна и та же роль имеет разные цвета в светлом и тёмном режимах.
 
 Роли организованы группами:
@@ -18,13 +21,12 @@
 
 ## Состав
 
-| Файл                              | Роль                                                |
-|-----------------------------------|-----------------------------------------------------|
-| `ColorRole.json`                  | Публичный контракт: семантические роли цвета.       |
-| `definitions/ColorRoleScale.json` | Вспомогательное перечисление: именованные роли.     |
-| `definitions/ColorRoleCustom.json` | Вспомогательный объект: пара цветов вне ролей. |
-| `figma.json`                      | Отображение в Figma: области применения переменных. |
-| `preview.json`                    | Превью величины на странице документации Figma.     |
+| Файл                           | Роль                                                                                   |
+|--------------------------------|----------------------------------------------------------------------------------------|
+| `ColorRole.json`               | Публичный контракт: открытая шкала ролей цвета.                                        |
+| `definitions/ThemedColor.json` | Вспомогательный объект: цвет для светлого и тёмного режима — величина роли и `custom`. |
+| `figma.json`                   | Отображение в Figma: области применения переменных.                                    |
+| `preview.json`                 | Превью величины на странице документации Figma.                                        |
 
 Цвета ролей задаются в темах: по умолчанию — `themes/default/ColorRole.values.json`. Большинство цветов — алиасы на
 внутреннюю палитру темы `themes/default/ColorPalette.json`; полупрозрачные наложения заданы непосредственно.
@@ -33,52 +35,52 @@
 
 Цвета справочные: источником истины является `themes/default/ColorRole.values.json`.
 
-| Роль                    | light       | dark        |
-|-------------------------|-------------|-------------|
-| `primary`               | `#C9A227`   | `#E5B74F`   |
-| `onPrimary`             | `#16140F`   | `#16140F`   |
-| `primaryContainer`      | `#FCECC8`   | `#4E3C0A`   |
-| `onPrimaryContainer`    | `#4E3C0A`   | `#FCECC8`   |
-| `secondary`             | `#7A3E57`   | `#C97FA3`   |
-| `onSecondary`           | `#FFFFFF`   | `#2C121E`   |
-| `secondaryContainer`    | `#EFCFDB`   | `#471F32`   |
-| `onSecondaryContainer`  | `#2C121E`   | `#F7E9EF`   |
-| `tertiary`              | `#9A6B1B`   | `#FFD28A`   |
-| `onTertiary`            | `#FFFFFF`   | `#2B1B05`   |
-| `tertiaryContainer`     | `#FFE7C2`   | `#3A2510`   |
-| `onTertiaryContainer`   | `#2B1B05`   | `#FFE7C2`   |
-| `error`                 | `#B3261E`   | `#F2B8B5`   |
-| `onError`               | `#FFFFFF`   | `#601410`   |
-| `errorContainer`        | `#F9DEDC`   | `#8C1D18`   |
-| `onErrorContainer`      | `#410E0B`   | `#F9DEDC`   |
-| `success`               | `#3F6F3A`   | `#A8D99A`   |
-| `onSuccess`             | `#FFFFFF`   | `#10210D`   |
-| `successContainer`      | `#DCEFD4`   | `#243D1F`   |
-| `onSuccessContainer`    | `#183013`   | `#DCEFD4`   |
-| `warning`               | `#9A6A00`   | `#FFD36A`   |
-| `onWarning`             | `#FFFFFF`   | `#3F2A00`   |
-| `warningContainer`      | `#FFE6AD`   | `#3F2A00`   |
-| `onWarningContainer`    | `#3F2A00`   | `#FFE6AD`   |
-| `info`                  | `#3F5F8F`   | `#AFC8FF`   |
-| `onInfo`                | `#FFFFFF`   | `#1D2D4D`   |
-| `infoContainer`         | `#DCE7FF`   | `#1D2D4D`   |
-| `onInfoContainer`       | `#1D2D4D`   | `#DCE7FF`   |
-| `background`            | `#FBF9F4`   | `#11110F`   |
-| `surface`               | `#FFFFFF`   | `#181714`   |
-| `surface1`              | `#F3EFE6`   | `#22201C`   |
-| `surface2`              | `#E7E1D4`   | `#2C2A25`   |
-| `surface3`              | `#D6CDBA`   | `#3A3731`   |
-| `inverseSurface`        | `#181714`   | `#181714`   |
-| `inverseOnSurface`      | `#F3EFE6`   | `#F3EFE6`   |
-| `onSurface`             | `#16140F`   | `#F3EFE6`   |
-| `onSurfaceVariant`      | `#6F6657`   | `#D6CDBA`   |
-| `onSurfaceMuted`        | `#9C907A`   | `#A29A8E`   |
-| `outline`               | `#D6CDBA`   | `#3A3731`   |
-| `outlineStrong`         | `#BFB49D`   | `#555149`   |
-| `scrim`                 | `#000000`   | `#000000`   |
-| `overlayPressed`        | `#1E2B4414` | `#E1E1F817` |
-| `overlayNeutral`        | `#090C2547` | `#E4E4FB47` |
-| `overlayNeutralPressed` | `#04041578` | `#EEEEFE75` |
+| Роль                    | Смысл                                                         | light       | dark        |
+|-------------------------|---------------------------------------------------------------|-------------|-------------|
+| `primary`               | Основной акцентный цвет: главные действия и активные элементы | `#C9A227`   | `#E5B74F`   |
+| `onPrimary`             | Текст и иконки поверх primary                                 | `#16140F`   | `#16140F`   |
+| `primaryContainer`      | Приглушённый фон акцентных элементов                          | `#FCECC8`   | `#4E3C0A`   |
+| `onPrimaryContainer`    | Текст и иконки поверх primaryContainer                        | `#4E3C0A`   | `#FCECC8`   |
+| `secondary`             | Второстепенный акцентный цвет                                 | `#7A3E57`   | `#C97FA3`   |
+| `onSecondary`           | Текст и иконки поверх secondary                               | `#FFFFFF`   | `#2C121E`   |
+| `secondaryContainer`    | Приглушённый фон второстепенных акцентных элементов           | `#EFCFDB`   | `#471F32`   |
+| `onSecondaryContainer`  | Текст и иконки поверх secondaryContainer                      | `#2C121E`   | `#F7E9EF`   |
+| `tertiary`              | Дополнительный акцентный цвет для выделения и контраста       | `#9A6B1B`   | `#FFD28A`   |
+| `onTertiary`            | Текст и иконки поверх tertiary                                | `#FFFFFF`   | `#2B1B05`   |
+| `tertiaryContainer`     | Приглушённый фон дополнительных акцентных элементов           | `#FFE7C2`   | `#3A2510`   |
+| `onTertiaryContainer`   | Текст и иконки поверх tertiaryContainer                       | `#2B1B05`   | `#FFE7C2`   |
+| `error`                 | Ошибки и деструктивные действия                               | `#B3261E`   | `#F2B8B5`   |
+| `onError`               | Текст и иконки поверх error                                   | `#FFFFFF`   | `#601410`   |
+| `errorContainer`        | Приглушённый фон сообщений об ошибке                          | `#F9DEDC`   | `#8C1D18`   |
+| `onErrorContainer`      | Текст и иконки поверх errorContainer                          | `#410E0B`   | `#F9DEDC`   |
+| `success`               | Успешное выполнение и положительный статус                    | `#3F6F3A`   | `#A8D99A`   |
+| `onSuccess`             | Текст и иконки поверх success                                 | `#FFFFFF`   | `#10210D`   |
+| `successContainer`      | Приглушённый фон сообщений об успехе                          | `#DCEFD4`   | `#243D1F`   |
+| `onSuccessContainer`    | Текст и иконки поверх successContainer                        | `#183013`   | `#DCEFD4`   |
+| `warning`               | Предупреждения и статусы, требующие внимания                  | `#9A6A00`   | `#FFD36A`   |
+| `onWarning`             | Текст и иконки поверх warning                                 | `#FFFFFF`   | `#3F2A00`   |
+| `warningContainer`      | Приглушённый фон предупреждений                               | `#FFE6AD`   | `#3F2A00`   |
+| `onWarningContainer`    | Текст и иконки поверх warningContainer                        | `#3F2A00`   | `#FFE6AD`   |
+| `info`                  | Информационные сообщения и нейтральные статусы                | `#3F5F8F`   | `#AFC8FF`   |
+| `onInfo`                | Текст и иконки поверх info                                    | `#FFFFFF`   | `#1D2D4D`   |
+| `infoContainer`         | Приглушённый фон информационных сообщений                     | `#DCE7FF`   | `#1D2D4D`   |
+| `onInfoContainer`       | Текст и иконки поверх infoContainer                           | `#1D2D4D`   | `#DCE7FF`   |
+| `background`            | Фон экрана                                                    | `#FBF9F4`   | `#11110F`   |
+| `surface`               | Базовая поверхность: карточки, листы, панели                  | `#FFFFFF`   | `#181714`   |
+| `surface1`              | Поверхность первого уровня, контрастнее surface               | `#F3EFE6`   | `#22201C`   |
+| `surface2`              | Поверхность второго уровня                                    | `#E7E1D4`   | `#2C2A25`   |
+| `surface3`              | Поверхность третьего уровня, наиболее контрастная             | `#D6CDBA`   | `#3A3731`   |
+| `inverseSurface`        | Инверсная поверхность: снекбары, подсказки                    | `#181714`   | `#181714`   |
+| `inverseOnSurface`      | Текст и иконки поверх inverseSurface                          | `#F3EFE6`   | `#F3EFE6`   |
+| `onSurface`             | Основной текст и иконки поверх поверхностей и фона            | `#16140F`   | `#F3EFE6`   |
+| `onSurfaceVariant`      | Второстепенный текст и иконки                                 | `#6F6657`   | `#D6CDBA`   |
+| `onSurfaceMuted`        | Приглушённый текст и иконки: подсказки, неактивные элементы   | `#9C907A`   | `#A29A8E`   |
+| `outline`               | Обводки и разделители                                         | `#D6CDBA`   | `#3A3731`   |
+| `outlineStrong`         | Контрастные обводки: границы полей ввода                      | `#BFB49D`   | `#555149`   |
+| `scrim`                 | Затемнение под модальными элементами                          | `#000000`   | `#000000`   |
+| `overlayPressed`        | Полупрозрачное наложение для состояния нажатия                | `#1E2B4414` | `#E1E1F817` |
+| `overlayNeutral`        | Нейтральное полупрозрачное наложение                          | `#090C2547` | `#E4E4FB47` |
+| `overlayNeutralPressed` | Нейтральное полупрозрачное наложение в состоянии нажатия      | `#04041578` | `#EEEEFE75` |
 
 `custom` — произвольный цвет вне ролей: пара `light` и `dark`, например
 `{ "custom": { "light": "#0000001F", "dark": "#00000052" } }`; в файл значений не входит. Одиночного цвета нет: у
@@ -87,18 +89,21 @@
 Ожидаемая модель на Kotlin:
 
 ```kotlin
-sealed interface ColorRole {
-    data object Primary : ColorRole
-    data object OnPrimary : ColorRole
-    data object PrimaryContainer : ColorRole
-    data object OnPrimaryContainer : ColorRole
-    data class Custom(val light: Color, val dark: Color) : ColorRole
-    // … остальные роли по тому же образцу
+interface ColorRole {
+    val name: String
+    val value: ThemedColor
+
+    data class Custom(override val value: ThemedColor) : ColorRole {
+        override val name: String get() = "custom"
+    }
 }
+
+data class ThemedColor(val light: Color, val dark: Color)
 ```
 
-Цвета не входят в тип: они генерируются из темы и берутся из неё, например
-`LocalColorRoleValues.current.of(ColorRole.Primary)`. Алиасы на палитру генератор заменяет итоговыми цветами.
+Цвет входит в роль: продукт реализует `ColorRole` своими ролями и регистрирует их для разбора
+([Типы в коде](../../../docs/project/contracts/format.md#типы-в-коде)). Алиасы на палитру генератор ролей продукта
+заменяет итоговыми цветами.
 
 ## Рекомендации по использованию
 

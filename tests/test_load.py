@@ -326,6 +326,14 @@ ROLE_PROPERTY = {"name": "m", "type": "integer", "required": True, "description"
         ),
         ({"valueType": "integer", "properties": [ROLE_PROPERTY]}, ["корень: поле «properties» здесь не допускается"]),
         ({"valueType": "integer", "custom": False}, ["custom: True was expected"]),
+        (
+            {"valueType": "integer", "extends": "core/component/Component"},
+            ["корень: поле «extends» здесь не допускается"],
+        ),
+        (
+            {"valueType": "integer", "overrides": [{"name": "gap", "default": 1}]},
+            ["корень: 'extends' is a dependency of 'overrides'", "корень: поле «overrides» здесь не допускается"],
+        ),
     ],
 )
 def test_role_checked_by_schema(root: Path, data: dict, messages: list[str]) -> None:

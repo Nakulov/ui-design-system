@@ -451,10 +451,12 @@ def test_not_less_than_between_scales_without_number(scale_type: object, value: 
     ]
 
 
-def scale(kind: object, values: list[object], *others: tuple[str, dict]) -> list[str]:
+def scale(
+    kind: object, values: list[object], *others: tuple[str, dict], roles: dict[str, list[str]] | None = None
+) -> list[str]:
     items = [{"name": f"v{number}", "value": value} for number, value in enumerate(values)]
     main = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}]})
-    return report(main, (SCALE, {"type": "enum", "valueType": kind, "values": items}), *others)
+    return report(main, (SCALE, {"type": "enum", "valueType": kind, "values": items}), *others, roles=roles)
 
 
 def test_scale_values_of_value_type() -> None:
@@ -472,17 +474,10 @@ def test_scale_value_type_not_object() -> None:
 
 
 def test_scale_color_only_custom() -> None:
-    roles = "contracts/foundation/colorRole"
-    role = (
-        f"{roles}/ColorRole.json",
-        {
-            "type": "oneOf",
-            "oneOf": [{"$ref": "ColorRoleScale", "inline": True}, {"$ref": "ColorRoleCustom", "name": "custom"}],
-        },
-    )
-    names = (f"{roles}/definitions/ColorRoleScale.json", {"type": "enum", "values": [{"name": "shadow"}]})
+    folder = "contracts/foundation/colorRole"
+    role = (f"{folder}/ColorRole.json", {"type": "role", "valueType": {"$ref": "ThemedColor"}, "custom": True})
     pair = (
-        f"{roles}/definitions/ColorRoleCustom.json",
+        f"{folder}/definitions/ThemedColor.json",
         {"type": "object", "properties": [prop("light", type="color"), prop("dark", type="color")]},
     )
     shadow = (
@@ -491,7 +486,9 @@ def test_scale_color_only_custom() -> None:
     )
     custom = {"color": {"custom": {"light": "#000000", "dark": "#FFFFFF"}}}
 
-    assert scale({"$ref": "SizeStyle"}, [custom, {"color": "shadow"}], shadow, role, names, pair) == [
+    names = {"foundation/colorRole/ColorRole": ["shadow"]}
+
+    assert scale({"$ref": "SizeStyle"}, [custom, {"color": "shadow"}], shadow, role, pair, roles=names) == [
         f"«v1».value.color: роль цвета в величине закрытой шкалы не допускается — только custom {SCALES}"
     ]
 
