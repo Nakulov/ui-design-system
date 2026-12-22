@@ -186,10 +186,10 @@
   - [x] Задача 3: валидатор не читает `kotlin/`
   - [x] Приёмка
 - PR 2: проект Gradle читает контракты и сверяет схему
-  - [ ] Задача 4: проект `kotlin/` и модуль `generator`
-  - [ ] Задача 5: сверка схемы с конструкциями
-  - [ ] Задача 6: чтение контрактов
-  - [ ] Приёмка
+  - [x] Задача 4: проект `kotlin/` и модуль `generator`
+  - [x] Задача 5: сверка схемы с конструкциями
+  - [x] Задача 6: чтение контрактов
+  - [x] Приёмка
 - PR 3: контракты связываются в описание типов
   - [ ] Задача 7: описание типов, граф, значения и поля контрактов
   - [ ] Приёмка
@@ -539,7 +539,7 @@
 
 Тест: не применим — сборка и типы-данные без логики; проверка — `check` модуля (задачи 5–6 добавляют тесты к этим типам).
 
-- [ ] 1. `kotlin/gradle/libs.versions.toml`:
+- [x] 1. `kotlin/gradle/libs.versions.toml`:
   ```toml
   # Каталог версий проекта kotlin/: генератор моделей и модели.
   [versions]
@@ -563,7 +563,7 @@
   kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
   standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }
   ```
-- [ ] 2. `kotlin/settings.gradle.kts`:
+- [x] 2. `kotlin/settings.gradle.kts`:
   ```kotlin
   pluginManagement {
       repositories {
@@ -613,7 +613,7 @@
 
   include("generator")
   ```
-- [ ] 3. `kotlin/build.gradle.kts`:
+- [x] 3. `kotlin/build.gradle.kts`:
   ```kotlin
   // Плагины модулей — один раз на сборку: без apply false каждый модуль грузит Kotlin Gradle Plugin своим загрузчиком
   // классов, и модули видят разные копии плагина.
@@ -624,7 +624,7 @@
       alias(libs.plugins.standards.kotlin) apply false
   }
   ```
-- [ ] 4. `kotlin/generator/build.gradle.kts`:
+- [x] 4. `kotlin/generator/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
@@ -647,8 +647,8 @@
       coverageMinBound = 0
   }
   ```
-- [ ] 5. Обёртка: запустить `/Users/nakulov/.claude/plugins/cache/engineering-standards/engineering-standards/944f57463207/gradlew -p kotlin wrapper --gradle-version 9.8.2` — `BUILD SUCCESSFUL`; появились `kotlin/gradlew`, `kotlin/gradlew.bat`, `kotlin/gradle/wrapper/gradle-wrapper.jar`, `kotlin/gradle/wrapper/gradle-wrapper.properties` (в последнем `gradle-9.8.2-bin.zip`). Падает на `401` при разрешении `standards.kotlin` — нет `gpr.user`/`gpr.key` в `~/.gradle/gradle.properties`: остановиться и сообщить пользователю.
-- [ ] 6. `files/TextFile.kt`:
+- [x] 5. Обёртка: запустить `/Users/nakulov/.claude/plugins/cache/engineering-standards/engineering-standards/944f57463207/gradlew -p kotlin wrapper --gradle-version 9.8.2` — `BUILD SUCCESSFUL`; появились `kotlin/gradlew`, `kotlin/gradlew.bat`, `kotlin/gradle/wrapper/gradle-wrapper.jar`, `kotlin/gradle/wrapper/gradle-wrapper.properties` (в последнем `gradle-9.8.2-bin.zip`). Падает на `401` при разрешении `standards.kotlin` — нет `gpr.user`/`gpr.key` в `~/.gradle/gradle.properties`: остановиться и сообщить пользователю.
+- [x] 6. `files/TextFile.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.files
 
@@ -657,7 +657,7 @@
       val text: String,
   )
   ```
-- [ ] 7. `reading/Problem.kt`:
+- [x] 7. `reading/Problem.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -667,15 +667,14 @@
       val message: String,
   ) {
 
-      fun toLine(): String =
-          if (place.isEmpty()) {
-              "$file: $message"
-          } else {
-              "$file, $place: $message"
-          }
+      fun toLine(): String = if (place.isEmpty()) {
+          "$file: $message"
+      } else {
+          "$file, $place: $message"
+      }
   }
   ```
-- [ ] 8. `reading/Checked.kt`:
+- [x] 8. `reading/Checked.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -684,15 +683,15 @@
       val problems: List<Problem>,
   )
   ```
-- [ ] 9. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
-- [ ] 10. Коммит: «Проект Gradle `kotlin/` и модуль генератора».
+- [x] 9. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
+- [x] 10. Коммит: «Проект Gradle `kotlin/` и модуль генератора».
 
 ### Задача 5: сверка схемы с конструкциями
 - Создать: `reading/Constructs.kt` — конструкции формата
 - Создать: `reading/SchemaCheck.kt` — сверка разделов схемы
 - Создать: `reading/SchemaCheckSpec.kt`, `reading/SchemaCheckSpecData.kt`
 
-- [ ] 1. Тест `reading/SchemaCheckSpecData.kt`:
+- [x] 1. Тест `reading/SchemaCheckSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -775,7 +774,7 @@
       }
   })
   ```
-- [ ] 2. Код `reading/Constructs.kt` — все конструкции формата, которые знает генератор, и разделы схемы, где они перечислены:
+- [x] 2. Код `reading/Constructs.kt` — все конструкции формата, которые знает генератор, и разделы схемы, где они перечислены:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -993,34 +992,32 @@
           }
       }
 
-      private fun findSection(json: JsonElement, pointer: String): JsonElement? =
-          pointer.split('/')
-              .drop(n = 1)
-              .fold<String, JsonElement?>(initial = json) { node, segment ->
-                  when (node) {
-                      is JsonObject -> node[segment]
-                      is JsonArray -> segment.toIntOrNull()?.let { index -> node.getOrNull(index) }
-                      else -> null
-                  }
+      private fun findSection(json: JsonElement, pointer: String): JsonElement? = pointer.split('/')
+          .drop(n = 1)
+          .fold<String, JsonElement?>(initial = json) { node, segment ->
+              when (node) {
+                  is JsonObject -> node[segment]
+                  is JsonArray -> segment.toIntOrNull()?.let { index -> node.getOrNull(index) }
+                  else -> null
               }
-
-      private fun findNames(section: JsonElement?): Set<String>? =
-          when (section) {
-              is JsonObject -> section.keys
-              is JsonArray -> section.mapNotNull { item -> (item as? JsonPrimitive)?.content }.toSet()
-              else -> null
           }
+
+      private fun findNames(section: JsonElement?): Set<String>? = when (section) {
+          is JsonObject -> section.keys
+          is JsonArray -> section.mapNotNull { item -> (item as? JsonPrimitive)?.content }.toSet()
+          else -> null
+      }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SchemaCheckSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
-- [ ] 5. Коммит: «Генератор сверяет схему контракта со своими конструкциями».
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SchemaCheckSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`.
+- [x] 5. Коммит: «Генератор сверяет схему контракта со своими конструкциями».
 
 ### Задача 6: чтение контрактов
 - Создать: `reading/Node.kt`, `reading/ContractSource.kt`, `reading/ContractReader.kt`
 - Создать: `reading/ContractReaderSpec.kt`, `reading/ContractReaderSpecData.kt`
 
-- [ ] 1. Тест `reading/ContractReaderSpecData.kt`:
+- [x] 1. Тест `reading/ContractReaderSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -1154,7 +1151,7 @@
       }
   })
   ```
-- [ ] 2. Код `reading/Node.kt`:
+- [x] 2. Код `reading/Node.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -1185,9 +1182,8 @@
 
       fun findElement(key: String): JsonElement? = json[key]
 
-      fun findString(key: String): String? =
-          (json[key] as? JsonPrimitive)?.takeIf { primitive -> primitive.isString }
-              ?.content
+      fun findString(key: String): String? = (json[key] as? JsonPrimitive)?.takeIf { primitive -> primitive.isString }
+          ?.content
 
       fun getText(key: String): String = findString(key) ?: error(message = "$file, ${getPlace(key)}: нет строки")
 
@@ -1195,42 +1191,38 @@
 
       fun findNumber(key: String): Double? = (json[key] as? JsonPrimitive)?.doubleOrNull
 
-      fun findChild(key: String): Node? =
-          (json[key] as? JsonObject)?.let { obj ->
-              Node(
-                  json = obj,
-                  file = file,
-                  place = getPlace(key),
-              )
-          }
+      fun findChild(key: String): Node? = (json[key] as? JsonObject)?.let { obj ->
+          Node(
+              json = obj,
+              file = file,
+              place = getPlace(key),
+          )
+      }
 
       fun getChild(key: String): Node = findChild(key) ?: error(message = "$file, ${getPlace(key)}: нет объекта")
 
-      fun getChildren(key: String): List<Node> =
-          (json[key] as? JsonArray).orEmpty()
-              .mapIndexedNotNull { index, item ->
-                  (item as? JsonObject)?.let { obj ->
-                      Node(
-                          json = obj,
-                          file = file,
-                          place = getPlace(key = "$key[$index]"),
-                      )
-                  }
+      fun getChildren(key: String): List<Node> = (json[key] as? JsonArray).orEmpty()
+          .mapIndexedNotNull { index, item ->
+              (item as? JsonObject)?.let { obj ->
+                  Node(
+                      json = obj,
+                      file = file,
+                      place = getPlace(key = "$key[$index]"),
+                  )
               }
-
-      fun makeProblem(message: String, key: String? = null): Problem =
-          Problem(
-              file = file,
-              place = key?.let { name -> getPlace(name) } ?: place,
-              message = message,
-          )
-
-      private fun getPlace(key: String): String =
-          if (place.isEmpty()) {
-              key
-          } else {
-              "$place.$key"
           }
+
+      fun makeProblem(message: String, key: String? = null): Problem = Problem(
+          file = file,
+          place = key?.let { name -> getPlace(name) } ?: place,
+          message = message,
+      )
+
+      private fun getPlace(key: String): String = if (place.isEmpty()) {
+          key
+      } else {
+          "$place.$key"
+      }
   }
   ```
   `reading/ContractSource.kt`:
@@ -1318,22 +1310,20 @@
           return Checked(value = source, problems = findRootProblems(root))
       }
 
-      private fun makeNotObjectProblem(path: String): Problem =
-          Problem(
-              file = path,
-              place = "",
-              message = NOT_OBJECT,
-          )
+      private fun makeNotObjectProblem(path: String): Problem = Problem(
+          file = path,
+          place = "",
+          message = NOT_OBJECT,
+      )
 
-      private fun findRootProblems(root: Node): List<Problem> =
-          findKeyProblems(root, Constructs.rootKeys) +
-              findTypeProblems(root, Constructs.kinds + Constructs.named) +
-              root.getChildren(Constructs.PROPERTIES).flatMap { prop -> findPropertyProblems(prop) } +
-              root.getChildren(Constructs.OVERRIDES).flatMap { item -> findKeyProblems(item, Constructs.overrideKeys) } +
-              root.getChildren(Constructs.VALUES).flatMap { value -> findValueProblems(value) } +
-              root.getChildren(Constructs.ONE_OF).flatMap { element -> findElementProblems(element) } +
-              findValueTypeProblems(root) +
-              findReleaseProblems(root)
+      private fun findRootProblems(root: Node): List<Problem> = findKeyProblems(root, Constructs.rootKeys) +
+          findTypeProblems(root, Constructs.kinds + Constructs.named) +
+          root.getChildren(Constructs.PROPERTIES).flatMap { prop -> findPropertyProblems(prop) } +
+          root.getChildren(Constructs.OVERRIDES).flatMap { item -> findKeyProblems(item, Constructs.overrideKeys) } +
+          root.getChildren(Constructs.VALUES).flatMap { value -> findValueProblems(value) } +
+          root.getChildren(Constructs.ONE_OF).flatMap { element -> findElementProblems(element) } +
+          findValueTypeProblems(root) +
+          findReleaseProblems(root)
 
       private fun findPropertyProblems(prop: Node): List<Problem> {
           val itemProblems = prop.findChild(Constructs.ITEMS)
@@ -1350,10 +1340,9 @@
       private fun findValueProblems(value: Node): List<Problem> =
           findKeyProblems(value, Constructs.valueKeys) + findReleaseProblems(value)
 
-      private fun findElementProblems(element: Node): List<Problem> =
-          findKeyProblems(element, Constructs.elementKeys) +
-              findTypeProblems(element, Constructs.primitives) +
-              findReleaseProblems(element)
+      private fun findElementProblems(element: Node): List<Problem> = findKeyProblems(element, Constructs.elementKeys) +
+          findTypeProblems(element, Constructs.primitives) +
+          findReleaseProblems(element)
 
       private fun findValueTypeProblems(root: Node): List<Problem> {
           val reference = root.findChild(Constructs.VALUE_TYPE)
@@ -1395,12 +1384,11 @@
       private fun findKeyProblems(node: Node, known: Set<String>): List<Problem> =
           (node.keys - known).map { key -> node.makeProblem(message = "неизвестное поле «$key»", key = key) }
 
-      private fun findTypeProblems(node: Node, allowed: Set<String>): List<Problem> =
-          findChoiceProblems(
-              node,
-              Constructs.TYPE,
-              allowed,
-          )
+      private fun findTypeProblems(node: Node, allowed: Set<String>): List<Problem> = findChoiceProblems(
+          node,
+          Constructs.TYPE,
+          allowed,
+      )
 
       private fun findChoiceProblems(
           node: Node,
@@ -1416,15 +1404,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :generator:koverLog` — строка `application line coverage: N%`; в `kotlin/generator/build.gradle.kts` записать `coverageMinBound = N` с округлением вниз и снова `:generator:check` — `BUILD SUCCESSFUL`.
-- [ ] 5. Коммит: «Генератор читает контракты с местом ошибки».
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`. Затем `kotlin/gradlew -p kotlin :generator:koverLog` — строка `application line coverage: N%`; в `kotlin/generator/build.gradle.kts` записать `coverageMinBound = N` с округлением вниз и снова `:generator:check` — `BUILD SUCCESSFUL`.
+- [x] 5. Коммит: «Генератор читает контракты с местом ошибки».
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: проект `kotlin/` собирается, чтение и сверка схемы покрыты тестами
-- [ ] Крайние случаи обработаны: служебные файлы и образцы пропущены, файл не объект, статус строкой и объектом
-- [ ] Документация: не нужна — зону `kotlin/` описывает PR 6
+- [x] Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: проект `kotlin/` собирается, чтение и сверка схемы покрыты тестами
+- [x] Крайние случаи обработаны: служебные файлы и образцы пропущены, файл не объект, статус строкой и объектом
+- [x] Документация: не нужна — зону `kotlin/` описывает PR 6
 
 ## PR 3: контракты связываются в описание типов
 **Объём:** `kotlin/generator/…/linking/` — описание типов и связывание, тесты; `kotlin/generator/build.gradle.kts` — порог; 20 файлов
