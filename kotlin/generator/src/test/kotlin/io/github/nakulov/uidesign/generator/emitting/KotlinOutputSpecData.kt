@@ -13,6 +13,7 @@ import io.github.nakulov.uidesign.generator.linking.Variant
 import io.github.nakulov.uidesign.generator.reading.Constructs
 import kotlinx.serialization.json.JsonPrimitive
 
+const val SIZE_FIXED_VARIANT = "fixed"
 const val COUNT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.text
 
@@ -483,7 +484,7 @@ internal fun makeSizeDeclaration(): Declaration {
         variants = listOf(
             Variant.Empty(name = "hug"),
             Variant.Data(
-                name = "fixed",
+                name = SIZE_FIXED_VARIANT,
                 fields = listOf(
                     Field(
                         name = Constructs.VALUE,
@@ -503,7 +504,7 @@ internal fun makeFrameDeclaration(): Declaration {
         fields = listOf(
             Field(
                 name = "size",
-                type = TypeUse.Declared(name = makeSizeTypeName(), variant = "fixed"),
+                type = TypeUse.Declared(name = makeSizeTypeName(), variant = SIZE_FIXED_VARIANT),
                 isRequired = true,
                 isNarrowed = true,
             ),

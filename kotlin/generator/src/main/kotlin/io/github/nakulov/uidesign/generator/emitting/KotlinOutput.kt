@@ -91,7 +91,8 @@ internal class KotlinOutput(
             .distinct()
             .map { type ->
                 val union = unionsByName.getValue(type.name)
-                val variant = union.variants.first { variant -> variant.name == type.variant }
+                val variant = union.variants
+                    .first { variant -> variant.name == type.variant }
                 type.name to serializers.getNarrowed(union, variant)
             }
     }
