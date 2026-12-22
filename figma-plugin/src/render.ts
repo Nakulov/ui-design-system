@@ -18,7 +18,7 @@ type Fill = { solid: string };
 type ElevationStyle = { offsetX: number; offsetY: number; blur: number; spread?: number; color: Color };
 type Plain = {
   background?: Fill;
-  shadow?: string | { custom: ElevationStyle };
+  shadow?: string | { custom: { value: ElevationStyle } };
   cornerRadius?: Token;
   stroke?: { width: Token; color: string };
   overlay?: Fill;
@@ -699,8 +699,9 @@ export class Renderer {
   private async appearance(frame: FrameNode, plain: Plain, at: string) {
     if (plain.background) frame.fills = [this.paint(plain.background.solid, at)];
     if (plain.shadow) {
-      const [kind, value] = variant<ElevationStyle>(plain.shadow);
+      const [kind, custom] = variant<{ value: ElevationStyle }>(plain.shadow);
       if (kind === "custom") {
+        const value = custom.value;
         const shadow: DropShadowEffect = {
           type: "DROP_SHADOW", visible: true, blendMode: "NORMAL", showShadowBehindNode: false,
           color: typeof value.color === "string" ? { r: 0, g: 0, b: 0, a: 1 } : rgba(value.color.custom.light),

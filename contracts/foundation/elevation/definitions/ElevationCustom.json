@@ -1,0 +1,13 @@
+{
+  "name": "ElevationCustom",
+  "type": "object",
+  "description": "Произвольная тень вне уровней",
+  "properties": [
+    {
+      "name": "value",
+      "$ref": "ElevationStyle",
+      "required": true,
+      "description": "Параметры тени"
+    }
+  ]
+}

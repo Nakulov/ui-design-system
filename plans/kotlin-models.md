@@ -181,7 +181,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: репозиторий контрактов готов к генератору Kotlin
-  - [ ] Задача 1: `Elevation.custom` с общей величиной
+  - [x] Задача 1: `Elevation.custom` с общей величиной
   - [ ] Задача 2: правило 7 и проверка валидатора
   - [ ] Задача 3: валидатор не читает `kotlin/`
   - [ ] Приёмка
@@ -222,7 +222,7 @@
 
 Тест: не применим — данные контракта и плагин без тестов; проверка формата — `validate.py`, плагина — `typecheck` и `build`.
 
-- [ ] 1. Создать `contracts/foundation/elevation/definitions/ElevationCustom.json`:
+- [x] 1. Создать `contracts/foundation/elevation/definitions/ElevationCustom.json`:
   ```json
   {
     "name": "ElevationCustom",
@@ -238,7 +238,7 @@
     ]
   }
   ```
-- [ ] 2. В `contracts/foundation/elevation/Elevation.json` второй элемент `oneOf`:
+- [x] 2. В `contracts/foundation/elevation/Elevation.json` второй элемент `oneOf`:
   было
   ```json
       {
@@ -253,7 +253,7 @@
         "name": "custom"
       }
   ```
-- [ ] 3. `contracts/foundation/elevation/README.md`:
+- [x] 3. `contracts/foundation/elevation/README.md`:
   - в таблице «Состав» строку `ElevationStyle` заменить двумя (ширину колонок выровнять):
     ```markdown
     | `definitions/ElevationStyle.json`  | Вспомогательный объект: параметры тени уровня и `custom`.   |
@@ -285,10 +285,10 @@
     }
     ```
   - абзац под моделью: было «`Custom` несёт собственные параметры.» стало «Величина `value` — у каждого уровня и у `Custom`: код рисует тень по `elevation.value`, не разбирая варианты.»
-- [ ] 4. `figma-plugin/src/render.ts:21`:
+- [x] 4. `figma-plugin/src/render.ts:21`:
   было `  shadow?: string | { custom: ElevationStyle };`
   стало `  shadow?: string | { custom: { value: ElevationStyle } };`
-- [ ] 5. `figma-plugin/src/render.ts:701-703`:
+- [x] 5. `figma-plugin/src/render.ts:701-703`:
   было
   ```ts
       const [kind, value] = variant<ElevationStyle>(plain.shadow);
@@ -302,11 +302,11 @@
         const value = custom.value;
         const shadow: DropShadowEffect = {
   ```
-- [ ] 6. Запустить `python3 tools/sync.py` — пусто или строки «обновлён …»; обновлённые файлы — в этот коммит.
-- [ ] 7. Запустить `python3 tools/validate.py` — код выхода 0.
-- [ ] 8. Запустить `python3 tools/bundle.py` — код выхода 0.
-- [ ] 9. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
-- [ ] 10. Коммит: «`Elevation.custom` — вариант с полем `value`».
+- [x] 6. Запустить `python3 tools/sync.py` — пусто или строки «обновлён …»; обновлённые файлы — в этот коммит.
+- [x] 7. Запустить `python3 tools/validate.py` — код выхода 0.
+- [x] 8. Запустить `python3 tools/bundle.py` — код выхода 0.
+- [x] 9. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
+- [x] 10. Коммит: «`Elevation.custom` — вариант с полем `value`».
 
 ### Задача 2: правило 7 и проверка валидатора
 - Изменить: `tests/test_check_contracts.py:408-451` — случаи общей величины
