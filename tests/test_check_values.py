@@ -53,9 +53,9 @@ def alias(value: str) -> dict:
     return {"$ref": "themes/default/Palette", "value": value}
 
 
-def report(files: dict[Path, dict], svg: str | None = None) -> list[str]:
+def report(files: dict[Path, dict], svg: str | None = None, *, registry: Registry = REGISTRY) -> list[str]:
     drawings = {} if svg is None else {SVG: svg}
-    repo = Repo(files=frozenset(files.keys() | drawings.keys()), registry=REGISTRY, values=files, svg=drawings)
+    repo = Repo(files=frozenset(files.keys() | drawings.keys()), registry=registry, values=files, svg=drawings)
     return [str(problem) for problem in check_values(repo)]
 
 
@@ -271,11 +271,6 @@ def role_registry(colors: tuple[str, ...] = ("primary",)) -> Registry:
     )
 
 
-def role_report(files: dict[Path, dict], registry: Registry | None = None) -> list[str]:
-    repo = Repo(files=frozenset(files), registry=registry or role_registry(), values=files)
-    return [str(problem) for problem in check_values(repo)]
-
-
 def colors(modes: dict[str, dict], kind: object = "color") -> dict:
     return values("foundation/colorRole/ColorRole", modes, kind)
 
@@ -285,26 +280,28 @@ def types(modes: dict[str, dict], kind: object = "integer") -> dict:
 
 
 def test_role_values_valid() -> None:
-    assert role_report({COLORS: colors(LIGHT_DARK), TYPES: types({"default": {"body": 14}})}) == []
+    files = {COLORS: colors(LIGHT_DARK), TYPES: types({"default": {"body": 14}})}
+
+    assert report(files, registry=role_registry()) == []
 
 
 def test_role_custom_name_taken() -> None:
     modes = {name: mode | {"custom": "#000000"} for name, mode in LIGHT_DARK.items()}
 
-    assert role_report({COLORS: colors(modes)}, role_registry(("primary", "custom"))) == [
+    assert report({COLORS: colors(modes)}, registry=role_registry(("primary", "custom"))) == [
         f"{COLORS}: режим «light»: имя custom занято {ROLE_FILES}",
         f"{COLORS}: режим «dark»: имя custom занято {ROLE_FILES}",
     ]
 
 
 def test_role_one_mode_type_differs() -> None:
-    assert role_report({TYPES: types({"default": {"body": 1.5}}, "float")}) == [
+    assert report({TYPES: types({"default": {"body": 1.5}}, "float")}, registry=role_registry()) == [
         f"{TYPES}: valueType файла отличается от valueType Type {ROLE_FILES}"
     ]
 
 
 def test_role_modes_need_object() -> None:
-    assert role_report({TYPES: types({"a": {"body": 1}, "b": {"body": 2}})}) == [
+    assert report({TYPES: types({"a": {"body": 1}, "b": {"body": 2}})}, registry=role_registry()) == [
         f"{TYPES}: режимов несколько: valueType Type — не объект со свойствами-режимами {ROLE_FILES}"
     ]
 
@@ -312,7 +309,7 @@ def test_role_modes_need_object() -> None:
 def test_role_modes_differ_from_properties() -> None:
     modes = {"light": {"primary": "#000000"}, "dim": {"primary": "#FFFFFF"}}
 
-    assert role_report({COLORS: colors(modes)}) == [
+    assert report({COLORS: colors(modes)}, registry=role_registry()) == [
         f"{COLORS}: режимы light, dim не совпадают со свойствами ThemedColor: light, dark {ROLE_FILES}"
     ]
 
@@ -320,7 +317,7 @@ def test_role_modes_differ_from_properties() -> None:
 def test_role_mode_property_type_differs() -> None:
     modes = {"light": {"primary": 1}, "dark": {"primary": 2}}
 
-    assert role_report({COLORS: colors(modes, "integer")}) == [
+    assert report({COLORS: colors(modes, "integer")}, registry=role_registry()) == [
         f"{COLORS}: режим «light»: тип свойства ThemedColor.light отличается от valueType файла {ROLE_FILES}",
         f"{COLORS}: режим «dark»: тип свойства ThemedColor.dark отличается от valueType файла {ROLE_FILES}",
     ]

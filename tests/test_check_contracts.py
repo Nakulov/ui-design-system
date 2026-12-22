@@ -30,14 +30,14 @@ PERCENT = ("contracts/foundation/size/definitions/Percent.json", {"type": "integ
 LABEL = ("contracts/foundation/size/definitions/Label.json", {"type": "string"})
 
 
-def repo(*contracts: tuple[str, dict]) -> Repo:
+def repo(*contracts: tuple[str, dict], roles: dict[str, list[str]] | None = None) -> Repo:
     data = {Path(path): {"name": Path(path).stem, **value} for path, value in contracts}
-    registry = Registry([Contract(ROOT / path, value) for path, value in data.items()])
+    registry = Registry([Contract(ROOT / path, value) for path, value in data.items()], roles)
     return Repo(files=frozenset(data), json=data, registry=registry)
 
 
-def report(*contracts: tuple[str, dict]) -> list[str]:
-    return [problem.message for problem in check_contracts(repo(*contracts))]
+def report(*contracts: tuple[str, dict], roles: dict[str, list[str]] | None = None) -> list[str]:
+    return [problem.message for problem in check_contracts(repo(*contracts, roles=roles))]
 
 
 def size(*properties: dict, **changes: object) -> tuple[str, dict]:
@@ -524,12 +524,8 @@ def test_role_not_inline() -> None:
 
 
 def test_role_sample_by_theme_names() -> None:
-    data = {Path(COLOR_ROLE[0]): {"name": "ColorRole", **COLOR_ROLE[1], "sample": "outlne"}}
-    registry = Registry(
-        [Contract(ROOT / path, value) for path, value in data.items()],
-        {"foundation/colorRole/ColorRole": ["outline"]},
-    )
+    role = (COLOR_ROLE[0], COLOR_ROLE[1] | {"sample": "outlne"})
 
-    assert [
-        problem.message for problem in check_contracts(Repo(files=frozenset(data), json=data, registry=registry))
-    ] == ["sample: роли «outlne» нет в themes/default/ColorRole.values.json"]
+    assert report(role, roles={"foundation/colorRole/ColorRole": ["outline"]}) == [
+        "sample: роли «outlne» нет в themes/default/ColorRole.values.json"
+    ]
