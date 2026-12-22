@@ -9,6 +9,8 @@ import io.github.nakulov.uidesign.generator.linking.TypeUse
 import io.github.nakulov.uidesign.generator.linking.Variant
 import io.github.nakulov.uidesign.generator.reading.Constructs
 
+const val TINT_ROLE = "Tint"
+const val EVENT_ENTITY = "core/event"
 const val SAMPLE_TINT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign
 
@@ -55,7 +57,7 @@ public class SamplesSpec : BehaviorSpec({
 internal fun makeSampleDeclarations(): List<Declaration> {
     return listOf(
         Declaration.RoleType(
-            name = Name(entity = "foundation/colorRole", simple = "Tint"),
+            name = Name(entity = "foundation/colorRole", simple = TINT_ROLE),
             valueType = TypeUse.Primitive(kind = Constructs.COLOR),
             isCustom = false,
         ),
@@ -65,11 +67,11 @@ internal fun makeSampleDeclarations(): List<Declaration> {
             parent = Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE),
         ),
         Declaration.ObjectType(
-            name = Name(entity = "core/event", simple = "Helper"),
+            name = Name(entity = EVENT_ENTITY, simple = "Helper"),
             fields = emptyList(),
         ),
         Declaration.UnionType(
-            name = Name(entity = "core/event", simple = "Event"),
+            name = Name(entity = EVENT_ENTITY, simple = "Event"),
             variants = listOf(Variant.Empty(name = "click")),
         ),
         Declaration.ObjectType(
@@ -80,7 +82,7 @@ internal fun makeSampleDeclarations(): List<Declaration> {
 }
 
 internal fun makeSampleRoleNames(): Map<String, List<String>> {
-    return mapOf("Tint" to listOf("warm", "cold"))
+    return mapOf(TINT_ROLE to listOf("warm", "cold"))
 }
 
 internal fun makeSampleContractPaths(): List<String> {

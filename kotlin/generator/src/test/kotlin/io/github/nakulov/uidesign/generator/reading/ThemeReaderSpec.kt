@@ -20,7 +20,7 @@ class ThemeReaderSpec : BehaviorSpec({
         case(arg1 = "нет modes", arg2 = makeModelessThemes()),
     ) { _, themes ->
         shouldReturnTest(makeMissingNames()) {
-            reader.read(themes = themes, roles = listOf(TINT_ROLE))
+            reader.read(themes, roles = listOf(TINT_ROLE))
         }
     }
 })

@@ -111,7 +111,7 @@ internal class SamplesSpecOutput(
             .map { parts ->
                 val entity = parts.take(n = SAMPLES_INDEX)
                     .joinToString(separator = PATH_SEPARATOR)
-                parts.joinToString(separator = PATH_SEPARATOR) to roots.getValue(key = entity)
+                parts.joinToString(separator = PATH_SEPARATOR) to roots.getValue(entity)
             }
     }
 
