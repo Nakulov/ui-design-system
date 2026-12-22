@@ -494,3 +494,42 @@ def test_scale_color_only_custom() -> None:
     assert scale({"$ref": "SizeStyle"}, [custom, {"color": "shadow"}], shadow, role, names, pair) == [
         f"«v1».value.color: роль цвета в величине закрытой шкалы не допускается — только custom {SCALES}"
     ]
+
+
+ROLES = "(docs/project/contracts/format.md, «Открытые шкалы»)"
+COLOR_ROLE = ("contracts/foundation/colorRole/ColorRole.json", {"type": "role", "valueType": "color"})
+COLOR_REF = {"$ref": "foundation/colorRole/ColorRole"}
+
+
+def test_role_default_not_allowed() -> None:
+    assert report(size(prop("color", default="primary", **COLOR_REF)), COLOR_ROLE) == [
+        f"«color»: default не указывается у ссылки на открытую шкалу: имена ролей задаёт продукт {ROLES}"
+    ]
+
+
+def test_role_value_type_not_object() -> None:
+    role = (COLOR_ROLE[0], {"type": "role", "valueType": {"$ref": "Percent"}})
+    percent = ("contracts/foundation/colorRole/definitions/Percent.json", PERCENT[1])
+
+    assert report(role, percent) == [f"valueType ссылается на Percent типа integer, а не object {SCALES}"]
+
+
+def test_role_not_inline() -> None:
+    assert report((SIZE, {"type": "oneOf", "oneOf": [COLOR_REF | {"inline": True}]}), COLOR_ROLE) == [
+        (
+            "«foundation/colorRole/ColorRole»: inline ссылается только на enum "
+            "(docs/project/contracts/format.md, «Композиция типов»)"
+        )
+    ]
+
+
+def test_role_sample_by_theme_names() -> None:
+    data = {Path(COLOR_ROLE[0]): {"name": "ColorRole", **COLOR_ROLE[1], "sample": "outlne"}}
+    registry = Registry(
+        [Contract(ROOT / path, value) for path, value in data.items()],
+        {"foundation/colorRole/ColorRole": ["outline"]},
+    )
+
+    assert [
+        problem.message for problem in check_contracts(Repo(files=frozenset(data), json=data, registry=registry))
+    ] == ["sample: роли «outlne» нет в themes/default/ColorRole.values.json"]
