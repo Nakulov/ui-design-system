@@ -141,11 +141,11 @@ PR 3 — цвет тени: роль или пара цветов:
   - [x] Задача 7: документация формата величин
   - [x] Приёмка
 - PR 2: числовые шкалы несут свои величины
-  - [ ] Задача 8: величины `Spacing`, `Size`, `BorderWidth`, `CornerRadius` в контрактах
-  - [ ] Задача 9: `CornerRadius.custom`
-  - [ ] Задача 10: `notLessThan` сравнивает варианты шкал
-  - [ ] Задача 11: `LayoutDimension.max` не меньше `min`
-  - [ ] Приёмка
+  - [x] Задача 8: величины `Spacing`, `Size`, `BorderWidth`, `CornerRadius` в контрактах
+  - [x] Задача 9: `CornerRadius.custom`
+  - [x] Задача 10: `notLessThan` сравнивает варианты шкал
+  - [x] Задача 11: `LayoutDimension.max` не меньше `min`
+  - [x] Приёмка
 - PR 3: цвет тени — роль или пара цветов
   - [ ] Задача 12: `ColorRole.custom`
   - [ ] Задача 13: набор раскладывает цвет-пару по режимам
@@ -757,7 +757,7 @@ PR 3 — цвет тени: роль или пара цветов:
 
 Тест: не применим — данные без логики; проверка формата — `validate.py` (схема и `_scale_messages` задачи 3) и сверка набора.
 
-- [ ] 1. `SpacingScale.json` целиком:
+- [x] 1. `SpacingScale.json` целиком:
   ```json
   {
     "name": "SpacingScale",
@@ -813,11 +813,11 @@ PR 3 — цвет тени: роль или пара цветов:
     ]
   }
   ```
-- [ ] 2. `SizeScale.json` — та же раскладка, `"valueType": "integer"`, значения (имя — описание — величина): `zero` — «Нулевой размер» — 0; `xs2` — «Минимальный размер» — 12; `xs` — «Очень маленький размер» — 16; `s` — «Маленький размер» — 24; `m` — «Средний размер» — 32; `l` — «Большой размер» — 40; `xl` — «Очень большой размер» — 48; `xl2` — «Крупный размер» — 56; `xl3` — «Максимальный размер шкалы» — 64. `description` контракта — прежнее.
-- [ ] 3. `BorderWidthScale.json` — та же раскладка, `"valueType": "integer"`: `zero` — «Без обводки» — 0; `s` — «Обычная обводка и разделители» — 1; `m` — «Выделение: фокус, выбранный элемент» — 2; `l` — «Акцентная обводка и индикаторы» — 4.
-- [ ] 4. `CornerRadiusScale.json` — та же раскладка, `"valueType": "integer"`: `zero` — «Без скругления» — 0; `xs` — «Минимальное скругление» — 4; `s` — «Малое скругление» — 8; `m` — «Среднее скругление» — 12; `l` — «Большое скругление» — 16; `xl` — «Очень большое скругление» — 24; `full` — описание прежнее (в нём поведение, а не число) — 9999.
-- [ ] 5. Удалить `themes/default/Spacing.values.json`, `Size.values.json`, `BorderWidth.values.json`, `CornerRadius.values.json`; в дереве «Тем» `docs/project/contracts/values.md` убрать строки `BorderWidth.values.json`, `CornerRadius.values.json`, `Size.values.json`, `Spacing.values.json`.
-- [ ] 6. README четырёх шкал (`<Имя>` — `Spacing`, `Size`, `BorderWidth`, `CornerRadius`):
+- [x] 2. `SizeScale.json` — та же раскладка, `"valueType": "integer"`, значения (имя — описание — величина): `zero` — «Нулевой размер» — 0; `xs2` — «Минимальный размер» — 12; `xs` — «Очень маленький размер» — 16; `s` — «Маленький размер» — 24; `m` — «Средний размер» — 32; `l` — «Большой размер» — 40; `xl` — «Очень большой размер» — 48; `xl2` — «Крупный размер» — 56; `xl3` — «Максимальный размер шкалы» — 64. `description` контракта — прежнее.
+- [x] 3. `BorderWidthScale.json` — та же раскладка, `"valueType": "integer"`: `zero` — «Без обводки» — 0; `s` — «Обычная обводка и разделители» — 1; `m` — «Выделение: фокус, выбранный элемент» — 2; `l` — «Акцентная обводка и индикаторы» — 4.
+- [x] 4. `CornerRadiusScale.json` — та же раскладка, `"valueType": "integer"`: `zero` — «Без скругления» — 0; `xs` — «Минимальное скругление» — 4; `s` — «Малое скругление» — 8; `m` — «Среднее скругление» — 12; `l` — «Большое скругление» — 16; `xl` — «Очень большое скругление» — 24; `full` — описание прежнее (в нём поведение, а не число) — 9999.
+- [x] 5. Удалить `themes/default/Spacing.values.json`, `Size.values.json`, `BorderWidth.values.json`, `CornerRadius.values.json`; в дереве «Тем» `docs/project/contracts/values.md` убрать строки `BorderWidth.values.json`, `CornerRadius.values.json`, `Size.values.json`, `Spacing.values.json`.
+- [x] 6. README четырёх шкал (`<Имя>` — `Spacing`, `Size`, `BorderWidth`, `CornerRadius`):
   - строку «Величины шкалы задаются в темах: по умолчанию — `themes/default/<Имя>.values.json`.» заменить на «Величины шкалы записаны в контракте: поле `value` значений `definitions/<Имя>Scale.json`. Тема их не меняет.»
   - строку «Величины справочные: источником истины является `themes/default/<Имя>.values.json`.» заменить на «Величины справочные: источником истины является `definitions/<Имя>Scale.json`.»
   - модель Kotlin: у интерфейса — общее поле `val value: Int`, у каждого `data object` — `{ override val value = <величина> }`, у `Custom` — `override val value: Int`; образец для `Spacing`:
@@ -838,10 +838,10 @@ PR 3 — цвет тени: роль или пара цветов:
     }
     ```
   - абзац после модели («Величины значений шкалы не входят в тип: …») заменить: `Spacing` — «Величина входит в тип: общее поле `value`, у `Custom` — собственная.» и блок кода `val Spacing.dp: Dp get() = value.dp` вместо `when`; `Size`, `BorderWidth` — «Величина входит в тип: общее поле `value`, у `Custom` — собственная, например `Size.M.value`.»; `CornerRadius` — «Величина входит в тип: общее поле `value`, например `CornerRadius.M.value`.» (без «генерируются из файла значений»)
-- [ ] 7. Запустить `python3 tools/sync.py` — код выхода 0; `git status --short contracts` — изменены только файлы этой задачи (образцы не меняются)
-- [ ] 8. Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] 9. Запустить `python3 tools/bundle.py`, затем `python3 -c "import json; v = json.load(open('build/bundle.json'))['values']; print(v['foundation/spacing/Spacing'], v['foundation/cornerRadius/CornerRadius']['modes'][0]['values']['full'])"` — `{'valueType': 'integer', 'modes': [{'name': 'default', 'values': {'zero': 0, 'xs2': 2, 'xs': 4, 's': 8, 'm': 12, 'l': 16, 'xl': 24, 'xl2': 32, 'xl3': 48}}]} 9999`
-- [ ] 10. Коммит: «Величины Spacing, Size, BorderWidth и CornerRadius в контрактах»
+- [x] 7. Запустить `python3 tools/sync.py` — код выхода 0; `git status --short contracts` — изменены только файлы этой задачи (образцы не меняются)
+- [x] 8. Запустить `python3 tools/validate.py` — код выхода 0
+- [x] 9. Запустить `python3 tools/bundle.py`, затем `python3 -c "import json; v = json.load(open('build/bundle.json'))['values']; print(v['foundation/spacing/Spacing'], v['foundation/cornerRadius/CornerRadius']['modes'][0]['values']['full'])"` — `{'valueType': 'integer', 'modes': [{'name': 'default', 'values': {'zero': 0, 'xs2': 2, 'xs': 4, 's': 8, 'm': 12, 'l': 16, 'xl': 24, 'xl2': 32, 'xl3': 48}}]} 9999`
+- [x] 10. Коммит: «Величины Spacing, Size, BorderWidth и CornerRadius в контрактах»
 
 ### Задача 9: `CornerRadius.custom`
 - Создать: `contracts/foundation/cornerRadius/definitions/CornerRadiusCustom.json` — произвольный радиус
@@ -851,7 +851,7 @@ PR 3 — цвет тени: роль или пара цветов:
 
 Тест: не применим к контракту — проверка формата `validate.py`; плагин — `typecheck`.
 
-- [ ] 1. Создать `CornerRadiusCustom.json`:
+- [x] 1. Создать `CornerRadiusCustom.json`:
   ```json
   {
     "name": "CornerRadiusCustom",
@@ -868,7 +868,7 @@ PR 3 — цвет тени: роль или пара цветов:
     ]
   }
   ```
-- [ ] 2. В `CornerRadius.json` в `oneOf` после элемента `CornerRadiusScale` добавить
+- [x] 2. В `CornerRadius.json` в `oneOf` после элемента `CornerRadiusScale` добавить
   ```json
       {
         "$ref": "CornerRadiusCustom",
@@ -878,11 +878,11 @@ PR 3 — цвет тени: роль или пара цветов:
         }
       }
   ```
-- [ ] 3. README `cornerRadius`: в «Состав» строку `| \`definitions/CornerRadiusCustom.json\` | Вспомогательный объект: произвольный радиус вне шкалы. |`; в таблицу вариантов строку `| \`custom\` | произвольное целое |`; в модель Kotlin `data class Custom(override val value: Int) : CornerRadius`; абзац «Контракт имеет тип `oneOf` с одним развёрнутым перечислением, чтобы произвольный радиус (`custom`) можно было добавить …» и пункт ограничений «Произвольный радиус вне шкалы (`custom`) пока не предусмотрен.» — убрать; в «Рекомендации» добавить «- `custom` используйте только в исключительных случаях, когда ни одно значение шкалы не подходит.»
-- [ ] 4. В `figma-plugin/src/render.ts`: `cornerRadius?: string;` → `cornerRadius?: Token;`; `private radius(node: FrameNode | RectangleNode, token: string, at: string)` → `private radius(node: FrameNode | RectangleNode, token: Token, at: string)` (`assign` уже принимает `Token`, `render.ts:566`)
-- [ ] 5. Запустить `python3 tools/sync.py` — код выхода 0, образцы не меняются (`"sample": "m"` у `CornerRadius`)
-- [ ] 6. Запустить `python3 tools/validate.py` — код выхода 0; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 7. Коммит: «Произвольный радиус скругления CornerRadius.custom»
+- [x] 3. README `cornerRadius`: в «Состав» строку `| \`definitions/CornerRadiusCustom.json\` | Вспомогательный объект: произвольный радиус вне шкалы. |`; в таблицу вариантов строку `| \`custom\` | произвольное целое |`; в модель Kotlin `data class Custom(override val value: Int) : CornerRadius`; абзац «Контракт имеет тип `oneOf` с одним развёрнутым перечислением, чтобы произвольный радиус (`custom`) можно было добавить …» и пункт ограничений «Произвольный радиус вне шкалы (`custom`) пока не предусмотрен.» — убрать; в «Рекомендации» добавить «- `custom` используйте только в исключительных случаях, когда ни одно значение шкалы не подходит.»
+- [x] 4. В `figma-plugin/src/render.ts`: `cornerRadius?: string;` → `cornerRadius?: Token;`; `private radius(node: FrameNode | RectangleNode, token: string, at: string)` → `private radius(node: FrameNode | RectangleNode, token: Token, at: string)` (`assign` уже принимает `Token`, `render.ts:566`)
+- [x] 5. Запустить `python3 tools/sync.py` — код выхода 0, образцы не меняются (`"sample": "m"` у `CornerRadius`)
+- [x] 6. Запустить `python3 tools/validate.py` — код выхода 0; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 7. Коммит: «Произвольный радиус скругления CornerRadius.custom»
 
 ### Задача 10: `notLessThan` сравнивает варианты шкал
 - Изменить: `tools/registry/contracts.py:486-502` — `number`; новые `carries_number`, `variant_number`
@@ -890,7 +890,7 @@ PR 3 — цвет тени: роль или пара цветов:
 - Изменить: `tests/test_contracts.py`, `tests/test_check_contracts.py`
 - Изменить: `docs/project/contracts/format.md` — правила 3 и 6 «Границ чисел»
 
-- [ ] 1. Падающие тесты:
+- [x] 1. Падающие тесты:
   - `tests/test_contracts.py`: в `errors` в словарь `files` добавить три контракта
     ```python
         scale = {"name": "Scale", "type": "enum", "valueType": "integer"}
@@ -946,8 +946,8 @@ PR 3 — цвет тени: роль или пара цветов:
         assert report(COMPONENT, APPEARANCE, main, scale, custom, contract) == []
     ```
     (длинные строки разнесёт `ruff format`)
-- [ ] 2. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov -k not_less_than` — падают: `assert [] == ['size.high: 8 — меньше «low» (16)']` и `assert ['«low»…', '«high»: notLessThan только у числа или oneOf с одним числовым вариантом …'] == []`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov -k not_less_than` — падают: `assert [] == ['size.high: 8 — меньше «low» (16)']` и `assert ['«low»…', '«high»: notLessThan только у числа или oneOf с одним числовым вариантом …'] == []`
+- [x] 3. Минимальный код:
   - `tools/registry/contracts.py`: метод `number` заменить на
     ```python
         def number(self, owner: Contract, prop: dict[str, Any], value: object) -> float | None:
@@ -1023,8 +1023,8 @@ PR 3 — цвет тени: роль или пара цветов:
             return kind.type == "oneOf" and any(registry.carries_number(variant) for variant in registry.variants(kind))
         return kind in NUMBERS
     ```
-- [ ] 4. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — `N passed`
-- [ ] 5. `docs/project/contracts/format.md`, «Границы чисел»: правило 3 заменить на
+- [x] 4. Запустить `pytest tests/test_contracts.py tests/test_check_contracts.py --no-cov` — `N passed`
+- [x] 5. `docs/project/contracts/format.md`, «Границы чисел»: правило 3 заменить на
   ```
   3. `notLessThan` называет другое свойство того же объекта. Оба свойства — число или `oneOf`, в котором есть вариант
      с числом: значение закрытой шкалы с числовым `valueType` несёт свою величину `value`
@@ -1032,29 +1032,29 @@ PR 3 — цвет тени: роль или пара цветов:
      `integer` или `float`. Сравниваются числа выбранных вариантов; вариант без числа подходит всегда.
   ```
   правило 6 — дополнить: «У `notLessThan` между шкалами сравниваются их поля `value`: `require(max.value >= min.value)`.»
-- [ ] 6. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — код выхода 0
-- [ ] 7. Коммит — тесты и код вместе: «notLessThan сравнивает варианты шкал»
+- [x] 6. Запустить `ruff format`, `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — код выхода 0
+- [x] 7. Коммит — тесты и код вместе: «notLessThan сравнивает варианты шкал»
 
 ### Задача 11: `LayoutDimension.max` не меньше `min`
 - Изменить: `contracts/core/layout/definitions/LayoutDimension.json` — `notLessThan` у `max`
 
 Тест: не применим — данные; правило проверено тестами задачи 10, контракт и модели проверяет `validate.py`.
 
-- [ ] 1. В свойство `max` после `"$ref": "foundation/size/Size",` вставить `"notLessThan": "min",`
-- [ ] 2. Запустить `python3 tools/sync.py` — код выхода 0; `python3 tools/validate.py` — код выхода 0 (ни одна модель не задаёт `min` больше `max`; есть — ⚠️ и вопрос пользователю, модели не правим молча)
-- [ ] 3. Коммит: «LayoutDimension.max не меньше min»
+- [x] 1. В свойство `max` после `"$ref": "foundation/size/Size",` вставить `"notLessThan": "min",`
+- [x] 2. Запустить `python3 tools/sync.py` — код выхода 0; `python3 tools/validate.py` — код выхода 0 (ни одна модель не задаёт `min` больше `max`; есть — ⚠️ и вопрос пользователю, модели не правим молча)
+- [x] 3. Коммит: «LayoutDimension.max не меньше min»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: четырёх файлов темы нет, величины в наборе прежние (задача 8, шаг 9)
-- [ ] Крайние случаи обработаны: `full` = 9999 сохранён; вариант без числа в `notLessThan` подходит; образцы не изменились
-- [ ] В «Вручную» PR — сценарий проверки в Figma (`check.md`): «Построить foundation» — коллекции `Spacing`, `Size`, `BorderWidth`, `CornerRadius` с прежними величинами
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден; `TOTAL` с округлением вниз выше `fail_under` — поднять `fail_under` в `.coveragerc` до него (PY-TEST-2) и закоммитить «Поднять порог покрытия»
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: четырёх файлов темы нет, величины в наборе прежние (задача 8, шаг 9)
+- [x] Крайние случаи обработаны: `full` = 9999 сохранён; вариант без числа в `notLessThan` подходит; образцы не изменились
+- [x] В «Вручную» PR — сценарий проверки в Figma (`check.md`): «Построить foundation» — коллекции `Spacing`, `Size`, `BorderWidth`, `CornerRadius` с прежними величинами — ✋ вручную: не автоматизируется, проверяет человек
 
 ## PR 3: цвет тени — роль или пара цветов
 **Объём:** `ColorRoleCustom.json`, `ColorRole.json`, README `colorRole` и `elevation`, `ElevationStyle.json`, `ElevationScale.json`, `Elevation.json`, `collect.py`, `test_collect.py`, `bundle.md`, `values.md`, `render.ts`, `render.md`, `.coveragerc`; удаляется `themes/default/Elevation.values.json` — величины `Elevation` в контракте с цветом по режимам; ≈ 14 файлов

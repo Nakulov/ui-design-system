@@ -455,6 +455,10 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
+                    <option name="path" value="contracts/foundation/cornerRadius/definitions/CornerRadiusCustom.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
                     <option name="path" value="contracts/foundation/cornerRadius/definitions/CornerRadiusScale.json" />
                     <option name="mappingKind" value="File" />
                   </Item>

@@ -17,7 +17,7 @@ type ElevationStyle = { offsetX: number; offsetY: number; blur: number; spread?:
 type Plain = {
   background?: Fill;
   shadow?: string | { custom: ElevationStyle };
-  cornerRadius?: string;
+  cornerRadius?: Token;
   stroke?: { width: Token; color: string };
   overlay?: Fill;
   clip: boolean;
@@ -706,7 +706,7 @@ export class Renderer {
     frame.clipsContent = plain.clip;
   }
 
-  private radius(node: FrameNode | RectangleNode, token: string, at: string) {
+  private radius(node: FrameNode | RectangleNode, token: Token, at: string) {
     for (const field of ["topLeftRadius", "topRightRadius", "bottomLeftRadius", "bottomRightRadius"] as const) {
       this.assign(node, field, CORNER_RADIUS, token, at);
     }

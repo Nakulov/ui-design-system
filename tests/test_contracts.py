@@ -17,7 +17,22 @@ def errors(value: object, *properties: dict) -> list[str]:
     size = {"name": "Size", "type": "object", "properties": list(properties)}
     mode = {"name": "Mode", "type": "enum", "values": [{"name": "unlimited"}]}
     share = {"name": "Share", "type": "oneOf", "oneOf": [{"$ref": "Percent"}, AUTO]}
+    scale = {"name": "Scale", "type": "enum", "valueType": "integer"}
+    scale["values"] = [{"name": "none"}, {"name": "s", "value": 8}, {"name": "l", "value": 16}]
+    step = {
+        "name": "Step",
+        "type": "oneOf",
+        "oneOf": [{"$ref": "Scale", "inline": True}, {"$ref": "Custom", "name": "custom"}],
+    }
+    custom = {
+        "name": "Custom",
+        "type": "object",
+        "properties": [{"name": "value", "type": "integer", "required": True}],
+    }
     files = {
+        "Scale": scale,
+        "Step": step,
+        "Custom": custom,
         "Size": size,
         "Rows": rows,
         "Mode": mode,
@@ -91,6 +106,22 @@ def test_not_less_than(value: dict, messages: list[str]) -> None:
     high = prop("high", notLessThan="low", **{"$ref": "Rows"})
 
     assert errors(value, prop("low", type="integer"), high) == messages
+
+
+@pytest.mark.parametrize(
+    ("value", "messages"),
+    [
+        ({"low": "l", "high": "s"}, ["size.high: 8 — меньше «low» (16)"]),
+        ({"low": "s", "high": "l"}, []),
+        ({"low": "l", "high": {"custom": {"value": 8}}}, ["size.high: 8 — меньше «low» (16)"]),
+        ({"low": {"custom": {"value": 8}}, "high": "l"}, []),
+        ({"low": "l", "high": "none"}, []),
+    ],
+)
+def test_not_less_than_between_scales(value: dict, messages: list[str]) -> None:
+    low, high = prop("low", **{"$ref": "Step"}), prop("high", notLessThan="low", **{"$ref": "Step"})
+
+    assert errors(value, low, high) == messages
 
 
 def test_expand() -> None:
