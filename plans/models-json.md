@@ -279,9 +279,9 @@
   - [x] Задача 13: правила формата описывают регистрацию
   - [x] Приёмка
 - PR 5: генератор собирает спеку образцов
-  - [ ] Задача 14: имена ролей демо-темы
-  - [ ] Задача 15: спека образцов
-  - [ ] Приёмка
+  - [x] Задача 14: имена ролей демо-темы
+  - [x] Задача 15: спека образцов
+  - [x] Приёмка
 - PR 6: образцы контрактов проходят разбор и запись
   - [ ] Задача 16: генератор читает тему и пишет спеку образцов
   - [ ] Задача 17: CI и устройство репозитория описывают чтение темы
@@ -3575,7 +3575,7 @@
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/reading/ThemeReader.kt`.
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/reading/ThemeReaderSpec.kt`, `ThemeReaderSpecData.kt`.
 
-- [ ] 1. Тест. `ThemeReaderSpecData.kt`:
+- [x] 1. Тест. `ThemeReaderSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -3650,7 +3650,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `ThemeReader.kt`:
+- [x] 2. Минимальный код. `ThemeReader.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -3695,15 +3695,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ThemeReaderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Генератор читает имена ролей демо-темы» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ThemeReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Генератор читает имена ролей демо-темы» — тест и код вместе
 
 ### Задача 15: спека образцов
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/SamplesSpecOutput.kt`.
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/SamplesSpecOutputSpec.kt`, `SamplesSpecOutputSpecData.kt`.
 
-- [ ] 1. Тест. `SamplesSpecOutputSpecData.kt`:
+- [x] 1. Тест. `SamplesSpecOutputSpecData.kt`:
   ````kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -3726,9 +3726,7 @@
       override val name: String,
   ) : Tint {
       override val `value`: ColorValue
-          get() {
-              throw UnsupportedOperationException("образцы проверяют только имена ролей")
-          }
+          get() = throw UnsupportedOperationException("образцы проверяют только имена ролей")
   }
   """
   const val SAMPLES_SPEC_TEXT = """// Сгенерировано из contracts/: не править.
@@ -3834,7 +3832,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `SamplesSpecOutput.kt`:
+- [x] 2. Минимальный код. `SamplesSpecOutput.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -4012,14 +4010,14 @@
       }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Генератор выпускает спеку образцов» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Генератор выпускает спеку образцов» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
-- [ ] Что даёт этот PR — проверено: по описаниям, именам ролей и путям контрактов генератор собирает `SamplesSpec` и тестовые роли.
-- [ ] Крайние случаи обработаны:
+- [x] Запустить `kotlin/gradlew -p kotlin build` — BUILD SUCCESSFUL
+- [x] Что даёт этот PR — проверено: по описаниям, именам ролей и путям контрактов генератор собирает `SamplesSpec` и тестовые роли.
+- [x] Крайние случаи обработаны:
   - файла темы нет, файл не JSON, нет `modes`;
   - корень разбора — базовая модель, `oneOf` или объект без `extends`;
   - описание из `definitions/` той же сущности не становится корнем.
