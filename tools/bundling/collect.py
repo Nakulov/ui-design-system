@@ -3,14 +3,24 @@
 import re
 from pathlib import Path
 
-from registry.contracts import DEFAULT_THEME, DEMOS, ICON, ROOT, SCREENS, Contract, Registry, element_id, ref_id
+from registry.contracts import (
+    COLOR_ROLE,
+    DEFAULT_THEME,
+    DEMOS,
+    ICON,
+    ROOT,
+    SCREENS,
+    Contract,
+    Registry,
+    element_id,
+    ref_id,
+)
 from validation.repo import Json, Repo
 
 SPEC_VERSIONS = Path("spec-versions.json")
 SCREENS_DIR = SCREENS.relative_to(ROOT)
 SECTION = re.compile(r"^## (.+)$", re.MULTILINE)
 DEFAULT_MODE = "default"  # режим величин закрытой шкалы из контракта (bundle.md, «Значения»)
-COLOR_ROLE = "foundation/colorRole/ColorRole"  # цвет-пара раскладывается по режимам (bundle.md, «Значения»)
 
 
 def collect(repo: Repo, source: dict[str, Json]) -> dict[str, Json]:
@@ -80,7 +90,7 @@ def _scale_values(registry: Registry, scale: Contract) -> Json:
 
     Режимы — `default`, а если в величине есть цвет `ColorRole` — режимы его пары `custom`.
     """
-    colors = _color_fields(registry, registry.value_type(scale))
+    colors = registry.color_fields(registry.value_type(scale))
     modes = _color_modes(registry) if colors else [DEFAULT_MODE]
     return {
         "valueType": _rewrite_refs(scale.data["valueType"], scale.path),
@@ -91,17 +101,6 @@ def _scale_values(registry: Registry, scale: Contract) -> Json:
             }
             for mode in modes
         ],
-    }
-
-
-def _color_fields(registry: Registry, kind: str | Contract | None) -> set[str]:
-    """Свойства объекта величины со ссылкой на `ColorRole`."""
-    if not isinstance(kind, Contract) or kind.type != "object":
-        return set()
-    return {
-        prop["name"]
-        for owner, prop in registry.declared_properties(kind)
-        if (target := registry.resolve(owner, prop.get("$ref"))) is not None and target.id == COLOR_ROLE
     }
 
 

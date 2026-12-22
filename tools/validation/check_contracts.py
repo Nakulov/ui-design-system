@@ -27,8 +27,6 @@ from validation.repo import Json, Repo, contract_path
 REF = re.compile(r"([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/)?[A-Z][A-Za-z0-9]*")
 BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
-# Роль цвета: в величине закрытой шкалы — только custom (format.md, «Перечисления»).
-COLOR_ROLE = "foundation/colorRole/ColorRole"
 
 
 def check_refs(repo: Repo) -> Iterator[Problem]:
@@ -230,13 +228,10 @@ def _scale_messages(registry: Registry, contract: Contract) -> Iterator[str]:
 
 def _role_messages(registry: Registry, kind: str | Contract, item: dict[str, Json]) -> Iterator[str]:
     """Цвет в величине шкалы — пара `custom`: стиль эффекта Figma строится по цвету, а не по переменной роли."""
-    if not isinstance(kind, Contract):
-        return
-    for owner, prop in registry.declared_properties(kind):
-        target = registry.resolve(owner, prop.get("$ref"))
-        if target is not None and target.id == COLOR_ROLE and isinstance(item["value"].get(prop["name"]), str):
+    for name in sorted(registry.color_fields(kind)):
+        if isinstance(item["value"].get(name), str):
             yield (
-                f"«{item['name']}».value.{prop['name']}: роль цвета в величине закрытой шкалы не допускается — "
+                f"«{item['name']}».value.{name}: роль цвета в величине закрытой шкалы не допускается — "
                 f"только custom {SCALES}"
             )
 

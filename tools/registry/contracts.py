@@ -34,6 +34,8 @@ DEMOS = "demos"  # демонстрации core: demos/<имя>.json (docs/proj
 SERVICE_FILES = {"README.md", "figma.json", "docs.json", PREVIEW}
 SERVICE_DIRS = {DEFINITIONS, "samples", DEMOS}
 COMPONENT = "core/component/Component"
+# Роль цвета: в величине закрытой шкалы — только custom (docs/project/contracts/format.md, «Перечисления»).
+COLOR_ROLE = "foundation/colorRole/ColorRole"
 APPEARANCE = "core/appearance/Appearance"
 PRESSABLE = "components/pressable/Pressable"
 CONTAINER = "components/container/Container"
@@ -342,6 +344,23 @@ class Registry:  # noqa: D101
             [(base, narrowed(prop, overrides.get(prop["name"]))) for prop in base.data["properties"]] if base else []
         )
         return [*inherited, *((contract, prop) for prop in contract.data.get("properties", []))]
+
+    def color_fields(self, kind: str | Contract | None) -> set[str]:
+        """Имена свойств объекта со ссылкой на `ColorRole`.
+
+        Args:
+            kind: Тип величины шкалы.
+
+        Returns:
+            Имена свойств; пусто, если тип — не объект.
+        """
+        if not isinstance(kind, Contract) or kind.type != "object":
+            return set()
+        return {
+            prop["name"]
+            for owner, prop in self.declared_properties(kind)
+            if (target := self.resolve(owner, prop.get("$ref"))) is not None and target.id == COLOR_ROLE
+        }
 
     def variants(self, contract):  # noqa: ANN001, ANN201, D102
         if contract.type == "enum":

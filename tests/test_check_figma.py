@@ -101,6 +101,16 @@ def test_foundation_values_in_contract() -> None:
     ]
 
 
+def test_foundation_values_in_contract_object_type() -> None:
+    scale = contract(SIZE, type="enum", valueType={"$ref": "Frame"}, values=[{"name": "m", "value": {"width": 12}}])
+    figma = {SIZE_FIGMA: {"$ref": "Size", "scopes": ["GAP"]}}
+    repo = Repo(files=frozenset(figma), figma=figma, registry=Registry([scale, *HELPERS]))
+
+    assert [str(problem) for problem in check_figma_foundation(repo)] == [
+        f"{SIZE_FIGMA}: файл нужен только сущности с примитивным valueType {FOUNDATION}"
+    ]
+
+
 def test_valid_component() -> None:
     properties = [
         ref("source", "Source"),
