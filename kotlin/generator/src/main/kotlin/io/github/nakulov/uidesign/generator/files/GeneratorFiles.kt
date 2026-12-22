@@ -2,6 +2,11 @@ package io.github.nakulov.uidesign.generator.files
 
 internal interface GeneratorFiles {
 
+    companion object {
+
+        const val VALUES_SUFFIX = ".values.json"
+    }
+
     fun readContracts(): List<TextFile>
 
     fun readSchema(): TextFile

@@ -6,6 +6,7 @@ import io.github.nakulov.uidesign.generator.files.GeneratorFiles
 import io.github.nakulov.uidesign.generator.files.TextFile
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Linker
+import io.github.nakulov.uidesign.generator.reading.Checked
 import io.github.nakulov.uidesign.generator.reading.ContractReader
 import io.github.nakulov.uidesign.generator.reading.Problem
 import io.github.nakulov.uidesign.generator.reading.SchemaCheck
@@ -27,27 +28,35 @@ internal class Generator(
         }
         val linked = Linker().makeDeclarations(read.value)
         return if (linked.problems.isEmpty()) {
-            write(linked.value, contracts)
+            val themes = readRoleNames(linked.value)
+            // Роль без имён в теме — ошибка, вывод не трогается.
+            if (themes.problems.isEmpty()) {
+                write(linked.value, contracts, themes.value)
+            }
+            themes.problems
         } else {
             linked.problems
         }
     }
 
-    // Имена ролей темы → модели и спека образцов; роль без имён в теме — ошибка, вывод не трогается.
-    private fun write(declarations: List<Declaration>, contracts: List<TextFile>): List<Problem> {
+    private fun readRoleNames(declarations: List<Declaration>): Checked<Map<String, List<String>>> {
         val roles = declarations.filterIsInstance<Declaration.RoleType>()
             .map { role -> role.name.simple }
-        val themes = ThemeReader().read(files.readThemes(), roles)
-        if (themes.problems.isEmpty()) {
-            files.replaceOutput(KotlinOutput(basePackage, declarations).makeFiles())
-            val samples = SamplesSpecOutput(
-                basePackage = basePackage,
-                declarations = declarations,
-                roleNames = themes.value,
-                contractPaths = contracts.map { file -> file.path },
-            )
-            files.replaceTestOutput(samples.makeFiles())
-        }
-        return themes.problems
+        return ThemeReader().read(files.readThemes(), roles)
+    }
+
+    private fun write(
+        declarations: List<Declaration>,
+        contracts: List<TextFile>,
+        roleNames: Map<String, List<String>>,
+    ) {
+        files.replaceOutput(KotlinOutput(basePackage, declarations).makeFiles())
+        val samples = SamplesSpecOutput(
+            basePackage = basePackage,
+            declarations = declarations,
+            roleNames = roleNames,
+            contractPaths = contracts.map { file -> file.path },
+        )
+        files.replaceTestOutput(samples.makeFiles())
     }
 }

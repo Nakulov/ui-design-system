@@ -10,7 +10,6 @@ import kotlin.io.path.readText
 import kotlin.io.path.writeText
 
 private const val JSON = "json"
-private const val THEME_VALUES = ".values.json"
 
 internal class DiskFiles(
     private val contracts: Path,
@@ -29,7 +28,8 @@ internal class DiskFiles(
     )
 
     // Шрифты, символы и палитры темы генератору не нужны: имена ролей — только в `<Роль>.values.json`.
-    override fun readThemes(): List<TextFile> = readJson(themes).filter { file -> file.path.endsWith(THEME_VALUES) }
+    override fun readThemes(): List<TextFile> = readJson(themes)
+        .filter { file -> file.path.endsWith(GeneratorFiles.VALUES_SUFFIX) }
 
     override fun replaceOutput(files: List<TextFile>) {
         replace(output, files)
