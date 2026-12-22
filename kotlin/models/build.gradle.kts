@@ -104,6 +104,11 @@ kover {
             includes {
                 packages("$basePackage.runtime")
             }
+            excludes {
+                // KotlinValueClassFilter (intellij-coverage) не скрывает геттер value class, когда у класса есть
+                // статическое поле Companion (его даёт @Serializable). Снять, когда это исправят в intellij-coverage.
+                annotatedBy("$basePackage.runtime.ValueClassGetter")
+            }
         }
     }
 }

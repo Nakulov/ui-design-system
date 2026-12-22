@@ -1,5 +1,6 @@
 package io.github.nakulov.uidesign.runtime
 
+import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
 
 private const val MAX_ARGB = 0xFFFFFFFFL
@@ -15,7 +16,9 @@ private val HEX = Regex(pattern = "#[0-9A-F]{6}([0-9A-F]{2})?")
  * строка `#RRGGBB` или `#RRGGBBAA`.
  */
 @JvmInline
+@Serializable(with = ColorValueSerializer::class)
 value class ColorValue(
+    @get:ValueClassGetter
     val argb: Long,
 ) {
 

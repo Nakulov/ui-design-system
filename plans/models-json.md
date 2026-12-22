@@ -12,6 +12,7 @@
 - Не трогать: сгенерированный код в `kotlin/models/build/`. Модель в коде неверна — правится генератор или контракт (`docs/project/architecture/README.md:47`).
 - Не трогать: `contracts/`, `schemas/`, `themes/`. `kotlin/` их только читает. Образец не проходит — ⚠️ остановиться и сообщить, сам образец не править.
 - Покрытие считается только в пакетах `runtime` и `runtime.json`, порог 100 (`kotlin/models/build.gradle.kts`, `standards { coverageMinBound = 100 }`). Порог не снижается (KT-TEST-7).
+- Отступление от KT-TEST-7 (из подсчёта исключается не только точка входа): Kover не считает геттер с аннотацией `ValueClassGetter` — сейчас это только `getArgb` value class `ColorValue`. Причина: `KotlinValueClassFilter` (intellij-coverage 1.0.765 в Kover 0.9.11) не скрывает геттер value class, когда у класса есть статическое поле `Companion` (его даёт `@Serializable`), а тестом геттер не вызвать: Kotlin читает значение через `unbox-impl`. Исключение снять вместе с аннотацией, когда это исправят в intellij-coverage.
 - Разбор строгий до #354: `ignoreUnknownKeys = false`, `coerceInputValues = false`. Флаги `DefaultTestJson` не используются. Это отступление от KT-KIT-11; в `docs/project/architecture/README.md` оно записывается в PR 6.
 - Глобального состояния нет: всё, что зарегистрировано, живёт в экземпляре `Json` из `UiDesignJson`.
 - Жёсткие: только Kotlin и Gradle Kotlin DSL; файлы — только Edit и Write; одна команда в вызове Bash.
@@ -90,12 +91,14 @@
 - Изменить: `kotlin/build.gradle.kts` — плагин сериализации с `apply false`.
 - Изменить: `kotlin/models/build.gradle.kts`:
   - плагин сериализации и `api(kotlinx-serialization-json)` — PR 1;
+  - Kover не считает геттеры с `ValueClassGetter` — PR 1;
   - покрытие `runtime.json` — PR 2;
   - вход `themes/default`, тестовый вывод и ресурсы образцов — PR 6.
 
 `runtime` (commonMain, `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/`):
 - Изменить: `ColorValue.kt` — конструктор из строки и `toHex`; в JSON — строка.
 - Создать: `ColorValueSerializer.kt` — цвет в JSON строкой; вход `ColorValue(hex: String)`.
+- Создать: `ValueClassGetter.kt` — внутренняя аннотация геттера value class, который Kover не считает.
 - Изменить: `Payload.kt` — `@Serializable(with = PayloadSerializer::class)`.
 - Создать: `PayloadSerializer.kt` — `payload` сериализатором зарегистрированного типа.
 - Создать: `RegisteredPayload.kt` — тип приложения под общим типом `Payload`; вход `RegisteredPayload(type: KClass<P>, serializer: KSerializer<P>)`.
@@ -257,7 +260,7 @@
 - PR 1: значения моделей записываются в JSON
   - [x] Задача 1: сборка знает kotlinx.serialization
   - [x] Задача 2: цвет читается из строки и пишется в неё
-  - [ ] Задача 3: цвет в JSON — строка
+  - [x] Задача 3: цвет в JSON — строка
   - [ ] Задача 4: `payload` без своего типа — дерево JSON
   - [ ] Задача 5: `payload` — тип, зарегистрированный приложением
   - [ ] Приёмка
@@ -291,9 +294,9 @@
 ## PR 1: значения моделей записываются в JSON
 **Объём:**
 - сборка: каталог версий, корневой `build.gradle.kts`, `models/build.gradle.kts` — 3 файла;
-- `runtime`: `ColorValue`, `ColorValueSerializer`, `Payload`, `PayloadSerializer`, `RegisteredPayload`, `JsonPayload`, `JsonPayloadSerializer` — 7 файлов;
+- `runtime`: `ColorValue`, `ColorValueSerializer`, `ValueClassGetter`, `Payload`, `PayloadSerializer`, `RegisteredPayload`, `JsonPayload`, `JsonPayloadSerializer` — 8 файлов;
 - спеки и данные — 10 файлов;
-- итого ≈ 20 файлов.
+- итого ≈ 21 файл.
 
 ### Задача 1: сборка знает kotlinx.serialization
 - Изменить: `kotlin/gradle/libs.versions.toml:12,17-21` — библиотека `kotestkit-serialization`, плагин `kotlin-serialization`.
@@ -456,10 +459,12 @@
 
 ### Задача 3: цвет в JSON — строка
 - Создать: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ColorValueSerializer.kt`.
-- Изменить: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ColorValue.kt` — `@Serializable(with = ColorValueSerializer::class)`.
+- Изменить: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ColorValue.kt` — `@Serializable(with = ColorValueSerializer::class)`, `@get:ValueClassGetter` у `argb`.
+- Создать: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ValueClassGetter.kt`.
+- Изменить: `kotlin/models/build.gradle.kts` — Kover не считает геттеры с `ValueClassGetter` (отступление от KT-TEST-7, «Ограничения»).
 - Создать: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/runtime/ColorValueSerializerSpec.kt`, `ColorValueSerializerSpecData.kt`.
 
-- [ ] 1. Тест: запись и разбор `#11223380`, нижний регистр — ошибка.
+- [x] 1. Тест: запись и разбор `#11223380`, нижний регистр — ошибка.
   `ColorValueSerializerSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime
@@ -492,13 +497,14 @@
           Json.decodeFromString(serializer<ColorValue>(), SERIALIZED_COLOR_JSON)
       }
 
-      // Ошибку разбора строки kotlinx.serialization оборачивает в JsonDecodingException — наследника IllegalArgumentException.
+      // Ошибку разбора строки kotlinx.serialization оборачивает в JsonDecodingException —
+      // наследника IllegalArgumentException.
       shouldThrowTest<IllegalArgumentException>(options = TestOptions(name = "разбор: нижний регистр — ошибка")) {
           Json.decodeFromString(serializer<ColorValue>(), LOWERCASE_COLOR_JSON)
       }
   })
   ```
-- [ ] 2. Минимальный код. `ColorValueSerializer.kt`:
+- [x] 2. Минимальный код. `ColorValueSerializer.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime
 
@@ -524,10 +530,47 @@
       override fun deserialize(decoder: Decoder): ColorValue = ColorValue(hex = decoder.decodeString())
   }
   ```
-  `ColorValue.kt`: добавить импорт `kotlinx.serialization.Serializable`, между `@JvmInline` и `value class` — строку `@Serializable(with = ColorValueSerializer::class)`.
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*ColorValue*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Цвет в JSON записывается строкой» — тест и код вместе
+  `ColorValue.kt`: добавить импорт `kotlinx.serialization.Serializable` перед `kotlin.jvm.JvmInline`, между `@JvmInline` и `value class` — строку `@Serializable(with = ColorValueSerializer::class)`, у параметра `argb` — аннотацию:
+  ```kotlin
+  @JvmInline
+  @Serializable(with = ColorValueSerializer::class)
+  value class ColorValue(
+      @get:ValueClassGetter
+      val argb: Long,
+  ) {
+  ```
+  `ValueClassGetter.kt`:
+  ```kotlin
+  package io.github.nakulov.uidesign.runtime
+
+  /**
+   * Геттер value class с `Companion` (его даёт `@Serializable`): Kover такой геттер не отфильтровывает, а тестом его не
+   * вызвать. Помеченный геттер исключён из покрытия в `models/build.gradle.kts`.
+   */
+  @Retention(AnnotationRetention.BINARY)
+  @Target(AnnotationTarget.PROPERTY_GETTER)
+  internal annotation class ValueClassGetter
+  ```
+  `kotlin/models/build.gradle.kts`, блок `kover` — после `includes`:
+  ```kotlin
+  kover {
+      reports {
+          filters {
+              includes {
+                  packages("$basePackage.runtime")
+              }
+              excludes {
+                  // KotlinValueClassFilter (intellij-coverage) не скрывает геттер value class, когда у класса есть
+                  // статическое поле Companion (его даёт @Serializable). Снять, когда это исправят в intellij-coverage.
+                  annotatedBy("$basePackage.runtime.ValueClassGetter")
+              }
+          }
+      }
+  }
+  ```
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*ColorValue*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Цвет в JSON записывается строкой» — тест и код вместе
 
 ### Задача 4: `payload` без своего типа — дерево JSON
 - Создать: `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/JsonPayload.kt`, `JsonPayloadSerializer.kt`.
