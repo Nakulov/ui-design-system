@@ -47,6 +47,21 @@ class RequireCodeSpec : BehaviorSpec({
             arg2 = makeVariantOrderFields(),
             arg3 = VARIANT_ORDER_CODE,
         ),
+        case(
+            arg1 = "notLessThan между именованными типами",
+            arg2 = makeNamedOrderFields(),
+            arg3 = NAMED_ORDER_CODE,
+        ),
+        case(
+            arg1 = "notLessThan у необязательного числа",
+            arg2 = makeOptionalOrderFields(),
+            arg3 = OPTIONAL_ORDER_CODE,
+        ),
+        case(
+            arg1 = "notLessThan у oneOf с несколькими числовыми вариантами",
+            arg2 = makeSeveralVariantsOrderFields(),
+            arg3 = SEVERAL_VARIANTS_ORDER_CODE,
+        ),
     ) { _, fields, expected ->
         shouldReturnTest(makeCode(expected)) {
             code.getCode(fields)
@@ -55,5 +70,9 @@ class RequireCodeSpec : BehaviorSpec({
 
     shouldThrowWithMessageTest<IllegalStateException>(message = "max: notLessThan у поля без числа") {
         code.getCode(makeNotNumberOrderFields())
+    }
+
+    shouldThrowWithMessageTest<IllegalStateException>(message = NO_NUMBER_MESSAGE) {
+        code.getCode(makeNoNumberVariantOrderFields())
     }
 })

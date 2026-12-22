@@ -293,7 +293,7 @@ def _carries_value(registry: Registry, target: Contract | None, kind: str | Cont
     if target is None or target.type != "object":
         return False
     props = registry.properties(target)
-    if len(props) != 1 or props[0]["name"] != "value":
+    if len(props) != 1 or props[0]["name"] != "value" or not props[0].get("required"):
         return False
     prop = props[0]
     return (registry.resolve(target, prop["$ref"]) if "$ref" in prop else prop.get("type")) == kind

@@ -8,13 +8,18 @@ import kotlinx.serialization.json.putJsonArray
 
 const val READER_SPACING_PATH = "foundation/spacing/Spacing.json"
 const val READER_KIND_PATH = "foundation/spacing/definitions/SpacingKind.json"
+const val READER_ZERO = "zero"
+const val READER_ZERO_DESCRIPTION = "Ноль"
 const val READER_SPACING_TEXT = """{"name": "Spacing", "type": "integer", "min": 0}"""
-const val READER_KIND_TEXT =
-    """{"name": "SpacingKind", "type": "enum", "values": [{"name": "zero", "description": "Ноль"}]}"""
+const val READER_KIND_TEXT = """{"name": "SpacingKind", "type": "enum",
+    "values": [{"name": "$READER_ZERO", "description": "$READER_ZERO_DESCRIPTION"}]}"""
 const val READER_BAD_FILE = "contracts/core/bad/Bad.json"
 const val READER_BAD_TEXT = """{"name": "Bad", "type": "tuple", "alias": 1,
-    "properties": [{"name": "a", "type": "list", "items": {"type": "int"}, "hint": 1}],
-    "oneOf": [{"name": "b", "type": "integer", "tag": 1}],
+    "properties": [{"name": "a", "type": "list", "items": {"type": "int", "size": 1}, "hint": 1,
+        "releaseVersions": {"android": {"status": "later", "date": 1}}}],
+    "overrides": [{"name": "a", "extra": 1}],
+    "values": [{"name": "v", "weight": 1, "releaseVersions": {"desktop": "released"}}],
+    "oneOf": [{"name": "b", "type": "integer", "tag": 1, "releaseVersions": {"ios": "never"}}],
     "valueType": {"kind": 1},
     "releaseVersions": {"android": "soon", "web": "released"}}"""
 
@@ -34,8 +39,8 @@ internal fun makeReaderSources(): Checked<List<ContractSource>> {
         root = Node(
             json = buildJsonObject {
                 put(key = Constructs.NAME, value = "Spacing")
-                put(key = Constructs.TYPE, value = "integer")
-                put(key = "min", value = 0)
+                put(key = Constructs.TYPE, value = Constructs.INTEGER)
+                put(key = Constructs.MIN, value = 0)
             },
             file = "contracts/$READER_SPACING_PATH",
             place = "",
@@ -47,11 +52,11 @@ internal fun makeReaderSources(): Checked<List<ContractSource>> {
         root = Node(
             json = buildJsonObject {
                 put(key = Constructs.NAME, value = "SpacingKind")
-                put(key = Constructs.TYPE, value = "enum")
-                putJsonArray(key = "values") {
+                put(key = Constructs.TYPE, value = Constructs.ENUM)
+                putJsonArray(key = Constructs.VALUES) {
                     addJsonObject {
-                        put(key = Constructs.NAME, value = "zero")
-                        put(key = "description", value = "Ноль")
+                        put(key = Constructs.NAME, value = READER_ZERO)
+                        put(key = Constructs.DESCRIPTION, value = READER_ZERO_DESCRIPTION)
                     }
                 }
             },
@@ -80,8 +85,18 @@ private fun makeBadProblems(): List<Problem> {
         makeBadProblem(place = "type", message = "неизвестное значение «tuple»"),
         makeBadProblem(place = "properties[0].hint", message = "неизвестное поле «hint»"),
         makeBadProblem(place = "properties[0].type", message = "неизвестное значение «list»"),
+        makeBadProblem(place = "properties[0].items.size", message = "неизвестное поле «size»"),
         makeBadProblem(place = "properties[0].items.type", message = "неизвестное значение «int»"),
+        makeBadProblem(place = "properties[0].releaseVersions.android.date", message = "неизвестное поле «date»"),
+        makeBadProblem(
+            place = "properties[0].releaseVersions.android.status",
+            message = "неизвестное значение «later»",
+        ),
+        makeBadProblem(place = "overrides[0].extra", message = "неизвестное поле «extra»"),
+        makeBadProblem(place = "values[0].weight", message = "неизвестное поле «weight»"),
+        makeBadProblem(place = "values[0].releaseVersions.desktop", message = "неизвестное поле «desktop»"),
         makeBadProblem(place = "oneOf[0].tag", message = "неизвестное поле «tag»"),
+        makeBadProblem(place = "oneOf[0].releaseVersions.ios", message = "неизвестное значение «never»"),
         makeBadProblem(place = "valueType.kind", message = "неизвестное поле «kind»"),
         makeBadProblem(place = "releaseVersions.web", message = "неизвестное поле «web»"),
         makeBadProblem(place = "releaseVersions.android", message = "неизвестное значение «soon»"),

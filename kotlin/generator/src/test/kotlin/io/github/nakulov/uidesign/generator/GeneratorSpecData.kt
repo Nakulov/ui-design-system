@@ -2,9 +2,12 @@ package io.github.nakulov.uidesign.generator
 
 import io.github.nakulov.uidesign.generator.files.SCHEMA_FILE_NAME
 import io.github.nakulov.uidesign.generator.files.TextFile
+import io.github.nakulov.uidesign.generator.reading.Constructs
 import io.github.nakulov.uidesign.generator.reading.Problem
 
 const val SAMPLE_PATH = "core/sample/Sample.json"
+const val SCHEMA_SECTION = "/properties"
+const val UNKNOWN_SCHEMA = """{"properties": {"name": {}, "alias": {}}}"""
 const val SAMPLE_CONTRACT = """{"name": "Sample", "type": "integer", "min": 0}"""
 const val UNKNOWN_CONTRACT = """{"name": "Sample", "type": "integer", "alias": 1}"""
 const val BROKEN_CONTRACT = """{"name": "Broken", "type": "object", "extends": "Missing"}"""
@@ -25,6 +28,30 @@ public value class Sample(
 
 internal fun makeGeneratorSchema(): TextFile {
     return TextFile(path = SCHEMA_FILE_NAME, text = "{}")
+}
+
+internal fun makeUnknownSchema(): TextFile {
+    return TextFile(path = SCHEMA_FILE_NAME, text = UNKNOWN_SCHEMA)
+}
+
+internal fun makeGeneratorSections(): Map<String, Set<String>> {
+    return mapOf(SCHEMA_SECTION to setOf(Constructs.NAME))
+}
+
+internal fun makeSchemaProblems(): List<Problem> {
+    return listOf(makeSchemaProblem())
+}
+
+internal fun makeSchemaAndReadProblems(): List<Problem> {
+    return listOf(makeSchemaProblem()) + makeUnknownProblems()
+}
+
+private fun makeSchemaProblem(): Problem {
+    return Problem(
+        file = SCHEMA_FILE_NAME,
+        place = SCHEMA_SECTION,
+        message = "генератор не знает «alias»",
+    )
 }
 
 internal fun makeSampleContracts(): List<TextFile> {

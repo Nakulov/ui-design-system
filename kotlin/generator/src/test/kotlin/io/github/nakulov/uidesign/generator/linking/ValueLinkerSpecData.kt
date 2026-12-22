@@ -28,6 +28,20 @@ const val COUNT_VARIANT = "count"
 const val RATIO_VARIANT = "ratio"
 const val NONE_VARIANT = "none"
 const val WIDTH = "width"
+const val MISSING_VARIANT = "missing"
+const val ROLE_NAME = "brand"
+const val CHOICE_PLACE = "contracts/core/choice/Choice.json, default"
+const val NO_VARIANT_MESSAGE = "$CHOICE_PLACE: нет варианта «$MISSING_VARIANT»"
+const val NOT_VARIANT_MESSAGE = "$CHOICE_PLACE: «{}» — не вариант"
+const val NOT_OBJECT_MESSAGE = "$CHOICE_PLACE: «3» — не объект"
+const val NOT_ENTRY_MESSAGE = "$CHOICE_PLACE: «1» — не имя значения"
+const val PAYLOAD_MESSAGE = "$CHOICE_PLACE: «1» — не значение payload"
+const val ITEMS_MESSAGE = "$CHOICE_PLACE: у массива и параметра типа значения нет"
+const val ROLE_MESSAGE = "$CHOICE_PLACE: роль «\"$ROLE_NAME\"» в значении: роли задаёт продукт"
+
+internal fun makeIntegerItems(): TypeUse {
+    return TypeUse.Items(item = TypeUse.Primitive(kind = Constructs.INTEGER), isUnique = false)
+}
 
 internal fun makeSource(
     id: String,

@@ -27,13 +27,10 @@ internal class TypeResolver(
     fun getDeclared(owner: ContractSource, ref: String): TypeUse.Declared {
         val target = index.getSource(owner, ref)
         val placement = graph.getPlacement(target)
-        return when {
-            index.isVariantObject(target) && placement is Placement.AsVariant -> TypeUse.Declared(
-                name = index.getName(placement.union),
-                variant = placement.variant,
-            )
-
-            else -> TypeUse.Declared(name = index.getName(target), bound = graph.findBound(target))
+        return if (index.isVariantObject(target) && placement is Placement.AsVariant) {
+            TypeUse.Declared(name = index.getName(placement.union), variant = placement.variant)
+        } else {
+            TypeUse.Declared(name = index.getName(target), bound = graph.findBound(target))
         }
     }
 

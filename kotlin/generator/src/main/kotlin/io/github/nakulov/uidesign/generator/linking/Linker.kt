@@ -29,7 +29,8 @@ internal class Linker {
             values = values,
         )
         return Checked(
-            value = graph.getReachable().mapNotNull { source -> declarations.findDeclaration(source) },
+            value = graph.getReachable()
+                .mapNotNull { source -> declarations.findDeclaration(source) },
             problems = emptyList(),
         )
     }

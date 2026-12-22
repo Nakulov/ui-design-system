@@ -35,14 +35,16 @@ internal class ValueCode(
 
     // `float` — с суффиксом `f`: иначе литерал Kotlin — Double.
     fun getNumber(number: Double, kind: String): String = if (kind == Constructs.INTEGER) {
-        number.toLong().toString()
+        number.toLong()
+            .toString()
     } else {
         "${getShortNumber(number)}f"
     }
 
     // Целое число — без `.0`.
     fun getShortNumber(number: Double): String = if (number % 1.0 == 0.0) {
-        number.toLong().toString()
+        number.toLong()
+            .toString()
     } else {
         number.toString()
     }
