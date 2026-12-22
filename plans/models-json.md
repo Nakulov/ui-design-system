@@ -270,7 +270,7 @@
   - [x] Приёмка
 - PR 3: генератор выпускает модели, готовые к записи в JSON
   - [x] Задача 8: связывание отмечает вариант-значение и суженное поле
-  - [ ] Задача 9: модели помечены для kotlinx.serialization
+  - [x] Задача 9: модели помечены для kotlinx.serialization
   - [ ] Задача 10: свои сериализаторы `oneOf`, `base`, ролей и суженных полей
   - [ ] Приёмка
 - PR 4: нарушения формата — ошибки, продукт регистрирует свои модели
@@ -1944,11 +1944,33 @@
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/KotlinNames.kt` — имена kotlinx.serialization и сериализаторов.
 - Создать: `.../emitting/SerialAnnotations.kt`, `.../emitting/KotlinFiles.kt`.
 - Изменить: `.../emitting/FieldCode.kt`, `ObjectEmitter.kt`, `EnumEmitter.kt`, `NamedEmitter.kt`, `KotlinOutput.kt`.
-- Изменить: `kotlin/generator/src/test/.../emitting/KotlinOutputSpecData.kt` — тексты `COUNT_TEXT`, `SIZING_TEXT`, `BOX_TEXT`, `WEIGHT_TEXT`, `DIVIDER_TEXT`, `FEED_TEXT`.
+- Изменить: `kotlin/generator/src/test/.../emitting/KotlinOutputSpecData.kt` — тексты `SPACING_TEXT`, `COUNT_TEXT`, `SIZING_TEXT`, `BOX_TEXT`, `WEIGHT_TEXT`, `DIVIDER_TEXT`, `FEED_TEXT`.
 - Изменить: `kotlin/generator/src/test/.../GeneratorSpecData.kt` — `SAMPLE_KOTLIN`.
 
-- [ ] 1. Падающий тест — в `KotlinOutputSpecData.kt` заменить константы:
+- [x] 1. Падающий тест — в `KotlinOutputSpecData.kt` заменить константы (`SPACING_TEXT` — промежуточный вариант: `FieldCode` уже ставит `@SerialName` свойству варианта `oneOf`, `@Serializable` добавит задача 10):
   ````kotlin
+  const val SPACING_TEXT = """// Сгенерировано из contracts/: не править.
+  package io.github.nakulov.uidesign.foundation.spacing
+
+  import kotlinx.serialization.SerialName
+
+  public sealed interface Spacing {
+      public val `value`: Int
+
+      public data object Zero : Spacing {
+          override val `value`: Int = 0
+      }
+
+      public data class Custom(
+          @SerialName("value")
+          override val `value`: Int,
+      ) : Spacing {
+          init {
+              require(`value` >= 0) { "value: меньше 0" }
+          }
+      }
+  }
+  """
   const val COUNT_TEXT = """// Сгенерировано из contracts/: не править.
   package io.github.nakulov.uidesign.core.text
 
@@ -2072,8 +2094,8 @@
   }
   """
   ````
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — падает: `expected:<[TextFile(path=io/github/nakulov/uidesign/core/text/Count.kt, text=// Сгенерировано… import kotlin.jvm.JvmInline\nimport kotlinx.serialization.SerialName…` but was без `kotlinx.serialization`.
-- [ ] 3. Минимальный код. `KotlinNames.kt` целиком:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — падает: `expected:<[TextFile(path=io/github/nakulov/uidesign/core/text/Count.kt, text=// Сгенерировано… import kotlin.jvm.JvmInline\nimport kotlinx.serialization.SerialName…` but was без `kotlinx.serialization`.
+- [x] 3. Минимальный код. `KotlinNames.kt` целиком:
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -2360,9 +2382,9 @@
   }
   ```
   `UnionEmitter`, `BaseEmitter` и `RoleEmitter` получают аннотации в задаче 10.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Модели помечены @Serializable и @SerialName» — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Модели помечены @Serializable и @SerialName» — тест и код вместе
 
 ### Задача 10: свои сериализаторы `oneOf`, `base`, ролей и суженных полей
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/UnionEmitter.kt`, `BaseEmitter.kt`, `RoleEmitter.kt` — `@Serializable(with = …)`, `Role`.

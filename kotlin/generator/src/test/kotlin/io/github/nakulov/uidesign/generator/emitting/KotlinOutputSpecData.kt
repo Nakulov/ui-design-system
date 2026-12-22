@@ -17,9 +17,13 @@ const val COUNT_TEXT = """// Сгенерировано из contracts/: не п
 package io.github.nakulov.uidesign.core.text
 
 import kotlin.jvm.JvmInline
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
 @JvmInline
+@Serializable
 public value class Count(
+    @SerialName("value")
     public val `value`: Int,
 ) {
     init {
@@ -30,13 +34,21 @@ public value class Count(
 const val SIZING_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.layout
 
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
 public enum class LayoutSizing {
+    @SerialName("hug")
     Hug,
+    @SerialName("fill")
     Fill,
 }
 """
 const val SPACING_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.foundation.spacing
+
+import kotlinx.serialization.SerialName
 
 public sealed interface Spacing {
     public val `value`: Int
@@ -46,6 +58,7 @@ public sealed interface Spacing {
     }
 
     public data class Custom(
+        @SerialName("value")
         override val `value`: Int,
     ) : Spacing {
         init {
@@ -76,10 +89,17 @@ package io.github.nakulov.uidesign.components.box
 
 import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.core.component.ComponentId
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
+@SerialName("Box")
 public data class Box(
+    @SerialName("id")
     override val id: ComponentId? = null,
+    @SerialName("width")
     public val width: Int,
+    @SerialName("enabled")
     public val enabled: Boolean = true,
 ) : Component {
     init {
@@ -97,10 +117,16 @@ public interface Component {
 const val WEIGHT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.text
 
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
 public enum class Weight(
     public val `value`: Int,
 ) {
+    @SerialName("regular")
     Regular(`value` = 400),
+    @SerialName("bold")
     Bold(`value` = 700),
     ;
 }
@@ -108,6 +134,9 @@ public enum class Weight(
 const val DIVIDER_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.components.divider
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 public data object Divider
 """
 const val FEED_TEXT = """// Сгенерировано из contracts/: не править.
@@ -116,11 +145,18 @@ package io.github.nakulov.uidesign.components.feed
 import io.github.nakulov.uidesign.components.banner.Banner
 import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.runtime.Payload
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 public data class Feed<T : Component>(
+    @SerialName("items")
     public val items: List<T>,
+    @SerialName("tags")
     public val tags: Set<String>,
+    @SerialName("payload")
     public val payload: Payload? = null,
+    @SerialName("banner")
     public val banner: Banner<out Component>? = null,
 )
 """
