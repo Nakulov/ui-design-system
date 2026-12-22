@@ -1,11 +1,11 @@
 package io.github.nakulov.uidesign.generator.reading
 
+import io.github.nakulov.uidesign.generator.files.GeneratorFiles
 import io.github.nakulov.uidesign.generator.files.TextFile
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 
-private const val VALUES_SUFFIX = ".values.json"
 private const val THEME_FOLDER = "themes/default/"
 private const val MODES = "modes"
 private const val MISSING_NAMES = "нет имён ролей: ожидается modes[0].values"
@@ -16,12 +16,14 @@ internal class ThemeReader {
 
     fun read(themes: List<TextFile>, roles: List<String>): Checked<Map<String, List<String>>> {
         val files = themes.associateBy { file -> file.path }
-        val found = roles.associateWith { role -> files["$role$VALUES_SUFFIX"]?.let { file -> findNames(file) } }
+        val found = roles.associateWith { role ->
+            files["$role${GeneratorFiles.VALUES_SUFFIX}"]?.let { file -> findNames(file) }
+        }
         val problems = found.filterValues { names -> names == null }
             .keys
             .map { role ->
                 Problem(
-                    file = "$THEME_FOLDER$role$VALUES_SUFFIX",
+                    file = "$THEME_FOLDER$role${GeneratorFiles.VALUES_SUFFIX}",
                     place = "",
                     message = MISSING_NAMES,
                 )

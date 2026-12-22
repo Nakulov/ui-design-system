@@ -13,12 +13,14 @@ private const val FIXTURES_PROPERTY = "generator.fixtures"
 
 // Исключение KT-TEST-6: DiskFiles — адаптер файловой системы, диск за интерфейсом не спрятать; его проверяют на
 // настоящих папках — данных src/test/fixtures и временной папке Kotest, а дерево вывода переводится в «путь → текст».
-internal fun makeDiskFiles(output: Path): DiskFiles {
+internal fun makeDiskFiles(output: Path, testOutput: Path): DiskFiles {
     val input = Path(System.getProperty(FIXTURES_PROPERTY)).resolve(/* other = */ "input")
     return DiskFiles(
         contracts = input.resolve(/* other = */ "contracts"),
         schema = input.resolve(/* other = */ SCHEMA_FILE_NAME),
+        themes = input.resolve(/* other = */ "themes/default"),
         output = output,
+        testOutput = testOutput,
     )
 }
 
