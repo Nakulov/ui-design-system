@@ -45,3 +45,4 @@ enableFeaturePreview(/* name = */ "TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "ui-design-system"
 
 include("generator")
+include("models")

@@ -201,8 +201,8 @@
 - PR 5: модели собираются из контрактов задачей Gradle
   - [x] Задача 9: файлы на диске
   - [x] Задача 10: генератор и точка входа
-  - [ ] Задача 11: модуль `models`, `ColorValue` и `generateModels`
-  - [ ] Приёмка
+  - [x] Задача 11: модуль `models`, `ColorValue` и `generateModels`
+  - [x] Приёмка
 - PR 6: поведение моделей проверено в CI
   - [ ] Задача 12: поведение сгенерированных моделей
   - [ ] Задача 13: шаг CI «Модели Kotlin»
@@ -4941,8 +4941,8 @@
 
 Тест: `ColorValueSpec` — граница `argb`; генерация по настоящим контрактам, код выхода 1 на контракте с ошибкой и компиляция для Android и desktop — командами шагов 6–9; поведение сгенерированных моделей — задача 12.
 
-- [ ] 1. В `kotlin/settings.gradle.kts` после `include("generator")` добавить `include("models")`.
-- [ ] 2. Тест `runtime/ColorValueSpecData.kt` и `runtime/ColorValueSpec.kt` (в `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/`):
+- [x] 1. В `kotlin/settings.gradle.kts` после `include("generator")` добавить `include("models")`.
+- [x] 2. Тест `runtime/ColorValueSpecData.kt` и `runtime/ColorValueSpec.kt` (в `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/`):
   ```kotlin
   package io.github.nakulov.uidesign.runtime
 
@@ -4965,23 +4965,24 @@
   import io.github.nakulov.kotestkit.withGivens
   import io.kotest.core.spec.style.BehaviorSpec
 
-  class ColorValueSpec : BehaviorSpec({
-      shouldReturnTest(makeOpaqueBlack(), options = TestOptions(name = "argb в пределах 32 бит")) {
-          ColorValue(OPAQUE_BLACK)
-      }
-
-      withGivens(
-          nameFn = { case -> "argb вне 32 бит: ${case.arg1}" },
-          case(arg1 = ARGB_ABOVE),
-          case(arg1 = ARGB_NEGATIVE),
-      ) { argb ->
-          shouldThrowWithMessageTest<IllegalArgumentException>(message = ARGB_MESSAGE) {
-              ColorValue(argb)
+  class ColorValueSpec :
+      BehaviorSpec({
+          shouldReturnTest(makeOpaqueBlack(), options = TestOptions(name = "argb в пределах 32 бит")) {
+              ColorValue(OPAQUE_BLACK)
           }
-      }
-  })
+
+          withGivens(
+              nameFn = { case -> "argb вне 32 бит: ${case.arg1}" },
+              case(arg1 = ARGB_ABOVE),
+              case(arg1 = ARGB_NEGATIVE),
+          ) { argb ->
+              shouldThrowWithMessageTest<IllegalArgumentException>(message = ARGB_MESSAGE) {
+                  ColorValue(argb)
+              }
+          }
+      })
   ```
-- [ ] 3. Код `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ColorValue.kt`:
+- [x] 3. Код `kotlin/models/src/commonMain/kotlin/io/github/nakulov/uidesign/runtime/ColorValue.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime
 
@@ -5007,7 +5008,7 @@
   /** Данные приложения: реализуют модели приложения (docs/project/contracts/format.md, «Примитивные типы»). */
   interface Payload
   ```
-- [ ] 4. `kotlin/models/build.gradle.kts`:
+- [x] 4. `kotlin/models/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.multiplatform)
@@ -5092,27 +5093,27 @@
       }
   }
 
-  // Порог — замер после рукописного runtime с округлением вниз (KT-TEST-7). Поднимается, не снижается.
+  // Порог — замер после ColorValue с округлением вниз (KT-TEST-7). Поднимается, не снижается.
   standards {
-      coverageMinBound = 0
+      coverageMinBound = 100
   }
   ```
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*ColorValueSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :models:generateModels` — `BUILD SUCCESSFUL`, в `kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/` — папки `foundation/`, `core/`, `components/`. Падает с ошибками `contracts/…, место: сообщение` — конструкция настоящих контрактов, которую план не учёл: остановиться и сообщить пользователю (ошибка плана).
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin :models:generateModels --rerun-tasks` и `git -C kotlin status --short` — пусто: сгенерированное в `build/`, в git ничего не появилось.
-- [ ] 8. Код выхода 1 и нетронутый вывод на контракте с ошибкой:
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*ColorValueSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :models:generateModels` — `BUILD SUCCESSFUL`, в `kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/` — папки `foundation/`, `core/`, `components/`. Падает с ошибками `contracts/…, место: сообщение` — конструкция настоящих контрактов, которую план не учёл: остановиться и сообщить пользователю (ошибка плана).
+- [x] 7. Запустить `kotlin/gradlew -p kotlin :models:generateModels --rerun-tasks` и `git -C kotlin status --short` — пусто: сгенерированное в `build/`, в git ничего не появилось.
+- [x] 8. Код выхода 1 и нетронутый вывод на контракте с ошибкой:
   - в `contracts/foundation/spacing/Spacing.json` временно добавить в корень поле `"alias": 1`;
   - запустить `kotlin/gradlew -p kotlin :models:generateModels` — `BUILD FAILED`, в выводе строка `contracts/foundation/spacing/Spacing.json, alias: неизвестное поле «alias»` и `finished with non-zero exit value 1`;
   - запустить `ls kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign` — `components`, `core`, `foundation`: вывод прошлого запуска на месте;
   - вернуть файл: `git checkout -- contracts/foundation/spacing/Spacing.json`, затем `git status --short contracts` — пусто.
-- [ ] 9. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: компиляция `commonMain` для Android и desktop, `check` обоих модулей. Ошибка компиляции сгенерированного кода — ошибка генератора: остановиться и сообщить пользователю с первой ошибкой компилятора. Затем `kotlin/gradlew -p kotlin :models:koverLog` — `application line coverage: N%`; в `kotlin/models/build.gradle.kts` `coverageMinBound = N` с округлением вниз, комментарий — «замер после ColorValue»; снова `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
-- [ ] 10. Коммит: «Модуль models собирается из контрактов» — тест `ColorValue` и код вместе.
+- [x] 9. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: компиляция `commonMain` для Android и desktop, `check` обоих модулей. Ошибка компиляции сгенерированного кода — ошибка генератора: остановиться и сообщить пользователю с первой ошибкой компилятора. Затем `kotlin/gradlew -p kotlin :models:koverLog` — `application line coverage: N%`; в `kotlin/models/build.gradle.kts` `coverageMinBound = N` с округлением вниз, комментарий — «замер после ColorValue»; снова `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
+- [x] 10. Коммит: «Модуль models собирается из контрактов» — тест `ColorValue` и код вместе.
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `generateModels` генерирует модели из `contracts/`, `models` компилируется для Android и desktop
-- [ ] Крайние случаи обработаны: ошибки чтения и связывания не трогают вывод (`GeneratorSpec`, шаг 8 задачи 11), код выхода 1 (шаг 8 задачи 11), вывод заменяется целиком (`DiskFilesSpec`), `argb` вне 32 бит (`ColorValueSpec`)
-- [ ] Документация: зона `kotlin/` — в PR 6
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `generateModels` генерирует модели из `contracts/`, `models` компилируется для Android и desktop
+- [x] Крайние случаи обработаны: ошибки чтения и связывания не трогают вывод (`GeneratorSpec`, шаг 8 задачи 11), код выхода 1 (шаг 8 задачи 11), вывод заменяется целиком (`DiskFilesSpec`), `argb` вне 32 бит (`ColorValueSpec`)
+- [x] Документация: зона `kotlin/` — в PR 6
 
 ## PR 6: поведение моделей проверено в CI
 **Объём:** `kotlin/models/src/desktopTest/` — спеки моделей; `.github/workflows/check.yml` — шаг «Модели Kotlin»; `docs/project/architecture/README.md`, `docs/project/README.md` — зона `kotlin/`; 13 файлов
