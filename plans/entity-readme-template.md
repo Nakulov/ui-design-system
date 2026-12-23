@@ -137,7 +137,7 @@ PR 6 — уборка:
   - [x] Приёмка
 - PR 4: README `core` без `Event` — по шаблону, README шкал не повторяют описания значений
   - [x] Задача 6: README `Padding`
-  - [ ] Задача 7: README `Layout`
+  - [x] Задача 7: README `Layout`
   - [ ] Задача 8: README `Appearance`
   - [ ] Задача 9: README `Component`
   - [ ] Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
@@ -861,7 +861,7 @@ from validation.check_readmes import is_old
 ### Задача 7: README `Layout`
 - Изменить: `contracts/core/layout/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Layout
 
@@ -896,8 +896,8 @@ from validation.check_readmes import is_old
   - **Нет связей между соседями.** Их нет и в Figma Auto Layout, поэтому сложная раскладка собирается вложенными
     контейнерами.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 8: README `Appearance`
 - Изменить: `contracts/core/appearance/README.md` — перевод на шаблон
