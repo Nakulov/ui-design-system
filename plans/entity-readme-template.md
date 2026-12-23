@@ -138,7 +138,7 @@ PR 6 — уборка:
   - [x] Задача 10: README `Event`
   - [x] Задача 11: README `Badge`
   - [x] Задача 12: README `Image`
-  - [ ] Задача 13: README `Text`
+  - [x] Задача 13: README `Text`
   - [ ] Задача 14: README `Container`
   - [ ] Задача 15: README `Pressable`
   - [ ] Задача 16: README `TextField`
@@ -1180,7 +1180,7 @@ from validation.check_readmes import is_old
 ### Задача 13: README `Text`
 - Изменить: `contracts/components/text/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Text
 
@@ -1220,8 +1220,8 @@ from validation.check_readmes import is_old
   - [Подпись](samples/label.json) — простой текст в одном стиле.
   - [Подпись с символами](samples/iconLabel.json) — символы с обеих сторон, цвет и размер — как у текста.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 14: README `Container`
 - Изменить: `contracts/components/container/README.md` — перевод на шаблон
