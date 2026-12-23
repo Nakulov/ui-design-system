@@ -238,7 +238,7 @@ KotestKit.
   - [x] Задача 6: Поле `open` в формате и схеме
   - [x] Задача 7: Вывод открытого `oneOf` и наборов
   - [x] Задача 8: Связывание открытого `oneOf` и наборов реализаций
-  - [ ] Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
+  - [x] Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
   - [ ] Приёмка
 - PR 4: у компонента в Kotlin — свой тип набора событий
   - [ ] Задача 10: `Event` — открытый
@@ -1282,7 +1282,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `kotlin/generator/.../emitting/SamplesSpecOutput.kt:106-128` — пропуск образцов открытого `oneOf`
 - Изменить: `kotlin/generator/src/test/.../emitting/SamplesSpecOutputSpec.kt`, `SamplesSpecOutputSpecData.kt` — открытый `Gesture`
 
-- [ ] 1. Падающий тест: в `SamplesSpecOutputSpecData.kt` в `makeSampleDeclarations` перед `core/layout` —
+- [x] 1. Падающий тест: в `SamplesSpecOutputSpecData.kt` в `makeSampleDeclarations` перед `core/layout` —
   ```kotlin
           Declaration.OpenType(
               name = Name(entity = GESTURE_ENTITY, simple = GESTURE_TYPE),
@@ -1295,10 +1295,10 @@ Kotlin не меняется: генератор у массива тип не �
   `Gesture` не проверяется: классов вариантов у него нет». `SAMPLES_SPEC_TEXT` не меняется. В
   `SamplesSpecOutputSpec.kt` имя теста: «…, образец — shouldRoundTripTest типа сущности, образец открытого oneOf —
   без проверки».
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — падает: в
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — падает: в
   фактическом тексте лишние `import io.github.nakulov.uidesign.core.gesture.Gesture` и
   `shouldRoundTripTest<Gesture>(resource = "core/gesture/samples/tap.json")`.
-- [ ] 3. Минимальный код: `getSamples` (`SamplesSpecOutput.kt:106-119`):
+- [x] 3. Минимальный код: `getSamples` (`SamplesSpecOutput.kt:106-119`):
   ```kotlin
       // Образец — `<слой>/<сущность>/samples/<имя>.json`; путь ресурса — путь образца от contracts/. Образец открытого
       // `oneOf` не разбирается: классы вариантов задают наборы (format.md, «Композиция типов», правило 8).
@@ -1315,9 +1315,9 @@ Kotlin не меняется: генератор у массива тип не �
       private fun getEntity(parts: List<String>): String = parts.take(n = SAMPLES_INDEX)
           .joinToString(separator = PATH_SEPARATOR)
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — зелёный.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
-- [ ] 6. Коммит «Спека образцов пропускает образцы открытого oneOf».
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — зелёный.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
+- [x] 6. Коммит «Спека образцов пропускает образцы открытого oneOf».
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — код выхода 0

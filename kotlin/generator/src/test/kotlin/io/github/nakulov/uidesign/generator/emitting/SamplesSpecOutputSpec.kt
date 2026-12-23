@@ -7,7 +7,10 @@ import io.kotest.core.spec.style.BehaviorSpec
 class SamplesSpecOutputSpec : BehaviorSpec({
     shouldReturnTest(
         makeSampleFiles(),
-        options = TestOptions(name = "тестовая роль на роль контрактов, образец — shouldRoundTripTest типа сущности"),
+        options = TestOptions(
+            name = "тестовая роль на роль контрактов, образец — shouldRoundTripTest типа сущности, " +
+                "образец открытого oneOf — без проверки",
+        ),
     ) {
         SamplesSpecOutput(
             basePackage = OUTPUT_PACKAGE,

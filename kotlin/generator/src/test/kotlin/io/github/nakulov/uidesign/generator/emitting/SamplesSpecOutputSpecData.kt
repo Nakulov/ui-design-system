@@ -53,7 +53,8 @@ public class SamplesSpec : BehaviorSpec({
 """
 
 // Три вида корня разбора: реализация базовой модели (Box → Component), oneOf (Event), объект без extends (Layout);
-// описание `Helper` в той же сущности `core/event` — не корень: его имя не совпадает с именем сущности.
+// описание `Helper` в той же сущности `core/event` — не корень: его имя не совпадает с именем сущности;
+// образец открытого `oneOf` `Gesture` не проверяется: классов вариантов у него нет.
 internal fun makeSampleDeclarations(): List<Declaration> {
     return listOf(
         Declaration.RoleType(
@@ -74,6 +75,11 @@ internal fun makeSampleDeclarations(): List<Declaration> {
             name = Name(entity = EVENT_ENTITY, simple = "Event"),
             variants = listOf(Variant.Empty(name = "click")),
         ),
+        Declaration.OpenType(
+            name = Name(entity = GESTURE_ENTITY, simple = GESTURE_TYPE),
+            variants = listOf(TAP),
+            fields = emptyList(),
+        ),
         Declaration.ObjectType(
             name = Name(entity = "core/layout", simple = "Layout"),
             fields = emptyList(),
@@ -92,6 +98,8 @@ internal fun makeSampleContractPaths(): List<String> {
         "core/event/Event.json",
         "core/event/definitions/Helper.json",
         "core/event/samples/click.json",
+        "core/gesture/Gesture.json",
+        "core/gesture/samples/tap.json",
         "core/layout/Layout.json",
         "core/layout/samples/min.json",
         "foundation/colorRole/Tint.json",
