@@ -132,7 +132,7 @@ PR 6 — уборка:
   - [x] Приёмка
 - PR 3: README `foundation` — по шаблону
   - [x] Задача 5: README `foundation`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: README `core` без `Event` — по шаблону (после груминга текстов)
   - [ ] Задача 6: README `Padding`
   - [ ] Задача 7: README `Layout`
@@ -807,11 +807,11 @@ from validation.check_readmes import is_old
 - [x] 4. Коммит
 
 ### Приёмка
-- [ ] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `sh -c '! grep -rlx "## Назначение" contracts/foundation'` — код выхода 0: старых README нет
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Что даёт этот PR — проверено: по каждому README понятно, когда брать сущность и чем её заменить
+- [x] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `sh -c '! grep -rlx "## Назначение" contracts/foundation'` — код выхода 0: старых README нет
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Что даёт этот PR — проверено: по каждому README понятно, когда брать сущность и чем её заменить
 
 ## PR 4: README `core` без `Event` — по шаблону
 **Объём:** `contracts/core/{padding,layout,appearance,component}/README.md` — перевод; ≈ 4 файла
