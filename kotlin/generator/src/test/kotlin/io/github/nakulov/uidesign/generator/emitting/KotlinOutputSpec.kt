@@ -28,6 +28,15 @@ class KotlinOutputSpec : BehaviorSpec({
             ),
         ),
         case(
+            arg1 = "вариант-объект без полей",
+            arg2 = listOf(makeMarkDeclaration()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeMarkFile(),
+                makeMarkSerializerFile(),
+            ),
+        ),
+        case(
             arg1 = "роль с custom",
             arg2 = listOf(makeTintDeclaration()),
             arg3 = listOf(

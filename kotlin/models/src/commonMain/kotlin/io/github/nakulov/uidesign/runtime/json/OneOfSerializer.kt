@@ -33,6 +33,10 @@ open class OneOfSerializer<T : Any>(
         val (name, data) = readWrapper(json.decodeJsonElement(), owner)
         val variant = variants.firstOrNull { variant -> variant.name == name }
             ?: throw SerializationException(message = "$owner: незнакомый вариант «$name»")
-        return variant.read(json.json, data)
+        return variant.read(
+            json.json,
+            data,
+            owner,
+        )
     }
 }

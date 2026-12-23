@@ -18,6 +18,8 @@ class ThemeReaderSpec : BehaviorSpec({
         case(arg1 = "файла нет", arg2 = makeNoThemes()),
         case(arg1 = "не JSON", arg2 = makeBrokenThemes()),
         case(arg1 = "нет modes", arg2 = makeModelessThemes()),
+        case(arg1 = "пустой values", arg2 = makeEmptyValuesThemes()),
+        case(arg1 = "пустой modes", arg2 = makeEmptyModesThemes()),
     ) { _, themes ->
         shouldReturnTest(makeMissingNames()) {
             reader.read(themes, roles = listOf(TINT_ROLE))

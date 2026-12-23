@@ -105,7 +105,10 @@ internal class SamplesSpecOutput(
     // Образец — `<слой>/<сущность>/samples/<имя>.json`; путь ресурса — путь образца от contracts/.
     private fun getSamples(): List<Pair<String, Name>> {
         val roots = declarations.filter { declaration -> isEntityType(declaration) }
-            .associate { declaration -> declaration.name.entity to getRoot(declaration) }
+            .associate { declaration ->
+                declaration.name
+                    .entity to getRoot(declaration)
+            }
         return contractPaths.map { path -> path.split(PATH_SEPARATOR) }
             .filter { parts -> parts.size == SAMPLE_DEPTH && parts[SAMPLES_INDEX] == SAMPLES }
             .map { parts ->
@@ -117,8 +120,10 @@ internal class SamplesSpecOutput(
 
     // Публичный тип сущности — с именем сущности: `components/textField` → `TextField`, `core/event` → `Event`.
     private fun isEntityType(declaration: Declaration): Boolean {
-        val entity = declaration.name.entity.substringAfterLast(delimiter = PATH_SEPARATOR)
-        return declaration.name.simple == KotlinNames.toPascal(entity)
+        val name = declaration.name
+        val entity = name.entity
+            .substringAfterLast(delimiter = PATH_SEPARATOR)
+        return name.simple == KotlinNames.toPascal(entity)
     }
 
     // Корень разбора: у реализации — её базовая модель (`Text` → `Component`), иначе — сам тип (`Event`, `Layout`).

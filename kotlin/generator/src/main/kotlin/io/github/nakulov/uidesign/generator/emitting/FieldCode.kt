@@ -30,11 +30,14 @@ internal class FieldCode(
         if (field.isOverride) {
             builder.addModifiers(KModifier.OVERRIDE)
         }
+        val type = field.type
         if (!isAbstract) {
             builder.initializer(KotlinNames.NAME_FORMAT, field.name)
                 .addAnnotation(annotations.getSerialName(field.name))
+            if (type is TypeUse.Items && type.isUnique) {
+                builder.addAnnotation(annotations.getUniqueVariants())
+            }
         }
-        val type = field.type
         if (field.isNarrowed && type is TypeUse.Declared) {
             builder.addAnnotation(annotations.getSerializableWith(type.name, type.variant))
         }

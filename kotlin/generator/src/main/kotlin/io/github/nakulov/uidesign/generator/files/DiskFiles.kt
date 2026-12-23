@@ -29,7 +29,10 @@ internal class DiskFiles(
 
     // Шрифты, символы и палитры темы генератору не нужны: имена ролей — только в `<Роль>.values.json`.
     override fun readThemes(): List<TextFile> = readJson(themes)
-        .filter { file -> file.path.endsWith(GeneratorFiles.VALUES_SUFFIX) }
+        .filter { file ->
+            file.path
+                .endsWith(GeneratorFiles.VALUES_SUFFIX)
+        }
 
     override fun replaceOutput(files: List<TextFile>) {
         replace(output, files)

@@ -27,21 +27,26 @@ internal class Generator(
             return schemaProblems + read.problems
         }
         val linked = Linker().makeDeclarations(read.value)
-        return if (linked.problems.isEmpty()) {
+        val linkProblems = linked.problems
+        return if (linkProblems.isEmpty()) {
             val themes = readRoleNames(linked.value)
+            val themeProblems = themes.problems
             // Роль без имён в теме — ошибка, вывод не трогается.
-            if (themes.problems.isEmpty()) {
+            if (themeProblems.isEmpty()) {
                 write(linked.value, contracts, themes.value)
             }
-            themes.problems
+            themeProblems
         } else {
-            linked.problems
+            linkProblems
         }
     }
 
     private fun readRoleNames(declarations: List<Declaration>): Checked<Map<String, List<String>>> {
         val roles = declarations.filterIsInstance<Declaration.RoleType>()
-            .map { role -> role.name.simple }
+            .map { role ->
+                role.name
+                    .simple
+            }
         return ThemeReader().read(files.readThemes(), roles)
     }
 

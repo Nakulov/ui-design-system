@@ -25,7 +25,8 @@ open class BaseSerializer<B : Any>(
     // Модели записываются только в JSON: другой формат — ClassCastException на приведении.
     override fun serialize(encoder: Encoder, value: B) {
         val json = encoder as JsonEncoder
-        val serializer = json.serializersModule.getPolymorphic(baseClass, value)
+        val serializer = json.serializersModule
+            .getPolymorphic(baseClass, value)
             ?: throw SerializationException(
                 message = "${descriptor.serialName}: ${value::class.simpleName} не зарегистрирован",
             )
@@ -40,7 +41,8 @@ open class BaseSerializer<B : Any>(
         val json = decoder as JsonDecoder
         val owner = descriptor.serialName
         val (name, data) = readWrapper(json.decodeJsonElement(), owner)
-        val serializer = json.serializersModule.getPolymorphic(baseClass, name)
+        val serializer = json.serializersModule
+            .getPolymorphic(baseClass, name)
             ?: throw SerializationException(message = "$owner: «$name» не зарегистрирован")
         val fields = data ?: throw SerializationException(message = "$owner: «$name» записывается объектом")
         return json.json

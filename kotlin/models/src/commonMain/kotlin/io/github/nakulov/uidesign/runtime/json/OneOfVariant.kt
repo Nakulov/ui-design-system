@@ -19,12 +19,17 @@ sealed class OneOfVariant<T : Any>(
 
     internal abstract fun isChosen(value: T): Boolean
 
-    internal abstract fun read(json: Json, data: JsonElement?): T
+    // `owner` — путь контракта `oneOf`: им называются ошибки записи варианта.
+    internal abstract fun read(
+        json: Json,
+        data: JsonElement?,
+        owner: String,
+    ): T
 
     internal abstract fun toJson(json: Json, value: T): JsonElement
 
-    protected fun requireData(data: JsonElement?): JsonElement =
-        data ?: throw SerializationException(message = "«$name»: вариант с данными записывается объектом")
+    protected fun requireData(data: JsonElement?, owner: String): JsonElement =
+        data ?: throw SerializationException(message = "$owner: вариант «$name» с данными записывается объектом")
 
     /** Вариант без данных — строка с именем: `"xs2"`. */
     class Empty<T : Any>(
@@ -34,9 +39,13 @@ sealed class OneOfVariant<T : Any>(
 
         override fun isChosen(value: T): Boolean = value == this.value
 
-        override fun read(json: Json, data: JsonElement?): T {
+        override fun read(
+            json: Json,
+            data: JsonElement?,
+            owner: String,
+        ): T {
             if (data != null) {
-                throw SerializationException(message = "«$name»: вариант без данных записывается строкой")
+                throw SerializationException(message = "$owner: вариант «$name» без данных записывается строкой")
             }
             return value
         }
@@ -53,7 +62,11 @@ sealed class OneOfVariant<T : Any>(
 
         override fun isChosen(value: T): Boolean = type.isInstance(value)
 
-        override fun read(json: Json, data: JsonElement?): T = json.decodeFromJsonElement(serializer, requireData(data))
+        override fun read(
+            json: Json,
+            data: JsonElement?,
+            owner: String,
+        ): T = json.decodeFromJsonElement(serializer, requireData(data, owner))
 
         override fun toJson(json: Json, value: T): JsonElement = buildJsonObject {
             put(key = name, element = json.encodeToJsonElement(serializer, type.cast(value)))
@@ -71,8 +84,11 @@ sealed class OneOfVariant<T : Any>(
 
         override fun isChosen(value: T): Boolean = type.isInstance(value)
 
-        override fun read(json: Json, data: JsonElement?): T =
-            variantFunction(json.decodeFromJsonElement(serializer, requireData(data)))
+        override fun read(
+            json: Json,
+            data: JsonElement?,
+            owner: String,
+        ): T = variantFunction(json.decodeFromJsonElement(serializer, requireData(data, owner)))
 
         override fun toJson(json: Json, value: T): JsonElement = buildJsonObject {
             put(key = name, element = json.encodeToJsonElement(serializer, valueFunction(type.cast(value))))

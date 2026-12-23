@@ -37,7 +37,10 @@ class UiDesignJsonBuilder internal constructor() {
         moduleConsumers.add { module -> module.polymorphic(base) { subclass(type, serializer) } }
     }
 
-    /** Роли открытой шкалы [type] с именем [scale]; [custom] — величина вне ролей, если шкала её разрешает. */
+    /**
+     * Роли открытой шкалы [type]; [scale] — путь контракта шкалы, им называются ошибки; [custom] — величина вне ролей,
+     * если шкала её разрешает.
+     */
     fun <R : Role> roles(
         type: KClass<R>,
         scale: String,

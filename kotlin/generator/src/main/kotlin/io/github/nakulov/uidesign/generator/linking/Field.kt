@@ -6,9 +6,9 @@ internal data class Field(
     val isRequired: Boolean,
     val bounds: Bounds = Bounds(),
     val isOverride: Boolean = false,
+    // Поле базовой модели сужено до одного варианта oneOf: в JSON остаётся обёртка варианта.
+    val isNarrowed: Boolean = false,
     val default: Value? = null,
     val defaultsTo: String? = null,
     val notLessThan: String? = null,
-    // Поле базовой модели сужено до одного варианта oneOf: в JSON остаётся обёртка варианта.
-    val isNarrowed: Boolean = false,
 )

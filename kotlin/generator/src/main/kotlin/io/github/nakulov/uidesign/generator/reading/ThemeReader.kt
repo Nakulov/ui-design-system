@@ -33,12 +33,13 @@ internal class ThemeReader {
         return Checked(value = names, problems = problems)
     }
 
-    // Не JSON, нет `modes` или `values` первого режима — null: роль без имён спеку образцов не собирает.
+    // Не JSON, нет `modes` или имён в `values` первого режима — null: роль без имён спеку образцов не собирает.
     private fun findNames(file: TextFile): List<String>? {
         val root = runCatching { Json.parseToJsonElement(file.text) }
             .getOrNull() as? JsonObject
         val mode = (root?.get(MODES) as? JsonArray)?.firstOrNull() as? JsonObject
         return (mode?.get(Constructs.VALUES) as? JsonObject)?.keys
             ?.toList()
+            ?.takeIf { names -> names.isNotEmpty() }
     }
 }

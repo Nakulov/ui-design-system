@@ -6,6 +6,8 @@ import io.github.nakulov.uidesign.generator.reading.Constructs
 import io.github.nakulov.uidesign.generator.reading.Problem
 
 const val SAMPLE_PATH = "core/sample/Sample.json"
+const val SAMPLE_JSON_PATH = "core/sample/samples/min.json"
+const val SAMPLE_JSON = """{"value": 0}"""
 const val SCHEMA_SECTION = "/properties"
 const val UNKNOWN_SCHEMA = """{"properties": {"name": {}, "alias": {}}}"""
 const val SAMPLE_CONTRACT = """{"name": "Sample", "type": "integer", "min": 0}"""
@@ -56,6 +58,7 @@ const val SAMPLE_SPEC_KOTLIN = """// Сгенерировано из contracts/:
 package io.github.nakulov.uidesign
 
 import io.github.nakulov.kotestkit.serialization.withJson
+import io.github.nakulov.uidesign.core.sample.Sample
 import io.github.nakulov.uidesign.runtime.JsonPayload
 import io.kotest.core.spec.style.BehaviorSpec
 
@@ -65,6 +68,7 @@ public class SamplesSpec : BehaviorSpec({
             payload<JsonPayload>()
         },
     ) {
+        shouldRoundTripTest<Sample>(resource = "core/sample/samples/min.json")
     }
 })
 """
@@ -116,7 +120,10 @@ private fun makeSchemaProblem(): Problem {
 }
 
 internal fun makeSampleContracts(): List<TextFile> {
-    return listOf(TextFile(path = SAMPLE_PATH, text = SAMPLE_CONTRACT))
+    return listOf(
+        TextFile(path = SAMPLE_PATH, text = SAMPLE_CONTRACT),
+        TextFile(path = SAMPLE_JSON_PATH, text = SAMPLE_JSON),
+    )
 }
 
 internal fun makeSampleOutput(): List<TextFile> {
