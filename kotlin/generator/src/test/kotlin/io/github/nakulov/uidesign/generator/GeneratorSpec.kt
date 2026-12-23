@@ -23,8 +23,9 @@ class GeneratorSpec : BehaviorSpec({
         justRun { replaceTestOutput(any()) }
     }
     val generator = Generator(
-        files,
-        OUTPUT_PACKAGE,
+        files = files,
+        basePackage = OUTPUT_PACKAGE,
+        target = GeneratorTarget.MODELS,
         sections = emptyMap(),
     )
 
@@ -40,6 +41,28 @@ class GeneratorSpec : BehaviorSpec({
                     files.readThemes()
                     files.replaceOutput(makeSampleOutput())
                     files.replaceTestOutput(makeSampleTestOutput())
+                }
+            }
+        }
+    }
+
+    given(name = "цель renderers: вывод заменён интерфейсом отрисовки, без базовой модели — пустым") {
+        every { files.readContracts() } returns makeSampleContracts()
+        val rendering = Generator(
+            files = files,
+            basePackage = OUTPUT_PACKAGE,
+            target = GeneratorTarget.RENDERERS,
+            sections = emptyMap(),
+        )
+        `when` {
+            val problems = rendering.generate()
+            then {
+                problems shouldBe emptyList<Problem>()
+                verifySequence {
+                    files.readSchema()
+                    files.readContracts()
+                    files.readThemes()
+                    files.replaceOutput(emptyList())
                 }
             }
         }
@@ -63,8 +86,9 @@ class GeneratorSpec : BehaviorSpec({
         every { files.readSchema() } returns makeUnknownSchema()
         every { files.readContracts() } returns makeSampleContracts()
         val checking = Generator(
-            files,
-            OUTPUT_PACKAGE,
+            files = files,
+            basePackage = OUTPUT_PACKAGE,
+            target = GeneratorTarget.MODELS,
             sections = makeGeneratorSections(),
         )
         `when` {
@@ -83,8 +107,9 @@ class GeneratorSpec : BehaviorSpec({
         every { files.readSchema() } returns makeUnknownSchema()
         every { files.readContracts() } returns makeUnknownContracts()
         val checking = Generator(
-            files,
-            OUTPUT_PACKAGE,
+            files = files,
+            basePackage = OUTPUT_PACKAGE,
+            target = GeneratorTarget.MODELS,
             sections = makeGeneratorSections(),
         )
         `when` {

@@ -142,7 +142,7 @@
 - PR 1: генератор выпускает интерфейс отрисовки по цели запуска
   - [x] Задача 1: цель запуска и именованные аргументы
   - [x] Задача 2: интерфейс отрисовки в выводе генератора
-  - [ ] Задача 3: генератор выбирает вывод по цели, `models` передаёт `--target models`
+  - [x] Задача 3: генератор выбирает вывод по цели, `models` передаёт `--target models`
   - [ ] Приёмка
 - PR 2: модуль `renderers` компилирует и проверяет `Render`
   - [ ] Задача 4: общий код спек на образцах
@@ -894,7 +894,7 @@
 
 Новая сигнатура `Generator` — тест на старом коде не компилируется, поэтому шаги нового кода.
 
-- [ ] 1. Тест: `GeneratorSpec` целиком — у всех запусков `target`, новый случай `renderers` пишет только вывод интерфейса
+- [x] 1. Тест: `GeneratorSpec` целиком — у всех запусков `target`, новый случай `renderers` пишет только вывод интерфейса
 
   ```kotlin
   package io.github.nakulov.uidesign.generator
@@ -1053,7 +1053,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `Generator` с целью, `Main` с `ArgumentReader`, аргументы `models`
+- [x] 2. Минимальный код: `Generator` с целью, `Main` с `ArgumentReader`, аргументы `models`
 
   `Generator.kt` — комментарий класса, конструктор, `write` и две функции вывода вместо прежнего `write` (импорт `io.github.nakulov.uidesign.generator.emitting.RenderersOutput`):
   ```kotlin
@@ -1078,6 +1078,7 @@
                   contracts,
                   roleNames,
               )
+
               GeneratorTarget.RENDERERS -> writeRenderers(declarations)
           }
       }
@@ -1176,10 +1177,10 @@
           },
       )
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: `:models:generateModels` с новыми аргументами, `SamplesSpec` зелёная
-- [ ] 6. Коммит «Генератор выбирает вывод по цели запуска» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: `:models:generateModels` с новыми аргументами, `SamplesSpec` зелёная
+- [x] 6. Коммит «Генератор выбирает вывод по цели запуска» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`

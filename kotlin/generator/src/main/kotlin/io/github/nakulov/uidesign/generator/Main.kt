@@ -5,36 +5,31 @@ import io.github.nakulov.uidesign.generator.reading.Constructs
 import kotlin.io.path.Path
 import kotlin.system.exitProcess
 
-private const val ARGUMENT_COUNT = 6
-private const val CONTRACTS_INDEX = 0
-private const val SCHEMA_INDEX = 1
-private const val THEMES_INDEX = 2
-private const val OUTPUT_INDEX = 3
-private const val TEST_OUTPUT_INDEX = 4
-private const val PACKAGE_INDEX = 5
-private const val USAGE = "Запуск: generator <папка contracts> <contract.schema.json> <папка темы> <папка вывода> " +
-    "<папка тестового вывода> <пакет>"
+private const val USAGE = "Запуск: generator --target <models | renderers> --contracts <папка contracts> " +
+    "--schema <contract.schema.json> --themes <папка темы> --output <папка вывода> " +
+    "--test-output <папка тестового вывода> --package <пакет>"
 
 /**
- * Генератор моделей Kotlin: контракты, схема и имена ролей темы → модели в папке вывода и спека образцов в папке
- * тестового вывода; ошибки — в stderr и код 1.
+ * Генератор кода Kotlin по контрактам: `--target models` — модели в папке вывода и спека образцов в папке тестового
+ * вывода, `--target renderers` — интерфейс отрисовки; ошибки — в stderr и код 1.
  */
 fun main(args: Array<String>) {
-    if (args.size != ARGUMENT_COUNT) {
+    val arguments = ArgumentReader().read(args.toList())
+    if (arguments == null) {
         System.err.println(USAGE)
         exitProcess(status = 1)
     }
-    val basePackage = args[PACKAGE_INDEX]
     val files = DiskFiles(
-        contracts = Path(args[CONTRACTS_INDEX]),
-        schema = Path(args[SCHEMA_INDEX]),
-        themes = Path(args[THEMES_INDEX]),
-        output = Path(args[OUTPUT_INDEX]),
-        testOutput = Path(args[TEST_OUTPUT_INDEX]),
+        contracts = Path(arguments.contracts),
+        schema = Path(arguments.schema),
+        themes = Path(arguments.themes),
+        output = Path(arguments.output),
+        testOutput = Path(arguments.testOutput),
     )
     val generator = Generator(
-        files,
-        basePackage,
+        files = files,
+        basePackage = arguments.basePackage,
+        target = arguments.target,
         sections = Constructs.schema,
     )
     val problems = generator.generate()

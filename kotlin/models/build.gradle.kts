@@ -45,18 +45,26 @@ val generateModels = tasks.register<JavaExec>(name = "generateModels") {
     argumentProviders.add(
         CommandLineArgumentProvider {
             listOf(
+                "--target",
+                "models",
+                "--contracts",
                 contracts.asFile
                     .path,
+                "--schema",
                 schema.asFile
                     .path,
+                "--themes",
                 themes.asFile
                     .path,
+                "--output",
                 generatedDir.get()
                     .asFile
                     .path,
+                "--test-output",
                 generatedTestDir.get()
                     .asFile
                     .path,
+                "--package",
                 basePackage,
             )
         },
