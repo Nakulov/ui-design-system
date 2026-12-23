@@ -5,6 +5,7 @@ from pathlib import Path
 
 from generation.samples import dumps, generate, render, required_samples
 from registry.contracts import COMPONENT, LOWER_CAMEL, ROOT, SCREENS, Contract, Registry, has_default
+from validation.check_readmes import is_old
 from validation.problem import Problem
 from validation.repo import Json, Repo, contract_path
 from validation.stale import stale
@@ -46,7 +47,7 @@ def check_sample_blocks(repo: Repo) -> Iterator[Problem]:
     """
     for contract in repo.registry:
         readme = contract_path(contract).with_name("README.md")
-        if contract.kind != "public" or readme not in repo.readmes:
+        if contract.kind != "public" or not is_old(repo.readmes.get(readme, "")):
             continue
         text = repo.readmes[readme]
         for name in required_samples(contract):

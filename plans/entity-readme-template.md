@@ -123,7 +123,7 @@ PR 5 — уборка:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: шаблон README сущности записан в правилах и проверяется
-  - [ ] Задача 1: Валидатор проверяет README по шаблону
+  - [x] Задача 1: Валидатор проверяет README по шаблону
   - [ ] Задача 2: Шаблон и правило в документации проекта
   - [ ] Задача 3: Факты об отрисовке в Figma — в `render.md`
   - [ ] Приёмка
@@ -165,7 +165,7 @@ PR 5 — уборка:
 - Изменить: `tests/test_check_layout.py`, `tests/test_check_samples.py` — README по шаблону старые проверки пропускают; README в тестах блоков — старого формата
 - Изменить: `.coveragerc` — только если замер вырос до целого процента
 
-- [ ] 1. Тест: `tests/test_check_readmes.py`
+- [x] 1. Тест: `tests/test_check_readmes.py`
 
 ```python
 from pathlib import Path
@@ -256,7 +256,7 @@ def test_other_and_old_readmes_not_checked() -> None:
     assert list(check_readmes(Repo(readmes=texts))) == []
 ```
 
-- [ ] 2. Минимальный код: `tools/validation/check_readmes.py`
+- [x] 2. Минимальный код: `tools/validation/check_readmes.py`
 
 ```python
 """Проверки README сущностей по шаблону (docs/project/contracts/files.md, «README сущности»)."""
@@ -371,7 +371,7 @@ def _resolve(readme: Path, target: str) -> Path:
     return Path(posixpath.normpath((readme.parent / file).as_posix())) if file else readme
 ```
 
-- [ ] 3. Падающие тесты: старые проверки пропускают README по шаблону
+- [x] 3. Падающие тесты: старые проверки пропускают README по шаблону
 
 `tests/test_check_layout.py`, после `test_readme_sections`:
 ```python
@@ -387,8 +387,8 @@ def test_readme_by_template_skipped() -> None:
     assert [str(problem) for problem in check_sample_blocks(repo)] == []
 ```
 
-- [ ] 4. Запустить `pytest tests/test_check_layout.py tests/test_check_samples.py --no-cov -k by_template` — `2 failed`: «разделы ['Когда использовать'], ожидаются ['Назначение', …]» и «нет ссылки на samples/min.json»
-- [ ] 5. Подключить проверку и оставить старые проверки старым README
+- [x] 4. Запустить `pytest tests/test_check_layout.py tests/test_check_samples.py --no-cov -k by_template` — `2 failed`: «разделы ['Когда использовать'], ожидаются ['Назначение', …]» и «нет ссылки на samples/min.json»
+- [x] 5. Подключить проверку и оставить старые проверки старым README
 
 `tools/validate.py` — импорт после `check_presets`, строка в `CHECKS` после `check_entities`:
 ```python
@@ -426,10 +426,10 @@ def blocks(text: str, *broken: Path) -> list[str]:
     return [str(problem) for problem in check_sample_blocks(repo)]
 ```
 
-- [ ] 6. Запустить `pytest tests/test_check_readmes.py tests/test_check_layout.py tests/test_check_samples.py tests/test_validate.py --no-cov` — `passed`, упавших нет
-- [ ] 7. Запустить `ruff format --check` — `98 files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `437 passed`, покрытие ≥ 94 % (на копии — 94,57 %); `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 8. Замер ≥ 95 % — поднять `fail_under` в `.coveragerc` до замера с округлением вниз; меньше — не менять
-- [ ] 9. Коммит — тест и код вместе
+- [x] 6. Запустить `pytest tests/test_check_readmes.py tests/test_check_layout.py tests/test_check_samples.py tests/test_validate.py --no-cov` — `passed`, упавших нет
+- [x] 7. Запустить `ruff format --check` — `98 files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `437 passed`, покрытие ≥ 94 % (на копии — 94,57 %); `python3 tools/validate.py` — `Ошибок нет`
+- [x] 8. Замер ≥ 95 % — поднять `fail_under` в `.coveragerc` до замера с округлением вниз; меньше — не менять
+- [x] 9. Коммит — тест и код вместе
 
 ### Задача 2: Шаблон и правило в документации проекта
 - Изменить: `docs/project/contracts/files.md:134-172` — раздел «README сущности» заменяется целиком; `CTR-FILE-3` — в конец файла

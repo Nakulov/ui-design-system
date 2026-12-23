@@ -94,6 +94,10 @@ def test_readme_sections() -> None:
     ]
 
 
+def test_readme_by_template_skipped() -> None:
+    assert readme("", ["Когда использовать"]) == []
+
+
 def test_heading_inside_code_block_is_not_section() -> None:
     sections = ["Назначение\n\n```md\n## Лишний\n```", *README_SECTIONS[1:]]
 
