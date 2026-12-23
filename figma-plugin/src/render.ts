@@ -12,7 +12,7 @@ type Dimension = { sizing: Sizing; min?: Token; max?: Token };
 type Pin = Record<string, { offset: Token } | Record<string, Token>>;
 type Pinned = { horizontal: Pin; vertical: Pin; relativeTo?: "edge" | "content" };
 type Layout = { width: Dimension; height: Dimension; position: "flow" | { pinned: Pinned } };
-/** Цвет: роль или пара цветов режимов `custom` (contracts/foundation/colorRole/README.md, «Варианты»). */
+/** Цвет: роль или пара цветов режимов `custom` (contracts/foundation/colorRole/README.md, «Светлый и тёмный режим»). */
 type Color = string | { custom: { light: string; dark: string } };
 type Fill = { solid: string };
 type ElevationStyle = { offsetX: number; offsetY: number; blur: number; spread?: number; color: Color };
@@ -38,29 +38,29 @@ type Entry = Record<string, Base>;
 type Indicator = { anchor: string; content: Entry; gap?: Token };
 /** Узел вложенного пресета (docs/project/figma/presets.md, «Описание пресета», «Вложенный пресет»). */
 type PresetNode = { ref: Id; axes: Record<string, string>; id?: string; layout?: Layout };
-/** Список по оси: `vertical` или `horizontal` (contracts/components/scrollList/README.md, «Варианты»). */
+/** Список по оси: `vertical` или `horizontal` (contracts/components/scrollList/README.md, «Поведение»). */
 type ScrollAxis = {
   alignment?: string; gap?: Token; position?: string; reversed?: boolean; snapToItem?: boolean;
   children?: Record<string, { component: Entry; viewportFraction?: number }>[];
 };
-/** Сетка списка: `verticalGrid` или `horizontalGrid` (contracts/components/scrollList/README.md, «Варианты»). */
+/** Сетка списка: `verticalGrid` или `horizontalGrid` (contracts/components/scrollList/README.md, «Сетка»). */
 type ScrollGrid = {
   columns?: Record<string, unknown>; rows?: Record<string, unknown>; rowGap?: Token; columnGap?: Token; snapToItem?: boolean;
   children?: Record<string, { component: Entry; span?: "full" | { count: number } }>[];
 };
-/** Пейджер: `verticalPager` или `horizontalPager` (contracts/components/scrollList/README.md, «Варианты»). */
+/** Пейджер: `verticalPager` или `horizontalPager` (contracts/components/scrollList/README.md, «Страницы»). */
 type ScrollPager = { gap?: Token; initialPage?: number; children?: Entry[] };
 /** Ячейка сетки по месту: строка, столбец, ширина в строках и в колонках. */
 type GridPlace = [row: number, column: number, rowSpan: number, columnSpan: number];
-/** Деревья состояний `Pressable`: `pressed` и `disabled` по умолчанию — `default` (contracts/components/pressable/README.md, «Варианты»). */
+/** Деревья состояний `Pressable`: `pressed` и `disabled` по умолчанию — `default` (contracts/components/pressable/definitions/PressableStates.json). */
 type States = { default: Entry; pressed: Entry; disabled: Entry };
 type Resource = { icon: { name: string; color: string } };
 type Remote = { origin: { url: string }; scale: "fit" | "crop"; alignment: string; placeholder?: Resource; error?: Resource };
 type Span = { text: { value: string; typography?: string; color?: string; decoration?: string } } | { icon: { name: string; typography?: string; color?: string } };
-/** Цвета поля ввода по состояниям: `focused` по умолчанию — `default` (contracts/components/textField/README.md, «Варианты»). */
+/** Цвета поля ввода по состояниям: `focused` по умолчанию — `default` (contracts/components/textField/definitions/TextFieldColor.json). */
 type FieldColors = { default: Fill; focused?: Fill; disabled: Fill };
 type Placeholder = { content: unknown; typography: string; color: FieldColors };
-/** Деревья края поля по состояниям: `disabled` — любой компонент (contracts/components/textField/README.md, «Варианты»). */
+/** Деревья края поля по состояниям: `disabled` — любой компонент (contracts/components/textField/definitions/TextFieldStates.json). */
 type FieldStates = { default: Entry; focused?: Entry; disabled: Entry };
 type Edge = { content: FieldStates; gap: Token; verticalAlignment: string };
 type ClearButton = { visibility: "always" | "whileEditing" | "whileNotEmpty"; gap: Token; button: Base };
@@ -1559,7 +1559,7 @@ export class Renderer {
       const node = await this.textNode(inner, "placeholder", parts.map((p) => p.value).join(""), role, shade(placeholder.color), at);
       this.attach(field, node);
       node.name = "placeholder";
-      // В disabled цвета фрагментов подсказки поля не действуют (contracts/components/textField/README.md, «Варианты»).
+      // В disabled цвета фрагментов подсказки поля не действуют (contracts/components/textField/definitions/PlaceholderColor.json).
       await this.styleRanges(node, parts, state !== "disabled", at);
       this.fieldLines(node, single, multi, model.alignment as string);
     }

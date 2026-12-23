@@ -41,14 +41,15 @@ ROLE_CUSTOM = "custom"
 APPEARANCE = "core/appearance/Appearance"
 PRESSABLE = "components/pressable/Pressable"
 CONTAINER = "components/container/Container"
-# Символы: рисунки в теме проверяются как одноцветные SVG (foundation Icon, README).
+# Символы: рисунки в теме проверяются как одноцветные SVG (tools/validation/check_values.py).
 ICON = "foundation/icon/Icon"
 TEXT_FIELD = "components/textField/TextField"
 # Компоненты, которые в Figma рисуются фреймом: без Figma-компонента и figma.json
 # (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
 FRAMES = {CONTAINER, PRESSABLE, "components/scrollList/ScrollList"}
 # Объекты деревьев состояний: деревья одного объекта — состояния одного элемента
-# (contracts/components/pressable/README.md и textField/README.md, «Варианты»).
+# (contracts/components/pressable/definitions/PressableStates.json,
+# contracts/components/textField/definitions/TextFieldStates.json).
 STATE_TREES = {"components/pressable/PressableStates", "components/textField/TextFieldStates"}
 SKIPPED = {"build", "figma-plugin", "kotlin"}  # верхние каталоги без контрактов
 LOWER_CAMEL = re.compile(r"[a-z][A-Za-z0-9]*")
@@ -716,14 +717,16 @@ class Registry:  # noqa: D101
 
     def model_errors(self, value, kind, at):  # noqa: ANN001, ANN201
         """Ошибки модели: запись значений (docs/project/contracts/format.md, «Запись значений») и правила дерева
-        (contracts/core/component/README.md, «Поле `id`»; contracts/components/pressable/README.md, «Варианты»).
+        (contracts/core/component/README.md, «Поле `id`»;
+        contracts/components/pressable/definitions/PressableStates.json).
         """  # noqa: D205
         yield from self.value_errors(value, kind, at)
         yield from self.tree_errors(value, kind, at)
 
     def tree_errors(self, value, kind, at):  # noqa: ANN001, ANN201, C901
-        """Правила дерева модели, которых нет в контрактах (contracts/core/component/README.md, «Поле `id`»;
-        contracts/components/pressable/README.md и textField/README.md, «Варианты»): `id` уникален в
+        """Правила дерева модели, заданные словами (contracts/core/component/README.md, «Поле `id`»;
+        contracts/components/pressable/definitions/PressableStates.json,
+        contracts/components/textField/definitions/TextFieldStates.json): `id` уникален в
         дереве, где деревья одного объекта состояний (`PressableStates`, `TextFieldStates`) учитываются по максимуму;
         корень дерева состояния `Pressable` — только `plain`; правила `TextField`.
         """  # noqa: D205
@@ -759,7 +762,7 @@ class Registry:  # noqa: D101
             total += ids(name, data, node_at)
         yield from problems
         if len(autofocus) > 1:
-            yield f"{at}: autofocus = true у нескольких TextField: {', '.join(autofocus)} (contracts/components/textField/README.md, «Варианты»)"  # noqa: E501
+            yield f"{at}: autofocus = true у нескольких TextField: {', '.join(autofocus)} (contracts/components/textField/TextField.json)"  # noqa: E501
         for duplicate in sorted(n for n, count in total.items() if count > 1):
             yield (
                 f"{at}: id «{duplicate}» встречается больше одного раза "
@@ -781,7 +784,7 @@ class Registry:  # noqa: D101
                 yield from self.state_trees(value[prop["name"]], target, f"{at}.{prop['name']}")
 
     def text_field_errors(self, data, at):  # noqa: ANN001, ANN201
-        """Правила TextField, которых нет в контракте (contracts/components/textField/README.md, «Варианты»)."""
+        """Правила TextField, которые описания контракта и README задают словами (contracts/components/textField/)."""
         lines = data.get("lines")
         multi = lines.get("multi") if isinstance(lines, dict) else None
         if isinstance(multi, dict):

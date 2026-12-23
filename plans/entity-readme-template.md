@@ -147,7 +147,7 @@ PR 6 — уборка:
   - [x] Приёмка
 - PR 6: старого формата README в репозитории нет
   - [x] Задача 18: Валидатор и `sync.py` без старого формата
-  - [ ] Задача 19: Ссылки и описания — на новые разделы
+  - [x] Задача 19: Ссылки и описания — на новые разделы
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1597,14 +1597,14 @@ if __name__ == "__main__":
 
 Правил о деревьях состояний, об одном `autofocus`, о подсказке и кнопке очистки в новых README нет: они в описаниях контракта, ссылки ведут туда.
 
-- [ ] 1. Ссылки в документации:
+- [x] 1. Ссылки в документации:
   - `docs/project/contracts/format.md:306` — `pressable/README.md#варианты` → `pressable/definitions/PressableStates.json`;
   - `docs/project/figma/render.md:212`, `:231`, `:272` — `README.md#варианты` → `README.md#поведение` (`Pressable`, `TextField`, `ScrollList`);
   - `docs/project/figma/render.md:315` — `scrollList/README.md#варианты` → `scrollList/README.md#доля-окна`;
   - `docs/project/figma/render.md:322` — `scrollList/README.md#варианты` → `scrollList/README.md#сетка`;
   - `docs/project/figma/render.md:331` — `scrollList/README.md#варианты` → `scrollList/README.md#страницы`;
   - `docs/project/figma/manifest.md:89` — «Например, пункт README `Badge` «- Цвет» → «Например, пункт «- Цвет», остальное в строке прежнее
-- [ ] 2. Комментарии, докстринги и сообщение; код не менять —
+- [x] 2. Комментарии, докстринги и сообщение; код не менять —
   - `tools/registry/contracts.py:44` — в README `Icon` требований к рисунку нет: `(foundation Icon, README)` → `(tools/validation/check_values.py)`;
   - `tools/registry/contracts.py:51`, вторая строка комментария над `STATE_TREES`:
 ```python
@@ -1646,11 +1646,11 @@ if __name__ == "__main__":
     | 1562 | `contracts/components/textField/README.md, «Варианты»` | `contracts/components/textField/definitions/PlaceholderColor.json` |
 
   - `figma-plugin/src/documentation.ts:42` — `(docs/project/contracts/files.md, «README сущности»)` → `(docs/project/figma/manifest.md, «Источники текстов»)`
-- [ ] 3. `docs/project/architecture/bundle.md:44`: `{ "Назначение": "…", "Рекомендации по использованию": "…" }` → `{ "Когда использовать": "…", "Поведение": "…" }`
-- [ ] 4. `figma/releaseChecklist.json`, пункт 13: `"text": "README написан по шаблону и понятен без контракта.",`
-- [ ] 5. Запустить `git grep -nE 'README\.md#варианты|README\.md[^|]*«Варианты»' -- docs tools figma-plugin/src contracts` — вывод пуст, код выхода 1
-- [ ] 6. Запустить `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run typecheck` и `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 7. Коммит
+- [x] 3. `docs/project/architecture/bundle.md:44`: `{ "Назначение": "…", "Рекомендации по использованию": "…" }` → `{ "Когда использовать": "…", "Поведение": "…" }`
+- [x] 4. `figma/releaseChecklist.json`, пункт 13: `"text": "README написан по шаблону и понятен без контракта.",`
+- [x] 5. Запустить `git grep -nE 'README\.md#варианты|README\.md[^|]*«Варианты»' -- docs tools figma-plugin/src contracts` — вывод пуст, код выхода 1
+- [x] 6. Запустить `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run typecheck` и `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 7. Коммит
 
 ### Приёмка
 - [ ] Запустить `ruff format --check` — `files already formatted`
