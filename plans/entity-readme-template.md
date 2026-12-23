@@ -140,7 +140,7 @@ PR 6 — уборка:
   - [x] Задача 7: README `Layout`
   - [x] Задача 8: README `Appearance`
   - [x] Задача 9: README `Component`
-  - [ ] Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
+  - [x] Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
   - [ ] Приёмка
 - PR 5: README `Event` и компонентов — по шаблону (после груминга текстов)
   - [ ] Задача 10: README `Event`
@@ -997,27 +997,27 @@ from validation.check_readmes import is_old
 
 Меняется только список в «Когда использовать», остальное в файлах прежнее.
 
-- [ ] 1. `contracts/foundation/elevation/README.md`: список из шести пунктов заменить на:
+- [x] 1. `contracts/foundation/elevation/README.md`: список из шести пунктов заменить на:
   ```md
   Элемент лежит выше остальных: карточка, меню, диалог. Для чего какой уровень — в описаниях
   [значений шкалы](definitions/ElevationScale.json).
 
   `custom` — исключение: ни один уровень не подходит.
   ```
-- [ ] 2. `contracts/foundation/borderWidth/README.md`: список из пяти пунктов заменить на текст ниже; абзац «Цвет обводки задаёт роль `ColorRole`.» после него остаётся:
+- [x] 2. `contracts/foundation/borderWidth/README.md`: список из пяти пунктов заменить на текст ниже; абзац «Цвет обводки задаёт роль `ColorRole`.» после него остаётся:
   ```md
   Обводка поля ввода или карточки, разделитель, индикатор активной вкладки. Для чего какая толщина — в описаниях
   [значений шкалы](definitions/BorderWidthScale.json).
 
   `custom` — исключение: ни одно значение шкалы не подходит.
   ```
-- [ ] 3. `contracts/foundation/cornerRadius/README.md`: список из четырёх пунктов заменить на текст ниже; раздел «Поведение» остаётся:
+- [x] 3. `contracts/foundation/cornerRadius/README.md`: список из четырёх пунктов заменить на текст ниже; раздел «Поведение» остаётся:
   ```md
   - `full` — кнопка-«таблетка» или круглый аватар.
   - `custom` — исключение: ни одно значение шкалы не подходит.
   ```
-- [ ] 4. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит
+- [x] 4. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит
 
 ### Приёмка
 - [ ] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
