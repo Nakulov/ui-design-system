@@ -611,11 +611,33 @@ sealed interface Spacing {
 |--------------------------------------------------|-----------------------------------------------------------------|----------------------------------------------------------------------------------------|
 | Из `definitions/`, описывает один вариант        | Класс варианта; он же — тип полей, которые ссылаются на объект. | `AppearancePlain` — `Appearance.Plain`, в том числе в `pressed`                        |
 | Из `definitions/`, описывает несколько вариантов | Поля копируются в каждый вариант, своего класса нет.            | `LayoutPinOffset` — `Start(val offset: Spacing)`, `End(…)`                             |
-| То же, и на объект ссылается поле                | Поля копируются в каждый вариант, у поля — свой класс объекта.  | `EventData` — `Event.Click(val payload: Payload)` и `EventData` в `TextSpanText.click` |
+| То же, и на объект ссылается поле                | Поля копируются в каждый вариант, у поля — свой класс объекта.  | `EventData` в `TextSpanText.click`                                                     |
 | Публичный                                        | Свой класс; вариант хранит его в поле `value`.                  | Вариант `button` со ссылкой на `Pressable` — `Button(val value: Pressable)`            |
 
 Второй вариант у объекта меняет тип полей, которые на него ссылаются: `Appearance.Plain` станет `AppearancePlain`. Это
 ломающее изменение для кода приложений. Запись значений в JSON от этих правил не зависит.
+
+Открытый `oneOf` ([Композиция типов](#композиция-типов), правило 8) становится интерфейсом с общими полями, вариант —
+вложенным интерфейсом. Набор реализации — `sealed`-тип `<Реализация><Открытый oneOf>` в её пакете, его варианты
+реализуют интерфейсы вариантов; поле — набор:
+
+```kotlin
+interface Event {
+    val payload: Payload
+
+    interface Click : Event
+}
+
+sealed interface TextEvent : Event {
+    data class Click(override val payload: Payload) : TextEvent, Event.Click
+}
+
+data class Text(…, override val events: Set<TextEvent>? = null) : Component
+```
+
+«Любое нажатие» — `event is Event.Click`. Набор без вариантов (`Badge`) — пустой `sealed interface BadgeEvent : Event`.
+Продукт пишет набор своего компонента так же; сериализатор набора — наследник `OneOfSerializer` из `runtime.json`,
+как у сгенерированных.
 
 Именованный тип становится обёрткой над значением примитива с полем `value`:
 

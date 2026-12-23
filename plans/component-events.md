@@ -241,7 +241,7 @@ KotestKit.
   - [x] Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
   - [x] Приёмка
 - PR 4: у компонента в Kotlin — свой тип набора событий
-  - [ ] Задача 10: `Event` — открытый
+  - [x] Задача 10: `Event` — открытый
   - [ ] Приёмка
 - PR 5: правила открытого `oneOf` соблюдают контракты и продукт
   - [ ] Задача 11: Правила открытого `oneOf` в валидаторе
@@ -1339,7 +1339,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `docs/project/contracts/format.md:602` и «Типы в коде» — наборы в коде
 - Изменить: `kotlin/models/src/desktopTest/.../UiDesignJsonSpec.kt`, `UiDesignJsonSpecData.kt` — разбор наборов
 
-- [ ] 1. Падающий тест: в `UiDesignJsonSpecData.kt` заменить `REPEATED_EVENT_MESSAGE` и добавить константы:
+- [x] 1. Падающий тест: в `UiDesignJsonSpecData.kt` заменить `REPEATED_EVENT_MESSAGE` и добавить константы:
   ```kotlin
   const val REPEATED_EVENT_MESSAGE = "components/container/ContainerEvent: варианты повторяются — Click"
   const val FIRST_PAYLOAD = 1
@@ -1359,12 +1359,12 @@ Kotlin не меняется: генератор у массива тип не �
               .decodeFromString(serializer<Component>(), TEXT_FIELD_CLICK_JSON)
       }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — падает: сообщение
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — падает: сообщение
   `core/event/Event: варианты повторяются — Click` вместо `components/container/ContainerEvent: …`; у `TextField` с
   `click` — сообщение об отсутствующих обязательных полях (`MissingFieldException`: `value`, `typography`, …) вместо
   `components/textField/TextFieldEvent: незнакомый вариант «click»` — на старом коде `click` разбирается, и разбор
   доходит до проверки полей.
-- [ ] 3. Минимальный код: в `Event.json` после `"type": "oneOf",` — `"open": true,`.
+- [x] 3. Минимальный код: в `Event.json` после `"type": "oneOf",` — `"open": true,`.
   `contracts/core/event/README.md` — блок «Ожидаемая модель на Kotlin» (`:124-137`):
   ```kotlin
   interface Event {
@@ -1430,8 +1430,8 @@ Kotlin не меняется: генератор у массива тип не �
   Продукт пишет набор своего компонента так же; сериализатор набора — наследник `OneOfSerializer` из `runtime.json`,
   как у сгенерированных.
   ````
-- [ ] 4. Запустить `python3 tools/sync.py` — `samples/` не меняются (`open` в образец не попадает).
-- [ ] 5. Тест набора компонента — после кода, он ссылается на `ContainerEvent`: в `UiDesignJsonSpecData.kt` (импорты
+- [x] 4. Запустить `python3 tools/sync.py` — `samples/` не меняются (`open` в образец не попадает).
+- [x] 5. Тест набора компонента — после кода, он ссылается на `ContainerEvent`: в `UiDesignJsonSpecData.kt` (импорты
   `io.github.nakulov.uidesign.components.container.Container`, `ContainerArrangement`, `ContainerEvent`,
   `ContainerHorizontalDistribution`, `ContainerRowAlignment`, `io.github.nakulov.uidesign.core.event.Event`,
   `io.github.nakulov.uidesign.runtime.JsonPayload`, `kotlinx.serialization.json.JsonPrimitive`):
@@ -1473,9 +1473,9 @@ Kotlin не меняется: генератор у массива тип не �
       }
   ```
   Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — зелёный.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :models:check` — зелёный; `kotlin/gradlew -p kotlin build` —
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :models:check` — зелёный; `kotlin/gradlew -p kotlin build` —
   `BUILD SUCCESSFUL`; `python3 tools/validate.py` — код выхода 0.
-- [ ] 7. Коммит «Event — открытый oneOf, у компонентов — свои наборы событий».
+- [x] 7. Коммит «Event — открытый oneOf, у компонентов — свои наборы событий».
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — код выхода 0

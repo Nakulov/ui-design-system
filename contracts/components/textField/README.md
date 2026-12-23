@@ -45,7 +45,7 @@
 ```
 TextField : Component                      — контекст оформления focusable
   appearance?:  Appearance.Focusable       — только рамка
-  events?:      Set<Event>                 — change, submit, focus, unfocus
+  events?:      Set<TextFieldEvent>        — change, submit, focus, unfocus
 
   value:        TextFieldValue = plain("")
   typography:   TypographyRole

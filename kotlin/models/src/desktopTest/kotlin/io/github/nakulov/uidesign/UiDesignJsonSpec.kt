@@ -33,6 +33,29 @@ class UiDesignJsonSpec : BehaviorSpec({
             .decodeFromString(serializer<Component>(), REPEATED_EVENT_JSON)
     }
 
+    shouldThrowWithMessageTest<SerializationException>(
+        message = TEXT_FIELD_CLICK_MESSAGE,
+        options = TestOptions(name = "событие не из набора компонента — ошибка"),
+    ) {
+        UiDesignJson { payload<JsonPayload>() }
+            .decodeFromString(serializer<Component>(), TEXT_FIELD_CLICK_JSON)
+    }
+
+    shouldReturnTest(
+        makeClickedContainer(),
+        options = TestOptions(name = "событие компонента разбирается в его набор"),
+    ) {
+        UiDesignJson { payload<JsonPayload>() }
+            .decodeFromString(serializer<Component>(), CONTAINER_CLICK_JSON)
+    }
+
+    shouldReturnTest(
+        makeContainerClick(),
+        options = TestOptions(name = "вариант набора компонента — вариант открытого Event"),
+    ) {
+        makeAnyClick()
+    }
+
     shouldThrowWithMessageTest<IllegalArgumentException>(message = REPEATED_BANNER_MESSAGE) {
         UiDesignJson {
             component<ProductBanner>()

@@ -203,7 +203,7 @@ data class Text(
     override val padding: Padding,
     override val appearance: Appearance,
     override val indicators: List<ComponentIndicator>? = null,
-    override val events: Set<Event>? = null,
+    override val events: Set<TextEvent>? = null,
     val content: TextContent,
     val typography: TypographyRole,
     val color: TextColor,
