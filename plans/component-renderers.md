@@ -53,10 +53,10 @@
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/RenderCallsEmitter.kt` — код моста спеки `Render` к моку
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/RenderersSpecOutput.kt` — тестовые файлы спеки `Render`; вход: `makeFiles(): List<TextFile>`
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/RenderersSpecOutputSpec.kt`, `RenderersSpecOutputSpecData.kt` — мост и спека по описаниям и образцам
-- Изменить: `kotlin/models/build.gradle.kts:45` — именованные аргументы, `--target models`
+- Изменить: `kotlin/models/build.gradle.kts:45` — именованные аргументы, `--target models`; compileSdk и minSdk из каталога версий
 - Изменить: `kotlin/settings.gradle.kts:48` — модуль `renderers`
 - Изменить: `kotlin/build.gradle.kts` — плагин компилятора Compose с `apply false`
-- Изменить: `kotlin/gradle/libs.versions.toml` — Compose Multiplatform и плагин компилятора Compose
+- Изменить: `kotlin/gradle/libs.versions.toml` — Compose Multiplatform, плагин компилятора Compose, версии Android SDK модулей
 - Создать: `kotlin/renderers/build.gradle.kts` — модуль интерфейса отрисовки
 - Создать: `kotlin/renderers/src/desktopTest/kotlin/io/github/nakulov/uidesign/ReadSample.kt` — модель из ресурса-образца
 - Создать: `kotlin/renderers/src/desktopTest/kotlin/io/github/nakulov/uidesign/ComposeOnce.kt` — первая композиция `@Composable`-кода
@@ -2099,7 +2099,8 @@
 - [x] 6. Коммит «Генератор выпускает спеку Render с мостом к моку» — тест и код вместе
 
 ### Задача 6: модуль `renderers`
-- Изменить: `kotlin/gradle/libs.versions.toml` — Compose Multiplatform, плагин компилятора Compose
+- Изменить: `kotlin/gradle/libs.versions.toml` — Compose Multiplatform, плагин компилятора Compose, версии Android SDK модулей
+- Изменить: `kotlin/models/build.gradle.kts:76` — compileSdk и minSdk из каталога версий
 - Изменить: `kotlin/build.gradle.kts` — плагин компилятора Compose с `apply false`
 - Изменить: `kotlin/settings.gradle.kts:48` — `include("renderers")`
 - Создать: `kotlin/renderers/build.gradle.kts` — модуль, задача `generateRenderers`
@@ -2107,13 +2108,17 @@
 - Создать: `kotlin/renderers/src/desktopTest/kotlin/io/github/nakulov/uidesign/ComposeOnce.kt` — первая композиция
 - Создать: `kotlin/renderers/src/desktopTest/kotlin/io/github/nakulov/uidesign/NoNodeApplier.kt` — `Applier` без узлов
 
-- [ ] 1. Тест: сгенерированная `ComponentRenderersSpec` (задача 5) на образцах `contracts/components/*/samples/` — 38 образцов шести компонентов и компонент продукта; `TextField` образцов не имеет, его функцию проверяет компиляция. Рукописных случаев нет: функции `readSample` и `composeOnce` — помощники спеки (исключение KT-TEST-6)
-- [ ] 2. Минимальный код: модуль и помощники спеки
+- [x] 1. Тест: сгенерированная `ComponentRenderersSpec` (задача 5) на образцах `contracts/components/*/samples/` — 48 образцов семи компонентов и компонент продукта. Рукописных случаев нет: функции `readSample` и `composeOnce` — помощники спеки (исключение KT-TEST-6)
+- [x] 2. Минимальный код: модуль и помощники спеки
 
   `kotlin/gradle/libs.versions.toml`:
   ```toml
   # в [versions] после kotlin
   compose-multiplatform = "1.13.0"
+  # Compose UI 1.13 требует compileSdk не ниже 37.1; один на все модули Android.
+  android-compileSdk = "37"
+  android-compileSdkMinor = "1"
+  android-minSdk = "24"
   ```
   ```toml
   # в [libraries]
@@ -2218,8 +2223,12 @@
       jvm(name = "desktop")
       android {
           namespace = "$basePackage.renderers"
-          compileSdk = 36
-          minSdk = 24
+          compileSdk {
+              version = release(libs.versions.android.compileSdk.get().toInt()) {
+                  minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+              }
+          }
+          minSdk = libs.versions.android.minSdk.get().toInt()
       }
       sourceSets {
           commonMain {
@@ -2263,8 +2272,8 @@
       }
   }
 
-  // Покрытие — сгенерированного Render: рукописного кода в commonMain нет, Render проверяет спека на образцах; ветка
-  // реализации без образцов не покрыта. Порог — замер с округлением вниз (KT-TEST-7). Поднимается, не снижается.
+  // Покрытие — сгенерированного Render: рукописного кода в commonMain нет, Render проверяет спека на образцах.
+  // Порог — замер с округлением вниз (KT-TEST-7). Поднимается, не снижается.
   standards {
       coverageMinBound = 100
   }
@@ -2346,11 +2355,23 @@
       }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :renderers:desktopTest --tests '*ComponentRenderersSpec*'` — `BUILD SUCCESSFUL`, в отчёте случай на каждый образец и «компонент продукта → Other». Падение «Unresolved reference» в сгенерированном коде — правка генератора (задачи 2, 5), не вывода; `Serializer for class 'Component' is not found` — проверить, что в `plugins` модуля есть `kotlin.serialization`; композиция не вызывает `Render` — ⚠️ и переход на запасной вариант с согласия пользователя
-- [ ] 4. Замер порога: запустить `kotlin/gradlew -p kotlin :renderers:koverVerify` — при неполном покрытии падает `lines covered percentage is <N>, but expected minimum is 100`; записать `coverageMinBound = <N с округлением вниз>` в `kotlin/renderers/build.gradle.kts`, снова `:renderers:koverVerify` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить проверки языка `kotlin/gradlew -p kotlin :renderers:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt в рукописных файлах `desktopTest`
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: `renderers` скомпилирован под Android и десктоп
-- [ ] 7. Коммит «Модуль renderers: интерфейс отрисовки компонентов» — помощники спеки и сборка вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :renderers:desktopTest --tests '*ComponentRenderersSpec*'` — `BUILD SUCCESSFUL`, в отчёте случай на каждый образец и «компонент продукта → Other». Падение «Unresolved reference» в сгенерированном коде — правка генератора (задачи 2, 5), не вывода; `Serializer for class 'Component' is not found` — проверить, что в `plugins` модуля есть `kotlin.serialization`; композиция не вызывает `Render` — ⚠️ и переход на запасной вариант с согласия пользователя
+- [x] 4. Замер порога: запустить `kotlin/gradlew -p kotlin :renderers:koverVerify` — при неполном покрытии падает `lines covered percentage is <N>, but expected minimum is 100`; записать `coverageMinBound = <N с округлением вниз>` в `kotlin/renderers/build.gradle.kts`, снова `:renderers:koverVerify` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить проверки языка `kotlin/gradlew -p kotlin :renderers:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt в рукописных файлах `desktopTest`
+- [ ] 6. Правка: Android SDK модулей из каталога — шаги 1–5 выполнены с `compileSdk = 36`, `build` падает на `checkAndroidMainAarMetadata` (Compose UI 1.13 требует compileSdk ≥ 37.1). Привести к коду шага 2: в `libs.versions.toml` — версии `android-*`; в `kotlin/renderers/build.gradle.kts` — блок `android {}` и комментарий о покрытии. В `kotlin/models/build.gradle.kts` — тот же `android {}` с `namespace = "$basePackage.models"`:
+  ```kotlin
+      android {
+          namespace = "$basePackage.models"
+          compileSdk {
+              version = release(libs.versions.android.compileSdk.get().toInt()) {
+                  minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+              }
+          }
+          minSdk = libs.versions.android.minSdk.get().toInt()
+      }
+  ```
+- [ ] 7. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: `renderers` и `models` скомпилированы под Android (compileSdk 37.1) и десктоп
+- [ ] 8. Коммит «Модуль renderers: интерфейс отрисовки компонентов» — помощники спеки и сборка вместе
 
 ### Задача 7: документация
 - Изменить: `docs/project/architecture/README.md:8` — модуль `renderers`, отступление от KT-TEST-6
@@ -2405,7 +2426,7 @@
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
 - [ ] Что даёт этот PR — проверено: `ComponentRenderersSpec` зелёная, `renderers` собран под Android и десктоп
-- [ ] Крайние случаи обработаны: компонент без образцов (`TextField`) — только компиляция; компонент продукта — `Other`; базовая модель без реализаций — мост с `Other`
+- [ ] Крайние случаи обработаны: компонент продукта — `Other`; базовая модель без реализаций — мост с `Other`
 - [ ] Последний блок: критерии цели из «Обзора» — по пунктам
 - [ ] Документация: `docs/project/architecture/README.md`, `docs/project/contracts/format.md` — обновлены
 
