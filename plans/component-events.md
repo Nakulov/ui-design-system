@@ -245,7 +245,7 @@ KotestKit.
   - [x] Приёмка
 - PR 5: правила открытого `oneOf` соблюдают контракты и продукт
   - [x] Задача 11: Правила открытого `oneOf` в валидаторе
-  - [ ] Задача 12: Набор событий компонента продукта
+  - [x] Задача 12: Набор событий компонента продукта
   - [ ] Приёмка
 - PR 6: событие возвращает результат взаимодействием
   - [ ] Задача 13: `results` в формате, схеме и валидаторе
@@ -1609,7 +1609,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `kotlin/models/src/desktopTest/.../ProductBanner.kt:35-36` — поле `events`
 - Изменить: `kotlin/models/src/desktopTest/.../UiDesignJsonSpec.kt`, `UiDesignJsonSpecData.kt` — три теста
 
-- [ ] 1. Тест: в `UiDesignJsonSpecData.kt` (`FIRST_PAYLOAD`, `SECOND_PAYLOAD`, импорты `JsonPayload` и `JsonPrimitive`
+- [x] 1. Тест: в `UiDesignJsonSpecData.kt` (`FIRST_PAYLOAD`, `SECOND_PAYLOAD`, импорты `JsonPayload` и `JsonPrimitive`
   — из задачи 10; новый импорт `io.github.nakulov.uidesign.core.component.component`, `kotlinx.serialization.json.Json`):
   ```kotlin
   const val BANNER_EVENTS_JSON = """{"ProductBanner":{"title":"Скидка","events":[{"click":{"payload":1}},""" +
@@ -1661,7 +1661,7 @@ Kotlin не меняется: генератор у массива тип не �
           makeBannerJson().decodeFromString(serializer<Component>(), REPEATED_SWIPE_JSON)
       }
   ```
-- [ ] 2. Минимальный код. `BannerEvent.kt`:
+- [x] 2. Минимальный код. `BannerEvent.kt`:
   ```kotlin
   package io.github.nakulov.uidesign
 
@@ -1721,9 +1721,9 @@ Kotlin не меняется: генератор у массива тип не �
       @Serializable(with = UniqueVariantsSerializer::class)
       override val events: Set<BannerEvent>? = null,
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — зелёный.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — зелёный.
-- [ ] 5. Коммит «Компонент продукта пишет свой набор событий».
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — зелёный.
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — зелёный.
+- [x] 5. Коммит «Компонент продукта пишет свой набор событий».
 
 ### Приёмка
 - [ ] Запустить `ruff format --check` — код выхода 0
