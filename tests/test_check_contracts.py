@@ -278,6 +278,63 @@ def test_overrides(overrides: list[dict], messages: list[str]) -> None:
     assert report(with_id, APPEARANCE, image(overrides=overrides)) == messages
 
 
+EVENT = (
+    "contracts/core/event/Event.json",
+    {
+        "type": "oneOf",
+        "open": True,
+        "oneOf": [{"$ref": "EventData", "name": "click"}, {"$ref": "EventData", "name": "swipe"}],
+    },
+)
+EVENT_DATA = (
+    "contracts/core/event/definitions/EventData.json",
+    {"type": "object", "properties": [prop("payload", type="payload")]},
+)
+LEVEL = ("contracts/core/event/definitions/Level.json", {"type": "enum", "values": [{"name": "low"}]})
+COMPOSITION = "(docs/project/contracts/format.md, «Композиция типов»)"
+
+
+def with_events() -> tuple[str, dict]:
+    path, base = COMPONENT
+    events = prop("events", required=False, type="array", items={"$ref": "core/event/Event"}, uniqueVariants=True)
+    return path, base | {"properties": [*base["properties"], events]}
+
+
+@pytest.mark.parametrize(
+    ("overrides", "messages"),
+    [
+        (
+            appearance("plain"),
+            [f"overrides: поле «events» не уточнено — перечисли варианты Event или [] {COMPONENTS}"],
+        ),
+        ([*appearance("plain"), {"name": "events", "variants": []}], []),
+        ([*appearance("plain"), {"name": "events", "variants": ["click"]}], []),
+    ],
+)
+def test_open_field_overrides(overrides: list[dict], messages: list[str]) -> None:
+    assert report(with_events(), APPEARANCE, EVENT, EVENT_DATA, image(overrides=overrides)) == messages
+
+
+@pytest.mark.parametrize(
+    ("elements", "helpers"),
+    [
+        ([{"$ref": "EventData", "name": "click"}, {"$ref": "Level", "name": "swipe"}], (EVENT_DATA, LEVEL)),
+        ([{"$ref": "Level", "name": "click"}, {"$ref": "Level", "name": "swipe"}], (LEVEL,)),
+        (
+            [{"$ref": "EventData", "name": "click"}, {"name": "swipe", "type": "string", "sample": "a"}],
+            (EVENT_DATA,),
+        ),
+        ([{"$ref": "EventData", "name": "click"}, {"$ref": "Level", "inline": True}], (EVENT_DATA, LEVEL)),
+    ],
+)
+def test_open_one_of_shape(elements: list[dict], helpers: tuple[tuple[str, dict], ...]) -> None:
+    path, data = EVENT
+
+    assert report((path, data | {"oneOf": elements}), *helpers) == [
+        f"открытый oneOf: элементы ссылаются на один объект, без type и inline {COMPOSITION}"
+    ]
+
+
 def test_selectable_needs_selected() -> None:
     message = "при варианте selectable нужно обязательное свойство selected типа boolean"
     path, data = image()

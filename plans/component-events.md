@@ -244,7 +244,7 @@ KotestKit.
   - [x] Задача 10: `Event` — открытый
   - [x] Приёмка
 - PR 5: правила открытого `oneOf` соблюдают контракты и продукт
-  - [ ] Задача 11: Правила открытого `oneOf` в валидаторе
+  - [x] Задача 11: Правила открытого `oneOf` в валидаторе
   - [ ] Задача 12: Набор событий компонента продукта
   - [ ] Приёмка
 - PR 6: событие возвращает результат взаимодействием
@@ -1502,7 +1502,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `docs/project/contracts/format.md` — правило 8 и «Компоненты и базовая модель»
 - Изменить: `.coveragerc:7` — порог
 
-- [ ] 1. Падающий тест: в `tests/test_check_contracts.py` после `test_overrides`:
+- [x] 1. Падающий тест: в `tests/test_check_contracts.py` после `test_overrides`:
   ```python
   EVENT = (
       "contracts/core/event/Event.json",
@@ -1560,9 +1560,9 @@ Kotlin не меняется: генератор у массива тип не �
           f"открытый oneOf: элементы ссылаются на один объект, без type и inline {COMPOSITION}"
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `assert [] == ['overrides: поле «events» не
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `assert [] == ['overrides: поле «events» не
   уточнено …']` и `assert [] == ['открытый oneOf: …']`.
-- [ ] 3. Минимальный код: в `check_contracts` (`:94-102`) после `*_variant_messages(repo.registry, contract),` —
+- [x] 3. Минимальный код: в `check_contracts` (`:94-102`) после `*_variant_messages(repo.registry, contract),` —
   `*_open_messages(repo.registry, contract),`; в `_component_messages` после `yield from _override_messages(registry,
   contract, base)` (`:328`) — `yield from _open_field_messages(registry, contract, base)`; функции после
   `_variant_messages`:
@@ -1598,10 +1598,10 @@ Kotlin не меняется: генератор у массива тип не �
      уточняет `variants` — списком или `[]`; без уточнения — ошибка `validate.py`: забытый список не принимает все
      варианты молча.
   ```
-- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — зелёный, код выхода 0;
+- [x] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
+- [x] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — зелёный, код выхода 0;
   по строке `TOTAL … N%` — `fail_under` в `.coveragerc`, если N больше текущего.
-- [ ] 6. Коммит «Валидатор проверяет открытый oneOf и уточнение его поля».
+- [x] 6. Коммит «Валидатор проверяет открытый oneOf и уточнение его поля».
 
 ### Задача 12: Набор событий компонента продукта
 - Создать: `kotlin/models/src/desktopTest/.../BannerEvent.kt` — набор `ProductBanner`
