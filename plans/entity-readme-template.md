@@ -135,16 +135,16 @@ PR 6 — уборка:
   - [x] Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
   - [x] Приёмка
 - PR 5: README `Event` и компонентов — по шаблону
-  - [ ] Задача 10: README `Event`
-  - [ ] Задача 11: README `Badge`
-  - [ ] Задача 12: README `Image`
-  - [ ] Задача 13: README `Text`
-  - [ ] Задача 14: README `Container`
-  - [ ] Задача 15: README `Pressable`
-  - [ ] Задача 16: README `TextField`
-  - [ ] Задача 17: README `ScrollList`
-  - [ ] Задача 21: Нажатие на выключенный `Pressable` — в контракте и правилах
-  - [ ] Приёмка
+  - [x] Задача 10: README `Event`
+  - [x] Задача 11: README `Badge`
+  - [x] Задача 12: README `Image`
+  - [x] Задача 13: README `Text`
+  - [x] Задача 14: README `Container`
+  - [x] Задача 15: README `Pressable`
+  - [x] Задача 16: README `TextField`
+  - [x] Задача 17: README `ScrollList`
+  - [x] Задача 21: Нажатие на выключенный `Pressable` — в контракте и правилах
+  - [x] Приёмка
 - PR 6: старого формата README в репозитории нет
   - [ ] Задача 18: Валидатор и `sync.py` без старого формата
   - [ ] Задача 19: Ссылки и описания — на новые разделы
@@ -1039,7 +1039,7 @@ from validation.check_readmes import is_old
 ### Задача 10: README `Event`
 - Изменить: `contracts/core/event/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Event
 
@@ -1081,13 +1081,13 @@ from validation.check_readmes import is_old
   - [Потеря фокуса](samples/unfocus.json) — проверить адрес почты, когда ввод закончен.
   - [Конец списка](samples/reachEnd.json) — загрузить следующую порцию заказов.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 11: README `Badge`
 - Изменить: `contracts/components/badge/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Badge
 
@@ -1131,13 +1131,13 @@ from validation.check_readmes import is_old
   - [Точка](samples/dot.json) — без содержимого, размер `fixed`.
   - [Символ](samples/icon.json) — галочка, размер по символу и отступу.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 12: README `Image`
 - Изменить: `contracts/components/image/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Image
 
@@ -1174,13 +1174,13 @@ from validation.check_readmes import is_old
   - [Аватар «в сети»](samples/avatarOnline.json) — круглое фото с точкой у нижнего угла.
   - [Иконка приложения](samples/appIcon.json) — символ на цветном фоне со счётчиком у верхнего угла.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 13: README `Text`
 - Изменить: `contracts/components/text/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Text
 
@@ -1220,13 +1220,13 @@ from validation.check_readmes import is_old
   - [Подпись](samples/label.json) — простой текст в одном стиле.
   - [Подпись с символами](samples/iconLabel.json) — символы с обеих сторон, цвет и размер — как у текста.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 14: README `Container`
 - Изменить: `contracts/components/container/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Container
 
@@ -1246,13 +1246,13 @@ from validation.check_readmes import is_old
   - [Промо-баннер](samples/promoBanner.json) — заголовок поверх картинки, углы скруглены у контейнера.
   - [Метки товара](samples/tagCloud.json) — `Badge` в строку с переносом.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 15: README `Pressable`
 - Изменить: `contracts/components/pressable/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Pressable
 
@@ -1298,15 +1298,15 @@ from validation.check_readmes import is_old
   - [Карточка с кнопкой](samples/productCard.json) — карточка открывает товар, выключенная кнопка «Нет в наличии» на
     нажатие не отвечает.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 16: README `TextField`
 - Изменить: `contracts/components/textField/README.md` — перевод на шаблон
 
 Таблица в «Заглавных буквах и автоисправлении» — правило, а не копия контракта: на неё ссылаются `definitions/Capitalization.json:8` и `definitions/Autocorrect.json:8`. От журнала груминга текст отличается только переносом строки в «Скрытом пароле»: строка была длиннее 120 символов.
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # TextField
 
@@ -1374,15 +1374,15 @@ from validation.check_readmes import is_old
   - [Код из SMS](samples/smsCode.json) — текст по центру, фокус сразу при появлении.
   - [Выключенное поле](samples/disabledFilled.json) — текст виден, изменить его нельзя.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 17: README `ScrollList`
 - Изменить: `contracts/components/scrollList/README.md` — перевод на шаблон
 
 Текст отличается от журнала груминга (изменено при плане, 2026-12-24): в «Страницах» нет пункта об `initialPage` — он повторял `definitions/ScrollListPager.json:19` (`CTR-FILE-3`). Верен текст плана.
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # ScrollList
 
@@ -1462,8 +1462,8 @@ from validation.check_readmes import is_old
   - [Онбординг](samples/onboarding.json) — видны края соседних страниц, открывается вторая.
   - [Лента видео](samples/videoFeed.json) — страница на всё окно, следующая порция по `reachEnd`.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 21: Нажатие на выключенный `Pressable` — в контракте и правилах
 - Изменить: `contracts/components/pressable/Pressable.json:43` — описание `enabled`
@@ -1471,16 +1471,16 @@ from validation.check_readmes import is_old
 
 Контракт и пример говорят обратное тексту задачи 15: нажатие уходит к внешнему `Pressable`. Решение изменено на груминге 2026-12-24 (пункт 6/8).
 
-- [ ] 1. `contracts/components/pressable/Pressable.json:43`: описание заменить на:
+- [x] 1. `contracts/components/pressable/Pressable.json:43`: описание заменить на:
   ```json
   "description": "Доступность: false — состояние disabled, нажатие не обрабатывается и не уходит к внешнему нажимаемому элементу"
   ```
-- [ ] 2. `docs/project/contracts/files.md`, `CTR-FILE-3`: две строки под «// Разрешено — ответ на вопрос «кнопка выключена, куда уйдёт нажатие?»» заменить на:
+- [x] 2. `docs/project/contracts/files.md`, `CTR-FILE-3`: две строки под «// Разрешено — ответ на вопрос «кнопка выключена, куда уйдёт нажатие?»» заменить на:
   ```text
   Нажатие на выключенный `Pressable` не уходит к внешнему. Срабатывает только действие, заданное в дереве `disabled`.
   ```
-- [ ] 3. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 4. Дописать #417 (подтверждено пользователем на груминге): прочитать тело — `gh issue view 417 --json body --jq .body`, записать его через Write во временный файл, в конец таблицы «Не проверено» добавить строки, затем `gh issue edit 417 --body-file <файл>`. Остальное тело не меняется:
+- [x] 3. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 4. Дописать #417 (подтверждено пользователем на груминге): прочитать тело — `gh issue view 417 --json body --jq .body`, записать его через Write во временный файл, в конец таблицы «Не проверено» добавить строки, затем `gh issue edit 417 --body-file <файл>`. Остальное тело не меняется:
   ```md
   | 15 | `Event` | не приходит ли `click` после `longPress` |
   | 16 | `Badge` | получает ли нажатие на бейдж у угла компонент под ним |
@@ -1489,21 +1489,21 @@ from validation.check_readmes import is_old
   | 19 | `TextField` | не приходит ли `change`, когда `value` поменяла модель |
   | 20 | `ScrollList` | приходит ли `reachEnd` при первом показе, если все элементы сразу видны |
   ```
-- [ ] 5. Дописать #429 (подтверждено пользователем на груминге) тем же способом — в конец раздела «Проблема», отдельным абзацем:
+- [x] 5. Дописать #429 (подтверждено пользователем на груминге) тем же способом — в конец раздела «Проблема», отдельным абзацем:
   ```md
   Такая ошибка уже есть в образце `contracts/components/container/samples/productCard.json`: `pinned` стоит у ребёнка `vertical`. Образец нужно исправить вместе с проверкой, иначе `validate.py` его отклонит.
   ```
-- [ ] 6. Коммит
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `sh -c '! grep -rlx "## Назначение" contracts'` — код выхода 0: старых README нет
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `grep -q '^### Нажатие на выключенный$' contracts/components/pressable/README.md` — код выхода 0
-- [ ] Запустить `grep -q 'не уходит к внешнему нажимаемому элементу' contracts/components/pressable/Pressable.json` — код выхода 0
-- [ ] #417 и #429 дописаны
-- [ ] Что даёт этот PR — проверено: ответ на вопрос «кнопка `Pressable` выключена, куда уйдёт нажатие?» находится по заголовку в «Поведении»
+- [x] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `sh -c '! grep -rlx "## Назначение" contracts'` — код выхода 0: старых README нет
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `grep -q '^### Нажатие на выключенный$' contracts/components/pressable/README.md` — код выхода 0
+- [x] Запустить `grep -q 'не уходит к внешнему нажимаемому элементу' contracts/components/pressable/Pressable.json` — код выхода 0
+- [x] #417 и #429 дописаны
+- [x] Что даёт этот PR — проверено: ответ на вопрос «кнопка `Pressable` выключена, куда уйдёт нажатие?» находится по заголовку в «Поведении»
 
 ## PR 6: старого формата README в репозитории нет
 **Объём:** `tools/`, `tests/` — удаление старого кода; `docs/project/`, `figma-plugin/src/render.ts`, `figma/releaseChecklist.json` — ссылки и описания; `.coveragerc` — порог; 20 файлов
