@@ -145,7 +145,7 @@
   - [x] Задача 3: генератор выбирает вывод по цели, `models` передаёт `--target models`
   - [x] Приёмка
 - PR 2: модуль `renderers` компилирует и проверяет `Render`
-  - [ ] Задача 4: общий код спек на образцах
+  - [x] Задача 4: общий код спек на образцах
   - [ ] Задача 5: тестовый вывод — мост и спека `Render`
   - [ ] Задача 6: модуль `renderers`
   - [ ] Задача 7: документация
@@ -1197,8 +1197,8 @@
 
 Рефакторинг без изменения поведения: проверки прежние — `SamplesSpecOutputSpec` не меняется.
 
-- [ ] 1. Тест: не применим — новых случаев нет, поведение `SamplesSpecOutput` прежнее; его проверяет существующая `SamplesSpecOutputSpec` (тестовая роль, образец каждого вида корня, открытый `oneOf` — без проверки)
-- [ ] 2. Минимальный код: перенос тестовых ролей и выбора образцов
+- [x] 1. Тест: не применим — новых случаев нет, поведение `SamplesSpecOutput` прежнее; его проверяет существующая `SamplesSpecOutputSpec` (тестовая роль, образец каждого вида корня, открытый `oneOf` — без проверки)
+- [x] 2. Минимальный код: перенос тестовых ролей и выбора образцов
 
   `SampleRoles.kt`:
   ```kotlin
@@ -1430,10 +1430,10 @@
       }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Тестовые роли и образцы — общий код спек на образцах» — код
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Тестовые роли и образцы — общий код спек на образцах» — код
 
 ### Задача 5: тестовый вывод — мост и спека `Render`
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/RenderCallsEmitter.kt` — `<База>RenderCalls` и `<База>RenderersBridge`
