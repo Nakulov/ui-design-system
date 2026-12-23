@@ -1,0 +1,31 @@
+package io.github.nakulov.uidesign.generator.emitting
+
+import io.github.nakulov.uidesign.generator.files.TextFile
+import io.github.nakulov.uidesign.generator.linking.Declaration
+
+// Вывод для модуля renderers: на базовую модель — файл `<База>Renderers.kt` с интерфейсом отрисовки и `Render`;
+// файлы — по пути: вывод детерминирован.
+internal class RenderersOutput(
+    basePackage: String,
+    private val declarations: List<Declaration>,
+) {
+
+    private val names = KotlinNames(basePackage)
+    private val files = KotlinFiles()
+    private val renderers = RenderersEmitter(names)
+    private val implementations = BaseImplementations(declarations)
+
+    fun makeFiles(): List<TextFile> = declarations.filterIsInstance<Declaration.BaseType>()
+        .map { base -> makeFile(base) }
+        .sortedBy { file -> file.path }
+
+    private fun makeFile(base: Declaration.BaseType): TextFile {
+        val found = implementations.getImplementations(base)
+        val renderersClass = names.getRenderersClass(base.name)
+        val spec = files.makeSpec(renderersClass.packageName, renderersClass.simpleName)
+            .addType(renderers.getInterface(base, found))
+            .addFunction(renderers.getRender(base, found))
+            .build()
+        return files.toTextFile(spec)
+    }
+}

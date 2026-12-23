@@ -4,6 +4,7 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.uidesign.generator.emitting.OUTPUT_PACKAGE
 import io.github.nakulov.uidesign.generator.files.GeneratorFiles
+import io.github.nakulov.uidesign.generator.launch.GeneratorTarget
 import io.github.nakulov.uidesign.generator.reading.Problem
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -23,8 +24,9 @@ class GeneratorSpec : BehaviorSpec({
         justRun { replaceTestOutput(any()) }
     }
     val generator = Generator(
-        files,
-        OUTPUT_PACKAGE,
+        files = files,
+        basePackage = OUTPUT_PACKAGE,
+        target = GeneratorTarget.MODELS,
         sections = emptyMap(),
     )
 
@@ -40,6 +42,32 @@ class GeneratorSpec : BehaviorSpec({
                     files.readThemes()
                     files.replaceOutput(makeSampleOutput())
                     files.replaceTestOutput(makeSampleTestOutput())
+                }
+            }
+        }
+    }
+
+    given(
+        name = "цель renderers: вывод заменён интерфейсом отрисовки, тестовый вывод — мостом и спекой Render " +
+            "по образцу реализации",
+    ) {
+        every { files.readContracts() } returns makeRenderedContracts()
+        val rendering = Generator(
+            files = files,
+            basePackage = OUTPUT_PACKAGE,
+            target = GeneratorTarget.RENDERERS,
+            sections = emptyMap(),
+        )
+        `when` {
+            val problems = rendering.generate()
+            then {
+                problems shouldBe emptyList<Problem>()
+                verifySequence {
+                    files.readSchema()
+                    files.readContracts()
+                    files.readThemes()
+                    files.replaceOutput(makeRenderersOutput())
+                    files.replaceTestOutput(makeRenderersTestOutput())
                 }
             }
         }
@@ -63,8 +91,9 @@ class GeneratorSpec : BehaviorSpec({
         every { files.readSchema() } returns makeUnknownSchema()
         every { files.readContracts() } returns makeSampleContracts()
         val checking = Generator(
-            files,
-            OUTPUT_PACKAGE,
+            files = files,
+            basePackage = OUTPUT_PACKAGE,
+            target = GeneratorTarget.MODELS,
             sections = makeGeneratorSections(),
         )
         `when` {
@@ -83,8 +112,9 @@ class GeneratorSpec : BehaviorSpec({
         every { files.readSchema() } returns makeUnknownSchema()
         every { files.readContracts() } returns makeUnknownContracts()
         val checking = Generator(
-            files,
-            OUTPUT_PACKAGE,
+            files = files,
+            basePackage = OUTPUT_PACKAGE,
+            target = GeneratorTarget.MODELS,
             sections = makeGeneratorSections(),
         )
         `when` {

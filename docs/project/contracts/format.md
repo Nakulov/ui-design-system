@@ -663,6 +663,29 @@ sealed interface TextInteraction : Interaction {
 }
 ```
 
+Базовая модель получает интерфейс отрисовки `<База>Renderers` в модуле `renderers` (Compose Multiplatform):
+`@Composable`-функция на каждую реализацию библиотеки и `Other` для реализаций продукта. Выбор функции по классу модели
+— расширение `Render`, его нельзя переопределить. Значений по умолчанию у параметров нет: не компилируется ни
+забытый `modifier` или обработчик, ни реализация библиотеки без функции нового компонента.
+
+```kotlin
+interface ComponentRenderers {
+    @Composable
+    fun Text(component: Text, modifier: Modifier, interactionConsumer: (Interaction) -> Unit)
+
+    @Composable
+    fun Other(component: Component, modifier: Modifier, interactionConsumer: (Interaction) -> Unit)
+}
+
+@Composable
+fun ComponentRenderers.Render(component: Component, modifier: Modifier, interactionConsumer: (Interaction) -> Unit) {
+    when (component) {
+        is Text -> Text(component, modifier, interactionConsumer)
+        else -> Other(component, modifier, interactionConsumer)
+    }
+}
+```
+
 Именованный тип становится обёрткой над значением примитива с полем `value`:
 
 | Платформа | В коде                                                   | В JSON                                                               |

@@ -45,18 +45,26 @@ val generateModels = tasks.register<JavaExec>(name = "generateModels") {
     argumentProviders.add(
         CommandLineArgumentProvider {
             listOf(
+                "--target",
+                "models",
+                "--contracts",
                 contracts.asFile
                     .path,
+                "--schema",
                 schema.asFile
                     .path,
+                "--themes",
                 themes.asFile
                     .path,
+                "--output",
                 generatedDir.get()
                     .asFile
                     .path,
+                "--test-output",
                 generatedTestDir.get()
                     .asFile
                     .path,
+                "--package",
                 basePackage,
             )
         },
@@ -67,8 +75,12 @@ kotlin {
     jvm(name = "desktop")
     android {
         namespace = "$basePackage.models"
-        compileSdk = 36
-        minSdk = 24
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
+        minSdk = libs.versions.android.minSdk.get().toInt()
     }
     sourceSets {
         commonMain {

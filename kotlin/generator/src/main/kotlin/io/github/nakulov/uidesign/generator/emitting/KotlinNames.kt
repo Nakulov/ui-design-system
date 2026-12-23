@@ -14,6 +14,16 @@ private const val SERIALIZER_SUFFIX = "Serializer"
 private const val PLURAL = "s"
 private const val JSON_PACKAGE = "kotlinx.serialization.json"
 private const val JSON_CLASS = "Json"
+private const val COMPOSE_RUNTIME_PACKAGE = "androidx.compose.runtime"
+private const val COMPOSE_UI_PACKAGE = "androidx.compose.ui"
+private const val COMPOSABLE_CLASS = "Composable"
+private const val MODIFIER_CLASS = "Modifier"
+private const val RENDERERS_SUFFIX = "Renderers"
+private const val CALLS_SUFFIX = "RenderCalls"
+private const val BRIDGE_SUFFIX = "RenderersBridge"
+private const val SPEC_SUFFIX = "RenderersSpec"
+private const val KOTEST_STYLE_PACKAGE = "io.kotest.core.spec.style"
+private const val BEHAVIOR_SPEC_CLASS = "BehaviorSpec"
 
 // Пакет на сущность: `<база>.<слой>.<сущность в нижнем регистре>`, рукописные типы — в `<база>.runtime`, машинерия
 // формата JSON — в `<база>.runtime.json`; свой сериализатор типа — объект `<Тип>Serializer` рядом с типом.
@@ -36,6 +46,9 @@ internal class KotlinNames(
         val SERIAL_NAME = ClassName(SERIALIZATION, SERIAL_NAME_CLASS)
         val JSON = ClassName(JSON_PACKAGE, JSON_CLASS)
         val SERIALIZER = MemberName(SERIALIZATION, SERIALIZER_FUNCTION)
+        val COMPOSABLE = ClassName(COMPOSE_RUNTIME_PACKAGE, COMPOSABLE_CLASS)
+        val MODIFIER = ClassName(COMPOSE_UI_PACKAGE, MODIFIER_CLASS)
+        val BEHAVIOR_SPEC = ClassName(KOTEST_STYLE_PACKAGE, BEHAVIOR_SPEC_CLASS)
 
         fun toPascal(name: String): String = name.replaceFirstChar { char -> char.uppercaseChar() }
 
@@ -70,6 +83,18 @@ internal class KotlinNames(
     fun getSerialName(name: Name): String = "${name.entity}/${name.simple}"
 
     fun getRootClass(simple: String): ClassName = ClassName(basePackage, simple)
+
+    // Интерфейс отрисовки базовой модели: `Component` → `ComponentRenderers` в пакете `Component`.
+    fun getRenderersClass(name: Name): ClassName = ClassName(getPackage(name), "${name.simple}$RENDERERS_SUFFIX")
+
+    // Мост спеки `Render` к моку: `Component` → `ComponentRenderCalls` в пакете `Component`.
+    fun getCallsClass(name: Name): ClassName = ClassName(getPackage(name), "${name.simple}$CALLS_SUFFIX")
+
+    // Реализация интерфейса отрисовки, которая передаёт вызовы в мост: `ComponentRenderersBridge`.
+    fun getBridgeClass(name: Name): ClassName = ClassName(getPackage(name), "${name.simple}$BRIDGE_SUFFIX")
+
+    // Спека `Render` базовой модели: `ComponentRenderersSpec`.
+    fun getRenderersSpecClass(name: Name): ClassName = ClassName(getPackage(name), "${name.simple}$SPEC_SUFFIX")
 
     // `component<T>()` у базовой модели `Component`.
     fun getBaseFunction(name: Name): MemberName = MemberName(getPackage(name), toCamel(name.simple))
