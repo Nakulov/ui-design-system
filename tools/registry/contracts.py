@@ -236,7 +236,8 @@ def variant_errors(value: object, variants: list[str], at: str) -> Iterator[str]
     Компоненты — docs/project/contracts/format.md, «Компоненты и базовая модель».
 
     Args:
-        value: Верно записанное значение `enum` или `oneOf`: имя варианта или объект с одним ключом.
+        value: Верно записанное значение `enum` или `oneOf`: имя варианта или объект с одним ключом; у массива —
+            его элемент.
         variants: Варианты, которые поле принимает в компоненте.
         at: Путь к значению.
 
@@ -689,7 +690,10 @@ class Registry:  # noqa: D101
         if kind is None:
             return
         for i, item in enumerate(value):
-            yield from self.value_errors(item, kind, f"{at}[{i}]")
+            errors = list(self.value_errors(item, kind, f"{at}[{i}]"))
+            yield from errors
+            if not errors and "variants" in prop:
+                yield from variant_errors(item, prop["variants"], f"{at}[{i}]")
         if prop.get("uniqueVariants"):
             names = [next(iter(item)) if isinstance(item, dict) else item for item in value]
             for name in {n for n in names if names.count(n) > 1}:

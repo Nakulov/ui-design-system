@@ -216,7 +216,7 @@ KotestKit.
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: уточнение ограничивает варианты элементов массива
-  - [ ] Задача 1: Валидатор деревьев сверяет элементы массива с `variants`
+  - [x] Задача 1: Валидатор деревьев сверяет элементы массива с `variants`
   - [ ] Задача 2: Уточнение массива и пустой `variants` в правилах контракта
   - [ ] Задача 3: Образец массива — из `variants`
   - [ ] Приёмка
@@ -257,7 +257,7 @@ KotestKit.
 - Изменить: `tools/registry/contracts.py:691-692` — проверка варианта элемента
 - Изменить: `tests/test_contracts.py` — случаи после `test_overrides_narrow_base_fields` (`:239-244`)
 
-- [ ] 1. Падающий тест: элемент массива не из `variants` уточнения — ошибка с индексом; пустой `variants` — любой
+- [x] 1. Падающий тест: элемент массива не из `variants` уточнения — ошибка с индексом; пустой `variants` — любой
   элемент ошибка, без поля — ошибок нет. В `tests/test_contracts.py` после `test_overrides_narrow_base_fields`:
   ```python
   MARKS_BASE = {
@@ -299,9 +299,9 @@ KotestKit.
 
       assert list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge")) == messages
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `assert [] == ['badge.marks[0]: «control» вне variants (plain)']`
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `assert [] == ['badge.marks[0]: «control» вне variants (plain)']`
   (и тот же вид у случая `[]` с `plain`).
-- [ ] 3. Минимальный код: в `property_value_errors` (`contracts.py:691-692`) цикл по элементам (строки `kind` выше
+- [x] 3. Минимальный код: в `property_value_errors` (`contracts.py:691-692`) цикл по элементам (строки `kind` выше
   не трогать) —
   ```python
           for i, item in enumerate(value):
@@ -311,11 +311,11 @@ KotestKit.
                   yield from variant_errors(item, prop["variants"], f"{at}[{i}]")
   ```
   Docstring `variant_errors` (`:233-245`): в `Args` строку `value:` дополнить — «…; у массива — его элемент».
-- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_contracts.py --no-cov` — зелёный.
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — зелёный (`ruff check` сообщает `C901` у
+- [x] 4. Запустить `ruff format`, затем `pytest tests/test_contracts.py --no-cov` — зелёный.
+- [x] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — зелёный (`ruff check` сообщает `C901` у
   `property_value_errors` — вынести цикл по элементам в метод `item_errors(self, prop, kind, value, at)` с тем же
   телом; правило в `noqa` не добавлять, PY-LINT-7).
-- [ ] 6. Коммит «Валидатор деревьев сверяет элементы массива с variants уточнения».
+- [x] 6. Коммит «Валидатор деревьев сверяет элементы массива с variants уточнения».
 
 ### Задача 2: Уточнение массива и пустой `variants` в правилах контракта
 - Изменить: `tools/validation/check_contracts.py:359-368` — `_narrowed_variant_messages` по полю или элементам; новая `_field_target`
