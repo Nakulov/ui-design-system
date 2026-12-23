@@ -78,6 +78,12 @@ KotestKit.
 - Изменить: `.coveragerc:7` — порог покрытия по замеру, если вырос
 
 Списки событий компонентов в контрактах (PR 2):
+- Изменить: `tools/registry/contracts.py:208-213` — `takes_no_items`: массив с пустым `variants` уточнения
+- Изменить: `tools/generation/samples.py:13,68` — пустой `variants` через `takes_no_items`
+- Изменить: `tools/validation/check_samples.py:7,115` — проверка `max` пропускает массив без вариантов
+- Изменить: `tests/test_check_samples.py` — `max` без массива с пустым `variants`
+- Изменить: `docs/project/contracts/files.md:89` — правило `max.json`
+- Изменить: `.coveragerc:8` — порог покрытия по замеру, если вырос
 - Изменить: `contracts/components/{container,pressable,text,image,textField,scrollList,badge}/<Имя>.json` — уточнение `events`
 - Изменить: `contracts/components/{badge,textField,scrollList}/samples/max.json` — порождены `sync.py`
 - Изменить: `contracts/core/event/README.md:9-11,165-167` — набор событий задаёт контракт компонента
@@ -178,7 +184,10 @@ KotestKit.
   - «чужое событие не компилируется» — не автотест (тест, который не компилируется, сборку не проходит): ручная
     проверка в приёмке PR 4; разбор чужого события проверяет `UiDesignJsonSpec`; «вариант набора — вариант `Event`»
     закрепляет функция данных теста с типом результата `Event.Click`;
-  - пустой набор (`Badge`) — пустой `sealed interface BadgeEvent : Event` и сериализатор с `emptyList()`.
+  - пустой набор (`Badge`) — пустой `sealed interface BadgeEvent : Event` и сериализатор с `emptyList()`;
+  - проверка `max` пропускает массив с пустым `variants` уточнения (`Badge.events`): `"events": []` в `max.json`
+    нарушает правило 5 «Записи значений», а модель Kotlin на `[]` бросает исключение (решение пользователя при
+    выполнении PR 2, задача 4).
 - Как вписывается в систему: JSON → `BaseSerializer` → сериализатор компонента →
   `UniqueVariantsSerializer(<Компонент>EventSerializer)`; запись прежняя; продукт регистрирует только
   `component<Banner>()`, сериализатор набора указан у поля.
@@ -222,26 +231,27 @@ KotestKit.
   - [x] Задача 3: Образец массива — из `variants`
   - [x] Приёмка
 - PR 2: события компонента — списком в его контракте
-  - [ ] Задача 4: Списки событий семи компонентов
+  - [ ] ➕ Задача 4: Проверка `max` пропускает массив без вариантов
+  - [ ] Задача 5: Списки событий семи компонентов
   - [ ] Приёмка
 - PR 3: генератор выпускает открытый `oneOf` и наборы реализаций
-  - [ ] Задача 5: Поле `open` в формате и схеме
-  - [ ] Задача 6: Вывод открытого `oneOf` и наборов
-  - [ ] Задача 7: Связывание открытого `oneOf` и наборов реализаций
-  - [ ] Задача 8: Образцы открытого `oneOf` вне `SamplesSpec`
+  - [ ] Задача 6: Поле `open` в формате и схеме
+  - [ ] Задача 7: Вывод открытого `oneOf` и наборов
+  - [ ] Задача 8: Связывание открытого `oneOf` и наборов реализаций
+  - [ ] Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
   - [ ] Приёмка
 - PR 4: у компонента в Kotlin — свой тип набора событий
-  - [ ] Задача 9: `Event` — открытый
+  - [ ] Задача 10: `Event` — открытый
   - [ ] Приёмка
 - PR 5: правила открытого `oneOf` соблюдают контракты и продукт
-  - [ ] Задача 10: Правила открытого `oneOf` в валидаторе
-  - [ ] Задача 11: Набор событий компонента продукта
+  - [ ] Задача 11: Правила открытого `oneOf` в валидаторе
+  - [ ] Задача 12: Набор событий компонента продукта
   - [ ] Приёмка
 - PR 6: событие возвращает результат взаимодействием
-  - [ ] Задача 12: `results` в формате, схеме и валидаторе
-  - [ ] Задача 13: Вывод взаимодействия
-  - [ ] Задача 14: Связывание взаимодействия
-  - [ ] Задача 15: Результаты событий `TextField`
+  - [ ] Задача 13: `results` в формате, схеме и валидаторе
+  - [ ] Задача 14: Вывод взаимодействия
+  - [ ] Задача 15: Связывание взаимодействия
+  - [ ] Задача 16: Результаты событий `TextField`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -478,11 +488,106 @@ KotestKit.
 - [x] Документация: `format.md` — обновлён в задаче 2
 
 ## PR 2: события компонента — списком в его контракте
-**Объём:** семь контрактов компонентов и три `max.json` — списки событий; README события, `TextField` и `Pressable` —
-валидатор проверяет события; ≈ 13 файлов. Kotlin не меняется: генератор у массива тип не сужает
-(`FieldLinker.kt:60`).
+**Объём:** `tools/registry/contracts.py`, `tools/generation/samples.py`, `tools/validation/check_samples.py` и его тест —
+проверка `max` пропускает массив без вариантов; `files.md` — правило; `.coveragerc`; семь контрактов компонентов и три
+`max.json` — списки событий; README события, `TextField` и `Pressable` — валидатор проверяет события; ≈ 19 файлов.
+Kotlin не меняется: генератор у массива тип не сужает (`FieldLinker.kt:60`), `SamplesSpec` только разбирает и
+записывает образцы — набор свойств `max` не проверяет.
 
-### Задача 4: Списки событий семи компонентов
+### Задача 4: Проверка `max` пропускает массив без вариантов
+- Изменить: `tools/registry/contracts.py:208-213` — новая `takes_no_items` после `has_default`
+- Изменить: `tools/generation/samples.py:13,68` — пустой `variants` массива через `takes_no_items`
+- Изменить: `tools/validation/check_samples.py:7,115` — в `missing` нет поля, которое не принимает элементов
+- Изменить: `tests/test_check_samples.py` — после `test_generated_samples_stale`
+- Изменить: `docs/project/contracts/files.md:89` — строка `max.json`
+- Изменить: `.coveragerc:8` — порог по замеру
+
+Задача — первым коммитом PR 2: `Badge` из задачи 5 (`variants: []`) без неё не проходит `validate.py` — `max.json:
+модель.Badge: в max все свойства, нет: events`. `"events": []` в `max.json` не пишем: пустой массив не используется
+(`format.md`, «Запись значений», правило 5), а модель Kotlin на `[]` бросает исключение (`require`, `RequireCode.kt:67`).
+Решение пользователя: проверка `max` пропускает поле-массив с пустым `variants` уточнения — элементов у него нет.
+
+- [ ] 1. Падающий тест: в `tests/test_check_samples.py` после `test_generated_samples_stale`:
+  ```python
+  def test_max_without_array_of_empty_variants() -> None:
+      folder = Path("contracts/components/badge")
+      base = Contract(
+          ROOT / "contracts/core/component/Component.json",
+          {
+              "name": "Component",
+              "type": "base",
+              "properties": [
+                  {"name": "id", "type": "string", "required": True},
+                  {"name": "marks", "type": "array", "items": {"$ref": "Look"}, "required": False},
+              ],
+          },
+      )
+      look = Contract(
+          ROOT / "contracts/core/component/definitions/Look.json",
+          {"name": "Look", "type": "enum", "values": [{"name": "plain"}]},
+      )
+      badge = Contract(
+          ROOT / folder / "Badge.json",
+          {
+              "name": "Badge",
+              "type": "object",
+              "extends": "core/component/Component",
+              "overrides": [{"name": "marks", "variants": []}],
+          },
+      )
+      json = {folder / f"samples/{name}.json": {"Badge": {"id": "id"}} for name in ("min", "max")}
+      repo = Repo(files=frozenset(json), registry=Registry([base, look, badge]), json=json)
+
+      assert [str(problem) for problem in check_samples(repo)] == []
+  ```
+  `min` и `max` совпадают с генератором: `max` без `marks` (задача 3), поэтому сообщение «образец устарел» не
+  появляется — тест ловит только проверку набора свойств.
+- [ ] 2. Запустить `pytest tests/test_check_samples.py --no-cov` — падает: `assert
+  ['contracts/components/badge/samples/max.json: модель.Badge: в max все свойства, нет: marks'] == []`.
+- [ ] 3. Минимальный код. Пустой `variants` массива сейчас узнаёт только генератор образцов (`samples.py:68`, задача 3);
+  правило выносится в `registry`, и генератор и проверка вызывают одну функцию. В `tools/registry/contracts.py` после
+  `has_default` (`:208-213`):
+  ```python
+  def takes_no_items(prop: dict[str, Any]) -> bool:
+      """Поле-массив, которому уточнение компонента не оставило вариантов: в данных его нет.
+
+      Пустой массив не используется (docs/project/contracts/format.md, «Запись значений», правило 5; «Компоненты и
+      базовая модель»).
+
+      Args:
+          prop: Свойство после `narrowed`.
+
+      Returns:
+          True, если у массива `variants` уточнения пустой.
+      """
+      return prop.get("type") == "array" and prop.get("variants") == []
+  ```
+  `tools/generation/samples.py`: импорт (`:13`) — `from registry.contracts import NAMED, has_default, takes_no_items`;
+  условие (`:68`) — было `if prop.get("variants") == []:` → стало `if takes_no_items(prop):` (комментарий и `continue`
+  под ним — прежние).
+  `tools/validation/check_samples.py`: импорт (`:7`) — добавить `takes_no_items` после `has_default`; строка `missing`
+  (`:115`) —
+  ```python
+          missing = [p["name"] for p in properties if p["name"] not in node and not takes_no_items(p)]
+  ```
+  `docs/project/contracts/files.md`, «Образцы», строка таблицы `max.json` (`:89`) — было «Во всех объектах значения все
+  свойства.» → стало «Во всех объектах значения все свойства, кроме массива с пустым `variants` уточнения (пункт 4).»
+  (ширину колонок таблицы выровнять). Пункт 4 уже говорит, что такое поле в образец не записывается (задача 3), а
+  `format.md`, «Компоненты и базовая модель», — что оно в данных не указывается (задача 2): строка таблицы им больше не
+  противоречит.
+- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_check_samples.py --no-cov` и
+  `pytest tests/test_samples.py --no-cov` — зелёный.
+- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — зелёный, код выхода 0.
+  `validate.py` проверяет рабочую папку, где уже лежат незакоммиченные изменения задачи 5 (`Badge.json` с
+  `variants: []`, `badge/samples/max.json` без `events`): ошибка `в max все свойства, нет: events` уходит, других нет;
+  без этих изменений уточнений с пустым `variants` нет, и вывод тот же. По строке `TOTAL … N%` вывода `pytest`: если N
+  (округлённое вниз) больше `fail_under = 94` в `.coveragerc` — поставить `fail_under = N`.
+- [ ] 6. Коммит — только файлы этой задачи и отметки плана. Из корня рабочей папки `git add
+  tools/registry/contracts.py tools/generation/samples.py tools/validation/check_samples.py tests/test_check_samples.py
+  docs/project/contracts/files.md plans/component-events.md` (и `.coveragerc`, если менялся); `git diff --cached
+  --stat` — только эти файлы. Коммит «Образец max не требует массив без вариантов».
+
+### Задача 5: Списки событий семи компонентов
 - Изменить: `contracts/components/{container,pressable,text,image,textField,scrollList,badge}/<Имя>.json` — уточнение `events`
 - Изменить: `contracts/components/{badge,textField,scrollList}/samples/max.json` — порождены `sync.py`
 - Изменить: `contracts/core/event/README.md:9-11,165-167` — набор событий задаёт контракт
@@ -551,19 +656,23 @@ KotestKit.
 - [ ] 6. Коммит «У каждого компонента — свой список событий».
 
 ### Приёмка
+- [ ] Запустить `ruff format --check` — код выхода 0
+- [ ] Запустить `ruff check` — код выхода 0
 - [ ] Запустить `python3 tools/validate.py` — код выхода 0
 - [ ] Запустить `pytest` — код выхода 0
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
 - [ ] Что даёт этот PR — проверено: `validate_model.py` на копии `contracts/components/text/samples/max.json` с
   `change` вместо `click` во временной папке — ошибка `«change» вне variants (click, longPress)`
-- [ ] Крайние случаи обработаны: у `Badge` событий в `max.json` нет, его дерево с `click` — ошибка
-- [ ] Документация: README события, `TextField`, `Pressable` — обновлены в задаче 4
+- [ ] Крайние случаи обработаны: у `Badge` событий в `max.json` нет, и проверка `max` его принимает (тест задачи 4,
+  `validate.py` без `в max все свойства, нет: events`); его дерево с `click` — ошибка
+- [ ] Документация: `files.md` — строка `max.json` обновлена в задаче 4; README события, `TextField`, `Pressable` —
+  обновлены в задаче 5
 
 ## PR 3: генератор выпускает открытый `oneOf` и наборы реализаций
 **Объём:** `format.md`, схема, `Constructs.kt` — поле `open`; генератор (связывание, вывод, спека образцов) и его
 тесты — открытый `oneOf` и наборы; ≈ 19 файлов. Модели не меняются: `"open": true` в контрактах появится в PR 4.
 
-### Задача 5: Поле `open` в формате и схеме
+### Задача 6: Поле `open` в формате и схеме
 - Изменить: `docs/project/contracts/format.md` — таблица полей, правило 8 «Композиции типов»
 - Изменить: `schemas/contract.schema.json:50-99` — свойство `open`, условие «только у `oneOf`»
 - Изменить: `kotlin/generator/.../reading/Constructs.kt` — `OPEN`
@@ -614,7 +723,7 @@ KotestKit.
   (без «генератор не знает «open»»).
 - [ ] 6. Коммит «Открытый oneOf в формате и схеме».
 
-### Задача 6: Вывод открытого `oneOf` и наборов
+### Задача 7: Вывод открытого `oneOf` и наборов
 - Изменить: `kotlin/generator/.../linking/Declaration.kt` — `OpenType`, `UnionType.parent`
 - Создать: `kotlin/generator/.../emitting/OpenEmitter.kt` — интерфейс открытого `oneOf`
 - Изменить: `kotlin/generator/.../emitting/UnionEmitter.kt` — суперинтерфейсы набора и его вариантов
@@ -902,7 +1011,7 @@ KotestKit.
 - [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
 - [ ] 5. Коммит «Генератор выводит открытый oneOf и наборы его вариантов».
 
-### Задача 7: Связывание открытого `oneOf` и наборов реализаций
+### Задача 8: Связывание открытого `oneOf` и наборов реализаций
 - Изменить: `kotlin/generator/.../linking/ContractIndex.kt` — `findOpenItem`, `getSubsetName`
 - Изменить: `kotlin/generator/.../linking/FieldLinker.kt:17-72` — тип набора у поля открытого `oneOf`
 - Изменить: `kotlin/generator/.../linking/DeclarationLinker.kt` — `OpenType`, `findNarrowedTypes`
@@ -1168,7 +1277,7 @@ KotestKit.
 - [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
 - [ ] 6. Коммит «Генератор связывает открытый oneOf и наборы реализаций».
 
-### Задача 8: Образцы открытого `oneOf` вне `SamplesSpec`
+### Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
 - Изменить: `kotlin/generator/.../emitting/SamplesSpecOutput.kt:106-128` — пропуск образцов открытого `oneOf`
 - Изменить: `kotlin/generator/src/test/.../emitting/SamplesSpecOutputSpec.kt`, `SamplesSpecOutputSpecData.kt` — открытый `Gesture`
 
@@ -1216,13 +1325,13 @@ KotestKit.
   `oneOf` зелёные; `git -C /Users/nakulov/projects/ui-design-system diff --stat dev -- contracts kotlin/models` — пусто
   (модели и контракты не меняются)
 - [ ] Крайние случаи обработаны: пустой набор — `emptyList()`; объект элементов без поля-ссылки — без своего класса
-- [ ] Документация: `format.md` — поле `open`, правило 8 (задача 5)
+- [ ] Документация: `format.md` — поле `open`, правило 8 (задача 6)
 
 ## PR 4: у компонента в Kotlin — свой тип набора событий
 **Объём:** `Event.json` — `"open": true`; README события и компонентов, `format.md` — модель; `UiDesignJsonSpec` и
 его данные — разбор наборов; ≈ 10 файлов.
 
-### Задача 9: `Event` — открытый
+### Задача 10: `Event` — открытый
 - Изменить: `contracts/core/event/Event.json` — `"open": true`
 - Изменить: `contracts/core/event/README.md:122-151` — модель и использование
 - Изменить: `contracts/components/{badge,image,text,container}/README.md`, `textField/README.md:48` — тип `events`
@@ -1380,13 +1489,13 @@ KotestKit.
   временный тест удалить, не коммитить
 - [ ] Крайние случаи обработаны: `BadgeEvent.kt` — пустой `sealed interface`, сериализатор с `emptyList()`; образцы
   `core/event/samples/` в `SamplesSpec.kt` нет
-- [ ] Документация: `format.md`, README события и компонентов — обновлены в задаче 9
+- [ ] Документация: `format.md`, README события и компонентов — обновлены в задаче 10
 
 ## PR 5: правила открытого `oneOf` соблюдают контракты и продукт
 **Объём:** `tools/validation/check_contracts.py` и его тест — форма открытого `oneOf` и обязательное уточнение;
 `format.md` — правило; `.coveragerc`; `desktopTest` — набор событий компонента продукта; ≈ 9 файлов.
 
-### Задача 10: Правила открытого `oneOf` в валидаторе
+### Задача 11: Правила открытого `oneOf` в валидаторе
 - Изменить: `tools/validation/check_contracts.py` — `_open_messages`, `_open_field_messages`
 - Изменить: `tests/test_check_contracts.py` — два теста
 - Изменить: `docs/project/contracts/format.md` — правило 8 и «Компоненты и базовая модель»
@@ -1482,7 +1591,7 @@ KotestKit.
               )
   ```
   `format.md`: в правило 8 «Композиции типов» после «…без `type` и `inline`» — « (иначе — ошибка `validate.py`)»; в
-  «Компоненты и базовая модель», правило 5, после абзаца о поле-массиве (задача 4):
+  «Компоненты и базовая модель», правило 5, после абзаца о поле-массиве (задача 2):
   ```markdown
      Поле со ссылкой на открытый `oneOf` ([Композиция типов](#композиция-типов), правило 8) каждый компонент
      уточняет `variants` — списком или `[]`; без уточнения — ошибка `validate.py`: забытый список не принимает все
@@ -1493,14 +1602,14 @@ KotestKit.
   по строке `TOTAL … N%` — `fail_under` в `.coveragerc`, если N больше текущего.
 - [ ] 6. Коммит «Валидатор проверяет открытый oneOf и уточнение его поля».
 
-### Задача 11: Набор событий компонента продукта
+### Задача 12: Набор событий компонента продукта
 - Создать: `kotlin/models/src/desktopTest/.../BannerEvent.kt` — набор `ProductBanner`
 - Создать: `kotlin/models/src/desktopTest/.../BannerEventSerializer.kt` — его сериализатор
 - Изменить: `kotlin/models/src/desktopTest/.../ProductBanner.kt:35-36` — поле `events`
 - Изменить: `kotlin/models/src/desktopTest/.../UiDesignJsonSpec.kt`, `UiDesignJsonSpecData.kt` — три теста
 
 - [ ] 1. Тест: в `UiDesignJsonSpecData.kt` (`FIRST_PAYLOAD`, `SECOND_PAYLOAD`, импорты `JsonPayload` и `JsonPrimitive`
-  — из задачи 9; новый импорт `io.github.nakulov.uidesign.core.component.component`, `kotlinx.serialization.json.Json`):
+  — из задачи 10; новый импорт `io.github.nakulov.uidesign.core.component.component`, `kotlinx.serialization.json.Json`):
   ```kotlin
   const val BANNER_EVENTS_JSON = """{"ProductBanner":{"title":"Скидка","events":[{"click":{"payload":1}},""" +
       """{"swipe":{"payload":2}}]}}"""
@@ -1622,16 +1731,16 @@ KotestKit.
 - [ ] Запустить `python3 tools/validate.py` — код выхода 0
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
 - [ ] Что даёт этот PR — проверено: контракт компонента без уточнения `events` и открытый `oneOf` с разными объектами
-  — ошибки `validate.py` (тесты задачи 10); продукт разбирает свой набор (задача 11)
+  — ошибки `validate.py` (тесты задачи 11); продукт разбирает свой набор (задача 12)
 - [ ] Крайние случаи обработаны: `[]` — уточнение принято; повтор события продукта — ошибка разбора
-- [ ] Документация: `format.md` — обновлён в задаче 10
+- [ ] Документация: `format.md` — обновлён в задаче 11
 
 ## PR 6: событие возвращает результат взаимодействием
 **Объём:** `format.md`, схема, `Constructs.kt`, валидатор и его тест — `results`; `runtime/Interaction.kt` и генератор
 с тестами — `<Компонент>Interaction`; `TextField.json`, README события — результаты `TextField`; `.coveragerc`;
 ≈ 19 файлов.
 
-### Задача 12: `results` в формате, схеме и валидаторе
+### Задача 13: `results` в формате, схеме и валидаторе
 - Изменить: `docs/project/contracts/format.md` — строка `results`, абзац
 - Изменить: `schemas/contract.schema.json:634-672` — `results` в `$defs/override`
 - Изменить: `kotlin/generator/.../reading/Constructs.kt` — `RESULTS`
@@ -1639,7 +1748,7 @@ KotestKit.
 - Изменить: `tests/test_check_contracts.py` — случаи `test_open_field_overrides`
 - Изменить: `.coveragerc:7` — порог
 
-- [ ] 1. Падающий тест: в `parametrize` `test_open_field_overrides` (задача 10) — случаи
+- [ ] 1. Падающий тест: в `parametrize` `test_open_field_overrides` (задача 11) — случаи
   ```python
           ([*appearance("plain"), {"name": "events", "variants": ["click"], "results": {"click": {"type": "string"}}}], []),
           (
@@ -1702,7 +1811,7 @@ KotestKit.
   «Компоненты и базовая модель», правило 5 — строка таблицы после `variants`:
   `| `results` | Результат вариантов поля открытого `oneOf`: ключ — вариант из `variants`, значение — `$ref` или `type`, как у `items`. |`
   (ширину колонок выровнять); в абзаце «`name` обязательно…» после «`variants`, `default` или оба» — «; `results` —
-  только вместе с `variants`»; после абзаца об открытом `oneOf` (задача 10):
+  только вместе с `variants`»; после абзаца об открытом `oneOf` (задача 11):
   ```markdown
      `results` — только у поля открытого `oneOf`: что событие возвращает приложению вместе с `payload` (у `TextField`
      — текущее значение `TextFieldValue`). Варианта нет в `results` — результата нет. Генераторы выпускают по нему
@@ -1713,7 +1822,7 @@ KotestKit.
   `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL` (без «генератор не знает «results»»); `fail_under` — по замеру.
 - [ ] 6. Коммит «Уточнение открытого oneOf записывает результат событий».
 
-### Задача 13: Вывод взаимодействия
+### Задача 14: Вывод взаимодействия
 - Создать: `kotlin/models/src/commonMain/.../runtime/Interaction.kt` — общий интерфейс
 - Изменить: `kotlin/generator/.../linking/Declaration.kt` — `InteractionType`
 - Создать: `kotlin/generator/.../emitting/InteractionEmitter.kt` — `sealed interface` взаимодействия
@@ -1721,7 +1830,7 @@ KotestKit.
 - Изменить: `kotlin/generator/.../emitting/KotlinOutput.kt` — вывод `InteractionType`
 - Изменить: `kotlin/generator/src/test/.../emitting/KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt` — случай
 
-- [ ] 1. Тест: в `KotlinOutputSpec.kt` после случаев задачи 6 —
+- [ ] 1. Тест: в `KotlinOutputSpec.kt` после случаев задачи 7 —
   ```kotlin
           case(
               arg1 = "взаимодействие — вариант на событие набора, value по results",
@@ -1865,7 +1974,7 @@ KotestKit.
 - [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check`, `kotlin/gradlew -p kotlin :models:check` — зелёный.
 - [ ] 5. Коммит «Генератор выводит взаимодействие компонента».
 
-### Задача 14: Связывание взаимодействия
+### Задача 15: Связывание взаимодействия
 - Изменить: `kotlin/generator/.../linking/ContractGraph.kt:70-80` — ссылки `results` в графе
 - Изменить: `kotlin/generator/.../linking/DeclarationLinker.kt` — `makeSubsetTypes`, `makeInteraction`
 - Изменить: `kotlin/generator/src/test/.../linking/LinkerSpec.kt`, `LinkerSpecData.kt` — `results` у `Tile`
@@ -1953,7 +2062,7 @@ KotestKit.
           .flatMap { results -> results.keys.mapNotNull { variant -> results.findChild(variant) } }
   ```
   `DeclarationLinker.kt` — константы файла `private const val INTERACTION_SUFFIX = "Interaction"`,
-  `private const val EVENT_FIELD = "event"`. В `findNarrowedTypes` (задача 7) ветку `else` — вызов
+  `private const val EVENT_FIELD = "event"`. В `findNarrowedTypes` (задача 8) ветку `else` — вызов
   `makeSubsetTypes(owner = source, open = open, override = override)` вместо `listOf(makeSubset(…))`; новые функции:
   ```kotlin
       // У набора с вариантами — взаимодействие; у пустого (`BadgeEvent`) — нет.
@@ -2014,14 +2123,14 @@ KotestKit.
 - [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
 - [ ] 6. Коммит «Генератор связывает взаимодействие с результатами событий».
 
-### Задача 15: Результаты событий `TextField`
+### Задача 16: Результаты событий `TextField`
 - Изменить: `contracts/components/textField/TextField.json` — `results` у уточнения `events`
 - Изменить: `contracts/core/event/README.md:33-35` — что возвращают события `TextField`
 - Изменить: `docs/project/contracts/format.md` — «Типы в коде»: взаимодействие `Interaction`
 
 Тест: не применим — правка контракта и документации; проверка — `validate.py` и `kotlin build` (компилируется
 `TextFieldInteraction`).
-- [ ] 1. В уточнении `events` контракта `TextField.json` (задача 4) после `variants` —
+- [ ] 1. В уточнении `events` контракта `TextField.json` (задача 5) после `variants` —
   ```json
         "results": {
           "change": {
@@ -2047,7 +2156,7 @@ KotestKit.
   ([Типы в коде](../../../docs/project/contracts/format.md#типы-в-коде)). У остальных событий результата нет: данные — в
   `payload`.
   ```
-  и `format.md`, «Типы в коде», после абзаца о наборах (задача 9):
+  и `format.md`, «Типы в коде», после абзаца о наборах (задача 10):
   ````markdown
   У реализации с непустым набором — взаимодействие `sealed interface <Реализация>Interaction : Interaction`
   (`Interaction` — в `runtime`): вариант на вариант набора, поле `event` — событие набора, `value` — результат по
@@ -2078,10 +2187,10 @@ KotestKit.
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
 - [ ] Что даёт этот PR — проверено: `TextFieldInteraction` с `value`, `TextInteraction.Click` без `value`, у `Badge`
   взаимодействия нет
-- [ ] Крайние случаи обработаны: `results` не из `variants` и у поля не открытого `oneOf` — ошибки (задача 12); тип
-  только из `results` достижим (задача 14)
+- [ ] Крайние случаи обработаны: `results` не из `variants` и у поля не открытого `oneOf` — ошибки (задача 13); тип
+  только из `results` достижим (задача 15)
 - [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `format.md`, `contracts/core/event/README.md` — обновлены в задачах 12 и 15
+- [ ] Документация: `format.md`, `contracts/core/event/README.md` — обновлены в задачах 13 и 16
 
 ## Открыто
 - Документация плагина (`figma-plugin/src/documentation.ts:190`) у `Badge` покажет `events ()`, у остальных — список
