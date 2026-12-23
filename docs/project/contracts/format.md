@@ -649,6 +649,20 @@ data class Text(…, override val events: Set<TextEvent>? = null) : Component
 Продукт пишет набор своего компонента так же; сериализатор набора — наследник `OneOfSerializer` из `runtime.json`,
 как у сгенерированных.
 
+У реализации с непустым набором — взаимодействие `sealed interface <Реализация>Interaction : Interaction`
+(`Interaction` — в `runtime`): вариант на вариант набора, поле `event` — событие набора, `value` — результат по
+`results`. Реализация компонента отправляет взаимодействие приложению.
+
+```kotlin
+sealed interface TextFieldInteraction : Interaction {
+    data class Change(override val event: TextFieldEvent.Change, val value: TextFieldValue) : TextFieldInteraction
+}
+
+sealed interface TextInteraction : Interaction {
+    data class Click(override val event: TextEvent.Click) : TextInteraction
+}
+```
+
 Именованный тип становится обёрткой над значением примитива с полем `value`:
 
 | Платформа | В коде                                                   | В JSON                                                               |

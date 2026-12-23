@@ -31,9 +31,11 @@
 | `unfocus`   | поле ввода потеряло фокус        | `Modifier.onFocusChanged`                                       | `@FocusState`, `.onChange`      |
 | `reachEnd`  | долистали до конца списка        | `LazyListState`, `snapshotFlow` по последнему видимому элементу | `.onAppear` последнего элемента |
 
-`change`, `submit`, `focus` и `unfocus` поддерживает только `TextField`. Обработчик на платформе получает `payload` без
-изменений и текущее значение поля (`TextFieldValue`): в контракте события значения нет — его нет в модели поля, а
-`core` не ссылается на `components`.
+`change`, `submit`, `focus` и `unfocus` поддерживает только `TextField`. Вместе с `payload` обработчик получает текущее
+значение поля (`TextFieldValue`): его задаёт `results` уточнения `events` в контракте `TextField`, а генератор
+выпускает взаимодействие `TextFieldInteraction.Change(event, value)`
+([Типы в коде](../../../docs/project/contracts/format.md#типы-в-коде)). У остальных событий результата нет: данные — в
+`payload`.
 
 `reachEnd` поддерживает только `ScrollList`: событие срабатывает, когда список долистали до текущего конца содержимого.
 Пришла новая порция — конец сдвинулся, и событие сработает снова у нового конца; у перевёрнутого списка (`reversed`)

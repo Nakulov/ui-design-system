@@ -251,7 +251,7 @@ KotestKit.
   - [x] Задача 13: `results` в формате, схеме и валидаторе
   - [x] Задача 14: Вывод взаимодействия
   - [x] Задача 15: Связывание взаимодействия
-  - [ ] Задача 16: Результаты событий `TextField`
+  - [x] Задача 16: Результаты событий `TextField`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2134,7 +2134,7 @@ Kotlin не меняется: генератор у массива тип не �
 
 Тест: не применим — правка контракта и документации; проверка — `validate.py` и `kotlin build` (компилируется
 `TextFieldInteraction`).
-- [ ] 1. В уточнении `events` контракта `TextField.json` (задача 5) после `variants` —
+- [x] 1. В уточнении `events` контракта `TextField.json` (задача 5) после `variants` —
   ```json
         "results": {
           "change": {
@@ -2152,7 +2152,7 @@ Kotlin не меняется: генератор у массива тип не �
         }
   ```
   (у `variants` — запятая после `]`).
-- [ ] 2. `contracts/core/event/README.md:33-35` — заменить абзац:
+- [x] 2. `contracts/core/event/README.md:33-35` — заменить абзац:
   ```markdown
   `change`, `submit`, `focus` и `unfocus` поддерживает только `TextField`. Вместе с `payload` обработчик получает текущее
   значение поля (`TextFieldValue`): его задаёт `results` уточнения `events` в контракте `TextField`, а генератор
@@ -2176,12 +2176,12 @@ Kotlin не меняется: генератор у массива тип не �
   }
   ```
   ````
-- [ ] 3. Запустить `python3 tools/sync.py` — `samples/` не меняются (`results` в образец не попадает);
+- [x] 3. Запустить `python3 tools/sync.py` — `samples/` не меняются (`results` в образец не попадает);
   `python3 tools/validate.py` — код выхода 0.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; в
+- [x] 4. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; в
   `kotlin/models/build/generated/contracts/commonMain/.../components/textfield/TextFieldInteraction.kt` — четыре
   варианта с `value: TextFieldValue`.
-- [ ] 5. Коммит «TextField возвращает значение поля с событиями».
+- [x] 5. Коммит «TextField возвращает значение поля с событиями».
 
 ### Приёмка
 - [ ] Запустить `ruff format --check` — код выхода 0
