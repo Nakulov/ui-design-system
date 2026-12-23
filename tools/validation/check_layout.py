@@ -10,6 +10,7 @@ from markdown_it.token import Token
 
 from generation import idea
 from registry.contracts import DEFINITIONS, DEMOS, LOWER_CAMEL, ROOT, SERVICE_DIRS, SERVICE_FILES, pascal
+from validation.check_readmes import is_old
 from validation.problem import Problem
 from validation.repo import Repo
 from validation.stale import stale
@@ -82,7 +83,7 @@ def check_entities(repo: Repo) -> Iterator[Problem]:
         readme = entity / "README.md"
         if readme not in repo.files:
             yield Problem(entity, f"нет README.md {README_WHERE}")
-        elif readme in repo.readmes:
+        elif is_old(repo.readmes.get(readme, "")):
             yield from _readme_problems(readme, MARKDOWN.parse(repo.readmes[readme]))
 
 

@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from registry.contracts import ROOT, Contract, Registry
+from validation.check_readmes import OLD_SECTION
 from validation.check_samples import check_sample_blocks, check_samples, check_screens
 from validation.repo import Repo
 
@@ -39,7 +40,8 @@ def samples(json: dict[Path, object], *broken: Path) -> list[str]:
 
 
 def blocks(text: str, *broken: Path) -> list[str]:
-    repo = Repo(files=frozenset({*VALID, *broken}), registry=REGISTRY, json=VALID, readmes={README: text})
+    readmes = {README: f"{text}\n{OLD_SECTION}"}
+    repo = Repo(files=frozenset({*VALID, *broken}), registry=REGISTRY, json=VALID, readmes=readmes)
     return [str(problem) for problem in check_sample_blocks(repo)]
 
 
@@ -92,6 +94,12 @@ def test_readme_up_to_date() -> None:
 
 def test_readme_without_links() -> None:
     assert blocks("") == [f"{README}: нет ссылки на samples/{name}.json {README_WHERE}" for name in ("min", "max")]
+
+
+def test_readme_by_template_skipped() -> None:
+    repo = Repo(files=frozenset(VALID), registry=REGISTRY, json=VALID, readmes={README: "# Image\n"})
+
+    assert [str(problem) for problem in check_sample_blocks(repo)] == []
 
 
 def test_readme_block_stale() -> None:

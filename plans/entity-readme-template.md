@@ -123,10 +123,10 @@ PR 5 — уборка:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: шаблон README сущности записан в правилах и проверяется
-  - [ ] Задача 1: Валидатор проверяет README по шаблону
-  - [ ] Задача 2: Шаблон и правило в документации проекта
-  - [ ] Задача 3: Факты об отрисовке в Figma — в `render.md`
-  - [ ] Приёмка
+  - [x] Задача 1: Валидатор проверяет README по шаблону
+  - [x] Задача 2: Шаблон и правило в документации проекта
+  - [x] Задача 3: Факты об отрисовке в Figma — в `render.md`
+  - [x] Приёмка
 - PR 2: README `foundation` — по шаблону (в диалоге)
   - [ ] Задача 4: README `foundation`
   - [ ] Приёмка
@@ -165,7 +165,7 @@ PR 5 — уборка:
 - Изменить: `tests/test_check_layout.py`, `tests/test_check_samples.py` — README по шаблону старые проверки пропускают; README в тестах блоков — старого формата
 - Изменить: `.coveragerc` — только если замер вырос до целого процента
 
-- [ ] 1. Тест: `tests/test_check_readmes.py`
+- [x] 1. Тест: `tests/test_check_readmes.py`
 
 ```python
 from pathlib import Path
@@ -256,7 +256,7 @@ def test_other_and_old_readmes_not_checked() -> None:
     assert list(check_readmes(Repo(readmes=texts))) == []
 ```
 
-- [ ] 2. Минимальный код: `tools/validation/check_readmes.py`
+- [x] 2. Минимальный код: `tools/validation/check_readmes.py`
 
 ```python
 """Проверки README сущностей по шаблону (docs/project/contracts/files.md, «README сущности»)."""
@@ -371,7 +371,7 @@ def _resolve(readme: Path, target: str) -> Path:
     return Path(posixpath.normpath((readme.parent / file).as_posix())) if file else readme
 ```
 
-- [ ] 3. Падающие тесты: старые проверки пропускают README по шаблону
+- [x] 3. Падающие тесты: старые проверки пропускают README по шаблону
 
 `tests/test_check_layout.py`, после `test_readme_sections`:
 ```python
@@ -387,8 +387,8 @@ def test_readme_by_template_skipped() -> None:
     assert [str(problem) for problem in check_sample_blocks(repo)] == []
 ```
 
-- [ ] 4. Запустить `pytest tests/test_check_layout.py tests/test_check_samples.py --no-cov -k by_template` — `2 failed`: «разделы ['Когда использовать'], ожидаются ['Назначение', …]» и «нет ссылки на samples/min.json»
-- [ ] 5. Подключить проверку и оставить старые проверки старым README
+- [x] 4. Запустить `pytest tests/test_check_layout.py tests/test_check_samples.py --no-cov -k by_template` — `2 failed`: «разделы ['Когда использовать'], ожидаются ['Назначение', …]» и «нет ссылки на samples/min.json»
+- [x] 5. Подключить проверку и оставить старые проверки старым README
 
 `tools/validate.py` — импорт после `check_presets`, строка в `CHECKS` после `check_entities`:
 ```python
@@ -426,10 +426,10 @@ def blocks(text: str, *broken: Path) -> list[str]:
     return [str(problem) for problem in check_sample_blocks(repo)]
 ```
 
-- [ ] 6. Запустить `pytest tests/test_check_readmes.py tests/test_check_layout.py tests/test_check_samples.py tests/test_validate.py --no-cov` — `passed`, упавших нет
-- [ ] 7. Запустить `ruff format --check` — `98 files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `437 passed`, покрытие ≥ 94 % (на копии — 94,57 %); `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 8. Замер ≥ 95 % — поднять `fail_under` в `.coveragerc` до замера с округлением вниз; меньше — не менять
-- [ ] 9. Коммит — тест и код вместе
+- [x] 6. Запустить `pytest tests/test_check_readmes.py tests/test_check_layout.py tests/test_check_samples.py tests/test_validate.py --no-cov` — `passed`, упавших нет
+- [x] 7. Запустить `ruff format --check` — `98 files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `437 passed`, покрытие ≥ 94 % (на копии — 94,57 %); `python3 tools/validate.py` — `Ошибок нет`
+- [x] 8. Замер ≥ 95 % — поднять `fail_under` в `.coveragerc` до замера с округлением вниз; меньше — не менять
+- [x] 9. Коммит — тест и код вместе
 
 ### Задача 2: Шаблон и правило в документации проекта
 - Изменить: `docs/project/contracts/files.md:134-172` — раздел «README сущности» заменяется целиком; `CTR-FILE-3` — в конец файла
@@ -437,7 +437,7 @@ def blocks(text: str, *broken: Path) -> list[str]:
 
 Тест: не применим — документация без логики; проверки языка не применимы.
 
-- [ ] 1. `docs/project/contracts/files.md`: раздел `## README сущности` до `## Правила` заменить на:
+- [x] 1. `docs/project/contracts/files.md`: раздел `## README сущности` до `## Правила` заменить на:
 
   `````md
   ## README сущности
@@ -496,7 +496,7 @@ def blocks(text: str, *broken: Path) -> list[str]:
   README, которые ещё не переведены на шаблон (#416), узнаются по разделу «Назначение» и проверяются по прежним правилам.
   `````
 
-- [ ] 2. `docs/project/contracts/files.md`: в конец файла добавить:
+- [x] 2. `docs/project/contracts/files.md`: в конец файла добавить:
 
   ````md
 
@@ -514,8 +514,8 @@ def blocks(text: str, *broken: Path) -> list[str]:
   ```
   ````
 
-- [ ] 3. `docs/project/README.md:9`: первую ячейку строки «обсуждаешь или меняешь модель в `contracts/`» заменить на «обсуждаешь, добавляешь или меняешь сущность в `contracts/`: модель или README»; остальные ячейки прежние
-- [ ] 4. `docs/project/contracts/new-component.md`:
+- [x] 3. `docs/project/README.md:9`: первую ячейку строки «обсуждаешь или меняешь модель в `contracts/`» заменить на «обсуждаешь, добавляешь или меняешь сущность в `contracts/`: модель или README»; остальные ячейки прежние
+- [x] 4. `docs/project/contracts/new-component.md`:
   - в строке 3 предложение «Компонент, который рисуется фреймом и не имеет `figma.json`, — отдельный перечень мест в README самого компонента (`Container`, `Pressable`, `ScrollList`).» заменить на «Компонент, который рисуется фреймом и не имеет `figma.json`, — ещё и [Компонент-фрейм](#компонент-фрейм).»;
   - строку `| README компонента, «Варианты» | описать поведение и реализацию на платформах |` заменить на `| README компонента | заполнить по [шаблону](files.md#readme-сущности) |`;
   - в конец файла добавить:
@@ -534,13 +534,13 @@ def blocks(text: str, *broken: Path) -> list[str]:
   | описания, где такие компоненты перечислены поимённо | найти: `git grep -nE "Pressable.*ScrollList" -- "*.md"` |
   ```
 
-- [ ] 5. `docs/project/figma/manifest.md`, «Источники текстов»:
+- [x] 5. `docs/project/figma/manifest.md`, «Источники текстов»:
   - пункт 2 заменить на: «2. Раздел README находится по заголовку «Рекомендации по использованию». [Шаблон README](../contracts/files.md#readme-сущности) такого раздела не содержит: у README по шаблону секция Usage не выводится.»;
   - первое предложение пункта 5 заменить на: «5. Раздел «Рекомендации по использованию» записан подмножеством Markdown: абзацы, маркированные и нумерованные списки, код в строке, жирный текст и ссылки. Таблиц, блоков кода, подзаголовков, цитат, картинок и HTML в нём нет.»;
   - в таблице источников у строки «Рекомендации по использованию» убрать ссылку в скобках: `Раздел README «Рекомендации по использованию»`
-- [ ] 6. `docs/project/figma/documentation.md`: в строке 53 «Пустой раздел не выводится.» заменить на «Раздела нет или он пуст — Usage не выводится.»; в строке 152 ссылку `[README сущности](../contracts/files.md#readme-сущности)` заменить на `[Источники текстов](manifest.md#источники-текстов)`
-- [ ] 7. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 8. Коммит
+- [x] 6. `docs/project/figma/documentation.md`: в строке 53 «Пустой раздел не выводится.» заменить на «Раздела нет или он пуст — Usage не выводится.»; в строке 152 ссылку `[README сущности](../contracts/files.md#readme-сущности)` заменить на `[Источники текстов](manifest.md#источники-текстов)`
+- [x] 7. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 8. Коммит
 
 ### Задача 3: Факты об отрисовке в Figma — в `render.md`
 - Изменить: `docs/project/figma/render.md:133`, `:185`, `:190`, `:249` — факты, которые есть только в README `Container`, `Text` и `TextField`
@@ -549,7 +549,7 @@ def blocks(text: str, *broken: Path) -> list[str]:
 
 Тест: не применим — документация без логики. Остальные факты о Figma из README сверены с `render.md` и `mapping.md`: они там есть.
 
-- [ ] 1. «Контейнер», после пункта 2 добавить:
+- [x] 1. «Контейнер», после пункта 2 добавить:
 
   ```md
 
@@ -569,26 +569,26 @@ def blocks(text: str, *broken: Path) -> list[str]:
     повторяющимся в списке) имя не нужно.
   ```
 
-- [ ] 2. «Текст с символами», в конец пункта 2 («Размер символа») добавить: «Замена текстового стиля в экземпляре размер символа не меняет: тогда его задают вручную.»
-- [ ] 3. «Текст с символами», после пункта 4 добавить:
+- [x] 2. «Текст с символами», в конец пункта 2 («Размер символа») добавить: «Замена текстового стиля в экземпляре размер символа не меняет: тогда его задают вручную.»
+- [x] 3. «Текст с символами», после пункта 4 добавить:
 
   ```md
   5. **Чего нет в Figma.** `truncation` не отображается: многоточие только в конце текста. По вертикали текст прижат к
      верху слоя (`textAlignVertical = TOP`).
   ```
 
-- [ ] 4. «Поле ввода», в конец пункта 8 («Свойства Figma») добавить: «Свойств Figma для `color.highlighted`, `clearButton.visibility`, `autofocus`, `keyboard` и `events` нет.»
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит
+- [x] 4. «Поле ввода», в конец пункта 8 («Свойства Figma») добавить: «Свойств Figma для `color.highlighted`, `clearButton.visibility`, `autofocus`, `keyboard` и `events` нет.»
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `437 passed`, покрытие ≥ 94 %
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `grep -q 'CTR-FILE-3' docs/project/contracts/files.md` — код выхода 0
-- [ ] Что даёт этот PR — проверено: README по шаблону проходит, README со старыми разделами проходит, смешанный — нет
-- [ ] Крайние случаи обработаны: README вне `contracts/`, ссылка на каталог, ссылка внутри файла, внешняя ссылка
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `437 passed`, покрытие ≥ 94 %
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `grep -q 'CTR-FILE-3' docs/project/contracts/files.md` — код выхода 0
+- [x] Что даёт этот PR — проверено: README по шаблону проходит, README со старыми разделами проходит, смешанный — нет
+- [x] Крайние случаи обработаны: README вне `contracts/`, ссылка на каталог, ссылка внутри файла, внешняя ссылка
 
 ## PR 2: README `foundation` — по шаблону
 **Объём:** `contracts/foundation/*/README.md` — перевод; ≈ 8 файлов
