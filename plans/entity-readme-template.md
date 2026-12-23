@@ -131,7 +131,7 @@ PR 6 — уборка:
   - [x] Задача 4: `dev` с #413 — в long-ветке
   - [x] Приёмка
 - PR 3: README `foundation` — по шаблону
-  - [ ] Задача 5: README `foundation`
+  - [x] Задача 5: README `foundation`
   - [ ] Приёмка
 - PR 4: README `core` без `Event` — по шаблону (после груминга текстов)
   - [ ] Задача 6: README `Padding`
@@ -639,7 +639,7 @@ from validation.check_readmes import is_old
 - `figma-plugin/src/render.ts:15` ссылается на пару `light` и `dark` у `custom` — она в «Поведении» README `ColorRole`;
 - открытые вопросы: проверки на платформах — #417, `inverseSurface` — #425, Dynamic Type — #323, генерация иконок — #355, остальные удалены с согласия пользователя.
 
-- [ ] 1. Шкалы:
+- [x] 1. Шкалы:
   `contracts/foundation/borderWidth/README.md`:
   ```md
   # BorderWidth
@@ -725,7 +725,7 @@ from validation.check_readmes import is_old
 
   - **В тёмном режиме тень плотнее.** Иначе на тёмном фоне её не видно.
   ```
-- [ ] 2. Открытые шкалы:
+- [x] 2. Открытые шкалы:
   `contracts/foundation/colorRole/README.md`:
   ```md
   # ColorRole
@@ -803,8 +803,8 @@ from validation.check_readmes import is_old
   - **Нет `custom`, как у `ColorRole`.** Шрифт, размер и интервалы подбираются вместе. Нужен другой стиль — продукт
     заводит новую роль.
   ```
-- [ ] 3. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 4. Коммит
+- [x] 3. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 4. Коммит
 
 ### Приёмка
 - [ ] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
