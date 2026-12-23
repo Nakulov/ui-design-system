@@ -1,6 +1,11 @@
-# Каталог версий проекта kotlin/: генератор моделей и модели.
+# Каталог версий проекта kotlin/: генератор, модели и интерфейс отрисовки.
 [versions]
 kotlin = "2.4.21"
+compose-multiplatform = "1.13.0"
+# Compose UI 1.13 требует compileSdk не ниже 37.1; один на все модули Android.
+android-compileSdk = "37"
+android-compileSdkMinor = "1"
+android-minSdk = "24"
 agp = "9.4.1"
 standards = "2.0.0"
 kotestkit = "2.3.1"
@@ -9,6 +14,8 @@ kotlinx-serialization = "1.12.0"
 mockk = "1.14.9"
 
 [libraries]
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
 kotestkit = { module = "io.github.nakulov:kotestkit", version.ref = "kotestkit" }
 kotestkit-serialization = { module = "io.github.nakulov:kotestkit-serialization", version.ref = "kotestkit" }
 kotlinpoet = { module = "com.squareup:kotlinpoet", version.ref = "kotlinpoet" }
@@ -17,6 +24,7 @@ mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
