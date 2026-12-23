@@ -248,7 +248,7 @@ KotestKit.
   - [x] Задача 12: Набор событий компонента продукта
   - [x] Приёмка
 - PR 6: событие возвращает результат взаимодействием
-  - [ ] Задача 13: `results` в формате, схеме и валидаторе
+  - [x] Задача 13: `results` в формате, схеме и валидаторе
   - [ ] Задача 14: Вывод взаимодействия
   - [ ] Задача 15: Связывание взаимодействия
   - [ ] Задача 16: Результаты событий `TextField`
@@ -1749,9 +1749,12 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `tests/test_check_contracts.py` — случаи `test_open_field_overrides`
 - Изменить: `.coveragerc:7` — порог
 
-- [ ] 1. Падающий тест: в `parametrize` `test_open_field_overrides` (задача 11) — случаи
+- [x] 1. Падающий тест: в `parametrize` `test_open_field_overrides` (задача 11) — случаи
   ```python
-          ([*appearance("plain"), {"name": "events", "variants": ["click"], "results": {"click": {"type": "string"}}}], []),
+          (
+              [*appearance("plain"), {"name": "events", "variants": ["click"], "results": {"click": {"type": "string"}}}],
+              [],
+          ),
           (
               [*appearance("plain"), {"name": "events", "variants": ["click"], "results": {"swipe": {"type": "string"}}}],
               [f"overrides «events»: results «swipe» — не из variants {COMPONENTS}"],
@@ -1764,9 +1767,9 @@ Kotlin не меняется: генератор у массива тип не �
               [f"overrides «appearance»: results только у поля открытого oneOf {COMPONENTS}"],
           ),
   ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `assert [] == ['overrides «events»: results
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `assert [] == ['overrides «events»: results
   «swipe» — не из variants …']` и `assert [] == ['overrides «appearance»: results только у поля открытого oneOf …']`.
-- [ ] 3. Минимальный код: в `_override_messages` (`check_contracts.py:347-348`) после ветки `variants` —
+- [x] 3. Минимальный код: в `_override_messages` (`check_contracts.py:347-348`) после ветки `variants` —
   ```python
           if "results" in item:
               yield from _result_messages(registry, base, prop, item, where)
@@ -1818,10 +1821,10 @@ Kotlin не меняется: генератор у массива тип не �
      — текущее значение `TextFieldValue`). Варианта нет в `results` — результата нет. Генераторы выпускают по нему
      взаимодействие ([Типы в коде](#типы-в-коде)).
   ```
-- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — код выхода 0;
+- [x] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
+- [x] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — код выхода 0;
   `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL` (без «генератор не знает «results»»); `fail_under` — по замеру.
-- [ ] 6. Коммит «Уточнение открытого oneOf записывает результат событий».
+- [x] 6. Коммит «Уточнение открытого oneOf записывает результат событий».
 
 ### Задача 14: Вывод взаимодействия
 - Создать: `kotlin/models/src/commonMain/.../runtime/Interaction.kt` — общий интерфейс

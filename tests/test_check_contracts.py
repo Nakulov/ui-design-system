@@ -309,6 +309,21 @@ def with_events() -> tuple[str, dict]:
         ),
         ([*appearance("plain"), {"name": "events", "variants": []}], []),
         ([*appearance("plain"), {"name": "events", "variants": ["click"]}], []),
+        (
+            [*appearance("plain"), {"name": "events", "variants": ["click"], "results": {"click": {"type": "string"}}}],
+            [],
+        ),
+        (
+            [*appearance("plain"), {"name": "events", "variants": ["click"], "results": {"swipe": {"type": "string"}}}],
+            [f"overrides «events»: results «swipe» — не из variants {COMPONENTS}"],
+        ),
+        (
+            [
+                {"name": "appearance", "variants": ["plain"], "results": {"plain": {"type": "string"}}},
+                {"name": "events", "variants": []},
+            ],
+            [f"overrides «appearance»: results только у поля открытого oneOf {COMPONENTS}"],
+        ),
     ],
 )
 def test_open_field_overrides(overrides: list[dict], messages: list[str]) -> None:

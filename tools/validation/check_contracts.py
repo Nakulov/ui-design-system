@@ -360,6 +360,8 @@ def _override_messages(registry: Registry, contract: Contract, base: Contract) -
             continue
         if "variants" in item:
             yield from _narrowed_variant_messages(registry, base, prop, where)
+        if "results" in item:
+            yield from _result_messages(registry, base, prop, item, where)
         if "default" in item:
             if not prop["required"]:
                 yield (
@@ -394,6 +396,19 @@ def _narrowed_variant_messages(registry: Registry, base: Contract, prop: dict[st
     for name in prop["variants"]:
         if name not in known:
             yield f"overrides «{prop['name']}»: «{name}» — не вариант {target.name}"
+
+
+def _result_messages(
+    registry: Registry, base: Contract, prop: dict[str, Json], item: dict[str, Json], where: str
+) -> Iterator[str]:
+    """`results` — у поля открытого `oneOf`, ключи — из `variants` уточнения."""
+    target = _field_target(registry, base, prop)
+    if target is None or not target.data.get("open"):
+        yield f"overrides «{prop['name']}»: results только у поля открытого oneOf {where}"
+        return
+    for name in item["results"]:
+        if name not in item.get("variants", []):
+            yield f"overrides «{prop['name']}»: results «{name}» — не из variants {where}"
 
 
 def _field_target(registry: Registry, owner: Contract, prop: dict[str, Json]) -> Contract | None:
