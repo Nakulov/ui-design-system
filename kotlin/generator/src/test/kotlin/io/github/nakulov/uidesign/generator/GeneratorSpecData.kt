@@ -73,6 +73,199 @@ public class SamplesSpec : BehaviorSpec({
 })
 """
 
+const val COMPONENT_PATH = "core/component/Component.json"
+const val BOX_PATH = "components/box/Box.json"
+const val BOX_SAMPLE_PATH = "components/box/samples/min.json"
+const val COMPONENT_CONTRACT = """{"name": "Component", "type": "base", "properties": []}"""
+const val BOX_CONTRACT = """{"name": "Box", "type": "object", "extends": "core/component/Component",
+    "properties": []}"""
+const val BOX_SAMPLE_JSON = """{}"""
+const val BOX_RENDERERS_KOTLIN = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.component
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import io.github.nakulov.uidesign.components.box.Box
+import io.github.nakulov.uidesign.runtime.Interaction
+
+public interface ComponentRenderers {
+    @Composable
+    public fun Box(
+        component: Box,
+        modifier: Modifier,
+        interactionConsumer: (Interaction) -> Unit,
+    )
+
+    @Composable
+    public fun Other(
+        component: Component,
+        modifier: Modifier,
+        interactionConsumer: (Interaction) -> Unit,
+    )
+}
+
+@Composable
+public fun ComponentRenderers.Render(
+    component: Component,
+    modifier: Modifier,
+    interactionConsumer: (Interaction) -> Unit,
+) {
+    when (component) {
+        is Box -> Box(
+            component,
+            modifier,
+            interactionConsumer,
+        )
+        else -> Other(
+            component,
+            modifier,
+            interactionConsumer,
+        )
+    }
+}
+"""
+const val BOX_RENDER_CALLS_KOTLIN = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.component
+
+import androidx.compose.ui.Modifier
+import io.github.nakulov.uidesign.runtime.Interaction
+
+public interface ComponentRenderCalls {
+    public fun box(
+        component: Component,
+        modifier: Modifier,
+        interactionConsumer: (Interaction) -> Unit,
+    )
+
+    public fun other(
+        component: Component,
+        modifier: Modifier,
+        interactionConsumer: (Interaction) -> Unit,
+    )
+}
+"""
+const val BOX_RENDERERS_BRIDGE_KOTLIN = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.component
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import io.github.nakulov.uidesign.components.box.Box
+import io.github.nakulov.uidesign.runtime.Interaction
+
+public class ComponentRenderersBridge(
+    private val calls: ComponentRenderCalls,
+) : ComponentRenderers {
+    @Composable
+    override fun Box(
+        component: Box,
+        modifier: Modifier,
+        interactionConsumer: (Interaction) -> Unit,
+    ) {
+        calls.box(
+            component,
+            modifier,
+            interactionConsumer,
+        )
+    }
+
+    @Composable
+    override fun Other(
+        component: Component,
+        modifier: Modifier,
+        interactionConsumer: (Interaction) -> Unit,
+    ) {
+        calls.other(
+            component,
+            modifier,
+            interactionConsumer,
+        )
+    }
+}
+"""
+const val BOX_RENDERERS_SPEC_KOTLIN = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.component
+
+import androidx.compose.ui.Modifier
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.uidesign.UiDesignJson
+import io.github.nakulov.uidesign.composeOnce
+import io.github.nakulov.uidesign.readSample
+import io.github.nakulov.uidesign.runtime.Interaction
+import io.github.nakulov.uidesign.runtime.JsonPayload
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.mockk
+import io.mockk.verifySequence
+
+public class ComponentRenderersSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    val json = UiDesignJson {
+        payload<JsonPayload>()
+    }
+    val modifier: Modifier = object : Modifier.Element {}
+    val interactionConsumer = mockk<(Interaction) -> Unit>()
+    val calls = mockk<ComponentRenderCalls>(relaxUnitFun = true)
+    val renderers = ComponentRenderersBridge(calls)
+
+    given(name = "components/box/samples/min.json") {
+        val component = json.readSample<Component>(resource = "components/box/samples/min.json")
+        `when` {
+            composeOnce { renderers.Render(component, modifier, interactionConsumer) }
+            then {
+                verifySequence { calls.box(component, modifier, interactionConsumer) }
+            }
+        }
+    }
+
+    given(name = "компонент продукта → Other") {
+        val sample = json.readSample<Component>(resource = "components/box/samples/min.json")
+        val component = object : Component by sample {}
+        `when` {
+            composeOnce { renderers.Render(component, modifier, interactionConsumer) }
+            then {
+                verifySequence { calls.other(component, modifier, interactionConsumer) }
+            }
+        }
+    }
+})
+"""
+
+internal fun makeRenderedContracts(): List<TextFile> {
+    return listOf(
+        TextFile(path = BOX_PATH, text = BOX_CONTRACT),
+        TextFile(path = BOX_SAMPLE_PATH, text = BOX_SAMPLE_JSON),
+        TextFile(path = COMPONENT_PATH, text = COMPONENT_CONTRACT),
+    )
+}
+
+internal fun makeRenderersOutput(): List<TextFile> {
+    return listOf(
+        TextFile(
+            path = "io/github/nakulov/uidesign/core/component/ComponentRenderers.kt",
+            text = BOX_RENDERERS_KOTLIN,
+        ),
+    )
+}
+
+internal fun makeRenderersTestOutput(): List<TextFile> {
+    return listOf(
+        TextFile(
+            path = "io/github/nakulov/uidesign/core/component/ComponentRenderCalls.kt",
+            text = BOX_RENDER_CALLS_KOTLIN,
+        ),
+        TextFile(
+            path = "io/github/nakulov/uidesign/core/component/ComponentRenderersBridge.kt",
+            text = BOX_RENDERERS_BRIDGE_KOTLIN,
+        ),
+        TextFile(
+            path = "io/github/nakulov/uidesign/core/component/ComponentRenderersSpec.kt",
+            text = BOX_RENDERERS_SPEC_KOTLIN,
+        ),
+    )
+}
+
 internal fun makeSampleTestOutput(): List<TextFile> {
     return listOf(TextFile(path = "io/github/nakulov/uidesign/SamplesSpec.kt", text = SAMPLE_SPEC_KOTLIN))
 }

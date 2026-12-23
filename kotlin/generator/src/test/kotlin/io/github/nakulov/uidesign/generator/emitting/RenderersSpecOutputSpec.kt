@@ -10,7 +10,7 @@ class RenderersSpecOutputSpec : BehaviorSpec({
         nameFn = { case -> "спека Render: ${case.arg1}" },
         case(
             arg1 = "тестовая роль, мост с функцией на реализацию, случай на образец реализации и компонент продукта " +
-                "по первому образцу; образец объекта без extends не входит",
+                "по первому образцу; реализация без образцов — только в мосте; образец объекта без extends не входит",
             arg2 = makeSpecDeclarations(),
             arg3 = makeSpecContractPaths(),
             arg4 = makeRenderSpecFiles(),

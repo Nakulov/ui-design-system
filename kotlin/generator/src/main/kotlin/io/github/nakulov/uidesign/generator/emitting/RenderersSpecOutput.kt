@@ -8,7 +8,6 @@ import io.github.nakulov.uidesign.generator.files.TextFile
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Name
 
-private const val SPEC_SUFFIX = "RenderersSpec"
 private const val PRODUCT_CASE = "компонент продукта → Other"
 private const val READ_SAMPLE_FUNCTION = "readSample"
 private const val COMPOSE_ONCE_FUNCTION = "composeOnce"
@@ -22,19 +21,16 @@ private const val PRODUCT_FORMAT = "\ngiven(name·=·%S)·{\n⇥val·sample·=·
 private const val RENDER_FORMAT = "%M·{\n⇥%M·{·renderers.%M(component,·modifier,·interactionConsumer)·}\n" +
     "%M·{\n⇥%M·{·calls.%N(component,·modifier,·interactionConsumer)·}\n⇤}\n⇤}\n⇤}\n"
 private const val SPEC_PACKAGE = "io.kotest.core.spec"
-private const val STYLE_PACKAGE = "io.kotest.core.spec.style"
-private const val KIT_PACKAGE = "io.github.nakulov.kotestkit"
+private const val KOTESTKIT_PACKAGE = "io.github.nakulov.kotestkit"
 private const val MOCKK_PACKAGE = "io.mockk"
-private const val BEHAVIOR_SPEC_CLASS = "BehaviorSpec"
 private const val ISOLATION_MODE_CLASS = "IsolationMode"
 private const val WHEN_FUNCTION = "when"
 private const val THEN_FUNCTION = "then"
 private const val MOCKK_FUNCTION = "mockk"
 private const val VERIFY_SEQUENCE_FUNCTION = "verifySequence"
-private val BEHAVIOR_SPEC = ClassName(STYLE_PACKAGE, BEHAVIOR_SPEC_CLASS)
 private val ISOLATION_MODE = ClassName(SPEC_PACKAGE, ISOLATION_MODE_CLASS)
-private val WHEN = MemberName(KIT_PACKAGE, WHEN_FUNCTION)
-private val THEN = MemberName(KIT_PACKAGE, THEN_FUNCTION)
+private val WHEN = MemberName(KOTESTKIT_PACKAGE, WHEN_FUNCTION)
+private val THEN = MemberName(KOTESTKIT_PACKAGE, THEN_FUNCTION)
 private val MOCKK = MemberName(MOCKK_PACKAGE, MOCKK_FUNCTION)
 private val VERIFY_SEQUENCE = MemberName(MOCKK_PACKAGE, VERIFY_SEQUENCE_FUNCTION)
 
@@ -95,12 +91,12 @@ internal class RenderersSpecOutput(
                 readSample,
                 baseClass,
                 path,
-                getRenderCheck(base, KotlinNames.toCamel(implementation.simple)),
+                getRenderCheck(base, calls.getCallName(implementation.simple)),
             )
         }
         paths.firstOrNull()?.let { (path, _) -> tests.add(getProductCase(base, path)) }
-        return TypeSpec.classBuilder(ClassName(baseClass.packageName, "${base.name.simple}$SPEC_SUFFIX"))
-            .superclass(BEHAVIOR_SPEC)
+        return TypeSpec.classBuilder(names.getRenderersSpecClass(base.name))
+            .superclass(KotlinNames.BEHAVIOR_SPEC)
             .addSuperclassConstructorParameter(
                 SPEC_FORMAT,
                 ISOLATION_MODE,
@@ -111,8 +107,8 @@ internal class RenderersSpecOutput(
                 MOCKK,
                 renderers.consumerType,
                 MOCKK,
-                calls.getCallsClass(base.name),
-                calls.getBridgeClass(base.name),
+                names.getCallsClass(base.name),
+                names.getBridgeClass(base.name),
                 tests.build(),
             )
             .build()
@@ -137,7 +133,7 @@ internal class RenderersSpecOutput(
             baseClass,
             path,
             baseClass,
-            getRenderCheck(base, KotlinNames.toCamel(RenderersEmitter.OTHER)),
+            getRenderCheck(base, calls.getCallName(RenderersEmitter.OTHER)),
         )
     }
 

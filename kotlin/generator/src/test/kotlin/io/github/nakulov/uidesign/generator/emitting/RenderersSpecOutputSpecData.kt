@@ -13,6 +13,8 @@ const val RENDERERS_SPEC_PATH = "io/github/nakulov/uidesign/core/component/Compo
 const val COMPONENT_CONTRACT_PATH = "core/component/Component.json"
 const val LAYOUT_CONTRACT_PATH = "core/layout/Layout.json"
 const val LAYOUT_SAMPLE_PATH = "core/layout/samples/min.json"
+const val RENDERED_DIVIDER_ENTITY = "components/divider"
+const val RENDERED_DIVIDER_TYPE = "Divider"
 const val RENDER_CALLS_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.component
 
@@ -32,6 +34,12 @@ public interface ComponentRenderCalls {
         interactionConsumer: (Interaction) -> Unit,
     )
 
+    public fun divider(
+        component: Component,
+        modifier: Modifier,
+        interactionConsumer: (Interaction) -> Unit,
+    )
+
     public fun other(
         component: Component,
         modifier: Modifier,
@@ -46,6 +54,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import io.github.nakulov.uidesign.components.box.Box
 import io.github.nakulov.uidesign.components.card.Card
+import io.github.nakulov.uidesign.components.divider.Divider
 import io.github.nakulov.uidesign.runtime.Interaction
 
 public class ComponentRenderersBridge(
@@ -71,6 +80,19 @@ public class ComponentRenderersBridge(
         interactionConsumer: (Interaction) -> Unit,
     ) {
         calls.card(
+            component,
+            modifier,
+            interactionConsumer,
+        )
+    }
+
+    @Composable
+    override fun Divider(
+        component: Divider,
+        modifier: Modifier,
+        interactionConsumer: (Interaction) -> Unit,
+    ) {
+        calls.divider(
             component,
             modifier,
             interactionConsumer,
@@ -228,7 +250,8 @@ public class ComponentRenderersSpec : BehaviorSpec({
 })
 """
 
-// Роль, базовая модель, реализации Card и Box, объект Layout без extends — как в RenderersOutputSpecData.
+// Роль, базовая модель, реализации Card и Box, объект Layout без extends — как в RenderersOutputSpecData; реализация
+// Divider — без образцов.
 internal fun makeSpecDeclarations(): List<Declaration> {
     return listOf(
         Declaration.RoleType(
@@ -239,6 +262,7 @@ internal fun makeSpecDeclarations(): List<Declaration> {
         makeRenderedBase(),
         makeRenderedImplementation(entity = RENDERED_CARD_ENTITY, simple = RENDERED_CARD_TYPE),
         makeRenderedImplementation(entity = RENDERED_BOX_ENTITY, simple = RENDERED_BOX_TYPE),
+        makeRenderedImplementation(entity = RENDERED_DIVIDER_ENTITY, simple = RENDERED_DIVIDER_TYPE),
         makeRenderedLayout(),
     )
 }
@@ -250,6 +274,7 @@ internal fun makeSpecContractPaths(): List<String> {
         "components/card/Card.json",
         "components/card/samples/min.json",
         "components/card/samples/wide.json",
+        "components/divider/Divider.json",
         COMPONENT_CONTRACT_PATH,
         LAYOUT_CONTRACT_PATH,
         LAYOUT_SAMPLE_PATH,

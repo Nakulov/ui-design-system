@@ -4,6 +4,7 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.uidesign.generator.emitting.OUTPUT_PACKAGE
 import io.github.nakulov.uidesign.generator.files.GeneratorFiles
+import io.github.nakulov.uidesign.generator.launch.GeneratorTarget
 import io.github.nakulov.uidesign.generator.reading.Problem
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -47,10 +48,10 @@ class GeneratorSpec : BehaviorSpec({
     }
 
     given(
-        name = "цель renderers: вывод и тестовый вывод заменены интерфейсом отрисовки, " +
-            "без базовой модели — пустыми",
+        name = "цель renderers: вывод заменён интерфейсом отрисовки, тестовый вывод — мостом и спекой Render " +
+            "по образцу реализации",
     ) {
-        every { files.readContracts() } returns makeSampleContracts()
+        every { files.readContracts() } returns makeRenderedContracts()
         val rendering = Generator(
             files = files,
             basePackage = OUTPUT_PACKAGE,
@@ -65,8 +66,8 @@ class GeneratorSpec : BehaviorSpec({
                     files.readSchema()
                     files.readContracts()
                     files.readThemes()
-                    files.replaceOutput(emptyList())
-                    files.replaceTestOutput(emptyList())
+                    files.replaceOutput(makeRenderersOutput())
+                    files.replaceTestOutput(makeRenderersTestOutput())
                 }
             }
         }

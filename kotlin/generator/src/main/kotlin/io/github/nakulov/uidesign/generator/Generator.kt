@@ -6,6 +6,7 @@ import io.github.nakulov.uidesign.generator.emitting.RenderersSpecOutput
 import io.github.nakulov.uidesign.generator.emitting.SamplesSpecOutput
 import io.github.nakulov.uidesign.generator.files.GeneratorFiles
 import io.github.nakulov.uidesign.generator.files.TextFile
+import io.github.nakulov.uidesign.generator.launch.GeneratorTarget
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Linker
 import io.github.nakulov.uidesign.generator.reading.Checked

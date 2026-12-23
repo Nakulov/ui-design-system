@@ -6,33 +6,26 @@ import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeSpec
 import io.github.nakulov.uidesign.generator.linking.Declaration
-import io.github.nakulov.uidesign.generator.linking.Name
 
-private const val CALLS_SUFFIX = "RenderCalls"
-private const val BRIDGE_SUFFIX = "RenderersBridge"
 private const val CALLS = "calls"
 private const val CALL_FORMAT = "%N.%N(\n⇥%N,\n%N,\n%N,\n⇤)\n"
 
 // Мост спеки `Render` (docs/project/architecture/README.md, «Правила»): `mockk` не подменяет `@Composable`-функцию,
 // поэтому `<База>RenderersBridge` передаёт каждый вызов интерфейса отрисовки в обычный `<База>RenderCalls` — его мокает
-// спека. Функция моста — имя реализации с маленькой буквы, модель — базовым типом.
+// спека. Модель — базовым типом.
 internal class RenderCallsEmitter(
     private val names: KotlinNames,
     private val renderers: RenderersEmitter,
 ) {
 
-    fun getCallsClass(base: Name): ClassName = ClassName(names.getPackage(base), "${base.simple}$CALLS_SUFFIX")
-
-    fun getBridgeClass(base: Name): ClassName = ClassName(names.getPackage(base), "${base.simple}$BRIDGE_SUFFIX")
-
     fun getCalls(base: Declaration.BaseType, implementations: List<Declaration.ObjectType>): TypeSpec {
-        val builder = TypeSpec.interfaceBuilder(getCallsClass(base.name))
+        val builder = TypeSpec.interfaceBuilder(names.getCallsClass(base.name))
         val simples = implementations.map { implementation ->
             implementation.name
                 .simple
         } + RenderersEmitter.OTHER
         simples.forEach { simple ->
-            val function = FunSpec.builder(KotlinNames.toCamel(simple))
+            val function = FunSpec.builder(getCallName(simple))
                 .addModifiers(KModifier.ABSTRACT)
                 .addParameters(renderers.getParameters(base, names.getClassName(base.name)))
                 .build()
@@ -42,7 +35,7 @@ internal class RenderCallsEmitter(
     }
 
     fun getBridge(base: Declaration.BaseType, implementations: List<Declaration.ObjectType>): TypeSpec {
-        val calls = getCallsClass(base.name)
+        val calls = names.getCallsClass(base.name)
         val constructor = FunSpec.constructorBuilder()
             .addParameter(CALLS, calls)
             .build()
@@ -53,7 +46,7 @@ internal class RenderCallsEmitter(
         )
             .initializer(KotlinNames.NAME_FORMAT, CALLS)
             .build()
-        val builder = TypeSpec.classBuilder(getBridgeClass(base.name))
+        val builder = TypeSpec.classBuilder(names.getBridgeClass(base.name))
             .primaryConstructor(constructor)
             .addProperty(property)
             .addSuperinterface(names.getRenderersClass(base.name))
@@ -76,6 +69,9 @@ internal class RenderCallsEmitter(
             .build()
     }
 
+    // Функция моста — имя функции интерфейса отрисовки с маленькой буквы: `Box` → `box`, `Other` → `other`.
+    fun getCallName(simple: String): String = KotlinNames.toCamel(simple)
+
     private fun getOverride(
         base: Declaration.BaseType,
         simple: String,
@@ -87,7 +83,7 @@ internal class RenderCallsEmitter(
         .addCode(
             CALL_FORMAT,
             CALLS,
-            KotlinNames.toCamel(simple),
+            getCallName(simple),
             renderers.getComponentParameter(base),
             RenderersEmitter.MODIFIER_PARAMETER,
             RenderersEmitter.CONSUMER_PARAMETER,

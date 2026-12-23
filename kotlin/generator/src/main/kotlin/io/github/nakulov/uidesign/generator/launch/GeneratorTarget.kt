@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.generator
+package io.github.nakulov.uidesign.generator.launch
 
 // Что выпускает запуск: модели и спеку образцов для :models или интерфейс отрисовки для :renderers; `argument` —
 // значение `--target`.
