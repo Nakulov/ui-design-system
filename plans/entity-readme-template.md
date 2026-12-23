@@ -7,10 +7,11 @@
 ---
 
 ## Ограничения
-- Не трогать до слияния #413 в `dev`: `contracts/core/event/README.md`, `contracts/components/*/README.md` — #413 правит README `Event`, `Pressable` и `TextField`.
+- Не трогать до PR 5: `contracts/core/event/README.md`, `contracts/components/*/README.md` — их тексты согласуются по версии с #413, она приходит в PR 2 слиянием `dev`.
+- В `long/416-entity-readme-template` напрямую не отправлять: правило репозитория пускает только PR с проверкой `check`.
 - Не трогать: код `figma-plugin/src/documentation.ts` (кроме комментария в строке 42, согласовано на ревью плана), секции `usage` в `docs.json` — раздел Usage в Figma станет пустым, описания в Figma — отдельная задача.
 - Не менять контракты, образцы и `themes/`: README описывает то, что есть. README и контракт расходятся — вопрос пользователю.
-- PR 2, 3 и 4 выполняются в диалоге с пользователем, не через `/execute` (решение 13 груминга): текст README меняется только после ответа «да».
+- Текст README меняется только после ответа «да» пользователя (решение 13 груминга). Тексты PR 3 согласованы (груминг, 2026-12-23), блок выполняет `/execute`; они переносятся дословно. PR 4 и 5 — `/execute` только после груминга их текстов: `/groom 416`, затем `/decompose 416` («дополнить»).
 <!-- Упёрся в ограничение — остановись, новый круг обсуждения с пользователем. -->
 
 ## Обзор
@@ -34,7 +35,7 @@
   - `tools/validation/load.py:82` — `Repo.readmes`: все `README.md` репозитория, не только сущностей;
   - `tools/validate.py:28` — `CHECKS`; забытую проверку ловит `tests/test_validate.py:12`.
 - Паттерны: проверка — функция `check_*(repo) -> Iterator[Problem]`; ошибка — `Problem(path, message, line)` (`tools/validation/problem.py`); тест на каждое сообщение.
-- Зависимости: #413 (In progress) блокирует PR 4 и PR 5. Она правит и `files.md` («Образцы»), `check_samples.py`, `samples.py`, `contracts.py`, `format.md`, но не места этого плана. #417 — исследование о платформах — уже заведено.
+- Зависимости: #413 закрыта, её изменения в `dev` — `b5cc78c` (#424); в long-ветку они приходят в PR 2. Она правит и `files.md` («Образцы»), `check_samples.py`, `samples.py`, `contracts.py`, `format.md`; с правками плана пересекается только импорт в `check_samples.py` (задача 4). #417 — исследование о платформах — уже заведено.
 - Исходное состояние: `validate.py` — «Ошибок нет», `pytest` — 417 тестов. В корне репозитория `pytest` сейчас падает по покрытию (36 %): замер захватывает копии в `.worktrees/`. Выполняй в ворктри (замер там — только её файлы) или когда `.worktrees/` пуст.
 
 ## Структура файлов
@@ -46,7 +47,7 @@ PR 1 — шаблон и проверка:
 - Изменить: `tools/validation/check_samples.py:49` — блоки образцов проверяются только у README старого формата
 - Изменить: `tests/test_check_layout.py`, `tests/test_check_samples.py:41` — README по шаблону старые проверки пропускают
 - Изменить: `tools/validate.py:22`, `:30` — `check_readmes` в `CHECKS`
-- Изменить: `.coveragerc` — `fail_under`, если замер вырос до целого процента (и в PR 5)
+- Изменить: `.coveragerc` — `fail_under`, если замер вырос до целого процента (и в PR 6)
 - Изменить: `docs/project/contracts/files.md:134-172`, конец файла — шаблон, `CTR-FILE-3`
 - Изменить: `docs/project/README.md:9` — строка таблицы ведёт к шаблону и при правке одного README
 - Изменить: `docs/project/contracts/new-component.md:3`, `:12`, конец — ссылка на шаблон, компонент-фрейм
@@ -54,17 +55,20 @@ PR 1 — шаблон и проверка:
 - Изменить: `docs/project/figma/documentation.md:53`, `:152` — когда Usage не выводится, ссылка на подмножество Markdown
 - Изменить: `docs/project/figma/render.md:133`, `:185`, `:190`, `:249` — факты из README, которых там нет
 
-PR 2, 3, 4 — README:
+PR 2 — свежий `dev`:
+- Изменить: `tools/validation/check_samples.py:7` — конфликт импорта: нужны и `is_old`, и `takes_no_items`; остальные файлы приходят из `dev` без правок
+
+PR 3, 4, 5 — README:
 - Изменить: `contracts/foundation/{borderWidth,colorRole,cornerRadius,elevation,icon,size,spacing,typographyRole}/README.md`
 - Изменить: `contracts/core/{appearance,component,layout,padding}/README.md`
 - Изменить: `contracts/core/event/README.md`, `contracts/components/{badge,container,image,pressable,scrollList,text,textField}/README.md`
 
-PR 5 — уборка:
+PR 6 — уборка:
 - Изменить: `tools/validation/check_readmes.py`, `check_layout.py`, `check_samples.py`, `tools/validate.py`, `tools/generation/samples.py`, `tools/sync.py` — старый формат удалён
 - Изменить: `tests/test_check_readmes.py`, `tests/test_check_layout.py`, `tests/test_check_samples.py` — его тесты удалены
 - Изменить: `docs/project/contracts/files.md` — строка о переходе удалена
 - Изменить: `docs/project/contracts/format.md`, `docs/project/figma/render.md` — ссылки `#варианты` → `#поведение`
-- Изменить: `tools/registry/contracts.py`, `figma-plugin/src/render.ts` — «Варианты» → «Поведение» в комментариях и сообщении
+- Изменить: `tools/registry/contracts.py`, `figma-plugin/src/render.ts` — «Варианты» → «Поведение» в комментариях и сообщении; в `contracts.py:44` — ссылка на проверку рисунка вместо README `Icon`
 - Изменить: `figma-plugin/src/documentation.ts:42` — только комментарий: где описано подмножество Markdown
 - Изменить: `docs/project/architecture/README.md`, `docs/project/architecture/bundle.md:44`, `figma/releaseChecklist.json:121` — описания старого README
 
@@ -87,24 +91,22 @@ PR 5 — уборка:
 
 ## Технические детали
 
-### Перевод одного README (PR 2, 3 и 4)
+### Перевод одного README (PR 4 и 5)
 
-Блоки выполняются в диалоге. Агент `plan-executor`, получивший задачу этих блоков, ничего не меняет и отвечает «⚠️ ошибка в плане: блок выполняется в диалоге».
+Сначала тексты согласует груминг, затем план дополняется ими, как в задаче 5. Пока в задаче нет готового текста README, агент `plan-executor` ничего не меняет и отвечает «⚠️ ошибка в плане: тексты README не согласованы, нужен `/groom 416`».
 
-Начало блока k — новая сессия в основной папке, рабочая папка чистая:
-1. `task start 416 entity-readme-template --long`
-2. `task start 416 entity-readme-template-pr<k> --from long/416-entity-readme-template`
-
-Для каждой сущности:
+Груминг блока (`/groom 416`), для каждой сущности:
 1. Прочитать её README, контракт, `definitions/`, именованные образцы и раздел «README сущности» в `docs/project/contracts/files.md`.
 2. Показать пользователю в одном сообщении:
    - новый README целиком;
-   - таблицу «что удалено → куда ушло»: раздел шаблона, `render.md`, #417, задача или «удалено — видно из контракта»;
+   - что удалено и куда ушло: раздел шаблона, `render.md`, #417, задача или «удалено — видно из контракта»;
    - вопросы из строк «Разобрать» задачи и те, на которые не отвечают ни README, ни контракт.
 3. Дождаться «да». Замечания — поправить текст и показать снова.
-4. Записать README через Write. Факт об отрисовке в Figma, которого нет в `docs/project/figma/render.md` и `mapping.md`, — туда же, в этот PR. Новая задача — `task new`, после «да» на её текст.
-5. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — «Ошибок нет».
-6. Закоммитить: `task commit --message-file <файл>`, в сообщении — строка «Задача плана: <заголовок>».
+4. Согласованный текст — целиком в журнал груминга.
+
+В README нет тем и ролей темы `default`: роли и их величины «задаёт продукт» (груминг, 2026-12-23).
+
+Дополнение плана (`/decompose 416`): тексты — в задачи блока. Факт об отрисовке в Figma, которого нет в `docs/project/figma/render.md` и `mapping.md`, — шагом того же блока.
 
 Куда идёт содержимое старых разделов:
 
@@ -118,8 +120,6 @@ PR 5 — уборка:
 | причины («нет, потому что…») | «Почему так» |
 | «Не проверено», «пока», «предполагается» | #417, задача или удалить — решает пользователь |
 
-Конец блока: `task pr --part --title «…» --body-file <файл> --check «…»` с командами приёмки; к ревью переводит пользователь — `task pr --ready`.
-
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: шаблон README сущности записан в правилах и проверяется
@@ -127,17 +127,19 @@ PR 5 — уборка:
   - [x] Задача 2: Шаблон и правило в документации проекта
   - [x] Задача 3: Факты об отрисовке в Figma — в `render.md`
   - [x] Приёмка
-- PR 2: README `foundation` — по шаблону (в диалоге)
-  - [ ] Задача 4: README `foundation`
+- PR 2: long-ветка содержит свежий `dev`
+  - [ ] Задача 4: `dev` с #413 — в long-ветке
   - [ ] Приёмка
-- PR 3: README `core` без `Event` — по шаблону (в диалоге)
-  - [ ] Задача 5: README `Padding`
-  - [ ] Задача 6: README `Layout`
-  - [ ] Задача 7: README `Appearance`
-  - [ ] Задача 8: README `Component`
+- PR 3: README `foundation` — по шаблону
+  - [ ] Задача 5: README `foundation`
   - [ ] Приёмка
-- PR 4: README `Event` и компонентов — по шаблону (в диалоге, после слияния #413)
-  - [ ] Задача 9: `dev` с #413 — в long-ветке
+- PR 4: README `core` без `Event` — по шаблону (после груминга текстов)
+  - [ ] Задача 6: README `Padding`
+  - [ ] Задача 7: README `Layout`
+  - [ ] Задача 8: README `Appearance`
+  - [ ] Задача 9: README `Component`
+  - [ ] Приёмка
+- PR 5: README `Event` и компонентов — по шаблону (после груминга текстов)
   - [ ] Задача 10: README `Event`
   - [ ] Задача 11: README `Badge`
   - [ ] Задача 12: README `Image`
@@ -147,7 +149,7 @@ PR 5 — уборка:
   - [ ] Задача 16: README `TextField`
   - [ ] Задача 17: README `ScrollList`
   - [ ] Приёмка
-- PR 5: старого формата README в репозитории нет
+- PR 6: старого формата README в репозитории нет
   - [ ] Задача 18: Валидатор и `sync.py` без старого формата
   - [ ] Задача 19: Ссылки и описания — на новые разделы
   - [ ] Приёмка
@@ -590,30 +592,217 @@ def blocks(text: str, *broken: Path) -> list[str]:
 - [x] Что даёт этот PR — проверено: README по шаблону проходит, README со старыми разделами проходит, смешанный — нет
 - [x] Крайние случаи обработаны: README вне `contracts/`, ссылка на каталог, ссылка внутри файла, внешняя ссылка
 
-## PR 2: README `foundation` — по шаблону
+## PR 2: long-ветка содержит свежий `dev`
+**Объём:** слияние `origin/dev` с #424 (события компонентов, #413); своих правок — 1 файл, `tools/validation/check_samples.py`
+
+Остальные файлы диффа уже прошли ревью и слиты в `dev`: в этом блоке их не правят, замечания к ним — не к этому PR.
+
+### Задача 4: `dev` с #413 — в long-ветке
+- Изменить: `tools/validation/check_samples.py:7` — конфликт импорта
+
+Тест: новых нет — поведение не меняется; обе стороны конфликта покрыты: `is_old` — `tests/test_check_samples.py::test_readme_by_template_skipped`, `takes_no_items` — тесты #424 в том же файле.
+
+- [ ] 1. Запустить `git fetch origin`, затем `git merge --no-commit origin/dev` — `CONFLICT (content): Merge conflict in tools/validation/check_samples.py`. Конфликт в другом файле — `git merge --abort` и остановиться: вопрос пользователю
+- [ ] 2. В `tools/validation/check_samples.py` вместо всего блока конфликта, вместе с маркерами, — две строки:
+```python
+from registry.contracts import COMPONENT, LOWER_CAMEL, ROOT, SCREENS, Contract, Registry, has_default, takes_no_items
+from validation.check_readmes import is_old
+```
+- [ ] 3. Запустить `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `465 passed` или больше, покрытие ≥ 94 %; `python3 tools/validate.py` — `Ошибок нет`; `python3 tools/sync.py` — вывод пуст
+- [ ] 4. Завершить слияние: `git add tools/validation/check_samples.py`, затем `git commit --no-edit`. `task commit` здесь не подходит: git не коммитит часть файлов во время слияния
+- [ ] 5. Коммит отметок плана — `task commit`, в «Файлах» — `plans/entity-readme-template.md`
+
+### Приёмка
+- [ ] Запустить `git merge-base --is-ancestor b5cc78c HEAD` — код выхода 0: `dev` с #424 в ветке
+- [ ] Запустить `ruff format --check` — `files already formatted`
+- [ ] Запустить `ruff check` — `All checks passed!`
+- [ ] Запустить `pytest` — `passed`, покрытие ≥ 94 %
+- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [ ] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
+- [ ] Что даёт этот PR — проверено: README `Event` и компонентов в ветке — в версии с #413
+
+## PR 3: README `foundation` — по шаблону
 **Объём:** `contracts/foundation/*/README.md` — перевод; ≈ 8 файлов
 
-Выполняется в диалоге: «Технические детали», «Перевод одного README».
+Выполняет `/execute`: тексты согласованы на груминге 2026-12-23.
 
-### Задача 4: README `foundation`
+### Задача 5: README `foundation`
 - Изменить: `contracts/foundation/{borderWidth,colorRole,cornerRadius,elevation,icon,size,spacing,typographyRole}/README.md`
 
-Восемь README показываются группой: тексты короткие и похожие. Тест — `validate.py`.
+Тест: не применим — документация без логики; формат проверяет `validate.py`.
 
-Обязательно сохранить:
-- `ColorRole`: раздел «Поведение» с правилом пары `light` и `dark` у `custom` — на него ссылается `figma-plugin/src/render.ts:15`;
-- `Icon`: требования к рисунку SVG — в «Поведении», на README ссылается `tools/registry/contracts.py:44`.
+Каждый README заменяется целиком. Тексты переносятся дословно, отступ в 2 пробела убирается. Текст не проходит проверку или расходится с контрактом — не правь его сам, это вопрос пользователю.
 
-Разобрать с пользователем:
-- `ColorRole`: `inverseSurface` и `inverseOnSurface` в теме `default` одинаковы в режимах `light` и `dark` — намеренно ли;
-- `CornerRadius`: ограничение `full` половиной меньшей стороны не проверено на платформах — в #417 этого вопроса нет, добавить ли;
-- `Elevation`: граница размытия не выражается форматом; `spread` не поддерживается в SwiftUI — в #417 этого нет, добавить ли; тень из нескольких слоёв;
-- `Icon`: иллюстрации и генерация ресурсов платформ из SVG — задачи или удалить;
-- `TypographyRole`: Dynamic Type и сопоставление ролей со стилями iOS; OpenType-функции роли — задачи или удалить;
-- величины темы `default` и таблицы ролей — видно ли это из контракта и темы.
+Решено на груминге:
+- тем, ролей темы `default` и таблиц ролей в README нет;
+- требований к рисунку SVG в README `Icon` нет, комментарий `tools/registry/contracts.py:44` поправит задача 19;
+- `figma-plugin/src/render.ts:15` ссылается на пару `light` и `dark` у `custom` — она в «Поведении» README `ColorRole`;
+- открытые вопросы: проверки на платформах — #417, `inverseSurface` — #425, Dynamic Type — #323, генерация иконок — #355, остальные удалены с согласия пользователя.
 
-- [ ] 1. Показать пользователю 8 новых README, таблицу «удалено → куда ушло» и вопросы выше; дождаться «да»
-- [ ] 2. Записать README; задачи, на которые пользователь согласился, — `task new`; добавления в #417 — после «да» на текст
+- [ ] 1. Шкалы:
+  `contracts/foundation/borderWidth/README.md`:
+  ```md
+  # BorderWidth
+
+  Толщина обводок и разделителей: одна шкала для всех компонентов.
+
+  ## Когда использовать
+
+  - `s` — обычная обводка: поля ввода, карточки, разделители.
+  - `m` — выделение состояния: фокус, выбранный элемент.
+  - `l` — акцент и индикаторы, например активная вкладка.
+  - `zero` — явно отключить обводку.
+  - `custom` — исключение: ни одно значение шкалы не подходит.
+
+  Цвет обводки задаёт роль `ColorRole`.
+  ```
+  `contracts/foundation/cornerRadius/README.md`:
+  ```md
+  # CornerRadius
+
+  Радиус скругления углов: одна шкала для всех компонентов.
+
+  ## Когда использовать
+
+  - `zero` — прямые углы.
+  - `xs`–`xl` — скруглённые углы: от едва заметного до сильного.
+  - `full` — полностью скруглённые края, например у кнопки-«таблетки» или круглого аватара.
+  - `custom` — исключение: ни одно значение шкалы не подходит.
+
+  ## Поведение
+
+  ### Полное скругление
+
+  При `full` короткие стороны становятся полукругами. Круг получается, только если ширина и высота равны.
+  ```
+  `contracts/foundation/size/README.md`:
+  ```md
+  # Size
+
+  Конкретный размер компонента по ширине или высоте: одна шкала для всех компонентов.
+
+  ## Когда использовать
+
+  - Ширина или высота компонента фиксированная — `fixed` в `Layout`.
+  - Размер зависит от содержимого или свободного места, но ограничен — `min` и `max` в `Layout`.
+  - Число колонок сетки зависит от размера окна — `adaptive` в `ScrollList`.
+  - `custom` — исключение: ни одно значение шкалы не подходит.
+
+  Что взять вместо:
+
+  - размер по содержимому или по свободному месту — `hug` и `fill` в `Layout`;
+  - отступ или промежуток — `Spacing`.
+  ```
+  `contracts/foundation/spacing/README.md`:
+  ```md
+  # Spacing
+
+  Отступы внутри компонентов и промежутки между ними: одна шкала для всех видов отступов.
+
+  ## Когда использовать
+
+  - Внутренний отступ компонента, промежуток между детьми контейнера, сдвиг закреплённого элемента.
+  - Значения шкалы держат единый ритм интерфейса; `custom` — исключение, когда ни одно не подходит.
+
+  Размер самого элемента — `Size`.
+  ```
+  `contracts/foundation/elevation/README.md`:
+  ```md
+  # Elevation
+
+  Тень под элементом. Она показывает, что элемент лежит выше остальных: чем выше уровень, тем сильнее тень.
+
+  ## Когда использовать
+
+  - `s` — карточки.
+  - `m` — плавающие кнопки и приподнятые элементы.
+  - `l` — меню и выпадающие списки.
+  - `xl` — диалоги и нижние листы.
+  - `zero` — тени нет.
+  - `custom` — исключение: ни один уровень не подходит.
+
+  ## Почему так
+
+  - **В тёмном режиме тень плотнее.** Иначе на тёмном фоне её не видно.
+  ```
+- [ ] 2. Открытые шкалы:
+  `contracts/foundation/colorRole/README.md`:
+  ```md
+  # ColorRole
+
+  Роль цвета: для чего нужен цвет в интерфейсе, а не сам цвет. Это
+  [открытая шкала](../../../docs/project/contracts/format.md#открытые-шкалы): роли и их цвета задаёт продукт.
+
+  ## Когда использовать
+
+  - Роль — для любого цвета в модели: фона, обводки, текста, символа, тени.
+  - `custom` — исключение: подходящей роли нет.
+
+  ## Поведение
+
+  ### Светлый и тёмный режим
+
+  У каждой роли два цвета: для светлого режима и для тёмного. В модели указана только роль, а нужный цвет выбирается по
+  текущему режиму.
+
+  `custom` устроен так же, но оба цвета записаны прямо в модели: `light` и `dark`.
+
+  ## Почему так
+
+  - **В `custom` нельзя задать один цвет.** Цвет, подобранный для светлого режима, может быть не виден в тёмном. Нужен
+    одинаковый цвет в обоих режимах — он записывается дважды.
+  ```
+  `contracts/foundation/icon/README.md`:
+  ```md
+  # Icon
+
+  Символ: одноцветный векторный рисунок. Это
+  [открытая шкала](../../../docs/project/contracts/format.md#открытые-шкалы): имена и рисунки задаёт продукт.
+
+  ## Когда использовать
+
+  - Служебные знаки интерфейса: крестик «закрыть», шеврон «раскрыть», стрелка «назад», галочка, лупа.
+  - Фотография, иллюстрация или многоцветный логотип — не символ, а картинка по адресу в `Image`.
+
+  ## Поведение
+
+  ### Где показывается
+
+  `Icon` — только имя рисунка, сам он на экране не появляется. Отдельный символ показывает `Image`, символ внутри
+  строки — `Text`.
+
+  ### Цвет
+
+  Цвет задаётся рядом с именем символа. В `Image` он обязателен. В `Text` его можно не указывать, тогда символ
+  того же цвета, что и текст.
+
+  ### Размер
+
+  - В `Image` — размер самого рисунка. Если в `Layout` задан другой размер, рисунок вписывается в него без искажения.
+  - В `Text` — размер шрифта.
+  ```
+  `contracts/foundation/typographyRole/README.md`:
+  ```md
+  # TypographyRole
+
+  Роль текста: для чего нужен текст в интерфейсе, например заголовок или подпись кнопки. Это
+  [открытая шкала](../../../docs/project/contracts/format.md#открытые-шкалы): роли и их стили задаёт продукт.
+
+  ## Когда использовать
+
+  Для любого текста в модели: содержимого `Text`, ввода и подсказки `TextField`, метки `Badge`.
+
+  ## Поведение
+
+  ### Системный размер шрифта
+
+  Если пользователь увеличил шрифт в настройках телефона, текст становится крупнее.
+
+  ## Почему так
+
+  - **Нет `custom`, как у `ColorRole`.** Шрифт, размер и интервалы подбираются вместе. Нужен другой стиль — продукт
+    заводит новую роль.
+  ```
 - [ ] 3. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
 - [ ] 4. Коммит
 
@@ -624,12 +813,12 @@ def blocks(text: str, *broken: Path) -> list[str]:
 - [ ] Запустить `python3 tools/bundle.py` — код выхода 0
 - [ ] Что даёт этот PR — проверено: по каждому README понятно, когда брать сущность и чем её заменить
 
-## PR 3: README `core` без `Event` — по шаблону
+## PR 4: README `core` без `Event` — по шаблону
 **Объём:** `contracts/core/{padding,layout,appearance,component}/README.md` — перевод; ≈ 4 файла
 
-Выполняется в диалоге: «Технические детали», «Перевод одного README». Одна задача — один README, порядок — от простого к сложному. Тест — `validate.py`.
+Перед блоком — груминг текстов: «Технические детали», «Перевод одного README». Одна задача — один README, порядок — от простого к сложному. Тест — `validate.py`.
 
-### Задача 5: README `Padding`
+### Задача 6: README `Padding`
 - Изменить: `contracts/core/padding/README.md`
 
 Разобрать: `start` и `end` вместо `left` и `right` — в «Почему так»; значение по умолчанию `{ "all": "zero" }` — видно из `Component.json`, удалить ли.
@@ -639,7 +828,7 @@ def blocks(text: str, *broken: Path) -> list[str]:
 - [ ] 3. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
 - [ ] 4. Коммит
 
-### Задача 6: README `Layout`
+### Задача 7: README `Layout`
 - Изменить: `contracts/core/layout/README.md`
 
 Разобрать: почему нет `x`/`y`, Scale и связей между соседями — в «Почему так»; закреплённые дети в потоковых контейнерах не поддерживаются — в «Поведение» или задача. Именованных образцов нет — раздела «Примеры» нет.
@@ -649,7 +838,7 @@ def blocks(text: str, *broken: Path) -> list[str]:
 - [ ] 3. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
 - [ ] 4. Коммит
 
-### Задача 7: README `Appearance`
+### Задача 8: README `Appearance`
 - Изменить: `contracts/core/appearance/README.md`
 
 Разобрать: стили оформления вместо повтора полей в состояниях, `gradient`, анимация перехода между состояниями — задачи или удалить; порядок слоёв оформления — в «Поведение».
@@ -659,7 +848,7 @@ def blocks(text: str, *broken: Path) -> list[str]:
 - [ ] 3. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
 - [ ] 4. Коммит
 
-### Задача 8: README `Component`
+### Задача 9: README `Component`
 - Изменить: `contracts/core/component/README.md`
 
 Обязательно сохранить: подраздел «### Поле `id`» внутри «Поведения» — на `#поле-id` ссылаются `docs/project/figma/presets.md:70` и `contracts/components/scrollList/README.md:104`, на его название — `tools/registry/contracts.py`; подраздел «### Индикаторы» там же — на него по названию ссылается `docs/project/figma/figma-json.md:89-90`. Схема индикатора заменяется текстом.
@@ -679,19 +868,10 @@ def blocks(text: str, *broken: Path) -> list[str]:
 - [ ] Запустить `python3 tools/bundle.py` — код выхода 0
 - [ ] Что даёт этот PR — проверено: README `core` понятны без кода и схем
 
-## PR 4: README `Event` и компонентов — по шаблону
+## PR 5: README `Event` и компонентов — по шаблону
 **Объём:** `contracts/core/event/README.md`, `contracts/components/*/README.md` — перевод; ≈ 8 файлов
 
-Выполняется в диалоге: «Технические детали», «Перевод одного README». Одна задача — один README. Тест — `validate.py`.
-
-### Задача 9: `dev` с #413 — в long-ветке
-Файлов плана не меняет: README из #413 должны быть в ветке до их перевода.
-
-- [ ] 1. Запустить `gh issue view 413 --json state --jq .state` — `CLOSED`; `OPEN` — остановиться: блок ждёт #413
-- [ ] 2. Запустить `task start 416 entity-readme-template --long`, затем `git fetch origin` и `git merge origin/dev` — без конфликтов; конфликт — показать пользователю
-- [ ] 3. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 4. Запустить `git push origin long/416-entity-readme-template` — код выхода 0; отказ — остановиться и спросить пользователя
-- [ ] 5. Запустить `task start 416 entity-readme-template-pr4 --from long/416-entity-readme-template` — ветка блока создана
+Перед блоком — груминг текстов: «Технические детали», «Перевод одного README». Одна задача — один README. Тест — `validate.py`.
 
 ### Задача 10: README `Event`
 - Изменить: `contracts/core/event/README.md`
@@ -790,10 +970,10 @@ def blocks(text: str, *broken: Path) -> list[str]:
 - [ ] Запустить `python3 tools/bundle.py` — код выхода 0
 - [ ] Что даёт этот PR — проверено: ответ на вопрос «кнопка `Pressable` выключена, куда уйдёт нажатие?» находится по заголовку в «Поведении»
 
-## PR 5: старого формата README в репозитории нет
+## PR 6: старого формата README в репозитории нет
 **Объём:** `tools/`, `tests/` — удаление старого кода; `docs/project/`, `figma-plugin/src/render.ts`, `figma/releaseChecklist.json` — ссылки и описания; ≈ 18–19 файлов
 
-Перед блоком: все README переведены (приёмка PR 4). Выполняет `/execute`.
+Перед блоком: все README переведены (приёмка PR 5). Выполняет `/execute`.
 
 ### Задача 18: Валидатор и `sync.py` без старого формата
 - Изменить: `tools/validation/check_readmes.py`, `tools/validation/check_layout.py`, `tools/validation/check_samples.py`, `tools/validate.py`, `tools/generation/samples.py`, `tools/sync.py`
@@ -882,7 +1062,8 @@ if __name__ == "__main__":
 
 - [ ] 1. Ссылки: `README.md#варианты` → `README.md#поведение` — `docs/project/contracts/format.md` (1 место, `Pressable`), `docs/project/figma/render.md` (6 мест: `Pressable`, `TextField`, четыре раза `ScrollList`)
 - [ ] 2. Комментарии и сообщение: «Варианты» → «Поведение» рядом с путём README —
-  - `tools/registry/contracts.py` — комментарий у `STATE_TREES`, докстринги и сообщение об `autofocus` (5 мест: строки 51, 700, 707, 743, 765 до #413);
+  - `tools/registry/contracts.py` — комментарий у `STATE_TREES`, докстринги и сообщение об `autofocus` (5 мест: строки 51, 719, 726, 762, 784);
+  - `tools/registry/contracts.py:44` — в README `Icon` требований к рисунку нет: `(foundation Icon, README)` → `(tools/validation/check_values.py)`;
   - `figma-plugin/src/render.ts` — строки 15, 41, 46, 51, 55, 60, 63, 1562 (8 мест);
   - `figma-plugin/src/documentation.ts:42` — `(docs/project/contracts/files.md, «README сущности»)` → `(docs/project/figma/manifest.md, «Источники текстов»)`; код не менять
 - [ ] 3. `docs/project/architecture/bundle.md:44`: `{ "Назначение": "…", "Рекомендации по использованию": "…" }` → `{ "Когда использовать": "…", "Поведение": "…" }`
@@ -904,8 +1085,7 @@ if __name__ == "__main__":
 - [ ] Порог `fail_under` в `.coveragerc` не снижен
 
 ## Открыто
-- Открытые вопросы старых README (строки «Разобрать» задач 4–17): задача, #417 или удалить — пользователь — до записи каждого README
-- Слияние #413 в `dev` — пользователь — до PR 4
+- Открытые вопросы старых README (строки «Разобрать» задач 6–17): задача, #417 или удалить — пользователь — на груминге текстов PR 4 и PR 5
 
 ## После завершения
 - Ручная проверка: собрать плагин, открыть его в Figma с набором из ветки и построить документацию — страницы `foundation`, `core` и компонентов строятся без ошибок в отчёте, секции Usage нет.
