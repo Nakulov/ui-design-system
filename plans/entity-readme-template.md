@@ -136,7 +136,7 @@ PR 6 — уборка:
   - [x] Задача 5: README `foundation`
   - [x] Приёмка
 - PR 4: README `core` без `Event` — по шаблону, README шкал не повторяют описания значений
-  - [ ] Задача 6: README `Padding`
+  - [x] Задача 6: README `Padding`
   - [ ] Задача 7: README `Layout`
   - [ ] Задача 8: README `Appearance`
   - [ ] Задача 9: README `Component`
@@ -834,7 +834,7 @@ from validation.check_readmes import is_old
 
 Текст отличается от журнала груминга (изменено при плане, 2026-12-23): отступ нужен не только контейнеру — его явно задают образцы бейджа и поля ввода. Верен текст плана.
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Padding
 
@@ -855,8 +855,8 @@ from validation.check_readmes import is_old
 
   - **Внешних отступов нет.** Расстояние между компонентами задаёт контейнер, как в Figma Auto Layout.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 7: README `Layout`
 - Изменить: `contracts/core/layout/README.md` — перевод на шаблон
