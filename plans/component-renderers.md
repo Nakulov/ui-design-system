@@ -147,7 +147,7 @@
 - PR 2: модуль `renderers` компилирует и проверяет `Render`
   - [x] Задача 4: общий код спек на образцах
   - [x] Задача 5: тестовый вывод — мост и спека `Render`
-  - [ ] Задача 6: модуль `renderers`
+  - [x] Задача 6: модуль `renderers`
   - [ ] Задача 7: документация
   - [ ] Приёмка
 
@@ -2358,7 +2358,7 @@
 - [x] 3. Запустить `kotlin/gradlew -p kotlin :renderers:desktopTest --tests '*ComponentRenderersSpec*'` — `BUILD SUCCESSFUL`, в отчёте случай на каждый образец и «компонент продукта → Other». Падение «Unresolved reference» в сгенерированном коде — правка генератора (задачи 2, 5), не вывода; `Serializer for class 'Component' is not found` — проверить, что в `plugins` модуля есть `kotlin.serialization`; композиция не вызывает `Render` — ⚠️ и переход на запасной вариант с согласия пользователя
 - [x] 4. Замер порога: запустить `kotlin/gradlew -p kotlin :renderers:koverVerify` — при неполном покрытии падает `lines covered percentage is <N>, but expected minimum is 100`; записать `coverageMinBound = <N с округлением вниз>` в `kotlin/renderers/build.gradle.kts`, снова `:renderers:koverVerify` — `BUILD SUCCESSFUL`
 - [x] 5. Запустить проверки языка `kotlin/gradlew -p kotlin :renderers:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt в рукописных файлах `desktopTest`
-- [ ] 6. Правка: Android SDK модулей из каталога — шаги 1–5 выполнены с `compileSdk = 36`, `build` падает на `checkAndroidMainAarMetadata` (Compose UI 1.13 требует compileSdk ≥ 37.1). Привести к коду шага 2: в `libs.versions.toml` — версии `android-*`; в `kotlin/renderers/build.gradle.kts` — блок `android {}` и комментарий о покрытии. В `kotlin/models/build.gradle.kts` — тот же `android {}` с `namespace = "$basePackage.models"`:
+- [x] 6. Правка: Android SDK модулей из каталога — шаги 1–5 выполнены с `compileSdk = 36`, `build` падает на `checkAndroidMainAarMetadata` (Compose UI 1.13 требует compileSdk ≥ 37.1). Привести к коду шага 2: в `libs.versions.toml` — версии `android-*`; в `kotlin/renderers/build.gradle.kts` — блок `android {}` и комментарий о покрытии. В `kotlin/models/build.gradle.kts` — тот же `android {}` с `namespace = "$basePackage.models"`:
   ```kotlin
       android {
           namespace = "$basePackage.models"
@@ -2370,8 +2370,8 @@
           minSdk = libs.versions.android.minSdk.get().toInt()
       }
   ```
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: `renderers` и `models` скомпилированы под Android (compileSdk 37.1) и десктоп
-- [ ] 8. Коммит «Модуль renderers: интерфейс отрисовки компонентов» — помощники спеки и сборка вместе
+- [x] 7. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: `renderers` и `models` скомпилированы под Android (compileSdk 37.1) и десктоп
+- [x] 8. Коммит «Модуль renderers: интерфейс отрисовки компонентов» — помощники спеки и сборка вместе
 
 ### Задача 7: документация
 - Изменить: `docs/project/architecture/README.md:8` — модуль `renderers`, отступление от KT-TEST-6
