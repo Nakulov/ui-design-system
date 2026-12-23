@@ -149,7 +149,7 @@
   - [x] Задача 5: тестовый вывод — мост и спека `Render`
   - [x] Задача 6: модуль `renderers`
   - [x] Задача 7: документация
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Комментарий в #356: обработчик в `ComponentRenderers` называется `interactionConsumer` (KT-NAME-11), а не `onInteraction`; `TODO()` у `notReleased` в библиотеке противоречит KT-DOC-6 банка — решается в #356.
@@ -2424,11 +2424,11 @@
 - [x] 4. Коммит «Документация: модуль renderers и интерфейс отрисовки»
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `ComponentRenderersSpec` зелёная, `renderers` собран под Android и десктоп
-- [ ] Крайние случаи обработаны: компонент продукта — `Other`; базовая модель без реализаций — мост с `Other`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `docs/project/architecture/README.md`, `docs/project/contracts/format.md` — обновлены
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `ComponentRenderersSpec` зелёная, `renderers` собран под Android и десктоп
+- [x] Крайние случаи обработаны: компонент продукта — `Other`; базовая модель без реализаций — мост с `Other`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `docs/project/architecture/README.md`, `docs/project/contracts/format.md` — обновлены
 
 ## Открыто
 - Нет.
