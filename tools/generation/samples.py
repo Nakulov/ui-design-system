@@ -1,14 +1,6 @@
-"""Образцы: генерация min и max, формат файлов, блоки в README.
-
-Правила — docs/project/contracts/files.md, «Образцы» и «README сущности».
-
-Образец вставляется в README блоком ```json сразу после пометки <!-- sample: samples/<файл>.json -->.
-"""
+"""Образцы: генерация min и max, формат файлов (docs/project/contracts/files.md, «Образцы»)."""
 
 import json
-import re
-from collections.abc import Mapping
-from pathlib import PurePosixPath
 
 from registry.contracts import NAMED, has_default, takes_no_items
 
@@ -94,60 +86,3 @@ def generate(registry, contract, mode):  # noqa: ANN001, ANN201, C901
     root = contract
     data = value(contract, contract.name)
     return {contract.name: data} if "extends" in contract.data else data
-
-
-MARKER = re.compile(r"<!-- sample: (samples/[A-Za-z0-9]+\.json) -->")
-LINK = re.compile(r"\]\((samples/[^)]+)\)")
-GENERATED = ("min", "max")
-
-
-def render(text: str, samples: Mapping[str, str]) -> tuple[str, list[str]]:  # noqa: C901, PLR0912
-    """Заполняет блоки README из образцов.
-
-    Args:
-        text: Текст README.
-        samples: Путь образца от каталога сущности (`samples/<имя>.json`) → текст файла.
-
-    Returns:
-        Текст README с заполненными блоками и ошибки разметки.
-    """
-    lines = text.split("\n")
-    result, problems, i = [], [], 0
-    while i < len(lines):
-        line = lines[i]
-        result.append(line)
-        marker = MARKER.fullmatch(line.strip())
-        if line.strip() == "```json":
-            problems.append(
-                f"строка {i + 1}: блок ```json без пометки <!-- sample: … --> "
-                "(docs/project/contracts/files.md, «README сущности»)"
-            )
-        elif marker:
-            sample = marker.group(1)
-            if PurePosixPath(sample).stem in GENERATED:
-                problems.append(
-                    f"строка {i + 1}: {marker.group(1)} показывается ссылкой, а не блоком "
-                    "(docs/project/contracts/files.md, «README сущности»)"
-                )
-                if i + 1 < len(lines) and lines[i + 1].strip() == "```json":
-                    result.append(lines[i + 1])
-                    i += 1
-            elif i + 1 >= len(lines) or lines[i + 1].strip() != "```json":
-                problems.append(f"строка {i + 1}: после пометки нет блока ```json")
-            elif sample not in samples:
-                problems.append(f"строка {i + 1}: нет файла {marker.group(1)}")
-                result.append(lines[i + 1])
-                i += 1
-            else:
-                end = next((j for j in range(i + 2, len(lines)) if lines[j].strip() == "```"), None)
-                if end is None:
-                    problems.append(f"строка {i + 2}: блок ```json не закрыт")
-                else:
-                    result += ["```json", *samples[sample].rstrip("\n").split("\n"), "```"]
-                    i = end
-        i += 1
-    for number, line in enumerate(lines, 1):
-        for target in LINK.findall(line):
-            if target not in samples:
-                problems.append(f"строка {number}: ссылка на несуществующий образец {target}")  # noqa: PERF401
-    return "\n".join(result), problems

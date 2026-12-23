@@ -118,7 +118,7 @@
     {
       "number": 13,
       "kind": "manual",
-      "text": "Описание и рекомендации в README понятны без контракта.",
+      "text": "README написан по шаблону и понятен без контракта.",
       "appliesTo": [
         "component",
         "container"

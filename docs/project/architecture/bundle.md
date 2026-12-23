@@ -41,7 +41,7 @@
   "screens": { "androidMessages": { "Container": { "…": "…" } } },
   "presets": { "figma/presets/ImageIndicator": { "name": "ImageIndicator", "root": "components/image/Image", "…": "…" } },
   "icons": { "foundation/icon/Icon#close": { "svg": "<svg …>", "mirrored": false } },
-  "texts": { "components/badge/Badge": { "Назначение": "…", "Рекомендации по использованию": "…" } },
+  "texts": { "components/badge/Badge": { "Когда использовать": "…", "Поведение": "…" } },
   "documentation": { "figma/documentation/elements/heading": { "holes": { "…": "…" }, "model": { "Text": { "…": "…" } } } },
   "manifests": { "core/layout/Layout": { "sections": [ { "id": "overview", "type": "overview" } ] } },
   "checklist": { "items": [ { "number": 1, "kind": "auto", "text": "…", "appliesTo": ["component", "foundation", "core"] } ] }

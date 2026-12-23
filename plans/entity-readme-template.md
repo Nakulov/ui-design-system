@@ -146,9 +146,9 @@ PR 6 — уборка:
   - [x] Задача 21: Нажатие на выключенный `Pressable` — в контракте и правилах
   - [x] Приёмка
 - PR 6: старого формата README в репозитории нет
-  - [ ] Задача 18: Валидатор и `sync.py` без старого формата
-  - [ ] Задача 19: Ссылки и описания — на новые разделы
-  - [ ] Приёмка
+  - [x] Задача 18: Валидатор и `sync.py` без старого формата
+  - [x] Задача 19: Ссылки и описания — на новые разделы
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - слияние свежего `dev` в ветке итогового PR `task/416-final`
@@ -1518,7 +1518,7 @@ from validation.check_readmes import is_old
 
 Рефакторинг: поведение проверок по шаблону прежнее, удаляется код, у которого не осталось входа.
 
-- [ ] 1. Тесты:
+- [x] 1. Тесты:
   - `tests/test_check_readmes.py`: `test_other_and_old_readmes_not_checked` заменить на:
 ```python
 def test_other_readmes_not_checked() -> None:
@@ -1526,12 +1526,12 @@ def test_other_readmes_not_checked() -> None:
 ```
   - `tests/test_check_layout.py`: удалить импорт `README_SECTIONS`, константу `README`, функцию `readme`, тесты `test_readme_sections`, `test_readme_by_template_skipped`, `test_heading_inside_code_block_is_not_section`, `test_usage_allowed_markdown`, `test_usage_forbidden_markdown`, `test_unreadable_readme_not_checked`; `README_WHERE` остаётся — его использует `test_entity_name_contract_and_readme`;
   - `tests/test_check_samples.py`: удалить импорты `pytest`, `OLD_SECTION` и `check_sample_blocks`, константы `README`, `LINKS`, `BLOCK`, `README_WHERE`, функцию `blocks` и тесты от `test_readme_up_to_date` до `test_readme_not_compared_with_broken_samples` включительно, вместе с `test_readme_by_template_skipped`
-- [ ] 2. `tools/validation/check_readmes.py`: удалить `OLD_SECTION` с комментарием над ней и функцию `is_old`; условие в `check_readmes` —
+- [x] 2. `tools/validation/check_readmes.py`: удалить `OLD_SECTION` с комментарием над ней и функцию `is_old`; условие в `check_readmes` —
 ```python
         if path.parts[0] != "contracts":
             continue
 ```
-- [ ] 3. `tools/validation/check_layout.py`: удалить импорты `itertools`, `MarkdownIt`, `Token`, `is_old`; константы `USAGE_SECTION`, `README_SECTIONS`, `USAGE_FORBIDDEN` с комментарием, `MARKDOWN`; функции `_readme_problems` и `_usage_problems`. Первая строка модуля и конец цикла `check_entities`:
+- [x] 3. `tools/validation/check_layout.py`: удалить импорты `itertools`, `MarkdownIt`, `Token`, `is_old`; константы `USAGE_SECTION`, `README_SECTIONS`, `USAGE_FORBIDDEN` с комментарием, `MARKDOWN`; функции `_readme_problems` и `_usage_problems`. Первая строка модуля и конец цикла `check_entities`:
 ```python
 """Проверки раскладки: каталоги contracts/ и themes/, наличие README, схемы в IDE."""
 ```
@@ -1539,16 +1539,16 @@ def test_other_readmes_not_checked() -> None:
         if entity / "README.md" not in repo.files:
             yield Problem(entity, f"нет README.md {README_WHERE}")
 ```
-- [ ] 4. `tools/validation/check_samples.py`: удалить функцию `check_sample_blocks`, импорты `render` и `is_old`; первая строка модуля:
+- [x] 4. `tools/validation/check_samples.py`: удалить функцию `check_sample_blocks`, импорты `render` и `is_old`; первая строка модуля:
 ```python
 """Проверки образцов и демо-экранов (docs/project/contracts/files.md, «Образцы»)."""
 ```
   `tools/validate.py`: убрать `check_sample_blocks` из импорта и `CHECKS`
-- [ ] 5. `tools/generation/samples.py`: удалить `MARKER`, `LINK`, `GENERATED`, `render`, импорты `re`, `Mapping`, `PurePosixPath`; докстринг модуля:
+- [x] 5. `tools/generation/samples.py`: удалить `MARKER`, `LINK`, `GENERATED`, `render`, импорты `re`, `Mapping`, `PurePosixPath`; докстринг модуля:
 ```python
 """Образцы: генерация min и max, формат файлов (docs/project/contracts/files.md, «Образцы»)."""
 ```
-- [ ] 6. `tools/sync.py` целиком:
+- [x] 6. `tools/sync.py` целиком:
 ```python
 #!/usr/bin/env python3
 """Обновление производных файлов: образцы min и max, сопоставление схем в IDE.
@@ -1581,11 +1581,11 @@ def main():  # noqa: ANN201, D103
 if __name__ == "__main__":
     main()
 ```
-- [ ] 7. Документация: в `docs/project/contracts/files.md` удалить абзац «README, которые ещё не переведены на шаблон (#416), …»; в `docs/project/architecture/README.md` в строке `tools/sync.py` «обновляет `min.json` и `max.json`, образцы в README, `.idea/jsonSchemas.xml`» заменить на «обновляет `min.json` и `max.json`, `.idea/jsonSchemas.xml`»
-- [ ] 8. Запустить `pytest tests/test_check_readmes.py tests/test_check_layout.py tests/test_check_samples.py tests/test_samples.py tests/test_validate.py --no-cov` — `passed`, упавших нет
-- [ ] 9. Запустить `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `441 passed`, покрытие 95,07 %; `python3 tools/validate.py` — `Ошибок нет`; `python3 tools/sync.py` — вывод пуст
-- [ ] 10. `.coveragerc`: `fail_under = 94` → `fail_under = 95`. Замер меньше 95 % — не менять и сообщить пользователю
-- [ ] 11. Коммит — тесты и код вместе
+- [x] 7. Документация: в `docs/project/contracts/files.md` удалить абзац «README, которые ещё не переведены на шаблон (#416), …»; в `docs/project/architecture/README.md` в строке `tools/sync.py` «обновляет `min.json` и `max.json`, образцы в README, `.idea/jsonSchemas.xml`» заменить на «обновляет `min.json` и `max.json`, `.idea/jsonSchemas.xml`»
+- [x] 8. Запустить `pytest tests/test_check_readmes.py tests/test_check_layout.py tests/test_check_samples.py tests/test_samples.py tests/test_validate.py --no-cov` — `passed`, упавших нет
+- [x] 9. Запустить `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `441 passed`, покрытие 95,07 %; `python3 tools/validate.py` — `Ошибок нет`; `python3 tools/sync.py` — вывод пуст
+- [x] 10. `.coveragerc`: `fail_under = 94` → `fail_under = 95`. Замер меньше 95 % — не менять и сообщить пользователю
+- [x] 11. Коммит — тесты и код вместе
 
 ### Задача 19: Ссылки и описания — на новые разделы
 - Изменить: `docs/project/contracts/format.md`, `docs/project/figma/render.md`, `docs/project/figma/manifest.md`, `docs/project/architecture/bundle.md`
@@ -1597,14 +1597,14 @@ if __name__ == "__main__":
 
 Правил о деревьях состояний, об одном `autofocus`, о подсказке и кнопке очистки в новых README нет: они в описаниях контракта, ссылки ведут туда.
 
-- [ ] 1. Ссылки в документации:
+- [x] 1. Ссылки в документации:
   - `docs/project/contracts/format.md:306` — `pressable/README.md#варианты` → `pressable/definitions/PressableStates.json`;
   - `docs/project/figma/render.md:212`, `:231`, `:272` — `README.md#варианты` → `README.md#поведение` (`Pressable`, `TextField`, `ScrollList`);
   - `docs/project/figma/render.md:315` — `scrollList/README.md#варианты` → `scrollList/README.md#доля-окна`;
   - `docs/project/figma/render.md:322` — `scrollList/README.md#варианты` → `scrollList/README.md#сетка`;
   - `docs/project/figma/render.md:331` — `scrollList/README.md#варианты` → `scrollList/README.md#страницы`;
   - `docs/project/figma/manifest.md:89` — «Например, пункт README `Badge` «- Цвет» → «Например, пункт «- Цвет», остальное в строке прежнее
-- [ ] 2. Комментарии, докстринги и сообщение; код не менять —
+- [x] 2. Комментарии, докстринги и сообщение; код не менять —
   - `tools/registry/contracts.py:44` — в README `Icon` требований к рисунку нет: `(foundation Icon, README)` → `(tools/validation/check_values.py)`;
   - `tools/registry/contracts.py:51`, вторая строка комментария над `STATE_TREES`:
 ```python
@@ -1646,23 +1646,23 @@ if __name__ == "__main__":
     | 1562 | `contracts/components/textField/README.md, «Варианты»` | `contracts/components/textField/definitions/PlaceholderColor.json` |
 
   - `figma-plugin/src/documentation.ts:42` — `(docs/project/contracts/files.md, «README сущности»)` → `(docs/project/figma/manifest.md, «Источники текстов»)`
-- [ ] 3. `docs/project/architecture/bundle.md:44`: `{ "Назначение": "…", "Рекомендации по использованию": "…" }` → `{ "Когда использовать": "…", "Поведение": "…" }`
-- [ ] 4. `figma/releaseChecklist.json`, пункт 13: `"text": "README написан по шаблону и понятен без контракта.",`
-- [ ] 5. Запустить `git grep -nE 'README\.md#варианты|README\.md[^|]*«Варианты»' -- docs tools figma-plugin/src contracts` — вывод пуст, код выхода 1
-- [ ] 6. Запустить `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run typecheck` и `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 7. Коммит
+- [x] 3. `docs/project/architecture/bundle.md:44`: `{ "Назначение": "…", "Рекомендации по использованию": "…" }` → `{ "Когда использовать": "…", "Поведение": "…" }`
+- [x] 4. `figma/releaseChecklist.json`, пункт 13: `"text": "README написан по шаблону и понятен без контракта.",`
+- [x] 5. Запустить `git grep -nE 'README\.md#варианты|README\.md[^|]*«Варианты»' -- docs tools figma-plugin/src contracts` — вывод пуст, код выхода 1
+- [x] 6. Запустить `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run typecheck` и `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 7. Коммит
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `passed`, покрытие ≥ 95 %
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `sh -c '! git grep -nE "README_SECTIONS|check_sample_blocks|OLD_SECTION" -- tools tests'` — код выхода 0
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Порог `fail_under` в `.coveragerc` не снижен
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `passed`, покрытие ≥ 95 %
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `sh -c '! git grep -nE "README_SECTIONS|check_sample_blocks|OLD_SECTION" -- tools tests'` — код выхода 0
+- [x] Критерии цели из «Обзора» — по пунктам — ✋ вручную: документация в Figma и слияние итогового PR в `dev` не автоматизируются здесь, проверяет человек («После завершения»); остальные пункты проверены
+- [x] Порог `fail_under` в `.coveragerc` не снижен
 
 ## Открыто
 Нет.

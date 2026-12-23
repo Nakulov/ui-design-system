@@ -1,38 +1,19 @@
-"""Проверки раскладки: каталоги contracts/ и themes/, README сущностей, схемы в IDE."""
+"""Проверки раскладки: каталоги contracts/ и themes/, наличие README, схемы в IDE."""
 
-import itertools
 import re
 from collections.abc import Iterator
 from pathlib import Path
 
-from markdown_it import MarkdownIt
-from markdown_it.token import Token
-
 from generation import idea
 from registry.contracts import DEFINITIONS, DEMOS, LOWER_CAMEL, ROOT, SERVICE_DIRS, SERVICE_FILES, pascal
-from validation.check_readmes import is_old
 from validation.problem import Problem
 from validation.repo import Repo
 from validation.stale import stale
 
 WHERE = "(docs/project/contracts/files.md, «Структура каталогов»)"
 README_WHERE = "(docs/project/contracts/files.md, «README сущности»)"
-USAGE_SECTION = "Рекомендации по использованию"
-README_SECTIONS = ["Назначение", "Состав", "Варианты", USAGE_SECTION, "Ограничения и открытые вопросы"]
-# Разметка, которой нет в подмножестве Markdown раздела «Рекомендации по использованию»: токен markdown-it → название.
-USAGE_FORBIDDEN = {
-    "table_open": "таблица",
-    "fence": "блок кода",
-    "code_block": "блок кода",
-    "heading_open": "подзаголовок",
-    "blockquote_open": "цитата",
-    "image": "картинка",
-    "html_block": "HTML",
-    "html_inline": "HTML",
-}
 PASCAL = re.compile(r"[A-Z][A-Za-z0-9]*")
 LAYER_DEPTH, ENTITY_DEPTH, ITEM_DEPTH = 2, 3, 4  # частей в пути contracts/<слой>/<сущность>/<файл>
-MARKDOWN = MarkdownIt("commonmark").enable("table")
 
 
 def check_contract_folders(repo: Repo) -> Iterator[Problem]:
@@ -80,11 +61,8 @@ def check_entities(repo: Repo) -> Iterator[Problem]:
         main = f"{pascal(entity.name)}.json"
         if entity / main not in repo.files:
             yield Problem(entity, f"нет главного контракта {main} {WHERE}")
-        readme = entity / "README.md"
-        if readme not in repo.files:
+        if entity / "README.md" not in repo.files:
             yield Problem(entity, f"нет README.md {README_WHERE}")
-        elif is_old(repo.readmes.get(readme, "")):
-            yield from _readme_problems(readme, MARKDOWN.parse(repo.readmes[readme]))
 
 
 def check_theme_names(repo: Repo) -> Iterator[Problem]:
@@ -135,29 +113,3 @@ def _service_folder_problems(repo: Repo, path: Path) -> Iterator[Problem]:
             yield Problem(path, f"в {DEFINITIONS}/ только файлы <Имя>.json, без вложенных каталогов {WHERE}")
     elif folder in ("samples", DEMOS) and not is_json:
         yield Problem(path, f"в {folder}/ только файлы <имя>.json {WHERE}")
-
-
-def _readme_problems(path: Path, tokens: list[Token]) -> Iterator[Problem]:
-    titles = {i: tokens[i + 1].content for i, token in enumerate(tokens) if token.tag == "h2" and token.nesting == 1}
-    if list(titles.values()) != README_SECTIONS:
-        yield Problem(path, f"разделы {list(titles.values())}, ожидаются {README_SECTIONS} {README_WHERE}")
-    starts = [*titles, len(tokens)]
-    for start, end in itertools.pairwise(starts):
-        if titles[start] == USAGE_SECTION:
-            yield from _usage_problems(path, tokens[start + 3 : end])  # 3 — токены самого заголовка
-
-
-def _usage_problems(path: Path, tokens: list[Token]) -> Iterator[Problem]:
-    """Находит в разделе разметку, которую плагин не переводит в модели."""
-    for token in tokens:
-        line = token.map[0] + 1 if token.map else 0
-        for part in (token, *(token.children or ())):
-            if part.type in ("softbreak", "hardbreak"):
-                line += 1
-            elif part.type in USAGE_FORBIDDEN:
-                yield Problem(
-                    path,
-                    f"{USAGE_FORBIDDEN[part.type]} в разделе «{USAGE_SECTION}» — только абзацы, списки, "
-                    f"код в строке, жирный и ссылки {README_WHERE}",
-                    line=line,
-                )
