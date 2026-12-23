@@ -14,6 +14,7 @@ internal object Constructs {
     const val ONE_OF = "oneOf"
     const val VALUE_TYPE = "valueType"
     const val CUSTOM = "custom"
+    const val OPEN = "open"
     const val EXTENDS = "extends"
     const val OVERRIDES = "overrides"
     const val MIN = "min"
@@ -26,6 +27,7 @@ internal object Constructs {
     const val DEFAULT = "default"
     const val DEFAULTS_TO = "defaultsTo"
     const val VARIANTS = "variants"
+    const val RESULTS = "results"
     const val INLINE = "inline"
     const val VALUE = "value"
     const val STATUS = "status"
@@ -55,6 +57,7 @@ internal object Constructs {
         ONE_OF,
         VALUE_TYPE,
         CUSTOM,
+        OPEN,
         EXTENDS,
         OVERRIDES,
         MIN,
@@ -101,6 +104,7 @@ internal object Constructs {
     val overrideKeys = setOf(
         NAME,
         VARIANTS,
+        RESULTS,
         DEFAULT,
     )
     val itemKeys = setOf(TYPE, REF)

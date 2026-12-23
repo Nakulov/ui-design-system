@@ -5,6 +5,7 @@ import io.github.nakulov.uidesign.generator.reading.ContractSource
 import io.github.nakulov.uidesign.generator.reading.Problem
 import kotlinx.serialization.json.JsonArrayBuilder
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonObject
@@ -61,6 +62,21 @@ const val BORDER = "border"
 const val WEIGHT = "weight"
 const val LEFT_TYPE = "Left"
 const val RIGHT_TYPE = "Right"
+const val GESTURE_ENTITY = "core/gesture"
+const val GESTURE_TYPE = "Gesture"
+const val GESTURE_REF = "$GESTURE_ENTITY/$GESTURE_TYPE"
+const val GESTURE_DATA_TYPE = "GestureData"
+const val GESTURES_PROP = "gestures"
+const val TAP = "tap"
+const val HOLD = "hold"
+const val TILE_ENTITY = "components/tile"
+const val TILE_TYPE = "Tile"
+const val DOT_ENTITY = "components/dot"
+const val DOT_TYPE = "Dot"
+const val TILE_OFFSET_TYPE = "TileOffset"
+const val CARD_ENTITY = "components/card"
+const val CARD_TYPE = "Card"
+const val INTERACTION_TYPE = "Interaction"
 
 internal fun makeSpacingSources(): List<ContractSource> {
     return listOf(
@@ -641,5 +657,203 @@ private fun makeBorderField(): Field {
         type = border,
         isRequired = true,
         default = Value.Construct(type = border, arguments = listOf(WEIGHT to makeIntegerLiteral(number = 2))),
+    )
+}
+
+internal fun makeGestureSources(): List<ContractSource> {
+    return listOf(
+        makeSource(id = COMPONENT_REF, isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.BASE)
+            putJsonArray(key = Constructs.PROPERTIES) {
+                add(
+                    makeProp(name = GESTURES_PROP) {
+                        put(key = Constructs.TYPE, value = Constructs.ARRAY)
+                        putJsonObject(key = Constructs.ITEMS) { put(key = Constructs.REF, value = GESTURE_REF) }
+                        put(key = Constructs.UNIQUE_VARIANTS, value = true)
+                        put(key = Constructs.REQUIRED, value = false)
+                    },
+                )
+            }
+        },
+        makeSource(id = GESTURE_REF, isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.ONE_OF)
+            put(key = Constructs.OPEN, value = true)
+            putJsonArray(key = Constructs.ONE_OF) {
+                add(makeElement(ref = GESTURE_DATA_TYPE, name = TAP))
+                add(makeElement(ref = GESTURE_DATA_TYPE, name = HOLD))
+            }
+        },
+        makeSource(id = "$GESTURE_ENTITY/$GESTURE_DATA_TYPE") {
+            put(key = Constructs.TYPE, value = Constructs.OBJECT)
+            putJsonArray(key = Constructs.PROPERTIES) {
+                add(makeProp(name = Constructs.PAYLOAD) { put(key = Constructs.TYPE, value = Constructs.PAYLOAD) })
+            }
+        },
+    ) + makeTileSources() + listOf(
+        makeGestureOwnerSource(id = "$CARD_ENTITY/$CARD_TYPE", variantsConsumer = { add(TAP) }),
+        makeGestureOwnerSource(id = "$DOT_ENTITY/$DOT_TYPE", variantsConsumer = {}),
+    )
+}
+
+// Объект элементов открытого `oneOf` своего класса не получает: на него не ссылается ни одно поле.
+internal fun makeGestureDeclarations(): List<Declaration> {
+    val gesture = Name(entity = GESTURE_ENTITY, simple = GESTURE_TYPE)
+    val payload = Field(
+        name = Constructs.PAYLOAD,
+        type = TypeUse.Primitive(kind = Constructs.PAYLOAD),
+        isRequired = true,
+    )
+    val shared = payload.copy(isOverride = true)
+    return makeCardDeclarations(gesture, shared) + listOf(
+        makeGestureOwnerDeclaration(entity = DOT_ENTITY, simple = DOT_TYPE),
+        Declaration.UnionType(
+            name = Name(entity = DOT_ENTITY, simple = "$DOT_TYPE$GESTURE_TYPE"),
+            variants = emptyList(),
+            parent = gesture,
+        ),
+    ) + makeTileDeclarations(gesture, shared) + listOf(
+        Declaration.BaseType(
+            name = makeComponentName(),
+            fields = listOf(
+                Field(
+                    name = GESTURES_PROP,
+                    type = TypeUse.Items(item = TypeUse.Declared(name = gesture), isUnique = true),
+                    isRequired = false,
+                ),
+            ),
+        ),
+        Declaration.OpenType(
+            name = gesture,
+            variants = listOf(TAP, HOLD),
+            fields = listOf(payload),
+        ),
+    )
+}
+
+// `Card` без `results`: у вариантов взаимодействия только поле `event`.
+private fun makeCardDeclarations(gesture: Name, shared: Field): List<Declaration> {
+    val subset = Name(entity = CARD_ENTITY, simple = "$CARD_TYPE$GESTURE_TYPE")
+    return listOf(
+        makeGestureOwnerDeclaration(entity = CARD_ENTITY, simple = CARD_TYPE),
+        Declaration.UnionType(
+            name = subset,
+            variants = listOf(Variant.Data(name = TAP, fields = listOf(shared))),
+            parent = gesture,
+        ),
+        Declaration.InteractionType(
+            name = Name(entity = CARD_ENTITY, simple = "$CARD_TYPE$INTERACTION_TYPE"),
+            variants = listOf(
+                Variant.Data(name = TAP, fields = listOf(makeGestureEventField(subset, variant = TAP))),
+            ),
+        ),
+    )
+}
+
+// Набор `Tile`: `tap` с результатом в `results`, `hold` — без.
+private fun makeTileDeclarations(gesture: Name, shared: Field): List<Declaration> {
+    return listOf(
+        makeGestureOwnerDeclaration(entity = TILE_ENTITY, simple = TILE_TYPE),
+        Declaration.UnionType(
+            name = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$GESTURE_TYPE"),
+            variants = listOf(
+                Variant.Data(name = TAP, fields = listOf(shared)),
+                Variant.Data(name = HOLD, fields = listOf(shared)),
+            ),
+            parent = gesture,
+        ),
+    ) + makeTileInteractionDeclarations()
+}
+
+// `Tile` с `results` и `TileOffset`, достижимый только через `results`.
+private fun makeTileSources(): List<ContractSource> {
+    return listOf(
+        makeGestureOwnerSource(
+            id = "$TILE_ENTITY/$TILE_TYPE",
+            variantsConsumer = {
+                add(TAP)
+                add(HOLD)
+            },
+            overrideConsumer = {
+                putJsonObject(key = Constructs.RESULTS) {
+                    putJsonObject(key = TAP) { put(key = Constructs.REF, value = TILE_OFFSET_TYPE) }
+                }
+            },
+        ),
+        makeSource(id = "$TILE_ENTITY/$TILE_OFFSET_TYPE") { put(key = Constructs.TYPE, value = Constructs.INTEGER) },
+    )
+}
+
+// Взаимодействие `Tile`: `value` по `results` только у `tap`; у пустого набора `Dot` взаимодействия нет.
+private fun makeTileInteractionDeclarations(): List<Declaration> {
+    val offset = Name(entity = TILE_ENTITY, simple = TILE_OFFSET_TYPE)
+    val subset = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$GESTURE_TYPE")
+    return listOf(
+        Declaration.InteractionType(
+            name = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$INTERACTION_TYPE"),
+            variants = listOf(
+                Variant.Data(
+                    name = TAP,
+                    fields = listOf(
+                        makeGestureEventField(subset, variant = TAP),
+                        Field(
+                            name = Constructs.VALUE,
+                            type = TypeUse.Declared(name = offset),
+                            isRequired = true,
+                        ),
+                    ),
+                ),
+                Variant.Data(name = HOLD, fields = listOf(makeGestureEventField(subset, variant = HOLD))),
+            ),
+        ),
+        Declaration.NamedType(
+            name = offset,
+            kind = Constructs.INTEGER,
+            bounds = Bounds(),
+        ),
+    )
+}
+
+private fun makeGestureEventField(subset: Name, variant: String): Field {
+    return Field(
+        name = "event",
+        type = TypeUse.Declared(name = subset, variant = variant),
+        isRequired = true,
+        isOverride = true,
+    )
+}
+
+private fun makeGestureOwnerSource(
+    id: String,
+    variantsConsumer: JsonArrayBuilder.() -> Unit,
+    overrideConsumer: JsonObjectBuilder.() -> Unit = {},
+): ContractSource {
+    return makeSource(id = id, isPublic = true) {
+        put(key = Constructs.TYPE, value = Constructs.OBJECT)
+        put(key = Constructs.EXTENDS, value = COMPONENT_REF)
+        putJsonArray(key = Constructs.OVERRIDES) {
+            add(
+                buildJsonObject {
+                    put(key = Constructs.NAME, value = GESTURES_PROP)
+                    putJsonArray(key = Constructs.VARIANTS, builderAction = variantsConsumer)
+                    overrideConsumer()
+                },
+            )
+        }
+    }
+}
+
+private fun makeGestureOwnerDeclaration(entity: String, simple: String): Declaration {
+    val subset = TypeUse.Declared(name = Name(entity = entity, simple = "$simple$GESTURE_TYPE"))
+    return Declaration.ObjectType(
+        name = Name(entity = entity, simple = simple),
+        fields = listOf(
+            Field(
+                name = GESTURES_PROP,
+                type = TypeUse.Items(item = subset, isUnique = true),
+                isRequired = false,
+                isOverride = true,
+            ),
+        ),
+        parent = makeComponentName(),
     )
 }

@@ -244,6 +244,48 @@ def test_overrides_narrow_base_fields(
     assert list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge")) == messages
 
 
+MARKS_BASE = {
+    "name": "Component",
+    "type": "base",
+    "properties": [{"name": "marks", "type": "array", "items": {"$ref": "Look"}, "required": False}],
+}
+MARKS_LOOK = {"name": "Look", "type": "enum", "values": [{"name": "plain"}, {"name": "control"}]}
+
+
+def marked(variants: list[str]) -> Registry:
+    folder = ROOT / "contracts/core/component"
+    badge = {
+        "name": "Badge",
+        "type": "object",
+        "extends": "core/component/Component",
+        "overrides": [{"name": "marks", "variants": variants}],
+    }
+    return Registry(
+        [
+            Contract(folder / "Component.json", MARKS_BASE),
+            Contract(folder / "definitions/Look.json", MARKS_LOOK),
+            Contract(ROOT / "contracts/components/badge/Badge.json", badge),
+        ]
+    )
+
+
+@pytest.mark.parametrize(
+    ("variants", "value", "messages"),
+    [
+        (["plain"], {"marks": ["plain"]}, []),
+        (["plain"], {"marks": ["control"]}, ["badge.marks[0]: «control» вне variants (plain)"]),
+        (["plain"], {"marks": ["plain", "control"]}, ["badge.marks[1]: «control» вне variants (plain)"]),
+        (["plain"], {"marks": ["glass"]}, ["badge.marks[0]: «glass» — не вариант без данных Look"]),
+        ([], {"marks": ["plain"]}, ["badge.marks[0]: «plain» вне variants ()"]),
+        ([], {}, []),
+    ],
+)
+def test_overrides_narrow_array_items(variants: list[str], value: dict, messages: list[str]) -> None:
+    registry = marked(variants)
+
+    assert list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge")) == messages
+
+
 SCALE = {"name": "SizeScale", "type": "enum", "valueType": "integer", "values": [{"name": "m", "value": 12}]}
 INLINE = {"name": "Size", "type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}]}
 

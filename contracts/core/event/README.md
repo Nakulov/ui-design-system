@@ -6,9 +6,10 @@
 триггер (нажатие, долгое нажатие, изменение текста), а `payload` — что нужно сделать. Тип `payload` задаёт приложение: дизайн-система его
 не интерпретирует и передаёт обработчику без изменений.
 
-Компонент получает набор событий в поле `events` базовой модели `Component` и обрабатывает те, которые поддерживает.
-Каждое событие задаётся в наборе не более одного раза. Новые триггеры добавляются вариантами `Event` по мере
-необходимости.
+Компонент получает набор событий в поле `events` базовой модели `Component`; какие события он принимает, задаёт его
+контракт — `variants` уточнения `events`
+([Компоненты и базовая модель](../../../docs/project/contracts/format.md#компоненты-и-базовая-модель)). Каждое событие
+задаётся в наборе не более одного раза. Новые триггеры добавляются вариантами `Event` по мере необходимости.
 
 ## Состав
 
@@ -30,9 +31,11 @@
 | `unfocus`   | поле ввода потеряло фокус        | `Modifier.onFocusChanged`                                       | `@FocusState`, `.onChange`      |
 | `reachEnd`  | долистали до конца списка        | `LazyListState`, `snapshotFlow` по последнему видимому элементу | `.onAppear` последнего элемента |
 
-`change`, `submit`, `focus` и `unfocus` поддерживает только `TextField`. Обработчик на платформе получает `payload` без
-изменений и текущее значение поля (`TextFieldValue`): в контракте события значения нет — его нет в модели поля, а
-`core` не ссылается на `components`.
+`change`, `submit`, `focus` и `unfocus` поддерживает только `TextField`. Вместе с `payload` обработчик получает текущее
+значение поля (`TextFieldValue`): его задаёт `results` уточнения `events` в контракте `TextField`, а генератор
+выпускает взаимодействие `TextFieldInteraction.Change(event, value)`
+([Типы в коде](../../../docs/project/contracts/format.md#типы-в-коде)). У остальных событий результата нет: данные — в
+`payload`.
 
 `reachEnd` поддерживает только `ScrollList`: событие срабатывает, когда список долистали до текущего конца содержимого.
 Пришла новая порция — конец сдвинулся, и событие сработает снова у нового конца; у перевёрнутого списка (`reversed`)
@@ -119,17 +122,30 @@
 }
 ```
 
+`Event` — открытый `oneOf` (`"open": true`,
+[Композиция типов](../../../docs/project/contracts/format.md#композиция-типов), правило 8): у каждого компонента —
+свой набор событий, а компонент продукта пишет свой набор так же и добавляет свои триггеры — вариант, которого в
+`Event` нет (`BannerEvent.Swipe`).
+
 Ожидаемая модель на Kotlin:
 
 ```kotlin
-sealed interface Event {
-    data class Click(val payload: Payload) : Event
-    data class LongPress(val payload: Payload) : Event
-    data class Change(val payload: Payload) : Event
-    data class Submit(val payload: Payload) : Event
-    data class Focus(val payload: Payload) : Event
-    data class Unfocus(val payload: Payload) : Event
-    data class ReachEnd(val payload: Payload) : Event
+interface Event {
+    val payload: Payload
+
+    interface Click : Event
+    interface LongPress : Event
+    interface Change : Event
+    interface Submit : Event
+    interface Focus : Event
+    interface Unfocus : Event
+    interface ReachEnd : Event
+}
+
+// Набор событий компонента — рядом с компонентом, по variants уточнения events
+sealed interface TextEvent : Event {
+    data class Click(override val payload: Payload) : TextEvent, Event.Click
+    data class LongPress(override val payload: Payload) : TextEvent, Event.LongPress
 }
 
 // Тип дизайн-системы; приложение реализует его своими моделями
@@ -144,10 +160,13 @@ data object CopyLink : Payload
 
 Text(
     events = setOf(
-        Event.Click(payload = OpenProfile(userId)),
-        Event.LongPress(payload = CopyLink),
+        TextEvent.Click(payload = OpenProfile(userId)),
+        TextEvent.LongPress(payload = CopyLink),
     ),
 )
+
+// Любое нажатие, у какого бы компонента оно ни было
+fun isClick(event: Event): Boolean = event is Event.Click
 ```
 
 ## Рекомендации по использованию
@@ -162,8 +181,7 @@ Text(
 
 ## Ограничения и открытые вопросы
 
-- Набор поддерживаемых событий у каждого компонента в формате пока не выражается. Валидатор деревьев неподдерживаемые
-  события пока не проверяет: `change`, `submit`, `focus`, `unfocus` у компонентов, кроме `TextField`, и `reachEnd` у
-  компонентов, кроме `ScrollList`, не отклоняются.
+- Событие не из набора компонента валидатор деревьев отклоняет: `change` у `Text`, `click` у `TextField`, любое
+  событие у `Badge`.
 - В Figma события не реализуются (`willNotBeReleased`): `payload` — тип приложения, дизайнер его не задаёт, а на
   отрисовку события не влияют.

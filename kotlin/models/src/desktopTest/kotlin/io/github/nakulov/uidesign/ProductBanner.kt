@@ -4,12 +4,12 @@ import io.github.nakulov.uidesign.core.appearance.Appearance
 import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.core.component.ComponentId
 import io.github.nakulov.uidesign.core.component.ComponentIndicator
-import io.github.nakulov.uidesign.core.event.Event
 import io.github.nakulov.uidesign.core.layout.Layout
 import io.github.nakulov.uidesign.core.layout.LayoutDimension
 import io.github.nakulov.uidesign.core.layout.LayoutSizing
 import io.github.nakulov.uidesign.core.padding.Padding
 import io.github.nakulov.uidesign.foundation.spacing.Spacing
+import io.github.nakulov.uidesign.runtime.json.UniqueVariantsSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -33,5 +33,6 @@ data class ProductBanner(
     @SerialName("indicators")
     override val indicators: List<ComponentIndicator>? = null,
     @SerialName("events")
-    override val events: Set<Event>? = null,
+    @Serializable(with = UniqueVariantsSerializer::class)
+    override val events: Set<BannerEvent>? = null,
 ) : Component

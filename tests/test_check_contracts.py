@@ -21,6 +21,7 @@ PROPERTIES = "(docs/project/contracts/format.md, «Свойства»)"
 COMPONENTS = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
 BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
+COMPOSITION = "(docs/project/contracts/format.md, «Композиция типов»)"
 SCALE = "contracts/foundation/size/definitions/SizeScale.json"
 STYLE = (
     "contracts/foundation/size/definitions/SizeStyle.json",
@@ -251,14 +252,102 @@ def test_extends_not_base() -> None:
         ([{"name": "appearance", "variants": ["plain"], "default": "plain"}], []),
         ([*appearance("plain"), {"name": "gap", "default": "x"}], ["«gap».default: 'x' — не integer"]),
         ([*appearance("plain"), {"name": "gap", "default": 0}], ["«gap».default: 0 — меньше 1"]),
+        ([*appearance("plain"), {"name": "marks", "variants": ["plain"]}], []),
+        ([*appearance("plain"), {"name": "marks", "variants": []}], []),
+        (
+            [*appearance("plain"), {"name": "marks", "variants": ["glass"]}],
+            ["overrides «marks»: «glass» — не вариант Appearance"],
+        ),
+        (
+            [{"name": "appearance", "variants": []}],
+            [
+                f"overrides «appearance»: пустой variants только у массива {COMPONENTS}",
+                "при варианте selectable нужно обязательное свойство selected типа boolean",
+            ],
+        ),
     ],
 )
 def test_overrides(overrides: list[dict], messages: list[str]) -> None:
     path, base = COMPONENT
-    extra = [prop("id", required=False, type="string"), prop("gap", required=True, type="integer", min=1)]
+    extra = [
+        prop("id", required=False, type="string"),
+        prop("gap", required=True, type="integer", min=1),
+        prop("marks", required=False, type="array", items={"$ref": "core/appearance/Appearance"}),
+    ]
     with_id = (path, base | {"properties": [*base["properties"], *extra]})
 
     assert report(with_id, APPEARANCE, image(overrides=overrides)) == messages
+
+
+EVENT = (
+    "contracts/core/event/Event.json",
+    {
+        "type": "oneOf",
+        "open": True,
+        "oneOf": [{"$ref": "EventData", "name": "click"}, {"$ref": "EventData", "name": "swipe"}],
+    },
+)
+EVENT_DATA = (
+    "contracts/core/event/definitions/EventData.json",
+    {"type": "object", "properties": [prop("payload", type="payload")]},
+)
+LEVEL = ("contracts/core/event/definitions/Level.json", {"type": "enum", "values": [{"name": "low"}]})
+
+
+def with_events() -> tuple[str, dict]:
+    path, base = COMPONENT
+    events = prop("events", required=False, type="array", items={"$ref": "core/event/Event"}, uniqueVariants=True)
+    return path, base | {"properties": [*base["properties"], events]}
+
+
+@pytest.mark.parametrize(
+    ("overrides", "messages"),
+    [
+        (
+            appearance("plain"),
+            [f"overrides: поле «events» не уточнено — перечисли варианты Event или [] {COMPONENTS}"],
+        ),
+        ([*appearance("plain"), {"name": "events", "variants": []}], []),
+        ([*appearance("plain"), {"name": "events", "variants": ["click"]}], []),
+        (
+            [*appearance("plain"), {"name": "events", "variants": ["click"], "results": {"click": {"type": "string"}}}],
+            [],
+        ),
+        (
+            [*appearance("plain"), {"name": "events", "variants": ["click"], "results": {"swipe": {"type": "string"}}}],
+            [f"overrides «events»: results «swipe» — не из variants {COMPONENTS}"],
+        ),
+        (
+            [
+                {"name": "appearance", "variants": ["plain"], "results": {"plain": {"type": "string"}}},
+                {"name": "events", "variants": []},
+            ],
+            [f"overrides «appearance»: results только у поля открытого oneOf {COMPONENTS}"],
+        ),
+    ],
+)
+def test_open_field_overrides(overrides: list[dict], messages: list[str]) -> None:
+    assert report(with_events(), APPEARANCE, EVENT, EVENT_DATA, image(overrides=overrides)) == messages
+
+
+@pytest.mark.parametrize(
+    ("elements", "helpers"),
+    [
+        ([{"$ref": "EventData", "name": "click"}, {"$ref": "Level", "name": "swipe"}], (EVENT_DATA, LEVEL)),
+        ([{"$ref": "Level", "name": "click"}, {"$ref": "Level", "name": "swipe"}], (LEVEL,)),
+        (
+            [{"$ref": "EventData", "name": "click"}, {"name": "swipe", "type": "string", "sample": "a"}],
+            (EVENT_DATA,),
+        ),
+        ([{"$ref": "EventData", "name": "click"}, {"$ref": "Level", "inline": True}], (EVENT_DATA, LEVEL)),
+    ],
+)
+def test_open_one_of_shape(elements: list[dict], helpers: tuple[tuple[str, dict], ...]) -> None:
+    path, data = EVENT
+
+    assert report((path, data | {"oneOf": elements}), *helpers) == [
+        f"открытый oneOf: элементы ссылаются на один объект, без type и inline {COMPOSITION}"
+    ]
 
 
 def test_selectable_needs_selected() -> None:
@@ -424,7 +513,6 @@ def between_scales(scale_type: object, value: object, custom: dict | None = None
 NUMBER_CUSTOM = {"type": "object", "properties": [prop("value", type="integer")]}
 
 
-SHARED = "(docs/project/contracts/format.md, «Композиция типов»)"
 CARRIER = "вариант шкалы с величинами — объект с одним свойством value типа valueType"
 INLINE = "inline у шкалы с величинами — перечисление с тем же valueType"
 OTHER = "contracts/foundation/size/definitions/SizeOther.json"
@@ -461,7 +549,7 @@ def test_shared_value_of_object() -> None:
     ],
 )
 def test_shared_value_without_carrier(custom: dict) -> None:
-    assert shared_value("integer", 8, CUSTOM, others=((SIZE_CUSTOM, custom),)) == [f"«custom»: {CARRIER} {SHARED}"]
+    assert shared_value("integer", 8, CUSTOM, others=((SIZE_CUSTOM, custom),)) == [f"«custom»: {CARRIER} {COMPOSITION}"]
 
 
 def test_shared_value_unresolved_element() -> None:
@@ -469,7 +557,7 @@ def test_shared_value_unresolved_element() -> None:
 
 
 def test_shared_value_primitive_element() -> None:
-    assert shared_value("integer", 8, {"name": "fixed", "type": "integer"}) == [f"«fixed»: {CARRIER} {SHARED}"]
+    assert shared_value("integer", 8, {"name": "fixed", "type": "integer"}) == [f"«fixed»: {CARRIER} {COMPOSITION}"]
 
 
 @pytest.mark.parametrize(
@@ -478,9 +566,9 @@ def test_shared_value_primitive_element() -> None:
         ({"type": "enum", "valueType": "integer", "values": [{"name": "t", "value": 4}]}, []),
         (
             {"type": "enum", "valueType": "float", "values": [{"name": "t", "value": 1.5}]},
-            [f"«SizeOther»: {INLINE} {SHARED}"],
+            [f"«SizeOther»: {INLINE} {COMPOSITION}"],
         ),
-        ({"type": "enum", "values": [{"name": "t"}]}, [f"«SizeOther»: {INLINE} {SHARED}"]),
+        ({"type": "enum", "values": [{"name": "t"}]}, [f"«SizeOther»: {INLINE} {COMPOSITION}"]),
     ],
 )
 def test_shared_value_other_inline(other: dict, expected: list[str]) -> None:
@@ -503,7 +591,7 @@ def test_not_less_than_between_scales(scale_type: object, value: object, custom:
     [("string", "s", NUMBER_CUSTOM), ("integer", 8, VALUE_STRING)],
 )
 def test_not_less_than_between_scales_with_other_value(scale_type: object, value: object, custom: dict) -> None:
-    assert between_scales(scale_type, value, custom) == [f"«custom»: {CARRIER} {SHARED}"]
+    assert between_scales(scale_type, value, custom) == [f"«custom»: {CARRIER} {COMPOSITION}"]
 
 
 @pytest.mark.parametrize("custom", [None, VALUE_STRING])
@@ -517,7 +605,7 @@ def test_not_less_than_between_scales_without_number(custom: dict | None) -> Non
 def test_not_less_than_between_scales_without_value() -> None:
     custom = {"type": "object", "properties": [prop("amount", type="integer")]}
     assert between_scales("string", "s", custom) == [
-        f"«custom»: {CARRIER} {SHARED}",
+        f"«custom»: {CARRIER} {COMPOSITION}",
         f"«high»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}",
         f"«high»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}",
     ]

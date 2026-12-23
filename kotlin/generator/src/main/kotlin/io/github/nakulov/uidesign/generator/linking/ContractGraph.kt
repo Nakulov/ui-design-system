@@ -71,7 +71,10 @@ internal class ContractGraph(
     private fun findRefs(source: ContractSource, isInlineIncluded: Boolean): List<Pair<Node, String>> {
         val root = source.root
         val elements = findElements(source).filter { element -> isInlineIncluded || !element.isFlag(Constructs.INLINE) }
-        val nodes = findFieldNodes(source) + listOfNotNull(root.findChild(Constructs.VALUE_TYPE)) + elements
+        val nodes = findFieldNodes(source) +
+            findResultNodes(source) +
+            listOfNotNull(root.findChild(Constructs.VALUE_TYPE)) +
+            elements
         val parent = root.findString(Constructs.EXTENDS)
             ?.let { ref -> listOf(root to ref) }
             .orEmpty()
@@ -81,6 +84,12 @@ internal class ContractGraph(
     private fun findFieldNodes(source: ContractSource): List<Node> = source.root
         .getUnskippedChildren(Constructs.PROPERTIES)
         .flatMap { prop -> listOfNotNull(prop, prop.findChild(Constructs.ITEMS)) }
+
+    // Тип результата в `results` уточнения: достижим, как тип поля (format.md, «Компоненты и базовая модель»).
+    private fun findResultNodes(source: ContractSource): List<Node> = source.root
+        .getChildren(Constructs.OVERRIDES)
+        .mapNotNull { item -> item.findChild(Constructs.RESULTS) }
+        .flatMap { results -> results.keys.mapNotNull { variant -> results.findChild(variant) } }
 
     private fun findElements(source: ContractSource): List<Node> = source.root
         .getUnskippedChildren(Constructs.ONE_OF)

@@ -50,6 +50,12 @@ internal class KotlinOutput(
         requires = requires,
         annotations = annotations,
     )
+    private val opens = OpenEmitter(names, fields)
+    private val interactions = InteractionEmitter(
+        names = names,
+        types = types,
+        fields = fields,
+    )
     private val roles = RoleEmitter(
         names,
         types,
@@ -96,12 +102,14 @@ internal class KotlinOutput(
             .build()
     }
 
-    // Рядом с типом — его сериализатор формата: у `oneOf`, `base` и роли.
+    // Рядом с типом — его сериализатор формата: у `oneOf` (кроме открытого), `base` и роли.
     private fun getTypes(declaration: Declaration): List<TypeSpec> = when (declaration) {
         is Declaration.ObjectType -> listOf(objects.getType(declaration))
         is Declaration.BaseType -> listOf(bases.getType(declaration), serializers.getBase(declaration))
         is Declaration.EnumType -> listOf(enums.getType(declaration))
         is Declaration.UnionType -> listOf(unions.getType(declaration), serializers.getUnion(declaration))
+        is Declaration.OpenType -> listOf(opens.getType(declaration))
+        is Declaration.InteractionType -> listOf(interactions.getType(declaration))
         is Declaration.RoleType -> listOf(roles.getType(declaration), serializers.getRole(declaration))
         is Declaration.NamedType -> listOf(named.getType(declaration))
     }

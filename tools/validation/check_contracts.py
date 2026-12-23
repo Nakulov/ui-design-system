@@ -29,6 +29,7 @@ BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
 ROLES = "(docs/project/contracts/format.md, «Открытые шкалы»)"
 COMPOSITION = "(docs/project/contracts/format.md, «Композиция типов»)"
+COMPONENTS = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
 
 
 def check_refs(repo: Repo) -> Iterator[Problem]:
@@ -95,6 +96,7 @@ def check_contracts(repo: Repo) -> Iterator[Problem]:
             *_scale_messages(repo.registry, contract),
             *_property_messages(repo.registry, contract),
             *_variant_messages(repo.registry, contract),
+            *_open_messages(repo.registry, contract),
             *_shared_value_messages(repo.registry, contract),
             *_hint_messages(repo.registry, contract),
             *_component_messages(repo.registry, contract),
@@ -267,6 +269,18 @@ def _variant_messages(registry: Registry, contract: Contract) -> Iterator[str]:
         yield f"вариант «{name}» после разворачивания встречается больше одного раза"
 
 
+def _open_messages(registry: Registry, contract: Contract) -> Iterator[str]:
+    """Открытый `oneOf`: элементы — один объект, без `type` и `inline` (format.md, «Композиция типов», правило 8)."""
+    if not contract.data.get("open"):
+        return
+    elements = contract.data["oneOf"]
+    targets = [registry.resolve(contract, element.get("$ref")) for element in elements]
+    first = targets[0]
+    shaped = all("$ref" in element and not element.get("inline") for element in elements)
+    if not shaped or first is None or first.type != "object" or any(target is not first for target in targets):
+        yield f"открытый oneOf: элементы ссылаются на один объект, без type и inline {COMPOSITION}"
+
+
 def _shared_value_messages(registry: Registry, contract: Contract) -> Iterator[str]:
     """Шкала с величинами в `oneOf`: каждый вариант несёт `value` её типа (format.md, «Композиция типов», правило 7)."""
     scale = registry.scale(contract) if contract.type == "oneOf" else None
@@ -313,7 +327,7 @@ def _hint_messages(registry: Registry, contract: Contract) -> Iterator[str]:
 
 
 def _component_messages(registry: Registry, contract: Contract) -> Iterator[str]:
-    where = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
+    where = COMPONENTS
     is_component = contract.kind == "public" and contract.layer == "components"
     if "extends" not in contract.data:
         if is_component:
@@ -326,6 +340,7 @@ def _component_messages(registry: Registry, contract: Contract) -> Iterator[str]
         yield f"extends ссылается только на контракт типа base {where}"
         return
     yield from _override_messages(registry, contract, base)
+    yield from _open_field_messages(registry, contract, base)
     if "selectable" in _appearance_variants(registry, contract):
         selected = next((prop for prop in _properties(contract) if prop["name"] == "selected"), None)
         if not selected or selected.get("type") != "boolean" or not selected["required"]:
@@ -334,7 +349,7 @@ def _component_messages(registry: Registry, contract: Contract) -> Iterator[str]
 
 def _override_messages(registry: Registry, contract: Contract, base: Contract) -> Iterator[str]:
     """Уточнения `overrides` называют поля базовой модели, их `variants` и `default` допустимы для типа поля."""
-    where = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
+    where = COMPONENTS
     overrides = contract.data.get("overrides", [])
     for name in duplicates(item["name"] for item in overrides):
         yield f"overrides: поле «{name}» уточняется больше одного раза {where}"
@@ -346,6 +361,8 @@ def _override_messages(registry: Registry, contract: Contract, base: Contract) -
             continue
         if "variants" in item:
             yield from _narrowed_variant_messages(registry, base, prop, where)
+        if "results" in item:
+            yield from _result_messages(registry, base, prop, item, where)
         if "default" in item:
             if not prop["required"]:
                 yield (
@@ -356,16 +373,48 @@ def _override_messages(registry: Registry, contract: Contract, base: Contract) -
                 yield from _default_messages(registry, base, prop)
 
 
+def _open_field_messages(registry: Registry, contract: Contract, base: Contract) -> Iterator[str]:
+    """Поле базовой модели с открытым `oneOf` каждый компонент уточняет `variants`."""
+    narrowed = {item["name"] for item in contract.data.get("overrides", []) if "variants" in item}
+    for prop in base.data["properties"]:
+        target = _field_target(registry, base, prop)
+        if target is not None and target.data.get("open") and prop["name"] not in narrowed:
+            yield (
+                f"overrides: поле «{prop['name']}» не уточнено — перечисли варианты {target.name} или [] {COMPONENTS}"
+            )
+
+
 def _narrowed_variant_messages(registry: Registry, base: Contract, prop: dict[str, Json], where: str) -> Iterator[str]:
-    """`variants` уточнения — у поля типа `enum` или `oneOf` и только из вариантов этого типа."""
-    target = registry.resolve(base, prop.get("$ref"))
+    """`variants` — у поля `enum` или `oneOf` либо массива их элементов, из вариантов типа; пустой — у массива."""
+    target = _field_target(registry, base, prop)
     if target is None or target.type not in ("enum", "oneOf"):
         yield f"overrides «{prop['name']}»: variants только у поля типа enum или oneOf {where}"
         return
+    if not prop["variants"] and prop.get("type") != "array":
+        yield f"overrides «{prop['name']}»: пустой variants только у массива {where}"
     known = {variant.name for variant in registry.variants(target)}
     for name in prop["variants"]:
         if name not in known:
             yield f"overrides «{prop['name']}»: «{name}» — не вариант {target.name}"
+
+
+def _result_messages(
+    registry: Registry, base: Contract, prop: dict[str, Json], item: dict[str, Json], where: str
+) -> Iterator[str]:
+    """`results` — у поля открытого `oneOf`, ключи — из `variants` уточнения."""
+    target = _field_target(registry, base, prop)
+    if target is None or not target.data.get("open"):
+        yield f"overrides «{prop['name']}»: results только у поля открытого oneOf {where}"
+        return
+    for name in item["results"]:
+        if name not in item.get("variants", []):
+            yield f"overrides «{prop['name']}»: results «{name}» — не из variants {where}"
+
+
+def _field_target(registry: Registry, owner: Contract, prop: dict[str, Json]) -> Contract | None:
+    """Контракт поля, у массива — его элементов (docs/project/contracts/format.md, «Массивы»)."""
+    ref = prop["items"].get("$ref") if prop.get("type") == "array" else prop.get("$ref")
+    return registry.resolve(owner, ref)
 
 
 def _appearance_variants(registry: Registry, contract: Contract) -> list[str]:

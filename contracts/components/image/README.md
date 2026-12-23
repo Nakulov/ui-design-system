@@ -72,7 +72,7 @@ data class Image(
     override val padding: Padding,
     override val appearance: Appearance,
     override val indicators: List<ComponentIndicator>? = null,
-    override val events: Set<Event>? = null,
+    override val events: Set<ImageEvent>? = null,
     val source: ImageSource,
 ) : Component
 

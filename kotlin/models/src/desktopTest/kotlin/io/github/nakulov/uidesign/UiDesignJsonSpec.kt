@@ -25,12 +25,66 @@ class UiDesignJsonSpec : BehaviorSpec({
         UiDesignJson().decodeFromString(serializer<Component>(), BANNER_JSON)
     }
 
+    shouldReturnTest(
+        makeBannerWithEvents(),
+        options = TestOptions(name = "набор событий продукта: вариант Event и свой триггер"),
+    ) {
+        makeBannerJson().decodeFromString(serializer<Component>(), BANNER_EVENTS_JSON)
+    }
+
+    // Туда-обратно: запись набора продукта (`OneOfSerializer.serialize`) читается в тот же баннер.
+    shouldReturnTest(
+        makeBannerWithEvents(),
+        options = TestOptions(name = "набор событий продукта записывается и читается обратно"),
+    ) {
+        val json = makeBannerJson()
+        val text = json.encodeToString(serializer<Component>(), makeBannerWithEvents())
+        json.decodeFromString(serializer<Component>(), text)
+    }
+
+    shouldReturnTest(
+        BANNER_EVENTS_WRITTEN_JSON,
+        options = TestOptions(name = "набор событий продукта записывается в прежнем виде"),
+    ) {
+        makeBannerJson().encodeToString(serializer<Component>(), makeBannerWithEvents())
+    }
+
+    shouldThrowWithMessageTest<SerializationException>(
+        message = REPEATED_SWIPE_MESSAGE,
+        options = TestOptions(name = "повтор события продукта — ошибка"),
+    ) {
+        makeBannerJson().decodeFromString(serializer<Component>(), REPEATED_SWIPE_JSON)
+    }
+
     shouldThrowWithMessageTest<SerializationException>(
         message = REPEATED_EVENT_MESSAGE,
         options = TestOptions(name = "два события одного варианта — ошибка"),
     ) {
         UiDesignJson { payload<JsonPayload>() }
             .decodeFromString(serializer<Component>(), REPEATED_EVENT_JSON)
+    }
+
+    shouldThrowWithMessageTest<SerializationException>(
+        message = TEXT_FIELD_CLICK_MESSAGE,
+        options = TestOptions(name = "событие не из набора компонента — ошибка"),
+    ) {
+        UiDesignJson { payload<JsonPayload>() }
+            .decodeFromString(serializer<Component>(), TEXT_FIELD_CLICK_JSON)
+    }
+
+    shouldReturnTest(
+        makeClickedContainer(),
+        options = TestOptions(name = "событие компонента разбирается в его набор"),
+    ) {
+        UiDesignJson { payload<JsonPayload>() }
+            .decodeFromString(serializer<Component>(), CONTAINER_CLICK_JSON)
+    }
+
+    shouldReturnTest(
+        makeContainerClick(),
+        options = TestOptions(name = "вариант набора компонента — вариант открытого Event"),
+    ) {
+        makeAnyClick()
     }
 
     shouldThrowWithMessageTest<IllegalArgumentException>(message = REPEATED_BANNER_MESSAGE) {
