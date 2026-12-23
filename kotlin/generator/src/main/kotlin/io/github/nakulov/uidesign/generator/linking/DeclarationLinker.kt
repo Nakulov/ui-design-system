@@ -6,6 +6,9 @@ import io.github.nakulov.uidesign.generator.reading.Node
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.jsonPrimitive
 
+private const val INTERACTION_SUFFIX = "Interaction"
+private const val EVENT_FIELD = "event"
+
 // null — своего класса у контракта нет.
 internal class DeclarationLinker(
     private val index: ContractIndex,
@@ -65,15 +68,63 @@ internal class DeclarationLinker(
                 if (open == null) {
                     emptyList()
                 } else {
-                    listOf(
-                        makeSubset(
-                            owner = source,
-                            open = open,
-                            override = override,
-                        ),
-                    )
+                    makeSubsetTypes(owner = source, open = open, override = override)
                 }
             }
+    }
+
+    // У набора с вариантами — взаимодействие; у пустого (`BadgeEvent`) — нет.
+    private fun makeSubsetTypes(
+        owner: ContractSource,
+        open: Name,
+        override: Node,
+    ): List<Declaration> {
+        val subset = makeSubset(
+            owner = owner,
+            open = open,
+            override = override,
+        )
+        val interaction = subset.variants
+            .takeIf { variants -> variants.isNotEmpty() }
+            ?.let { variants ->
+                makeInteraction(
+                    owner = owner,
+                    subset = subset.name,
+                    override = override,
+                    variants = variants.map { variant -> variant.name },
+                )
+            }
+        return listOfNotNull(subset, interaction)
+    }
+
+    // Взаимодействие (format.md, «Типы в коде»): вариант на событие набора — поле `event`, по `results` — `value`.
+    private fun makeInteraction(
+        owner: ContractSource,
+        subset: Name,
+        override: Node,
+        variants: List<String>,
+    ): Declaration.InteractionType {
+        val results = override.findChild(Constructs.RESULTS)
+        return Declaration.InteractionType(
+            name = Name(entity = owner.entity, simple = "${owner.name}$INTERACTION_SUFFIX"),
+            variants = variants.map { variant ->
+                val event = Field(
+                    name = EVENT_FIELD,
+                    type = TypeUse.Declared(name = subset, variant = variant),
+                    isRequired = true,
+                    isOverride = true,
+                )
+                val value = results?.findChild(variant)
+                    ?.let { result ->
+                        Field(
+                            name = Constructs.VALUE,
+                            type = resolver.getType(owner, result),
+                            isRequired = true,
+                        )
+                    }
+                Variant.Data(name = variant, fields = listOfNotNull(event, value))
+            },
+        )
     }
 
     // Варианты набора — из `variants` уточнения, поля — общие поля открытого `oneOf` с `override`.

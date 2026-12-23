@@ -5,6 +5,7 @@ import io.github.nakulov.uidesign.generator.reading.ContractSource
 import io.github.nakulov.uidesign.generator.reading.Problem
 import kotlinx.serialization.json.JsonArrayBuilder
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonObject
@@ -72,6 +73,7 @@ const val TILE_ENTITY = "components/tile"
 const val TILE_TYPE = "Tile"
 const val DOT_ENTITY = "components/dot"
 const val DOT_TYPE = "Dot"
+const val TILE_OFFSET_TYPE = "TileOffset"
 
 internal fun makeSpacingSources(): List<ContractSource> {
     return listOf(
@@ -684,9 +686,7 @@ internal fun makeGestureSources(): List<ContractSource> {
                 add(makeProp(name = Constructs.PAYLOAD) { put(key = Constructs.TYPE, value = Constructs.PAYLOAD) })
             }
         },
-        makeGestureOwnerSource(id = "$TILE_ENTITY/$TILE_TYPE") { add(TAP) },
-        makeGestureOwnerSource(id = "$DOT_ENTITY/$DOT_TYPE") {},
-    )
+    ) + makeTileSources() + makeGestureOwnerSource(id = "$DOT_ENTITY/$DOT_TYPE", variantsConsumer = {})
 }
 
 // Объект элементов открытого `oneOf` своего класса не получает: на него не ссылается ни одно поле.
@@ -710,6 +710,7 @@ internal fun makeGestureDeclarations(): List<Declaration> {
             variants = listOf(Variant.Data(name = TAP, fields = listOf(payload.copy(isOverride = true)))),
             parent = gesture,
         ),
+    ) + makeTileInteractionDeclarations() + listOf(
         Declaration.BaseType(
             name = makeComponentName(),
             fields = listOf(
@@ -728,7 +729,65 @@ internal fun makeGestureDeclarations(): List<Declaration> {
     )
 }
 
-private fun makeGestureOwnerSource(id: String, variantsConsumer: JsonArrayBuilder.() -> Unit): ContractSource {
+// `Tile` с `results` и `TileOffset`, достижимый только через `results`.
+private fun makeTileSources(): List<ContractSource> {
+    return listOf(
+        makeGestureOwnerSource(
+            id = "$TILE_ENTITY/$TILE_TYPE",
+            variantsConsumer = { add(TAP) },
+            overrideConsumer = {
+                putJsonObject(key = Constructs.RESULTS) {
+                    putJsonObject(key = TAP) { put(key = Constructs.REF, value = TILE_OFFSET_TYPE) }
+                }
+            },
+        ),
+        makeSource(id = "$TILE_ENTITY/$TILE_OFFSET_TYPE") { put(key = Constructs.TYPE, value = Constructs.INTEGER) },
+    )
+}
+
+// Взаимодействие `Tile` с `value` по `results` и его тип; у пустого набора `Dot` взаимодействия нет.
+private fun makeTileInteractionDeclarations(): List<Declaration> {
+    val offset = Name(entity = TILE_ENTITY, simple = TILE_OFFSET_TYPE)
+    return listOf(
+        Declaration.InteractionType(
+            name = Name(entity = TILE_ENTITY, simple = "${TILE_TYPE}Interaction"),
+            variants = listOf(
+                Variant.Data(
+                    name = TAP,
+                    fields = listOf(
+                        makeTileEventField(),
+                        Field(
+                            name = Constructs.VALUE,
+                            type = TypeUse.Declared(name = offset),
+                            isRequired = true,
+                        ),
+                    ),
+                ),
+            ),
+        ),
+        Declaration.NamedType(
+            name = offset,
+            kind = Constructs.INTEGER,
+            bounds = Bounds(),
+        ),
+    )
+}
+
+private fun makeTileEventField(): Field {
+    val subset = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$GESTURE_TYPE")
+    return Field(
+        name = "event",
+        type = TypeUse.Declared(name = subset, variant = TAP),
+        isRequired = true,
+        isOverride = true,
+    )
+}
+
+private fun makeGestureOwnerSource(
+    id: String,
+    variantsConsumer: JsonArrayBuilder.() -> Unit,
+    overrideConsumer: JsonObjectBuilder.() -> Unit = {},
+): ContractSource {
     return makeSource(id = id, isPublic = true) {
         put(key = Constructs.TYPE, value = Constructs.OBJECT)
         put(key = Constructs.EXTENDS, value = COMPONENT_REF)
@@ -737,6 +796,7 @@ private fun makeGestureOwnerSource(id: String, variantsConsumer: JsonArrayBuilde
                 buildJsonObject {
                     put(key = Constructs.NAME, value = GESTURES_PROP)
                     putJsonArray(key = Constructs.VARIANTS, builderAction = variantsConsumer)
+                    overrideConsumer()
                 },
             )
         }

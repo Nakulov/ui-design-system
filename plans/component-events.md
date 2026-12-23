@@ -250,7 +250,7 @@ KotestKit.
 - PR 6: событие возвращает результат взаимодействием
   - [x] Задача 13: `results` в формате, схеме и валидаторе
   - [x] Задача 14: Вывод взаимодействия
-  - [ ] Задача 15: Связывание взаимодействия
+  - [x] Задача 15: Связывание взаимодействия
   - [ ] Задача 16: Результаты событий `TextField`
   - [ ] Приёмка
 
@@ -1983,7 +1983,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `kotlin/generator/.../linking/DeclarationLinker.kt` — `makeSubsetTypes`, `makeInteraction`
 - Изменить: `kotlin/generator/src/test/.../linking/LinkerSpec.kt`, `LinkerSpecData.kt` — `results` у `Tile`
 
-- [ ] 1. Падающий тест: в `LinkerSpecData.kt` константа `const val TILE_OFFSET_TYPE = "TileOffset"`. В
+- [x] 1. Падающий тест: в `LinkerSpecData.kt` константа `const val TILE_OFFSET_TYPE = "TileOffset"`. В
   `makeGestureSources` вместо `makeGestureOwnerSource(id = "$TILE_ENTITY/$TILE_TYPE") { add(TAP) },` — строка
   `*makeTileSources().toTypedArray(),`, а `Dot` — `makeGestureOwnerSource(id = "$DOT_ENTITY/$DOT_TYPE", variantsConsumer = {}),`.
   В `makeGestureDeclarations` после `UnionType` набора `Tile` — `*makeTileInteractionDeclarations().toTypedArray(),`.
@@ -2048,9 +2048,9 @@ Kotlin не меняется: генератор у массива тип не �
   `putJsonArray(…VARIANTS…)`. В `LinkerSpec.kt` имя случая: «…, пустой набор, взаимодействие с value по results».
   Порядок в `makeGestureDeclarations` — по идентификаторам: `Dot`, `DotGesture`, `Tile`, `TileGesture`,
   `TileInteraction`, `TileOffset`, `Component`, `Gesture`.
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — падает: в фактическом списке нет
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — падает: в фактическом списке нет
   `InteractionType` и `NamedType` `TileOffset`.
-- [ ] 3. Минимальный код. `ContractGraph.kt` — в `findRefs` (`:74`):
+- [x] 3. Минимальный код. `ContractGraph.kt` — в `findRefs` (`:74`):
   ```kotlin
           val nodes = findFieldNodes(source) +
               findResultNodes(source) +
@@ -2123,9 +2123,9 @@ Kotlin не меняется: генератор у массива тип не �
           )
       }
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — зелёный.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
-- [ ] 6. Коммит «Генератор связывает взаимодействие с результатами событий».
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — зелёный.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
+- [x] 6. Коммит «Генератор связывает взаимодействие с результатами событий».
 
 ### Задача 16: Результаты событий `TextField`
 - Изменить: `contracts/components/textField/TextField.json` — `results` у уточнения `events`
