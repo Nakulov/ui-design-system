@@ -81,7 +81,7 @@
     ],
     "events": [
       {
-        "click": {
+        "reachEnd": {
           "payload": {
             "action": "payload"
           }

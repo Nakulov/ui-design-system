@@ -232,7 +232,7 @@ KotestKit.
   - [x] Приёмка
 - PR 2: события компонента — списком в его контракте
   - [x] ➕ Задача 4: Проверка `max` пропускает массив без вариантов
-  - [ ] Задача 5: Списки событий семи компонентов
+  - [x] Задача 5: Списки событий семи компонентов
   - [ ] Приёмка
 - PR 3: генератор выпускает открытый `oneOf` и наборы реализаций
   - [ ] Задача 6: Поле `open` в формате и схеме
@@ -595,7 +595,7 @@ Kotlin не меняется: генератор у массива тип не �
   событий валидатором
 
 Тест: не применим — правка контрактов и документации без логики; проверка — `validate.py` и `kotlin build`.
-- [ ] 1. В каждом контракте компонента — элемент `overrides` после элемента `appearance` (перед `]` массива
+- [x] 1. В каждом контракте компонента — элемент `overrides` после элемента `appearance` (перед `]` массива
   `overrides`; у предыдущего элемента — запятая):
   - `Container.json`, `Pressable.json`, `Text.json`, `Image.json`:
     ```json
@@ -635,15 +635,15 @@ Kotlin не меняется: генератор у массива тип не �
           "variants": []
         }
     ```
-- [ ] 2. Запустить `python3 tools/sync.py` — меняются `badge/samples/max.json` (без `events`),
+- [x] 2. Запустить `python3 tools/sync.py` — меняются `badge/samples/max.json` (без `events`),
   `textField/samples/max.json` (`change` вместо `click`), `scrollList/samples/max.json` (`reachEnd` вместо `click`);
   `git -C /Users/nakulov/projects/ui-design-system status --short` — других изменений `samples/` нет.
-- [ ] 3. README компонентов: `textField/README.md:1546` — было «События `change`, `submit`, `focus`, `unfocus` у других
+- [x] 3. README компонентов: `textField/README.md:1546` — было «События `change`, `submit`, `focus`, `unfocus` у других
   компонентов валидатор не отклоняет.» → стало «События `change`, `submit`, `focus`, `unfocus` у других компонентов
   валидатор отклоняет: их нет в `variants` уточнения `events`.»; `pressable/README.md:741` — было «Запретов валидатора
   на события нет: ни у `Pressable`, ни в деревьях.» → стало «События `Pressable` — `click` и `longPress` (`variants`
   уточнения `events`); другие валидатор отклоняет.» (перенос строк пункта — по ширине 120).
-- [ ] 4. `contracts/core/event/README.md`: абзац `:9-11` — было «Компонент получает набор событий в поле `events`
+- [x] 4. `contracts/core/event/README.md`: абзац `:9-11` — было «Компонент получает набор событий в поле `events`
   базовой модели `Component` и обрабатывает те, которые поддерживает.» → стало «Компонент получает набор событий в
   поле `events` базовой модели `Component`; какие события он принимает, задаёт его контракт — `variants` уточнения
   `events` ([Компоненты и базовая модель](../../../docs/project/contracts/format.md#компоненты-и-базовая-модель)).»
@@ -652,8 +652,8 @@ Kotlin не меняется: генератор у массива тип не �
   - Событие не из набора компонента валидатор деревьев отклоняет: `change` у `Text`, `click` у `TextField`, любое
     событие у `Badge`.
   ```
-- [ ] 5. Запустить `python3 tools/validate.py` — код выхода 0; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит «У каждого компонента — свой список событий».
+- [x] 5. Запустить `python3 tools/validate.py` — код выхода 0; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит «У каждого компонента — свой список событий».
 
 ### Приёмка
 - [ ] Запустить `ruff format --check` — код выхода 0
