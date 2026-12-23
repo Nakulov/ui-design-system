@@ -248,11 +248,11 @@ KotestKit.
   - [x] Задача 12: Набор событий компонента продукта
   - [x] Приёмка
 - PR 6: событие возвращает результат взаимодействием
-  - [ ] Задача 13: `results` в формате, схеме и валидаторе
-  - [ ] Задача 14: Вывод взаимодействия
-  - [ ] Задача 15: Связывание взаимодействия
-  - [ ] Задача 16: Результаты событий `TextField`
-  - [ ] Приёмка
+  - [x] Задача 13: `results` в формате, схеме и валидаторе
+  - [x] Задача 14: Вывод взаимодействия
+  - [x] Задача 15: Связывание взаимодействия
+  - [x] Задача 16: Результаты событий `TextField`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка в Figma: после `bundle.py` открыть документацию компонента `Badge` в плагине — строка «Базовая модель»
@@ -1749,9 +1749,12 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `tests/test_check_contracts.py` — случаи `test_open_field_overrides`
 - Изменить: `.coveragerc:7` — порог
 
-- [ ] 1. Падающий тест: в `parametrize` `test_open_field_overrides` (задача 11) — случаи
+- [x] 1. Падающий тест: в `parametrize` `test_open_field_overrides` (задача 11) — случаи
   ```python
-          ([*appearance("plain"), {"name": "events", "variants": ["click"], "results": {"click": {"type": "string"}}}], []),
+          (
+              [*appearance("plain"), {"name": "events", "variants": ["click"], "results": {"click": {"type": "string"}}}],
+              [],
+          ),
           (
               [*appearance("plain"), {"name": "events", "variants": ["click"], "results": {"swipe": {"type": "string"}}}],
               [f"overrides «events»: results «swipe» — не из variants {COMPONENTS}"],
@@ -1764,9 +1767,9 @@ Kotlin не меняется: генератор у массива тип не �
               [f"overrides «appearance»: results только у поля открытого oneOf {COMPONENTS}"],
           ),
   ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `assert [] == ['overrides «events»: results
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `assert [] == ['overrides «events»: results
   «swipe» — не из variants …']` и `assert [] == ['overrides «appearance»: results только у поля открытого oneOf …']`.
-- [ ] 3. Минимальный код: в `_override_messages` (`check_contracts.py:347-348`) после ветки `variants` —
+- [x] 3. Минимальный код: в `_override_messages` (`check_contracts.py:347-348`) после ветки `variants` —
   ```python
           if "results" in item:
               yield from _result_messages(registry, base, prop, item, where)
@@ -1818,10 +1821,10 @@ Kotlin не меняется: генератор у массива тип не �
      — текущее значение `TextFieldValue`). Варианта нет в `results` — результата нет. Генераторы выпускают по нему
      взаимодействие ([Типы в коде](#типы-в-коде)).
   ```
-- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — код выхода 0;
+- [x] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
+- [x] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — код выхода 0;
   `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL` (без «генератор не знает «results»»); `fail_under` — по замеру.
-- [ ] 6. Коммит «Уточнение открытого oneOf записывает результат событий».
+- [x] 6. Коммит «Уточнение открытого oneOf записывает результат событий».
 
 ### Задача 14: Вывод взаимодействия
 - Создать: `kotlin/models/src/commonMain/.../runtime/Interaction.kt` — общий интерфейс
@@ -1831,7 +1834,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `kotlin/generator/.../emitting/KotlinOutput.kt` — вывод `InteractionType`
 - Изменить: `kotlin/generator/src/test/.../emitting/KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt` — случай
 
-- [ ] 1. Тест: в `KotlinOutputSpec.kt` после случаев задачи 7 —
+- [x] 1. Тест: в `KotlinOutputSpec.kt` после случаев задачи 7 —
   ```kotlin
           case(
               arg1 = "взаимодействие — вариант на событие набора, value по results",
@@ -1890,7 +1893,7 @@ Kotlin не меняется: генератор у массива тип не �
       )
   }
   ```
-- [ ] 2. Минимальный код. `runtime/Interaction.kt`:
+- [x] 2. Минимальный код. `runtime/Interaction.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime
 
@@ -1971,19 +1974,20 @@ Kotlin не меняется: генератор у массива тип не �
       )
   ```
   в `getTypes` — `is Declaration.InteractionType -> listOf(interactions.getType(declaration))`.
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — зелёный.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check`, `kotlin/gradlew -p kotlin :models:check` — зелёный.
-- [ ] 5. Коммит «Генератор выводит взаимодействие компонента».
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — зелёный.
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check`, `kotlin/gradlew -p kotlin :models:check` — зелёный.
+- [x] 5. Коммит «Генератор выводит взаимодействие компонента».
 
 ### Задача 15: Связывание взаимодействия
 - Изменить: `kotlin/generator/.../linking/ContractGraph.kt:70-80` — ссылки `results` в графе
 - Изменить: `kotlin/generator/.../linking/DeclarationLinker.kt` — `makeSubsetTypes`, `makeInteraction`
 - Изменить: `kotlin/generator/src/test/.../linking/LinkerSpec.kt`, `LinkerSpecData.kt` — `results` у `Tile`
 
-- [ ] 1. Падающий тест: в `LinkerSpecData.kt` константа `const val TILE_OFFSET_TYPE = "TileOffset"`. В
-  `makeGestureSources` вместо `makeGestureOwnerSource(id = "$TILE_ENTITY/$TILE_TYPE") { add(TAP) },` — строка
-  `*makeTileSources().toTypedArray(),`, а `Dot` — `makeGestureOwnerSource(id = "$DOT_ENTITY/$DOT_TYPE", variantsConsumer = {}),`.
-  В `makeGestureDeclarations` после `UnionType` набора `Tile` — `*makeTileInteractionDeclarations().toTypedArray(),`.
+- [x] 1. Падающий тест: в `LinkerSpecData.kt` константа `const val TILE_OFFSET_TYPE = "TileOffset"`. В
+  `makeGestureSources` источник `Tile` убран из `listOf(…)`, список склеивается через `+` (без spread — detekt
+  `SpreadOperator`): `listOf(…) + makeTileSources() + makeGestureOwnerSource(id = "$DOT_ENTITY/$DOT_TYPE", variantsConsumer = {})`.
+  В `makeGestureDeclarations` список делится после `UnionType` набора `Tile`:
+  `listOf(…) + makeTileInteractionDeclarations() + listOf(…)`, порядок объявлений прежний.
   Новые функции (функции данных — до 40 строк, KT-FUN-7):
   ```kotlin
   // `Tile` с `results` и `TileOffset`, достижимый только через `results`.
@@ -2045,9 +2049,9 @@ Kotlin не меняется: генератор у массива тип не �
   `putJsonArray(…VARIANTS…)`. В `LinkerSpec.kt` имя случая: «…, пустой набор, взаимодействие с value по results».
   Порядок в `makeGestureDeclarations` — по идентификаторам: `Dot`, `DotGesture`, `Tile`, `TileGesture`,
   `TileInteraction`, `TileOffset`, `Component`, `Gesture`.
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — падает: в фактическом списке нет
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — падает: в фактическом списке нет
   `InteractionType` и `NamedType` `TileOffset`.
-- [ ] 3. Минимальный код. `ContractGraph.kt` — в `findRefs` (`:74`):
+- [x] 3. Минимальный код. `ContractGraph.kt` — в `findRefs` (`:74`):
   ```kotlin
           val nodes = findFieldNodes(source) +
               findResultNodes(source) +
@@ -2120,9 +2124,9 @@ Kotlin не меняется: генератор у массива тип не �
           )
       }
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — зелёный.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
-- [ ] 6. Коммит «Генератор связывает взаимодействие с результатами событий».
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — зелёный.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
+- [x] 6. Коммит «Генератор связывает взаимодействие с результатами событий».
 
 ### Задача 16: Результаты событий `TextField`
 - Изменить: `contracts/components/textField/TextField.json` — `results` у уточнения `events`
@@ -2131,7 +2135,7 @@ Kotlin не меняется: генератор у массива тип не �
 
 Тест: не применим — правка контракта и документации; проверка — `validate.py` и `kotlin build` (компилируется
 `TextFieldInteraction`).
-- [ ] 1. В уточнении `events` контракта `TextField.json` (задача 5) после `variants` —
+- [x] 1. В уточнении `events` контракта `TextField.json` (задача 5) после `variants` —
   ```json
         "results": {
           "change": {
@@ -2149,7 +2153,7 @@ Kotlin не меняется: генератор у массива тип не �
         }
   ```
   (у `variants` — запятая после `]`).
-- [ ] 2. `contracts/core/event/README.md:33-35` — заменить абзац:
+- [x] 2. `contracts/core/event/README.md:33-35` — заменить абзац:
   ```markdown
   `change`, `submit`, `focus` и `unfocus` поддерживает только `TextField`. Вместе с `payload` обработчик получает текущее
   значение поля (`TextFieldValue`): его задаёт `results` уточнения `events` в контракте `TextField`, а генератор
@@ -2173,25 +2177,25 @@ Kotlin не меняется: генератор у массива тип не �
   }
   ```
   ````
-- [ ] 3. Запустить `python3 tools/sync.py` — `samples/` не меняются (`results` в образец не попадает);
+- [x] 3. Запустить `python3 tools/sync.py` — `samples/` не меняются (`results` в образец не попадает);
   `python3 tools/validate.py` — код выхода 0.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; в
+- [x] 4. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; в
   `kotlin/models/build/generated/contracts/commonMain/.../components/textfield/TextFieldInteraction.kt` — четыре
   варианта с `value: TextFieldValue`.
-- [ ] 5. Коммит «TextField возвращает значение поля с событиями».
+- [x] 5. Коммит «TextField возвращает значение поля с событиями».
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — код выхода 0
-- [ ] Запустить `ruff check` — код выхода 0
-- [ ] Запустить `pytest` — код выхода 0
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `TextFieldInteraction` с `value`, `TextInteraction.Click` без `value`, у `Badge`
+- [x] Запустить `ruff format --check` — код выхода 0
+- [x] Запустить `ruff check` — код выхода 0
+- [x] Запустить `pytest` — код выхода 0
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `TextFieldInteraction` с `value`, `TextInteraction.Click` без `value`, у `Badge`
   взаимодействия нет
-- [ ] Крайние случаи обработаны: `results` не из `variants` и у поля не открытого `oneOf` — ошибки (задача 13); тип
+- [x] Крайние случаи обработаны: `results` не из `variants` и у поля не открытого `oneOf` — ошибки (задача 13); тип
   только из `results` достижим (задача 15)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `format.md`, `contracts/core/event/README.md` — обновлены в задачах 13 и 16
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `format.md`, `contracts/core/event/README.md` — обновлены в задачах 13 и 16
 
 ## Открыто
 - Документация плагина (`figma-plugin/src/documentation.ts:190`) у `Badge` покажет `events ()`, у остальных — список

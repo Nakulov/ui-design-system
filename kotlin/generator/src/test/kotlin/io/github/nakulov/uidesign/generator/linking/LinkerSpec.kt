@@ -37,7 +37,8 @@ class LinkerSpec : BehaviorSpec({
             arg3 = Checked(value = makeToneDeclarations(), problems = emptyList()),
         ),
         case(
-            arg1 = "открытый oneOf — интерфейсы, набор реализации по variants уточнения, пустой набор",
+            arg1 = "открытый oneOf — интерфейсы, набор реализации по variants уточнения, пустой набор, " +
+                "взаимодействие с value по results и без",
             arg2 = makeGestureSources(),
             arg3 = Checked(value = makeGestureDeclarations(), problems = emptyList()),
         ),

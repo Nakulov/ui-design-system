@@ -27,6 +27,7 @@ internal object Constructs {
     const val DEFAULT = "default"
     const val DEFAULTS_TO = "defaultsTo"
     const val VARIANTS = "variants"
+    const val RESULTS = "results"
     const val INLINE = "inline"
     const val VALUE = "value"
     const val STATUS = "status"
@@ -103,6 +104,7 @@ internal object Constructs {
     val overrideKeys = setOf(
         NAME,
         VARIANTS,
+        RESULTS,
         DEFAULT,
     )
     val itemKeys = setOf(TYPE, REF)

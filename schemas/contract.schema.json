@@ -667,6 +667,17 @@
             "$ref": "#/$defs/lowerCamelCaseName"
           }
         },
+        "results": {
+          "description": "Результат вариантов поля открытого oneOf: ключ — вариант из variants, значение — тип, как у элемента массива (docs/project/contracts/format.md, «Компоненты и базовая модель»); поле и ключи проверяет tools/validate.py.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/lowerCamelCaseName"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/arrayItems"
+          }
+        },
         "default": {
           "description": "Значение поля по умолчанию в этом компоненте: значение по docs/project/contracts/format.md, «Запись значений»; допустимость проверяет tools/validate.py.",
           "not": {
@@ -675,6 +686,11 @@
         }
       },
       "additionalProperties": false,
+      "dependentRequired": {
+        "results": [
+          "variants"
+        ]
+      },
       "anyOf": [
         {
           "required": [

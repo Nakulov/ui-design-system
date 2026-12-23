@@ -33,6 +33,12 @@ const val BLACK_ARGB = 0xFF000000L
 const val WHITE_ARGB = 0xFFFFFFFFL
 const val BANNER_EVENTS_JSON = """{"ProductBanner":{"title":"Скидка","events":[{"click":{"payload":1}},""" +
     """{"swipe":{"payload":2}}]}}"""
+
+// Запись — со значениями по умолчанию (`encodeDefaults`); набор событий — так же, как в `BANNER_EVENTS_JSON`.
+const val BANNER_EVENTS_WRITTEN_JSON = """{"ProductBanner":{"title":"Скидка",""" +
+    """"layout":{"width":{"sizing":"hug"},"height":{"sizing":"hug"},"position":"flow"},""" +
+    """"padding":{"all":"zero"},"appearance":{"plain":{"clip":false}},""" +
+    """"events":[{"click":{"payload":1}},{"swipe":{"payload":2}}]}}"""
 const val REPEATED_SWIPE_JSON = """{"ProductBanner":{"title":"Скидка","events":[{"swipe":{"payload":1}},""" +
     """{"swipe":{"payload":2}}]}}"""
 const val REPEATED_SWIPE_MESSAGE = "ProductBanner/BannerEvent: варианты повторяются — Swipe"

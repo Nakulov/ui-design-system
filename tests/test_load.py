@@ -241,6 +241,12 @@ def test_value_type_only_for_enum(root: Path) -> None:
     assert report(root) == [f"{SIZE}: корень: поле «valueType» здесь не допускается"]
 
 
+def test_open_only_for_one_of(root: Path) -> None:
+    write(root, SIZE, dumps(ENUM | {"open": True}))
+
+    assert report(root) == [f"{SIZE}: type: 'oneOf' was expected"]
+
+
 EXTENDS = {"extends": "core/component/Component"}
 
 
@@ -271,6 +277,17 @@ EXTENDS = {"extends": "core/component/Component"}
             {"name": "Gap_x", "default": 1},
             EXTENDS,
             ["overrides/0/name: 'Gap_x' does not match '^[a-z][A-Za-z0-9]*$'"],
+        ),
+        ({"name": "gap", "variants": ["a"], "results": {"a": {"type": "string"}}}, EXTENDS, []),
+        (
+            {"name": "gap", "default": 1, "results": {"a": {"type": "string"}}},
+            EXTENDS,
+            ["overrides/0: 'variants' is a dependency of 'results'"],
+        ),
+        (
+            {"name": "gap", "variants": ["a"], "results": {}},
+            EXTENDS,
+            ["overrides/0/results: {} should be non-empty"],
         ),
     ],
 )
