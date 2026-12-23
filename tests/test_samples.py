@@ -55,6 +55,38 @@ def test_overrides_in_component_sample(component_registry: Callable[[dict], Regi
     assert generate(registry, badge, "max") == {"Badge": {"appearance": "control", "gap": 1, "shape": {"square": 1}}}
 
 
+SHAPES = {
+    "name": "Component",
+    "type": "base",
+    "properties": [{"name": "marks", "type": "array", "items": {"$ref": "Shape"}, "required": False}],
+}
+SHAPE = {
+    "name": "Shape",
+    "type": "oneOf",
+    "oneOf": [{"name": "round", "type": "integer"}, {"name": "square", "type": "integer"}],
+}
+
+
+@pytest.mark.parametrize(("variants", "expected"), [(["square"], {"marks": [{"square": 1}]}), ([], {})])
+def test_array_variants_in_component_sample(variants: list[str], expected: dict) -> None:
+    folder = ROOT / "contracts/core/component"
+    badge = {
+        "name": "Badge",
+        "type": "object",
+        "extends": "core/component/Component",
+        "overrides": [{"name": "marks", "variants": variants}],
+    }
+    registry = Registry(
+        [
+            Contract(folder / "Component.json", SHAPES),
+            Contract(folder / "definitions/Shape.json", SHAPE),
+            Contract(ROOT / "contracts/components/badge/Badge.json", badge),
+        ]
+    )
+
+    assert generate(registry, registry.by_id["components/badge/Badge"], "max") == {"Badge": expected}
+
+
 CARD = {
     "name": "Size",
     "type": "object",

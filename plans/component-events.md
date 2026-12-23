@@ -219,7 +219,7 @@ KotestKit.
 - PR 1: уточнение ограничивает варианты элементов массива
   - [x] Задача 1: Валидатор деревьев сверяет элементы массива с `variants`
   - [x] Задача 2: Уточнение массива и пустой `variants` в правилах контракта
-  - [ ] Задача 3: Образец массива — из `variants`
+  - [x] Задача 3: Образец массива — из `variants`
   - [ ] Приёмка
 - PR 2: события компонента — списком в его контракте
   - [ ] Задача 4: Списки событий семи компонентов
@@ -410,7 +410,7 @@ KotestKit.
 - Изменить: `tests/test_samples.py` — после `test_overrides_in_component_sample` (`:50-55`)
 - Изменить: `.coveragerc:7` — порог по замеру
 
-- [ ] 1. Падающий тест: в `tests/test_samples.py` после `test_overrides_in_component_sample`:
+- [x] 1. Падающий тест: в `tests/test_samples.py` после `test_overrides_in_component_sample`:
   ```python
   SHAPES = {
       "name": "Component",
@@ -444,9 +444,9 @@ KotestKit.
       assert generate(registry, registry.by_id["components/badge/Badge"], "max") == {"Badge": expected}
   ```
   Импорт `pytest`, `ROOT`, `Contract`, `Registry` — добавить к импортам файла, если какого-то нет.
-- [ ] 2. Запустить `pytest tests/test_samples.py --no-cov` — падает: `{'Badge': {'marks': [{'round': 1}]}} == {'Badge':
+- [x] 2. Запустить `pytest tests/test_samples.py --no-cov` — падает: `{'Badge': {'marks': [{'round': 1}]}} == {'Badge':
   {'marks': [{'square': 1}]}}` и `{'Badge': {'marks': [{'round': 1}]}} == {'Badge': {}}`.
-- [ ] 3. Минимальный код: ветка массива в `samples.py:67-70` —
+- [x] 3. Минимальный код: ветка массива в `samples.py:67-70` —
   ```python
                   elif prop.get("type") == "array":
                       if prop.get("variants") == []:
@@ -457,13 +457,13 @@ KotestKit.
                       item = registry.resolve(owner, items["$ref"]) if "$ref" in items else items["type"]
                       result[prop["name"]] = [value(item, prop["name"], allowed=prop.get("variants"))]
   ```
-- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_samples.py --no-cov` — зелёный.
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — зелёный (`ruff check` сообщает у `value` правило
+- [x] 4. Запустить `ruff format`, затем `pytest tests/test_samples.py --no-cov` — зелёный.
+- [x] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — зелёный (`ruff check` сообщает у `value` правило
   сложности — вынести ветку массива во вложенную функцию `array_value(owner, prop)` с тем же телом, возврат `None` при
   `variants == []` и проверка `is not None` перед записью в `result`; `noqa` не пополнять, PY-LINT-7). По строке
   `TOTAL … N%` вывода `pytest`: если N (округлённое вниз) больше `fail_under = 94` в `.coveragerc` — поставить
   `fail_under = N`.
-- [ ] 6. Коммит «Образец массива берёт варианты из уточнения».
+- [x] 6. Коммит «Образец массива берёт варианты из уточнения».
 
 ### Приёмка
 - [ ] Запустить `ruff format --check` — код выхода 0
