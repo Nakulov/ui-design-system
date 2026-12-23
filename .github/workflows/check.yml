@@ -35,7 +35,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.base_ref }}
         run: |
-          if [ "$EVENT" != "pull_request" ] || git diff --name-only "origin/$BASE...HEAD" -- contracts schemas kotlin .github/workflows/check.yml | grep -q .; then
+          if [ "$EVENT" != "pull_request" ] || git diff --name-only "origin/$BASE...HEAD" -- contracts schemas themes kotlin .github/workflows/check.yml | grep -q .; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-java@v6

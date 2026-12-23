@@ -27,6 +27,10 @@ const val SEVERAL_VARIANTS_ORDER_CODE = "require(((max as? io.github.nakulov.uid
     ".toDouble() ?: (max as? io.github.nakulov.uidesign.components.text.Length.Box)?.value?.toDouble() ?: " +
     "Double.POSITIVE_INFINITY) >= min.toDouble()) { \"max: меньше min\" }\n"
 const val NO_NUMBER_MESSAGE = "max: notLessThan у oneOf «components/text/Label» без числового варианта"
+const val SAME_IMPLEMENTATION_CODE =
+    "require(pressed::class == default::class) { \"pressed: другая реализация, чем default\" }\n"
+const val NOT_EMPTY_CODE = "require(items == null || items.isNotEmpty()) { \"items: пустой массив\" }\n"
+const val NO_CHECK_CODE = ""
 
 internal fun makeNamedOrderFields(): List<Field> {
     val count = TypeUse.Declared(name = makeCountName())
@@ -91,6 +95,42 @@ internal fun makeNoNumberVariantOrderFields(): List<Field> {
             type = label,
             isRequired = true,
             notLessThan = "min",
+        ),
+    )
+}
+
+internal fun makeStatesFields(): List<Field> {
+    return listOf(
+        Field(
+            name = "default",
+            type = TypeUse.Parameter,
+            isRequired = true,
+        ),
+        Field(
+            name = "pressed",
+            type = TypeUse.Parameter,
+            isRequired = true,
+            defaultsTo = "default",
+        ),
+    )
+}
+
+internal fun makeOptionalItemsFields(): List<Field> {
+    return listOf(
+        Field(
+            name = "items",
+            type = TypeUse.Items(item = TypeUse.Primitive(kind = Constructs.STRING), isUnique = false),
+            isRequired = false,
+        ),
+    )
+}
+
+internal fun makeRequiredItemsFields(): List<Field> {
+    return listOf(
+        Field(
+            name = "items",
+            type = TypeUse.Items(item = TypeUse.Primitive(kind = Constructs.STRING), isUnique = false),
+            isRequired = true,
         ),
     )
 }

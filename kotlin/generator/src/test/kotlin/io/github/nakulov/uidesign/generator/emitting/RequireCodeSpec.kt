@@ -62,6 +62,21 @@ class RequireCodeSpec : BehaviorSpec({
             arg2 = makeSeveralVariantsOrderFields(),
             arg3 = SEVERAL_VARIANTS_ORDER_CODE,
         ),
+        case(
+            arg1 = "defaultsTo у параметра — та же реализация",
+            arg2 = makeStatesFields(),
+            arg3 = SAME_IMPLEMENTATION_CODE,
+        ),
+        case(
+            arg1 = "необязательный массив — не пустой",
+            arg2 = makeOptionalItemsFields(),
+            arg3 = NOT_EMPTY_CODE,
+        ),
+        case(
+            arg1 = "обязательный массив — без проверки",
+            arg2 = makeRequiredItemsFields(),
+            arg3 = NO_CHECK_CODE,
+        ),
     ) { _, fields, expected ->
         shouldReturnTest(makeCode(expected)) {
             code.getCode(fields)

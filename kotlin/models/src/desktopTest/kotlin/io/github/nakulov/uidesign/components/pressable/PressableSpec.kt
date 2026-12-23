@@ -2,6 +2,7 @@ package io.github.nakulov.uidesign.components.pressable
 
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.kotest.core.spec.style.BehaviorSpec
 
 class PressableSpec : BehaviorSpec({
@@ -19,5 +20,12 @@ class PressableSpec : BehaviorSpec({
         options = TestOptions(name = "поля базовой модели и свои — по умолчанию, appearance сужен до control"),
     ) {
         Pressable(appearance = makeControl(), states = PressableStates(default = leaf))
+    }
+
+    shouldThrowWithMessageTest<IllegalArgumentException>(
+        message = MIXED_MESSAGE,
+        options = TestOptions(name = "pressed другой реализации, чем default, — ошибка"),
+    ) {
+        PressableStates(default = leaf, pressed = makeOtherLeaf())
     }
 })

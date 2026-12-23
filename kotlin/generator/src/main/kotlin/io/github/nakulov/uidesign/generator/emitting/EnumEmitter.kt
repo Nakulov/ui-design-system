@@ -7,14 +7,16 @@ import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Variant
 import io.github.nakulov.uidesign.generator.reading.Constructs
 
-// `enum` → `enum class`; с `valueType` — величина в поле `value` каждого значения.
+// `enum` → `@Serializable enum class`, в JSON — имя значения; с `valueType` — величина в поле `value` каждого значения.
 internal class EnumEmitter(
     private val types: TypeNames,
     private val values: ValueCode,
+    private val annotations: SerialAnnotations,
 ) {
 
     fun getType(declaration: Declaration.EnumType): TypeSpec {
         val builder = TypeSpec.enumBuilder(declaration.name.simple)
+            .addAnnotation(annotations.getSerializable())
         declaration.valueType?.let { valueType ->
             val type = types.getTypeName(valueType)
             val constructor = FunSpec.constructorBuilder()
@@ -34,6 +36,7 @@ internal class EnumEmitter(
 
     private fun makeConstant(entry: Variant.Empty): TypeSpec {
         val constant = TypeSpec.anonymousClassBuilder()
+            .addAnnotation(annotations.getSerialName(entry.name))
         entry.value?.let { value ->
             constant.addSuperclassConstructorParameter(
                 KotlinNames.ARGUMENT_FORMAT,

@@ -17,6 +17,7 @@ internal class UnionEmitter(
     private val values: ValueCode,
     private val fields: FieldCode,
     private val requires: RequireCode,
+    private val annotations: SerialAnnotations,
 ) {
 
     fun getType(declaration: Declaration.UnionType): TypeSpec {
@@ -24,6 +25,7 @@ internal class UnionEmitter(
         val shared = declaration.shared
         val builder = TypeSpec.interfaceBuilder(union)
             .addModifiers(KModifier.SEALED)
+            .addAnnotation(annotations.getSerializableWith(declaration.name))
         shared?.let { type ->
             val property = PropertySpec.builder(Constructs.VALUE, types.getTypeName(type))
                 .build()
@@ -56,6 +58,10 @@ internal class UnionEmitter(
                 fields = data,
                 requires = requires.getCode(data),
             )
+        }
+        // Вариант-объект пишет сериализатор класса; у варианта-значения класс — только контейнер `value`.
+        if (variant is Variant.Data && !variant.isValue) {
+            builder.addAnnotation(annotations.getSerializable())
         }
         val value = (variant as? Variant.Empty)?.value
         if (value != null && shared != null) {

@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kotlin.multiplatform.library)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.standards.kotlin)
 }
 
@@ -25,15 +26,22 @@ val contracts = rootProject.layout
 val schema = rootProject.layout
     .projectDirectory
     .file(/* path = */ "../schemas/contract.schema.json")
+// Имена ролей демо-темы — только для спеки образцов: библиотека ролей не содержит.
+val themes = rootProject.layout
+    .projectDirectory
+    .dir(/* path = */ "../themes/default")
 val basePackage = "io.github.nakulov.uidesign"
 val generatedDir = layout.buildDirectory.dir(/* path = */ "generated/contracts/commonMain")
+val generatedTestDir = layout.buildDirectory.dir(/* path = */ "generated/contracts/desktopTest")
 
 val generateModels = tasks.register<JavaExec>(name = "generateModels") {
     classpath = generator
     mainClass = "io.github.nakulov.uidesign.generator.MainKt"
     inputs.dir(contracts)
     inputs.file(schema)
+    inputs.dir(themes)
     outputs.dir(generatedDir)
+    outputs.dir(generatedTestDir)
     argumentProviders.add(
         CommandLineArgumentProvider {
             listOf(
@@ -41,7 +49,12 @@ val generateModels = tasks.register<JavaExec>(name = "generateModels") {
                     .path,
                 schema.asFile
                     .path,
+                themes.asFile
+                    .path,
                 generatedDir.get()
+                    .asFile
+                    .path,
+                generatedTestDir.get()
                     .asFile
                     .path,
                 basePackage,
@@ -59,11 +72,20 @@ kotlin {
     }
     sourceSets {
         commonMain {
-            kotlin.srcDir(generateModels)
+            // Только модели: спека образцов из того же запуска генератора — в desktopTest.
+            kotlin.srcDir(generateModels.map { _ -> generatedDir.get() })
+            dependencies {
+                api(libs.kotlinx.serialization.json)
+            }
         }
         named(/* name = */ "desktopTest") {
+            kotlin.srcDir(generateModels.map { _ -> generatedTestDir.get() })
+            // Образцы — ресурсы спеки образцов: путь ресурса — от contracts/, как в shouldRoundTripTest.
+            resources.srcDir(contracts)
+            resources.include("**/samples/**")
             dependencies {
                 implementation(libs.kotestkit)
+                implementation(libs.kotestkit.serialization)
             }
         }
     }
@@ -77,11 +99,13 @@ tasks.named<Test>(name = "desktopTest") {
 // Сгенерированный код detekt не проверяет: его вид задаёт KotlinPoet, правила вывода — генератор и его тесты.
 tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
     exclude { element ->
-        element.file
-            .startsWith(
-                generatedDir.get()
-                    .asFile,
-            )
+        listOf(generatedDir, generatedTestDir).any { dir ->
+            element.file
+                .startsWith(
+                    dir.get()
+                        .asFile,
+                )
+        }
     }
 }
 
@@ -90,7 +114,12 @@ kover {
     reports {
         filters {
             includes {
-                packages("$basePackage.runtime")
+                packages("$basePackage.runtime", "$basePackage.runtime.json")
+            }
+            excludes {
+                // KotlinValueClassFilter (intellij-coverage) не скрывает геттер value class, когда у класса есть
+                // статическое поле Companion (его даёт @Serializable). Снять, когда это исправят в intellij-coverage.
+                annotatedBy("$basePackage.runtime.ValueClassGetter")
             }
         }
     }

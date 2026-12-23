@@ -11,6 +11,7 @@ import io.github.nakulov.uidesign.generator.reading.Constructs
 internal class NamedEmitter(
     private val fields: FieldCode,
     private val requires: RequireCode,
+    private val annotations: SerialAnnotations,
 ) {
 
     fun getType(declaration: Declaration.NamedType): TypeSpec {
@@ -29,6 +30,7 @@ internal class NamedEmitter(
         )
             .addModifiers(KModifier.VALUE)
             .addAnnotation(JvmInline::class)
+            .addAnnotation(annotations.getSerializable())
             .build()
     }
 }

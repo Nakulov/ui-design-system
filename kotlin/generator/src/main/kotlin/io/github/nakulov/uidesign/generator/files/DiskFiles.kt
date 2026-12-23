@@ -14,21 +14,12 @@ private const val JSON = "json"
 internal class DiskFiles(
     private val contracts: Path,
     private val schema: Path,
+    private val themes: Path,
     private val output: Path,
+    private val testOutput: Path,
 ) : GeneratorFiles {
 
-    override fun readContracts(): List<TextFile> = Files.walk(contracts).use { paths ->
-        paths.filter { path -> path.isRegularFile() && path.extension == JSON }
-            .toList()
-            .map { path ->
-                TextFile(
-                    path = contracts.relativize(path)
-                        .invariantSeparatorsPathString,
-                    text = path.readText(),
-                )
-            }
-            .sortedBy { file -> file.path }
-    }
+    override fun readContracts(): List<TextFile> = readJson(contracts)
 
     override fun readSchema(): TextFile = TextFile(
         path = schema.fileName
@@ -36,11 +27,39 @@ internal class DiskFiles(
         text = schema.readText(),
     )
 
+    // Шрифты, символы и палитры темы генератору не нужны: имена ролей — только в `<Роль>.values.json`.
+    override fun readThemes(): List<TextFile> = readJson(themes)
+        .filter { file ->
+            file.path
+                .endsWith(GeneratorFiles.VALUES_SUFFIX)
+        }
+
     override fun replaceOutput(files: List<TextFile>) {
-        output.toFile()
+        replace(output, files)
+    }
+
+    override fun replaceTestOutput(files: List<TextFile>) {
+        replace(testOutput, files)
+    }
+
+    private fun readJson(root: Path): List<TextFile> = Files.walk(root).use { paths ->
+        paths.filter { path -> path.isRegularFile() && path.extension == JSON }
+            .toList()
+            .map { path ->
+                TextFile(
+                    path = root.relativize(path)
+                        .invariantSeparatorsPathString,
+                    text = path.readText(),
+                )
+            }
+            .sortedBy { file -> file.path }
+    }
+
+    private fun replace(root: Path, files: List<TextFile>) {
+        root.toFile()
             .deleteRecursively()
         files.forEach { file ->
-            val target = output.resolve(file.path)
+            val target = root.resolve(file.path)
             target.parent
                 .createDirectories()
             target.writeText(file.text)

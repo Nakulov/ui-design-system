@@ -134,8 +134,17 @@ internal class DeclarationLinker(
         } else {
             elementFields.map { field -> field.copy(isOverride = true) }
         }
-        return listOf(Variant.Data(name = index.getVariantName(union, element), fields = variantFields))
+        return listOf(
+            Variant.Data(
+                name = index.getVariantName(union, element),
+                fields = variantFields,
+                isValue = kind != null || !isVariantObject(union, element),
+            ),
+        )
     }
+
+    private fun isVariantObject(union: ContractSource, element: Node): Boolean =
+        index.isVariantObject(index.getSource(union, element.getText(Constructs.REF)))
 
     // Объект из `definitions/` отдаёт варианту свои поля, другой тип — одно поле `value` (правило 4).
     private fun makeReferenceFields(union: ContractSource, element: Node): List<Field> {

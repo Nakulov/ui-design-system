@@ -11,52 +11,85 @@ class KotlinOutputSpec : BehaviorSpec({
         case(
             arg1 = "именованный тип с границей",
             arg2 = listOf(makeCountDeclaration()),
-            arg3 = listOf(makeCountFile()),
+            arg3 = listOf(makeEntryFile(), makeCountFile()),
         ),
         case(
             arg1 = "перечисление",
             arg2 = listOf(makeSizingDeclaration()),
-            arg3 = listOf(makeSizingFile()),
+            arg3 = listOf(makeEntryFile(), makeSizingFile()),
         ),
         case(
             arg1 = "шкала с общей величиной",
             arg2 = listOf(makeSpacingDeclaration()),
-            arg3 = listOf(makeSpacingFile()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeSpacingFile(),
+                makeSpacingSerializerFile(),
+            ),
+        ),
+        case(
+            arg1 = "вариант-объект без полей",
+            arg2 = listOf(makeMarkDeclaration()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeMarkFile(),
+                makeMarkSerializerFile(),
+            ),
         ),
         case(
             arg1 = "роль с custom",
             arg2 = listOf(makeTintDeclaration()),
-            arg3 = listOf(makeTintFile()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeTintFile(),
+                makeTintRegistrationFile(),
+                makeTintSerializerFile(),
+            ),
         ),
         case(
             arg1 = "реализация базовой модели",
             arg2 = listOf(makeBoxDeclaration()),
-            arg3 = listOf(makeBoxFile()),
+            arg3 = listOf(makeBoxEntryFile(), makeBoxFile()),
         ),
         case(
             arg1 = "базовая модель",
             arg2 = listOf(makeComponentDeclaration()),
-            arg3 = listOf(makeComponentFile()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeComponentFile(),
+                makeComponentRegistrationFile(),
+                makeComponentSerializerFile(),
+            ),
         ),
         case(
             arg1 = "перечисление с величиной",
             arg2 = listOf(makeWeightDeclaration()),
-            arg3 = listOf(makeWeightFile()),
+            arg3 = listOf(makeEntryFile(), makeWeightFile()),
         ),
         case(
             arg1 = "объект без полей",
             arg2 = listOf(makeDividerDeclaration()),
-            arg3 = listOf(makeDividerFile()),
+            arg3 = listOf(makeEntryFile(), makeDividerFile()),
         ),
         case(
             arg1 = "обобщённый объект с коллекциями",
             arg2 = listOf(makeFeedDeclaration()),
-            arg3 = listOf(makeFeedFile()),
+            arg3 = listOf(makeEntryFile(), makeFeedFile()),
+        ),
+        case(
+            arg1 = "вариант-значение и поле, суженное до него",
+            arg2 = listOf(makeSizeDeclaration(), makeFrameDeclaration()),
+            arg3 = listOf(makeEntryFile()) + makeFrameFiles(),
         ),
         case(
             arg1 = "файлы — по пути, не по порядку описаний",
             arg2 = listOf(makeSpacingDeclaration(), makeCountDeclaration()),
-            arg3 = listOf(makeCountFile(), makeSpacingFile()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeCountFile(),
+                makeSpacingFile(),
+                makeSpacingSerializerFile(),
+            ),
         ),
     ) { _, declarations, expected ->
         shouldReturnTest(expected) {
