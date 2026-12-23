@@ -139,7 +139,7 @@ PR 6 — уборка:
   - [x] Задача 11: README `Badge`
   - [x] Задача 12: README `Image`
   - [x] Задача 13: README `Text`
-  - [ ] Задача 14: README `Container`
+  - [x] Задача 14: README `Container`
   - [ ] Задача 15: README `Pressable`
   - [ ] Задача 16: README `TextField`
   - [ ] Задача 17: README `ScrollList`
@@ -1226,7 +1226,7 @@ from validation.check_readmes import is_old
 ### Задача 14: README `Container`
 - Изменить: `contracts/components/container/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Container
 
@@ -1246,8 +1246,8 @@ from validation.check_readmes import is_old
   - [Промо-баннер](samples/promoBanner.json) — заголовок поверх картинки, углы скруглены у контейнера.
   - [Метки товара](samples/tagCloud.json) — `Badge` в строку с переносом.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 15: README `Pressable`
 - Изменить: `contracts/components/pressable/README.md` — перевод на шаблон
