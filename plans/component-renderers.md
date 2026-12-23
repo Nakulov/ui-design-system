@@ -141,7 +141,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: генератор выпускает интерфейс отрисовки по цели запуска
   - [x] Задача 1: цель запуска и именованные аргументы
-  - [ ] Задача 2: интерфейс отрисовки в выводе генератора
+  - [x] Задача 2: интерфейс отрисовки в выводе генератора
   - [ ] Задача 3: генератор выбирает вывод по цели, `models` передаёт `--target models`
   - [ ] Приёмка
 - PR 2: модуль `renderers` компилирует и проверяет `Render`
@@ -498,7 +498,7 @@
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/RenderersOutput.kt` — файлы интерфейса
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/RenderersOutputSpec.kt`, `RenderersOutputSpecData.kt` — вывод по описаниям
 
-- [ ] 1. Тест: реализации — функции по имени и `Other`, `Render` — ветки по имени и `else`; базовая модель без реализаций — только `Other` и `else`; без базовой модели — файлов нет
+- [x] 1. Тест: реализации — функции по имени и `Other`, `Render` — ветки по имени и `else`; базовая модель без реализаций — только `Other` и `else`; без базовой модели — файлов нет
 
   `RenderersOutputSpec.kt`:
   ```kotlin
@@ -686,7 +686,7 @@
       )
   }
   ```
-- [ ] 2. Минимальный код: имена Compose, реализации, код и файлы интерфейса
+- [x] 2. Минимальный код: имена Compose, реализации, код и файлы интерфейса
 
   `KotlinNames.kt` — константы над классом и в `companion object`, функция после `getRootClass`:
   ```kotlin
@@ -881,10 +881,10 @@
       }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*'` — `BUILD SUCCESSFUL`; расхождение только в порядке импортов или пустых строках, которые выбирает KotlinPoet, — правка ожидаемого текста, о ней — строкой пользователю
-- [ ] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Генератор выпускает интерфейс отрисовки» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*'` — `BUILD SUCCESSFUL`; расхождение только в порядке импортов или пустых строках, которые выбирает KotlinPoet, — правка ожидаемого текста, о ней — строкой пользователю
+- [x] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Генератор выпускает интерфейс отрисовки» — тест и код вместе
 
 ### Задача 3: генератор выбирает вывод по цели, `models` передаёт `--target models`
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/Generator.kt:15` — параметр `target`, вывод по цели
