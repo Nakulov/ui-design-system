@@ -10,7 +10,7 @@ import io.github.nakulov.uidesign.generator.linking.Variant
 import io.github.nakulov.uidesign.generator.reading.Constructs
 
 // `oneOf` → `sealed interface` с вложенными вариантами (format.md, «Типы в коде»); шкала с величинами — общее поле
-// `value` (правило 7 «Композиции типов»).
+// `value` (правило 7 «Композиции типов»); набор открытого `oneOf` — его `sealed`-наследник (правило 8).
 internal class UnionEmitter(
     private val names: KotlinNames,
     private val types: TypeNames,
@@ -22,10 +22,12 @@ internal class UnionEmitter(
 
     fun getType(declaration: Declaration.UnionType): TypeSpec {
         val union = names.getClassName(declaration.name)
+        val parent = declaration.parent?.let { name -> names.getClassName(name) }
         val shared = declaration.shared
         val builder = TypeSpec.interfaceBuilder(union)
             .addModifiers(KModifier.SEALED)
             .addAnnotation(annotations.getSerializableWith(declaration.name))
+        parent?.let { type -> builder.addSuperinterface(type) }
         shared?.let { type ->
             val property = PropertySpec.builder(Constructs.VALUE, types.getTypeName(type))
                 .build()
@@ -34,17 +36,20 @@ internal class UnionEmitter(
         declaration.variants.forEach { variant ->
             builder.addType(
                 getVariant(
-                    union,
-                    variant,
-                    shared,
+                    union = union,
+                    parent = parent,
+                    variant = variant,
+                    shared = shared,
                 ),
             )
         }
         return builder.build()
     }
 
+    // Вариант набора открытого `oneOf` реализует и интерфейс варианта (`TextEvent.Click : TextEvent, Event.Click`).
     private fun getVariant(
         union: ClassName,
+        parent: ClassName?,
         variant: Variant,
         shared: TypeUse?,
     ): TypeSpec {
@@ -75,8 +80,9 @@ internal class UnionEmitter(
                 .build()
             builder.addProperty(property)
         }
-        return builder.addModifiers(KModifier.DATA)
+        builder.addModifiers(KModifier.DATA)
             .addSuperinterface(union)
-            .build()
+        parent?.let { type -> builder.addSuperinterface(type.nestedClass(KotlinNames.toPascal(variant.name))) }
+        return builder.build()
     }
 }

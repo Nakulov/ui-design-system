@@ -45,7 +45,7 @@
 ```
 TextField : Component                      — контекст оформления focusable
   appearance?:  Appearance.Focusable       — только рамка
-  events?:      Set<Event>                 — change, submit, focus, unfocus
+  events?:      Set<TextFieldEvent>        — change, submit, focus, unfocus
 
   value:        TextFieldValue = plain("")
   typography:   TypographyRole
@@ -1543,7 +1543,8 @@ data class TextFieldStates<T : Component>(
   поля.
 - В формате пока не выражаются и проверяются валидатором деревьев: одно `autofocus = true` в дереве; при `multi` —
   `secure = false` и `returnKey = default`; нет `click` во фрагментах подсказки поля; у `clearButton.button` нет
-  `enabled` и `events`. События `change`, `submit`, `focus`, `unfocus` у других компонентов валидатор не отклоняет.
+  `enabled` и `events`. События `change`, `submit`, `focus`, `unfocus` у других компонентов валидатор отклоняет: их
+  нет в `variants` уточнения `events`.
 - В библиотеке Figma `TextField` — Component Set `filled` × `state`, 6 variant из образцов `emailEmpty` и `email`
   (`docs/project/figma/render.md`, «Поле ввода»). Свойства: text `value` и `placeholder`, boolean `hasPlaceholder` и
   `hasClearButton`; символ кнопки очистки — выставленный наружу экземпляр `Image`. Типографика, цвета, выравнивание

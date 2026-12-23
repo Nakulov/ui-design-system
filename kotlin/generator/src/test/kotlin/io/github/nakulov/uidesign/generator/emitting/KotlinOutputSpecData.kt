@@ -101,6 +101,96 @@ public object MarkSerializer : OneOfSerializer<Mark>(
     ),
 )
 """
+const val GESTURE_ENTITY = "core/gesture"
+const val GESTURE_TYPE = "Gesture"
+const val TILE_ENTITY = "components/tile"
+const val TILE_GESTURE_TYPE = "TileGesture"
+const val TAP = "tap"
+const val HOLD = "hold"
+const val GESTURE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.gesture
+
+import io.github.nakulov.uidesign.runtime.Payload
+
+public interface Gesture {
+    public val payload: Payload
+
+    public interface Tap : Gesture
+
+    public interface Hold : Gesture
+}
+"""
+const val TILE_GESTURE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.components.tile
+
+import io.github.nakulov.uidesign.core.gesture.Gesture
+import io.github.nakulov.uidesign.runtime.Payload
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable(with = TileGestureSerializer::class)
+public sealed interface TileGesture : Gesture {
+    @Serializable
+    public data class Tap(
+        @SerialName("payload")
+        override val payload: Payload,
+    ) : TileGesture,
+        Gesture.Tap
+}
+"""
+const val TILE_GESTURE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.components.tile
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+import kotlinx.serialization.serializer
+
+public object TileGestureSerializer : OneOfSerializer<TileGesture>(
+    serialName = "components/tile/TileGesture",
+    variants = listOf(
+        OneOfVariant.Data(
+            name = "tap",
+            type = TileGesture.Tap::class,
+            serializer = serializer<TileGesture.Tap>(),
+        ),
+    ),
+)
+"""
+const val DOT_GESTURE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.components.dot
+
+import io.github.nakulov.uidesign.core.gesture.Gesture
+import kotlinx.serialization.Serializable
+
+@Serializable(with = DotGestureSerializer::class)
+public sealed interface DotGesture : Gesture
+"""
+const val DOT_GESTURE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.components.dot
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+
+public object DotGestureSerializer : OneOfSerializer<DotGesture>(
+    serialName = "components/dot/DotGesture",
+    variants = emptyList(),
+)
+"""
+const val TILE_INTERACTION_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.components.tile
+
+import io.github.nakulov.uidesign.runtime.Interaction
+
+public sealed interface TileInteraction : Interaction {
+    public data class Tap(
+        override val event: TileGesture.Tap,
+        public val `value`: String,
+    ) : TileInteraction
+
+    public data class Hold(
+        override val event: TileGesture.Hold,
+    ) : TileInteraction
+}
+"""
 const val TINT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.foundation.colorrole
 
@@ -532,6 +622,101 @@ internal fun makeMarkFile(): TextFile {
 
 internal fun makeMarkSerializerFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/core/mark/MarkSerializer.kt", text = MARK_SERIALIZER_TEXT)
+}
+
+internal fun makeGestureDeclaration(): Declaration {
+    return Declaration.OpenType(
+        name = makeGestureName(),
+        variants = listOf(TAP, HOLD),
+        fields = listOf(makePayloadField(isOverride = false)),
+    )
+}
+
+internal fun makeTileGestureDeclaration(): Declaration {
+    return Declaration.UnionType(
+        name = Name(entity = TILE_ENTITY, simple = TILE_GESTURE_TYPE),
+        variants = listOf(Variant.Data(name = TAP, fields = listOf(makePayloadField(isOverride = true)))),
+        parent = makeGestureName(),
+    )
+}
+
+internal fun makeDotGestureDeclaration(): Declaration {
+    return Declaration.UnionType(
+        name = Name(entity = "components/dot", simple = "DotGesture"),
+        variants = emptyList(),
+        parent = makeGestureName(),
+    )
+}
+
+internal fun makeGestureFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/gesture/Gesture.kt", text = GESTURE_TEXT)
+}
+
+internal fun makeTileGestureFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/components/tile/TileGesture.kt", text = TILE_GESTURE_TEXT)
+}
+
+internal fun makeTileGestureSerializerFile(): TextFile {
+    return TextFile(
+        path = "io/github/nakulov/uidesign/components/tile/TileGestureSerializer.kt",
+        text = TILE_GESTURE_SERIALIZER_TEXT,
+    )
+}
+
+internal fun makeDotGestureFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/components/dot/DotGesture.kt", text = DOT_GESTURE_TEXT)
+}
+
+internal fun makeDotGestureSerializerFile(): TextFile {
+    return TextFile(
+        path = "io/github/nakulov/uidesign/components/dot/DotGestureSerializer.kt",
+        text = DOT_GESTURE_SERIALIZER_TEXT,
+    )
+}
+
+internal fun makeTileInteractionDeclaration(): Declaration {
+    val gesture = Name(entity = TILE_ENTITY, simple = TILE_GESTURE_TYPE)
+    val value = Field(
+        name = Constructs.VALUE,
+        type = TypeUse.Primitive(kind = Constructs.STRING),
+        isRequired = true,
+    )
+    return Declaration.InteractionType(
+        name = Name(entity = TILE_ENTITY, simple = "TileInteraction"),
+        variants = listOf(
+            Variant.Data(name = TAP, fields = listOf(makeEventField(gesture, TAP), value)),
+            Variant.Data(name = HOLD, fields = listOf(makeEventField(gesture, HOLD))),
+        ),
+    )
+}
+
+internal fun makeTileInteractionFile(): TextFile {
+    return TextFile(
+        path = "io/github/nakulov/uidesign/components/tile/TileInteraction.kt",
+        text = TILE_INTERACTION_TEXT,
+    )
+}
+
+private fun makeEventField(gesture: Name, variant: String): Field {
+    return Field(
+        name = "event",
+        type = TypeUse.Declared(name = gesture, variant = variant),
+        isRequired = true,
+        isOverride = true,
+    )
+}
+
+private fun makeGestureName(): Name {
+    return Name(entity = GESTURE_ENTITY, simple = GESTURE_TYPE)
+}
+
+private fun makePayloadField(isOverride: Boolean): Field {
+    return Field(
+        name = Constructs.PAYLOAD,
+        type = TypeUse.Primitive(kind = Constructs.PAYLOAD),
+        isRequired = true,
+        isOverride = isOverride,
+    )
 }
 
 internal fun makeTintDeclaration(): Declaration {

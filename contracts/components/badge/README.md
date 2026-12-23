@@ -68,7 +68,7 @@ data class Badge(
     override val padding: Padding,
     override val appearance: Appearance,
     override val indicators: List<ComponentIndicator>? = null,
-    override val events: Set<Event>? = null,
+    override val events: Set<BadgeEvent>? = null,
     val content: BadgeContent? = null,
 ) : Component
 

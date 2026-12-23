@@ -128,8 +128,8 @@ PR 6 — уборка:
   - [x] Задача 3: Факты об отрисовке в Figma — в `render.md`
   - [x] Приёмка
 - PR 2: long-ветка содержит свежий `dev`
-  - [ ] Задача 4: `dev` с #413 — в long-ветке
-  - [ ] Приёмка
+  - [x] Задача 4: `dev` с #413 — в long-ветке
+  - [x] Приёмка
 - PR 3: README `foundation` — по шаблону
   - [ ] Задача 5: README `foundation`
   - [ ] Приёмка
@@ -602,24 +602,24 @@ def blocks(text: str, *broken: Path) -> list[str]:
 
 Тест: новых нет — поведение не меняется; обе стороны конфликта покрыты: `is_old` — `tests/test_check_samples.py::test_readme_by_template_skipped`, `takes_no_items` — тесты #424 в том же файле.
 
-- [ ] 1. Запустить `git fetch origin`, затем `git merge --no-commit origin/dev` — `CONFLICT (content): Merge conflict in tools/validation/check_samples.py`. Конфликт в другом файле — `git merge --abort` и остановиться: вопрос пользователю
-- [ ] 2. В `tools/validation/check_samples.py` вместо всего блока конфликта, вместе с маркерами, — две строки:
+- [x] 1. Запустить `git fetch origin`, затем `git merge --no-commit origin/dev` — `CONFLICT (content): Merge conflict in tools/validation/check_samples.py`. Конфликт в другом файле — `git merge --abort` и остановиться: вопрос пользователю
+- [x] 2. В `tools/validation/check_samples.py` вместо всего блока конфликта, вместе с маркерами, — две строки:
 ```python
 from registry.contracts import COMPONENT, LOWER_CAMEL, ROOT, SCREENS, Contract, Registry, has_default, takes_no_items
 from validation.check_readmes import is_old
 ```
-- [ ] 3. Запустить `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `465 passed` или больше, покрытие ≥ 94 %; `python3 tools/validate.py` — `Ошибок нет`; `python3 tools/sync.py` — вывод пуст
-- [ ] 4. Завершить слияние: `git add tools/validation/check_samples.py`, затем `git commit --no-edit`. `task commit` здесь не подходит: git не коммитит часть файлов во время слияния
-- [ ] 5. Коммит отметок плана — `task commit`, в «Файлах» — `plans/entity-readme-template.md`
+- [x] 3. Запустить `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `465 passed` или больше, покрытие ≥ 94 %; `python3 tools/validate.py` — `Ошибок нет`; `python3 tools/sync.py` — вывод пуст
+- [x] 4. Завершить слияние: `git add tools/validation/check_samples.py`, затем `git commit --no-edit`. `task commit` здесь не подходит: git не коммитит часть файлов во время слияния
+- [x] 5. Коммит отметок плана — `task commit`, в «Файлах» — `plans/entity-readme-template.md`
 
 ### Приёмка
-- [ ] Запустить `git merge-base --is-ancestor b5cc78c HEAD` — код выхода 0: `dev` с #424 в ветке
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `passed`, покрытие ≥ 94 %
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
-- [ ] Что даёт этот PR — проверено: README `Event` и компонентов в ветке — в версии с #413
+- [x] Запустить `git merge-base --is-ancestor b5cc78c HEAD` — код выхода 0: `dev` с #424 в ветке
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `passed`, покрытие ≥ 94 %
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
+- [x] Что даёт этот PR — проверено: README `Event` и компонентов в ветке — в версии с #413
 
 ## PR 3: README `foundation` — по шаблону
 **Объём:** `contracts/foundation/*/README.md` — перевод; ≈ 8 файлов

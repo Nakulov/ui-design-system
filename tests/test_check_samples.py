@@ -16,6 +16,7 @@ BLOCK = '<!-- sample: samples/icon.json -->\n```json\n{\n  "Image": {\n    "id":
 SMALL, FULL = {"Image": {"id": "id"}}, {"Image": {"id": "id", "label": "label"}}
 VALID = {MIN: SMALL, MAX: FULL, ICON: {"Image": {"id": "icon"}}}
 README_WHERE = "(docs/project/contracts/files.md, «README сущности»)"
+BADGE = Path("contracts/components/badge")
 
 BASE = Contract(
     ROOT / "contracts/core/component/Component.json",
@@ -71,6 +72,48 @@ def test_generated_samples_stale() -> None:
         f"{MAX}: модель.Image: в max все свойства, нет: label",
         f"{MIN}: модель.Image: в min только обязательные свойства без default и defaultsTo, лишние: label",
     ]
+
+
+def badge_samples(variants: list[str]) -> list[str]:
+    base = Contract(
+        ROOT / "contracts/core/component/Component.json",
+        {
+            "name": "Component",
+            "type": "base",
+            "properties": [
+                {"name": "id", "type": "string", "required": True},
+                {"name": "marks", "type": "array", "items": {"$ref": "Look"}, "required": False},
+            ],
+        },
+    )
+    look = Contract(
+        ROOT / "contracts/core/component/definitions/Look.json",
+        {"name": "Look", "type": "enum", "values": [{"name": "plain"}]},
+    )
+    badge = Contract(
+        ROOT / BADGE / "Badge.json",
+        {
+            "name": "Badge",
+            "type": "object",
+            "extends": "core/component/Component",
+            "overrides": [{"name": "marks", "variants": variants}],
+        },
+    )
+    json = {BADGE / f"samples/{name}.json": {"Badge": {"id": "id"}} for name in ("min", "max")}
+    repo = Repo(files=frozenset(json), registry=Registry([base, look, badge]), json=json)
+    return [str(problem) for problem in check_samples(repo)]
+
+
+def test_max_without_array_of_empty_variants() -> None:
+    assert badge_samples([]) == []
+
+
+def test_max_requires_array_of_variants() -> None:
+    found = badge_samples(["plain"])
+    max_path = BADGE / "samples/max.json"
+
+    assert found[0].startswith(f"{max_path}: образец устарел: python3 tools/sync.py\n")
+    assert found[1:] == [f"{max_path}: модель.Badge: в max все свойства, нет: marks"]
 
 
 def test_named_sample() -> None:

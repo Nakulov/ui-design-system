@@ -1,6 +1,7 @@
 {
   "name": "Event",
   "type": "oneOf",
+  "open": true,
   "description": "Событие, которое компонент передаёт приложению при взаимодействии пользователя, вместе с данными о том, что нужно сделать",
   "releaseVersions": {
     "figma": "willNotBeReleased",

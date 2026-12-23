@@ -23,11 +23,26 @@ internal sealed interface Declaration {
         val valueType: TypeUse? = null,
     ) : Declaration
 
-    // `shared` — тип общей величины шкалы (format.md, «Композиция типов», правило 7).
+    // `shared` — тип общей величины шкалы (format.md, «Композиция типов», правило 7); `parent` — открытый `oneOf`,
+    // набор которого описывает тип (`TextEvent` — набор `Event`, правило 8).
     data class UnionType(
         override val name: Name,
         val variants: List<Variant>,
         val shared: TypeUse? = null,
+        val parent: Name? = null,
+    ) : Declaration
+
+    // Открытый `oneOf` (format.md, «Композиция типов», правило 8): имена вариантов и общие поля объекта элементов.
+    data class OpenType(
+        override val name: Name,
+        val variants: List<String>,
+        val fields: List<Field>,
+    ) : Declaration
+
+    // Взаимодействие с реализацией (format.md, «Типы в коде»): вариант на вариант набора, поля `event` и `value`.
+    data class InteractionType(
+        override val name: Name,
+        val variants: List<Variant.Data>,
     ) : Declaration
 
     data class RoleType(

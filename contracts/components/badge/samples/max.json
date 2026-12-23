@@ -79,15 +79,6 @@
         "gap": "xs2"
       }
     ],
-    "events": [
-      {
-        "click": {
-          "payload": {
-            "action": "payload"
-          }
-        }
-      }
-    ],
     "content": {
       "text": {
         "value": "99+",
