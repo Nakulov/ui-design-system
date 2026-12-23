@@ -140,7 +140,7 @@ PR 6 — уборка:
   - [x] Задача 12: README `Image`
   - [x] Задача 13: README `Text`
   - [x] Задача 14: README `Container`
-  - [ ] Задача 15: README `Pressable`
+  - [x] Задача 15: README `Pressable`
   - [ ] Задача 16: README `TextField`
   - [ ] Задача 17: README `ScrollList`
   - [ ] Задача 21: Нажатие на выключенный `Pressable` — в контракте и правилах
@@ -1252,7 +1252,7 @@ from validation.check_readmes import is_old
 ### Задача 15: README `Pressable`
 - Изменить: `contracts/components/pressable/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Pressable
 
@@ -1298,8 +1298,8 @@ from validation.check_readmes import is_old
   - [Карточка с кнопкой](samples/productCard.json) — карточка открывает товар, выключенная кнопка «Нет в наличии» на
     нажатие не отвечает.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 16: README `TextField`
 - Изменить: `contracts/components/textField/README.md` — перевод на шаблон
