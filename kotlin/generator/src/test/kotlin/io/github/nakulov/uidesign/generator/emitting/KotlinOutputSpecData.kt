@@ -175,6 +175,22 @@ public object DotGestureSerializer : OneOfSerializer<DotGesture>(
     variants = emptyList(),
 )
 """
+const val TILE_INTERACTION_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.components.tile
+
+import io.github.nakulov.uidesign.runtime.Interaction
+
+public sealed interface TileInteraction : Interaction {
+    public data class Tap(
+        override val event: TileGesture.Tap,
+        public val `value`: String,
+    ) : TileInteraction
+
+    public data class Hold(
+        override val event: TileGesture.Hold,
+    ) : TileInteraction
+}
+"""
 const val TINT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.foundation.colorrole
 
@@ -655,6 +671,38 @@ internal fun makeDotGestureSerializerFile(): TextFile {
     return TextFile(
         path = "io/github/nakulov/uidesign/components/dot/DotGestureSerializer.kt",
         text = DOT_GESTURE_SERIALIZER_TEXT,
+    )
+}
+
+internal fun makeTileInteractionDeclaration(): Declaration {
+    val gesture = Name(entity = TILE_ENTITY, simple = TILE_GESTURE_TYPE)
+    val value = Field(
+        name = Constructs.VALUE,
+        type = TypeUse.Primitive(kind = Constructs.STRING),
+        isRequired = true,
+    )
+    return Declaration.InteractionType(
+        name = Name(entity = TILE_ENTITY, simple = "TileInteraction"),
+        variants = listOf(
+            Variant.Data(name = TAP, fields = listOf(makeEventField(gesture, TAP), value)),
+            Variant.Data(name = HOLD, fields = listOf(makeEventField(gesture, HOLD))),
+        ),
+    )
+}
+
+internal fun makeTileInteractionFile(): TextFile {
+    return TextFile(
+        path = "io/github/nakulov/uidesign/components/tile/TileInteraction.kt",
+        text = TILE_INTERACTION_TEXT,
+    )
+}
+
+private fun makeEventField(gesture: Name, variant: String): Field {
+    return Field(
+        name = "event",
+        type = TypeUse.Declared(name = gesture, variant = variant),
+        isRequired = true,
+        isOverride = true,
     )
 }
 

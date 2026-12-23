@@ -98,6 +98,11 @@ class KotlinOutputSpec : BehaviorSpec({
             ),
         ),
         case(
+            arg1 = "взаимодействие — вариант на событие набора, value по results",
+            arg2 = listOf(makeTileInteractionDeclaration()),
+            arg3 = listOf(makeEntryFile(), makeTileInteractionFile()),
+        ),
+        case(
             arg1 = "файлы — по пути, не по порядку описаний",
             arg2 = listOf(makeSpacingDeclaration(), makeCountDeclaration()),
             arg3 = listOf(

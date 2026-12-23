@@ -249,7 +249,7 @@ KotestKit.
   - [x] Приёмка
 - PR 6: событие возвращает результат взаимодействием
   - [x] Задача 13: `results` в формате, схеме и валидаторе
-  - [ ] Задача 14: Вывод взаимодействия
+  - [x] Задача 14: Вывод взаимодействия
   - [ ] Задача 15: Связывание взаимодействия
   - [ ] Задача 16: Результаты событий `TextField`
   - [ ] Приёмка
@@ -1834,7 +1834,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `kotlin/generator/.../emitting/KotlinOutput.kt` — вывод `InteractionType`
 - Изменить: `kotlin/generator/src/test/.../emitting/KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt` — случай
 
-- [ ] 1. Тест: в `KotlinOutputSpec.kt` после случаев задачи 7 —
+- [x] 1. Тест: в `KotlinOutputSpec.kt` после случаев задачи 7 —
   ```kotlin
           case(
               arg1 = "взаимодействие — вариант на событие набора, value по results",
@@ -1893,7 +1893,7 @@ Kotlin не меняется: генератор у массива тип не �
       )
   }
   ```
-- [ ] 2. Минимальный код. `runtime/Interaction.kt`:
+- [x] 2. Минимальный код. `runtime/Interaction.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.runtime
 
@@ -1974,9 +1974,9 @@ Kotlin не меняется: генератор у массива тип не �
       )
   ```
   в `getTypes` — `is Declaration.InteractionType -> listOf(interactions.getType(declaration))`.
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — зелёный.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check`, `kotlin/gradlew -p kotlin :models:check` — зелёный.
-- [ ] 5. Коммит «Генератор выводит взаимодействие компонента».
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — зелёный.
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check`, `kotlin/gradlew -p kotlin :models:check` — зелёный.
+- [x] 5. Коммит «Генератор выводит взаимодействие компонента».
 
 ### Задача 15: Связывание взаимодействия
 - Изменить: `kotlin/generator/.../linking/ContractGraph.kt:70-80` — ссылки `results` в графе

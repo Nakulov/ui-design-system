@@ -39,6 +39,12 @@ internal sealed interface Declaration {
         val fields: List<Field>,
     ) : Declaration
 
+    // Взаимодействие с реализацией (format.md, «Типы в коде»): вариант на вариант набора, поля `event` и `value`.
+    data class InteractionType(
+        override val name: Name,
+        val variants: List<Variant.Data>,
+    ) : Declaration
+
     data class RoleType(
         override val name: Name,
         val valueType: TypeUse,
