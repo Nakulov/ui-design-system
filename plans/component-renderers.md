@@ -146,7 +146,7 @@
   - [x] Приёмка
 - PR 2: модуль `renderers` компилирует и проверяет `Render`
   - [x] Задача 4: общий код спек на образцах
-  - [ ] Задача 5: тестовый вывод — мост и спека `Render`
+  - [x] Задача 5: тестовый вывод — мост и спека `Render`
   - [ ] Задача 6: модуль `renderers`
   - [ ] Задача 7: документация
   - [ ] Приёмка
@@ -1442,7 +1442,7 @@
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/Generator.kt` — `writeRenderers` пишет и тестовый вывод
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/GeneratorSpec.kt` — случай `renderers` заменяет и тестовый вывод
 
-- [ ] 1. Тест: роли, мост и спека с образцом каждой реализации и компонентом продукта; без базовой модели — файлов нет; базовая модель без реализаций и образцов — мост с `Other`, спека без случаев
+- [x] 1. Тест: роли, мост и спека с образцом каждой реализации и компонентом продукта; без базовой модели — файлов нет; базовая модель без реализаций и образцов — мост с `Other`, спека без случаев
 
   `RenderersSpecOutputSpec.kt`:
   ```kotlin
@@ -1587,8 +1587,8 @@
   package io.github.nakulov.uidesign.core.component
 
   import androidx.compose.ui.Modifier
-  import io.github.nakulov.kotestkit.then
   import io.github.nakulov.kotestkit.`when`
+  import io.github.nakulov.kotestkit.then
   import io.github.nakulov.uidesign.SampleTint
   import io.github.nakulov.uidesign.UiDesignJson
   import io.github.nakulov.uidesign.composeOnce
@@ -1777,7 +1777,10 @@
 
   `GeneratorSpec.kt` — случай `renderers`:
   ```kotlin
-      given(name = "цель renderers: вывод и тестовый вывод заменены интерфейсом отрисовки, без базовой модели — пустыми") {
+      given(
+          name = "цель renderers: вывод и тестовый вывод заменены интерфейсом отрисовки, " +
+              "без базовой модели — пустыми",
+      ) {
           every { files.readContracts() } returns makeSampleContracts()
           val rendering = Generator(
               files = files,
@@ -1800,7 +1803,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код: мост, тестовый вывод, запись в `Generator`
+- [x] 2. Минимальный код: мост, тестовый вывод, запись в `Generator`
 
   `RenderCallsEmitter.kt`:
   ```kotlin
@@ -2090,10 +2093,10 @@
           files.replaceTestOutput(spec.makeFiles())
       }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersSpecOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`; расхождение только в порядке импортов или пустых строках KotlinPoet — правка ожидаемого текста, о ней — строкой пользователю
-- [ ] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Генератор выпускает спеку Render с мостом к моку» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersSpecOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`; расхождение только в порядке импортов или пустых строках KotlinPoet — правка ожидаемого текста, о ней — строкой пользователю
+- [x] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Генератор выпускает спеку Render с мостом к моку» — тест и код вместе
 
 ### Задача 6: модуль `renderers`
 - Изменить: `kotlin/gradle/libs.versions.toml` — Compose Multiplatform, плагин компилятора Compose

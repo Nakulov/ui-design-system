@@ -46,7 +46,10 @@ class GeneratorSpec : BehaviorSpec({
         }
     }
 
-    given(name = "цель renderers: вывод заменён интерфейсом отрисовки, без базовой модели — пустым") {
+    given(
+        name = "цель renderers: вывод и тестовый вывод заменены интерфейсом отрисовки, " +
+            "без базовой модели — пустыми",
+    ) {
         every { files.readContracts() } returns makeSampleContracts()
         val rendering = Generator(
             files = files,
@@ -63,6 +66,7 @@ class GeneratorSpec : BehaviorSpec({
                     files.readContracts()
                     files.readThemes()
                     files.replaceOutput(emptyList())
+                    files.replaceTestOutput(emptyList())
                 }
             }
         }
