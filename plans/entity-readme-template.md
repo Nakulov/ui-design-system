@@ -137,7 +137,7 @@ PR 6 — уборка:
 - PR 5: README `Event` и компонентов — по шаблону
   - [x] Задача 10: README `Event`
   - [x] Задача 11: README `Badge`
-  - [ ] Задача 12: README `Image`
+  - [x] Задача 12: README `Image`
   - [ ] Задача 13: README `Text`
   - [ ] Задача 14: README `Container`
   - [ ] Задача 15: README `Pressable`
@@ -1137,7 +1137,7 @@ from validation.check_readmes import is_old
 ### Задача 12: README `Image`
 - Изменить: `contracts/components/image/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Image
 
@@ -1174,8 +1174,8 @@ from validation.check_readmes import is_old
   - [Аватар «в сети»](samples/avatarOnline.json) — круглое фото с точкой у нижнего угла.
   - [Иконка приложения](samples/appIcon.json) — символ на цветном фоне со счётчиком у верхнего угла.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 13: README `Text`
 - Изменить: `contracts/components/text/README.md` — перевод на шаблон
