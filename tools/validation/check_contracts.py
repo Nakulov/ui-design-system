@@ -269,7 +269,7 @@ def _variant_messages(registry: Registry, contract: Contract) -> Iterator[str]:
 
 
 def _open_messages(registry: Registry, contract: Contract) -> Iterator[str]:
-    """Открытый `oneOf`: элементы ссылаются на один объект, без `type` и `inline` (правило 8 «Композиции»)."""
+    """Открытый `oneOf`: элементы — один объект, без `type` и `inline` (format.md, «Композиция типов», правило 8)."""
     if not contract.data.get("open"):
         return
     elements = contract.data["oneOf"]

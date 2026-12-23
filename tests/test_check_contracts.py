@@ -21,6 +21,7 @@ PROPERTIES = "(docs/project/contracts/format.md, «Свойства»)"
 COMPONENTS = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
 BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
+COMPOSITION = "(docs/project/contracts/format.md, «Композиция типов»)"
 SCALE = "contracts/foundation/size/definitions/SizeScale.json"
 STYLE = (
     "contracts/foundation/size/definitions/SizeStyle.json",
@@ -291,7 +292,6 @@ EVENT_DATA = (
     {"type": "object", "properties": [prop("payload", type="payload")]},
 )
 LEVEL = ("contracts/core/event/definitions/Level.json", {"type": "enum", "values": [{"name": "low"}]})
-COMPOSITION = "(docs/project/contracts/format.md, «Композиция типов»)"
 
 
 def with_events() -> tuple[str, dict]:
@@ -498,7 +498,6 @@ def between_scales(scale_type: object, value: object, custom: dict | None = None
 NUMBER_CUSTOM = {"type": "object", "properties": [prop("value", type="integer")]}
 
 
-SHARED = "(docs/project/contracts/format.md, «Композиция типов»)"
 CARRIER = "вариант шкалы с величинами — объект с одним свойством value типа valueType"
 INLINE = "inline у шкалы с величинами — перечисление с тем же valueType"
 OTHER = "contracts/foundation/size/definitions/SizeOther.json"
@@ -535,7 +534,7 @@ def test_shared_value_of_object() -> None:
     ],
 )
 def test_shared_value_without_carrier(custom: dict) -> None:
-    assert shared_value("integer", 8, CUSTOM, others=((SIZE_CUSTOM, custom),)) == [f"«custom»: {CARRIER} {SHARED}"]
+    assert shared_value("integer", 8, CUSTOM, others=((SIZE_CUSTOM, custom),)) == [f"«custom»: {CARRIER} {COMPOSITION}"]
 
 
 def test_shared_value_unresolved_element() -> None:
@@ -543,7 +542,7 @@ def test_shared_value_unresolved_element() -> None:
 
 
 def test_shared_value_primitive_element() -> None:
-    assert shared_value("integer", 8, {"name": "fixed", "type": "integer"}) == [f"«fixed»: {CARRIER} {SHARED}"]
+    assert shared_value("integer", 8, {"name": "fixed", "type": "integer"}) == [f"«fixed»: {CARRIER} {COMPOSITION}"]
 
 
 @pytest.mark.parametrize(
@@ -552,9 +551,9 @@ def test_shared_value_primitive_element() -> None:
         ({"type": "enum", "valueType": "integer", "values": [{"name": "t", "value": 4}]}, []),
         (
             {"type": "enum", "valueType": "float", "values": [{"name": "t", "value": 1.5}]},
-            [f"«SizeOther»: {INLINE} {SHARED}"],
+            [f"«SizeOther»: {INLINE} {COMPOSITION}"],
         ),
-        ({"type": "enum", "values": [{"name": "t"}]}, [f"«SizeOther»: {INLINE} {SHARED}"]),
+        ({"type": "enum", "values": [{"name": "t"}]}, [f"«SizeOther»: {INLINE} {COMPOSITION}"]),
     ],
 )
 def test_shared_value_other_inline(other: dict, expected: list[str]) -> None:
@@ -577,7 +576,7 @@ def test_not_less_than_between_scales(scale_type: object, value: object, custom:
     [("string", "s", NUMBER_CUSTOM), ("integer", 8, VALUE_STRING)],
 )
 def test_not_less_than_between_scales_with_other_value(scale_type: object, value: object, custom: dict) -> None:
-    assert between_scales(scale_type, value, custom) == [f"«custom»: {CARRIER} {SHARED}"]
+    assert between_scales(scale_type, value, custom) == [f"«custom»: {CARRIER} {COMPOSITION}"]
 
 
 @pytest.mark.parametrize("custom", [None, VALUE_STRING])
@@ -591,7 +590,7 @@ def test_not_less_than_between_scales_without_number(custom: dict | None) -> Non
 def test_not_less_than_between_scales_without_value() -> None:
     custom = {"type": "object", "properties": [prop("amount", type="integer")]}
     assert between_scales("string", "s", custom) == [
-        f"«custom»: {CARRIER} {SHARED}",
+        f"«custom»: {CARRIER} {COMPOSITION}",
         f"«high»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}",
         f"«high»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}",
     ]
