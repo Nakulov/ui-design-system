@@ -136,12 +136,12 @@ PR 6 — уборка:
   - [x] Задача 5: README `foundation`
   - [x] Приёмка
 - PR 4: README `core` без `Event` — по шаблону, README шкал не повторяют описания значений
-  - [ ] Задача 6: README `Padding`
-  - [ ] Задача 7: README `Layout`
-  - [ ] Задача 8: README `Appearance`
-  - [ ] Задача 9: README `Component`
-  - [ ] Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
-  - [ ] Приёмка
+  - [x] Задача 6: README `Padding`
+  - [x] Задача 7: README `Layout`
+  - [x] Задача 8: README `Appearance`
+  - [x] Задача 9: README `Component`
+  - [x] Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
+  - [x] Приёмка
 - PR 5: README `Event` и компонентов — по шаблону (после груминга текстов)
   - [ ] Задача 10: README `Event`
   - [ ] Задача 11: README `Badge`
@@ -834,7 +834,7 @@ from validation.check_readmes import is_old
 
 Текст отличается от журнала груминга (изменено при плане, 2026-12-23): отступ нужен не только контейнеру — его явно задают образцы бейджа и поля ввода. Верен текст плана.
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Padding
 
@@ -855,13 +855,13 @@ from validation.check_readmes import is_old
 
   - **Внешних отступов нет.** Расстояние между компонентами задаёт контейнер, как в Figma Auto Layout.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 7: README `Layout`
 - Изменить: `contracts/core/layout/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Layout
 
@@ -896,13 +896,13 @@ from validation.check_readmes import is_old
   - **Нет связей между соседями.** Их нет и в Figma Auto Layout, поэтому сложная раскладка собирается вложенными
     контейнерами.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 8: README `Appearance`
 - Изменить: `contracts/core/appearance/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Appearance
 
@@ -942,8 +942,8 @@ from validation.check_readmes import is_old
   - **Вариант определяет компонент, а не автор модели.** Поэтому у кнопки нельзя задать вид «выбрана», а у текста —
     «нажат».
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 9: README `Component`
 - Изменить: `contracts/core/component/README.md` — перевод на шаблон
@@ -952,7 +952,7 @@ from validation.check_readmes import is_old
 
 Текст отличается от журнала груминга (изменено при плане, 2026-12-23): убраны две фразы, которые повторяли `description` в `definitions/ComponentIndicator.json`, — «Индикатор лежит поверх и места не занимает» и «Индикатор выступает за границы носителя»; фраза о повторе `id` не повторяет `Component.json` и называет край `TextField`, а не всё поле: у `leading` и `trailing` свои наборы деревьев (`tools/registry/contracts.py:742-754`). Верен текст плана.
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Component
 
@@ -987,8 +987,8 @@ from validation.check_readmes import is_old
   - **Индикатор принадлежит носителю, а не контейнеру.** Носитель сам вырезает зазор из своей формы, и сквозь него видно
     то, что лежит ниже.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
 - Изменить: `contracts/foundation/elevation/README.md:7-12` — «Когда использовать»
@@ -997,37 +997,37 @@ from validation.check_readmes import is_old
 
 Меняется только список в «Когда использовать», остальное в файлах прежнее.
 
-- [ ] 1. `contracts/foundation/elevation/README.md`: список из шести пунктов заменить на:
+- [x] 1. `contracts/foundation/elevation/README.md`: список из шести пунктов заменить на:
   ```md
   Элемент лежит выше остальных: карточка, меню, диалог. Для чего какой уровень — в описаниях
   [значений шкалы](definitions/ElevationScale.json).
 
   `custom` — исключение: ни один уровень не подходит.
   ```
-- [ ] 2. `contracts/foundation/borderWidth/README.md`: список из пяти пунктов заменить на текст ниже; абзац «Цвет обводки задаёт роль `ColorRole`.» после него остаётся:
+- [x] 2. `contracts/foundation/borderWidth/README.md`: список из пяти пунктов заменить на текст ниже; абзац «Цвет обводки задаёт роль `ColorRole`.» после него остаётся:
   ```md
   Обводка поля ввода или карточки, разделитель, индикатор активной вкладки. Для чего какая толщина — в описаниях
   [значений шкалы](definitions/BorderWidthScale.json).
 
   `custom` — исключение: ни одно значение шкалы не подходит.
   ```
-- [ ] 3. `contracts/foundation/cornerRadius/README.md`: список из четырёх пунктов заменить на текст ниже; раздел «Поведение» остаётся:
+- [x] 3. `contracts/foundation/cornerRadius/README.md`: список из четырёх пунктов заменить на текст ниже; раздел «Поведение» остаётся:
   ```md
   - `full` — кнопка-«таблетка» или круглый аватар.
   - `custom` — исключение: ни одно значение шкалы не подходит.
   ```
-- [ ] 4. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит
+- [x] 4. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `sh -c 'grep -rlx "## Назначение" contracts/core | grep -v event/ | wc -l | grep -qw 0'` — код выхода 0: старый README в `core` только у `Event`
-- [ ] Запустить `grep -q '^### Поле .id.$' contracts/core/component/README.md` — код выхода 0
-- [ ] Запустить `grep -q '^### Индикаторы$' contracts/core/component/README.md` — код выхода 0
-- [ ] Запустить `sh -c '! grep -E "^- .(zero|xs|s|m|l|xl)." contracts/foundation/elevation/README.md contracts/foundation/borderWidth/README.md contracts/foundation/cornerRadius/README.md'` — код выхода 0: значения шкалы в README не перечислены
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Что даёт этот PR — проверено: README `core` понятны без кода и схем
+- [x] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `sh -c 'grep -rlx "## Назначение" contracts/core | grep -v event/ | wc -l | grep -qw 0'` — код выхода 0: старый README в `core` только у `Event`
+- [x] Запустить `grep -q '^### Поле .id.$' contracts/core/component/README.md` — код выхода 0
+- [x] Запустить `grep -q '^### Индикаторы$' contracts/core/component/README.md` — код выхода 0
+- [x] Запустить `sh -c '! grep -E "^- .(zero|xs|s|m|l|xl)." contracts/foundation/elevation/README.md contracts/foundation/borderWidth/README.md contracts/foundation/cornerRadius/README.md'` — код выхода 0: значения шкалы в README не перечислены
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Что даёт этот PR — проверено: README `core` понятны без кода и схем
 
 ## PR 5: README `Event` и компонентов — по шаблону
 **Объём:** `contracts/core/event/README.md`, `contracts/components/*/README.md` — перевод; ≈ 8 файлов
