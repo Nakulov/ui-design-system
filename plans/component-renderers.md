@@ -140,7 +140,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: генератор выпускает интерфейс отрисовки по цели запуска
-  - [ ] Задача 1: цель запуска и именованные аргументы
+  - [x] Задача 1: цель запуска и именованные аргументы
   - [ ] Задача 2: интерфейс отрисовки в выводе генератора
   - [ ] Задача 3: генератор выбирает вывод по цели, `models` передаёт `--target models`
   - [ ] Приёмка
@@ -164,7 +164,7 @@
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/ArgumentReader.kt` — разбор аргументов
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/ArgumentReaderSpec.kt`, `ArgumentReaderSpecData.kt` — наборы аргументов
 
-- [ ] 1. Тест: верные наборы (`models`, `renderers`, имена в другом порядке) → `GeneratorArguments`; неизвестная цель, имя без `--`, имя без значения, имя дважды, незнакомое имя → `null`
+- [x] 1. Тест: верные наборы (`models`, `renderers`, имена в другом порядке) → `GeneratorArguments`; неизвестная цель, имя без `--`, имя без значения, имя дважды, незнакомое имя → `null`
 
   `ArgumentReaderSpec.kt`:
   ```kotlin
@@ -395,7 +395,7 @@
       )
   }
   ```
-- [ ] 2. Минимальный код: цель, значения и разбор
+- [x] 2. Минимальный код: цель, значения и разбор
 
   `GeneratorTarget.kt`:
   ```kotlin
@@ -486,10 +486,10 @@
           .firstOrNull { entry -> entry.argument == argument }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ArgumentReaderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Генератор читает именованные аргументы» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ArgumentReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Генератор читает именованные аргументы» — тест и код вместе
 
 ### Задача 2: интерфейс отрисовки в выводе генератора
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/KotlinNames.kt:20` — классы Compose, `getRenderersClass`
