@@ -236,7 +236,7 @@ KotestKit.
   - [x] Приёмка
 - PR 3: генератор выпускает открытый `oneOf` и наборы реализаций
   - [x] Задача 6: Поле `open` в формате и схеме
-  - [ ] Задача 7: Вывод открытого `oneOf` и наборов
+  - [x] Задача 7: Вывод открытого `oneOf` и наборов
   - [ ] Задача 8: Связывание открытого `oneOf` и наборов реализаций
   - [ ] Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
   - [ ] Приёмка
@@ -731,7 +731,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `kotlin/generator/.../emitting/KotlinOutput.kt:41-107` — `OpenEmitter` в выводе
 - Изменить: `kotlin/generator/src/test/.../emitting/KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt` — два случая
 
-- [ ] 1. Тест: в `KotlinOutputSpec.kt` перед случаем «файлы — по пути…» —
+- [x] 1. Тест: в `KotlinOutputSpec.kt` перед случаем «файлы — по пути…» —
   ```kotlin
           case(
               arg1 = "открытый oneOf — интерфейс с общими полями и интерфейсами вариантов, без сериализатора",
@@ -785,7 +785,8 @@ Kotlin не меняется: генератор у массива тип не �
       public data class Tap(
           @SerialName("payload")
           override val payload: Payload,
-      ) : TileGesture, Gesture.Tap
+      ) : TileGesture,
+          Gesture.Tap
   }
   """
   const val TILE_GESTURE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
@@ -891,7 +892,7 @@ Kotlin не меняется: генератор у массива тип не �
       )
   }
   ```
-- [ ] 2. Минимальный код. `Declaration.kt` — в `UnionType` параметр и новый тип:
+- [x] 2. Минимальный код. `Declaration.kt` — в `UnionType` параметр и новый тип:
   ```kotlin
       // `shared` — тип общей величины шкалы (format.md, «Композиция типов», правило 7); `parent` — открытый `oneOf`,
       // набор которого описывает тип (`TextEvent` — набор `Event`, правило 8).
@@ -1006,10 +1007,10 @@ Kotlin не меняется: генератор у массива тип не �
   `KotlinOutput.kt` — поле после `unions` (`:46-53`): `private val opens = OpenEmitter(names, fields)`; в `getTypes`
   (`:100-107`) ветка после `UnionType`: `is Declaration.OpenType -> listOf(opens.getType(declaration))`; комментарий
   `getTypes` (`:99`): «…у `oneOf` (кроме открытого), `base` и роли».
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — зелёный (расхождение
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — зелёный (расхождение
   только в пробелах и переносах — «Технические детали»).
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
-- [ ] 5. Коммит «Генератор выводит открытый oneOf и наборы его вариантов».
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
+- [x] 5. Коммит «Генератор выводит открытый oneOf и наборы его вариантов».
 
 ### Задача 8: Связывание открытого `oneOf` и наборов реализаций
 - Изменить: `kotlin/generator/.../linking/ContractIndex.kt` — `findOpenItem`, `getSubsetName`

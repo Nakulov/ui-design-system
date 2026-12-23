@@ -16,6 +16,7 @@ private const val ROLE_SERIALIZER = "RoleSerializer"
 private const val BASE_CLASS = "baseClass"
 private const val ROLE_CLASS = "roleClass"
 private const val ONE_OF_FORMAT = "\n⇥serialName·=·%S,\nvariants·=·listOf(\n⇥%L⇤),\n⇤"
+private const val NO_VARIANTS_FORMAT = "\n⇥serialName·=·%S,\nvariants·=·emptyList(),\n⇤"
 private const val REGISTERED_FORMAT = "\n⇥serialName·=·%S,\n%N·=·%T::class,\n⇤"
 private const val ITEM_FORMAT = "%L,\n"
 private const val EMPTY_FORMAT = "%T.Empty(name·=·%S,·value·=·%T)"
@@ -66,16 +67,22 @@ internal class SerializerEmitter(
     ): TypeSpec {
         val items = CodeBlock.builder()
         variants.forEach { variant -> items.add(ITEM_FORMAT, getVariant(union, variant)) }
+        // Набор без вариантов (`BadgeEvent`) — `emptyList()`: пустой `listOf(\n)` KotlinPoet печатает в две строки.
+        val parameters = if (variants.isEmpty()) {
+            CodeBlock.of(NO_VARIANTS_FORMAT, names.getSerialName(name = union))
+        } else {
+            CodeBlock.of(
+                ONE_OF_FORMAT,
+                names.getSerialName(union),
+                items.build(),
+            )
+        }
         return TypeSpec.objectBuilder(serializer)
             .superclass(
                 names.getJsonClass(ONE_OF_SERIALIZER)
                     .parameterizedBy(type),
             )
-            .addSuperclassConstructorParameter(
-                ONE_OF_FORMAT,
-                names.getSerialName(union),
-                items.build(),
-            )
+            .addSuperclassConstructorParameter(parameters)
             .build()
     }
 
