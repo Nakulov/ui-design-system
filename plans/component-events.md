@@ -239,7 +239,7 @@ KotestKit.
   - [x] Задача 7: Вывод открытого `oneOf` и наборов
   - [x] Задача 8: Связывание открытого `oneOf` и наборов реализаций
   - [x] Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: у компонента в Kotlin — свой тип набора событий
   - [ ] Задача 10: `Event` — открытый
   - [ ] Приёмка
@@ -1320,13 +1320,13 @@ Kotlin не меняется: генератор у массива тип не �
 - [x] 6. Коммит «Спека образцов пропускает образцы открытого oneOf».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `KotlinOutputSpec`, `LinkerSpec`, `SamplesSpecOutputSpec` — случаи открытого
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `KotlinOutputSpec`, `LinkerSpec`, `SamplesSpecOutputSpec` — случаи открытого
   `oneOf` зелёные; `git -C /Users/nakulov/projects/ui-design-system diff --stat dev -- contracts kotlin/models` — пусто
   (модели и контракты не меняются)
-- [ ] Крайние случаи обработаны: пустой набор — `emptyList()`; объект элементов без поля-ссылки — без своего класса
-- [ ] Документация: `format.md` — поле `open`, правило 8 (задача 6)
+- [x] Крайние случаи обработаны: пустой набор — `emptyList()`; объект элементов без поля-ссылки — без своего класса
+- [x] Документация: `format.md` — поле `open`, правило 8 (задача 6)
 
 ## PR 4: у компонента в Kotlin — свой тип набора событий
 **Объём:** `Event.json` — `"open": true`; README события и компонентов, `format.md` — модель; `UiDesignJsonSpec` и
