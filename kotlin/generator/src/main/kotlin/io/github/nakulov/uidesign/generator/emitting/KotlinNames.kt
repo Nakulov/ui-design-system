@@ -14,6 +14,11 @@ private const val SERIALIZER_SUFFIX = "Serializer"
 private const val PLURAL = "s"
 private const val JSON_PACKAGE = "kotlinx.serialization.json"
 private const val JSON_CLASS = "Json"
+private const val COMPOSE_RUNTIME_PACKAGE = "androidx.compose.runtime"
+private const val COMPOSE_UI_PACKAGE = "androidx.compose.ui"
+private const val COMPOSABLE_CLASS = "Composable"
+private const val MODIFIER_CLASS = "Modifier"
+private const val RENDERERS_SUFFIX = "Renderers"
 
 // Пакет на сущность: `<база>.<слой>.<сущность в нижнем регистре>`, рукописные типы — в `<база>.runtime`, машинерия
 // формата JSON — в `<база>.runtime.json`; свой сериализатор типа — объект `<Тип>Serializer` рядом с типом.
@@ -36,6 +41,8 @@ internal class KotlinNames(
         val SERIAL_NAME = ClassName(SERIALIZATION, SERIAL_NAME_CLASS)
         val JSON = ClassName(JSON_PACKAGE, JSON_CLASS)
         val SERIALIZER = MemberName(SERIALIZATION, SERIALIZER_FUNCTION)
+        val COMPOSABLE = ClassName(COMPOSE_RUNTIME_PACKAGE, COMPOSABLE_CLASS)
+        val MODIFIER = ClassName(COMPOSE_UI_PACKAGE, MODIFIER_CLASS)
 
         fun toPascal(name: String): String = name.replaceFirstChar { char -> char.uppercaseChar() }
 
@@ -70,6 +77,9 @@ internal class KotlinNames(
     fun getSerialName(name: Name): String = "${name.entity}/${name.simple}"
 
     fun getRootClass(simple: String): ClassName = ClassName(basePackage, simple)
+
+    // Интерфейс отрисовки базовой модели: `Component` → `ComponentRenderers` в пакете `Component`.
+    fun getRenderersClass(name: Name): ClassName = ClassName(getPackage(name), "${name.simple}$RENDERERS_SUFFIX")
 
     // `component<T>()` у базовой модели `Component`.
     fun getBaseFunction(name: Name): MemberName = MemberName(getPackage(name), toCamel(name.simple))

@@ -140,10 +140,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: генератор выпускает интерфейс отрисовки по цели запуска
-  - [ ] Задача 1: цель запуска и именованные аргументы
-  - [ ] Задача 2: интерфейс отрисовки в выводе генератора
-  - [ ] Задача 3: генератор выбирает вывод по цели, `models` передаёт `--target models`
-  - [ ] Приёмка
+  - [x] Задача 1: цель запуска и именованные аргументы
+  - [x] Задача 2: интерфейс отрисовки в выводе генератора
+  - [x] Задача 3: генератор выбирает вывод по цели, `models` передаёт `--target models`
+  - [x] Приёмка
 - PR 2: модуль `renderers` компилирует и проверяет `Render`
   - [ ] Задача 4: общий код спек на образцах
   - [ ] Задача 5: тестовый вывод — мост и спека `Render`
@@ -164,7 +164,7 @@
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/ArgumentReader.kt` — разбор аргументов
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/ArgumentReaderSpec.kt`, `ArgumentReaderSpecData.kt` — наборы аргументов
 
-- [ ] 1. Тест: верные наборы (`models`, `renderers`, имена в другом порядке) → `GeneratorArguments`; неизвестная цель, имя без `--`, имя без значения, имя дважды, незнакомое имя → `null`
+- [x] 1. Тест: верные наборы (`models`, `renderers`, имена в другом порядке) → `GeneratorArguments`; неизвестная цель, имя без `--`, имя без значения, имя дважды, незнакомое имя → `null`
 
   `ArgumentReaderSpec.kt`:
   ```kotlin
@@ -395,7 +395,7 @@
       )
   }
   ```
-- [ ] 2. Минимальный код: цель, значения и разбор
+- [x] 2. Минимальный код: цель, значения и разбор
 
   `GeneratorTarget.kt`:
   ```kotlin
@@ -486,10 +486,10 @@
           .firstOrNull { entry -> entry.argument == argument }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ArgumentReaderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Генератор читает именованные аргументы» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ArgumentReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Генератор читает именованные аргументы» — тест и код вместе
 
 ### Задача 2: интерфейс отрисовки в выводе генератора
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/KotlinNames.kt:20` — классы Compose, `getRenderersClass`
@@ -498,7 +498,7 @@
 - Создать: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/RenderersOutput.kt` — файлы интерфейса
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/RenderersOutputSpec.kt`, `RenderersOutputSpecData.kt` — вывод по описаниям
 
-- [ ] 1. Тест: реализации — функции по имени и `Other`, `Render` — ветки по имени и `else`; базовая модель без реализаций — только `Other` и `else`; без базовой модели — файлов нет
+- [x] 1. Тест: реализации — функции по имени и `Other`, `Render` — ветки по имени и `else`; базовая модель без реализаций — только `Other` и `else`; без базовой модели — файлов нет
 
   `RenderersOutputSpec.kt`:
   ```kotlin
@@ -686,7 +686,7 @@
       )
   }
   ```
-- [ ] 2. Минимальный код: имена Compose, реализации, код и файлы интерфейса
+- [x] 2. Минимальный код: имена Compose, реализации, код и файлы интерфейса
 
   `KotlinNames.kt` — константы над классом и в `companion object`, функция после `getRootClass`:
   ```kotlin
@@ -881,10 +881,10 @@
       }
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*'` — `BUILD SUCCESSFUL`; расхождение только в порядке импортов или пустых строках, которые выбирает KotlinPoet, — правка ожидаемого текста, о ней — строкой пользователю
-- [ ] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Генератор выпускает интерфейс отрисовки» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*'` — `BUILD SUCCESSFUL`; расхождение только в порядке импортов или пустых строках, которые выбирает KotlinPoet, — правка ожидаемого текста, о ней — строкой пользователю
+- [x] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Генератор выпускает интерфейс отрисовки» — тест и код вместе
 
 ### Задача 3: генератор выбирает вывод по цели, `models` передаёт `--target models`
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/Generator.kt:15` — параметр `target`, вывод по цели
@@ -894,7 +894,7 @@
 
 Новая сигнатура `Generator` — тест на старом коде не компилируется, поэтому шаги нового кода.
 
-- [ ] 1. Тест: `GeneratorSpec` целиком — у всех запусков `target`, новый случай `renderers` пишет только вывод интерфейса
+- [x] 1. Тест: `GeneratorSpec` целиком — у всех запусков `target`, новый случай `renderers` пишет только вывод интерфейса
 
   ```kotlin
   package io.github.nakulov.uidesign.generator
@@ -1053,7 +1053,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `Generator` с целью, `Main` с `ArgumentReader`, аргументы `models`
+- [x] 2. Минимальный код: `Generator` с целью, `Main` с `ArgumentReader`, аргументы `models`
 
   `Generator.kt` — комментарий класса, конструктор, `write` и две функции вывода вместо прежнего `write` (импорт `io.github.nakulov.uidesign.generator.emitting.RenderersOutput`):
   ```kotlin
@@ -1078,6 +1078,7 @@
                   contracts,
                   roleNames,
               )
+
               GeneratorTarget.RENDERERS -> writeRenderers(declarations)
           }
       }
@@ -1176,15 +1177,15 @@
           },
       )
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: `:models:generateModels` с новыми аргументами, `SamplesSpec` зелёная
-- [ ] 6. Коммит «Генератор выбирает вывод по цели запуска» — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить проверки языка `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`: `:models:generateModels` с новыми аргументами, `SamplesSpec` зелёная
+- [x] 6. Коммит «Генератор выбирает вывод по цели запуска» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `RenderersOutputSpec` и случай `renderers` в `GeneratorSpec` зелёные
-- [ ] Крайние случаи обработаны: базовая модель без реализаций, нет базовой модели, неверные аргументы
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `RenderersOutputSpec` и случай `renderers` в `GeneratorSpec` зелёные
+- [x] Крайние случаи обработаны: базовая модель без реализаций, нет базовой модели, неверные аргументы
 
 ## PR 2: модуль `renderers` компилирует и проверяет `Render`
 **Объём:** `kotlin/generator/` — общий код спек на образцах, мост и спека `Render`; `kotlin/renderers/` — модуль; Gradle — модуль и Compose; `docs/project/` — устройство и формат; ≈ 18 файлов
