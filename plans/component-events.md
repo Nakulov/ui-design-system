@@ -252,7 +252,7 @@ KotestKit.
   - [x] Задача 14: Вывод взаимодействия
   - [x] Задача 15: Связывание взаимодействия
   - [x] Задача 16: Результаты событий `TextField`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка в Figma: после `bundle.py` открыть документацию компонента `Badge` в плагине — строка «Базовая модель»
@@ -2184,17 +2184,17 @@ Kotlin не меняется: генератор у массива тип не �
 - [x] 5. Коммит «TextField возвращает значение поля с событиями».
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — код выхода 0
-- [ ] Запустить `ruff check` — код выхода 0
-- [ ] Запустить `pytest` — код выхода 0
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `TextFieldInteraction` с `value`, `TextInteraction.Click` без `value`, у `Badge`
+- [x] Запустить `ruff format --check` — код выхода 0
+- [x] Запустить `ruff check` — код выхода 0
+- [x] Запустить `pytest` — код выхода 0
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `TextFieldInteraction` с `value`, `TextInteraction.Click` без `value`, у `Badge`
   взаимодействия нет
-- [ ] Крайние случаи обработаны: `results` не из `variants` и у поля не открытого `oneOf` — ошибки (задача 13); тип
+- [x] Крайние случаи обработаны: `results` не из `variants` и у поля не открытого `oneOf` — ошибки (задача 13); тип
   только из `results` достижим (задача 15)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `format.md`, `contracts/core/event/README.md` — обновлены в задачах 13 и 16
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `format.md`, `contracts/core/event/README.md` — обновлены в задачах 13 и 16
 
 ## Открыто
 - Документация плагина (`figma-plugin/src/documentation.ts:190`) у `Badge` покажет `events ()`, у остальных — список
