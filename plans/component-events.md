@@ -233,7 +233,7 @@ KotestKit.
 - PR 2: события компонента — списком в его контракте
   - [x] ➕ Задача 4: Проверка `max` пропускает массив без вариантов
   - [x] Задача 5: Списки событий семи компонентов
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: генератор выпускает открытый `oneOf` и наборы реализаций
   - [ ] Задача 6: Поле `open` в формате и схеме
   - [ ] Задача 7: Вывод открытого `oneOf` и наборов
@@ -656,16 +656,16 @@ Kotlin не меняется: генератор у массива тип не �
 - [x] 6. Коммит «У каждого компонента — свой список событий».
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — код выхода 0
-- [ ] Запустить `ruff check` — код выхода 0
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `pytest` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `validate_model.py` на копии `contracts/components/text/samples/max.json` с
+- [x] Запустить `ruff format --check` — код выхода 0
+- [x] Запустить `ruff check` — код выхода 0
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `pytest` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `validate_model.py` на копии `contracts/components/text/samples/max.json` с
   `change` вместо `click` во временной папке — ошибка `«change» вне variants (click, longPress)`
-- [ ] Крайние случаи обработаны: у `Badge` событий в `max.json` нет, и проверка `max` его принимает (тест задачи 4,
+- [x] Крайние случаи обработаны: у `Badge` событий в `max.json` нет, и проверка `max` его принимает (тест задачи 4,
   `validate.py` без `в max все свойства, нет: events`); его дерево с `click` — ошибка
-- [ ] Документация: `files.md` — строка `max.json` обновлена в задаче 4; README события, `TextField`, `Pressable` —
+- [x] Документация: `files.md` — строка `max.json` обновлена в задаче 4; README события, `TextField`, `Pressable` —
   обновлены в задаче 5
 
 ## PR 3: генератор выпускает открытый `oneOf` и наборы реализаций
