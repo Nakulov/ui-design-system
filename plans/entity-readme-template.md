@@ -138,7 +138,7 @@ PR 6 — уборка:
 - PR 4: README `core` без `Event` — по шаблону, README шкал не повторяют описания значений
   - [x] Задача 6: README `Padding`
   - [x] Задача 7: README `Layout`
-  - [ ] Задача 8: README `Appearance`
+  - [x] Задача 8: README `Appearance`
   - [ ] Задача 9: README `Component`
   - [ ] Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
   - [ ] Приёмка
@@ -902,7 +902,7 @@ from validation.check_readmes import is_old
 ### Задача 8: README `Appearance`
 - Изменить: `contracts/core/appearance/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Appearance
 
@@ -942,8 +942,8 @@ from validation.check_readmes import is_old
   - **Вариант определяет компонент, а не автор модели.** Поэтому у кнопки нельзя задать вид «выбрана», а у текста —
     «нажат».
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 9: README `Component`
 - Изменить: `contracts/core/component/README.md` — перевод на шаблон
