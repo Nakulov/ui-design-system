@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.generator
+package io.github.nakulov.uidesign.generator.launch
 
 internal data class GeneratorArguments(
     val target: GeneratorTarget,

@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.generator
+package io.github.nakulov.uidesign.generator.launch
 
 private const val PREFIX = "--"
 private const val PAIR_SIZE = 2

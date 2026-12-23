@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.generator
+package io.github.nakulov.uidesign.generator.launch
 
 import io.github.nakulov.uidesign.generator.emitting.OUTPUT_PACKAGE
 
@@ -121,6 +121,23 @@ internal fun makeUnknownNameArgs(): List<String> {
         TEST_OUTPUT_DIR,
         PACKAGE_ARG,
         OUTPUT_PACKAGE,
+    )
+}
+
+internal fun makeNoPackageArgs(): List<String> {
+    return listOf(
+        TARGET_ARG,
+        MODELS_TARGET,
+        CONTRACTS_ARG,
+        CONTRACTS_DIR,
+        SCHEMA_ARG,
+        SCHEMA_FILE,
+        THEMES_ARG,
+        THEMES_DIR,
+        OUTPUT_ARG,
+        OUTPUT_DIR,
+        TEST_OUTPUT_ARG,
+        TEST_OUTPUT_DIR,
     )
 }
 

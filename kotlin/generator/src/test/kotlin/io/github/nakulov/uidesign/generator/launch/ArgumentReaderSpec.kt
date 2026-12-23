@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.generator
+package io.github.nakulov.uidesign.generator.launch
 
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
@@ -48,6 +48,16 @@ class ArgumentReaderSpec : BehaviorSpec({
         case(
             arg1 = "незнакомое имя вместо нужного",
             arg2 = makeUnknownNameArgs(),
+            arg3 = null,
+        ),
+        case(
+            arg1 = "аргументов нет",
+            arg2 = emptyList(),
+            arg3 = null,
+        ),
+        case(
+            arg1 = "нет --package",
+            arg2 = makeNoPackageArgs(),
             arg3 = null,
         ),
     ) { _, args, expected ->
