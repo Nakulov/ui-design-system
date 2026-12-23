@@ -47,7 +47,6 @@ def check_readmes(repo: Repo) -> Iterator[Problem]:
     Yields:
         Отступления от шаблона.
     """
-    folders = {parent for path in repo.files for parent in path.parents}
     for path, text in sorted(repo.readmes.items()):
         if path.parts[0] != "contracts" or is_old(text):
             continue
@@ -56,9 +55,7 @@ def check_readmes(repo: Repo) -> Iterator[Problem]:
         yield from _structure_problems(path, tokens, sections)
         yield from _code_problems(path, tokens)
         yield from _example_problems(repo, path, sections)
-        for target in _links(tokens):
-            if not EXTERNAL.match(target) and _resolve(path, target) not in repo.files | folders:
-                yield Problem(path, f"ссылка на несуществующий файл {target} {WHERE}")
+        yield from _link_problems(repo, path, tokens)
 
 
 def _sections(tokens: list[Token]) -> list[tuple[str, list[Token]]]:
@@ -96,6 +93,13 @@ def _example_problems(repo: Repo, path: Path, sections: list[tuple[str, list[Tok
     for sample in sorted(file for file in repo.files if file.parent == path.parent / "samples"):
         if sample.stem not in GENERATED and sample not in shown:
             yield Problem(path, f"в разделе «{EXAMPLES_SECTION}» нет ссылки на samples/{sample.name} {WHERE}")
+
+
+def _link_problems(repo: Repo, path: Path, tokens: list[Token]) -> Iterator[Problem]:
+    folders = {parent for file in repo.files for parent in file.parents}
+    for target in _links(tokens):
+        if not EXTERNAL.match(target) and _resolve(path, target) not in repo.files | folders:
+            yield Problem(path, f"ссылка на несуществующий файл {target} {WHERE}")
 
 
 def _links(tokens: list[Token]) -> list[str]:
