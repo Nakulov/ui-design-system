@@ -120,17 +120,30 @@
 }
 ```
 
+`Event` — открытый `oneOf` (`"open": true`,
+[Композиция типов](../../../docs/project/contracts/format.md#композиция-типов), правило 8): у каждого компонента —
+свой набор событий, а компонент продукта пишет свой набор так же и добавляет свои триггеры — вариант, которого в
+`Event` нет (`BannerEvent.Swipe`).
+
 Ожидаемая модель на Kotlin:
 
 ```kotlin
-sealed interface Event {
-    data class Click(val payload: Payload) : Event
-    data class LongPress(val payload: Payload) : Event
-    data class Change(val payload: Payload) : Event
-    data class Submit(val payload: Payload) : Event
-    data class Focus(val payload: Payload) : Event
-    data class Unfocus(val payload: Payload) : Event
-    data class ReachEnd(val payload: Payload) : Event
+interface Event {
+    val payload: Payload
+
+    interface Click : Event
+    interface LongPress : Event
+    interface Change : Event
+    interface Submit : Event
+    interface Focus : Event
+    interface Unfocus : Event
+    interface ReachEnd : Event
+}
+
+// Набор событий компонента — рядом с компонентом, по variants уточнения events
+sealed interface TextEvent : Event {
+    data class Click(override val payload: Payload) : TextEvent, Event.Click
+    data class LongPress(override val payload: Payload) : TextEvent, Event.LongPress
 }
 
 // Тип дизайн-системы; приложение реализует его своими моделями
@@ -145,10 +158,13 @@ data object CopyLink : Payload
 
 Text(
     events = setOf(
-        Event.Click(payload = OpenProfile(userId)),
-        Event.LongPress(payload = CopyLink),
+        TextEvent.Click(payload = OpenProfile(userId)),
+        TextEvent.LongPress(payload = CopyLink),
     ),
 )
+
+// Любое нажатие, у какого бы компонента оно ни было
+fun isClick(event: Event): Boolean = event is Event.Click
 ```
 
 ## Рекомендации по использованию
