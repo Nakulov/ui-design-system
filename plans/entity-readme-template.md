@@ -136,7 +136,7 @@ PR 6 — уборка:
   - [x] Приёмка
 - PR 5: README `Event` и компонентов — по шаблону
   - [x] Задача 10: README `Event`
-  - [ ] Задача 11: README `Badge`
+  - [x] Задача 11: README `Badge`
   - [ ] Задача 12: README `Image`
   - [ ] Задача 13: README `Text`
   - [ ] Задача 14: README `Container`
@@ -1087,7 +1087,7 @@ from validation.check_readmes import is_old
 ### Задача 11: README `Badge`
 - Изменить: `contracts/components/badge/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Badge
 
@@ -1131,8 +1131,8 @@ from validation.check_readmes import is_old
   - [Точка](samples/dot.json) — без содержимого, размер `fixed`.
   - [Символ](samples/icon.json) — галочка, размер по символу и отступу.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 12: README `Image`
 - Изменить: `contracts/components/image/README.md` — перевод на шаблон
