@@ -14,7 +14,8 @@ EXAMPLES = "\n## Примеры\n\n- [Счётчик](samples/count.json)\n"
 
 
 def report(text: str, *samples: str) -> list[str]:
-    files = {README, Path("docs/a.md"), *(FOLDER / "samples" / f"{name}.json" for name in samples)}
+    docs = {Path("docs/a.md"), Path("docs/Общий файл.md")}
+    files = {README, *docs, *(FOLDER / "samples" / f"{name}.json" for name in samples)}
     return [str(problem) for problem in check_readmes(Repo(files=frozenset(files), readmes={README: text}))]
 
 
@@ -31,6 +32,14 @@ def test_only_required_parts() -> None:
 @pytest.mark.parametrize("text", ["# Badge\n", "# Badge\n\n- пункт\n"])
 def test_no_intro(text: str) -> None:
     assert report(text + WHEN) == [f"{README}: под заголовком нет вводного абзаца {WHERE}"]
+
+
+@pytest.mark.parametrize("text", ["", "# Badge\n"])
+def test_no_content(text: str) -> None:
+    assert report(text) == [
+        f"{README}: под заголовком нет вводного абзаца {WHERE}",
+        f"{README}: нет раздела «Когда использовать» {WHERE}",
+    ]
 
 
 @pytest.mark.parametrize(
@@ -73,6 +82,10 @@ def test_links() -> None:
     text = "[a](../../../docs/a.md#раздел) [b](#поведение) [c](https://example.com) [d](../badge)"
 
     assert report(f"{INTRO}{WHEN}\n{text}\n") == []
+
+
+def test_link_with_encoded_path() -> None:
+    assert report(f"{INTRO}{WHEN}\n[a](<../../../docs/Общий файл.md>)\n") == []
 
 
 @pytest.mark.parametrize("target", ["samples/lost.json", "../../../../a.md"])
