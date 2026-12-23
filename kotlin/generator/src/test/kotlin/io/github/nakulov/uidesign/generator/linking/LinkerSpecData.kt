@@ -74,6 +74,9 @@ const val TILE_TYPE = "Tile"
 const val DOT_ENTITY = "components/dot"
 const val DOT_TYPE = "Dot"
 const val TILE_OFFSET_TYPE = "TileOffset"
+const val CARD_ENTITY = "components/card"
+const val CARD_TYPE = "Card"
+const val INTERACTION_TYPE = "Interaction"
 
 internal fun makeSpacingSources(): List<ContractSource> {
     return listOf(
@@ -686,7 +689,10 @@ internal fun makeGestureSources(): List<ContractSource> {
                 add(makeProp(name = Constructs.PAYLOAD) { put(key = Constructs.TYPE, value = Constructs.PAYLOAD) })
             }
         },
-    ) + makeTileSources() + makeGestureOwnerSource(id = "$DOT_ENTITY/$DOT_TYPE", variantsConsumer = {})
+    ) + makeTileSources() + listOf(
+        makeGestureOwnerSource(id = "$CARD_ENTITY/$CARD_TYPE", variantsConsumer = { add(TAP) }),
+        makeGestureOwnerSource(id = "$DOT_ENTITY/$DOT_TYPE", variantsConsumer = {}),
+    )
 }
 
 // Объект элементов открытого `oneOf` своего класса не получает: на него не ссылается ни одно поле.
@@ -697,20 +703,15 @@ internal fun makeGestureDeclarations(): List<Declaration> {
         type = TypeUse.Primitive(kind = Constructs.PAYLOAD),
         isRequired = true,
     )
-    return listOf(
+    val shared = payload.copy(isOverride = true)
+    return makeCardDeclarations(gesture, shared) + listOf(
         makeGestureOwnerDeclaration(entity = DOT_ENTITY, simple = DOT_TYPE),
         Declaration.UnionType(
             name = Name(entity = DOT_ENTITY, simple = "$DOT_TYPE$GESTURE_TYPE"),
             variants = emptyList(),
             parent = gesture,
         ),
-        makeGestureOwnerDeclaration(entity = TILE_ENTITY, simple = TILE_TYPE),
-        Declaration.UnionType(
-            name = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$GESTURE_TYPE"),
-            variants = listOf(Variant.Data(name = TAP, fields = listOf(payload.copy(isOverride = true)))),
-            parent = gesture,
-        ),
-    ) + makeTileInteractionDeclarations() + listOf(
+    ) + makeTileDeclarations(gesture, shared) + listOf(
         Declaration.BaseType(
             name = makeComponentName(),
             fields = listOf(
@@ -729,12 +730,49 @@ internal fun makeGestureDeclarations(): List<Declaration> {
     )
 }
 
+// `Card` без `results`: у вариантов взаимодействия только поле `event`.
+private fun makeCardDeclarations(gesture: Name, shared: Field): List<Declaration> {
+    val subset = Name(entity = CARD_ENTITY, simple = "$CARD_TYPE$GESTURE_TYPE")
+    return listOf(
+        makeGestureOwnerDeclaration(entity = CARD_ENTITY, simple = CARD_TYPE),
+        Declaration.UnionType(
+            name = subset,
+            variants = listOf(Variant.Data(name = TAP, fields = listOf(shared))),
+            parent = gesture,
+        ),
+        Declaration.InteractionType(
+            name = Name(entity = CARD_ENTITY, simple = "$CARD_TYPE$INTERACTION_TYPE"),
+            variants = listOf(
+                Variant.Data(name = TAP, fields = listOf(makeGestureEventField(subset, variant = TAP))),
+            ),
+        ),
+    )
+}
+
+// Набор `Tile`: `tap` с результатом в `results`, `hold` — без.
+private fun makeTileDeclarations(gesture: Name, shared: Field): List<Declaration> {
+    return listOf(
+        makeGestureOwnerDeclaration(entity = TILE_ENTITY, simple = TILE_TYPE),
+        Declaration.UnionType(
+            name = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$GESTURE_TYPE"),
+            variants = listOf(
+                Variant.Data(name = TAP, fields = listOf(shared)),
+                Variant.Data(name = HOLD, fields = listOf(shared)),
+            ),
+            parent = gesture,
+        ),
+    ) + makeTileInteractionDeclarations()
+}
+
 // `Tile` с `results` и `TileOffset`, достижимый только через `results`.
 private fun makeTileSources(): List<ContractSource> {
     return listOf(
         makeGestureOwnerSource(
             id = "$TILE_ENTITY/$TILE_TYPE",
-            variantsConsumer = { add(TAP) },
+            variantsConsumer = {
+                add(TAP)
+                add(HOLD)
+            },
             overrideConsumer = {
                 putJsonObject(key = Constructs.RESULTS) {
                     putJsonObject(key = TAP) { put(key = Constructs.REF, value = TILE_OFFSET_TYPE) }
@@ -745,17 +783,18 @@ private fun makeTileSources(): List<ContractSource> {
     )
 }
 
-// Взаимодействие `Tile` с `value` по `results` и его тип; у пустого набора `Dot` взаимодействия нет.
+// Взаимодействие `Tile`: `value` по `results` только у `tap`; у пустого набора `Dot` взаимодействия нет.
 private fun makeTileInteractionDeclarations(): List<Declaration> {
     val offset = Name(entity = TILE_ENTITY, simple = TILE_OFFSET_TYPE)
+    val subset = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$GESTURE_TYPE")
     return listOf(
         Declaration.InteractionType(
-            name = Name(entity = TILE_ENTITY, simple = "${TILE_TYPE}Interaction"),
+            name = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$INTERACTION_TYPE"),
             variants = listOf(
                 Variant.Data(
                     name = TAP,
                     fields = listOf(
-                        makeTileEventField(),
+                        makeGestureEventField(subset, variant = TAP),
                         Field(
                             name = Constructs.VALUE,
                             type = TypeUse.Declared(name = offset),
@@ -763,6 +802,7 @@ private fun makeTileInteractionDeclarations(): List<Declaration> {
                         ),
                     ),
                 ),
+                Variant.Data(name = HOLD, fields = listOf(makeGestureEventField(subset, variant = HOLD))),
             ),
         ),
         Declaration.NamedType(
@@ -773,11 +813,10 @@ private fun makeTileInteractionDeclarations(): List<Declaration> {
     )
 }
 
-private fun makeTileEventField(): Field {
-    val subset = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$GESTURE_TYPE")
+private fun makeGestureEventField(subset: Name, variant: String): Field {
     return Field(
         name = "event",
-        type = TypeUse.Declared(name = subset, variant = TAP),
+        type = TypeUse.Declared(name = subset, variant = variant),
         isRequired = true,
         isOverride = true,
     )

@@ -42,6 +42,13 @@ class UiDesignJsonSpec : BehaviorSpec({
         json.decodeFromString(serializer<Component>(), text)
     }
 
+    shouldReturnTest(
+        BANNER_EVENTS_WRITTEN_JSON,
+        options = TestOptions(name = "набор событий продукта записывается в прежнем виде"),
+    ) {
+        makeBannerJson().encodeToString(serializer<Component>(), makeBannerWithEvents())
+    }
+
     shouldThrowWithMessageTest<SerializationException>(
         message = REPEATED_SWIPE_MESSAGE,
         options = TestOptions(name = "повтор события продукта — ошибка"),

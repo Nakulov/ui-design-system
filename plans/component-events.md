@@ -1984,9 +1984,10 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `kotlin/generator/src/test/.../linking/LinkerSpec.kt`, `LinkerSpecData.kt` — `results` у `Tile`
 
 - [x] 1. Падающий тест: в `LinkerSpecData.kt` константа `const val TILE_OFFSET_TYPE = "TileOffset"`. В
-  `makeGestureSources` вместо `makeGestureOwnerSource(id = "$TILE_ENTITY/$TILE_TYPE") { add(TAP) },` — строка
-  `*makeTileSources().toTypedArray(),`, а `Dot` — `makeGestureOwnerSource(id = "$DOT_ENTITY/$DOT_TYPE", variantsConsumer = {}),`.
-  В `makeGestureDeclarations` после `UnionType` набора `Tile` — `*makeTileInteractionDeclarations().toTypedArray(),`.
+  `makeGestureSources` источник `Tile` убран из `listOf(…)`, список склеивается через `+` (без spread — detekt
+  `SpreadOperator`): `listOf(…) + makeTileSources() + makeGestureOwnerSource(id = "$DOT_ENTITY/$DOT_TYPE", variantsConsumer = {})`.
+  В `makeGestureDeclarations` список делится после `UnionType` набора `Tile`:
+  `listOf(…) + makeTileInteractionDeclarations() + listOf(…)`, порядок объявлений прежний.
   Новые функции (функции данных — до 40 строк, KT-FUN-7):
   ```kotlin
   // `Tile` с `results` и `TileOffset`, достижимый только через `results`.

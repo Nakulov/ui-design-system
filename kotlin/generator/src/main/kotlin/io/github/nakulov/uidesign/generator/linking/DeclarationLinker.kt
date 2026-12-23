@@ -68,7 +68,11 @@ internal class DeclarationLinker(
                 if (open == null) {
                     emptyList()
                 } else {
-                    makeSubsetTypes(owner = source, open = open, override = override)
+                    makeSubsetTypes(
+                        owner = source,
+                        open = open,
+                        override = override,
+                    )
                 }
             }
     }

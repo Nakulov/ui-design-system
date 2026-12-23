@@ -29,6 +29,7 @@ BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
 ROLES = "(docs/project/contracts/format.md, «Открытые шкалы»)"
 COMPOSITION = "(docs/project/contracts/format.md, «Композиция типов»)"
+COMPONENTS = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
 
 
 def check_refs(repo: Repo) -> Iterator[Problem]:
@@ -326,7 +327,7 @@ def _hint_messages(registry: Registry, contract: Contract) -> Iterator[str]:
 
 
 def _component_messages(registry: Registry, contract: Contract) -> Iterator[str]:
-    where = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
+    where = COMPONENTS
     is_component = contract.kind == "public" and contract.layer == "components"
     if "extends" not in contract.data:
         if is_component:
@@ -348,7 +349,7 @@ def _component_messages(registry: Registry, contract: Contract) -> Iterator[str]
 
 def _override_messages(registry: Registry, contract: Contract, base: Contract) -> Iterator[str]:
     """Уточнения `overrides` называют поля базовой модели, их `variants` и `default` допустимы для типа поля."""
-    where = "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
+    where = COMPONENTS
     overrides = contract.data.get("overrides", [])
     for name in duplicates(item["name"] for item in overrides):
         yield f"overrides: поле «{name}» уточняется больше одного раза {where}"
@@ -379,8 +380,7 @@ def _open_field_messages(registry: Registry, contract: Contract, base: Contract)
         target = _field_target(registry, base, prop)
         if target is not None and target.data.get("open") and prop["name"] not in narrowed:
             yield (
-                f"overrides: поле «{prop['name']}» не уточнено — перечисли варианты {target.name} или [] "
-                "(docs/project/contracts/format.md, «Компоненты и базовая модель»)"
+                f"overrides: поле «{prop['name']}» не уточнено — перечисли варианты {target.name} или [] {COMPONENTS}"
             )
 
 

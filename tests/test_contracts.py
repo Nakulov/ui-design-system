@@ -274,6 +274,8 @@ def marked(variants: list[str]) -> Registry:
     [
         (["plain"], {"marks": ["plain"]}, []),
         (["plain"], {"marks": ["control"]}, ["badge.marks[0]: «control» вне variants (plain)"]),
+        (["plain"], {"marks": ["plain", "control"]}, ["badge.marks[1]: «control» вне variants (plain)"]),
+        (["plain"], {"marks": ["glass"]}, ["badge.marks[0]: «glass» — не вариант без данных Look"]),
         ([], {"marks": ["plain"]}, ["badge.marks[0]: «plain» вне variants ()"]),
         ([], {}, []),
     ],

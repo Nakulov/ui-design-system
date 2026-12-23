@@ -21,7 +21,13 @@ internal class FieldLinker(
         val inherited = root.findString(Constructs.EXTENDS)
             ?.let { ref -> getOwnFields(index.getSource(source, ref)) }
             .orEmpty()
-            .map { field -> makeNarrowed(source, field, overrides[field.name]) }
+            .map { field ->
+                makeNarrowed(
+                    source,
+                    field,
+                    overrides[field.name],
+                )
+            }
         return inherited + getOwnFields(source)
     }
 
