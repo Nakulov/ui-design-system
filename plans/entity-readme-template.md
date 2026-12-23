@@ -139,7 +139,7 @@ PR 6 — уборка:
   - [x] Задача 6: README `Padding`
   - [x] Задача 7: README `Layout`
   - [x] Задача 8: README `Appearance`
-  - [ ] Задача 9: README `Component`
+  - [x] Задача 9: README `Component`
   - [ ] Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
   - [ ] Приёмка
 - PR 5: README `Event` и компонентов — по шаблону (после груминга текстов)
@@ -952,7 +952,7 @@ from validation.check_readmes import is_old
 
 Текст отличается от журнала груминга (изменено при плане, 2026-12-23): убраны две фразы, которые повторяли `description` в `definitions/ComponentIndicator.json`, — «Индикатор лежит поверх и места не занимает» и «Индикатор выступает за границы носителя»; фраза о повторе `id` не повторяет `Component.json` и называет край `TextField`, а не всё поле: у `leading` и `trailing` свои наборы деревьев (`tools/registry/contracts.py:742-754`). Верен текст плана.
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Component
 
@@ -987,8 +987,8 @@ from validation.check_readmes import is_old
   - **Индикатор принадлежит носителю, а не контейнеру.** Носитель сам вырезает зазор из своей формы, и сквозь него видно
     то, что лежит ниже.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
 - Изменить: `contracts/foundation/elevation/README.md:7-12` — «Когда использовать»
