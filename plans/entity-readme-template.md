@@ -141,7 +141,7 @@ PR 6 — уборка:
   - [x] Задача 13: README `Text`
   - [x] Задача 14: README `Container`
   - [x] Задача 15: README `Pressable`
-  - [ ] Задача 16: README `TextField`
+  - [x] Задача 16: README `TextField`
   - [ ] Задача 17: README `ScrollList`
   - [ ] Задача 21: Нажатие на выключенный `Pressable` — в контракте и правилах
   - [ ] Приёмка
@@ -1306,7 +1306,7 @@ from validation.check_readmes import is_old
 
 Таблица в «Заглавных буквах и автоисправлении» — правило, а не копия контракта: на неё ссылаются `definitions/Capitalization.json:8` и `definitions/Autocorrect.json:8`. От журнала груминга текст отличается только переносом строки в «Скрытом пароле»: строка была длиннее 120 символов.
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # TextField
 
@@ -1374,8 +1374,8 @@ from validation.check_readmes import is_old
   - [Код из SMS](samples/smsCode.json) — текст по центру, фокус сразу при появлении.
   - [Выключенное поле](samples/disabledFilled.json) — текст виден, изменить его нельзя.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 17: README `ScrollList`
 - Изменить: `contracts/components/scrollList/README.md` — перевод на шаблон
