@@ -69,7 +69,7 @@ internal class SerializerEmitter(
         variants.forEach { variant -> items.add(ITEM_FORMAT, getVariant(union, variant)) }
         // Набор без вариантов (`BadgeEvent`) — `emptyList()`: пустой `listOf(\n)` KotlinPoet печатает в две строки.
         val parameters = if (variants.isEmpty()) {
-            CodeBlock.of(NO_VARIANTS_FORMAT, names.getSerialName(name = union))
+            CodeBlock.of(NO_VARIANTS_FORMAT, names.getSerialName(union))
         } else {
             CodeBlock.of(
                 ONE_OF_FORMAT,
