@@ -237,7 +237,7 @@ KotestKit.
 - PR 3: генератор выпускает открытый `oneOf` и наборы реализаций
   - [x] Задача 6: Поле `open` в формате и схеме
   - [x] Задача 7: Вывод открытого `oneOf` и наборов
-  - [ ] Задача 8: Связывание открытого `oneOf` и наборов реализаций
+  - [x] Задача 8: Связывание открытого `oneOf` и наборов реализаций
   - [ ] Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
   - [ ] Приёмка
 - PR 4: у компонента в Kotlin — свой тип набора событий
@@ -1019,7 +1019,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `kotlin/generator/.../linking/Linker.kt:31-34` — наборы в списке описаний
 - Изменить: `kotlin/generator/src/test/.../linking/LinkerSpec.kt`, `LinkerSpecData.kt` — случай открытого `oneOf`
 
-- [ ] 1. Падающий тест: в `LinkerSpec.kt` после случая «роль, именованный тип…» —
+- [x] 1. Падающий тест: в `LinkerSpec.kt` после случая «роль, именованный тип…» —
   ```kotlin
           case(
               arg1 = "открытый oneOf — интерфейсы, набор реализации по variants уточнения, пустой набор",
@@ -1147,10 +1147,10 @@ Kotlin не меняется: генератор у массива тип не �
       )
   }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — падает на случае «открытый
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — падает на случае «открытый
   oneOf…»: в фактическом списке нет `UnionType` наборов, у `Tile` тип элементов — `Gesture`, вместо `OpenType` —
   `UnionType` с вариантами `tap`, `hold`.
-- [ ] 3. Минимальный код. `ContractIndex.kt` — функции после `isVariantObject`:
+- [x] 3. Минимальный код. `ContractIndex.kt` — функции после `isVariantObject`:
   ```kotlin
       // Элементы массива — открытый `oneOf` (format.md, «Композиция типов», правило 8): `events` с `Event`.
       fun findOpenItem(type: TypeUse): Name? = ((type as? TypeUse.Items)?.item as? TypeUse.Declared)
@@ -1274,9 +1274,9 @@ Kotlin не меняется: генератор у массива тип не �
               problems = emptyList(),
           )
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — зелёный.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
-- [ ] 6. Коммит «Генератор связывает открытый oneOf и наборы реализаций».
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — зелёный.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
+- [x] 6. Коммит «Генератор связывает открытый oneOf и наборы реализаций».
 
 ### Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
 - Изменить: `kotlin/generator/.../emitting/SamplesSpecOutput.kt:106-128` — пропуск образцов открытого `oneOf`

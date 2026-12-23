@@ -3,6 +3,8 @@ package io.github.nakulov.uidesign.generator.linking
 import io.github.nakulov.uidesign.generator.reading.Constructs
 import io.github.nakulov.uidesign.generator.reading.ContractSource
 import io.github.nakulov.uidesign.generator.reading.Node
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.jsonPrimitive
 
 // null — своего класса у контракта нет.
 internal class DeclarationLinker(
@@ -26,7 +28,11 @@ internal class DeclarationLinker(
 
             Constructs.ENUM -> makeEnum(source)
 
-            Constructs.ONE_OF -> makeUnion(source)
+            Constructs.ONE_OF -> if (root.isFlag(Constructs.OPEN)) {
+                makeOpen(source)
+            } else {
+                makeUnion(source)
+            }
 
             Constructs.ROLE -> Declaration.RoleType(
                 name = name,
@@ -40,6 +46,66 @@ internal class DeclarationLinker(
                 bounds = fields.makeBounds(root),
             )
         }
+    }
+
+    // Типы уточнений реализации: набор открытого `oneOf` на поле его элементов (format.md, «Композиция типов»,
+    // правило 8) — `TextEvent` рядом с `Text`.
+    fun findNarrowedTypes(source: ContractSource): List<Declaration> {
+        val ref = source.root.findString(Constructs.EXTENDS)
+        if (ref == null || !graph.isEmitted(source)) {
+            return emptyList()
+        }
+        val baseFields = fields.getOwnFields(index.getSource(source, ref))
+            .associateBy { field -> field.name }
+        return source.root
+            .getChildren(Constructs.OVERRIDES)
+            .flatMap { override ->
+                val open = baseFields[override.getText(Constructs.NAME)]
+                    ?.let { field -> index.findOpenItem(field.type) }
+                if (open == null) {
+                    emptyList()
+                } else {
+                    listOf(
+                        makeSubset(
+                            owner = source,
+                            open = open,
+                            override = override,
+                        ),
+                    )
+                }
+            }
+    }
+
+    // Варианты набора — из `variants` уточнения, поля — общие поля открытого `oneOf` с `override`.
+    private fun makeSubset(
+        owner: ContractSource,
+        open: Name,
+        override: Node,
+    ): Declaration.UnionType {
+        val shared = getOpenFields(index.getSourceByName(open)).map { field -> field.copy(isOverride = true) }
+        val variants = (override.findElement(Constructs.VARIANTS) as? JsonArray).orEmpty()
+            .map { variant -> Variant.Data(name = variant.jsonPrimitive.content, fields = shared) }
+        return Declaration.UnionType(
+            name = index.getSubsetName(owner, open),
+            variants = variants,
+            parent = open,
+        )
+    }
+
+    private fun makeOpen(open: ContractSource): Declaration.OpenType = Declaration.OpenType(
+        name = index.getName(open),
+        variants = open.root
+            .getUnskippedChildren(Constructs.ONE_OF)
+            .map { element -> index.getVariantName(open, element) },
+        fields = getOpenFields(open),
+    )
+
+    // Все элементы открытого `oneOf` ссылаются на один объект: его поля — общие поля сущности.
+    private fun getOpenFields(open: ContractSource): List<Field> {
+        val element = open.root
+            .getUnskippedChildren(Constructs.ONE_OF)
+            .first()
+        return fields.getFields(index.getSource(open, element.getText(Constructs.REF)))
     }
 
     private fun findObject(source: ContractSource): Declaration? {

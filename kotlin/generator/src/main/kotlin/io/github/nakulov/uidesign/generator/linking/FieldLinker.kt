@@ -21,7 +21,7 @@ internal class FieldLinker(
         val inherited = root.findString(Constructs.EXTENDS)
             ?.let { ref -> getOwnFields(index.getSource(source, ref)) }
             .orEmpty()
-            .map { field -> makeNarrowed(field, overrides[field.name]) }
+            .map { field -> makeNarrowed(source, field, overrides[field.name]) }
         return inherited + getOwnFields(source)
     }
 
@@ -52,24 +52,33 @@ internal class FieldLinker(
         )
     }
 
-    // Поле базовой модели в реализации: `override`, один вариант `oneOf` сужает тип, `default` уточнения.
-    private fun makeNarrowed(field: Field, override: Node?): Field {
+    // Поле базовой модели в реализации: `override`; элементы открытого `oneOf` — набор реализации (`TextEvent`),
+    // один вариант `oneOf` сужает тип, `default` уточнения.
+    private fun makeNarrowed(
+        owner: ContractSource,
+        field: Field,
+        override: Node?,
+    ): Field {
         if (override == null) {
             return field.copy(isOverride = true)
         }
         val only = (override.findElement(Constructs.VARIANTS) as? JsonArray)?.singleOrNull()
             .let { variant -> (variant as? JsonPrimitive)?.content }
         val type = field.type
-        val narrowed = if (only != null && type is TypeUse.Declared && isUnion(type)) {
-            type.copy(variant = only)
-        } else {
-            type
+        val open = index.findOpenItem(type)
+        val narrowed = when {
+            open != null && type is TypeUse.Items ->
+                type.copy(item = TypeUse.Declared(name = index.getSubsetName(owner, open)))
+
+            only != null && type is TypeUse.Declared && isUnion(type) -> type.copy(variant = only)
+
+            else -> type
         }
         return field.copy(
             type = narrowed,
             isOverride = true,
             default = findDefault(override, type) ?: field.default,
-            isNarrowed = narrowed != type,
+            isNarrowed = narrowed is TypeUse.Declared && narrowed != type,
         )
     }
 
