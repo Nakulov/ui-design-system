@@ -213,6 +213,21 @@ def has_default(prop):  # noqa: ANN001, ANN201
     return "default" in prop or "defaultsTo" in prop
 
 
+def takes_no_items(prop: dict[str, Any]) -> bool:
+    """Поле-массив, которому уточнение компонента не оставило вариантов: в данных его нет.
+
+    Пустой массив не используется (docs/project/contracts/format.md, «Запись значений», правило 5; «Компоненты и
+    базовая модель»).
+
+    Args:
+        prop: Свойство после `narrowed`.
+
+    Returns:
+        True, если у массива `variants` уточнения пустой.
+    """
+    return prop.get("type") == "array" and prop.get("variants") == []
+
+
 def narrowed(prop: dict[str, Any], override: dict[str, Any] | None) -> dict[str, Any]:
     """Свойство базовой модели с уточнением компонента.
 

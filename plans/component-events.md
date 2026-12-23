@@ -231,7 +231,7 @@ KotestKit.
   - [x] Задача 3: Образец массива — из `variants`
   - [x] Приёмка
 - PR 2: события компонента — списком в его контракте
-  - [ ] ➕ Задача 4: Проверка `max` пропускает массив без вариантов
+  - [x] ➕ Задача 4: Проверка `max` пропускает массив без вариантов
   - [ ] Задача 5: Списки событий семи компонентов
   - [ ] Приёмка
 - PR 3: генератор выпускает открытый `oneOf` и наборы реализаций
@@ -507,7 +507,7 @@ Kotlin не меняется: генератор у массива тип не �
 (`format.md`, «Запись значений», правило 5), а модель Kotlin на `[]` бросает исключение (`require`, `RequireCode.kt:67`).
 Решение пользователя: проверка `max` пропускает поле-массив с пустым `variants` уточнения — элементов у него нет.
 
-- [ ] 1. Падающий тест: в `tests/test_check_samples.py` после `test_generated_samples_stale`:
+- [x] 1. Падающий тест: в `tests/test_check_samples.py` после `test_generated_samples_stale`:
   ```python
   def test_max_without_array_of_empty_variants() -> None:
       folder = Path("contracts/components/badge")
@@ -542,9 +542,9 @@ Kotlin не меняется: генератор у массива тип не �
   ```
   `min` и `max` совпадают с генератором: `max` без `marks` (задача 3), поэтому сообщение «образец устарел» не
   появляется — тест ловит только проверку набора свойств.
-- [ ] 2. Запустить `pytest tests/test_check_samples.py --no-cov` — падает: `assert
+- [x] 2. Запустить `pytest tests/test_check_samples.py --no-cov` — падает: `assert
   ['contracts/components/badge/samples/max.json: модель.Badge: в max все свойства, нет: marks'] == []`.
-- [ ] 3. Минимальный код. Пустой `variants` массива сейчас узнаёт только генератор образцов (`samples.py:68`, задача 3);
+- [x] 3. Минимальный код. Пустой `variants` массива сейчас узнаёт только генератор образцов (`samples.py:68`, задача 3);
   правило выносится в `registry`, и генератор и проверка вызывают одну функцию. В `tools/registry/contracts.py` после
   `has_default` (`:208-213`):
   ```python
@@ -575,14 +575,14 @@ Kotlin не меняется: генератор у массива тип не �
   (ширину колонок таблицы выровнять). Пункт 4 уже говорит, что такое поле в образец не записывается (задача 3), а
   `format.md`, «Компоненты и базовая модель», — что оно в данных не указывается (задача 2): строка таблицы им больше не
   противоречит.
-- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_check_samples.py --no-cov` и
+- [x] 4. Запустить `ruff format`, затем `pytest tests/test_check_samples.py --no-cov` и
   `pytest tests/test_samples.py --no-cov` — зелёный.
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — зелёный, код выхода 0.
+- [x] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — зелёный, код выхода 0.
   `validate.py` проверяет рабочую папку, где уже лежат незакоммиченные изменения задачи 5 (`Badge.json` с
   `variants: []`, `badge/samples/max.json` без `events`): ошибка `в max все свойства, нет: events` уходит, других нет;
   без этих изменений уточнений с пустым `variants` нет, и вывод тот же. По строке `TOTAL … N%` вывода `pytest`: если N
   (округлённое вниз) больше `fail_under = 94` в `.coveragerc` — поставить `fail_under = N`.
-- [ ] 6. Коммит — только файлы этой задачи и отметки плана. Из корня рабочей папки `git add
+- [x] 6. Коммит — только файлы этой задачи и отметки плана. Из корня рабочей папки `git add
   tools/registry/contracts.py tools/generation/samples.py tools/validation/check_samples.py tests/test_check_samples.py
   docs/project/contracts/files.md plans/component-events.md` (и `.coveragerc`, если менялся); `git diff --cached
   --stat` — только эти файлы. Коммит «Образец max не требует массив без вариантов».

@@ -71,6 +71,38 @@ def test_generated_samples_stale() -> None:
     ]
 
 
+def test_max_without_array_of_empty_variants() -> None:
+    folder = Path("contracts/components/badge")
+    base = Contract(
+        ROOT / "contracts/core/component/Component.json",
+        {
+            "name": "Component",
+            "type": "base",
+            "properties": [
+                {"name": "id", "type": "string", "required": True},
+                {"name": "marks", "type": "array", "items": {"$ref": "Look"}, "required": False},
+            ],
+        },
+    )
+    look = Contract(
+        ROOT / "contracts/core/component/definitions/Look.json",
+        {"name": "Look", "type": "enum", "values": [{"name": "plain"}]},
+    )
+    badge = Contract(
+        ROOT / folder / "Badge.json",
+        {
+            "name": "Badge",
+            "type": "object",
+            "extends": "core/component/Component",
+            "overrides": [{"name": "marks", "variants": []}],
+        },
+    )
+    json = {folder / f"samples/{name}.json": {"Badge": {"id": "id"}} for name in ("min", "max")}
+    repo = Repo(files=frozenset(json), registry=Registry([base, look, badge]), json=json)
+
+    assert [str(problem) for problem in check_samples(repo)] == []
+
+
 def test_named_sample() -> None:
     path = FOLDER / "samples/Big.json"
 
