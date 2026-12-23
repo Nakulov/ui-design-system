@@ -142,7 +142,7 @@ PR 6 — уборка:
   - [x] Задача 14: README `Container`
   - [x] Задача 15: README `Pressable`
   - [x] Задача 16: README `TextField`
-  - [ ] Задача 17: README `ScrollList`
+  - [x] Задача 17: README `ScrollList`
   - [ ] Задача 21: Нажатие на выключенный `Pressable` — в контракте и правилах
   - [ ] Приёмка
 - PR 6: старого формата README в репозитории нет
@@ -1382,7 +1382,7 @@ from validation.check_readmes import is_old
 
 Текст отличается от журнала груминга (изменено при плане, 2026-12-24): в «Страницах» нет пункта об `initialPage` — он повторял `definitions/ScrollListPager.json:19` (`CTR-FILE-3`). Верен текст плана.
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # ScrollList
 
@@ -1462,8 +1462,8 @@ from validation.check_readmes import is_old
   - [Онбординг](samples/onboarding.json) — видны края соседних страниц, открывается вторая.
   - [Лента видео](samples/videoFeed.json) — страница на всё окно, следующая порция по `reachEnd`.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 21: Нажатие на выключенный `Pressable` — в контракте и правилах
 - Изменить: `contracts/components/pressable/Pressable.json:43` — описание `enabled`
