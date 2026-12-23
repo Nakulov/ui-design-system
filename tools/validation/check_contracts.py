@@ -357,15 +357,23 @@ def _override_messages(registry: Registry, contract: Contract, base: Contract) -
 
 
 def _narrowed_variant_messages(registry: Registry, base: Contract, prop: dict[str, Json], where: str) -> Iterator[str]:
-    """`variants` уточнения — у поля типа `enum` или `oneOf` и только из вариантов этого типа."""
-    target = registry.resolve(base, prop.get("$ref"))
+    """`variants` — у поля `enum` или `oneOf` либо массива их элементов, из вариантов типа; пустой — у массива."""
+    target = _field_target(registry, base, prop)
     if target is None or target.type not in ("enum", "oneOf"):
         yield f"overrides «{prop['name']}»: variants только у поля типа enum или oneOf {where}"
         return
+    if not prop["variants"] and prop.get("type") != "array":
+        yield f"overrides «{prop['name']}»: пустой variants только у массива {where}"
     known = {variant.name for variant in registry.variants(target)}
     for name in prop["variants"]:
         if name not in known:
             yield f"overrides «{prop['name']}»: «{name}» — не вариант {target.name}"
+
+
+def _field_target(registry: Registry, owner: Contract, prop: dict[str, Json]) -> Contract | None:
+    """Контракт поля, у массива — его элементов (docs/project/contracts/format.md, «Массивы»)."""
+    ref = prop["items"].get("$ref") if prop.get("type") == "array" else prop.get("$ref")
+    return registry.resolve(owner, ref)
 
 
 def _appearance_variants(registry: Registry, contract: Contract) -> list[str]:

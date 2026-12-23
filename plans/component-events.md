@@ -71,6 +71,7 @@ KotestKit.
   `_field_target(registry, owner, prop) -> Contract | None`
 - Изменить: `tests/test_check_contracts.py:230-261` — случаи уточнения массива и пустого `variants`
 - Изменить: `schemas/contract.schema.json:647` — `variants` уточнения может быть пустым
+- Изменить: `tests/test_load.py:253` — схема принимает пустой `variants`
 - Изменить: `tools/generation/samples.py:67-70` — образец массива из `variants`, при `[]` поля нет
 - Изменить: `tests/test_samples.py` — образец массива с `variants`
 - Изменить: `docs/project/contracts/format.md:425-436` — `variants` у массива, пустой — только у массива
@@ -217,7 +218,7 @@ KotestKit.
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: уточнение ограничивает варианты элементов массива
   - [x] Задача 1: Валидатор деревьев сверяет элементы массива с `variants`
-  - [ ] Задача 2: Уточнение массива и пустой `variants` в правилах контракта
+  - [x] Задача 2: Уточнение массива и пустой `variants` в правилах контракта
   - [ ] Задача 3: Образец массива — из `variants`
   - [ ] Приёмка
 - PR 2: события компонента — списком в его контракте
@@ -321,9 +322,10 @@ KotestKit.
 - Изменить: `tools/validation/check_contracts.py:359-368` — `_narrowed_variant_messages` по полю или элементам; новая `_field_target`
 - Изменить: `tests/test_check_contracts.py:230-261` — случаи `test_overrides`
 - Изменить: `schemas/contract.schema.json:644-652` — без `minItems` у `variants`
+- Изменить: `tests/test_load.py:253` — случай `test_overrides_checked_by_schema` с пустым `variants`
 - Изменить: `docs/project/contracts/format.md:425-436` — правило
 
-- [ ] 1. Падающий тест: в `test_overrides` (`tests/test_check_contracts.py`) в `extra` (`:258`) добавить поле-массив
+- [x] 1. Падающий тест: в `test_overrides` (`tests/test_check_contracts.py`) в `extra` (`:258`) добавить поле-массив
   ```python
       extra = [
           prop("id", required=False, type="string"),
@@ -349,9 +351,9 @@ KotestKit.
   ```
   Второе сообщение последнего случая — прежнее правило: пустой `variants` у `appearance` `_appearance_variants`
   (`:371-375`) читает как «все варианты».
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: у `marks` — `['overrides «marks»: variants
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: у `marks` — `['overrides «marks»: variants
   только у поля типа enum или oneOf (…)']` вместо `[]`; у пустого `appearance` нет сообщения о пустом `variants`.
-- [ ] 3. Минимальный код: в `check_contracts.py` заменить `_narrowed_variant_messages` (`:359-368`) и добавить
+- [x] 3. Минимальный код: в `check_contracts.py` заменить `_narrowed_variant_messages` (`:359-368`) и добавить
   `_field_target` после неё:
   ```python
   def _narrowed_variant_messages(registry: Registry, base: Contract, prop: dict[str, Json], where: str) -> Iterator[str]:
@@ -390,9 +392,18 @@ KotestKit.
   ```
   В абзаце «Без уточнения…» (`:432`): «Если вариант в `variants` один» → «Если у одиночного поля вариант в `variants`
   один».
-- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — зелёный, код выхода 0.
-- [ ] 6. Коммит «Уточнение overrides принимает массив и пустой variants у массива».
+- [x] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
+- [x] 5. В `test_overrides_checked_by_schema` (`tests/test_load.py:253`) — схема больше не отвергает пустой `variants`,
+  запрет у одиночного поля проверяет `validate.py` (шаг 1): было
+  ```python
+          ({"name": "gap", "variants": []}, EXTENDS, ["overrides/0/variants: [] should be non-empty"]),
+  ```
+  → стало
+  ```python
+          ({"name": "gap", "variants": []}, EXTENDS, []),
+  ```
+- [x] 6. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — зелёный, код выхода 0.
+- [x] 7. Коммит «Уточнение overrides принимает массив и пустой variants у массива».
 
 ### Задача 3: Образец массива — из `variants`
 - Изменить: `tools/generation/samples.py:67-70` — `allowed` у массива, пустой — без поля
