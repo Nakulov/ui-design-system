@@ -141,7 +141,7 @@ PR 6 — уборка:
   - [x] Задача 8: README `Appearance`
   - [x] Задача 9: README `Component`
   - [x] Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: README `Event` и компонентов — по шаблону (после груминга текстов)
   - [ ] Задача 10: README `Event`
   - [ ] Задача 11: README `Badge`
@@ -1020,14 +1020,14 @@ from validation.check_readmes import is_old
 - [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `sh -c 'grep -rlx "## Назначение" contracts/core | grep -v event/ | wc -l | grep -qw 0'` — код выхода 0: старый README в `core` только у `Event`
-- [ ] Запустить `grep -q '^### Поле .id.$' contracts/core/component/README.md` — код выхода 0
-- [ ] Запустить `grep -q '^### Индикаторы$' contracts/core/component/README.md` — код выхода 0
-- [ ] Запустить `sh -c '! grep -E "^- .(zero|xs|s|m|l|xl)." contracts/foundation/elevation/README.md contracts/foundation/borderWidth/README.md contracts/foundation/cornerRadius/README.md'` — код выхода 0: значения шкалы в README не перечислены
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Что даёт этот PR — проверено: README `core` понятны без кода и схем
+- [x] Запустить `sh -c 'test -z "$(python3 tools/sync.py)"'` — код выхода 0: менять нечего
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `sh -c 'grep -rlx "## Назначение" contracts/core | grep -v event/ | wc -l | grep -qw 0'` — код выхода 0: старый README в `core` только у `Event`
+- [x] Запустить `grep -q '^### Поле .id.$' contracts/core/component/README.md` — код выхода 0
+- [x] Запустить `grep -q '^### Индикаторы$' contracts/core/component/README.md` — код выхода 0
+- [x] Запустить `sh -c '! grep -E "^- .(zero|xs|s|m|l|xl)." contracts/foundation/elevation/README.md contracts/foundation/borderWidth/README.md contracts/foundation/cornerRadius/README.md'` — код выхода 0: значения шкалы в README не перечислены
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Что даёт этот PR — проверено: README `core` понятны без кода и схем
 
 ## PR 5: README `Event` и компонентов — по шаблону
 **Объём:** `contracts/core/event/README.md`, `contracts/components/*/README.md` — перевод; ≈ 8 файлов
