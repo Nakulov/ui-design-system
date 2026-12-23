@@ -235,11 +235,11 @@ KotestKit.
   - [x] Задача 5: Списки событий семи компонентов
   - [x] Приёмка
 - PR 3: генератор выпускает открытый `oneOf` и наборы реализаций
-  - [ ] Задача 6: Поле `open` в формате и схеме
-  - [ ] Задача 7: Вывод открытого `oneOf` и наборов
-  - [ ] Задача 8: Связывание открытого `oneOf` и наборов реализаций
-  - [ ] Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
-  - [ ] Приёмка
+  - [x] Задача 6: Поле `open` в формате и схеме
+  - [x] Задача 7: Вывод открытого `oneOf` и наборов
+  - [x] Задача 8: Связывание открытого `oneOf` и наборов реализаций
+  - [x] Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
+  - [x] Приёмка
 - PR 4: у компонента в Kotlin — свой тип набора событий
   - [ ] Задача 10: `Event` — открытый
   - [ ] Приёмка
@@ -679,11 +679,11 @@ Kotlin не меняется: генератор у массива тип не �
 
 Тест: не применим — генератор поле пока не читает; согласованность схемы и `Constructs` проверяет `SchemaCheck` в
 `kotlin build`.
-- [ ] 1. `format.md`, «Структура контракта»: строка таблицы полей после `oneOf` —
+- [x] 1. `format.md`, «Структура контракта»: строка таблицы полей после `oneOf` —
   `| `open` | Открытый `oneOf`: варианты дополняет продукт (для `oneOf`, [Композиция типов](#композиция-типов), правило 8). |`
   (ширину колонок выровнять); в абзаце «Поле `valueType` допустимо…» (`:51-52`) дописать «, поле `open` — только у
   `oneOf`».
-- [ ] 2. `format.md`, «Композиция типов», после правила 7 (`:552-554`):
+- [x] 2. `format.md`, «Композиция типов», после правила 7 (`:552-554`):
   ```markdown
   8. `"open": true` делает `oneOf` открытым: варианты дополняет продукт — свой вариант у своего компонента (`swipe`
      у баннера продукта). Все элементы открытого `oneOf` ссылаются на один объект, без `type` и `inline`; свойства
@@ -692,7 +692,7 @@ Kotlin не меняется: генератор у массива тип не �
      ([Типы в коде](#типы-в-коде)). Образцы открытого `oneOf` генераторы не разбирают: классов вариантов у него нет,
      их задают наборы. Запись значений не меняется.
   ```
-- [ ] 3. `schemas/contract.schema.json`: в корневые `properties` после `"oneOf"` (`:64-70`) —
+- [x] 3. `schemas/contract.schema.json`: в корневые `properties` после `"oneOf"` (`:64-70`) —
   ```json
       "open": {
         "description": "Открытый oneOf: варианты дополняет продукт (docs/project/contracts/format.md, «Композиция типов», правило 8); форму элементов проверяет tools/validate.py.",
@@ -717,11 +717,11 @@ Kotlin не меняется: генератор у массива тип не �
       }
   ```
   (у предыдущего элемента `allOf` — запятая).
-- [ ] 4. `Constructs.kt`: после `const val CUSTOM = "custom"` — `const val OPEN = "open"`; в `rootKeys` после
+- [x] 4. `Constructs.kt`: после `const val CUSTOM = "custom"` — `const val OPEN = "open"`; в `rootKeys` после
   `CUSTOM,` — `OPEN,`.
-- [ ] 5. Запустить `python3 tools/validate.py` — код выхода 0; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `python3 tools/validate.py` — код выхода 0; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
   (без «генератор не знает «open»»).
-- [ ] 6. Коммит «Открытый oneOf в формате и схеме».
+- [x] 6. Коммит «Открытый oneOf в формате и схеме».
 
 ### Задача 7: Вывод открытого `oneOf` и наборов
 - Изменить: `kotlin/generator/.../linking/Declaration.kt` — `OpenType`, `UnionType.parent`
@@ -731,7 +731,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `kotlin/generator/.../emitting/KotlinOutput.kt:41-107` — `OpenEmitter` в выводе
 - Изменить: `kotlin/generator/src/test/.../emitting/KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt` — два случая
 
-- [ ] 1. Тест: в `KotlinOutputSpec.kt` перед случаем «файлы — по пути…» —
+- [x] 1. Тест: в `KotlinOutputSpec.kt` перед случаем «файлы — по пути…» —
   ```kotlin
           case(
               arg1 = "открытый oneOf — интерфейс с общими полями и интерфейсами вариантов, без сериализатора",
@@ -785,7 +785,8 @@ Kotlin не меняется: генератор у массива тип не �
       public data class Tap(
           @SerialName("payload")
           override val payload: Payload,
-      ) : TileGesture, Gesture.Tap
+      ) : TileGesture,
+          Gesture.Tap
   }
   """
   const val TILE_GESTURE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
@@ -891,7 +892,7 @@ Kotlin не меняется: генератор у массива тип не �
       )
   }
   ```
-- [ ] 2. Минимальный код. `Declaration.kt` — в `UnionType` параметр и новый тип:
+- [x] 2. Минимальный код. `Declaration.kt` — в `UnionType` параметр и новый тип:
   ```kotlin
       // `shared` — тип общей величины шкалы (format.md, «Композиция типов», правило 7); `parent` — открытый `oneOf`,
       // набор которого описывает тип (`TextEvent` — набор `Event`, правило 8).
@@ -1006,10 +1007,10 @@ Kotlin не меняется: генератор у массива тип не �
   `KotlinOutput.kt` — поле после `unions` (`:46-53`): `private val opens = OpenEmitter(names, fields)`; в `getTypes`
   (`:100-107`) ветка после `UnionType`: `is Declaration.OpenType -> listOf(opens.getType(declaration))`; комментарий
   `getTypes` (`:99`): «…у `oneOf` (кроме открытого), `base` и роли».
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — зелёный (расхождение
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — зелёный (расхождение
   только в пробелах и переносах — «Технические детали»).
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
-- [ ] 5. Коммит «Генератор выводит открытый oneOf и наборы его вариантов».
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
+- [x] 5. Коммит «Генератор выводит открытый oneOf и наборы его вариантов».
 
 ### Задача 8: Связывание открытого `oneOf` и наборов реализаций
 - Изменить: `kotlin/generator/.../linking/ContractIndex.kt` — `findOpenItem`, `getSubsetName`
@@ -1018,7 +1019,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `kotlin/generator/.../linking/Linker.kt:31-34` — наборы в списке описаний
 - Изменить: `kotlin/generator/src/test/.../linking/LinkerSpec.kt`, `LinkerSpecData.kt` — случай открытого `oneOf`
 
-- [ ] 1. Падающий тест: в `LinkerSpec.kt` после случая «роль, именованный тип…» —
+- [x] 1. Падающий тест: в `LinkerSpec.kt` после случая «роль, именованный тип…» —
   ```kotlin
           case(
               arg1 = "открытый oneOf — интерфейсы, набор реализации по variants уточнения, пустой набор",
@@ -1146,10 +1147,10 @@ Kotlin не меняется: генератор у массива тип не �
       )
   }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — падает на случае «открытый
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — падает на случае «открытый
   oneOf…»: в фактическом списке нет `UnionType` наборов, у `Tile` тип элементов — `Gesture`, вместо `OpenType` —
   `UnionType` с вариантами `tap`, `hold`.
-- [ ] 3. Минимальный код. `ContractIndex.kt` — функции после `isVariantObject`:
+- [x] 3. Минимальный код. `ContractIndex.kt` — функции после `isVariantObject`:
   ```kotlin
       // Элементы массива — открытый `oneOf` (format.md, «Композиция типов», правило 8): `events` с `Event`.
       fun findOpenItem(type: TypeUse): Name? = ((type as? TypeUse.Items)?.item as? TypeUse.Declared)
@@ -1273,15 +1274,15 @@ Kotlin не меняется: генератор у массива тип не �
               problems = emptyList(),
           )
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — зелёный.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
-- [ ] 6. Коммит «Генератор связывает открытый oneOf и наборы реализаций».
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — зелёный.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
+- [x] 6. Коммит «Генератор связывает открытый oneOf и наборы реализаций».
 
 ### Задача 9: Образцы открытого `oneOf` вне `SamplesSpec`
 - Изменить: `kotlin/generator/.../emitting/SamplesSpecOutput.kt:106-128` — пропуск образцов открытого `oneOf`
 - Изменить: `kotlin/generator/src/test/.../emitting/SamplesSpecOutputSpec.kt`, `SamplesSpecOutputSpecData.kt` — открытый `Gesture`
 
-- [ ] 1. Падающий тест: в `SamplesSpecOutputSpecData.kt` в `makeSampleDeclarations` перед `core/layout` —
+- [x] 1. Падающий тест: в `SamplesSpecOutputSpecData.kt` в `makeSampleDeclarations` перед `core/layout` —
   ```kotlin
           Declaration.OpenType(
               name = Name(entity = GESTURE_ENTITY, simple = GESTURE_TYPE),
@@ -1294,10 +1295,10 @@ Kotlin не меняется: генератор у массива тип не �
   `Gesture` не проверяется: классов вариантов у него нет». `SAMPLES_SPEC_TEXT` не меняется. В
   `SamplesSpecOutputSpec.kt` имя теста: «…, образец — shouldRoundTripTest типа сущности, образец открытого oneOf —
   без проверки».
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — падает: в
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — падает: в
   фактическом тексте лишние `import io.github.nakulov.uidesign.core.gesture.Gesture` и
   `shouldRoundTripTest<Gesture>(resource = "core/gesture/samples/tap.json")`.
-- [ ] 3. Минимальный код: `getSamples` (`SamplesSpecOutput.kt:106-119`):
+- [x] 3. Минимальный код: `getSamples` (`SamplesSpecOutput.kt:106-119`):
   ```kotlin
       // Образец — `<слой>/<сущность>/samples/<имя>.json`; путь ресурса — путь образца от contracts/. Образец открытого
       // `oneOf` не разбирается: классы вариантов задают наборы (format.md, «Композиция типов», правило 8).
@@ -1314,18 +1315,18 @@ Kotlin не меняется: генератор у массива тип не �
       private fun getEntity(parts: List<String>): String = parts.take(n = SAMPLES_INDEX)
           .joinToString(separator = PATH_SEPARATOR)
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — зелёный.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
-- [ ] 6. Коммит «Спека образцов пропускает образцы открытого oneOf».
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*SamplesSpecOutputSpec*'` — зелёный.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — зелёный.
+- [x] 6. Коммит «Спека образцов пропускает образцы открытого oneOf».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `KotlinOutputSpec`, `LinkerSpec`, `SamplesSpecOutputSpec` — случаи открытого
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `KotlinOutputSpec`, `LinkerSpec`, `SamplesSpecOutputSpec` — случаи открытого
   `oneOf` зелёные; `git -C /Users/nakulov/projects/ui-design-system diff --stat dev -- contracts kotlin/models` — пусто
   (модели и контракты не меняются)
-- [ ] Крайние случаи обработаны: пустой набор — `emptyList()`; объект элементов без поля-ссылки — без своего класса
-- [ ] Документация: `format.md` — поле `open`, правило 8 (задача 6)
+- [x] Крайние случаи обработаны: пустой набор — `emptyList()`; объект элементов без поля-ссылки — без своего класса
+- [x] Документация: `format.md` — поле `open`, правило 8 (задача 6)
 
 ## PR 4: у компонента в Kotlin — свой тип набора событий
 **Объём:** `Event.json` — `"open": true`; README события и компонентов, `format.md` — модель; `UiDesignJsonSpec` и

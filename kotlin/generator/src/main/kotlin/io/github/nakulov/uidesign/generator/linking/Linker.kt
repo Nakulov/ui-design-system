@@ -30,7 +30,9 @@ internal class Linker {
         )
         return Checked(
             value = graph.getReachable()
-                .mapNotNull { source -> declarations.findDeclaration(source) },
+                .flatMap { source ->
+                    listOfNotNull(declarations.findDeclaration(source)) + declarations.findNarrowedTypes(source)
+                },
             problems = emptyList(),
         )
     }

@@ -82,6 +82,22 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile()) + makeFrameFiles(),
         ),
         case(
+            arg1 = "открытый oneOf — интерфейс с общими полями и интерфейсами вариантов, без сериализатора",
+            arg2 = listOf(makeGestureDeclaration()),
+            arg3 = listOf(makeEntryFile(), makeGestureFile()),
+        ),
+        case(
+            arg1 = "набор открытого oneOf — sealed-наследник с вариантами-наследниками, пустой набор — без вариантов",
+            arg2 = listOf(makeTileGestureDeclaration(), makeDotGestureDeclaration()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeDotGestureFile(),
+                makeDotGestureSerializerFile(),
+                makeTileGestureFile(),
+                makeTileGestureSerializerFile(),
+            ),
+        ),
+        case(
             arg1 = "файлы — по пути, не по порядку описаний",
             arg2 = listOf(makeSpacingDeclaration(), makeCountDeclaration()),
             arg3 = listOf(

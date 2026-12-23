@@ -29,6 +29,15 @@ internal class ContractIndex(
     fun isVariantObject(source: ContractSource): Boolean = source.root
         .findString(Constructs.TYPE) == Constructs.OBJECT && !source.isPublic
 
+    // Элементы массива — открытый `oneOf` (format.md, «Композиция типов», правило 8): `events` с `Event`.
+    fun findOpenItem(type: TypeUse): Name? = ((type as? TypeUse.Items)?.item as? TypeUse.Declared)
+        ?.name
+        ?.takeIf { name -> getSourceByName(name).root.isFlag(Constructs.OPEN) }
+
+    // Набор открытого `oneOf` у реализации — тип в её сущности: `Event` у `Text` — `components/text/TextEvent`.
+    fun getSubsetName(owner: ContractSource, open: Name): Name =
+        Name(entity = owner.entity, simple = "${owner.name}${open.simple}")
+
     private fun getId(from: ContractSource, ref: String): String = if ('/' in ref) {
         ref
     } else {
