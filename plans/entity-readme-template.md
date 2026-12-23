@@ -135,7 +135,7 @@ PR 6 — уборка:
   - [x] Задача 20: README `Elevation`, `BorderWidth`, `CornerRadius` без повтора контракта
   - [x] Приёмка
 - PR 5: README `Event` и компонентов — по шаблону
-  - [ ] Задача 10: README `Event`
+  - [x] Задача 10: README `Event`
   - [ ] Задача 11: README `Badge`
   - [ ] Задача 12: README `Image`
   - [ ] Задача 13: README `Text`
@@ -1039,7 +1039,7 @@ from validation.check_readmes import is_old
 ### Задача 10: README `Event`
 - Изменить: `contracts/core/event/README.md` — перевод на шаблон
 
-- [ ] 1. Записать README:
+- [x] 1. Записать README:
   ```md
   # Event
 
@@ -1081,8 +1081,8 @@ from validation.check_readmes import is_old
   - [Потеря фокуса](samples/unfocus.json) — проверить адрес почты, когда ввод закончен.
   - [Конец списка](samples/reachEnd.json) — загрузить следующую порцию заказов.
   ```
-- [ ] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 3. Коммит
+- [x] 2. Запустить `python3 tools/sync.py` — вывод пуст, затем `python3 tools/validate.py` — `Ошибок нет`
+- [x] 3. Коммит
 
 ### Задача 11: README `Badge`
 - Изменить: `contracts/components/badge/README.md` — перевод на шаблон
