@@ -31,7 +31,7 @@ contracts/ + schemas/ + themes/default → kotlin/generator → kotlin/renderers
 |--------|------------|
 | `tools/validate.py` | проверяет репозиторий: читает его через `tools/validation/load.py`, запускает проверки из `CHECKS`, печатает ошибки |
 | `tools/validation/` | проверки `check_*.py` и их общий код, сами не запускаются; диск читает только `load.py` |
-| `tools/sync.py` | обновляет `min.json` и `max.json`, образцы в README, `.idea/jsonSchemas.xml` |
+| `tools/sync.py` | обновляет `min.json` и `max.json`, `.idea/jsonSchemas.xml` |
 | `tools/presets.py` | записывает описания пресетов, которые строит `tools/generation/presets.py` |
 | `tools/bundle.py` | проверяет репозиторий и собирает набор для плагина |
 | `tools/bundling/` | сборка набора из прочитанного репозитория: разделы, источник из Git, проверка ссылок; сам код не запускается |

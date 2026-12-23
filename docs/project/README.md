@@ -6,7 +6,7 @@
 
 | Делаешь | Читай | Запусти |
 |---------|-------|---------|
-| обсуждаешь или меняешь модель в `contracts/` | [contracts/README.md](contracts/README.md), затем [model.md](contracts/model.md), [files.md](contracts/files.md), [samples.md](contracts/samples.md), [format.md](contracts/format.md), [release.md](contracts/release.md); README сущности | `sync.py`, `validate.py` |
+| обсуждаешь, добавляешь или меняешь сущность в `contracts/`: модель или README | [contracts/README.md](contracts/README.md), затем [model.md](contracts/model.md), [files.md](contracts/files.md), [samples.md](contracts/samples.md), [format.md](contracts/format.md), [release.md](contracts/release.md); README сущности | `sync.py`, `validate.py` |
 | добавляешь компонент | строку выше, [new-component.md](contracts/new-component.md) и [figma/mapping.md](figma/mapping.md) | `sync.py`, `validate.py`, `typecheck`, `build` |
 | меняешь величины в `themes/` | [model.md](contracts/model.md), [values.md](contracts/values.md) | `validate.py` |
 | меняешь `figma.json` или отображение в Figma | [figma/mapping.md](figma/mapping.md), [figma/figma-json.md](figma/figma-json.md) | `validate.py` |

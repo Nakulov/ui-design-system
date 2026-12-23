@@ -1,20 +1,14 @@
 from pathlib import Path
 
-import pytest
-
 from registry.contracts import ROOT, Contract, Registry
-from validation.check_samples import check_sample_blocks, check_samples, check_screens
+from validation.check_samples import check_samples, check_screens
 from validation.repo import Repo
 
 FOLDER = Path("contracts/components/image")
 MIN, MAX, ICON = (FOLDER / f"samples/{name}.json" for name in ("min", "max", "icon"))
-README = FOLDER / "README.md"
 HOME = Path("screens/home.json")
-LINKS = "[min](samples/min.json) [max](samples/max.json)"
-BLOCK = '<!-- sample: samples/icon.json -->\n```json\n{\n  "Image": {\n    "id": "icon"\n  }\n}\n```'
 SMALL, FULL = {"Image": {"id": "id"}}, {"Image": {"id": "id", "label": "label"}}
 VALID = {MIN: SMALL, MAX: FULL, ICON: {"Image": {"id": "icon"}}}
-README_WHERE = "(docs/project/contracts/files.md, «README сущности»)"
 BADGE = Path("contracts/components/badge")
 
 BASE = Contract(
@@ -37,11 +31,6 @@ REGISTRY = Registry([BASE, IMAGE, HELPER])
 def samples(json: dict[Path, object], *broken: Path) -> list[str]:
     repo = Repo(files=frozenset({*json, *broken}), registry=REGISTRY, json=json)
     return [str(problem) for problem in check_samples(repo)]
-
-
-def blocks(text: str, *broken: Path) -> list[str]:
-    repo = Repo(files=frozenset({*VALID, *broken}), registry=REGISTRY, json=VALID, readmes={README: text})
-    return [str(problem) for problem in check_sample_blocks(repo)]
 
 
 def screen(value: object, path: Path = HOME) -> list[str]:
@@ -127,48 +116,6 @@ def test_component_sample_has_name_key() -> None:
     assert samples(VALID | {ICON: {"id": "icon"}}) == [
         f"{ICON}: образец компонента записывается объектом с ключом «Image»"
     ]
-
-
-def test_readme_up_to_date() -> None:
-    assert blocks(f"{LINKS}\n{BLOCK}") == []
-
-
-def test_readme_without_links() -> None:
-    assert blocks("") == [f"{README}: нет ссылки на samples/{name}.json {README_WHERE}" for name in ("min", "max")]
-
-
-def test_readme_block_stale() -> None:
-    assert blocks(f"{LINKS}\n{BLOCK}".replace('"icon"', '"old"'))[0].startswith(
-        f"{README}: блок образца не совпадает с файлом: python3 tools/sync.py\n"
-    )
-
-
-@pytest.mark.parametrize(
-    ("text", "message"),
-    [
-        ("```json\n{}\n```", f"строка 2: блок ```json без пометки <!-- sample: … --> {README_WHERE}"),
-        (
-            "<!-- sample: samples/min.json -->\n```json\n{}\n```",
-            f"строка 2: samples/min.json показывается ссылкой, а не блоком {README_WHERE}",
-        ),
-        ("<!-- sample: samples/icon.json -->", "строка 2: после пометки нет блока ```json"),
-        ("<!-- sample: samples/lost.json -->\n```json\n{}\n```", "строка 2: нет файла samples/lost.json"),
-        ("[a](samples/lost.json)", "строка 2: ссылка на несуществующий образец samples/lost.json"),
-    ],
-)
-def test_readme_markup(text: str, message: str) -> None:
-    assert blocks(f"{LINKS}\n{text}") == [f"{README}: {message}"]
-
-
-def test_readme_block_not_closed() -> None:
-    assert blocks(f"{LINKS}\n<!-- sample: samples/icon.json -->\n```json\n{{}}") == [
-        f"{README}: строка 3: блок ```json не закрыт",
-        f"{README}: строка 3: блок ```json без пометки <!-- sample: … --> {README_WHERE}",
-    ]
-
-
-def test_readme_not_compared_with_broken_samples() -> None:
-    assert blocks(f"{LINKS}\n[a](samples/lost.json)", FOLDER / "samples/broken.json") == []
 
 
 def test_valid_screen() -> None:

@@ -1,9 +1,9 @@
-"""Проверки образцов, их показа в README и демо-экранов (docs/project/contracts/files.md, «Образцы»)."""
+"""Проверки образцов и демо-экранов (docs/project/contracts/files.md, «Образцы»)."""
 
 from collections.abc import Iterator
 from pathlib import Path
 
-from generation.samples import dumps, generate, render, required_samples
+from generation.samples import dumps, generate, required_samples
 from registry.contracts import COMPONENT, LOWER_CAMEL, ROOT, SCREENS, Contract, Registry, has_default, takes_no_items
 from validation.problem import Problem
 from validation.repo import Json, Repo, contract_path
@@ -33,35 +33,6 @@ def check_samples(repo: Repo) -> Iterator[Problem]:
             if path in repo.json:
                 for message in _value_messages(repo.registry, contract, path.stem, repo.json[path]):
                     yield Problem(path, message)
-
-
-def check_sample_blocks(repo: Repo) -> Iterator[Problem]:
-    """Проверяет, что README ссылается на min и max, а блоки образцов совпадают с файлами.
-
-    Args:
-        repo: Содержимое репозитория.
-
-    Yields:
-        Ошибки разметки и устаревшие README.
-    """
-    for contract in repo.registry:
-        readme = contract_path(contract).with_name("README.md")
-        if contract.kind != "public" or readme not in repo.readmes:
-            continue
-        text = repo.readmes[readme]
-        for name in required_samples(contract):
-            if f"](samples/{name}.json)" not in text:
-                yield Problem(
-                    readme, f"нет ссылки на samples/{name}.json (docs/project/contracts/files.md, «README сущности»)"
-                )
-        paths = _samples(repo, readme.parent / "samples")
-        if any(path not in repo.json for path in paths):  # о битом образце сообщает загрузка
-            continue
-        expected, problems = render(text, {f"samples/{path.name}": dumps(repo.json[path]) for path in paths})
-        for problem in problems:
-            yield Problem(readme, problem)
-        if not problems and text != expected:
-            yield stale(readme, text, expected, "блок образца не совпадает с файлом: python3 tools/sync.py")
 
 
 def check_screens(repo: Repo) -> Iterator[Problem]:

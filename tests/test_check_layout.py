@@ -4,17 +4,10 @@ import pytest
 
 from generation import idea
 from registry.contracts import ROOT, Contract, Registry
-from validation.check_layout import (
-    README_SECTIONS,
-    check_contract_folders,
-    check_entities,
-    check_ide_schemas,
-    check_theme_names,
-)
+from validation.check_layout import check_contract_folders, check_entities, check_ide_schemas, check_theme_names
 from validation.repo import Repo
 
 ENTITY = "contracts/foundation/size"
-README = Path(ENTITY, "README.md")
 WHERE = "(docs/project/contracts/files.md, «Структура каталогов»)"
 README_WHERE = "(docs/project/contracts/files.md, «README сущности»)"
 
@@ -25,14 +18,6 @@ def files(*paths: str) -> Repo:
 
 def folders(path: str) -> list[str]:
     return [str(problem) for problem in check_contract_folders(files(path))]
-
-
-def readme(usage: str, sections: list[str] = README_SECTIONS) -> list[str]:
-    text = "# Size\n\n" + "".join(
-        f"## {title}\n\n{usage if i == 3 else 'Текст'}\n\n" for i, title in enumerate(sections)
-    )
-    repo = Repo(files=frozenset({Path(ENTITY, "Size.json"), README}), readmes={README: text})
-    return [str(problem) for problem in check_entities(repo)]
 
 
 def test_valid_folders() -> None:
@@ -86,48 +71,6 @@ def test_entity_name_contract_and_readme() -> None:
         f"contracts/core/Text_Field: нет главного контракта Text_Field.json {WHERE}",
         f"contracts/core/Text_Field: нет README.md {README_WHERE}",
     ]
-
-
-def test_readme_sections() -> None:
-    assert readme("", ["Назначение", "Примеры"]) == [
-        f"{README}: разделы ['Назначение', 'Примеры'], ожидаются {README_SECTIONS} {README_WHERE}"
-    ]
-
-
-def test_heading_inside_code_block_is_not_section() -> None:
-    sections = ["Назначение\n\n```md\n## Лишний\n```", *README_SECTIONS[1:]]
-
-    assert readme("Текст", sections) == []
-
-
-def test_usage_allowed_markdown() -> None:
-    assert readme("Абзац с `<b>` и **жирным**.\n\n- пункт [ссылка](a.md)\n  1. вложенный") == []
-
-
-@pytest.mark.parametrize(
-    ("usage", "line", "name"),
-    [
-        ("| a |\n|---|\n| b |", 17, "таблица"),
-        ("```\na\n```", 17, "блок кода"),
-        ("    отступ", 17, "блок кода"),
-        ("### Ещё", 17, "подзаголовок"),
-        ("- > цитата", 17, "цитата"),
-        ("Строка\nвторая ![a](a.png)", 18, "картинка"),
-        ("<div></div>", 17, "HTML"),
-        ("Строка с <b>тегом", 17, "HTML"),
-    ],
-)
-def test_usage_forbidden_markdown(usage: str, line: int, name: str) -> None:
-    assert readme(usage) == [
-        (
-            f"{README}:{line}: {name} в разделе «Рекомендации по использованию» — только абзацы, списки, "
-            f"код в строке, жирный и ссылки {README_WHERE}"
-        )
-    ]
-
-
-def test_unreadable_readme_not_checked() -> None:
-    assert list(check_entities(files(f"{ENTITY}/Size.json", f"{ENTITY}/README.md"))) == []
 
 
 def test_theme_name() -> None:
