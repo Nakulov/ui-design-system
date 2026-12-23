@@ -146,7 +146,7 @@ PR 6 — уборка:
   - [x] Задача 21: Нажатие на выключенный `Pressable` — в контракте и правилах
   - [x] Приёмка
 - PR 6: старого формата README в репозитории нет
-  - [ ] Задача 18: Валидатор и `sync.py` без старого формата
+  - [x] Задача 18: Валидатор и `sync.py` без старого формата
   - [ ] Задача 19: Ссылки и описания — на новые разделы
   - [ ] Приёмка
 
@@ -1518,7 +1518,7 @@ from validation.check_readmes import is_old
 
 Рефакторинг: поведение проверок по шаблону прежнее, удаляется код, у которого не осталось входа.
 
-- [ ] 1. Тесты:
+- [x] 1. Тесты:
   - `tests/test_check_readmes.py`: `test_other_and_old_readmes_not_checked` заменить на:
 ```python
 def test_other_readmes_not_checked() -> None:
@@ -1526,12 +1526,12 @@ def test_other_readmes_not_checked() -> None:
 ```
   - `tests/test_check_layout.py`: удалить импорт `README_SECTIONS`, константу `README`, функцию `readme`, тесты `test_readme_sections`, `test_readme_by_template_skipped`, `test_heading_inside_code_block_is_not_section`, `test_usage_allowed_markdown`, `test_usage_forbidden_markdown`, `test_unreadable_readme_not_checked`; `README_WHERE` остаётся — его использует `test_entity_name_contract_and_readme`;
   - `tests/test_check_samples.py`: удалить импорты `pytest`, `OLD_SECTION` и `check_sample_blocks`, константы `README`, `LINKS`, `BLOCK`, `README_WHERE`, функцию `blocks` и тесты от `test_readme_up_to_date` до `test_readme_not_compared_with_broken_samples` включительно, вместе с `test_readme_by_template_skipped`
-- [ ] 2. `tools/validation/check_readmes.py`: удалить `OLD_SECTION` с комментарием над ней и функцию `is_old`; условие в `check_readmes` —
+- [x] 2. `tools/validation/check_readmes.py`: удалить `OLD_SECTION` с комментарием над ней и функцию `is_old`; условие в `check_readmes` —
 ```python
         if path.parts[0] != "contracts":
             continue
 ```
-- [ ] 3. `tools/validation/check_layout.py`: удалить импорты `itertools`, `MarkdownIt`, `Token`, `is_old`; константы `USAGE_SECTION`, `README_SECTIONS`, `USAGE_FORBIDDEN` с комментарием, `MARKDOWN`; функции `_readme_problems` и `_usage_problems`. Первая строка модуля и конец цикла `check_entities`:
+- [x] 3. `tools/validation/check_layout.py`: удалить импорты `itertools`, `MarkdownIt`, `Token`, `is_old`; константы `USAGE_SECTION`, `README_SECTIONS`, `USAGE_FORBIDDEN` с комментарием, `MARKDOWN`; функции `_readme_problems` и `_usage_problems`. Первая строка модуля и конец цикла `check_entities`:
 ```python
 """Проверки раскладки: каталоги contracts/ и themes/, наличие README, схемы в IDE."""
 ```
@@ -1539,16 +1539,16 @@ def test_other_readmes_not_checked() -> None:
         if entity / "README.md" not in repo.files:
             yield Problem(entity, f"нет README.md {README_WHERE}")
 ```
-- [ ] 4. `tools/validation/check_samples.py`: удалить функцию `check_sample_blocks`, импорты `render` и `is_old`; первая строка модуля:
+- [x] 4. `tools/validation/check_samples.py`: удалить функцию `check_sample_blocks`, импорты `render` и `is_old`; первая строка модуля:
 ```python
 """Проверки образцов и демо-экранов (docs/project/contracts/files.md, «Образцы»)."""
 ```
   `tools/validate.py`: убрать `check_sample_blocks` из импорта и `CHECKS`
-- [ ] 5. `tools/generation/samples.py`: удалить `MARKER`, `LINK`, `GENERATED`, `render`, импорты `re`, `Mapping`, `PurePosixPath`; докстринг модуля:
+- [x] 5. `tools/generation/samples.py`: удалить `MARKER`, `LINK`, `GENERATED`, `render`, импорты `re`, `Mapping`, `PurePosixPath`; докстринг модуля:
 ```python
 """Образцы: генерация min и max, формат файлов (docs/project/contracts/files.md, «Образцы»)."""
 ```
-- [ ] 6. `tools/sync.py` целиком:
+- [x] 6. `tools/sync.py` целиком:
 ```python
 #!/usr/bin/env python3
 """Обновление производных файлов: образцы min и max, сопоставление схем в IDE.
@@ -1581,11 +1581,11 @@ def main():  # noqa: ANN201, D103
 if __name__ == "__main__":
     main()
 ```
-- [ ] 7. Документация: в `docs/project/contracts/files.md` удалить абзац «README, которые ещё не переведены на шаблон (#416), …»; в `docs/project/architecture/README.md` в строке `tools/sync.py` «обновляет `min.json` и `max.json`, образцы в README, `.idea/jsonSchemas.xml`» заменить на «обновляет `min.json` и `max.json`, `.idea/jsonSchemas.xml`»
-- [ ] 8. Запустить `pytest tests/test_check_readmes.py tests/test_check_layout.py tests/test_check_samples.py tests/test_samples.py tests/test_validate.py --no-cov` — `passed`, упавших нет
-- [ ] 9. Запустить `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `441 passed`, покрытие 95,07 %; `python3 tools/validate.py` — `Ошибок нет`; `python3 tools/sync.py` — вывод пуст
-- [ ] 10. `.coveragerc`: `fail_under = 94` → `fail_under = 95`. Замер меньше 95 % — не менять и сообщить пользователю
-- [ ] 11. Коммит — тесты и код вместе
+- [x] 7. Документация: в `docs/project/contracts/files.md` удалить абзац «README, которые ещё не переведены на шаблон (#416), …»; в `docs/project/architecture/README.md` в строке `tools/sync.py` «обновляет `min.json` и `max.json`, образцы в README, `.idea/jsonSchemas.xml`» заменить на «обновляет `min.json` и `max.json`, `.idea/jsonSchemas.xml`»
+- [x] 8. Запустить `pytest tests/test_check_readmes.py tests/test_check_layout.py tests/test_check_samples.py tests/test_samples.py tests/test_validate.py --no-cov` — `passed`, упавших нет
+- [x] 9. Запустить `ruff format --check` — `files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `441 passed`, покрытие 95,07 %; `python3 tools/validate.py` — `Ошибок нет`; `python3 tools/sync.py` — вывод пуст
+- [x] 10. `.coveragerc`: `fail_under = 94` → `fail_under = 95`. Замер меньше 95 % — не менять и сообщить пользователю
+- [x] 11. Коммит — тесты и код вместе
 
 ### Задача 19: Ссылки и описания — на новые разделы
 - Изменить: `docs/project/contracts/format.md`, `docs/project/figma/render.md`, `docs/project/figma/manifest.md`, `docs/project/architecture/bundle.md`

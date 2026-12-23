@@ -80,7 +80,5 @@ def test_broken_link(target: str) -> None:
     assert report(f"{INTRO}{WHEN}\n![a]({target})\n") == [f"{README}: ссылка на несуществующий файл {target} {WHERE}"]
 
 
-def test_other_and_old_readmes_not_checked() -> None:
-    texts = {Path("docs/README.md"): "# Docs\n", README: "# Badge\n\n## Назначение\n"}
-
-    assert list(check_readmes(Repo(readmes=texts))) == []
+def test_other_readmes_not_checked() -> None:
+    assert list(check_readmes(Repo(readmes={Path("docs/README.md"): "# Docs\n"}))) == []

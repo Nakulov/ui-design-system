@@ -23,7 +23,7 @@ from validation.check_layout import check_contract_folders, check_entities, chec
 from validation.check_presets import check_preset_cycles, check_preset_files, check_presets
 from validation.check_readmes import check_readmes
 from validation.check_releases import check_checklist, check_release_versions
-from validation.check_samples import check_sample_blocks, check_samples, check_screens
+from validation.check_samples import check_samples, check_screens
 from validation.check_values import check_themes, check_values
 from validation.load import load
 
@@ -43,7 +43,6 @@ CHECKS = (
     check_values,
     check_themes,
     check_samples,
-    check_sample_blocks,
     check_screens,
     check_preset_files,
     check_presets,

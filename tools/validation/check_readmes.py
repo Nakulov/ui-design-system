@@ -22,20 +22,6 @@ CODE_BLOCKS = ("fence", "code_block")
 EXTERNAL = re.compile(r"[a-z][a-z0-9+.-]*:")
 HEADING_TOKENS = 3  # открытие, текст и закрытие заголовка
 MARKDOWN = MarkdownIt("commonmark").enable("table")
-# До конца перевода README (#416): по этому разделу узнаётся README старого формата.
-OLD_SECTION = "## Назначение"
-
-
-def is_old(text: str) -> bool:
-    """Узнаёт README старого формата: его проверяют check_layout и check_samples.
-
-    Args:
-        text: Текст README.
-
-    Returns:
-        True, если README ещё не переведён на шаблон.
-    """
-    return OLD_SECTION in text.splitlines()
 
 
 def check_readmes(repo: Repo) -> Iterator[Problem]:
@@ -48,7 +34,7 @@ def check_readmes(repo: Repo) -> Iterator[Problem]:
         Отступления от шаблона.
     """
     for path, text in sorted(repo.readmes.items()):
-        if path.parts[0] != "contracts" or is_old(text):
+        if path.parts[0] != "contracts":
             continue
         tokens = MARKDOWN.parse(text)
         sections = _sections(tokens)
