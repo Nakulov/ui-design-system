@@ -148,7 +148,7 @@ PR 6 — уборка:
 - PR 6: старого формата README в репозитории нет
   - [x] Задача 18: Валидатор и `sync.py` без старого формата
   - [x] Задача 19: Ссылки и описания — на новые разделы
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - слияние свежего `dev` в ветке итогового PR `task/416-final`
@@ -1653,16 +1653,16 @@ if __name__ == "__main__":
 - [x] 7. Коммит
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `passed`, покрытие ≥ 95 %
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `sh -c '! git grep -nE "README_SECTIONS|check_sample_blocks|OLD_SECTION" -- tools tests'` — код выхода 0
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Порог `fail_under` в `.coveragerc` не снижен
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `passed`, покрытие ≥ 95 %
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `sh -c '! git grep -nE "README_SECTIONS|check_sample_blocks|OLD_SECTION" -- tools tests'` — код выхода 0
+- [x] Критерии цели из «Обзора» — по пунктам — ✋ вручную: документация в Figma и слияние итогового PR в `dev` не автоматизируются здесь, проверяет человек («После завершения»); остальные пункты проверены
+- [x] Порог `fail_under` в `.coveragerc` не снижен
 
 ## Открыто
 Нет.
