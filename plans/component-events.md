@@ -244,9 +244,9 @@ KotestKit.
   - [x] Задача 10: `Event` — открытый
   - [x] Приёмка
 - PR 5: правила открытого `oneOf` соблюдают контракты и продукт
-  - [ ] Задача 11: Правила открытого `oneOf` в валидаторе
-  - [ ] Задача 12: Набор событий компонента продукта
-  - [ ] Приёмка
+  - [x] Задача 11: Правила открытого `oneOf` в валидаторе
+  - [x] Задача 12: Набор событий компонента продукта
+  - [x] Приёмка
 - PR 6: событие возвращает результат взаимодействием
   - [ ] Задача 13: `results` в формате, схеме и валидаторе
   - [ ] Задача 14: Вывод взаимодействия
@@ -1502,7 +1502,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `docs/project/contracts/format.md` — правило 8 и «Компоненты и базовая модель»
 - Изменить: `.coveragerc:7` — порог
 
-- [ ] 1. Падающий тест: в `tests/test_check_contracts.py` после `test_overrides`:
+- [x] 1. Падающий тест: в `tests/test_check_contracts.py` после `test_overrides`:
   ```python
   EVENT = (
       "contracts/core/event/Event.json",
@@ -1560,9 +1560,9 @@ Kotlin не меняется: генератор у массива тип не �
           f"открытый oneOf: элементы ссылаются на один объект, без type и inline {COMPOSITION}"
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `assert [] == ['overrides: поле «events» не
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `assert [] == ['overrides: поле «events» не
   уточнено …']` и `assert [] == ['открытый oneOf: …']`.
-- [ ] 3. Минимальный код: в `check_contracts` (`:94-102`) после `*_variant_messages(repo.registry, contract),` —
+- [x] 3. Минимальный код: в `check_contracts` (`:94-102`) после `*_variant_messages(repo.registry, contract),` —
   `*_open_messages(repo.registry, contract),`; в `_component_messages` после `yield from _override_messages(registry,
   contract, base)` (`:328`) — `yield from _open_field_messages(registry, contract, base)`; функции после
   `_variant_messages`:
@@ -1598,10 +1598,10 @@ Kotlin не меняется: генератор у массива тип не �
      уточняет `variants` — списком или `[]`; без уточнения — ошибка `validate.py`: забытый список не принимает все
      варианты молча.
   ```
-- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — зелёный, код выхода 0;
+- [x] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
+- [x] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — зелёный, код выхода 0;
   по строке `TOTAL … N%` — `fail_under` в `.coveragerc`, если N больше текущего.
-- [ ] 6. Коммит «Валидатор проверяет открытый oneOf и уточнение его поля».
+- [x] 6. Коммит «Валидатор проверяет открытый oneOf и уточнение его поля».
 
 ### Задача 12: Набор событий компонента продукта
 - Создать: `kotlin/models/src/desktopTest/.../BannerEvent.kt` — набор `ProductBanner`
@@ -1609,7 +1609,7 @@ Kotlin не меняется: генератор у массива тип не �
 - Изменить: `kotlin/models/src/desktopTest/.../ProductBanner.kt:35-36` — поле `events`
 - Изменить: `kotlin/models/src/desktopTest/.../UiDesignJsonSpec.kt`, `UiDesignJsonSpecData.kt` — три теста
 
-- [ ] 1. Тест: в `UiDesignJsonSpecData.kt` (`FIRST_PAYLOAD`, `SECOND_PAYLOAD`, импорты `JsonPayload` и `JsonPrimitive`
+- [x] 1. Тест: в `UiDesignJsonSpecData.kt` (`FIRST_PAYLOAD`, `SECOND_PAYLOAD`, импорты `JsonPayload` и `JsonPrimitive`
   — из задачи 10; новый импорт `io.github.nakulov.uidesign.core.component.component`, `kotlinx.serialization.json.Json`):
   ```kotlin
   const val BANNER_EVENTS_JSON = """{"ProductBanner":{"title":"Скидка","events":[{"click":{"payload":1}},""" +
@@ -1661,7 +1661,7 @@ Kotlin не меняется: генератор у массива тип не �
           makeBannerJson().decodeFromString(serializer<Component>(), REPEATED_SWIPE_JSON)
       }
   ```
-- [ ] 2. Минимальный код. `BannerEvent.kt`:
+- [x] 2. Минимальный код. `BannerEvent.kt`:
   ```kotlin
   package io.github.nakulov.uidesign
 
@@ -1721,20 +1721,20 @@ Kotlin не меняется: генератор у массива тип не �
       @Serializable(with = UniqueVariantsSerializer::class)
       override val events: Set<BannerEvent>? = null,
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — зелёный.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — зелёный.
-- [ ] 5. Коммит «Компонент продукта пишет свой набор событий».
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — зелёный.
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :models:check` — зелёный.
+- [x] 5. Коммит «Компонент продукта пишет свой набор событий».
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — код выхода 0
-- [ ] Запустить `ruff check` — код выхода 0
-- [ ] Запустить `pytest` — код выхода 0
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: контракт компонента без уточнения `events` и открытый `oneOf` с разными объектами
+- [x] Запустить `ruff format --check` — код выхода 0
+- [x] Запустить `ruff check` — код выхода 0
+- [x] Запустить `pytest` — код выхода 0
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: контракт компонента без уточнения `events` и открытый `oneOf` с разными объектами
   — ошибки `validate.py` (тесты задачи 11); продукт разбирает свой набор (задача 12)
-- [ ] Крайние случаи обработаны: `[]` — уточнение принято; повтор события продукта — ошибка разбора
-- [ ] Документация: `format.md` — обновлён в задаче 11
+- [x] Крайние случаи обработаны: `[]` — уточнение принято; повтор события продукта — ошибка разбора
+- [x] Документация: `format.md` — обновлён в задаче 11
 
 ## PR 6: событие возвращает результат взаимодействием
 **Объём:** `format.md`, схема, `Constructs.kt`, валидатор и его тест — `results`; `runtime/Interaction.kt` и генератор
