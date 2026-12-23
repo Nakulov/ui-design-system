@@ -250,7 +250,7 @@ EXTENDS = {"extends": "core/component/Component"}
         ({"name": "gap", "default": 1}, EXTENDS, []),
         ({"name": "gap", "variants": ["a"]}, EXTENDS, []),
         ({"name": "gap", "default": 1}, {}, ["корень: 'extends' is a dependency of 'overrides'"]),
-        ({"name": "gap", "variants": []}, EXTENDS, ["overrides/0/variants: [] should be non-empty"]),
+        ({"name": "gap", "variants": []}, EXTENDS, []),
         (
             {"name": "gap", "variants": ["a", "a"]},
             EXTENDS,

@@ -251,11 +251,28 @@ def test_extends_not_base() -> None:
         ([{"name": "appearance", "variants": ["plain"], "default": "plain"}], []),
         ([*appearance("plain"), {"name": "gap", "default": "x"}], ["«gap».default: 'x' — не integer"]),
         ([*appearance("plain"), {"name": "gap", "default": 0}], ["«gap».default: 0 — меньше 1"]),
+        ([*appearance("plain"), {"name": "marks", "variants": ["plain"]}], []),
+        ([*appearance("plain"), {"name": "marks", "variants": []}], []),
+        (
+            [*appearance("plain"), {"name": "marks", "variants": ["glass"]}],
+            ["overrides «marks»: «glass» — не вариант Appearance"],
+        ),
+        (
+            [{"name": "appearance", "variants": []}],
+            [
+                f"overrides «appearance»: пустой variants только у массива {COMPONENTS}",
+                "при варианте selectable нужно обязательное свойство selected типа boolean",
+            ],
+        ),
     ],
 )
 def test_overrides(overrides: list[dict], messages: list[str]) -> None:
     path, base = COMPONENT
-    extra = [prop("id", required=False, type="string"), prop("gap", required=True, type="integer", min=1)]
+    extra = [
+        prop("id", required=False, type="string"),
+        prop("gap", required=True, type="integer", min=1),
+        prop("marks", required=False, type="array", items={"$ref": "core/appearance/Appearance"}),
+    ]
     with_id = (path, base | {"properties": [*base["properties"], *extra]})
 
     assert report(with_id, APPEARANCE, image(overrides=overrides)) == messages

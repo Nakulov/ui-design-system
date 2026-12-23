@@ -71,6 +71,7 @@ KotestKit.
   `_field_target(registry, owner, prop) -> Contract | None`
 - Изменить: `tests/test_check_contracts.py:230-261` — случаи уточнения массива и пустого `variants`
 - Изменить: `schemas/contract.schema.json:647` — `variants` уточнения может быть пустым
+- Изменить: `tests/test_load.py:253` — схема принимает пустой `variants`
 - Изменить: `tools/generation/samples.py:67-70` — образец массива из `variants`, при `[]` поля нет
 - Изменить: `tests/test_samples.py` — образец массива с `variants`
 - Изменить: `docs/project/contracts/format.md:425-436` — `variants` у массива, пустой — только у массива
@@ -216,10 +217,10 @@ KotestKit.
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: уточнение ограничивает варианты элементов массива
-  - [ ] Задача 1: Валидатор деревьев сверяет элементы массива с `variants`
-  - [ ] Задача 2: Уточнение массива и пустой `variants` в правилах контракта
-  - [ ] Задача 3: Образец массива — из `variants`
-  - [ ] Приёмка
+  - [x] Задача 1: Валидатор деревьев сверяет элементы массива с `variants`
+  - [x] Задача 2: Уточнение массива и пустой `variants` в правилах контракта
+  - [x] Задача 3: Образец массива — из `variants`
+  - [x] Приёмка
 - PR 2: события компонента — списком в его контракте
   - [ ] Задача 4: Списки событий семи компонентов
   - [ ] Приёмка
@@ -257,7 +258,7 @@ KotestKit.
 - Изменить: `tools/registry/contracts.py:691-692` — проверка варианта элемента
 - Изменить: `tests/test_contracts.py` — случаи после `test_overrides_narrow_base_fields` (`:239-244`)
 
-- [ ] 1. Падающий тест: элемент массива не из `variants` уточнения — ошибка с индексом; пустой `variants` — любой
+- [x] 1. Падающий тест: элемент массива не из `variants` уточнения — ошибка с индексом; пустой `variants` — любой
   элемент ошибка, без поля — ошибок нет. В `tests/test_contracts.py` после `test_overrides_narrow_base_fields`:
   ```python
   MARKS_BASE = {
@@ -299,9 +300,9 @@ KotestKit.
 
       assert list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge")) == messages
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `assert [] == ['badge.marks[0]: «control» вне variants (plain)']`
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `assert [] == ['badge.marks[0]: «control» вне variants (plain)']`
   (и тот же вид у случая `[]` с `plain`).
-- [ ] 3. Минимальный код: в `property_value_errors` (`contracts.py:691-692`) цикл по элементам (строки `kind` выше
+- [x] 3. Минимальный код: в `property_value_errors` (`contracts.py:691-692`) цикл по элементам (строки `kind` выше
   не трогать) —
   ```python
           for i, item in enumerate(value):
@@ -311,19 +312,20 @@ KotestKit.
                   yield from variant_errors(item, prop["variants"], f"{at}[{i}]")
   ```
   Docstring `variant_errors` (`:233-245`): в `Args` строку `value:` дополнить — «…; у массива — его элемент».
-- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_contracts.py --no-cov` — зелёный.
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — зелёный (`ruff check` сообщает `C901` у
+- [x] 4. Запустить `ruff format`, затем `pytest tests/test_contracts.py --no-cov` — зелёный.
+- [x] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — зелёный (`ruff check` сообщает `C901` у
   `property_value_errors` — вынести цикл по элементам в метод `item_errors(self, prop, kind, value, at)` с тем же
   телом; правило в `noqa` не добавлять, PY-LINT-7).
-- [ ] 6. Коммит «Валидатор деревьев сверяет элементы массива с variants уточнения».
+- [x] 6. Коммит «Валидатор деревьев сверяет элементы массива с variants уточнения».
 
 ### Задача 2: Уточнение массива и пустой `variants` в правилах контракта
 - Изменить: `tools/validation/check_contracts.py:359-368` — `_narrowed_variant_messages` по полю или элементам; новая `_field_target`
 - Изменить: `tests/test_check_contracts.py:230-261` — случаи `test_overrides`
 - Изменить: `schemas/contract.schema.json:644-652` — без `minItems` у `variants`
+- Изменить: `tests/test_load.py:253` — случай `test_overrides_checked_by_schema` с пустым `variants`
 - Изменить: `docs/project/contracts/format.md:425-436` — правило
 
-- [ ] 1. Падающий тест: в `test_overrides` (`tests/test_check_contracts.py`) в `extra` (`:258`) добавить поле-массив
+- [x] 1. Падающий тест: в `test_overrides` (`tests/test_check_contracts.py`) в `extra` (`:258`) добавить поле-массив
   ```python
       extra = [
           prop("id", required=False, type="string"),
@@ -349,9 +351,9 @@ KotestKit.
   ```
   Второе сообщение последнего случая — прежнее правило: пустой `variants` у `appearance` `_appearance_variants`
   (`:371-375`) читает как «все варианты».
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: у `marks` — `['overrides «marks»: variants
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: у `marks` — `['overrides «marks»: variants
   только у поля типа enum или oneOf (…)']` вместо `[]`; у пустого `appearance` нет сообщения о пустом `variants`.
-- [ ] 3. Минимальный код: в `check_contracts.py` заменить `_narrowed_variant_messages` (`:359-368`) и добавить
+- [x] 3. Минимальный код: в `check_contracts.py` заменить `_narrowed_variant_messages` (`:359-368`) и добавить
   `_field_target` после неё:
   ```python
   def _narrowed_variant_messages(registry: Registry, base: Contract, prop: dict[str, Json], where: str) -> Iterator[str]:
@@ -390,16 +392,25 @@ KotestKit.
   ```
   В абзаце «Без уточнения…» (`:432`): «Если вариант в `variants` один» → «Если у одиночного поля вариант в `variants`
   один».
-- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — зелёный, код выхода 0.
-- [ ] 6. Коммит «Уточнение overrides принимает массив и пустой variants у массива».
+- [x] 4. Запустить `ruff format`, затем `pytest tests/test_check_contracts.py --no-cov` — зелёный.
+- [x] 5. В `test_overrides_checked_by_schema` (`tests/test_load.py:253`) — схема больше не отвергает пустой `variants`,
+  запрет у одиночного поля проверяет `validate.py` (шаг 1): было
+  ```python
+          ({"name": "gap", "variants": []}, EXTENDS, ["overrides/0/variants: [] should be non-empty"]),
+  ```
+  → стало
+  ```python
+          ({"name": "gap", "variants": []}, EXTENDS, []),
+  ```
+- [x] 6. Запустить `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — зелёный, код выхода 0.
+- [x] 7. Коммит «Уточнение overrides принимает массив и пустой variants у массива».
 
 ### Задача 3: Образец массива — из `variants`
 - Изменить: `tools/generation/samples.py:67-70` — `allowed` у массива, пустой — без поля
 - Изменить: `tests/test_samples.py` — после `test_overrides_in_component_sample` (`:50-55`)
 - Изменить: `.coveragerc:7` — порог по замеру
 
-- [ ] 1. Падающий тест: в `tests/test_samples.py` после `test_overrides_in_component_sample`:
+- [x] 1. Падающий тест: в `tests/test_samples.py` после `test_overrides_in_component_sample`:
   ```python
   SHAPES = {
       "name": "Component",
@@ -433,9 +444,9 @@ KotestKit.
       assert generate(registry, registry.by_id["components/badge/Badge"], "max") == {"Badge": expected}
   ```
   Импорт `pytest`, `ROOT`, `Contract`, `Registry` — добавить к импортам файла, если какого-то нет.
-- [ ] 2. Запустить `pytest tests/test_samples.py --no-cov` — падает: `{'Badge': {'marks': [{'round': 1}]}} == {'Badge':
+- [x] 2. Запустить `pytest tests/test_samples.py --no-cov` — падает: `{'Badge': {'marks': [{'round': 1}]}} == {'Badge':
   {'marks': [{'square': 1}]}}` и `{'Badge': {'marks': [{'round': 1}]}} == {'Badge': {}}`.
-- [ ] 3. Минимальный код: ветка массива в `samples.py:67-70` —
+- [x] 3. Минимальный код: ветка массива в `samples.py:67-70` —
   ```python
                   elif prop.get("type") == "array":
                       if prop.get("variants") == []:
@@ -446,25 +457,25 @@ KotestKit.
                       item = registry.resolve(owner, items["$ref"]) if "$ref" in items else items["type"]
                       result[prop["name"]] = [value(item, prop["name"], allowed=prop.get("variants"))]
   ```
-- [ ] 4. Запустить `ruff format`, затем `pytest tests/test_samples.py --no-cov` — зелёный.
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — зелёный (`ruff check` сообщает у `value` правило
+- [x] 4. Запустить `ruff format`, затем `pytest tests/test_samples.py --no-cov` — зелёный.
+- [x] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — зелёный (`ruff check` сообщает у `value` правило
   сложности — вынести ветку массива во вложенную функцию `array_value(owner, prop)` с тем же телом, возврат `None` при
   `variants == []` и проверка `is not None` перед записью в `result`; `noqa` не пополнять, PY-LINT-7). По строке
   `TOTAL … N%` вывода `pytest`: если N (округлённое вниз) больше `fail_under = 94` в `.coveragerc` — поставить
   `fail_under = N`.
-- [ ] 6. Коммит «Образец массива берёт варианты из уточнения».
+- [x] 6. Коммит «Образец массива берёт варианты из уточнения».
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — код выхода 0
-- [ ] Запустить `ruff check` — код выхода 0
-- [ ] Запустить `pytest` — код выхода 0
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: тесты задач 1–3 — элемент массива вне `variants` отклонён, образец берёт вариант
+- [x] Запустить `ruff format --check` — код выхода 0
+- [x] Запустить `ruff check` — код выхода 0
+- [x] Запустить `pytest` — код выхода 0
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: тесты задач 1–3 — элемент массива вне `variants` отклонён, образец берёт вариант
   из `variants`
-- [ ] Крайние случаи обработаны: пустой `variants` у массива — без ошибок и без поля в образце; у одиночного поля —
+- [x] Крайние случаи обработаны: пустой `variants` у массива — без ошибок и без поля в образце; у одиночного поля —
   ошибка
-- [ ] Документация: `format.md` — обновлён в задаче 2
+- [x] Документация: `format.md` — обновлён в задаче 2
 
 ## PR 2: события компонента — списком в его контракте
 **Объём:** семь контрактов компонентов и три `max.json` — списки событий; README события, `TextField` и `Pressable` —

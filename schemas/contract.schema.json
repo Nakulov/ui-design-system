@@ -642,9 +642,8 @@
           "$ref": "#/$defs/lowerCamelCaseName"
         },
         "variants": {
-          "description": "Варианты enum или oneOf, которые поле принимает в этом компоненте; что это варианты типа поля, проверяет tools/validate.py.",
+          "description": "Варианты enum или oneOf, которые поле или элементы массива принимают в этом компоненте; что это варианты типа поля и что пустой список — только у массива, проверяет tools/validate.py.",
           "type": "array",
-          "minItems": 1,
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/lowerCamelCaseName"
