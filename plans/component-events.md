@@ -242,7 +242,7 @@ KotestKit.
   - [x] Приёмка
 - PR 4: у компонента в Kotlin — свой тип набора событий
   - [x] Задача 10: `Event` — открытый
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: правила открытого `oneOf` соблюдают контракты и продукт
   - [ ] Задача 11: Правила открытого `oneOf` в валидаторе
   - [ ] Задача 12: Набор событий компонента продукта
@@ -1478,19 +1478,19 @@ Kotlin не меняется: генератор у массива тип не �
 - [x] 7. Коммит «Event — открытый oneOf, у компонентов — свои наборы событий».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `pytest` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `kotlin/models/build/generated/contracts/commonMain/.../components/text/Text.kt`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `pytest` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `kotlin/models/build/generated/contracts/commonMain/.../components/text/Text.kt`
   — `override val events: Set<TextEvent>?`, рядом `TextEvent.kt` и `TextEventSerializer.kt`; `core/event/Event.kt` —
   `public interface Event`, `EventSerializer.kt` нет
-- [ ] Чужое событие не компилируется — вручную: временный тест в `kotlin/models/src/desktopTest` с
+- [x] Чужое событие не компилируется — вручную: временный тест в `kotlin/models/src/desktopTest` с
   `Text(…, events = setOf(TextFieldEvent.Change(payload = JsonPayload(json = JsonPrimitive(value = 1)))))`;
   `kotlin/gradlew -p kotlin :models:compileTestKotlinDesktop` падает с `Argument type mismatch` (или `Type mismatch`);
   временный тест удалить, не коммитить
-- [ ] Крайние случаи обработаны: `BadgeEvent.kt` — пустой `sealed interface`, сериализатор с `emptyList()`; образцы
+- [x] Крайние случаи обработаны: `BadgeEvent.kt` — пустой `sealed interface`, сериализатор с `emptyList()`; образцы
   `core/event/samples/` в `SamplesSpec.kt` нет
-- [ ] Документация: `format.md`, README события и компонентов — обновлены в задаче 10
+- [x] Документация: `format.md`, README события и компонентов — обновлены в задаче 10
 
 ## PR 5: правила открытого `oneOf` соблюдают контракты и продукт
 **Объём:** `tools/validation/check_contracts.py` и его тест — форма открытого `oneOf` и обязательное уточнение;
