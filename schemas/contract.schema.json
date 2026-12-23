@@ -68,6 +68,10 @@
         "$ref": "#/$defs/oneOfItem"
       }
     },
+    "open": {
+      "description": "Открытый oneOf: варианты дополняет продукт (docs/project/contracts/format.md, «Композиция типов», правило 8); форму элементов проверяет tools/validate.py.",
+      "const": true
+    },
     "extends": {
       "description": "Ссылка на базовую модель — контракт типа base (docs/project/contracts/format.md, «Компоненты и базовая модель»); тип контракта по ссылке проверяет валидатор.",
       "$ref": "#/$defs/ref"
@@ -428,6 +432,20 @@
           ]
         }
       }
+    },
+    {
+      "if": {
+        "required": [
+          "open"
+        ]
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "const": "oneOf"
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -642,12 +660,22 @@
           "$ref": "#/$defs/lowerCamelCaseName"
         },
         "variants": {
-          "description": "Варианты enum или oneOf, которые поле принимает в этом компоненте; что это варианты типа поля, проверяет tools/validate.py.",
+          "description": "Варианты enum или oneOf, которые поле или элементы массива принимают в этом компоненте; что это варианты типа поля и что пустой список — только у массива, проверяет tools/validate.py.",
           "type": "array",
-          "minItems": 1,
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/lowerCamelCaseName"
+          }
+        },
+        "results": {
+          "description": "Результат вариантов поля открытого oneOf: ключ — вариант из variants, значение — тип, как у элемента массива (docs/project/contracts/format.md, «Компоненты и базовая модель»); поле и ключи проверяет tools/validate.py.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/lowerCamelCaseName"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/arrayItems"
           }
         },
         "default": {
@@ -658,6 +686,11 @@
         }
       },
       "additionalProperties": false,
+      "dependentRequired": {
+        "results": [
+          "variants"
+        ]
+      },
       "anyOf": [
         {
           "required": [

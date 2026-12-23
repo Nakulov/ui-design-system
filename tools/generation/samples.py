@@ -10,7 +10,7 @@ import re
 from collections.abc import Mapping
 from pathlib import PurePosixPath
 
-from registry.contracts import NAMED, has_default
+from registry.contracts import NAMED, has_default, takes_no_items
 
 # Величины-заглушки примитивных типов без подсказки sample; name — имя ближайшего свойства или варианта
 # (docs/project/contracts/files.md, «Образцы»).
@@ -65,9 +65,13 @@ def generate(registry, contract, mode):  # noqa: ANN001, ANN201, C901
                 if "sample" in prop:
                     result[prop["name"]] = prop["sample"]
                 elif prop.get("type") == "array":
+                    if takes_no_items(prop):
+                        # Уточнение без вариантов: элементов нет, а пустой массив не используется
+                        # (docs/project/contracts/format.md, «Запись значений», правило 5).
+                        continue
                     items = prop["items"]
                     item = registry.resolve(owner, items["$ref"]) if "$ref" in items else items["type"]
-                    result[prop["name"]] = [value(item, prop["name"])]
+                    result[prop["name"]] = [value(item, prop["name"], allowed=prop.get("variants"))]
                 else:
                     target = registry.resolve(owner, prop["$ref"]) if "$ref" in prop else prop["type"]
                     # Уточнение overrides сужает варианты поля базовой модели

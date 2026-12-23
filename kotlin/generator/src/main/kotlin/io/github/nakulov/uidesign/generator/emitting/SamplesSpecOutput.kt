@@ -102,21 +102,20 @@ internal class SamplesSpecOutput(
         )
     }
 
-    // Образец — `<слой>/<сущность>/samples/<имя>.json`; путь ресурса — путь образца от contracts/.
+    // Образец — `<слой>/<сущность>/samples/<имя>.json`; путь ресурса — путь образца от contracts/. Образец открытого
+    // `oneOf` не разбирается: классы вариантов задают наборы (format.md, «Композиция типов», правило 8).
     private fun getSamples(): List<Pair<String, Name>> {
-        val roots = declarations.filter { declaration -> isEntityType(declaration) }
-            .associate { declaration ->
-                declaration.name
-                    .entity to getRoot(declaration)
-            }
+        val types = declarations.filter { declaration -> isEntityType(declaration) }
+            .associateBy { declaration -> declaration.name.entity }
         return contractPaths.map { path -> path.split(PATH_SEPARATOR) }
             .filter { parts -> parts.size == SAMPLE_DEPTH && parts[SAMPLES_INDEX] == SAMPLES }
-            .map { parts ->
-                val entity = parts.take(n = SAMPLES_INDEX)
-                    .joinToString(separator = PATH_SEPARATOR)
-                parts.joinToString(separator = PATH_SEPARATOR) to roots.getValue(entity)
-            }
+            .map { parts -> parts.joinToString(separator = PATH_SEPARATOR) to types.getValue(getEntity(parts)) }
+            .filterNot { (_, declaration) -> declaration is Declaration.OpenType }
+            .map { (path, declaration) -> path to getRoot(declaration) }
     }
+
+    private fun getEntity(parts: List<String>): String = parts.take(n = SAMPLES_INDEX)
+        .joinToString(separator = PATH_SEPARATOR)
 
     // Публичный тип сущности — с именем сущности: `components/textField` → `TextField`, `core/event` → `Event`.
     private fun isEntityType(declaration: Declaration): Boolean {

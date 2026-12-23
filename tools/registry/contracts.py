@@ -213,6 +213,21 @@ def has_default(prop):  # noqa: ANN001, ANN201
     return "default" in prop or "defaultsTo" in prop
 
 
+def takes_no_items(prop: dict[str, Any]) -> bool:
+    """Поле-массив, которому уточнение компонента не оставило вариантов: в данных его нет.
+
+    Пустой массив не используется (docs/project/contracts/format.md, «Запись значений», правило 5; «Компоненты и
+    базовая модель»).
+
+    Args:
+        prop: Свойство после `narrowed`.
+
+    Returns:
+        True, если у массива `variants` уточнения пустой.
+    """
+    return prop.get("type") == "array" and prop.get("variants") == []
+
+
 def narrowed(prop: dict[str, Any], override: dict[str, Any] | None) -> dict[str, Any]:
     """Свойство базовой модели с уточнением компонента.
 
@@ -236,7 +251,8 @@ def variant_errors(value: object, variants: list[str], at: str) -> Iterator[str]
     Компоненты — docs/project/contracts/format.md, «Компоненты и базовая модель».
 
     Args:
-        value: Верно записанное значение `enum` или `oneOf`: имя варианта или объект с одним ключом.
+        value: Верно записанное значение `enum` или `oneOf`: имя варианта или объект с одним ключом; у массива —
+            его элемент.
         variants: Варианты, которые поле принимает в компоненте.
         at: Путь к значению.
 
@@ -689,7 +705,10 @@ class Registry:  # noqa: D101
         if kind is None:
             return
         for i, item in enumerate(value):
-            yield from self.value_errors(item, kind, f"{at}[{i}]")
+            errors = list(self.value_errors(item, kind, f"{at}[{i}]"))
+            yield from errors
+            if not errors and "variants" in prop:
+                yield from variant_errors(item, prop["variants"], f"{at}[{i}]")
         if prop.get("uniqueVariants"):
             names = [next(iter(item)) if isinstance(item, dict) else item for item in value]
             for name in {n for n in names if names.count(n) > 1}:

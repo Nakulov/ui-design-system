@@ -4,7 +4,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from generation.samples import dumps, generate, render, required_samples
-from registry.contracts import COMPONENT, LOWER_CAMEL, ROOT, SCREENS, Contract, Registry, has_default
+from registry.contracts import COMPONENT, LOWER_CAMEL, ROOT, SCREENS, Contract, Registry, has_default, takes_no_items
 from validation.check_readmes import is_old
 from validation.problem import Problem
 from validation.repo import Json, Repo, contract_path
@@ -113,7 +113,7 @@ def _value_messages(registry: Registry, contract: Contract, name: str, value: Js
     for owner, node, at in registry.objects(value, kind, "модель"):
         properties = registry.properties(owner)
         optional = [p["name"] for p in properties if (not p["required"] or has_default(p)) and p["name"] in node]
-        missing = [p["name"] for p in properties if p["name"] not in node]
+        missing = [p["name"] for p in properties if p["name"] not in node and not takes_no_items(p)]
         if name == "min" and optional:
             yield f"{at}: в min только обязательные свойства без default и defaultsTo, лишние: {', '.join(optional)}"
         if name == "max" and missing:
