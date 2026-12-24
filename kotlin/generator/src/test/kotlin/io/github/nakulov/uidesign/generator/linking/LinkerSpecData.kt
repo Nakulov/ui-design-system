@@ -43,6 +43,9 @@ const val THIRD_PROP = "z"
 const val SKIPPED_REF = "core/d/D"
 const val RELEASED = "released"
 const val NOT_RELEASED = "notReleased"
+const val RELEASE_VERSION = "1.5"
+const val IOS = "ios"
+const val FIGMA = "figma"
 const val OFFSET_TYPE = "Offset"
 const val OFFSET = "offset"
 const val NO_VALUE_MESSAGE = "contracts/core/g/G.json, values[0]: у значения нет value"
@@ -92,7 +95,7 @@ internal fun makeSpacingSources(): List<ContractSource> {
         makeSource(id = "$SPACING_ENTITY/$SPACING_TYPE", isPublic = true) {
             put(key = Constructs.TYPE, value = Constructs.ONE_OF)
             putJsonArray(key = Constructs.ONE_OF) {
-                add(makeInlineElement(ref = SPACING_SCALE_TYPE))
+                add(makeReleasedScaleElement())
                 add(makeElement(ref = SPACING_CUSTOM_TYPE, name = Constructs.CUSTOM))
             }
         },
@@ -123,11 +126,27 @@ internal fun makeSpacingSources(): List<ContractSource> {
     )
 }
 
+private fun makeReleasedScaleElement(): JsonObject {
+    return buildJsonObject {
+        put(key = Constructs.REF, value = SPACING_SCALE_TYPE)
+        put(key = Constructs.INLINE, value = true)
+        putJsonObject(key = Constructs.RELEASE_VERSIONS) {
+            put(key = Constructs.ANDROID, value = RELEASED)
+            put(key = IOS, value = NOT_RELEASED)
+        }
+    }
+}
+
+// Платформы значения и `inline`-элемента совпадают частично: `android` — у обоих, `figma` и `ios` — у одного.
 private fun makeZeroValue(): JsonObject {
     return buildJsonObject {
         put(key = Constructs.NAME, value = ZERO_ENTRY)
         put(key = Constructs.DESCRIPTION, value = ZERO_DESCRIPTION)
         put(key = Constructs.VALUE, value = 0)
+        putJsonObject(key = Constructs.RELEASE_VERSIONS) {
+            put(key = Constructs.ANDROID, value = NOT_RELEASED)
+            put(key = FIGMA, value = RELEASED)
+        }
     }
 }
 
@@ -146,12 +165,36 @@ internal fun makeSpacingDeclarations(): List<Declaration> {
                 Variant.Empty(
                     name = ZERO_ENTRY,
                     value = makeIntegerLiteral(number = 0),
-                    documentation = Documentation(description = ZERO_DESCRIPTION),
+                    documentation = makeZeroDocumentation(),
                 ),
-                Variant.Empty(name = XS2_ENTRY, value = makeIntegerLiteral(number = 2)),
+                Variant.Empty(
+                    name = XS2_ENTRY,
+                    value = makeIntegerLiteral(number = 2),
+                    documentation = makeXs2Documentation(),
+                ),
                 Variant.Data(name = Constructs.CUSTOM, fields = listOf(value)),
             ),
             shared = TypeUse.Primitive(kind = Constructs.INTEGER),
+        ),
+    )
+}
+
+private fun makeZeroDocumentation(): Documentation {
+    return Documentation(
+        description = ZERO_DESCRIPTION,
+        releases = listOf(
+            Release(platform = Constructs.ANDROID, status = NOT_RELEASED),
+            Release(platform = FIGMA, status = RELEASED),
+            Release(platform = IOS, status = NOT_RELEASED),
+        ),
+    )
+}
+
+private fun makeXs2Documentation(): Documentation {
+    return Documentation(
+        releases = listOf(
+            Release(platform = Constructs.ANDROID, status = RELEASED),
+            Release(platform = IOS, status = NOT_RELEASED),
         ),
     )
 }
@@ -204,7 +247,7 @@ private fun makeAppearanceSource(): ContractSource {
     return makeSource(id = APPEARANCE_REF, isPublic = true) {
         put(key = Constructs.TYPE, value = Constructs.ONE_OF)
         putJsonArray(key = Constructs.ONE_OF) {
-            add(makeElement(ref = APPEARANCE_PLAIN_TYPE, name = PLAIN))
+            add(makeReleasedPlainElement())
             add(
                 buildJsonObject {
                     put(key = Constructs.NAME, value = FILL_VARIANT)
@@ -213,6 +256,15 @@ private fun makeAppearanceSource(): ContractSource {
                 },
             )
         }
+    }
+}
+
+// Вариант со своим объектом: описание — у объекта, версии — у элемента.
+private fun makeReleasedPlainElement(): JsonObject {
+    return buildJsonObject {
+        put(key = Constructs.REF, value = APPEARANCE_PLAIN_TYPE)
+        put(key = Constructs.NAME, value = PLAIN)
+        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(RELEASED))
     }
 }
 
@@ -323,7 +375,7 @@ private fun makeAppearanceDeclaration(): Declaration {
             Variant.Data(
                 name = PLAIN,
                 fields = listOf(clip),
-                documentation = Documentation(description = PLAIN_DESCRIPTION),
+                documentation = makeReleasedDocumentation(status = RELEASED).copy(description = PLAIN_DESCRIPTION),
             ),
             makeDescribedVariant(name = FILL_VARIANT, field = fill).copy(isValue = true),
         ),
@@ -396,7 +448,11 @@ internal fun makeSkippedSources(): List<ContractSource> {
 private fun makeSkippedPropsSource(): ContractSource {
     return makeSource(id = "core/c/C", isPublic = true) {
         put(key = Constructs.TYPE, value = Constructs.OBJECT)
-        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(RELEASED))
+        putJsonObject(key = Constructs.RELEASE_VERSIONS) {
+            put(key = Constructs.ANDROID, value = RELEASED)
+            put(key = IOS, value = NOT_RELEASED)
+            put(key = FIGMA, value = Constructs.WILL_NOT_BE_RELEASED)
+        }
         putJsonArray(key = Constructs.PROPERTIES) {
             add(
                 makeProp(name = FIRST_PROP) {
@@ -432,17 +488,57 @@ internal fun makeSkippedDeclarations(): List<Declaration> {
     return listOf(
         Declaration.ObjectType(
             name = Name(entity = "core/c", simple = "C"),
-            fields = listOf(integer.copy(name = FIRST_PROP), integer.copy(name = THIRD_PROP)),
+            fields = listOf(
+                integer.copy(
+                    name = FIRST_PROP,
+                    documentation = makeReleasedDocumentation(status = RELEASED, version = RELEASE_VERSION),
+                ),
+                integer.copy(name = THIRD_PROP, documentation = makeReleasedDocumentation(status = NOT_RELEASED)),
+            ),
+            documentation = makePlatformsDocumentation(),
         ),
         Declaration.EnumType(
             name = Name(entity = "core/e", simple = "E"),
-            entries = listOf(Variant.Empty(name = KEPT)),
+            entries = listOf(
+                Variant.Empty(
+                    name = KEPT,
+                    documentation = makeReleasedDocumentation(status = NOT_RELEASED, version = RELEASE_VERSION),
+                ),
+            ),
         ),
         Declaration.UnionType(
             name = Name(entity = "core/f", simple = "F"),
-            variants = listOf(makeDescribedVariant(name = KEPT, field = integer).copy(isValue = true)),
+            variants = listOf(makeReleasedVariant(integer)),
         ),
     )
+}
+
+private fun makePlatformsDocumentation(): Documentation {
+    return Documentation(
+        releases = listOf(
+            Release(platform = Constructs.ANDROID, status = RELEASED),
+            Release(platform = IOS, status = NOT_RELEASED),
+            Release(platform = FIGMA, status = Constructs.WILL_NOT_BE_RELEASED),
+        ),
+    )
+}
+
+private fun makeReleasedVariant(field: Field): Variant.Data {
+    return Variant.Data(
+        name = KEPT,
+        fields = listOf(field),
+        isValue = true,
+        documentation = makeReleasedDocumentation(status = RELEASED).copy(description = VARIANT_DESCRIPTION),
+    )
+}
+
+private fun makeReleasedDocumentation(status: String, version: String? = null): Documentation {
+    val release = Release(
+        platform = Constructs.ANDROID,
+        status = status,
+        version = version,
+    )
+    return Documentation(releases = listOf(release))
 }
 
 private fun makeReleasedIntegerElement(name: String): JsonObject {
@@ -480,7 +576,10 @@ private fun makeAndroidStatus(status: String): JsonObject {
 
 private fun makeAndroidVersioned(status: String): JsonObject {
     return buildJsonObject {
-        putJsonObject(key = Constructs.ANDROID) { put(key = Constructs.STATUS, value = status) }
+        putJsonObject(key = Constructs.ANDROID) {
+            put(key = Constructs.STATUS, value = status)
+            put(key = Constructs.VERSION, value = RELEASE_VERSION)
+        }
     }
 }
 

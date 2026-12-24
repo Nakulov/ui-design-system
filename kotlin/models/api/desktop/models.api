@@ -4221,6 +4221,34 @@ public abstract interface annotation class io/github/nakulov/uidesign/runtime/do
 	public abstract fun description ()Ljava/lang/String;
 }
 
+public final class io/github/nakulov/uidesign/runtime/documentation/Platform : java/lang/Enum {
+	public static final field ANDROID Lio/github/nakulov/uidesign/runtime/documentation/Platform;
+	public static final field FIGMA Lio/github/nakulov/uidesign/runtime/documentation/Platform;
+	public static final field IOS Lio/github/nakulov/uidesign/runtime/documentation/Platform;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/runtime/documentation/Platform;
+	public static fun values ()[Lio/github/nakulov/uidesign/runtime/documentation/Platform;
+}
+
+public abstract interface annotation class io/github/nakulov/uidesign/runtime/documentation/Release : java/lang/annotation/Annotation {
+	public abstract fun platform ()Lio/github/nakulov/uidesign/runtime/documentation/Platform;
+	public abstract fun status ()Lio/github/nakulov/uidesign/runtime/documentation/ReleaseStatus;
+	public abstract fun version ()Ljava/lang/String;
+}
+
+public abstract interface annotation class io/github/nakulov/uidesign/runtime/documentation/Release$Container : java/lang/annotation/Annotation {
+	public abstract fun value ()[Lio/github/nakulov/uidesign/runtime/documentation/Release;
+}
+
+public final class io/github/nakulov/uidesign/runtime/documentation/ReleaseStatus : java/lang/Enum {
+	public static final field NOT_RELEASED Lio/github/nakulov/uidesign/runtime/documentation/ReleaseStatus;
+	public static final field RELEASED Lio/github/nakulov/uidesign/runtime/documentation/ReleaseStatus;
+	public static final field WILL_NOT_BE_RELEASED Lio/github/nakulov/uidesign/runtime/documentation/ReleaseStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/runtime/documentation/ReleaseStatus;
+	public static fun values ()[Lio/github/nakulov/uidesign/runtime/documentation/ReleaseStatus;
+}
+
 public class io/github/nakulov/uidesign/runtime/json/BaseSerializer : kotlinx/serialization/KSerializer {
 	public fun <init> (Ljava/lang/String;Lkotlin/reflect/KClass;)V
 	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;

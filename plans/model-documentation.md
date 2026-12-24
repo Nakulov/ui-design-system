@@ -132,6 +132,7 @@
   - [x] Задача 4: описания вариантов в 17 контрактах
   - [x] Задача 5: вариант без описания — ошибка
   - [x] Приёмка
+  - ⚠️ В PR 2 (#445) вошёл 21 файл без `plans/` при ограничении «до 20 файлов»: `contracts/components/scrollList/README.md` добавлен правкой по ревью
 - PR 3: классы и поля моделей несут описание контракта
   - [x] Задача 6: варианты связывает `VariantLinker`
   - [x] Задача 7: описание типа и поля в связывании
@@ -147,10 +148,10 @@
   - [x] Задача 13: `behavior` в `@Documentation`
   - [x] Приёмка
 - PR 6: модели несут релизные версии
-  - [ ] Задача 14: аннотация `@Release`
-  - [ ] Задача 15: `releaseVersions` в связывании
-  - [ ] Задача 16: `@Release` в выводе
-  - [ ] Приёмка
+  - [x] Задача 14: аннотация `@Release`
+  - [x] Задача 15: `releaseVersions` в связывании
+  - [x] Задача 16: `@Release` в выводе
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - модель в IDE — проверяет человек (раздел «После завершения»); страницы в Figma — раньше, в приёмке PR 1 и PR 2
@@ -1988,7 +1989,7 @@ internal class DocumentationAnnotations(
 - Создать: `<docTest>/PlatformSpec.kt`, `<docTest>/ReleaseStatusSpec.kt` — имена констант: их пишет генератор, и без спек Kover `runtime` ниже 100 %
 - Изменить командой: `kotlin/models/api/android/models.api`, `kotlin/models/api/desktop/models.api`
 
-- [ ] 1. Тест. `<docTest>/PlatformSpec.kt`:
+- [x] 1. Тест. `<docTest>/PlatformSpec.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.runtime.documentation
 
@@ -2030,7 +2031,7 @@ class ReleaseStatusSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код. `<doc>/Platform.kt`:
+- [x] 2. Минимальный код. `<doc>/Platform.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.runtime.documentation
 
@@ -2073,16 +2074,16 @@ annotation class Release(
     val version: String = "",
 )
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*PlatformSpec*' --tests '*ReleaseStatusSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` появились `Platform`, `Release`, `Release$Container`, `ReleaseStatus`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и эталоны ABI вместе: «Аннотация релизной версии для моделей»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*PlatformSpec*' --tests '*ReleaseStatusSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` появились `Platform`, `Release`, `Release$Container`, `ReleaseStatus`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и эталоны ABI вместе: «Аннотация релизной версии для моделей»
 
 ### Задача 15: `releaseVersions` в связывании
 - Создать: `<gen>/linking/Release.kt` — запись об одной платформе
 - Изменить: `<gen>/linking/Documentation.kt`, `DocumentationLinker.kt`, `VariantLinker.kt:33` — версии типа, поля, варианта, значения
 - Изменить: `<genTest>/linking/LinkerSpecData.kt` — версии в данных случаев
 
-- [ ] 1. Тест: статус строкой и объектом с версией; у типа, поля, значения и варианта; значение `inline` дополняется элементом. `LinkerSpecData.kt`:
+- [x] 1. Тест: статус строкой и объектом с версией; у типа, поля, значения и варианта; значение `inline` дополняется элементом. `LinkerSpecData.kt`:
 ```diff
  const val NOT_RELEASED = "notReleased"
 +const val RELEASE_VERSION = "1.5"
@@ -2168,7 +2169,7 @@ private fun makeReleasedDocumentation(status: String, version: String? = null): 
 +            put(key = Constructs.VERSION, value = RELEASE_VERSION)
 +        }
 ```
-- [ ] 2. Минимальный код. `<gen>/linking/Release.kt`:
+- [x] 2. Минимальный код. `<gen>/linking/Release.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.generator.linking
 
@@ -2253,9 +2254,9 @@ internal class DocumentationLinker(
 +                entry.copy(documentation = documentation.getInlineDocumentation(entry.documentation, element))
 +            }
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Связывание берёт релизные версии из контракта»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Связывание берёт релизные версии из контракта»
 
 ### Задача 16: `@Release` в выводе
 - Изменить: `<gen>/emitting/DocumentationAnnotations.kt` — аннотация на платформу
@@ -2263,7 +2264,7 @@ internal class DocumentationLinker(
 - Изменить: `docs/project/architecture/README.md:67` — что генератор читает из `contracts/`
 - Изменить: `<genTest>/emitting/KotlinOutputSpecData.kt` — версии в случае «документация — …»
 
-- [ ] 1. Падающий тест: статус с версией и без неё. `KotlinOutputSpecData.kt` — импорт `io.github.nakulov.uidesign.generator.linking.Release` после `linking.Name`; в `NOTE_TEXT`:
+- [x] 1. Падающий тест: статус с версией и без неё. `KotlinOutputSpecData.kt` — импорт `io.github.nakulov.uidesign.generator.linking.Release` после `linking.Name`; в `NOTE_TEXT`:
 ```diff
  import io.github.nakulov.uidesign.runtime.documentation.Documentation
 +import io.github.nakulov.uidesign.runtime.documentation.Platform
@@ -2299,8 +2300,8 @@ internal class DocumentationLinker(
 +                    ),
 +                ),
 ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `17 tests completed, 1 failed`: `AssertionFailedError`, в выводе `Note.kt` нет `@Release`
-- [ ] 3. Минимальный код. `<gen>/emitting/DocumentationAnnotations.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `17 tests completed, 1 failed`: `AssertionFailedError`, в выводе `Note.kt` нет `@Release`
+- [x] 3. Минимальный код. `<gen>/emitting/DocumentationAnnotations.kt`:
 ```diff
  import io.github.nakulov.uidesign.generator.linking.Documentation
 +import io.github.nakulov.uidesign.generator.linking.Release
@@ -2364,23 +2365,23 @@ internal class DocumentationLinker(
 ```markdown
 Описания, раздел «Поведение» README сущностей и релизные версии генератор переносит в аннотации моделей ([Типы в коде](../contracts/format.md#типы-в-коде)).
 ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе: «Модели несут релизные версии контракта»
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе: «Модели несут релизные версии контракта»
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `grep -q 'status = ReleaseStatus.WILL_NOT_BE_RELEASED' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/TextTruncation.kt` — код выхода 0
-- [ ] Что даёт этот PR — проверено: у `TextTruncation.Start` стоит `@Release` с Figma, у `Text` — три платформы
-- [ ] Крайние случаи обработаны: статус строкой и объектом; версии нет; `releaseVersions` нет — аннотации нет; `inline`
-- [ ] Критерии цели — описания. Запустить `grep -q 'description = "Одинаковый отступ со всех сторон"' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/core/padding/Padding.kt` — код выхода 0; в том же файле описаны класс `Padding`, варианты `All`, `Symmetric`, `Sides` и поле `Symmetric.horizontal`; в `components/text/TextTruncation.kt` — значения перечисления
-- [ ] Критерии цели — поведение. Запустить `grep -rl 'behavior = """' kotlin/models/build/generated/contracts/commonMain | wc -l | grep -qw 14` — код выхода 0: столько же README в `contracts/` с разделом «## Поведение»
-- [ ] Критерии цели — версии. Запустить `grep -c '@Release(' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/Text.kt | grep -qx 5` — код выхода 0: три платформы у класса, по записи у `events` (из `Component.events`) и `truncation`
-- [ ] Критерии цели — формат. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`: случаи `test_variant_description_missing` и `test_variant_description_extra`
-- [ ] Документация: `docs/project/contracts/format.md`, `docs/project/architecture/README.md` обновлены
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `grep -q 'status = ReleaseStatus.WILL_NOT_BE_RELEASED' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/TextTruncation.kt` — код выхода 0
+- [x] Что даёт этот PR — проверено: у `TextTruncation.Start` стоит `@Release` с Figma, у `Text` — три платформы
+- [x] Крайние случаи обработаны: статус строкой и объектом; версии нет; `releaseVersions` нет — аннотации нет; `inline`
+- [x] Критерии цели — описания. Запустить `grep -q 'description = "Одинаковый отступ со всех сторон"' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/core/padding/Padding.kt` — код выхода 0; в том же файле описаны класс `Padding`, варианты `All`, `Symmetric`, `Sides` и поле `Symmetric.horizontal`; в `components/text/TextTruncation.kt` — значения перечисления
+- [x] Критерии цели — поведение. Запустить `grep -rl 'behavior = """' kotlin/models/build/generated/contracts/commonMain | wc -l | grep -qw 14` — код выхода 0: столько же README в `contracts/` с разделом «## Поведение»
+- [x] Критерии цели — версии. Запустить `grep -c '@Release(' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/Text.kt | grep -qx 5` — код выхода 0: три платформы у класса, по записи у `events` (из `Component.events`) и `truncation`
+- [x] Критерии цели — формат. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`: случаи `test_variant_description_missing` и `test_variant_description_extra`
+- [x] Документация: `docs/project/contracts/format.md`, `docs/project/architecture/README.md` обновлены
 
 ## Открыто
 Нет.

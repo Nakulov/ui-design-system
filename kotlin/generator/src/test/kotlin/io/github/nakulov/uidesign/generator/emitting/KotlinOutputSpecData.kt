@@ -6,8 +6,12 @@ import io.github.nakulov.uidesign.generator.linking.COMPONENT_ENTITY
 import io.github.nakulov.uidesign.generator.linking.COMPONENT_TYPE
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Documentation
+import io.github.nakulov.uidesign.generator.linking.FIGMA
 import io.github.nakulov.uidesign.generator.linking.Field
 import io.github.nakulov.uidesign.generator.linking.Name
+import io.github.nakulov.uidesign.generator.linking.RELEASED
+import io.github.nakulov.uidesign.generator.linking.RELEASE_VERSION
+import io.github.nakulov.uidesign.generator.linking.Release
 import io.github.nakulov.uidesign.generator.linking.TypeUse
 import io.github.nakulov.uidesign.generator.linking.Value
 import io.github.nakulov.uidesign.generator.linking.Variant
@@ -408,6 +412,9 @@ const val NOTE_TEXT = """// Сгенерировано из contracts/: не п�
 package io.github.nakulov.uidesign.components.note
 
 import io.github.nakulov.uidesign.runtime.documentation.Documentation
+import io.github.nakulov.uidesign.runtime.documentation.Platform
+import io.github.nakulov.uidesign.runtime.documentation.Release
+import io.github.nakulov.uidesign.runtime.documentation.ReleaseStatus
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -422,6 +429,15 @@ import kotlinx.serialization.Serializable
 @Serializable
 public data class Note(
     @Documentation(description = "Текст заметки")
+    @Release(
+        platform = Platform.ANDROID,
+        status = ReleaseStatus.RELEASED,
+        version = "1.5",
+    )
+    @Release(
+        platform = Platform.FIGMA,
+        status = ReleaseStatus.WILL_NOT_BE_RELEASED,
+    )
     @SerialName("title")
     public val title: String,
 )
@@ -915,7 +931,17 @@ internal fun makeNoteDeclaration(): Declaration {
                 name = "title",
                 type = TypeUse.Primitive(kind = Constructs.STRING),
                 isRequired = true,
-                documentation = Documentation(description = "Текст заметки"),
+                documentation = Documentation(
+                    description = "Текст заметки",
+                    releases = listOf(
+                        Release(
+                            platform = Constructs.ANDROID,
+                            status = RELEASED,
+                            version = RELEASE_VERSION,
+                        ),
+                        Release(platform = FIGMA, status = Constructs.WILL_NOT_BE_RELEASED),
+                    ),
+                ),
             ),
         ),
         documentation = Documentation(description = NOTE_DESCRIPTION, behavior = NOTE_BEHAVIOR),
