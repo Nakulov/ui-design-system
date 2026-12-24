@@ -149,7 +149,7 @@
 - PR 6: модели несут релизные версии
   - [x] Задача 14: аннотация `@Release`
   - [x] Задача 15: `releaseVersions` в связывании
-  - [ ] Задача 16: `@Release` в выводе
+  - [x] Задача 16: `@Release` в выводе
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2263,7 +2263,7 @@ internal class DocumentationLinker(
 - Изменить: `docs/project/architecture/README.md:67` — что генератор читает из `contracts/`
 - Изменить: `<genTest>/emitting/KotlinOutputSpecData.kt` — версии в случае «документация — …»
 
-- [ ] 1. Падающий тест: статус с версией и без неё. `KotlinOutputSpecData.kt` — импорт `io.github.nakulov.uidesign.generator.linking.Release` после `linking.Name`; в `NOTE_TEXT`:
+- [x] 1. Падающий тест: статус с версией и без неё. `KotlinOutputSpecData.kt` — импорт `io.github.nakulov.uidesign.generator.linking.Release` после `linking.Name`; в `NOTE_TEXT`:
 ```diff
  import io.github.nakulov.uidesign.runtime.documentation.Documentation
 +import io.github.nakulov.uidesign.runtime.documentation.Platform
@@ -2299,8 +2299,8 @@ internal class DocumentationLinker(
 +                    ),
 +                ),
 ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `17 tests completed, 1 failed`: `AssertionFailedError`, в выводе `Note.kt` нет `@Release`
-- [ ] 3. Минимальный код. `<gen>/emitting/DocumentationAnnotations.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `17 tests completed, 1 failed`: `AssertionFailedError`, в выводе `Note.kt` нет `@Release`
+- [x] 3. Минимальный код. `<gen>/emitting/DocumentationAnnotations.kt`:
 ```diff
  import io.github.nakulov.uidesign.generator.linking.Documentation
 +import io.github.nakulov.uidesign.generator.linking.Release
@@ -2364,9 +2364,9 @@ internal class DocumentationLinker(
 ```markdown
 Описания, раздел «Поведение» README сущностей и релизные версии генератор переносит в аннотации моделей ([Типы в коде](../contracts/format.md#типы-в-коде)).
 ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе: «Модели несут релизные версии контракта»
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе: «Модели несут релизные версии контракта»
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
