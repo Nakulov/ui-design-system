@@ -147,7 +147,7 @@
   - [x] Задача 13: `behavior` в `@Documentation`
   - [x] Приёмка
 - PR 6: модели несут релизные версии
-  - [ ] Задача 14: аннотация `@Release`
+  - [x] Задача 14: аннотация `@Release`
   - [ ] Задача 15: `releaseVersions` в связывании
   - [ ] Задача 16: `@Release` в выводе
   - [ ] Приёмка
@@ -1988,7 +1988,7 @@ internal class DocumentationAnnotations(
 - Создать: `<docTest>/PlatformSpec.kt`, `<docTest>/ReleaseStatusSpec.kt` — имена констант: их пишет генератор, и без спек Kover `runtime` ниже 100 %
 - Изменить командой: `kotlin/models/api/android/models.api`, `kotlin/models/api/desktop/models.api`
 
-- [ ] 1. Тест. `<docTest>/PlatformSpec.kt`:
+- [x] 1. Тест. `<docTest>/PlatformSpec.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.runtime.documentation
 
@@ -2030,7 +2030,7 @@ class ReleaseStatusSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код. `<doc>/Platform.kt`:
+- [x] 2. Минимальный код. `<doc>/Platform.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.runtime.documentation
 
@@ -2073,9 +2073,9 @@ annotation class Release(
     val version: String = "",
 )
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*PlatformSpec*' --tests '*ReleaseStatusSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` появились `Platform`, `Release`, `Release$Container`, `ReleaseStatus`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и эталоны ABI вместе: «Аннотация релизной версии для моделей»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*PlatformSpec*' --tests '*ReleaseStatusSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` появились `Platform`, `Release`, `Release$Container`, `ReleaseStatus`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и эталоны ABI вместе: «Аннотация релизной версии для моделей»
 
 ### Задача 15: `releaseVersions` в связывании
 - Создать: `<gen>/linking/Release.kt` — запись об одной платформе
