@@ -15,10 +15,18 @@ internal class Linker {
         }
         val resolver = TypeResolver(index, graph)
         val values = ValueLinker(index, resolver)
+        val documentation = DocumentationLinker()
         val fields = FieldLinker(
             index = index,
             graph = graph,
             resolver = resolver,
+            values = values,
+            documentation = documentation,
+        )
+        val variants = VariantLinker(
+            index = index,
+            resolver = resolver,
+            fields = fields,
             values = values,
         )
         val declarations = DeclarationLinker(
@@ -26,7 +34,8 @@ internal class Linker {
             graph = graph,
             resolver = resolver,
             fields = fields,
-            values = values,
+            variants = variants,
+            documentation = documentation,
         )
         return Checked(
             value = graph.getReachable()

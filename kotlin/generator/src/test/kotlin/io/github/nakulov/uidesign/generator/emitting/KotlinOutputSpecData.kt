@@ -5,6 +5,7 @@ import io.github.nakulov.uidesign.generator.linking.Bounds
 import io.github.nakulov.uidesign.generator.linking.COMPONENT_ENTITY
 import io.github.nakulov.uidesign.generator.linking.COMPONENT_TYPE
 import io.github.nakulov.uidesign.generator.linking.Declaration
+import io.github.nakulov.uidesign.generator.linking.Documentation
 import io.github.nakulov.uidesign.generator.linking.Field
 import io.github.nakulov.uidesign.generator.linking.Name
 import io.github.nakulov.uidesign.generator.linking.TypeUse
@@ -399,6 +400,22 @@ public data class Feed<T : Component>(
     public val payload: Payload? = null,
     @SerialName("banner")
     public val banner: Banner<out Component>? = null,
+)
+"""
+const val NOTE_DESCRIPTION = "Заметка за ${'$'}5 в \"\"\"кавычках\"\"\""
+const val NOTE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.components.note
+
+import io.github.nakulov.uidesign.runtime.documentation.Documentation
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Documentation(description = "Заметка за ${'$'}{'${'$'}'}5 в \"\"\"кавычках\"\"\"")
+@Serializable
+public data class Note(
+    @Documentation(description = "Текст заметки")
+    @SerialName("title")
+    public val title: String,
 )
 """
 const val ENTRY_TEXT = """// Сгенерировано из contracts/: не править.
@@ -828,6 +845,25 @@ internal fun makeFrameFiles(): List<TextFile> {
         ),
         TextFile(path = "io/github/nakulov/uidesign/core/size/SizeSerializer.kt", text = SIZE_SERIALIZER_TEXT),
     )
+}
+
+internal fun makeNoteDeclaration(): Declaration {
+    return Declaration.ObjectType(
+        name = Name(entity = "components/note", simple = "Note"),
+        fields = listOf(
+            Field(
+                name = "title",
+                type = TypeUse.Primitive(kind = Constructs.STRING),
+                isRequired = true,
+                documentation = Documentation(description = "Текст заметки"),
+            ),
+        ),
+        documentation = Documentation(description = NOTE_DESCRIPTION),
+    )
+}
+
+internal fun makeNoteFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/components/note/Note.kt", text = NOTE_TEXT)
 }
 
 internal fun makeEntryFile(): TextFile {

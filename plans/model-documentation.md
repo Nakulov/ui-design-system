@@ -133,10 +133,10 @@
   - [x] Задача 5: вариант без описания — ошибка
   - [x] Приёмка
 - PR 3: классы и поля моделей несут описание контракта
-  - [ ] Задача 6: варианты связывает `VariantLinker`
-  - [ ] Задача 7: описание типа и поля в связывании
-  - [ ] Задача 8: `@Documentation` у класса и поля
-  - [ ] Приёмка
+  - [x] Задача 6: варианты связывает `VariantLinker`
+  - [x] Задача 7: описание типа и поля в связывании
+  - [x] Задача 8: `@Documentation` у класса и поля
+  - [x] Приёмка
 - PR 4: варианты и значения перечислений несут описание контракта
   - [ ] Задача 9: описание варианта в связывании
   - [ ] Задача 10: `@Documentation` у варианта и значения
@@ -564,8 +564,8 @@ def test_variant_description_missing(
 - Изменить: `<gen>/linking/DeclarationLinker.kt:18` — зовёт `VariantLinker`
 - Изменить: `<gen>/linking/Linker.kt:18` — создаёт его
 
-- [ ] 1. Тест: новых случаев нет — сигнатура `Linker.makeDeclarations` прежняя, варианты и значения покрывают случаи `<genTest>/linking/LinkerSpec.kt`
-- [ ] 2. Код. `<gen>/linking/VariantLinker.kt`:
+- [x] 1. Тест: новых случаев нет — сигнатура `Linker.makeDeclarations` прежняя, варианты и значения покрывают случаи `<genTest>/linking/LinkerSpec.kt`
+- [x] 2. Код. `<gen>/linking/VariantLinker.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.generator.linking
 
@@ -705,9 +705,9 @@ internal class VariantLinker(
 +            variants = variants,
          )
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Варианты связывает VariantLinker»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Варианты связывает VariantLinker»
 
 ### Задача 7: описание типа и поля в связывании
 - Создать: `<gen>/linking/Documentation.kt` — документация типа или поля
@@ -716,7 +716,7 @@ internal class VariantLinker(
 - Изменить: `<gen>/linking/DeclarationLinker.kt`, `FieldLinker.kt:13`, `Linker.kt` — заполняют его
 - Изменить: `<genTest>/linking/LinkerSpec.kt:44`, `LinkerSpecData.kt:78` — случай
 
-- [ ] 1. Тест: описание у типа — из контракта, у поля — из свойства, у поля базовой модели — из неё. `LinkerSpec.kt`, последний случай `withGivens`:
+- [x] 1. Тест: описание у типа — из контракта, у поля — из свойства, у поля базовой модели — из неё. `LinkerSpec.kt`, последний случай `withGivens`:
 ```diff
              arg3 = Checked(value = makeGestureDeclarations(), problems = emptyList()),
          ),
@@ -784,7 +784,7 @@ internal fun makeDocumentedDeclarations(): List<Declaration> {
     )
 }
 ```
-- [ ] 2. Минимальный код. `<gen>/linking/Documentation.kt`:
+- [x] 2. Минимальный код. `<gen>/linking/Documentation.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.generator.linking
 
@@ -899,9 +899,9 @@ internal class DocumentationLinker {
 +            documentation = documentation,
          )
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Связывание берёт описание типа и поля из контракта»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Связывание берёт описание типа и поля из контракта»
 
 ### Задача 8: `@Documentation` у класса и поля
 - Создать: `<doc>/Documentation.kt` — аннотация
@@ -911,7 +911,7 @@ internal class DocumentationLinker {
 - Изменить командой: `kotlin/models/api/android/models.api`, `kotlin/models/api/desktop/models.api`
 - Изменить: `<genTest>/emitting/KotlinOutputSpec.kt:104`, `KotlinOutputSpecData.kt:402` — случай
 
-- [ ] 1. Падающий тест: аннотация у класса и поля, `$` и `"""` в тексте. `KotlinOutputSpec.kt`, перед случаем «файлы — по пути, не по порядку описаний»:
+- [x] 1. Падающий тест: аннотация у класса и поля, `$` и `"""` в тексте. `KotlinOutputSpec.kt`, перед случаем «файлы — по пути, не по порядку описаний»:
 ```kotlin
         case(
             arg1 = "документация — аннотация типа и поля, текст в ней совпадает с исходным",
@@ -959,8 +959,8 @@ internal fun makeNoteFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/components/note/Note.kt", text = NOTE_TEXT)
 }
 ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает случай «вывод: документация — …»: `AssertionFailedError`, в выводе `Note.kt` нет `@Documentation`
-- [ ] 3. Минимальный код. `<doc>/Documentation.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает случай «вывод: документация — …»: `AssertionFailedError`, в выводе `Note.kt` нет `@Documentation`
+- [x] 3. Минимальный код. `<doc>/Documentation.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.runtime.documentation
 
@@ -1089,18 +1089,18 @@ internal class DocumentationAnnotations(
 `@Documentation(description = …)` с их `description`, у поля базовой модели — с описанием из неё. У типов и полей,
 которых в контрактах нет, аннотации нет: набор событий (`TextEvent`), взаимодействие, поле `value` варианта.
 ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` появился `annotation class …/runtime/documentation/Documentation` с `description ()`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест, код и эталоны ABI вместе: «Классы и поля моделей несут описание контракта»
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` появился `annotation class …/runtime/documentation/Documentation` с `description ()`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест, код и эталоны ABI вместе: «Классы и поля моделей несут описание контракта»
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `grep -q '@Documentation' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/Text.kt` — код выхода 0
-- [ ] Что даёт этот PR — проверено: у `Text` и его полей стоят описания из контракта
-- [ ] Крайние случаи обработаны: `$` и `"""` в описании; поле базовой модели; тип без контракта — без аннотации
-- [ ] Документация: `docs/project/contracts/format.md` обновлён
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `grep -q '@Documentation' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/Text.kt` — код выхода 0
+- [x] Что даёт этот PR — проверено: у `Text` и его полей стоят описания из контракта
+- [x] Крайние случаи обработаны: `$` и `"""` в описании; поле базовой модели; тип без контракта — без аннотации
+- [x] Документация: `docs/project/contracts/format.md` обновлён
 
 ## PR 4: варианты и значения перечислений несут описание контракта
 **Объём:** `linking/` — источник описания варианта, `emitting/` — аннотация варианта и значения, тесты, `format.md`; ≈ 17 файлов

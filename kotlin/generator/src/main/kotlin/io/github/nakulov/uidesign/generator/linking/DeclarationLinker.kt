@@ -15,7 +15,8 @@ internal class DeclarationLinker(
     private val graph: ContractGraph,
     private val resolver: TypeResolver,
     private val fields: FieldLinker,
-    private val values: ValueLinker,
+    private val variants: VariantLinker,
+    private val documentation: DocumentationLinker,
 ) {
 
     fun findDeclaration(source: ContractSource): Declaration? {
@@ -27,7 +28,11 @@ internal class DeclarationLinker(
         return when (val kind = root.getText(Constructs.TYPE)) {
             Constructs.OBJECT -> findObject(source)
 
-            Constructs.BASE -> Declaration.BaseType(name = name, fields = fields.getOwnFields(source))
+            Constructs.BASE -> Declaration.BaseType(
+                name = name,
+                fields = fields.getOwnFields(source),
+                documentation = documentation.getTypeDocumentation(source),
+            )
 
             Constructs.ENUM -> makeEnum(source)
 
@@ -41,12 +46,14 @@ internal class DeclarationLinker(
                 name = name,
                 valueType = resolver.findValueType(source) ?: error(message = "${root.file}: у роли нет valueType"),
                 isCustom = root.isFlag(Constructs.CUSTOM),
+                documentation = documentation.getTypeDocumentation(source),
             )
 
             else -> Declaration.NamedType(
                 name = name,
                 kind = kind,
                 bounds = fields.makeBounds(root),
+                documentation = documentation.getTypeDocumentation(source),
             )
         }
     }
@@ -153,6 +160,7 @@ internal class DeclarationLinker(
             .getUnskippedChildren(Constructs.ONE_OF)
             .map { element -> index.getVariantName(open, element) },
         fields = getOpenFields(open),
+        documentation = documentation.getTypeDocumentation(open),
     )
 
     // Все элементы открытого `oneOf` ссылаются на один объект: его поля — общие поля сущности.
@@ -174,39 +182,19 @@ internal class DeclarationLinker(
                 fields = fields.getFields(source),
                 parent = parent,
                 bound = graph.findBound(source),
+                documentation = documentation.getTypeDocumentation(source),
             )
         } else {
             null
         }
     }
 
-    private fun makeEnum(source: ContractSource): Declaration.EnumType {
-        val valueType = resolver.findValueType(source)
-        return Declaration.EnumType(
-            name = index.getName(source),
-            entries = makeEntries(source, valueType),
-            valueType = valueType,
-        )
-    }
-
-    private fun makeEntries(source: ContractSource, valueType: TypeUse?): List<Variant.Empty> = source.root
-        .getUnskippedChildren(Constructs.VALUES)
-        .map { value ->
-            Variant.Empty(
-                name = value.getText(Constructs.NAME),
-                value = valueType?.let { type -> makeScaleValue(value, type) },
-            )
-        }
-
-    private fun makeScaleValue(value: Node, type: TypeUse): Value {
-        val json = value.findElement(Constructs.VALUE)
-            ?: error(message = value.makeProblem(message = "у значения нет value").toLine())
-        return values.makeValue(
-            json,
-            type,
-            at = value,
-        )
-    }
+    private fun makeEnum(source: ContractSource): Declaration.EnumType = Declaration.EnumType(
+        name = index.getName(source),
+        entries = variants.makeEntries(source),
+        valueType = resolver.findValueType(source),
+        documentation = documentation.getTypeDocumentation(source),
+    )
 
     private fun makeUnion(union: ContractSource): Declaration.UnionType {
         val elements = union.root
@@ -218,69 +206,14 @@ internal class DeclarationLinker(
         return Declaration.UnionType(
             name = index.getName(union),
             variants = elements.flatMap { element ->
-                makeVariants(
+                variants.makeVariants(
                     union,
                     element,
                     shared,
                 )
             },
             shared = shared,
+            documentation = documentation.getTypeDocumentation(union),
         )
-    }
-
-    private fun makeVariants(
-        union: ContractSource,
-        element: Node,
-        shared: TypeUse?,
-    ): List<Variant> {
-        if (element.isFlag(Constructs.INLINE)) {
-            val source = index.getSource(union, element.getText(Constructs.REF))
-            return makeEntries(source, resolver.findValueType(source))
-        }
-        val kind = element.findString(Constructs.TYPE)
-        val elementFields = if (kind == null) {
-            makeReferenceFields(union, element)
-        } else {
-            listOf(
-                Field(
-                    name = Constructs.VALUE,
-                    type = TypeUse.Primitive(kind = kind),
-                    isRequired = true,
-                    bounds = fields.makeBounds(element),
-                ),
-            )
-        }
-        val variantFields = if (shared == null) {
-            elementFields
-        } else {
-            elementFields.map { field -> field.copy(isOverride = true) }
-        }
-        return listOf(
-            Variant.Data(
-                name = index.getVariantName(union, element),
-                fields = variantFields,
-                isValue = kind != null || !isVariantObject(union, element),
-            ),
-        )
-    }
-
-    private fun isVariantObject(union: ContractSource, element: Node): Boolean =
-        index.isVariantObject(index.getSource(union, element.getText(Constructs.REF)))
-
-    // Объект из `definitions/` отдаёт варианту свои поля, другой тип — одно поле `value` (правило 4).
-    private fun makeReferenceFields(union: ContractSource, element: Node): List<Field> {
-        val ref = element.getText(Constructs.REF)
-        val target = index.getSource(union, ref)
-        return if (index.isVariantObject(target)) {
-            fields.getFields(target)
-        } else {
-            listOf(
-                Field(
-                    name = Constructs.VALUE,
-                    type = resolver.getDeclared(union, ref),
-                    isRequired = true,
-                ),
-            )
-        }
     }
 }

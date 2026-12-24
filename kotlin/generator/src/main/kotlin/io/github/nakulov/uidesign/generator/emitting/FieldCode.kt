@@ -17,6 +17,7 @@ internal class FieldCode(
     private val types: TypeNames,
     private val values: ValueCode,
     private val annotations: SerialAnnotations,
+    private val documentation: DocumentationAnnotations,
 ) {
 
     fun getParameter(field: Field): ParameterSpec {
@@ -27,6 +28,7 @@ internal class FieldCode(
 
     fun getProperty(field: Field, isAbstract: Boolean = false): PropertySpec {
         val builder = PropertySpec.builder(field.name, types.getFieldType(field))
+            .addAnnotations(documentation.getAnnotations(field.documentation))
         if (field.isOverride) {
             builder.addModifiers(KModifier.OVERRIDE)
         }

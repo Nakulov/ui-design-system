@@ -77,6 +77,10 @@ const val TILE_OFFSET_TYPE = "TileOffset"
 const val CARD_ENTITY = "components/card"
 const val CARD_TYPE = "Card"
 const val INTERACTION_TYPE = "Interaction"
+const val COMPONENT_DESCRIPTION = "Базовая модель"
+const val TITLE_DESCRIPTION = "Заголовок"
+const val CARD_DESCRIPTION = "Карточка"
+const val WIDTH_DESCRIPTION = "Ширина карточки"
 
 internal fun makeSpacingSources(): List<ContractSource> {
     return listOf(
@@ -840,6 +844,54 @@ private fun makeGestureOwnerSource(
             )
         }
     }
+}
+
+internal fun makeDocumentedSources(): List<ContractSource> {
+    return listOf(
+        makeSource(id = COMPONENT_REF, isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.BASE)
+            put(key = Constructs.DESCRIPTION, value = COMPONENT_DESCRIPTION)
+            putJsonArray(key = Constructs.PROPERTIES) {
+                add(
+                    makeProp(name = TITLE_PROP) {
+                        put(key = Constructs.TYPE, value = Constructs.STRING)
+                        put(key = Constructs.DESCRIPTION, value = TITLE_DESCRIPTION)
+                    },
+                )
+            }
+        },
+        makeSource(id = "$CARD_ENTITY/$CARD_TYPE", isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.OBJECT)
+            put(key = Constructs.EXTENDS, value = COMPONENT_REF)
+            put(key = Constructs.DESCRIPTION, value = CARD_DESCRIPTION)
+            putJsonArray(key = Constructs.PROPERTIES) {
+                add(
+                    makeProp(name = WIDTH) {
+                        put(key = Constructs.TYPE, value = Constructs.INTEGER)
+                        put(key = Constructs.DESCRIPTION, value = WIDTH_DESCRIPTION)
+                    },
+                )
+            }
+        },
+    )
+}
+
+internal fun makeDocumentedDeclarations(): List<Declaration> {
+    val title = makeTitleField().copy(documentation = Documentation(description = TITLE_DESCRIPTION))
+    val width = makeWeightField(name = WIDTH).copy(documentation = Documentation(description = WIDTH_DESCRIPTION))
+    return listOf(
+        Declaration.ObjectType(
+            name = Name(entity = CARD_ENTITY, simple = CARD_TYPE),
+            fields = listOf(title.copy(isOverride = true), width),
+            parent = makeComponentName(),
+            documentation = Documentation(description = CARD_DESCRIPTION),
+        ),
+        Declaration.BaseType(
+            name = makeComponentName(),
+            fields = listOf(title),
+            documentation = Documentation(description = COMPONENT_DESCRIPTION),
+        ),
+    )
 }
 
 private fun makeGestureOwnerDeclaration(entity: String, simple: String): Declaration {
