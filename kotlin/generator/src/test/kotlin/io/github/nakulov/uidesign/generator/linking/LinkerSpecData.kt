@@ -44,6 +44,8 @@ const val SKIPPED_REF = "core/d/D"
 const val RELEASED = "released"
 const val NOT_RELEASED = "notReleased"
 const val RELEASE_VERSION = "1.5"
+const val IOS = "ios"
+const val FIGMA = "figma"
 const val OFFSET_TYPE = "Offset"
 const val OFFSET = "offset"
 const val NO_VALUE_MESSAGE = "contracts/core/g/G.json, values[0]: у значения нет value"
@@ -93,12 +95,7 @@ internal fun makeSpacingSources(): List<ContractSource> {
         makeSource(id = "$SPACING_ENTITY/$SPACING_TYPE", isPublic = true) {
             put(key = Constructs.TYPE, value = Constructs.ONE_OF)
             putJsonArray(key = Constructs.ONE_OF) {
-                add(
-                    JsonObject(
-                        content = makeInlineElement(ref = SPACING_SCALE_TYPE) +
-                            (Constructs.RELEASE_VERSIONS to makeAndroidStatus(RELEASED)),
-                    ),
-                )
+                add(makeReleasedScaleElement())
                 add(makeElement(ref = SPACING_CUSTOM_TYPE, name = Constructs.CUSTOM))
             }
         },
@@ -129,12 +126,27 @@ internal fun makeSpacingSources(): List<ContractSource> {
     )
 }
 
+private fun makeReleasedScaleElement(): JsonObject {
+    return buildJsonObject {
+        put(key = Constructs.REF, value = SPACING_SCALE_TYPE)
+        put(key = Constructs.INLINE, value = true)
+        putJsonObject(key = Constructs.RELEASE_VERSIONS) {
+            put(key = Constructs.ANDROID, value = RELEASED)
+            put(key = IOS, value = NOT_RELEASED)
+        }
+    }
+}
+
+// Платформы значения и `inline`-элемента совпадают частично: `android` — у обоих, `figma` и `ios` — у одного.
 private fun makeZeroValue(): JsonObject {
     return buildJsonObject {
         put(key = Constructs.NAME, value = ZERO_ENTRY)
         put(key = Constructs.DESCRIPTION, value = ZERO_DESCRIPTION)
         put(key = Constructs.VALUE, value = 0)
-        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(NOT_RELEASED))
+        putJsonObject(key = Constructs.RELEASE_VERSIONS) {
+            put(key = Constructs.ANDROID, value = NOT_RELEASED)
+            put(key = FIGMA, value = RELEASED)
+        }
     }
 }
 
@@ -153,17 +165,36 @@ internal fun makeSpacingDeclarations(): List<Declaration> {
                 Variant.Empty(
                     name = ZERO_ENTRY,
                     value = makeIntegerLiteral(number = 0),
-                    documentation = makeReleasedDocumentation(status = NOT_RELEASED)
-                        .copy(description = ZERO_DESCRIPTION),
+                    documentation = makeZeroDocumentation(),
                 ),
                 Variant.Empty(
                     name = XS2_ENTRY,
                     value = makeIntegerLiteral(number = 2),
-                    documentation = makeReleasedDocumentation(status = RELEASED),
+                    documentation = makeXs2Documentation(),
                 ),
                 Variant.Data(name = Constructs.CUSTOM, fields = listOf(value)),
             ),
             shared = TypeUse.Primitive(kind = Constructs.INTEGER),
+        ),
+    )
+}
+
+private fun makeZeroDocumentation(): Documentation {
+    return Documentation(
+        description = ZERO_DESCRIPTION,
+        releases = listOf(
+            Release(platform = Constructs.ANDROID, status = NOT_RELEASED),
+            Release(platform = FIGMA, status = RELEASED),
+            Release(platform = IOS, status = NOT_RELEASED),
+        ),
+    )
+}
+
+private fun makeXs2Documentation(): Documentation {
+    return Documentation(
+        releases = listOf(
+            Release(platform = Constructs.ANDROID, status = RELEASED),
+            Release(platform = IOS, status = NOT_RELEASED),
         ),
     )
 }
@@ -216,7 +247,7 @@ private fun makeAppearanceSource(): ContractSource {
     return makeSource(id = APPEARANCE_REF, isPublic = true) {
         put(key = Constructs.TYPE, value = Constructs.ONE_OF)
         putJsonArray(key = Constructs.ONE_OF) {
-            add(makeElement(ref = APPEARANCE_PLAIN_TYPE, name = PLAIN))
+            add(makeReleasedPlainElement())
             add(
                 buildJsonObject {
                     put(key = Constructs.NAME, value = FILL_VARIANT)
@@ -225,6 +256,15 @@ private fun makeAppearanceSource(): ContractSource {
                 },
             )
         }
+    }
+}
+
+// Вариант со своим объектом: описание — у объекта, версии — у элемента.
+private fun makeReleasedPlainElement(): JsonObject {
+    return buildJsonObject {
+        put(key = Constructs.REF, value = APPEARANCE_PLAIN_TYPE)
+        put(key = Constructs.NAME, value = PLAIN)
+        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(RELEASED))
     }
 }
 
@@ -335,7 +375,7 @@ private fun makeAppearanceDeclaration(): Declaration {
             Variant.Data(
                 name = PLAIN,
                 fields = listOf(clip),
-                documentation = Documentation(description = PLAIN_DESCRIPTION),
+                documentation = makeReleasedDocumentation(status = RELEASED).copy(description = PLAIN_DESCRIPTION),
             ),
             makeDescribedVariant(name = FILL_VARIANT, field = fill).copy(isValue = true),
         ),
@@ -408,7 +448,11 @@ internal fun makeSkippedSources(): List<ContractSource> {
 private fun makeSkippedPropsSource(): ContractSource {
     return makeSource(id = "core/c/C", isPublic = true) {
         put(key = Constructs.TYPE, value = Constructs.OBJECT)
-        put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(RELEASED))
+        putJsonObject(key = Constructs.RELEASE_VERSIONS) {
+            put(key = Constructs.ANDROID, value = RELEASED)
+            put(key = IOS, value = NOT_RELEASED)
+            put(key = FIGMA, value = Constructs.WILL_NOT_BE_RELEASED)
+        }
         putJsonArray(key = Constructs.PROPERTIES) {
             add(
                 makeProp(name = FIRST_PROP) {
@@ -451,7 +495,7 @@ internal fun makeSkippedDeclarations(): List<Declaration> {
                 ),
                 integer.copy(name = THIRD_PROP, documentation = makeReleasedDocumentation(status = NOT_RELEASED)),
             ),
-            documentation = makeReleasedDocumentation(status = RELEASED),
+            documentation = makePlatformsDocumentation(),
         ),
         Declaration.EnumType(
             name = Name(entity = "core/e", simple = "E"),
@@ -465,6 +509,16 @@ internal fun makeSkippedDeclarations(): List<Declaration> {
         Declaration.UnionType(
             name = Name(entity = "core/f", simple = "F"),
             variants = listOf(makeReleasedVariant(integer)),
+        ),
+    )
+}
+
+private fun makePlatformsDocumentation(): Documentation {
+    return Documentation(
+        releases = listOf(
+            Release(platform = Constructs.ANDROID, status = RELEASED),
+            Release(platform = IOS, status = NOT_RELEASED),
+            Release(platform = FIGMA, status = Constructs.WILL_NOT_BE_RELEASED),
         ),
     )
 }

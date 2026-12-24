@@ -37,11 +37,6 @@ internal class DocumentationLinker(
         releases = (entry.releases + getReleases(element)).distinctBy { release -> release.platform },
     )
 
-    private fun findOwnObject(union: ContractSource, element: Node): ContractSource? =
-        element.findString(Constructs.REF)
-            ?.let { ref -> index.getSource(union, ref) }
-            ?.takeIf { target -> index.isVariantObject(target) && graph.getPlacement(target) is Placement.AsVariant }
-
     // Ровно то, что записано в контракте: недостающие платформы не дописываются (release.md, «Наследование статусов»).
     private fun getReleases(node: Node): List<Release> {
         val versions = node.findChild(Constructs.RELEASE_VERSIONS) ?: return emptyList()
@@ -55,4 +50,9 @@ internal class DocumentationLinker(
                 )
             }
     }
+
+    private fun findOwnObject(union: ContractSource, element: Node): ContractSource? =
+        element.findString(Constructs.REF)
+            ?.let { ref -> index.getSource(union, ref) }
+            ?.takeIf { target -> index.isVariantObject(target) && graph.getPlacement(target) is Placement.AsVariant }
 }

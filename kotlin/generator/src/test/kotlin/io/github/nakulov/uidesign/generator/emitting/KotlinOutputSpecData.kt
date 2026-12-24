@@ -6,8 +6,11 @@ import io.github.nakulov.uidesign.generator.linking.COMPONENT_ENTITY
 import io.github.nakulov.uidesign.generator.linking.COMPONENT_TYPE
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Documentation
+import io.github.nakulov.uidesign.generator.linking.FIGMA
 import io.github.nakulov.uidesign.generator.linking.Field
 import io.github.nakulov.uidesign.generator.linking.Name
+import io.github.nakulov.uidesign.generator.linking.RELEASED
+import io.github.nakulov.uidesign.generator.linking.RELEASE_VERSION
 import io.github.nakulov.uidesign.generator.linking.Release
 import io.github.nakulov.uidesign.generator.linking.TypeUse
 import io.github.nakulov.uidesign.generator.linking.Value
@@ -933,10 +936,10 @@ internal fun makeNoteDeclaration(): Declaration {
                     releases = listOf(
                         Release(
                             platform = Constructs.ANDROID,
-                            status = "released",
-                            version = "1.5",
+                            status = RELEASED,
+                            version = RELEASE_VERSION,
                         ),
-                        Release(platform = "figma", status = Constructs.WILL_NOT_BE_RELEASED),
+                        Release(platform = FIGMA, status = Constructs.WILL_NOT_BE_RELEASED),
                     ),
                 ),
             ),

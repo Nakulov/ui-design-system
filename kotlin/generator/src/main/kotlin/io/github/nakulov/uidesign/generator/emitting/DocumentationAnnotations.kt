@@ -36,6 +36,22 @@ internal class DocumentationAnnotations(
         return listOfNotNull(texts) + releases
     }
 
+    private fun getDocumentation(description: String, documentation: Documentation): AnnotationSpec {
+        val builder = AnnotationSpec.builder(names.getDocumentationClass(DOCUMENTATION_CLASS))
+            .addMember(DESCRIPTION_FORMAT, description)
+        documentation.behavior
+            ?.let { behavior -> builder.addMember(BEHAVIOR_FORMAT, getRawString(behavior)) }
+        return builder.build()
+    }
+
+    // В сырой строке `\` не экранирует: `$` и `"""` — вставкой константы; `·` KotlinPoet заменил бы пробелом.
+    private fun getRawString(text: String): String {
+        val escaped = text.replace(DOLLAR, DOLLAR_CODE)
+            .replace(RAW_QUOTES, RAW_QUOTES_CODE)
+            .replace(MIDDLE_DOT, MIDDLE_DOT_CODE)
+        return "$RAW_QUOTES\n$escaped\n$RAW_QUOTES"
+    }
+
     private fun getRelease(release: Release): AnnotationSpec {
         val builder = AnnotationSpec.builder(names.getDocumentationClass(RELEASE_CLASS))
             .addMember(
@@ -56,20 +72,4 @@ internal class DocumentationAnnotations(
     // Имя формата — константа перечисления: `notReleased` → `NOT_RELEASED`.
     private fun getConstant(name: String): String = name.replace(WORD_START, WORD_FORMAT)
         .uppercase()
-
-    private fun getDocumentation(description: String, documentation: Documentation): AnnotationSpec {
-        val builder = AnnotationSpec.builder(names.getDocumentationClass(DOCUMENTATION_CLASS))
-            .addMember(DESCRIPTION_FORMAT, description)
-        documentation.behavior
-            ?.let { behavior -> builder.addMember(BEHAVIOR_FORMAT, getRawString(behavior)) }
-        return builder.build()
-    }
-
-    // В сырой строке `\` не экранирует: `$` и `"""` — вставкой константы; `·` KotlinPoet заменил бы пробелом.
-    private fun getRawString(text: String): String {
-        val escaped = text.replace(DOLLAR, DOLLAR_CODE)
-            .replace(RAW_QUOTES, RAW_QUOTES_CODE)
-            .replace(MIDDLE_DOT, MIDDLE_DOT_CODE)
-        return "$RAW_QUOTES\n$escaped\n$RAW_QUOTES"
-    }
 }
