@@ -409,6 +409,27 @@ def test_variant_description_extra(element: dict, other: tuple[str, dict], messa
     assert descriptions(element, others=(other,)) == [f"{SIZE}: {message} {COMPOSITION}"]
 
 
+@pytest.mark.parametrize(
+    ("elements", "others", "names"),
+    [
+        ([{"name": "fixed", "type": "integer"}], (), ["fixed"]),
+        ([{"$ref": "Percent"}], (PERCENT,), ["Percent"]),
+        (
+            [{"$ref": "SizeCustom", "name": "low"}, {"$ref": "SizeCustom", "name": "high"}],
+            (CUSTOM_OBJECT,),
+            ["low", "high"],
+        ),
+        ([{"$ref": "components/image/Image", "name": "image"}], (image(),), ["image"]),
+    ],
+)
+def test_variant_description_missing(
+    elements: list[dict], others: tuple[tuple[str, dict], ...], names: list[str]
+) -> None:
+    assert descriptions(*elements, others=others) == [
+        f"{SIZE}: «{name}»: нет description — вариант ничем не описан {COMPOSITION}" for name in names
+    ]
+
+
 def test_selectable_needs_selected() -> None:
     message = "при варианте selectable нужно обязательное свойство selected типа boolean"
     path, data = image()

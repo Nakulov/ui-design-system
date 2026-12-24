@@ -130,7 +130,7 @@
   - [x] Приёмка
 - PR 2: каждый вариант `oneOf` описан
   - [x] Задача 4: описания вариантов в 17 контрактах
-  - [ ] Задача 5: вариант без описания — ошибка
+  - [x] Задача 5: вариант без описания — ошибка
   - [ ] Приёмка
 - PR 3: классы и поля моделей несут описание контракта
   - [ ] Задача 6: варианты связывает `VariantLinker`
@@ -490,7 +490,7 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 - Изменить: `docs/project/contracts/format.md` — правило 9
 - Изменить: `tests/test_check_contracts.py` — случаи без описания
 
-- [ ] 1. Падающий тест: примитив, общий тип, объект двух вариантов и публичный контракт без `description` — ошибка. После `test_variant_description_extra`:
+- [x] 1. Падающий тест: примитив, общий тип, объект двух вариантов и публичный контракт без `description` — ошибка. После `test_variant_description_extra`:
 ```python
 @pytest.mark.parametrize(
     ("elements", "others", "names"),
@@ -512,8 +512,8 @@ def test_variant_description_missing(
         f"{SIZE}: «{name}»: нет description — вариант ничем не описан {COMPOSITION}" for name in names
     ]
 ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `4 failed`, `AssertionError: assert [] == [...]`, `Right contains one more item: '…«fixed»: нет description — вариант ничем не описан…'`
-- [ ] 3. Минимальный код. `tools/validation/check_contracts.py`:
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `4 failed`, `AssertionError: assert [] == [...]`, `Right contains one more item: '…«fixed»: нет description — вариант ничем не описан…'`
+- [x] 3. Минимальный код. `tools/validation/check_contracts.py`:
 ```diff
 -    """Проверяет `description` элементов `oneOf`: вариант, описанный своим объектом или перечислением, его не повторяет.
 +    """Проверяет `description` элементов `oneOf`: есть, если вариант не описан своим объектом или перечислением.
@@ -538,9 +538,9 @@ def test_variant_description_missing(
 +   ссылается один элемент `oneOf`, — его собственный `description`. У остальных элементов `description` обязателен:
 +   примитив, общий тип (`Spacing` у `Padding.all`) и объект нескольких вариантов о самом варианте ничего не говорят.
 ```
-- [ ] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`
-- [ ] 5. Запустить `ruff format`, `ruff format --check` — `already formatted`, `ruff check` — `All checks passed!`, `pytest` — `Required test coverage of 95.0% reached`, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе: «Вариант oneOf без описания — ошибка валидатора»
+- [x] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`
+- [x] 5. Запустить `ruff format`, `ruff format --check` — `already formatted`, `ruff check` — `All checks passed!`, `pytest` — `Required test coverage of 95.0% reached`, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе: «Вариант oneOf без описания — ошибка валидатора»
 
 ### Приёмка
 - [ ] Запустить `ruff format --check` — `already formatted`

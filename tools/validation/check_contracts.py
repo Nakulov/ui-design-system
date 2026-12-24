@@ -125,13 +125,13 @@ def check_contract_names(repo: Repo) -> Iterator[Problem]:
 
 
 def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
-    """Проверяет `description` элементов `oneOf`: вариант, описанный своим объектом или перечислением, его не повторяет.
+    """Проверяет `description` элементов `oneOf`: есть, если вариант не описан своим объектом или перечислением.
 
     Args:
         repo: Содержимое репозитория.
 
     Yields:
-        По ошибке на элемент с лишним `description`.
+        По ошибке на элемент с лишним `description` или без нужного.
     """
     registry = repo.registry
     elements = [(contract, element) for contract in registry for element in contract.data.get("oneOf", [])]
@@ -149,6 +149,8 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
                 contract_path(contract),
                 f"«{name}»: description не указывается — вариант описывает {target.name} {COMPOSITION}",
             )
+        if not described and "description" not in element:
+            yield Problem(contract_path(contract), f"«{name}»: нет description — вариант ничем не описан {COMPOSITION}")
 
 
 def _refs(repo: Repo) -> Iterator[tuple[Path, str, str]]:
