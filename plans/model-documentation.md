@@ -125,7 +125,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат допускает описание варианта `oneOf`
   - [x] Задача 1: поле `description` варианта и проверка лишнего
-  - [ ] Задача 2: события `Event` описаны в контракте
+  - [x] Задача 2: события `Event` описаны в контракте
   - [ ] Задача 3: плагин показывает описание варианта
   - [ ] Приёмка
 - PR 2: каждый вариант `oneOf` описан
@@ -320,8 +320,8 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 - Изменить: `contracts/core/event/Event.json:11` — описания семи событий
 - Изменить: `contracts/core/event/README.md:15` — пояснения уходят: контракт их уже говорит (CTR-FILE-3)
 
-- [ ] 1. Тест: не применим — данные контракта; проверяют `validate.py` и генерация в `kotlin build`
-- [ ] 2. Правка. `contracts/core/event/Event.json`, раздел `oneOf` целиком:
+- [x] 1. Тест: не применим — данные контракта; проверяют `validate.py` и генерация в `kotlin build`
+- [x] 2. Правка. `contracts/core/event/Event.json`, раздел `oneOf` целиком:
 ```json
   "oneOf": [
     {
@@ -376,10 +376,10 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 -
  ### Чужое событие
 ```
-- [ ] 3. Запустить `python3 tools/sync.py` — код выхода 0, `git status` без новых файлов
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «События Event описаны в контракте»
+- [x] 3. Запустить `python3 tools/sync.py` — код выхода 0, `git status` без новых файлов
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «События Event описаны в контракте»
 
 ### Задача 3: плагин показывает описание варианта
 - Изменить: `figma-plugin/src/documentation.ts:213` — `description` элемента важнее описания определения

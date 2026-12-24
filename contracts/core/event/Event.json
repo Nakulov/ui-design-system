@@ -11,31 +11,38 @@
   "oneOf": [
     {
       "$ref": "EventData",
-      "name": "click"
+      "name": "click",
+      "description": "Нажатие"
     },
     {
       "$ref": "EventData",
-      "name": "longPress"
+      "name": "longPress",
+      "description": "Долгое нажатие; click после него не приходит"
     },
     {
       "$ref": "EventData",
-      "name": "change"
+      "name": "change",
+      "description": "Изменился текст поля ввода"
     },
     {
       "$ref": "EventData",
-      "name": "submit"
+      "name": "submit",
+      "description": "Нажата клавиша Return в однострочном поле ввода"
     },
     {
       "$ref": "EventData",
-      "name": "focus"
+      "name": "focus",
+      "description": "Поле ввода получило фокус"
     },
     {
       "$ref": "EventData",
-      "name": "unfocus"
+      "name": "unfocus",
+      "description": "Поле ввода потеряло фокус"
     },
     {
       "$ref": "EventData",
-      "name": "reachEnd"
+      "name": "reachEnd",
+      "description": "Список долистали до конца"
     }
   ]
 }
