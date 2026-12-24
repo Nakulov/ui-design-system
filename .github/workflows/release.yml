@@ -1,0 +1,59 @@
+# Выпуск по тегу vX.Y.Z: тег ставит task release, в его тексте — заметки выпуска. Шаги «Общее» — для всех проектов,
+# «Проектное» — свои; договор — docs/commands/release.md стандарта, «Общее и проектное». Тесты не запускаются:
+# task release ставит тег только при зелёном check на этом коммите.
+name: Выпуск
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  # Проектное: публикация моделей Kotlin в GitHub Packages.
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Общее: выпуск — только с коммита dev; номер — из тега.
+      - name: Тег на коммите dev
+        run: |
+          git fetch --quiet origin dev
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/dev
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+      # Общее: заметки — текст аннотированного тега; checkout мог сделать тег лёгким — забираем заново.
+      - name: Заметки из тега
+        run: |
+          git fetch --quiet --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          test "$(git cat-file -t "$TAG")" = tag
+          git tag --list --format='%(contents)' "$TAG" > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+      # Проектное: окружение сборки — как в задании check.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: corretto
+          java-version: |
+            17
+            21
+      - uses: gradle/actions/setup-gradle@v4
+      # Проектное: публикация только с VERSION — -Pversion перебивает 0.0.0-SNAPSHOT из kotlin/gradle.properties.
+      # gpr.* — плагин standards.kotlin и KotestKit, GitHubPackages* — репозиторий публикации.
+      - name: Публикация моделей Kotlin
+        working-directory: kotlin
+        env:
+          GPR_USER: ${{ github.actor }}
+          GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
+          ORG_GRADLE_PROJECT_GitHubPackagesUsername: ${{ github.actor }}
+          ORG_GRADLE_PROJECT_GitHubPackagesPassword: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew publish -Pversion="$VERSION" -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
+      # Общее: Release — только после успешной публикации.
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
