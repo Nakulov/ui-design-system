@@ -4,4 +4,5 @@ package io.github.nakulov.uidesign.generator.linking
 // текста — то, чего в контрактах нет: `TextEvent` и его варианты, поле `value` варианта.
 internal data class Documentation(
     val description: String? = null,
+    val behavior: String? = null,
 )

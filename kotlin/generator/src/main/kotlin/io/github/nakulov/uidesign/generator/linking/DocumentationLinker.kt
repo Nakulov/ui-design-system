@@ -13,7 +13,8 @@ internal class DocumentationLinker(
     fun getDocumentation(node: Node): Documentation =
         Documentation(description = node.findString(Constructs.DESCRIPTION))
 
-    fun getTypeDocumentation(source: ContractSource): Documentation = getDocumentation(source.root)
+    fun getTypeDocumentation(source: ContractSource): Documentation =
+        getDocumentation(source.root).copy(behavior = source.behavior)
 
     // Вариант со своим объектом описывает объект, остальные — элемент (format.md, «Композиция типов», правило 9): без
     // `description` у такого элемента — остановка с его местом.

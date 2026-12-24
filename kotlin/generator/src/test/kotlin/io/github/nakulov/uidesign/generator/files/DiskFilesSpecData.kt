@@ -7,6 +7,7 @@ const val SCHEMA_FILE_NAME = "contract.schema.json"
 
 internal fun makeFixtureContracts(): List<TextFile> {
     return listOf(
+        TextFile(path = "core/sample/README.md", text = "# Sample\n"),
         TextFile(path = "core/sample/Sample.json", text = FIXTURE_TEXT),
         TextFile(path = "core/sample/definitions/SampleKind.json", text = FIXTURE_TEXT),
     )

@@ -80,6 +80,7 @@ const val INTERACTION_TYPE = "Interaction"
 const val COMPONENT_DESCRIPTION = "Базовая модель"
 const val TITLE_DESCRIPTION = "Заголовок"
 const val CARD_DESCRIPTION = "Карточка"
+const val CARD_BEHAVIOR = "Нажатие открывает карточку."
 const val WIDTH_DESCRIPTION = "Ширина карточки"
 const val ZERO_DESCRIPTION = "Без отступа"
 const val PLAIN_DESCRIPTION = "Оформление без состояний"
@@ -931,7 +932,7 @@ internal fun makeDocumentedSources(): List<ContractSource> {
                     },
                 )
             }
-        },
+        }.copy(behavior = CARD_BEHAVIOR),
     )
 }
 
@@ -943,7 +944,7 @@ internal fun makeDocumentedDeclarations(): List<Declaration> {
             name = Name(entity = CARD_ENTITY, simple = CARD_TYPE),
             fields = listOf(title.copy(isOverride = true), width),
             parent = makeComponentName(),
-            documentation = Documentation(description = CARD_DESCRIPTION),
+            documentation = Documentation(description = CARD_DESCRIPTION, behavior = CARD_BEHAVIOR),
         ),
         Declaration.BaseType(
             name = makeComponentName(),

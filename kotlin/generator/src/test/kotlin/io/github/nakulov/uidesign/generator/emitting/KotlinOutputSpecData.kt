@@ -402,7 +402,8 @@ public data class Feed<T : Component>(
     public val banner: Banner<out Component>? = null,
 )
 """
-const val NOTE_DESCRIPTION = "Заметка за ${'$'}5 в \"\"\"кавычках\"\"\""
+const val NOTE_DESCRIPTION = "Заметка · за ${'$'}5 в \"\"\"кавычках\"\"\""
+const val NOTE_BEHAVIOR = "### Цена\n\nПоказывает ${'$'}5 · 100 % в \"\"\"кавычках\"\"\"."
 const val NOTE_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.components.note
 
@@ -410,7 +411,14 @@ import io.github.nakulov.uidesign.runtime.documentation.Documentation
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-@Documentation(description = "Заметка за ${'$'}{'${'$'}'}5 в \"\"\"кавычках\"\"\"")
+@Documentation(
+    description = "Заметка · за ${'$'}{'${'$'}'}5 в \"\"\"кавычках\"\"\"",
+    behavior = ${"\"\"\""}
+    ### Цена
+
+    Показывает ${'$'}{'${'$'}'}5 ${'$'}{'\u00B7'} 100 % в ${'$'}{"\"\"\""}кавычках${'$'}{"\"\"\""}.
+    ${"\"\"\""},
+)
 @Serializable
 public data class Note(
     @Documentation(description = "Текст заметки")
@@ -910,7 +918,7 @@ internal fun makeNoteDeclaration(): Declaration {
                 documentation = Documentation(description = "Текст заметки"),
             ),
         ),
-        documentation = Documentation(description = NOTE_DESCRIPTION),
+        documentation = Documentation(description = NOTE_DESCRIPTION, behavior = NOTE_BEHAVIOR),
     )
 }
 

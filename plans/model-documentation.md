@@ -142,10 +142,10 @@
   - [x] Задача 10: `@Documentation` у варианта и значения
   - [x] Приёмка
 - PR 5: классы моделей несут поведение из README
-  - [ ] Задача 11: раздел «Поведение» из текста README
-  - [ ] Задача 12: README сущностей в чтении контрактов
-  - [ ] Задача 13: `behavior` в `@Documentation`
-  - [ ] Приёмка
+  - [x] Задача 11: раздел «Поведение» из текста README
+  - [x] Задача 12: README сущностей в чтении контрактов
+  - [x] Задача 13: `behavior` в `@Documentation`
+  - [x] Приёмка
 - PR 6: модели несут релизные версии
   - [ ] Задача 14: аннотация `@Release`
   - [ ] Задача 15: `releaseVersions` в связывании
@@ -1614,7 +1614,7 @@ internal fun makeSignalFile(): TextFile {
 - Создать: `<gen>/reading/BehaviorSection.kt` — раздел «Поведение»
 - Создать: `<genTest>/reading/BehaviorSectionSpec.kt`, `BehaviorSectionSpecData.kt` — случаи раздела
 
-- [ ] 1. Тест: раздел с подразделом, последний раздел, раздела нет, раздел пуст. `BehaviorSectionSpec.kt`:
+- [x] 1. Тест: раздел с подразделом, последний раздел, раздела нет, раздел пуст. `BehaviorSectionSpec.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.generator.reading
 
@@ -1683,7 +1683,7 @@ const val LAST_README = """# Sample
 Текст.
 """
 ```
-- [ ] 2. Минимальный код. `<gen>/reading/BehaviorSection.kt`:
+- [x] 2. Минимальный код. `<gen>/reading/BehaviorSection.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.generator.reading
 
@@ -1705,9 +1705,9 @@ internal class BehaviorSection {
         ?.joinToString(separator = LINE_BREAK)
 }
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*BehaviorSectionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Генератор достаёт раздел «Поведение» из README»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*BehaviorSectionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Генератор достаёт раздел «Поведение» из README»
 
 ### Задача 12: README сущностей в чтении контрактов
 - Изменить: `<gen>/files/GeneratorFiles.kt:6`, `DiskFiles.kt:21` — README среди файлов контрактов
@@ -1715,7 +1715,7 @@ internal class BehaviorSection {
 - Изменить: `<genTest>/files/DiskFilesSpec.kt:16`, `DiskFilesSpecData.kt:8`, `kotlin/generator/src/test/fixtures/input/contracts/core/sample/README.md` — README читается
 - Изменить: `<genTest>/reading/ContractReaderSpecData.kt:30` — `behavior` только у главного контракта
 
-- [ ] 1. Падающий тест: README лежит среди прочитанных файлов. Файл `kotlin/generator/src/test/fixtures/input/contracts/core/sample/README.md` целиком:
+- [x] 1. Падающий тест: README лежит среди прочитанных файлов. Файл `kotlin/generator/src/test/fixtures/input/contracts/core/sample/README.md` целиком:
 ```markdown
 # Sample
 ```
@@ -1729,8 +1729,8 @@ internal class BehaviorSection {
 +        TextFile(path = "core/sample/README.md", text = "# Sample\n"),
          TextFile(path = "core/sample/Sample.json", text = FIXTURE_TEXT),
 ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*DiskFilesSpec*'` — `5 tests completed, 1 failed`: случай «папка контрактов: файлы JSON и README…», `AssertionFailedError` — в списке нет `core/sample/README.md`
-- [ ] 3. Минимальный код чтения файлов. `<gen>/files/GeneratorFiles.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*DiskFilesSpec*'` — `5 tests completed, 1 failed`: случай «папка контрактов: файлы JSON и README…», `AssertionFailedError` — в списке нет `core/sample/README.md`
+- [x] 3. Минимальный код чтения файлов. `<gen>/files/GeneratorFiles.kt`:
 ```diff
          const val VALUES_SUFFIX = ".values.json"
 +        const val README = "README.md"
@@ -1778,7 +1778,7 @@ internal class BehaviorSection {
                 .sortedBy { file -> file.path }
         }
 ```
-- [ ] 4. Тест и код «Поведения» у главного контракта (у определения его нет). `ContractReaderSpecData.kt`, `makeReaderFiles` и `makeReaderSources`:
+- [x] 4. Тест и код «Поведения» у главного контракта (у определения его нет). `ContractReaderSpecData.kt`, `makeReaderFiles` и `makeReaderSources`:
 ```diff
 -        TextFile(path = "foundation/spacing/README.md", text = "# Spacing"),
 +        TextFile(path = "foundation/spacing/README.md", text = FULL_README),
@@ -1838,9 +1838,9 @@ internal class BehaviorSection {
 +                ?.let { readme -> section.findText(readme) },
          )
 ```
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*' --tests '*DiskFilesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе: «Генератор читает «Поведение» из README сущностей»
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*' --tests '*DiskFilesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе: «Генератор читает «Поведение» из README сущностей»
 
 ### Задача 13: `behavior` в `@Documentation`
 - Изменить: `<doc>/Documentation.kt` — параметр `behavior`
@@ -1850,7 +1850,7 @@ internal class BehaviorSection {
 - Изменить командой: `kotlin/models/api/android/models.api`, `kotlin/models/api/desktop/models.api`
 - Изменить: `<genTest>/linking/LinkerSpecData.kt`, `<genTest>/emitting/KotlinOutputSpecData.kt` — поведение в данных случаев «документация — …»
 
-- [ ] 1. Тест: поведение доходит до типа; в выводе `$`, `"""` и `·` не меняют текст. `LinkerSpecData.kt`:
+- [x] 1. Тест: поведение доходит до типа; в выводе `$`, `"""` и `·` не меняют текст. `LinkerSpecData.kt`:
 ```diff
  const val CARD_DESCRIPTION = "Карточка"
 +const val CARD_BEHAVIOR = "Нажатие открывает карточку."
@@ -1889,7 +1889,7 @@ internal class BehaviorSection {
 -        documentation = Documentation(description = NOTE_DESCRIPTION),
 +        documentation = Documentation(description = NOTE_DESCRIPTION, behavior = NOTE_BEHAVIOR),
 ```
-- [ ] 2. Минимальный код. `<doc>/Documentation.kt`:
+- [x] 2. Минимальный код. `<doc>/Documentation.kt`:
 ```diff
   * @property description назначение типа, поля, варианта или значения перечисления.
 + * @property behavior раздел «Поведение» README сущности в Markdown — только у класса главного контракта; пустая строка,
@@ -1967,18 +1967,18 @@ internal class DocumentationAnnotations(
 +которых в контрактах нет, аннотации нет: набор событий (`TextEvent`) и его варианты, взаимодействие, поле `value`
 +варианта.
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*' --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` у `Documentation` появился `behavior ()`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит — тест, код и эталоны ABI вместе: «Классы моделей несут поведение из README»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*' --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` у `Documentation` появился `behavior ()`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит — тест, код и эталоны ABI вместе: «Классы моделей несут поведение из README»
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `grep -q 'behavior = """' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/pressable/Pressable.kt` — код выхода 0
-- [ ] Что даёт этот PR — проверено: раздел «Поведение» `contracts/components/pressable/README.md` целиком лежит в `behavior` класса `Pressable`
-- [ ] Крайние случаи обработаны: README или раздела нет — `behavior` нет; раздел последний; `$`, `"""`, `·`
-- [ ] Документация: `docs/project/contracts/format.md` обновлён
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `grep -q 'behavior = """' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/pressable/Pressable.kt` — код выхода 0
+- [x] Что даёт этот PR — проверено: раздел «Поведение» `contracts/components/pressable/README.md` целиком лежит в `behavior` класса `Pressable`
+- [x] Крайние случаи обработаны: README или раздела нет — `behavior` нет; раздел последний; `$`, `"""`, `·`
+- [x] Документация: `docs/project/contracts/format.md` обновлён
 
 ## PR 6: модели несут релизные версии
 **Объём:** `runtime.documentation` — `@Release` с перечислениями, `linking/`, `emitting/` — версии, тесты, ABI, `docs/project/`; ≈ 16 файлов

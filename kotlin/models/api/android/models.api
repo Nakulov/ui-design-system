@@ -4217,6 +4217,7 @@ public abstract interface class io/github/nakulov/uidesign/runtime/Role {
 }
 
 public abstract interface annotation class io/github/nakulov/uidesign/runtime/documentation/Documentation : java/lang/annotation/Annotation {
+	public abstract fun behavior ()Ljava/lang/String;
 	public abstract fun description ()Ljava/lang/String;
 }
 

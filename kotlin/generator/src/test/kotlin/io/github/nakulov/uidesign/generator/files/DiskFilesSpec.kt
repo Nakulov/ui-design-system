@@ -15,7 +15,7 @@ class DiskFilesSpec : BehaviorSpec({
 
     shouldReturnTest(
         makeFixtureContracts(),
-        options = TestOptions(name = "папка контрактов: все файлы JSON, пути от неё, по порядку"),
+        options = TestOptions(name = "папка контрактов: файлы JSON и README, пути от неё, по порядку"),
     ) {
         files.readContracts()
     }
