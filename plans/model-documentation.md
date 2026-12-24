@@ -148,7 +148,7 @@
   - [x] Приёмка
 - PR 6: модели несут релизные версии
   - [x] Задача 14: аннотация `@Release`
-  - [ ] Задача 15: `releaseVersions` в связывании
+  - [x] Задача 15: `releaseVersions` в связывании
   - [ ] Задача 16: `@Release` в выводе
   - [ ] Приёмка
 
@@ -2082,7 +2082,7 @@ annotation class Release(
 - Изменить: `<gen>/linking/Documentation.kt`, `DocumentationLinker.kt`, `VariantLinker.kt:33` — версии типа, поля, варианта, значения
 - Изменить: `<genTest>/linking/LinkerSpecData.kt` — версии в данных случаев
 
-- [ ] 1. Тест: статус строкой и объектом с версией; у типа, поля, значения и варианта; значение `inline` дополняется элементом. `LinkerSpecData.kt`:
+- [x] 1. Тест: статус строкой и объектом с версией; у типа, поля, значения и варианта; значение `inline` дополняется элементом. `LinkerSpecData.kt`:
 ```diff
  const val NOT_RELEASED = "notReleased"
 +const val RELEASE_VERSION = "1.5"
@@ -2168,7 +2168,7 @@ private fun makeReleasedDocumentation(status: String, version: String? = null): 
 +            put(key = Constructs.VERSION, value = RELEASE_VERSION)
 +        }
 ```
-- [ ] 2. Минимальный код. `<gen>/linking/Release.kt`:
+- [x] 2. Минимальный код. `<gen>/linking/Release.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.generator.linking
 
@@ -2253,9 +2253,9 @@ internal class DocumentationLinker(
 +                entry.copy(documentation = documentation.getInlineDocumentation(entry.documentation, element))
 +            }
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Связывание берёт релизные версии из контракта»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Связывание берёт релизные версии из контракта»
 
 ### Задача 16: `@Release` в выводе
 - Изменить: `<gen>/emitting/DocumentationAnnotations.kt` — аннотация на платформу

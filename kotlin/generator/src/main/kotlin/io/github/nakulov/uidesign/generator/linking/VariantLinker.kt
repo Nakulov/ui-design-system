@@ -33,7 +33,9 @@ internal class VariantLinker(
         shared: TypeUse?,
     ): List<Variant> {
         if (element.isFlag(Constructs.INLINE)) {
-            return makeEntries(index.getSource(union, element.getText(Constructs.REF)))
+            return makeEntries(index.getSource(union, element.getText(Constructs.REF))).map { entry ->
+                entry.copy(documentation = documentation.getInlineDocumentation(entry.documentation, element))
+            }
         }
         val kind = element.findString(Constructs.TYPE)
         val elementFields = if (kind == null) {
