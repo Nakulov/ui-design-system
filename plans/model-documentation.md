@@ -127,7 +127,7 @@
   - [x] Задача 1: поле `description` варианта и проверка лишнего
   - [x] Задача 2: события `Event` описаны в контракте
   - [x] Задача 3: плагин показывает описание варианта
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: каждый вариант `oneOf` описан
   - [ ] Задача 4: описания вариантов в 17 контрактах
   - [ ] Задача 5: вариант без описания — ошибка
@@ -416,18 +416,18 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 - [x] 6. Коммит: «Плагин показывает описание варианта oneOf»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: описания событий лежат в `Event.json` и попадают в набор
-- [ ] Крайние случаи обработаны: битая ссылка, `inline`, объект одного и нескольких вариантов
-- [ ] Вручную, в открытом PR до слияния (`docs/project/figma/check.md`), сценарий — в «Вручную» PR: пользователь открывает `build/bundle.json` в плагине и обновляет библиотеку; на странице документации `Event` у `click` стоит «Нажатие», у `reachEnd` — «Список долистали до конца»
-- [ ] Документация: `docs/project/contracts/format.md`, `docs/project/figma/documentation.md` обновлены
+- [x] Запустить `ruff format --check` — `already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: описания событий лежат в `Event.json` и попадают в набор
+- [x] Крайние случаи обработаны: битая ссылка, `inline`, объект одного и нескольких вариантов
+- [x] Вручную, в открытом PR до слияния (`docs/project/figma/check.md`), сценарий — в «Вручную» PR: пользователь открывает `build/bundle.json` в плагине и обновляет библиотеку; на странице документации `Event` у `click` стоит «Нажатие», у `reachEnd` — «Список долистали до конца» — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Документация: `docs/project/contracts/format.md`, `docs/project/figma/documentation.md` обновлены
 
 ## PR 2: каждый вариант `oneOf` описан
 **Объём:** 17 контрактов — описания; `check_contracts.py`, его тест и `format.md` — обязательность; ≈ 20 файлов
