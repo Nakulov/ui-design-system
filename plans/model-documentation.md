@@ -139,8 +139,8 @@
   - [x] Приёмка
 - PR 4: варианты и значения перечислений несут описание контракта
   - [x] Задача 9: описание варианта в связывании
-  - [ ] Задача 10: `@Documentation` у варианта и значения
-  - [ ] Приёмка
+  - [x] Задача 10: `@Documentation` у варианта и значения
+  - [x] Приёмка
 - PR 5: классы моделей несут поведение из README
   - [ ] Задача 11: раздел «Поведение» из текста README
   - [ ] Задача 12: README сущностей в чтении контрактов
@@ -1416,7 +1416,7 @@ internal class DocumentationLinker(
 - Изменить: `docs/project/contracts/format.md` — «Типы в коде»
 - Изменить: `<genTest>/emitting/KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt` — случай
 
-- [ ] 1. Падающий тест: вариант `oneOf`, вариант открытого `oneOf`, значение перечисления. `KotlinOutputSpec.kt`, после случая «документация — …»:
+- [x] 1. Падающий тест: вариант `oneOf`, вариант открытого `oneOf`, значение перечисления. `KotlinOutputSpec.kt`, после случая «документация — …»:
 ```kotlin
         case(
             arg1 = "описание — аннотация варианта oneOf, варианта открытого oneOf и значения перечисления",
@@ -1529,8 +1529,8 @@ internal fun makeSignalFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/core/shape/Signal.kt", text = SIGNAL_TEXT)
 }
 ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `17 tests completed, 1 failed`: `AssertionFailedError`, в выводе `Shape.kt`, `Side.kt` и `Signal.kt` нет `@Documentation`
-- [ ] 3. Минимальный код. `<gen>/emitting/EnumEmitter.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `17 tests completed, 1 failed`: `AssertionFailedError`, в выводе `Shape.kt`, `Side.kt` и `Signal.kt` нет `@Documentation`
+- [x] 3. Минимальный код. `<gen>/emitting/EnumEmitter.kt`:
 ```diff
      private val annotations: SerialAnnotations,
 +    private val documentation: DocumentationAnnotations,
@@ -1594,18 +1594,18 @@ internal fun makeSignalFile(): TextFile {
 типов и полей, которых в контрактах нет, аннотации нет: набор событий (`TextEvent`) и его варианты, взаимодействие, поле
 `value` варианта.
 ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе: «Варианты и значения перечислений несут описание контракта»
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе: «Варианты и значения перечислений несут описание контракта»
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `grep -q 'description = "Нажатие"' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/core/event/Event.kt` — код выхода 0
-- [ ] Что даёт этот PR — проверено: у `Event.Click` стоит «Нажатие»
-- [ ] Крайние случаи обработаны: вариант со своим объектом; общий объект; примитив; `inline`; нет описания — остановка с файлом и местом
-- [ ] Документация: `docs/project/contracts/format.md` обновлён
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `grep -q 'description = "Нажатие"' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/core/event/Event.kt` — код выхода 0
+- [x] Что даёт этот PR — проверено: у `Event.Click` стоит «Нажатие»
+- [x] Крайние случаи обработаны: вариант со своим объектом; общий объект; примитив; `inline`; нет описания — остановка с файлом и местом
+- [x] Документация: `docs/project/contracts/format.md` обновлён
 
 ## PR 5: классы моделей несут поведение из README
 **Объём:** `reading/`, `files/` — README сущностей, `linking/`, `emitting/` — `behavior`, `Documentation.kt`, ABI, тесты, `format.md`; ≈ 20 файлов

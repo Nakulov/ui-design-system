@@ -108,6 +108,17 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile(), makeNoteFile()),
         ),
         case(
+            arg1 = "описание — аннотация варианта oneOf, варианта открытого oneOf и значения перечисления",
+            arg2 = listOf(makeShapeDeclaration(), makeSignalDeclaration(), makeSideDeclaration()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeShapeFile(),
+                makeShapeSerializerFile(),
+                makeSideFile(),
+                makeSignalFile(),
+            ),
+        ),
+        case(
             arg1 = "файлы — по пути, не по порядку описаний",
             arg2 = listOf(makeSpacingDeclaration(), makeCountDeclaration()),
             arg3 = listOf(
