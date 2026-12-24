@@ -133,7 +133,7 @@
   - [x] Задача 5: вариант без описания — ошибка
   - [x] Приёмка
 - PR 3: классы и поля моделей несут описание контракта
-  - [ ] Задача 6: варианты связывает `VariantLinker`
+  - [x] Задача 6: варианты связывает `VariantLinker`
   - [ ] Задача 7: описание типа и поля в связывании
   - [ ] Задача 8: `@Documentation` у класса и поля
   - [ ] Приёмка
@@ -564,8 +564,8 @@ def test_variant_description_missing(
 - Изменить: `<gen>/linking/DeclarationLinker.kt:18` — зовёт `VariantLinker`
 - Изменить: `<gen>/linking/Linker.kt:18` — создаёт его
 
-- [ ] 1. Тест: новых случаев нет — сигнатура `Linker.makeDeclarations` прежняя, варианты и значения покрывают случаи `<genTest>/linking/LinkerSpec.kt`
-- [ ] 2. Код. `<gen>/linking/VariantLinker.kt`:
+- [x] 1. Тест: новых случаев нет — сигнатура `Linker.makeDeclarations` прежняя, варианты и значения покрывают случаи `<genTest>/linking/LinkerSpec.kt`
+- [x] 2. Код. `<gen>/linking/VariantLinker.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.generator.linking
 
@@ -705,9 +705,9 @@ internal class VariantLinker(
 +            variants = variants,
          )
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Варианты связывает VariantLinker»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Варианты связывает VariantLinker»
 
 ### Задача 7: описание типа и поля в связывании
 - Создать: `<gen>/linking/Documentation.kt` — документация типа или поля

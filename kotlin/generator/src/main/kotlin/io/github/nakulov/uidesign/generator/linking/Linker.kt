@@ -21,12 +21,18 @@ internal class Linker {
             resolver = resolver,
             values = values,
         )
+        val variants = VariantLinker(
+            index = index,
+            resolver = resolver,
+            fields = fields,
+            values = values,
+        )
         val declarations = DeclarationLinker(
             index = index,
             graph = graph,
             resolver = resolver,
             fields = fields,
-            values = values,
+            variants = variants,
         )
         return Checked(
             value = graph.getReachable()
