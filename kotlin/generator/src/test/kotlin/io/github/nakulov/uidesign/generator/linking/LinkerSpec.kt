@@ -58,7 +58,7 @@ class LinkerSpec : BehaviorSpec({
         case(arg1 = NO_VALUE_MESSAGE, arg2 = makeValuelessSources()),
         case(arg1 = NO_DESCRIPTION_MESSAGE, arg2 = makeUndescribedSources()),
     ) { message, sources ->
-        shouldThrowWithMessageTest<IllegalStateException>(message = message) {
+        shouldThrowWithMessageTest<IllegalStateException>(message) {
             Linker().makeDeclarations(sources)
         }
     }
