@@ -15,7 +15,7 @@ internal class OpenEmitter(
         val builder = TypeSpec.interfaceBuilder(open)
         declaration.fields.forEach { field -> builder.addProperty(fields.getProperty(field, isAbstract = true)) }
         declaration.variants.forEach { variant ->
-            val type = TypeSpec.interfaceBuilder(KotlinNames.toPascal(variant))
+            val type = TypeSpec.interfaceBuilder(KotlinNames.toPascal(variant.name))
                 .addSuperinterface(open)
                 .build()
             builder.addType(type)

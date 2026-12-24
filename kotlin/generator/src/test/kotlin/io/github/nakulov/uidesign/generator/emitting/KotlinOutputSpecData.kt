@@ -644,7 +644,7 @@ internal fun makeMarkSerializerFile(): TextFile {
 internal fun makeGestureDeclaration(): Declaration {
     return Declaration.OpenType(
         name = makeGestureName(),
-        variants = listOf(TAP, HOLD),
+        variants = listOf(Variant.Empty(name = TAP), Variant.Empty(name = HOLD)),
         fields = listOf(makePayloadField(isOverride = false)),
     )
 }

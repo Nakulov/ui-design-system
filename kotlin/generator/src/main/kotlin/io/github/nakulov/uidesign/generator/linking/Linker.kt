@@ -15,7 +15,7 @@ internal class Linker {
         }
         val resolver = TypeResolver(index, graph)
         val values = ValueLinker(index, resolver)
-        val documentation = DocumentationLinker()
+        val documentation = DocumentationLinker(index, graph)
         val fields = FieldLinker(
             index = index,
             graph = graph,
@@ -28,6 +28,7 @@ internal class Linker {
             resolver = resolver,
             fields = fields,
             values = values,
+            documentation = documentation,
         )
         val declarations = DeclarationLinker(
             index = index,

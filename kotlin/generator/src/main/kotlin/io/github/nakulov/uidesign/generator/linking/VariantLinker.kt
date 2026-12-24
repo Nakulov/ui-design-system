@@ -10,6 +10,7 @@ internal class VariantLinker(
     private val resolver: TypeResolver,
     private val fields: FieldLinker,
     private val values: ValueLinker,
+    private val documentation: DocumentationLinker,
 ) {
 
     fun makeEntries(source: ContractSource): List<Variant.Empty> {
@@ -20,6 +21,7 @@ internal class VariantLinker(
                 Variant.Empty(
                     name = value.getText(Constructs.NAME),
                     value = valueType?.let { type -> makeScaleValue(value, type) },
+                    documentation = documentation.getDocumentation(value),
                 )
             }
     }
@@ -56,6 +58,7 @@ internal class VariantLinker(
                 name = index.getVariantName(union, element),
                 fields = variantFields,
                 isValue = kind != null || !isVariantObject(union, element),
+                documentation = documentation.getVariantDocumentation(union, element),
             ),
         )
     }

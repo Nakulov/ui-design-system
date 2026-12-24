@@ -53,7 +53,13 @@ class LinkerSpec : BehaviorSpec({
         }
     }
 
-    shouldThrowWithMessageTest<IllegalStateException>(message = NO_VALUE_MESSAGE) {
-        Linker().makeDeclarations(makeValuelessSources())
+    withGivens(
+        nameFn = { case -> "остановка: ${case.arg1}" },
+        case(arg1 = NO_VALUE_MESSAGE, arg2 = makeValuelessSources()),
+        case(arg1 = NO_DESCRIPTION_MESSAGE, arg2 = makeUndescribedSources()),
+    ) { message, sources ->
+        shouldThrowWithMessageTest<IllegalStateException>(message = message) {
+            Linker().makeDeclarations(sources)
+        }
     }
 })

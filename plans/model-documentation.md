@@ -138,7 +138,7 @@
   - [x] Задача 8: `@Documentation` у класса и поля
   - [x] Приёмка
 - PR 4: варианты и значения перечислений несут описание контракта
-  - [ ] Задача 9: описание варианта в связывании
+  - [x] Задача 9: описание варианта в связывании
   - [ ] Задача 10: `@Documentation` у варианта и значения
   - [ ] Приёмка
 - PR 5: классы моделей несут поведение из README
@@ -1112,7 +1112,7 @@ internal class DocumentationAnnotations(
 - Изменить: `<gen>/linking/Declaration.kt:36`, `<gen>/emitting/OpenEmitter.kt:17` — варианты открытого `oneOf` — `Variant.Empty`
 - Изменить: `<genTest>/linking/LinkerSpec.kt:56`, `LinkerSpecData.kt`, `<genTest>/emitting/KotlinOutputSpecData.kt`, `SamplesSpecOutputSpecData.kt:79` — случаи и новый тип вариантов
 
-- [ ] 1. Тест: описание значения, варианта со своим объектом, примитива, общего объекта, открытого `oneOf`; нет описания — остановка с местом. `LinkerSpec.kt`, в конце спеки — два однотипных случая одним набором (KT-KIT-7):
+- [x] 1. Тест: описание значения, варианта со своим объектом, примитива, общего объекта, открытого `oneOf`; нет описания — остановка с местом. `LinkerSpec.kt`, в конце спеки — два однотипных случая одним набором (KT-KIT-7):
 ```diff
 -    shouldThrowWithMessageTest<IllegalStateException>(message = NO_VALUE_MESSAGE) {
 -        Linker().makeDeclarations(makeValuelessSources())
@@ -1294,7 +1294,7 @@ internal fun makeUndescribedSources(): List<ContractSource> {
 -            variants = listOf(TAP),
 +            variants = listOf(Variant.Empty(name = TAP)),
 ```
-- [ ] 2. Минимальный код. `<gen>/linking/Variant.kt`:
+- [x] 2. Минимальный код. `<gen>/linking/Variant.kt`:
 ```diff
      val name: String
 +    val documentation: Documentation
@@ -1407,9 +1407,9 @@ internal class DocumentationLinker(
 -            val type = TypeSpec.interfaceBuilder(KotlinNames.toPascal(variant))
 +            val type = TypeSpec.interfaceBuilder(KotlinNames.toPascal(variant.name))
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Связывание берёт описание варианта из объекта или элемента oneOf»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Связывание берёт описание варианта из объекта или элемента oneOf»
 
 ### Задача 10: `@Documentation` у варианта и значения
 - Изменить: `<gen>/emitting/EnumEmitter.kt:13`, `UnionEmitter.kt:19`, `OpenEmitter.kt:9`, `KotlinOutput.kt` — аннотация варианта и значения

@@ -77,7 +77,7 @@ internal fun makeSampleDeclarations(): List<Declaration> {
         ),
         Declaration.OpenType(
             name = Name(entity = GESTURE_ENTITY, simple = GESTURE_TYPE),
-            variants = listOf(TAP),
+            variants = listOf(Variant.Empty(name = TAP)),
             fields = emptyList(),
         ),
         Declaration.ObjectType(

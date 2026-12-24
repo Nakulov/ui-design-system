@@ -158,7 +158,12 @@ internal class DeclarationLinker(
         name = index.getName(open),
         variants = open.root
             .getUnskippedChildren(Constructs.ONE_OF)
-            .map { element -> index.getVariantName(open, element) },
+            .map { element ->
+                Variant.Empty(
+                    name = index.getVariantName(open, element),
+                    documentation = documentation.getVariantDocumentation(open, element),
+                )
+            },
         fields = getOpenFields(open),
         documentation = documentation.getTypeDocumentation(open),
     )
