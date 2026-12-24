@@ -29,6 +29,7 @@ BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
 COMPOSITION = "(docs/project/contracts/format.md, «Композиция типов»)"
 SCALE = "contracts/foundation/size/definitions/SizeScale.json"
+SIZE_CUSTOM = "contracts/foundation/size/definitions/SizeCustom.json"
 STYLE = (
     "contracts/foundation/size/definitions/SizeStyle.json",
     {"type": "object", "properties": [{"name": "blur", "type": "float", "min": 0, "required": True}]},
@@ -356,7 +357,7 @@ def test_open_one_of_shape(elements: list[dict], helpers: tuple[tuple[str, dict]
     ]
 
 
-CUSTOM_OBJECT = ("contracts/foundation/size/definitions/SizeCustom.json", {"type": "object", "properties": []})
+CUSTOM_OBJECT = (SIZE_CUSTOM, {"type": "object", "properties": []})
 SCALE_ENUM = (SCALE, {"type": "enum", "values": [{"name": "s"}]})
 
 
@@ -552,7 +553,6 @@ def test_not_less_than_without_number() -> None:
     ]
 
 
-SIZE_CUSTOM = "contracts/foundation/size/definitions/SizeCustom.json"
 SIZE_REF = {"$ref": "foundation/size/Size"}
 
 
