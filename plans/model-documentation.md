@@ -124,7 +124,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат допускает описание варианта `oneOf`
-  - [ ] Задача 1: поле `description` варианта и проверка лишнего
+  - [x] Задача 1: поле `description` варианта и проверка лишнего
   - [ ] Задача 2: события `Event` описаны в контракте
   - [ ] Задача 3: плагин показывает описание варианта
   - [ ] Приёмка
@@ -166,7 +166,7 @@
 - Изменить: `docs/project/contracts/format.md:543` — строка таблицы и правило 9
 - Изменить: `tests/test_check_contracts.py:350` — случаи без ошибок и с лишним описанием
 
-- [ ] 1. Тест: описание там, где вариант не описан, — без ошибок; у своего объекта и `inline` — ошибка. `tests/test_check_contracts.py`:
+- [x] 1. Тест: описание там, где вариант не описан, — без ошибок; у своего объекта и `inline` — ошибка. `tests/test_check_contracts.py`:
 ```diff
 -from validation.check_contracts import check_contract_names, check_contracts, check_reference_cycles, check_refs
 +from validation.check_contracts import (
@@ -230,7 +230,7 @@ def test_variant_description_valid(elements: list[dict], others: tuple[tuple[str
 def test_variant_description_extra(element: dict, other: tuple[str, dict], message: str) -> None:
     assert descriptions(element, others=(other,)) == [f"{SIZE}: {message} {COMPOSITION}"]
 ```
-- [ ] 2. Минимальный код. `tools/validation/check_contracts.py` — импорт:
+- [x] 2. Минимальный код. `tools/validation/check_contracts.py` — импорт:
 ```diff
  import re
 +from collections import Counter
@@ -311,10 +311,10 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 +   `description` не указывается: `inline` описывают значения перечисления, а объект из `definitions/`, на который
 +   ссылается один элемент `oneOf`, — его собственный `description`.
 ```
-- [ ] 3. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`
-- [ ] 4. Запустить `ruff format`, `ruff format --check` — `already formatted`, `ruff check` — `All checks passed!`, `pytest` — `Required test coverage of 95.0% reached`, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL` (в одном вызове Gradle падает на неявной зависимости)
-- [ ] 6. Коммит — тест и код вместе: «Элемент oneOf может нести description»
+- [x] 3. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`
+- [x] 4. Запустить `ruff format`, `ruff format --check` — `already formatted`, `ruff check` — `All checks passed!`, `pytest` — `Required test coverage of 95.0% reached`, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL` (в одном вызове Gradle падает на неявной зависимости)
+- [x] 6. Коммит — тест и код вместе: «Элемент oneOf может нести description»
 
 ### Задача 2: события `Event` описаны в контракте
 - Изменить: `contracts/core/event/Event.json:11` — описания семи событий

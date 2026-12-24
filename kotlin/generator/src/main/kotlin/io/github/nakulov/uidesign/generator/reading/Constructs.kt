@@ -119,6 +119,7 @@ internal object Constructs {
         TYPE,
         INLINE,
         NAME,
+        DESCRIPTION,
         MIN,
         EXCLUSIVE_MIN,
         MAX,
