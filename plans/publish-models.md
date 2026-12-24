@@ -93,7 +93,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: библиотека получает `models` и `renderers` готовым артефактом из CI
   - [x] Задача 1: эталоны ABI в git
-  - [ ] Задача 2: публикация артефактов `uidesign-*`
+  - [x] Задача 2: публикация артефактов `uidesign-*`
   - [ ] Задача 3: сборка `dev` в CI
   - [ ] Задача 4: выпуск по тегу
   - [ ] Приёмка
@@ -194,14 +194,14 @@
 
 Тест: не применим — настройка сборки без логики; проверка — состав публикации в локальном Maven.
 
-- [ ] 1. Создать `kotlin/gradle.properties`:
+- [x] 1. Создать `kotlin/gradle.properties`:
   ```properties
   # Группа и версия на все модули. Версия — локальная сборка, младше любой опубликованной: CI перебивает её номером
   # сборки dev или выпуска через -Pversion (check.yml, release.yml), номер в файлах не пишется.
   group=io.github.nakulov
   version=0.0.0-SNAPSHOT
   ```
-- [ ] 2. `kotlin/models/build.gradle.kts`: в `plugins {` после `alias(libs.plugins.standards.kotlin)` — строка
+- [x] 2. `kotlin/models/build.gradle.kts`: в `plugins {` после `alias(libs.plugins.standards.kotlin)` — строка
   ```kotlin
       `maven-publish`
   ```
@@ -240,7 +240,7 @@
       }
   }
   ```
-- [ ] 3. То же в `kotlin/renderers/build.gradle.kts`: `` `maven-publish` `` после `alias(libs.plugins.standards.kotlin)`; после `val basePackage = "io.github.nakulov.uidesign"`:
+- [x] 3. То же в `kotlin/renderers/build.gradle.kts`: `` `maven-publish` `` после `alias(libs.plugins.standards.kotlin)`; после `val basePackage = "io.github.nakulov.uidesign"`:
   ```kotlin
   // Имя артефакта — с префиксом uidesign: по имени модуля (io.github.nakulov:renderers) не видно, чей это интерфейс.
   val artifactName = "uidesign-renderers"
@@ -257,11 +257,11 @@
       }
   ```
   в конец файла — блок `publishing {` как в шаге 2, слово в слово.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin publishToMavenLocal -Pversion=0.1.0-dev.1 -Dmaven.repo.local="$TMPDIR/publish-models-m2"` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `ls "$TMPDIR/publish-models-m2/io/github/nakulov"` — ровно `uidesign-models uidesign-models-android uidesign-models-desktop uidesign-renderers uidesign-renderers-android uidesign-renderers-desktop`; `models` или `*-metadata` — ошибка переименования.
-- [ ] 6. Запустить `grep -c '"module": "uidesign-models"' "$TMPDIR/publish-models-m2/io/github/nakulov/uidesign-renderers-desktop/0.1.0-dev.1/uidesign-renderers-desktop-0.1.0-dev.1.module"` — не `0`: `renderers` зависит от `io.github.nakulov:uidesign-models`.
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin properties -q --console=plain | grep '^version:'` — `version: 0.0.0-SNAPSHOT`.
-- [ ] 8. `docs/project/architecture/README.md`: перед `## Правила` — раздел:
+- [x] 4. Запустить `kotlin/gradlew -p kotlin publishToMavenLocal -Pversion=0.1.0-dev.1 -Dmaven.repo.local="$TMPDIR/publish-models-m2"` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `ls "$TMPDIR/publish-models-m2/io/github/nakulov"` — ровно `uidesign-models uidesign-models-android uidesign-models-desktop uidesign-renderers uidesign-renderers-android uidesign-renderers-desktop`; `models` или `*-metadata` — ошибка переименования.
+- [x] 6. Запустить `grep -c '"module": "uidesign-models"' "$TMPDIR/publish-models-m2/io/github/nakulov/uidesign-renderers-desktop/0.1.0-dev.1/uidesign-renderers-desktop-0.1.0-dev.1.module"` — не `0`: `renderers` зависит от `io.github.nakulov:uidesign-models`.
+- [x] 7. Запустить `kotlin/gradlew -p kotlin properties -q --console=plain | grep '^version:'` — `version: 0.0.0-SNAPSHOT`.
+- [x] 8. `docs/project/architecture/README.md`: перед `## Правила` — раздел:
   ```markdown
   ## Публикация
 
@@ -275,9 +275,9 @@
   Номер — только из `-Pversion`: файлы сборки его не хранят. Локальная сборка — `0.0.0-SNAPSHOT` из `kotlin/gradle.properties`, младше любой опубликованной.
 
   ```
-- [ ] 9. Запустить проверки языка: `kotlin/gradlew -p kotlin :models:check :renderers:check` — `BUILD SUCCESSFUL`.
-- [ ] 10. Запустить `kotlin/gradlew -p kotlin build` (до коммита) — `BUILD SUCCESSFUL`; эталоны ABI не изменились: `git -C . status --short kotlin/models/api kotlin/renderers/api` пусто.
-- [ ] 11. Коммит — `kotlin/gradle.properties`, оба скрипта и документ: «Публикация моделей и интерфейса отрисовки артефактами uidesign».
+- [x] 9. Запустить проверки языка: `kotlin/gradlew -p kotlin :models:check :renderers:check` — `BUILD SUCCESSFUL`.
+- [x] 10. Запустить `kotlin/gradlew -p kotlin build` (до коммита) — `BUILD SUCCESSFUL`; эталоны ABI не изменились: `git -C . status --short kotlin/models/api kotlin/renderers/api` пусто.
+- [x] 11. Коммит — `kotlin/gradle.properties`, оба скрипта и документ: «Публикация моделей и интерфейса отрисовки артефактами uidesign».
 
 ### Задача 3: сборка `dev` в CI
 - Изменить: `.github/workflows/check.yml` — задание `publish-kotlin` в конце файла

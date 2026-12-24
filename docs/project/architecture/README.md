@@ -41,6 +41,17 @@ contracts/ + schemas/ + themes/default → kotlin/generator → kotlin/renderers
 | `kotlin/gradlew -p kotlin build` | собирает генератор, генерирует из `contracts/` модели (`:models:generateModels`) и интерфейс отрисовки (`:renderers:generateRenderers`), компилирует их для Android и desktop и проверяет, в том числе API по эталонам ABI (`checkKotlinAbi`) |
 | `kotlin/gradlew -p kotlin updateKotlinAbi` | перезаписывает эталоны ABI `kotlin/models/api/` и `kotlin/renderers/api/` по текущему коду |
 
+## Публикация
+
+`kotlin/models` и `kotlin/renderers` публикуются в GitHub Packages этого репозитория (`https://maven.pkg.github.com/Nakulov/ui-design-system`); генератор не публикуется.
+
+| Модуль | Артефакт | Части целей |
+|--------|----------|-------------|
+| `models` | `io.github.nakulov:uidesign-models` | `uidesign-models-android`, `uidesign-models-desktop` |
+| `renderers` | `io.github.nakulov:uidesign-renderers` | `uidesign-renderers-android`, `uidesign-renderers-desktop` |
+
+Номер — только из `-Pversion`: файлы сборки его не хранят. Локальная сборка — `0.0.0-SNAPSHOT` из `kotlin/gradle.properties`, младше любой опубликованной.
+
 ## Правила
 
 - Плагин не читает файлы репозитория: всё, что ему нужно, попадает в набор. Исключение — `bundleFormat` из `spec-versions.json`: версия вшивается при сборке плагина. Новые данные — сначала [bundle.md](bundle.md) и `tools/bundling/`, затем плагин.

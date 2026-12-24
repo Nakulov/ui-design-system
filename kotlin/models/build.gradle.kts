@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.standards.kotlin)
+    `maven-publish`
 }
 
 // Генератор — JAR модуля :generator с зависимостями: generateModels запускает его как программу.
@@ -33,6 +34,8 @@ val themes = rootProject.layout
     .projectDirectory
     .dir(/* path = */ "../themes/default")
 val basePackage = "io.github.nakulov.uidesign"
+// Имя артефакта — с префиксом uidesign: по имени модуля (io.github.nakulov:models) не видно, чьи это модели.
+val artifactName = "uidesign-models"
 val generatedDir = layout.buildDirectory.dir(/* path = */ "generated/contracts/commonMain")
 val generatedTestDir = layout.buildDirectory.dir(/* path = */ "generated/contracts/desktopTest")
 
@@ -78,6 +81,14 @@ kotlin {
     // валит сборку с необновлённым эталоном. DSL экспериментальный, без opt-in не компилируется.
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
+    // Части целей — uidesign-models-android и -desktop. Имя цели — в переменную: внутри mavenPublication {} name —
+    // уже имя публикации. Цель metadata своей публикации не даёт: корень называет publishing {} ниже.
+    targets.configureEach {
+        val targetName = name
+        mavenPublication {
+            artifactId = "$artifactName-$targetName"
+        }
+    }
     jvm(name = "desktop")
     android {
         namespace = "$basePackage.models"
@@ -146,4 +157,20 @@ kover {
 // Порог — замер после ColorValue с округлением вниз (KT-TEST-7). Поднимается, не снижается.
 standards {
     coverageMinBound = 100
+}
+
+// Корень KMP — артефакт, который подключает библиотека: части целей он находит по своему файлу .module.
+publishing {
+    publications.named<MavenPublication>(name = "kotlinMultiplatform") {
+        artifactId = artifactName
+    }
+    repositories {
+        // Учётные данные — свойства GitHubPackagesUsername и GitHubPackagesPassword; в CI — переменные
+        // ORG_GRADLE_PROJECT_GitHubPackages*.
+        maven {
+            name = "GitHubPackages"
+            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/ui-design-system")
+            credentials(PasswordCredentials::class)
+        }
+    }
 }
