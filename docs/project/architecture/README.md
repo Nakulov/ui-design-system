@@ -52,6 +52,9 @@ contracts/ + schemas/ + themes/default → kotlin/generator → kotlin/renderers
 
 Номер — только из `-Pversion`: файлы сборки его не хранят. Локальная сборка — `0.0.0-SNAPSHOT` из `kotlin/gradle.properties`, младше любой опубликованной.
 
+Каналы:
+- сборка `dev` — задание `publish-kotlin` в `.github/workflows/check.yml` после `check` на каждом слиянии в `dev`: номер `<patch+1 после последнего тега>-dev.<число коммитов>` даёт action `dev-version` стандарта. До первого тега `v*` номер считается, но не публикуется — причина в сводке задания.
+
 ## Правила
 
 - Плагин не читает файлы репозитория: всё, что ему нужно, попадает в набор. Исключение — `bundleFormat` из `spec-versions.json`: версия вшивается при сборке плагина. Новые данные — сначала [bundle.md](bundle.md) и `tools/bundling/`, затем плагин.

@@ -94,7 +94,7 @@
 - PR 1: библиотека получает `models` и `renderers` готовым артефактом из CI
   - [x] Задача 1: эталоны ABI в git
   - [x] Задача 2: публикация артефактов `uidesign-*`
-  - [ ] Задача 3: сборка `dev` в CI
+  - [x] Задача 3: сборка `dev` в CI
   - [ ] Задача 4: выпуск по тегу
   - [ ] Приёмка
 
@@ -286,7 +286,7 @@
 
 Тест: не применим — workflow GitHub Actions запускается только на GitHub; проверка — после слияния, раздел «После завершения».
 
-- [ ] 1. В конец `.github/workflows/check.yml`, после задания `publish`:
+- [x] 1. В конец `.github/workflows/check.yml`, после задания `publish`:
   ```yaml
 
     # Сборка dev моделей Kotlin — после check на том же коммите, как Pages: публикуется только проверенное. Тесты здесь
@@ -342,15 +342,15 @@
             ./gradlew publish -Pversion="$VERSION" -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
             echo "Опубликована сборка $VERSION: uidesign-models, uidesign-renderers." >> "$GITHUB_STEP_SUMMARY"
   ```
-- [ ] 2. Проверить отступы: `grep -n -e '^  [a-z-]*:$' .github/workflows/check.yml` — три задания: `check:`, `publish:`, `publish-kotlin:`.
-- [ ] 3. `docs/project/architecture/README.md`, раздел «Публикация» — в конец раздела, после абзаца о номере:
+- [x] 2. Проверить отступы: `grep -n -e '^  [a-z-]*:$' .github/workflows/check.yml` — три задания: `check:`, `publish:`, `publish-kotlin:`.
+- [x] 3. `docs/project/architecture/README.md`, раздел «Публикация» — в конец раздела, после абзаца о номере:
   ```markdown
   Каналы:
   - сборка `dev` — задание `publish-kotlin` в `.github/workflows/check.yml` после `check` на каждом слиянии в `dev`: номер `<patch+1 после последнего тега>-dev.<число коммитов>` даёт action `dev-version` стандарта. До первого тега `v*` номер считается, но не публикуется — причина в сводке задания.
   ```
-- [ ] 4. `docs/project/README.md`, абзац «CI запускает …» — в конец абзаца после «… — `checkKotlinAbi` в `kotlin build`.» дописать: « На слиянии в `dev` после `check` задание `publish-kotlin` публикует сборку `dev` моделей Kotlin — [Публикация](architecture/README.md#публикация).»
-- [ ] 5. Проверки языка: не применимы — Kotlin не менялся.
-- [ ] 6. Коммит — workflow и документы: «Сборка dev моделей Kotlin публикуется после check».
+- [x] 4. `docs/project/README.md`, абзац «CI запускает …» — в конец абзаца после «… — `checkKotlinAbi` в `kotlin build`.» дописать: « На слиянии в `dev` после `check` задание `publish-kotlin` публикует сборку `dev` моделей Kotlin — [Публикация](architecture/README.md#публикация).»
+- [x] 5. Проверки языка: не применимы — Kotlin не менялся.
+- [x] 6. Коммит — workflow и документы: «Сборка dev моделей Kotlin публикуется после check».
 
 ### Задача 4: выпуск по тегу
 - Создать: `.github/workflows/release.yml` — выпуск по тегу `vX.Y.Z`

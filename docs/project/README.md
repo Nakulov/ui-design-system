@@ -40,7 +40,7 @@ kotlin/gradlew -p kotlin build                     # генератор и мо�
 kotlin/gradlew -p kotlin updateKotlinAbi           # эталоны ABI — после правки контрактов или kotlin/
 ```
 
-CI запускает то же в задании `check`, кроме `sync.py`, `presets.py`, `validate_model.py` и `updateKotlinAbi`; `kotlin build` — в PR, который меняет `contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`, и на каждом слиянии в `dev`. Забытый запуск первых двух ловит `validate.py`, забытый `updateKotlinAbi` — `checkKotlinAbi` в `kotlin build`.
+CI запускает то же в задании `check`, кроме `sync.py`, `presets.py`, `validate_model.py` и `updateKotlinAbi`; `kotlin build` — в PR, который меняет `contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`, и на каждом слиянии в `dev`. Забытый запуск первых двух ловит `validate.py`, забытый `updateKotlinAbi` — `checkKotlinAbi` в `kotlin build`. На слиянии в `dev` после `check` задание `publish-kotlin` публикует сборку `dev` моделей Kotlin — [Публикация](architecture/README.md#публикация).
 
 ## Тесты Python
 
