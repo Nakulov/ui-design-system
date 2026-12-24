@@ -40,9 +40,10 @@ internal class KotlinOutput(
     )
     private val bases = BaseEmitter(fields, annotations)
     private val enums = EnumEmitter(
-        types,
-        values,
-        annotations,
+        types = types,
+        values = values,
+        annotations = annotations,
+        documentation = documentation,
     )
     private val unions = UnionEmitter(
         names = names,
@@ -51,8 +52,13 @@ internal class KotlinOutput(
         fields = fields,
         requires = requires,
         annotations = annotations,
+        documentation = documentation,
     )
-    private val opens = OpenEmitter(names, fields)
+    private val opens = OpenEmitter(
+        names,
+        fields,
+        documentation,
+    )
     private val interactions = InteractionEmitter(
         names = names,
         types = types,

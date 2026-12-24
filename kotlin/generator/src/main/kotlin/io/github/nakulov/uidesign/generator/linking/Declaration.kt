@@ -37,10 +37,10 @@ internal sealed interface Declaration {
         val parent: Name? = null,
     ) : Declaration
 
-    // Открытый `oneOf` (format.md, «Композиция типов», правило 8): имена вариантов и общие поля объекта элементов.
+    // Открытый `oneOf` (format.md, «Композиция типов», правило 8): варианты без данных и общие поля объекта элементов.
     data class OpenType(
         override val name: Name,
-        val variants: List<String>,
+        val variants: List<Variant.Empty>,
         val fields: List<Field>,
         override val documentation: Documentation = Documentation(),
     ) : Declaration

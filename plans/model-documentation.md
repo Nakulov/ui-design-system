@@ -138,9 +138,9 @@
   - [x] Задача 8: `@Documentation` у класса и поля
   - [x] Приёмка
 - PR 4: варианты и значения перечислений несут описание контракта
-  - [ ] Задача 9: описание варианта в связывании
-  - [ ] Задача 10: `@Documentation` у варианта и значения
-  - [ ] Приёмка
+  - [x] Задача 9: описание варианта в связывании
+  - [x] Задача 10: `@Documentation` у варианта и значения
+  - [x] Приёмка
 - PR 5: классы моделей несут поведение из README
   - [ ] Задача 11: раздел «Поведение» из текста README
   - [ ] Задача 12: README сущностей в чтении контрактов
@@ -1112,7 +1112,7 @@ internal class DocumentationAnnotations(
 - Изменить: `<gen>/linking/Declaration.kt:36`, `<gen>/emitting/OpenEmitter.kt:17` — варианты открытого `oneOf` — `Variant.Empty`
 - Изменить: `<genTest>/linking/LinkerSpec.kt:56`, `LinkerSpecData.kt`, `<genTest>/emitting/KotlinOutputSpecData.kt`, `SamplesSpecOutputSpecData.kt:79` — случаи и новый тип вариантов
 
-- [ ] 1. Тест: описание значения, варианта со своим объектом, примитива, общего объекта, открытого `oneOf`; нет описания — остановка с местом. `LinkerSpec.kt`, в конце спеки — два однотипных случая одним набором (KT-KIT-7):
+- [x] 1. Тест: описание значения, варианта со своим объектом, примитива, общего объекта, открытого `oneOf`; нет описания — остановка с местом. `LinkerSpec.kt`, в конце спеки — два однотипных случая одним набором (KT-KIT-7):
 ```diff
 -    shouldThrowWithMessageTest<IllegalStateException>(message = NO_VALUE_MESSAGE) {
 -        Linker().makeDeclarations(makeValuelessSources())
@@ -1294,7 +1294,7 @@ internal fun makeUndescribedSources(): List<ContractSource> {
 -            variants = listOf(TAP),
 +            variants = listOf(Variant.Empty(name = TAP)),
 ```
-- [ ] 2. Минимальный код. `<gen>/linking/Variant.kt`:
+- [x] 2. Минимальный код. `<gen>/linking/Variant.kt`:
 ```diff
      val name: String
 +    val documentation: Documentation
@@ -1407,16 +1407,16 @@ internal class DocumentationLinker(
 -            val type = TypeSpec.interfaceBuilder(KotlinNames.toPascal(variant))
 +            val type = TypeSpec.interfaceBuilder(KotlinNames.toPascal(variant.name))
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Связывание берёт описание варианта из объекта или элемента oneOf»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Связывание берёт описание варианта из объекта или элемента oneOf»
 
 ### Задача 10: `@Documentation` у варианта и значения
 - Изменить: `<gen>/emitting/EnumEmitter.kt:13`, `UnionEmitter.kt:19`, `OpenEmitter.kt:9`, `KotlinOutput.kt` — аннотация варианта и значения
 - Изменить: `docs/project/contracts/format.md` — «Типы в коде»
 - Изменить: `<genTest>/emitting/KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt` — случай
 
-- [ ] 1. Падающий тест: вариант `oneOf`, вариант открытого `oneOf`, значение перечисления. `KotlinOutputSpec.kt`, после случая «документация — …»:
+- [x] 1. Падающий тест: вариант `oneOf`, вариант открытого `oneOf`, значение перечисления. `KotlinOutputSpec.kt`, после случая «документация — …»:
 ```kotlin
         case(
             arg1 = "описание — аннотация варианта oneOf, варианта открытого oneOf и значения перечисления",
@@ -1529,8 +1529,8 @@ internal fun makeSignalFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/core/shape/Signal.kt", text = SIGNAL_TEXT)
 }
 ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `17 tests completed, 1 failed`: `AssertionFailedError`, в выводе `Shape.kt`, `Side.kt` и `Signal.kt` нет `@Documentation`
-- [ ] 3. Минимальный код. `<gen>/emitting/EnumEmitter.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `17 tests completed, 1 failed`: `AssertionFailedError`, в выводе `Shape.kt`, `Side.kt` и `Signal.kt` нет `@Documentation`
+- [x] 3. Минимальный код. `<gen>/emitting/EnumEmitter.kt`:
 ```diff
      private val annotations: SerialAnnotations,
 +    private val documentation: DocumentationAnnotations,
@@ -1594,18 +1594,18 @@ internal fun makeSignalFile(): TextFile {
 типов и полей, которых в контрактах нет, аннотации нет: набор событий (`TextEvent`) и его варианты, взаимодействие, поле
 `value` варианта.
 ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе: «Варианты и значения перечислений несут описание контракта»
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе: «Варианты и значения перечислений несут описание контракта»
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `grep -q 'description = "Нажатие"' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/core/event/Event.kt` — код выхода 0
-- [ ] Что даёт этот PR — проверено: у `Event.Click` стоит «Нажатие»
-- [ ] Крайние случаи обработаны: вариант со своим объектом; общий объект; примитив; `inline`; нет описания — остановка с файлом и местом
-- [ ] Документация: `docs/project/contracts/format.md` обновлён
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `grep -q 'description = "Нажатие"' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/core/event/Event.kt` — код выхода 0
+- [x] Что даёт этот PR — проверено: у `Event.Click` стоит «Нажатие»
+- [x] Крайние случаи обработаны: вариант со своим объектом; общий объект; примитив; `inline`; нет описания — остановка с файлом и местом
+- [x] Документация: `docs/project/contracts/format.md` обновлён
 
 ## PR 5: классы моделей несут поведение из README
 **Объём:** `reading/`, `files/` — README сущностей, `linking/`, `emitting/` — `behavior`, `Documentation.kt`, ABI, тесты, `format.md`; ≈ 20 файлов

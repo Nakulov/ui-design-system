@@ -418,6 +418,58 @@ public data class Note(
     public val title: String,
 )
 """
+const val SHAPE_ENTITY = "core/shape"
+const val ROUND_VARIANT = "round"
+const val ROUND_DESCRIPTION = "Без углов"
+const val SHAPE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.shape
+
+import io.github.nakulov.uidesign.runtime.documentation.Documentation
+import kotlinx.serialization.Serializable
+
+@Serializable(with = ShapeSerializer::class)
+public sealed interface Shape {
+    @Documentation(description = "Без углов")
+    public data object Round : Shape
+}
+"""
+const val SHAPE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.shape
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+
+public object ShapeSerializer : OneOfSerializer<Shape>(
+    serialName = "core/shape/Shape",
+    variants = listOf(
+        OneOfVariant.Empty(name = "round", value = Shape.Round),
+    ),
+)
+"""
+const val SIDE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.shape
+
+import io.github.nakulov.uidesign.runtime.documentation.Documentation
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+public enum class Side {
+    @Documentation(description = "Без углов")
+    @SerialName("round")
+    Round,
+}
+"""
+const val SIGNAL_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.shape
+
+import io.github.nakulov.uidesign.runtime.documentation.Documentation
+
+public interface Signal {
+    @Documentation(description = "Без углов")
+    public interface Round : Signal
+}
+"""
 const val ENTRY_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign
 
@@ -644,7 +696,7 @@ internal fun makeMarkSerializerFile(): TextFile {
 internal fun makeGestureDeclaration(): Declaration {
     return Declaration.OpenType(
         name = makeGestureName(),
-        variants = listOf(TAP, HOLD),
+        variants = listOf(Variant.Empty(name = TAP), Variant.Empty(name = HOLD)),
         fields = listOf(makePayloadField(isOverride = false)),
     )
 }
@@ -864,6 +916,48 @@ internal fun makeNoteDeclaration(): Declaration {
 
 internal fun makeNoteFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/components/note/Note.kt", text = NOTE_TEXT)
+}
+
+internal fun makeShapeDeclaration(): Declaration {
+    return Declaration.UnionType(
+        name = Name(entity = SHAPE_ENTITY, simple = "Shape"),
+        variants = listOf(makeRoundEntry()),
+    )
+}
+
+internal fun makeSideDeclaration(): Declaration {
+    return Declaration.EnumType(
+        name = Name(entity = SHAPE_ENTITY, simple = "Side"),
+        entries = listOf(makeRoundEntry()),
+    )
+}
+
+internal fun makeSignalDeclaration(): Declaration {
+    return Declaration.OpenType(
+        name = Name(entity = SHAPE_ENTITY, simple = "Signal"),
+        variants = listOf(makeRoundEntry()),
+        fields = emptyList(),
+    )
+}
+
+private fun makeRoundEntry(): Variant.Empty {
+    return Variant.Empty(name = ROUND_VARIANT, documentation = Documentation(description = ROUND_DESCRIPTION))
+}
+
+internal fun makeShapeFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/shape/Shape.kt", text = SHAPE_TEXT)
+}
+
+internal fun makeShapeSerializerFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/shape/ShapeSerializer.kt", text = SHAPE_SERIALIZER_TEXT)
+}
+
+internal fun makeSideFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/shape/Side.kt", text = SIDE_TEXT)
+}
+
+internal fun makeSignalFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/shape/Signal.kt", text = SIGNAL_TEXT)
 }
 
 internal fun makeEntryFile(): TextFile {

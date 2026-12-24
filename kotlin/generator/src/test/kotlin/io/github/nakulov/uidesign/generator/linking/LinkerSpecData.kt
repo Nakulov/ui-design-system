@@ -81,6 +81,10 @@ const val COMPONENT_DESCRIPTION = "Базовая модель"
 const val TITLE_DESCRIPTION = "Заголовок"
 const val CARD_DESCRIPTION = "Карточка"
 const val WIDTH_DESCRIPTION = "Ширина карточки"
+const val ZERO_DESCRIPTION = "Без отступа"
+const val PLAIN_DESCRIPTION = "Оформление без состояний"
+const val VARIANT_DESCRIPTION = "Назначение варианта"
+const val NO_DESCRIPTION_MESSAGE = "contracts/core/h/H.json, oneOf[0].description: нет строки"
 
 internal fun makeSpacingSources(): List<ContractSource> {
     return listOf(
@@ -95,12 +99,7 @@ internal fun makeSpacingSources(): List<ContractSource> {
             put(key = Constructs.TYPE, value = Constructs.ENUM)
             put(key = Constructs.VALUE_TYPE, value = Constructs.INTEGER)
             putJsonArray(key = Constructs.VALUES) {
-                add(
-                    buildJsonObject {
-                        put(key = Constructs.NAME, value = ZERO_ENTRY)
-                        put(key = Constructs.VALUE, value = 0)
-                    },
-                )
+                add(makeZeroValue())
                 add(
                     buildJsonObject {
                         put(key = Constructs.NAME, value = XS2_ENTRY)
@@ -123,6 +122,14 @@ internal fun makeSpacingSources(): List<ContractSource> {
     )
 }
 
+private fun makeZeroValue(): JsonObject {
+    return buildJsonObject {
+        put(key = Constructs.NAME, value = ZERO_ENTRY)
+        put(key = Constructs.DESCRIPTION, value = ZERO_DESCRIPTION)
+        put(key = Constructs.VALUE, value = 0)
+    }
+}
+
 internal fun makeSpacingDeclarations(): List<Declaration> {
     val value = Field(
         name = Constructs.VALUE,
@@ -135,7 +142,11 @@ internal fun makeSpacingDeclarations(): List<Declaration> {
         Declaration.UnionType(
             name = Name(entity = SPACING_ENTITY, simple = SPACING_TYPE),
             variants = listOf(
-                Variant.Empty(name = ZERO_ENTRY, value = makeIntegerLiteral(number = 0)),
+                Variant.Empty(
+                    name = ZERO_ENTRY,
+                    value = makeIntegerLiteral(number = 0),
+                    documentation = Documentation(description = ZERO_DESCRIPTION),
+                ),
                 Variant.Empty(name = XS2_ENTRY, value = makeIntegerLiteral(number = 2)),
                 Variant.Data(name = Constructs.CUSTOM, fields = listOf(value)),
             ),
@@ -155,6 +166,7 @@ internal fun makeComponentSources(): List<ContractSource> {
         makeAppearanceSource(),
         makeSource(id = "$APPEARANCE_ENTITY/$APPEARANCE_PLAIN_TYPE") {
             put(key = Constructs.TYPE, value = Constructs.OBJECT)
+            put(key = Constructs.DESCRIPTION, value = PLAIN_DESCRIPTION)
             putJsonArray(key = Constructs.PROPERTIES) {
                 add(
                     makeProp(name = CLIP_PROP) {
@@ -196,6 +208,7 @@ private fun makeAppearanceSource(): ContractSource {
                 buildJsonObject {
                     put(key = Constructs.NAME, value = FILL_VARIANT)
                     put(key = Constructs.TYPE, value = Constructs.COLOR)
+                    put(key = Constructs.DESCRIPTION, value = VARIANT_DESCRIPTION)
                 },
             )
         }
@@ -306,8 +319,12 @@ private fun makeAppearanceDeclaration(): Declaration {
     return Declaration.UnionType(
         name = makeAppearanceName(),
         variants = listOf(
-            Variant.Data(name = PLAIN, fields = listOf(clip)),
-            Variant.Data(name = FILL_VARIANT, fields = listOf(fill), isValue = true),
+            Variant.Data(
+                name = PLAIN,
+                fields = listOf(clip),
+                documentation = Documentation(description = PLAIN_DESCRIPTION),
+            ),
+            makeDescribedVariant(name = FILL_VARIANT, field = fill).copy(isValue = true),
         ),
     )
 }
@@ -422,7 +439,7 @@ internal fun makeSkippedDeclarations(): List<Declaration> {
         ),
         Declaration.UnionType(
             name = Name(entity = "core/f", simple = "F"),
-            variants = listOf(Variant.Data(name = KEPT, fields = listOf(integer), isValue = true)),
+            variants = listOf(makeDescribedVariant(name = KEPT, field = integer).copy(isValue = true)),
         ),
     )
 }
@@ -431,8 +448,29 @@ private fun makeReleasedIntegerElement(name: String): JsonObject {
     return buildJsonObject {
         put(key = Constructs.NAME, value = name)
         put(key = Constructs.TYPE, value = Constructs.INTEGER)
+        put(key = Constructs.DESCRIPTION, value = VARIANT_DESCRIPTION)
         put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(RELEASED))
     }
+}
+
+private fun makeDescribedElement(ref: String, name: String): JsonObject {
+    return buildJsonObject {
+        put(key = Constructs.REF, value = ref)
+        put(key = Constructs.NAME, value = name)
+        put(key = Constructs.DESCRIPTION, value = VARIANT_DESCRIPTION)
+    }
+}
+
+private fun makeDescribedVariant(name: String, field: Field): Variant.Data {
+    return Variant.Data(
+        name = name,
+        fields = listOf(field),
+        documentation = Documentation(description = VARIANT_DESCRIPTION),
+    )
+}
+
+private fun makeDescribedEntry(name: String): Variant.Empty {
+    return Variant.Empty(name = name, documentation = Documentation(description = VARIANT_DESCRIPTION))
 }
 
 private fun makeAndroidStatus(status: String): JsonObject {
@@ -465,6 +503,22 @@ internal fun makeValuelessSources(): List<ContractSource> {
     )
 }
 
+internal fun makeUndescribedSources(): List<ContractSource> {
+    return listOf(
+        makeSource(id = "core/h/H", isPublic = true) {
+            put(key = Constructs.TYPE, value = Constructs.ONE_OF)
+            putJsonArray(key = Constructs.ONE_OF) {
+                add(
+                    buildJsonObject {
+                        put(key = Constructs.NAME, value = KEPT)
+                        put(key = Constructs.TYPE, value = Constructs.INTEGER)
+                    },
+                )
+            }
+        },
+    )
+}
+
 internal fun makeToneSources(): List<ContractSource> {
     return listOf(
         makeToneRoleSource(),
@@ -475,14 +529,19 @@ internal fun makeToneSources(): List<ContractSource> {
         makeWeightSource(id = "$TONE_ENTITY/$BORDER_TYPE", name = WEIGHT),
         makeWeightSource(id = "$TONE_ENTITY/$OFFSET_TYPE", name = WEIGHT),
         makeSideSource(id = "$TONE_ENTITY/$LEFT_TYPE") {
-            add(makeElement(ref = SIZE_TYPE, name = SIZE))
-            add(buildJsonObject { put(key = Constructs.REF, value = ALPHA_TYPE) })
+            add(makeDescribedElement(ref = SIZE_TYPE, name = SIZE))
+            add(
+                buildJsonObject {
+                    put(key = Constructs.REF, value = ALPHA_TYPE)
+                    put(key = Constructs.DESCRIPTION, value = VARIANT_DESCRIPTION)
+                },
+            )
             add(makeElement(ref = BORDER_TYPE, name = BORDER))
-            add(makeElement(ref = OFFSET_TYPE, name = OFFSET))
+            add(makeDescribedElement(ref = OFFSET_TYPE, name = OFFSET))
         },
         makeSideSource(id = "$TONE_ENTITY/$RIGHT_TYPE") {
-            add(makeElement(ref = SIZE_TYPE, name = SIZE))
-            add(makeElement(ref = OFFSET_TYPE, name = OFFSET))
+            add(makeDescribedElement(ref = SIZE_TYPE, name = SIZE))
+            add(makeDescribedElement(ref = OFFSET_TYPE, name = OFFSET))
         },
     )
 }
@@ -503,8 +562,8 @@ internal fun makeToneDeclarations(): List<Declaration> {
         Declaration.UnionType(
             name = makeToneName(simple = RIGHT_TYPE),
             variants = listOf(
-                Variant.Data(name = SIZE, fields = listOf(makeWeightField(name = WIDTH))),
-                Variant.Data(name = OFFSET, fields = listOf(makeWeightField(name = WEIGHT))),
+                makeDescribedVariant(name = SIZE, field = makeWeightField(name = WIDTH)),
+                makeDescribedVariant(name = OFFSET, field = makeWeightField(name = WEIGHT)),
             ),
         ),
         Declaration.ObjectType(
@@ -618,10 +677,10 @@ private fun makeLeftDeclaration(): Declaration {
     return Declaration.UnionType(
         name = makeToneName(simple = LEFT_TYPE),
         variants = listOf(
-            Variant.Data(name = SIZE, fields = listOf(makeWeightField(name = WIDTH))),
-            Variant.Data(name = "alpha", fields = listOf(alpha), isValue = true),
+            makeDescribedVariant(name = SIZE, field = makeWeightField(name = WIDTH)),
+            makeDescribedVariant(name = "alpha", field = alpha).copy(isValue = true),
             Variant.Data(name = BORDER, fields = listOf(makeWeightField(name = WEIGHT))),
-            Variant.Data(name = OFFSET, fields = listOf(makeWeightField(name = WEIGHT))),
+            makeDescribedVariant(name = OFFSET, field = makeWeightField(name = WEIGHT)),
         ),
     )
 }
@@ -683,8 +742,8 @@ internal fun makeGestureSources(): List<ContractSource> {
             put(key = Constructs.TYPE, value = Constructs.ONE_OF)
             put(key = Constructs.OPEN, value = true)
             putJsonArray(key = Constructs.ONE_OF) {
-                add(makeElement(ref = GESTURE_DATA_TYPE, name = TAP))
-                add(makeElement(ref = GESTURE_DATA_TYPE, name = HOLD))
+                add(makeDescribedElement(ref = GESTURE_DATA_TYPE, name = TAP))
+                add(makeDescribedElement(ref = GESTURE_DATA_TYPE, name = HOLD))
             }
         },
         makeSource(id = "$GESTURE_ENTITY/$GESTURE_DATA_TYPE") {
@@ -728,7 +787,7 @@ internal fun makeGestureDeclarations(): List<Declaration> {
         ),
         Declaration.OpenType(
             name = gesture,
-            variants = listOf(TAP, HOLD),
+            variants = listOf(makeDescribedEntry(name = TAP), makeDescribedEntry(name = HOLD)),
             fields = listOf(payload),
         ),
     )
