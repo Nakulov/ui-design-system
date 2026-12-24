@@ -16,6 +16,7 @@ internal class DeclarationLinker(
     private val resolver: TypeResolver,
     private val fields: FieldLinker,
     private val variants: VariantLinker,
+    private val documentation: DocumentationLinker,
 ) {
 
     fun findDeclaration(source: ContractSource): Declaration? {
@@ -27,7 +28,11 @@ internal class DeclarationLinker(
         return when (val kind = root.getText(Constructs.TYPE)) {
             Constructs.OBJECT -> findObject(source)
 
-            Constructs.BASE -> Declaration.BaseType(name = name, fields = fields.getOwnFields(source))
+            Constructs.BASE -> Declaration.BaseType(
+                name = name,
+                fields = fields.getOwnFields(source),
+                documentation = documentation.getTypeDocumentation(source),
+            )
 
             Constructs.ENUM -> makeEnum(source)
 
@@ -41,12 +46,14 @@ internal class DeclarationLinker(
                 name = name,
                 valueType = resolver.findValueType(source) ?: error(message = "${root.file}: у роли нет valueType"),
                 isCustom = root.isFlag(Constructs.CUSTOM),
+                documentation = documentation.getTypeDocumentation(source),
             )
 
             else -> Declaration.NamedType(
                 name = name,
                 kind = kind,
                 bounds = fields.makeBounds(root),
+                documentation = documentation.getTypeDocumentation(source),
             )
         }
     }
@@ -153,6 +160,7 @@ internal class DeclarationLinker(
             .getUnskippedChildren(Constructs.ONE_OF)
             .map { element -> index.getVariantName(open, element) },
         fields = getOpenFields(open),
+        documentation = documentation.getTypeDocumentation(open),
     )
 
     // Все элементы открытого `oneOf` ссылаются на один объект: его поля — общие поля сущности.
@@ -174,6 +182,7 @@ internal class DeclarationLinker(
                 fields = fields.getFields(source),
                 parent = parent,
                 bound = graph.findBound(source),
+                documentation = documentation.getTypeDocumentation(source),
             )
         } else {
             null
@@ -184,6 +193,7 @@ internal class DeclarationLinker(
         name = index.getName(source),
         entries = variants.makeEntries(source),
         valueType = resolver.findValueType(source),
+        documentation = documentation.getTypeDocumentation(source),
     )
 
     private fun makeUnion(union: ContractSource): Declaration.UnionType {
@@ -203,6 +213,7 @@ internal class DeclarationLinker(
                 )
             },
             shared = shared,
+            documentation = documentation.getTypeDocumentation(union),
         )
     }
 }

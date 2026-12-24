@@ -42,6 +42,11 @@ class LinkerSpec : BehaviorSpec({
             arg2 = makeGestureSources(),
             arg3 = Checked(value = makeGestureDeclarations(), problems = emptyList()),
         ),
+        case(
+            arg1 = "документация — у типа из контракта, у поля из свойства, у поля базовой модели из неё",
+            arg2 = makeDocumentedSources(),
+            arg3 = Checked(value = makeDocumentedDeclarations(), problems = emptyList()),
+        ),
     ) { _, sources, expected ->
         shouldReturnTest(expected) {
             Linker().makeDeclarations(sources)

@@ -4,10 +4,12 @@ package io.github.nakulov.uidesign.generator.linking
 internal sealed interface Declaration {
 
     val name: Name
+    val documentation: Documentation
 
     data class ObjectType(
         override val name: Name,
         val fields: List<Field>,
+        override val documentation: Documentation = Documentation(),
         val parent: Name? = null,
         val bound: Name? = null,
     ) : Declaration
@@ -15,11 +17,13 @@ internal sealed interface Declaration {
     data class BaseType(
         override val name: Name,
         val fields: List<Field>,
+        override val documentation: Documentation = Documentation(),
     ) : Declaration
 
     data class EnumType(
         override val name: Name,
         val entries: List<Variant.Empty>,
+        override val documentation: Documentation = Documentation(),
         val valueType: TypeUse? = null,
     ) : Declaration
 
@@ -28,6 +32,7 @@ internal sealed interface Declaration {
     data class UnionType(
         override val name: Name,
         val variants: List<Variant>,
+        override val documentation: Documentation = Documentation(),
         val shared: TypeUse? = null,
         val parent: Name? = null,
     ) : Declaration
@@ -37,23 +42,27 @@ internal sealed interface Declaration {
         override val name: Name,
         val variants: List<String>,
         val fields: List<Field>,
+        override val documentation: Documentation = Documentation(),
     ) : Declaration
 
     // Взаимодействие с реализацией (format.md, «Типы в коде»): вариант на вариант набора, поля `event` и `value`.
     data class InteractionType(
         override val name: Name,
         val variants: List<Variant.Data>,
+        override val documentation: Documentation = Documentation(),
     ) : Declaration
 
     data class RoleType(
         override val name: Name,
         val valueType: TypeUse,
         val isCustom: Boolean,
+        override val documentation: Documentation = Documentation(),
     ) : Declaration
 
     data class NamedType(
         override val name: Name,
         val kind: String,
         val bounds: Bounds,
+        override val documentation: Documentation = Documentation(),
     ) : Declaration
 }

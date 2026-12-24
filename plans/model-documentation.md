@@ -134,7 +134,7 @@
   - [x] Приёмка
 - PR 3: классы и поля моделей несут описание контракта
   - [x] Задача 6: варианты связывает `VariantLinker`
-  - [ ] Задача 7: описание типа и поля в связывании
+  - [x] Задача 7: описание типа и поля в связывании
   - [ ] Задача 8: `@Documentation` у класса и поля
   - [ ] Приёмка
 - PR 4: варианты и значения перечислений несут описание контракта
@@ -716,7 +716,7 @@ internal class VariantLinker(
 - Изменить: `<gen>/linking/DeclarationLinker.kt`, `FieldLinker.kt:13`, `Linker.kt` — заполняют его
 - Изменить: `<genTest>/linking/LinkerSpec.kt:44`, `LinkerSpecData.kt:78` — случай
 
-- [ ] 1. Тест: описание у типа — из контракта, у поля — из свойства, у поля базовой модели — из неё. `LinkerSpec.kt`, последний случай `withGivens`:
+- [x] 1. Тест: описание у типа — из контракта, у поля — из свойства, у поля базовой модели — из неё. `LinkerSpec.kt`, последний случай `withGivens`:
 ```diff
              arg3 = Checked(value = makeGestureDeclarations(), problems = emptyList()),
          ),
@@ -784,7 +784,7 @@ internal fun makeDocumentedDeclarations(): List<Declaration> {
     )
 }
 ```
-- [ ] 2. Минимальный код. `<gen>/linking/Documentation.kt`:
+- [x] 2. Минимальный код. `<gen>/linking/Documentation.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.generator.linking
 
@@ -899,9 +899,9 @@ internal class DocumentationLinker {
 +            documentation = documentation,
          )
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Связывание берёт описание типа и поля из контракта»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Связывание берёт описание типа и поля из контракта»
 
 ### Задача 8: `@Documentation` у класса и поля
 - Создать: `<doc>/Documentation.kt` — аннотация
