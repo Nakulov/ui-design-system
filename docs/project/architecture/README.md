@@ -22,7 +22,7 @@ contracts/ + schemas/ + themes/default → kotlin/generator → kotlin/renderers
 | `tools/` | проверка, генерация образцов и пресетов, сборка набора | `schemas/` и все данные выше |
 | `tests/` | тесты Python | `tools/`, `schemas/` |
 | `figma-plugin/` | плагин Figma — [figma-plugin.md](figma-plugin.md) | только набор `build/bundle.json` и `spec-versions.json` при сборке |
-| `kotlin/` | проект Gradle: генератор `generator/` (JVM), модели `models/` и интерфейс отрисовки `renderers/` (KMP: Android и desktop); код моделей и интерфейса генерируется при сборке в `build/` своего модуля и в git не хранится; там же — спеки `desktopTest`: образцов в `models`, `Render` в `renderers` | `contracts/`, `schemas/`, имена ролей `themes/default/*.values.json` |
+| `kotlin/` | проект Gradle: генератор `generator/` (JVM), модели `models/` и интерфейс отрисовки `renderers/` (KMP: Android и desktop); код моделей и интерфейса генерируется при сборке в `build/` своего модуля и в git не хранится, кроме эталонов ABI `api/<цель>/<модуль>.api`; там же — спеки `desktopTest`: образцов в `models`, `Render` в `renderers` | `contracts/`, `schemas/`, имена ролей `themes/default/*.values.json` |
 | `docs/project/` | правила проекта | — |
 
 ## Скрипты
@@ -38,12 +38,14 @@ contracts/ + schemas/ + themes/default → kotlin/generator → kotlin/renderers
 | `tools/validate_model.py` | проверяет одну модель по контрактам |
 | `tools/generation/` | содержимое производных файлов: образцов, описаний пресетов, сопоставления схем в IDE; сам код не запускается, на диск пишут команды |
 | `tools/registry/` | чтение контрактов: разрешение ссылок, варианты, запись значений; сам код не запускается |
-| `kotlin/gradlew -p kotlin build` | собирает генератор, генерирует из `contracts/` модели (`:models:generateModels`) и интерфейс отрисовки (`:renderers:generateRenderers`), компилирует их для Android и desktop и проверяет |
+| `kotlin/gradlew -p kotlin build` | собирает генератор, генерирует из `contracts/` модели (`:models:generateModels`) и интерфейс отрисовки (`:renderers:generateRenderers`), компилирует их для Android и desktop и проверяет, в том числе API по эталонам ABI (`checkKotlinAbi`) |
+| `kotlin/gradlew -p kotlin updateKotlinAbi` | перезаписывает эталоны ABI `kotlin/models/api/` и `kotlin/renderers/api/` по текущему коду |
 
 ## Правила
 
 - Плагин не читает файлы репозитория: всё, что ему нужно, попадает в набор. Исключение — `bundleFormat` из `spec-versions.json`: версия вшивается при сборке плагина. Новые данные — сначала [bundle.md](bundle.md) и `tools/bundling/`, затем плагин.
 - `build/` и `figma-plugin/dist/` в git не хранятся.
+- Эталоны ABI `kotlin/models/api/` и `kotlin/renderers/api/` хранятся в git — исключение из «сгенерированное в git не хранится»: без них изменение публичного API не видно в диффе PR. Пишет их только `updateKotlinAbi`, руками не правятся; `checkKotlinAbi` в `kotlin build` валит сборку с необновлённым эталоном. Ломающее ли изменение, решает ревьюер по диффу эталона; до `1.0.0` ломающее изменение повышает второе число версии.
 - В корне `tools/` — только команды: файл в корне запускается, файл в папке только импортируется. Из корня импортируют только тесты. Папка — одна зона ответственности, без `__init__.py`. Зависимости — только вниз: команды → `bundling/` → `validation/` → `generation/` → `registry/`.
 - `kotlin/` читает `contracts/`, `schemas/` и имена ролей `themes/default/*.values.json` и ничего в них не пишет. Имена ролей нужны только спекам на образцах: спеке образцов в `models` и спеке `Render` в `renderers`: библиотека ролей не содержит, роли задаёт продукт. Модель в коде неверна — правится генератор или контракт, а не вывод в `build/`. Новая конструкция формата — сначала генератор (`Constructs` и таблица конструкций), иначе генерация падает с ошибкой «генератор не знает».
 - `Json` моделей — `UiDesignJson`: строгий разбор до #354 (`ignoreUnknownKeys = false`, `coerceInputValues = false`). Это отступление от KT-KIT-11 банка: формат контрактов закрыт, незнакомый ключ — ошибка контракта, а не поле нового сервера. Спека образцов берёт этот же `Json` в `withJson`.

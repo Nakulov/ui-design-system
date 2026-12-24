@@ -6,14 +6,14 @@
 
 | Делаешь | Читай | Запусти |
 |---------|-------|---------|
-| обсуждаешь, добавляешь или меняешь сущность в `contracts/`: модель или README | [contracts/README.md](contracts/README.md), затем [model.md](contracts/model.md), [files.md](contracts/files.md), [samples.md](contracts/samples.md), [format.md](contracts/format.md), [release.md](contracts/release.md); README сущности | `sync.py`, `validate.py` |
-| добавляешь компонент | строку выше, [new-component.md](contracts/new-component.md) и [figma/mapping.md](figma/mapping.md) | `sync.py`, `validate.py`, `typecheck`, `build` |
+| обсуждаешь, добавляешь или меняешь сущность в `contracts/`: модель или README | [contracts/README.md](contracts/README.md), затем [model.md](contracts/model.md), [files.md](contracts/files.md), [samples.md](contracts/samples.md), [format.md](contracts/format.md), [release.md](contracts/release.md); README сущности | `sync.py`, `validate.py`, `updateKotlinAbi` |
+| добавляешь компонент | строку выше, [new-component.md](contracts/new-component.md) и [figma/mapping.md](figma/mapping.md) | `sync.py`, `validate.py`, `updateKotlinAbi`, `typecheck`, `build` |
 | меняешь величины в `themes/` | [model.md](contracts/model.md), [values.md](contracts/values.md) | `validate.py` |
 | меняешь `figma.json` или отображение в Figma | [figma/mapping.md](figma/mapping.md), [figma/figma-json.md](figma/figma-json.md) | `validate.py` |
 | меняешь пресет в `figma/presets/` | [figma/presets.md](figma/presets.md) | `presets.py`, `validate.py` |
 | меняешь плагин в `figma-plugin/` | [architecture/figma-plugin.md](architecture/figma-plugin.md), [figma/mapping.md](figma/mapping.md), [figma/update.md](figma/update.md), [figma/render.md](figma/render.md) | `typecheck`, `build` |
 | меняешь код в `tools/` | [architecture/README.md](architecture/README.md) | `ruff format`, `ruff check`, `pytest`, `validate.py` |
-| меняешь генератор или модели в `kotlin/` | [architecture/README.md](architecture/README.md), [contracts/format.md](contracts/format.md) | `kotlin build` |
+| меняешь генератор или модели в `kotlin/` | [architecture/README.md](architecture/README.md), [contracts/format.md](contracts/format.md) | `updateKotlinAbi`, `kotlin build` |
 | меняешь то, что рисует плагин | [figma/check.md](figma/check.md), [figma/plugin.md](figma/plugin.md) | `bundle.py`, `build`, затем проверка в Figma |
 | заводишь задачу или новую сущность в `contracts/` | [board.md](board.md) | — |
 | ищешь, где что лежит | [architecture/README.md](architecture/README.md) | — |
@@ -37,9 +37,10 @@ pytest
 npm --prefix figma-plugin run typecheck
 npm --prefix figma-plugin run build
 kotlin/gradlew -p kotlin build                     # генератор и модели Kotlin
+kotlin/gradlew -p kotlin updateKotlinAbi           # эталоны ABI — после правки контрактов или kotlin/
 ```
 
-CI запускает то же в задании `check`, кроме `sync.py`, `presets.py` и `validate_model.py`; `kotlin build` — в PR, который меняет `contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`, и на каждом слиянии в `dev`. Забытый запуск первых двух ловит `validate.py`.
+CI запускает то же в задании `check`, кроме `sync.py`, `presets.py`, `validate_model.py` и `updateKotlinAbi`; `kotlin build` — в PR, который меняет `contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`, и на каждом слиянии в `dev`. Забытый запуск первых двух ловит `validate.py`, забытый `updateKotlinAbi` — `checkKotlinAbi` в `kotlin build`.
 
 ## Тесты Python
 

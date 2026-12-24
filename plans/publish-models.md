@@ -92,7 +92,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: библиотека получает `models` и `renderers` готовым артефактом из CI
-  - [ ] Задача 1: эталоны ABI в git
+  - [x] Задача 1: эталоны ABI в git
   - [ ] Задача 2: публикация артефактов `uidesign-*`
   - [ ] Задача 3: сборка `dev` в CI
   - [ ] Задача 4: выпуск по тегу
@@ -113,7 +113,7 @@
 
 Тест: не применим — настройка сборки без логики; проверка — сама `checkKotlinAbi` и её место в `check`.
 
-- [ ] 1. Проверка ABI в `kotlin/models/build.gradle.kts`. Первой строкой файла, над `plugins {`:
+- [x] 1. Проверка ABI в `kotlin/models/build.gradle.kts`. Первой строкой файла, над `plugins {`:
   ```kotlin
   import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
@@ -132,7 +132,7 @@
       abiValidation()
       jvm(name = "desktop")
   ```
-- [ ] 2. То же в `kotlin/renderers/build.gradle.kts`: импорт первой строкой, над `plugins {`:
+- [x] 2. То же в `kotlin/renderers/build.gradle.kts`: импорт первой строкой, над `plugins {`:
   ```kotlin
   import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
@@ -146,10 +146,10 @@
       abiValidation()
       jvm(name = "desktop")
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` (после правки) — `BUILD SUCCESSFUL`; появились ровно четыре файла: `git -C . status --short --untracked-files=all kotlin/models/api kotlin/renderers/api` — ровно 4 строки `?? kotlin/models/api/desktop/models.api`, `?? kotlin/models/api/android/models.api`, `?? kotlin/renderers/api/desktop/renderers.api`, `?? kotlin/renderers/api/android/renderers.api`.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :models:checkKotlinAbi :renderers:checkKotlinAbi` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin check --dry-run --console=plain | grep -c 'checkKotlinAbi SKIPPED'` — `2` (`:models:checkKotlinAbi`, `:renderers:checkKotlinAbi` входят в `check`).
-- [ ] 6. `docs/project/architecture/README.md`, строка 25 (`kotlin/`) — было:
+- [x] 3. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` (после правки) — `BUILD SUCCESSFUL`; появились ровно четыре файла: `git -C . status --short --untracked-files=all kotlin/models/api kotlin/renderers/api` — ровно 4 строки `?? kotlin/models/api/desktop/models.api`, `?? kotlin/models/api/android/models.api`, `?? kotlin/renderers/api/desktop/renderers.api`, `?? kotlin/renderers/api/android/renderers.api`.
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :models:checkKotlinAbi :renderers:checkKotlinAbi` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin check --dry-run --console=plain | grep -c 'checkKotlinAbi SKIPPED'` — `2` (`:models:checkKotlinAbi`, `:renderers:checkKotlinAbi` входят в `check`).
+- [x] 6. `docs/project/architecture/README.md`, строка 25 (`kotlin/`) — было:
   ```
   код моделей и интерфейса генерируется при сборке в `build/` своего модуля и в git не хранится; там же — спеки
   ```
@@ -170,7 +170,7 @@
   ```
   - Эталоны ABI `kotlin/models/api/` и `kotlin/renderers/api/` хранятся в git — исключение из «сгенерированное в git не хранится»: без них изменение публичного API не видно в диффе PR. Пишет их только `updateKotlinAbi`, руками не правятся; `checkKotlinAbi` в `kotlin build` валит сборку с необновлённым эталоном. Ломающее ли изменение, решает ревьюер по диффу эталона; до `1.0.0` ломающее изменение повышает второе число версии.
   ```
-- [ ] 7. `docs/project/README.md`: строка 9 — `| \`sync.py\`, \`validate.py\` |` в конце → `| \`sync.py\`, \`validate.py\`, \`updateKotlinAbi\` |`; строка 10 — `| \`sync.py\`, \`validate.py\`, \`typecheck\`, \`build\` |` → `| \`sync.py\`, \`validate.py\`, \`updateKotlinAbi\`, \`typecheck\`, \`build\` |`; строка 16 — `| \`kotlin build\` |` → `| \`updateKotlinAbi\`, \`kotlin build\` |`. После строки 39 — новая строка:
+- [x] 7. `docs/project/README.md`: строка 9 — `| \`sync.py\`, \`validate.py\` |` в конце → `| \`sync.py\`, \`validate.py\`, \`updateKotlinAbi\` |`; строка 10 — `| \`sync.py\`, \`validate.py\`, \`typecheck\`, \`build\` |` → `| \`sync.py\`, \`validate.py\`, \`updateKotlinAbi\`, \`typecheck\`, \`build\` |`; строка 16 — `| \`kotlin build\` |` → `| \`updateKotlinAbi\`, \`kotlin build\` |`. После строки 39 — новая строка:
   ```sh
   kotlin/gradlew -p kotlin updateKotlinAbi           # эталоны ABI — после правки контрактов или kotlin/
   ```
@@ -182,9 +182,9 @@
   ```
   CI запускает то же в задании `check`, кроме `sync.py`, `presets.py`, `validate_model.py` и `updateKotlinAbi`; `kotlin build` — в PR, который меняет `contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`, и на каждом слиянии в `dev`. Забытый запуск первых двух ловит `validate.py`, забытый `updateKotlinAbi` — `checkKotlinAbi` в `kotlin build`.
   ```
-- [ ] 8. Запустить проверки языка: `kotlin/gradlew -p kotlin :models:check :renderers:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или упавший случай спеки.
-- [ ] 9. Запустить `kotlin/gradlew -p kotlin build` (до коммита, команда строки `kotlin/`) — `BUILD SUCCESSFUL`.
-- [ ] 10. Коммит — сборочные скрипты, четыре эталона и документы вместе: «Эталоны ABI моделей и интерфейса отрисовки в git».
+- [x] 8. Запустить проверки языка: `kotlin/gradlew -p kotlin :models:check :renderers:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или упавший случай спеки.
+- [x] 9. Запустить `kotlin/gradlew -p kotlin build` (до коммита, команда строки `kotlin/`) — `BUILD SUCCESSFUL`.
+- [x] 10. Коммит — сборочные скрипты, четыре эталона и документы вместе: «Эталоны ABI моделей и интерфейса отрисовки в git».
 
 ### Задача 2: публикация артефактов `uidesign-*`
 - Создать: `kotlin/gradle.properties` — группа и локальная версия

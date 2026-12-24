@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kotlin.multiplatform.library)
@@ -75,6 +77,10 @@ val generateRenderers = tasks.register<JavaExec>(name = "generateRenderers") {
 }
 
 kotlin {
+    // Эталон публичного API — api/<цель>/renderers.api в git: изменение API видно в диффе PR, а checkKotlinAbi в
+    // check валит сборку с необновлённым эталоном. DSL экспериментальный, без opt-in не компилируется.
+    @OptIn(ExperimentalAbiValidation::class)
+    abiValidation()
     jvm(name = "desktop")
     android {
         namespace = "$basePackage.renderers"
