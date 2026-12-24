@@ -126,7 +126,7 @@
 - PR 1: формат допускает описание варианта `oneOf`
   - [x] Задача 1: поле `description` варианта и проверка лишнего
   - [x] Задача 2: события `Event` описаны в контракте
-  - [ ] Задача 3: плагин показывает описание варианта
+  - [x] Задача 3: плагин показывает описание варианта
   - [ ] Приёмка
 - PR 2: каждый вариант `oneOf` описан
   - [ ] Задача 4: описания вариантов в 17 контрактах
@@ -385,8 +385,8 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 - Изменить: `figma-plugin/src/documentation.ts:213` — `description` элемента важнее описания определения
 - Изменить: `docs/project/figma/documentation.md:70` — правило колонки
 
-- [ ] 1. Тест: не применим — у `figma-plugin/` нет тестов; проверяют типы, сборка и человек в Figma
-- [ ] 2. Правка. `figma-plugin/src/documentation.ts`:
+- [x] 1. Тест: не применим — у `figma-plugin/` нет тестов; проверяют типы, сборка и человек в Figma
+- [x] 2. Правка. `figma-plugin/src/documentation.ts`:
 ```diff
 -    // У элемента oneOf своего описания нет: берётся описание вспомогательного определения сущности, а у общего
 -    // типа (например, `Spacing` у `padding.all`) оно говорит о типе, а не о варианте, и не выводится.
@@ -410,10 +410,10 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 +   (у массива — с `[]`) или примитивный тип. Описание поля и варианта — его `description`; у элемента `oneOf` без
 +   `description` ([Композиция типов](../contracts/format.md#композиция-типов), правило 9) — описание вспомогательного определения сущности. Платформы — выпущенные (`released`) по итоговому статусу `releaseVersions`
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] 4. Запустить `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/bundle.py` — код выхода 0
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит: «Плагин показывает описание варианта oneOf»
+- [x] 3. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] 4. Запустить `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/bundle.py` — код выхода 0
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит: «Плагин показывает описание варианта oneOf»
 
 ### Приёмка
 - [ ] Запустить `ruff format --check` — `already formatted`
