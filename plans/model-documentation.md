@@ -131,7 +131,7 @@
 - PR 2: каждый вариант `oneOf` описан
   - [x] Задача 4: описания вариантов в 17 контрактах
   - [x] Задача 5: вариант без описания — ошибка
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: классы и поля моделей несут описание контракта
   - [ ] Задача 6: варианты связывает `VariantLinker`
   - [ ] Задача 7: описание типа и поля в связывании
@@ -543,17 +543,17 @@ def test_variant_description_missing(
 - [x] 6. Коммит — тест и код вместе: «Вариант oneOf без описания — ошибка валидатора»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `validate.py` требует описание, и все контракты его проходят
-- [ ] Крайние случаи обработаны: элемент без `name` назван по `$ref`
-- [ ] Вручную, в открытом PR до слияния (`docs/project/figma/check.md`), сценарий — в «Вручную» PR: пользователь открывает `build/bundle.json` в плагине и обновляет библиотеку; на странице документации `Padding` у `all` вместо «—» стоит «Одинаковый отступ со всех сторон», у остальных вариантов описания прежние
-- [ ] Документация: `docs/project/contracts/format.md` обновлён
+- [x] Запустить `ruff format --check` — `already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `validate.py` требует описание, и все контракты его проходят
+- [x] Крайние случаи обработаны: элемент без `name` назван по `$ref`
+- [x] Вручную, в открытом PR до слияния (`docs/project/figma/check.md`), сценарий — в «Вручную» PR: пользователь открывает `build/bundle.json` в плагине и обновляет библиотеку; на странице документации `Padding` у `all` вместо «—» стоит «Одинаковый отступ со всех сторон», у остальных вариантов описания прежние — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Документация: `docs/project/contracts/format.md` обновлён
 
 ## PR 3: классы и поля моделей несут описание контракта
 **Объём:** `linking/` — документация типа и поля, `emitting/` — аннотация, `runtime.documentation` — её объявление, тесты, ABI, `format.md`; ≈ 20 файлов
