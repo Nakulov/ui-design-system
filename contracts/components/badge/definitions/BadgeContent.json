@@ -9,7 +9,8 @@
     },
     {
       "$ref": "components/image/ImageSource",
-      "name": "image"
+      "name": "image",
+      "description": "Символ или картинка вместо текста"
     }
   ]
 }

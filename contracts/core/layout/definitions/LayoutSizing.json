@@ -10,7 +10,8 @@
     },
     {
       "$ref": "foundation/size/Size",
-      "name": "fixed"
+      "name": "fixed",
+      "description": "Заданный размер: не зависит от содержимого и места в родителе"
     }
   ]
 }

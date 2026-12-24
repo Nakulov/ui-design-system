@@ -6,6 +6,7 @@
     {
       "name": "url",
       "type": "string",
+      "description": "Адрес картинки в сети",
       "sample": "https://raw.githubusercontent.com/Nakulov/ui-design-system/dev/assets/images/product.jpg"
     }
   ]

@@ -6,6 +6,7 @@
     {
       "name": "plain",
       "type": "string",
+      "description": "Текст целиком в одном стиле",
       "sample": "Осенняя распродажа"
     },
     {

@@ -129,9 +129,9 @@
   - [x] Задача 3: плагин показывает описание варианта
   - [x] Приёмка
 - PR 2: каждый вариант `oneOf` описан
-  - [ ] Задача 4: описания вариантов в 17 контрактах
-  - [ ] Задача 5: вариант без описания — ошибка
-  - [ ] Приёмка
+  - [x] Задача 4: описания вариантов в 17 контрактах
+  - [x] Задача 5: вариант без описания — ошибка
+  - [x] Приёмка
 - PR 3: классы и поля моделей несут описание контракта
   - [ ] Задача 6: варианты связывает `VariantLinker`
   - [ ] Задача 7: описание типа и поля в связывании
@@ -435,8 +435,8 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 ### Задача 4: описания вариантов в 17 контрактах
 - Изменить: контракты из таблицы — поле `description` варианта
 
-- [ ] 1. Тест: не применим — данные контрактов; проверяют `validate.py` и `kotlin build`
-- [ ] 2. Правка: у варианта добавить `"description"`. У элемента со ссылкой — последним полем, после `name`; у элемента с `type` — перед `sample`:
+- [x] 1. Тест: не применим — данные контрактов; проверяют `validate.py` и `kotlin build`
+- [x] 2. Правка: у варианта добавить `"description"`. У элемента со ссылкой — последним полем, после `name`; у элемента с `type` — перед `sample`:
 ```json
     {
       "$ref": "ImageResource",
@@ -480,17 +480,17 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 | `contracts/core/layout/definitions/LayoutSizing.json` | `fixed` | Заданный размер: не зависит от содержимого и места в родителе |
 | `contracts/core/padding/Padding.json` | `all` | Одинаковый отступ со всех сторон |
 
-- [ ] 3. Запустить `python3 tools/sync.py` — код выхода 0, `git status` без новых файлов
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Варианты oneOf описаны в контрактах»
+- [x] 3. Запустить `python3 tools/sync.py` — код выхода 0, `git status` без новых файлов
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Варианты oneOf описаны в контрактах»
 
 ### Задача 5: вариант без описания — ошибка
 - Изменить: `tools/validation/check_contracts.py` — `check_variant_descriptions` требует нужное описание
 - Изменить: `docs/project/contracts/format.md` — правило 9
 - Изменить: `tests/test_check_contracts.py` — случаи без описания
 
-- [ ] 1. Падающий тест: примитив, общий тип, объект двух вариантов и публичный контракт без `description` — ошибка. После `test_variant_description_extra`:
+- [x] 1. Падающий тест: примитив, общий тип, объект двух вариантов и публичный контракт без `description` — ошибка. После `test_variant_description_extra`:
 ```python
 @pytest.mark.parametrize(
     ("elements", "others", "names"),
@@ -512,8 +512,8 @@ def test_variant_description_missing(
         f"{SIZE}: «{name}»: нет description — вариант ничем не описан {COMPOSITION}" for name in names
     ]
 ```
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `4 failed`, `AssertionError: assert [] == [...]`, `Right contains one more item: '…«fixed»: нет description — вариант ничем не описан…'`
-- [ ] 3. Минимальный код. `tools/validation/check_contracts.py`:
+- [x] 2. Запустить `pytest tests/test_check_contracts.py --no-cov` — падает: `4 failed`, `AssertionError: assert [] == [...]`, `Right contains one more item: '…«fixed»: нет description — вариант ничем не описан…'`
+- [x] 3. Минимальный код. `tools/validation/check_contracts.py`:
 ```diff
 -    """Проверяет `description` элементов `oneOf`: вариант, описанный своим объектом или перечислением, его не повторяет.
 +    """Проверяет `description` элементов `oneOf`: есть, если вариант не описан своим объектом или перечислением.
@@ -538,22 +538,22 @@ def test_variant_description_missing(
 +   ссылается один элемент `oneOf`, — его собственный `description`. У остальных элементов `description` обязателен:
 +   примитив, общий тип (`Spacing` у `Padding.all`) и объект нескольких вариантов о самом варианте ничего не говорят.
 ```
-- [ ] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`
-- [ ] 5. Запустить `ruff format`, `ruff format --check` — `already formatted`, `ruff check` — `All checks passed!`, `pytest` — `Required test coverage of 95.0% reached`, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе: «Вариант oneOf без описания — ошибка валидатора»
+- [x] 4. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`
+- [x] 5. Запустить `ruff format`, `ruff format --check` — `already formatted`, `ruff check` — `All checks passed!`, `pytest` — `Required test coverage of 95.0% reached`, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе: «Вариант oneOf без описания — ошибка валидатора»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `validate.py` требует описание, и все контракты его проходят
-- [ ] Крайние случаи обработаны: элемент без `name` назван по `$ref`
-- [ ] Вручную, в открытом PR до слияния (`docs/project/figma/check.md`), сценарий — в «Вручную» PR: пользователь открывает `build/bundle.json` в плагине и обновляет библиотеку; на странице документации `Padding` у `all` вместо «—» стоит «Одинаковый отступ со всех сторон», у остальных вариантов описания прежние
-- [ ] Документация: `docs/project/contracts/format.md` обновлён
+- [x] Запустить `ruff format --check` — `already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `validate.py` требует описание, и все контракты его проходят
+- [x] Крайние случаи обработаны: элемент без `name` назван по `$ref`
+- [x] Вручную, в открытом PR до слияния (`docs/project/figma/check.md`), сценарий — в «Вручную» PR: пользователь открывает `build/bundle.json` в плагине и обновляет библиотеку; на странице документации `Padding` у `all` вместо «—» стоит «Одинаковый отступ со всех сторон», у остальных вариантов описания прежние — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Документация: `docs/project/contracts/format.md` обновлён
 
 ## PR 3: классы и поля моделей несут описание контракта
 **Объём:** `linking/` — документация типа и поля, `emitting/` — аннотация, `runtime.documentation` — её объявление, тесты, ABI, `format.md`; ≈ 20 файлов
