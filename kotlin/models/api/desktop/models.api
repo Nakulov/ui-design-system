@@ -4216,6 +4216,10 @@ public abstract interface class io/github/nakulov/uidesign/runtime/Role {
 	public abstract fun getName ()Ljava/lang/String;
 }
 
+public abstract interface annotation class io/github/nakulov/uidesign/runtime/documentation/Documentation : java/lang/annotation/Annotation {
+	public abstract fun description ()Ljava/lang/String;
+}
+
 public class io/github/nakulov/uidesign/runtime/json/BaseSerializer : kotlinx/serialization/KSerializer {
 	public fun <init> (Ljava/lang/String;Lkotlin/reflect/KClass;)V
 	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;

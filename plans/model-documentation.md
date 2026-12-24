@@ -135,8 +135,8 @@
 - PR 3: классы и поля моделей несут описание контракта
   - [x] Задача 6: варианты связывает `VariantLinker`
   - [x] Задача 7: описание типа и поля в связывании
-  - [ ] Задача 8: `@Documentation` у класса и поля
-  - [ ] Приёмка
+  - [x] Задача 8: `@Documentation` у класса и поля
+  - [x] Приёмка
 - PR 4: варианты и значения перечислений несут описание контракта
   - [ ] Задача 9: описание варианта в связывании
   - [ ] Задача 10: `@Documentation` у варианта и значения
@@ -911,7 +911,7 @@ internal class DocumentationLinker {
 - Изменить командой: `kotlin/models/api/android/models.api`, `kotlin/models/api/desktop/models.api`
 - Изменить: `<genTest>/emitting/KotlinOutputSpec.kt:104`, `KotlinOutputSpecData.kt:402` — случай
 
-- [ ] 1. Падающий тест: аннотация у класса и поля, `$` и `"""` в тексте. `KotlinOutputSpec.kt`, перед случаем «файлы — по пути, не по порядку описаний»:
+- [x] 1. Падающий тест: аннотация у класса и поля, `$` и `"""` в тексте. `KotlinOutputSpec.kt`, перед случаем «файлы — по пути, не по порядку описаний»:
 ```kotlin
         case(
             arg1 = "документация — аннотация типа и поля, текст в ней совпадает с исходным",
@@ -959,8 +959,8 @@ internal fun makeNoteFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/components/note/Note.kt", text = NOTE_TEXT)
 }
 ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает случай «вывод: документация — …»: `AssertionFailedError`, в выводе `Note.kt` нет `@Documentation`
-- [ ] 3. Минимальный код. `<doc>/Documentation.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает случай «вывод: документация — …»: `AssertionFailedError`, в выводе `Note.kt` нет `@Documentation`
+- [x] 3. Минимальный код. `<doc>/Documentation.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.runtime.documentation
 
@@ -1089,18 +1089,18 @@ internal class DocumentationAnnotations(
 `@Documentation(description = …)` с их `description`, у поля базовой модели — с описанием из неё. У типов и полей,
 которых в контрактах нет, аннотации нет: набор событий (`TextEvent`), взаимодействие, поле `value` варианта.
 ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` появился `annotation class …/runtime/documentation/Documentation` с `description ()`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест, код и эталоны ABI вместе: «Классы и поля моделей несут описание контракта»
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` появился `annotation class …/runtime/documentation/Documentation` с `description ()`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест, код и эталоны ABI вместе: «Классы и поля моделей несут описание контракта»
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `grep -q '@Documentation' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/Text.kt` — код выхода 0
-- [ ] Что даёт этот PR — проверено: у `Text` и его полей стоят описания из контракта
-- [ ] Крайние случаи обработаны: `$` и `"""` в описании; поле базовой модели; тип без контракта — без аннотации
-- [ ] Документация: `docs/project/contracts/format.md` обновлён
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `grep -q '@Documentation' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/Text.kt` — код выхода 0
+- [x] Что даёт этот PR — проверено: у `Text` и его полей стоят описания из контракта
+- [x] Крайние случаи обработаны: `$` и `"""` в описании; поле базовой модели; тип без контракта — без аннотации
+- [x] Документация: `docs/project/contracts/format.md` обновлён
 
 ## PR 4: варианты и значения перечислений несут описание контракта
 **Объём:** `linking/` — источник описания варианта, `emitting/` — аннотация варианта и значения, тесты, `format.md`; ≈ 17 файлов

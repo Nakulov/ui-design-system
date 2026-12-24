@@ -6,6 +6,7 @@ import io.github.nakulov.uidesign.generator.linking.Name
 
 private const val RUNTIME = "runtime"
 private const val JSON_RUNTIME = "json"
+private const val DOCUMENTATION_RUNTIME = "documentation"
 private const val SERIALIZATION = "kotlinx.serialization"
 private const val SERIALIZABLE_CLASS = "Serializable"
 private const val SERIAL_NAME_CLASS = "SerialName"
@@ -26,7 +27,8 @@ private const val KOTEST_STYLE_PACKAGE = "io.kotest.core.spec.style"
 private const val BEHAVIOR_SPEC_CLASS = "BehaviorSpec"
 
 // Пакет на сущность: `<база>.<слой>.<сущность в нижнем регистре>`, рукописные типы — в `<база>.runtime`, машинерия
-// формата JSON — в `<база>.runtime.json`; свой сериализатор типа — объект `<Тип>Serializer` рядом с типом.
+// формата JSON — в `<база>.runtime.json`, аннотации документации — в `<база>.runtime.documentation`; свой сериализатор
+// типа — объект `<Тип>Serializer` рядом с типом.
 internal class KotlinNames(
     private val basePackage: String,
 ) {
@@ -57,6 +59,7 @@ internal class KotlinNames(
 
     private val runtimePackage = "$basePackage.$RUNTIME"
     private val jsonPackage = "$runtimePackage.$JSON_RUNTIME"
+    private val documentationPackage = "$runtimePackage.$DOCUMENTATION_RUNTIME"
 
     fun getPackage(name: Name): String {
         val entityPackage = name.entity
@@ -70,6 +73,8 @@ internal class KotlinNames(
     fun getRuntimeClass(simple: String): ClassName = ClassName(runtimePackage, simple)
 
     fun getJsonClass(simple: String): ClassName = ClassName(jsonPackage, simple)
+
+    fun getDocumentationClass(simple: String): ClassName = ClassName(documentationPackage, simple)
 
     // `Appearance` и вариант `plain` — `AppearancePlainSerializer`: сериализатор поля, суженного до варианта.
     fun getSerializerName(name: Name, variant: String? = null): ClassName {
