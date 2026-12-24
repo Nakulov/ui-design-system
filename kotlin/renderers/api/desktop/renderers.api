@@ -1,0 +1,15 @@
+public abstract interface class io/github/nakulov/uidesign/core/component/ComponentRenderers {
+	public abstract fun Badge (Lio/github/nakulov/uidesign/components/badge/Badge;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+	public abstract fun Container (Lio/github/nakulov/uidesign/components/container/Container;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+	public abstract fun Image (Lio/github/nakulov/uidesign/components/image/Image;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+	public abstract fun Other (Lio/github/nakulov/uidesign/core/component/Component;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+	public abstract fun Pressable (Lio/github/nakulov/uidesign/components/pressable/Pressable;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+	public abstract fun ScrollList (Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+	public abstract fun Text (Lio/github/nakulov/uidesign/components/text/Text;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+	public abstract fun TextField (Lio/github/nakulov/uidesign/components/textfield/TextField;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class io/github/nakulov/uidesign/core/component/ComponentRenderersKt {
+	public static final fun Render (Lio/github/nakulov/uidesign/core/component/ComponentRenderers;Lio/github/nakulov/uidesign/core/component/Component;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+}
+

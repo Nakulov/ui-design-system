@@ -93,3 +93,56 @@ jobs:
           path: build/pages
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  # Сборка dev моделей Kotlin — после check на том же коммите, как Pages: публикуется только проверенное. Тесты здесь
+  # не запускаются: их прогнал check.
+  publish-kotlin:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      # Вся история и теги: номер сборки считается от последнего тега выпуска.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Номер — формула стандарта на все проекты, ссылка закреплена на выпуск. Считается и до первого тега: так
+      # action проверяется с первого слияния, а не после выпуска.
+      - id: version
+        uses: Nakulov/engineering-standards/.github/actions/dev-version@v2.0.0
+      # Без тегов v* action даёт основу стандарта 1.1.0-dev.<N> — старше будущего первого выпуска 0.1.0; такой номер
+      # не публикуем. Первый выпуск — /release 0.1.0 после слияния.
+      - name: Есть ли выпуск
+        id: release
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if git tag --list 'v[0-9]*' --merged HEAD | grep -q .; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Сборка $VERSION не опубликована: выпусков v* ещё нет, первый — /release 0.1.0." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/setup-java@v6
+        if: steps.release.outputs.exists == 'true'
+        with:
+          distribution: corretto
+          java-version: |
+            17
+            21
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.release.outputs.exists == 'true'
+      # Учётные данные: gpr.* — плагин standards.kotlin и KotestKit, GitHubPackages* — репозиторий публикации.
+      - name: Публикация моделей Kotlin
+        if: steps.release.outputs.exists == 'true'
+        working-directory: kotlin
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          GPR_USER: ${{ github.actor }}
+          GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
+          ORG_GRADLE_PROJECT_GitHubPackagesUsername: ${{ github.actor }}
+          ORG_GRADLE_PROJECT_GitHubPackagesPassword: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./gradlew publish -Pversion="$VERSION" -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
+          echo "Опубликована сборка $VERSION: uidesign-models, uidesign-renderers." >> "$GITHUB_STEP_SUMMARY"
