@@ -144,8 +144,8 @@
 - PR 5: классы моделей несут поведение из README
   - [x] Задача 11: раздел «Поведение» из текста README
   - [x] Задача 12: README сущностей в чтении контрактов
-  - [ ] Задача 13: `behavior` в `@Documentation`
-  - [ ] Приёмка
+  - [x] Задача 13: `behavior` в `@Documentation`
+  - [x] Приёмка
 - PR 6: модели несут релизные версии
   - [ ] Задача 14: аннотация `@Release`
   - [ ] Задача 15: `releaseVersions` в связывании
@@ -1850,7 +1850,7 @@ internal class BehaviorSection {
 - Изменить командой: `kotlin/models/api/android/models.api`, `kotlin/models/api/desktop/models.api`
 - Изменить: `<genTest>/linking/LinkerSpecData.kt`, `<genTest>/emitting/KotlinOutputSpecData.kt` — поведение в данных случаев «документация — …»
 
-- [ ] 1. Тест: поведение доходит до типа; в выводе `$`, `"""` и `·` не меняют текст. `LinkerSpecData.kt`:
+- [x] 1. Тест: поведение доходит до типа; в выводе `$`, `"""` и `·` не меняют текст. `LinkerSpecData.kt`:
 ```diff
  const val CARD_DESCRIPTION = "Карточка"
 +const val CARD_BEHAVIOR = "Нажатие открывает карточку."
@@ -1889,7 +1889,7 @@ internal class BehaviorSection {
 -        documentation = Documentation(description = NOTE_DESCRIPTION),
 +        documentation = Documentation(description = NOTE_DESCRIPTION, behavior = NOTE_BEHAVIOR),
 ```
-- [ ] 2. Минимальный код. `<doc>/Documentation.kt`:
+- [x] 2. Минимальный код. `<doc>/Documentation.kt`:
 ```diff
   * @property description назначение типа, поля, варианта или значения перечисления.
 + * @property behavior раздел «Поведение» README сущности в Markdown — только у класса главного контракта; пустая строка,
@@ -1967,18 +1967,18 @@ internal class DocumentationAnnotations(
 +которых в контрактах нет, аннотации нет: набор событий (`TextEvent`) и его варианты, взаимодействие, поле `value`
 +варианта.
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*' --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` у `Documentation` появился `behavior ()`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Коммит — тест, код и эталоны ABI вместе: «Классы моделей несут поведение из README»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*LinkerSpec*' --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, в обоих `models.api` у `Documentation` появился `behavior ()`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Коммит — тест, код и эталоны ABI вместе: «Классы моделей несут поведение из README»
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `grep -q 'behavior = """' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/pressable/Pressable.kt` — код выхода 0
-- [ ] Что даёт этот PR — проверено: раздел «Поведение» `contracts/components/pressable/README.md` целиком лежит в `behavior` класса `Pressable`
-- [ ] Крайние случаи обработаны: README или раздела нет — `behavior` нет; раздел последний; `$`, `"""`, `·`
-- [ ] Документация: `docs/project/contracts/format.md` обновлён
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `grep -q 'behavior = """' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/pressable/Pressable.kt` — код выхода 0
+- [x] Что даёт этот PR — проверено: раздел «Поведение» `contracts/components/pressable/README.md` целиком лежит в `behavior` класса `Pressable`
+- [x] Крайние случаи обработаны: README или раздела нет — `behavior` нет; раздел последний; `$`, `"""`, `·`
+- [x] Документация: `docs/project/contracts/format.md` обновлён
 
 ## PR 6: модели несут релизные версии
 **Объём:** `runtime.documentation` — `@Release` с перечислениями, `linking/`, `emitting/` — версии, тесты, ABI, `docs/project/`; ≈ 16 файлов
