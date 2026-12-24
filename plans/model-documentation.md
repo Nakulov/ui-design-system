@@ -142,7 +142,7 @@
   - [x] Задача 10: `@Documentation` у варианта и значения
   - [x] Приёмка
 - PR 5: классы моделей несут поведение из README
-  - [ ] Задача 11: раздел «Поведение» из текста README
+  - [x] Задача 11: раздел «Поведение» из текста README
   - [ ] Задача 12: README сущностей в чтении контрактов
   - [ ] Задача 13: `behavior` в `@Documentation`
   - [ ] Приёмка
@@ -1614,7 +1614,7 @@ internal fun makeSignalFile(): TextFile {
 - Создать: `<gen>/reading/BehaviorSection.kt` — раздел «Поведение»
 - Создать: `<genTest>/reading/BehaviorSectionSpec.kt`, `BehaviorSectionSpecData.kt` — случаи раздела
 
-- [ ] 1. Тест: раздел с подразделом, последний раздел, раздела нет, раздел пуст. `BehaviorSectionSpec.kt`:
+- [x] 1. Тест: раздел с подразделом, последний раздел, раздела нет, раздел пуст. `BehaviorSectionSpec.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.generator.reading
 
@@ -1683,7 +1683,7 @@ const val LAST_README = """# Sample
 Текст.
 """
 ```
-- [ ] 2. Минимальный код. `<gen>/reading/BehaviorSection.kt`:
+- [x] 2. Минимальный код. `<gen>/reading/BehaviorSection.kt`:
 ```kotlin
 package io.github.nakulov.uidesign.generator.reading
 
@@ -1705,9 +1705,9 @@ internal class BehaviorSection {
         ?.joinToString(separator = LINE_BREAK)
 }
 ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*BehaviorSectionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Генератор достаёт раздел «Поведение» из README»
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*BehaviorSectionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Генератор достаёт раздел «Поведение» из README»
 
 ### Задача 12: README сущностей в чтении контрактов
 - Изменить: `<gen>/files/GeneratorFiles.kt:6`, `DiskFiles.kt:21` — README среди файлов контрактов
