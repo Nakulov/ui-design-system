@@ -124,10 +124,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: формат допускает описание варианта `oneOf`
-  - [ ] Задача 1: поле `description` варианта и проверка лишнего
-  - [ ] Задача 2: события `Event` описаны в контракте
-  - [ ] Задача 3: плагин показывает описание варианта
-  - [ ] Приёмка
+  - [x] Задача 1: поле `description` варианта и проверка лишнего
+  - [x] Задача 2: события `Event` описаны в контракте
+  - [x] Задача 3: плагин показывает описание варианта
+  - [x] Приёмка
 - PR 2: каждый вариант `oneOf` описан
   - [ ] Задача 4: описания вариантов в 17 контрактах
   - [ ] Задача 5: вариант без описания — ошибка
@@ -166,7 +166,7 @@
 - Изменить: `docs/project/contracts/format.md:543` — строка таблицы и правило 9
 - Изменить: `tests/test_check_contracts.py:350` — случаи без ошибок и с лишним описанием
 
-- [ ] 1. Тест: описание там, где вариант не описан, — без ошибок; у своего объекта и `inline` — ошибка. `tests/test_check_contracts.py`:
+- [x] 1. Тест: описание там, где вариант не описан, — без ошибок; у своего объекта и `inline` — ошибка. `tests/test_check_contracts.py`:
 ```diff
 -from validation.check_contracts import check_contract_names, check_contracts, check_reference_cycles, check_refs
 +from validation.check_contracts import (
@@ -230,7 +230,7 @@ def test_variant_description_valid(elements: list[dict], others: tuple[tuple[str
 def test_variant_description_extra(element: dict, other: tuple[str, dict], message: str) -> None:
     assert descriptions(element, others=(other,)) == [f"{SIZE}: {message} {COMPOSITION}"]
 ```
-- [ ] 2. Минимальный код. `tools/validation/check_contracts.py` — импорт:
+- [x] 2. Минимальный код. `tools/validation/check_contracts.py` — импорт:
 ```diff
  import re
 +from collections import Counter
@@ -311,17 +311,17 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 +   `description` не указывается: `inline` описывают значения перечисления, а объект из `definitions/`, на который
 +   ссылается один элемент `oneOf`, — его собственный `description`.
 ```
-- [ ] 3. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`
-- [ ] 4. Запустить `ruff format`, `ruff format --check` — `already formatted`, `ruff check` — `All checks passed!`, `pytest` — `Required test coverage of 95.0% reached`, `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL` (в одном вызове Gradle падает на неявной зависимости)
-- [ ] 6. Коммит — тест и код вместе: «Элемент oneOf может нести description»
+- [x] 3. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`
+- [x] 4. Запустить `ruff format`, `ruff format --check` — `already formatted`, `ruff check` — `All checks passed!`, `pytest` — `Required test coverage of 95.0% reached`, `python3 tools/validate.py` — `Ошибок нет`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL` (в одном вызове Gradle падает на неявной зависимости)
+- [x] 6. Коммит — тест и код вместе: «Элемент oneOf может нести description»
 
 ### Задача 2: события `Event` описаны в контракте
 - Изменить: `contracts/core/event/Event.json:11` — описания семи событий
 - Изменить: `contracts/core/event/README.md:15` — пояснения уходят: контракт их уже говорит (CTR-FILE-3)
 
-- [ ] 1. Тест: не применим — данные контракта; проверяют `validate.py` и генерация в `kotlin build`
-- [ ] 2. Правка. `contracts/core/event/Event.json`, раздел `oneOf` целиком:
+- [x] 1. Тест: не применим — данные контракта; проверяют `validate.py` и генерация в `kotlin build`
+- [x] 2. Правка. `contracts/core/event/Event.json`, раздел `oneOf` целиком:
 ```json
   "oneOf": [
     {
@@ -376,17 +376,17 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 -
  ### Чужое событие
 ```
-- [ ] 3. Запустить `python3 tools/sync.py` — код выхода 0, `git status` без новых файлов
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «События Event описаны в контракте»
+- [x] 3. Запустить `python3 tools/sync.py` — код выхода 0, `git status` без новых файлов
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «События Event описаны в контракте»
 
 ### Задача 3: плагин показывает описание варианта
 - Изменить: `figma-plugin/src/documentation.ts:213` — `description` элемента важнее описания определения
 - Изменить: `docs/project/figma/documentation.md:70` — правило колонки
 
-- [ ] 1. Тест: не применим — у `figma-plugin/` нет тестов; проверяют типы, сборка и человек в Figma
-- [ ] 2. Правка. `figma-plugin/src/documentation.ts`:
+- [x] 1. Тест: не применим — у `figma-plugin/` нет тестов; проверяют типы, сборка и человек в Figma
+- [x] 2. Правка. `figma-plugin/src/documentation.ts`:
 ```diff
 -    // У элемента oneOf своего описания нет: берётся описание вспомогательного определения сущности, а у общего
 -    // типа (например, `Spacing` у `padding.all`) оно говорит о типе, а не о варианте, и не выводится.
@@ -410,24 +410,24 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 +   (у массива — с `[]`) или примитивный тип. Описание поля и варианта — его `description`; у элемента `oneOf` без
 +   `description` ([Композиция типов](../contracts/format.md#композиция-типов), правило 9) — описание вспомогательного определения сущности. Платформы — выпущенные (`released`) по итоговому статусу `releaseVersions`
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] 4. Запустить `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/bundle.py` — код выхода 0
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит: «Плагин показывает описание варианта oneOf»
+- [x] 3. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] 4. Запустить `npm --prefix figma-plugin run build` — код выхода 0; `python3 tools/bundle.py` — код выхода 0
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит: «Плагин показывает описание варианта oneOf»
 
 ### Приёмка
-- [ ] Запустить `ruff format --check` — `already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: описания событий лежат в `Event.json` и попадают в набор
-- [ ] Крайние случаи обработаны: битая ссылка, `inline`, объект одного и нескольких вариантов
-- [ ] Вручную, в открытом PR до слияния (`docs/project/figma/check.md`), сценарий — в «Вручную» PR: пользователь открывает `build/bundle.json` в плагине и обновляет библиотеку; на странице документации `Event` у `click` стоит «Нажатие», у `reachEnd` — «Список долистали до конца»
-- [ ] Документация: `docs/project/contracts/format.md`, `docs/project/figma/documentation.md` обновлены
+- [x] Запустить `ruff format --check` — `already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: описания событий лежат в `Event.json` и попадают в набор
+- [x] Крайние случаи обработаны: битая ссылка, `inline`, объект одного и нескольких вариантов
+- [x] Вручную, в открытом PR до слияния (`docs/project/figma/check.md`), сценарий — в «Вручную» PR: пользователь открывает `build/bundle.json` в плагине и обновляет библиотеку; на странице документации `Event` у `click` стоит «Нажатие», у `reachEnd` — «Список долистали до конца» — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Документация: `docs/project/contracts/format.md`, `docs/project/figma/documentation.md` обновлены
 
 ## PR 2: каждый вариант `oneOf` описан
 **Объём:** 17 контрактов — описания; `check_contracts.py`, его тест и `format.md` — обязательность; ≈ 20 файлов

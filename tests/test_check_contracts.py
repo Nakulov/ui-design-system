@@ -3,7 +3,13 @@ from pathlib import Path
 import pytest
 
 from registry.contracts import ROOT, Contract, Registry
-from validation.check_contracts import check_contract_names, check_contracts, check_reference_cycles, check_refs
+from validation.check_contracts import (
+    check_contract_names,
+    check_contracts,
+    check_reference_cycles,
+    check_refs,
+    check_variant_descriptions,
+)
 from validation.repo import Repo
 
 IMAGE = "contracts/components/image/Image.json"
@@ -23,6 +29,7 @@ BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
 COMPOSITION = "(docs/project/contracts/format.md, «Композиция типов»)"
 SCALE = "contracts/foundation/size/definitions/SizeScale.json"
+SIZE_CUSTOM = "contracts/foundation/size/definitions/SizeCustom.json"
 STYLE = (
     "contracts/foundation/size/definitions/SizeStyle.json",
     {"type": "object", "properties": [{"name": "blur", "type": "float", "min": 0, "required": True}]},
@@ -350,6 +357,58 @@ def test_open_one_of_shape(elements: list[dict], helpers: tuple[tuple[str, dict]
     ]
 
 
+CUSTOM_OBJECT = (SIZE_CUSTOM, {"type": "object", "properties": []})
+SCALE_ENUM = (SCALE, {"type": "enum", "values": [{"name": "s"}]})
+
+
+def descriptions(*elements: dict, others: tuple[tuple[str, dict], ...] = ()) -> list[str]:
+    main = (SIZE, {"type": "oneOf", "oneOf": list(elements)})
+    return [str(problem) for problem in check_variant_descriptions(repo(main, *others))]
+
+
+@pytest.mark.parametrize(
+    ("elements", "others"),
+    [
+        ([{"name": "fixed", "type": "integer", "description": "Число"}], ()),
+        ([{"$ref": "Percent", "name": "share", "description": "Доля"}], (PERCENT,)),
+        (
+            [
+                {"$ref": "SizeCustom", "name": "low", "description": "Снизу"},
+                {"$ref": "SizeCustom", "name": "high", "description": "Сверху"},
+            ],
+            (CUSTOM_OBJECT,),
+        ),
+        ([{"$ref": "components/image/Image", "name": "image", "description": "Картинка"}], (image(),)),
+        (
+            [{"$ref": "SizeCustom", "name": "custom"}, {"$ref": "SizeScale", "inline": True}],
+            (CUSTOM_OBJECT, SCALE_ENUM),
+        ),
+        ([{"$ref": "Missing", "name": "lost", "description": "Нет контракта"}], ()),
+    ],
+)
+def test_variant_description_valid(elements: list[dict], others: tuple[tuple[str, dict], ...]) -> None:
+    assert descriptions(*elements, others=others) == []
+
+
+@pytest.mark.parametrize(
+    ("element", "other", "message"),
+    [
+        (
+            {"$ref": "SizeCustom", "name": "custom", "description": "Вне шкалы"},
+            CUSTOM_OBJECT,
+            "«custom»: description не указывается — вариант описывает SizeCustom",
+        ),
+        (
+            {"$ref": "SizeScale", "inline": True, "description": "Шкала"},
+            SCALE_ENUM,
+            "«SizeScale»: description не указывается — вариант описывает SizeScale",
+        ),
+    ],
+)
+def test_variant_description_extra(element: dict, other: tuple[str, dict], message: str) -> None:
+    assert descriptions(element, others=(other,)) == [f"{SIZE}: {message} {COMPOSITION}"]
+
+
 def test_selectable_needs_selected() -> None:
     message = "при варианте selectable нужно обязательное свойство selected типа boolean"
     path, data = image()
@@ -494,7 +553,6 @@ def test_not_less_than_without_number() -> None:
     ]
 
 
-SIZE_CUSTOM = "contracts/foundation/size/definitions/SizeCustom.json"
 SIZE_REF = {"$ref": "foundation/size/Size"}
 
 

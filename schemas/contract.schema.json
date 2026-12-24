@@ -780,6 +780,10 @@
         "name": {
           "$ref": "#/$defs/lowerCamelCaseName"
         },
+        "description": {
+          "description": "Назначение варианта, который не описан своим объектом (docs/project/contracts/format.md, «Композиция типов», правило 9); где указывается, проверяет tools/validate.py.",
+          "$ref": "#/$defs/description"
+        },
         "sample": {
           "$ref": "#/$defs/sample"
         },

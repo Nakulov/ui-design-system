@@ -210,14 +210,14 @@ export class DocumentationBuilder {
         return row(String(prop.name), type, String(prop.description ?? ""), prop.releaseVersions);
       });
     }
-    // У элемента oneOf своего описания нет: берётся описание вспомогательного определения сущности, а у общего
-    // типа (например, `Spacing` у `padding.all`) оно говорит о типе, а не о варианте, и не выводится.
+    // Описание варианта — `description` элемента, а без него — вспомогательного определения сущности (format.md,
+    // «Композиция типов», правило 9). Описание общего типа (`Spacing`) говорит о типе, а не о варианте, и не выводится.
     const directory = id.slice(0, id.lastIndexOf("/") + 1);
     return (contract.oneOf as Record<string, unknown>[]).map((element) => {
       const kind = target(element.$ref);
       const name = String(element.name ?? (kind ? kind.name[0].toLowerCase() + kind.name.slice(1) : ""));
-      const own = typeof element.$ref === "string" && element.$ref.startsWith(directory);
-      return row(name, kind?.name ?? String(element.type ?? "—"), own ? kind?.description ?? "—" : "—",
+      const own = typeof element.$ref === "string" && element.$ref.startsWith(directory) ? kind?.description : undefined;
+      return row(name, kind?.name ?? String(element.type ?? "—"), String(element.description ?? own ?? "—"),
         element.releaseVersions ?? kind?.releaseVersions);
     });
   }

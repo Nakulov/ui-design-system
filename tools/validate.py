@@ -16,7 +16,13 @@ except ImportError as e:
     sys.exit(f"Нет пакета {e.name}: python3 -m pip install -r tools/requirements.txt")
 
 from registry.contracts import ROOT
-from validation.check_contracts import check_contract_names, check_contracts, check_reference_cycles, check_refs
+from validation.check_contracts import (
+    check_contract_names,
+    check_contracts,
+    check_reference_cycles,
+    check_refs,
+    check_variant_descriptions,
+)
 from validation.check_documentation import check_elements, check_manifests, check_previews, check_unused_demos
 from validation.check_figma import check_figma_components, check_figma_foundation, check_unrepresentable
 from validation.check_layout import check_contract_folders, check_entities, check_ide_schemas, check_theme_names
@@ -38,6 +44,7 @@ CHECKS = (
     check_reference_cycles,
     check_contracts,
     check_contract_names,
+    check_variant_descriptions,
     check_release_versions,
     check_checklist,
     check_values,
