@@ -143,7 +143,7 @@
   - [x] Приёмка
 - PR 5: классы моделей несут поведение из README
   - [x] Задача 11: раздел «Поведение» из текста README
-  - [ ] Задача 12: README сущностей в чтении контрактов
+  - [x] Задача 12: README сущностей в чтении контрактов
   - [ ] Задача 13: `behavior` в `@Documentation`
   - [ ] Приёмка
 - PR 6: модели несут релизные версии
@@ -1715,7 +1715,7 @@ internal class BehaviorSection {
 - Изменить: `<genTest>/files/DiskFilesSpec.kt:16`, `DiskFilesSpecData.kt:8`, `kotlin/generator/src/test/fixtures/input/contracts/core/sample/README.md` — README читается
 - Изменить: `<genTest>/reading/ContractReaderSpecData.kt:30` — `behavior` только у главного контракта
 
-- [ ] 1. Падающий тест: README лежит среди прочитанных файлов. Файл `kotlin/generator/src/test/fixtures/input/contracts/core/sample/README.md` целиком:
+- [x] 1. Падающий тест: README лежит среди прочитанных файлов. Файл `kotlin/generator/src/test/fixtures/input/contracts/core/sample/README.md` целиком:
 ```markdown
 # Sample
 ```
@@ -1729,8 +1729,8 @@ internal class BehaviorSection {
 +        TextFile(path = "core/sample/README.md", text = "# Sample\n"),
          TextFile(path = "core/sample/Sample.json", text = FIXTURE_TEXT),
 ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*DiskFilesSpec*'` — `5 tests completed, 1 failed`: случай «папка контрактов: файлы JSON и README…», `AssertionFailedError` — в списке нет `core/sample/README.md`
-- [ ] 3. Минимальный код чтения файлов. `<gen>/files/GeneratorFiles.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*DiskFilesSpec*'` — `5 tests completed, 1 failed`: случай «папка контрактов: файлы JSON и README…», `AssertionFailedError` — в списке нет `core/sample/README.md`
+- [x] 3. Минимальный код чтения файлов. `<gen>/files/GeneratorFiles.kt`:
 ```diff
          const val VALUES_SUFFIX = ".values.json"
 +        const val README = "README.md"
@@ -1778,7 +1778,7 @@ internal class BehaviorSection {
                 .sortedBy { file -> file.path }
         }
 ```
-- [ ] 4. Тест и код «Поведения» у главного контракта (у определения его нет). `ContractReaderSpecData.kt`, `makeReaderFiles` и `makeReaderSources`:
+- [x] 4. Тест и код «Поведения» у главного контракта (у определения его нет). `ContractReaderSpecData.kt`, `makeReaderFiles` и `makeReaderSources`:
 ```diff
 -        TextFile(path = "foundation/spacing/README.md", text = "# Spacing"),
 +        TextFile(path = "foundation/spacing/README.md", text = FULL_README),
@@ -1838,9 +1838,9 @@ internal class BehaviorSection {
 +                ?.let { readme -> section.findText(readme) },
          )
 ```
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*' --tests '*DiskFilesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе: «Генератор читает «Поведение» из README сущностей»
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*' --tests '*DiskFilesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе: «Генератор читает «Поведение» из README сущностей»
 
 ### Задача 13: `behavior` в `@Documentation`
 - Изменить: `<doc>/Documentation.kt` — параметр `behavior`
