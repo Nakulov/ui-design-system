@@ -7,6 +7,7 @@
       "name": "count",
       "type": "integer",
       "min": 1,
+      "description": "Не больше этого числа строк",
       "sample": 2
     },
     {

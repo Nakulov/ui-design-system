@@ -5,7 +5,8 @@
   "oneOf": [
     {
       "$ref": "ImageResource",
-      "name": "resource"
+      "name": "resource",
+      "description": "Ресурс темы или приложения: показывается сразу, без загрузки"
     },
     {
       "$ref": "ImageRemote",

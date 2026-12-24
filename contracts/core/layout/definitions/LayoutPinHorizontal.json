@@ -5,15 +5,18 @@
   "oneOf": [
     {
       "$ref": "LayoutPinOffset",
-      "name": "start"
+      "name": "start",
+      "description": "У начала родителя: слева, а в письме справа налево — справа"
     },
     {
       "$ref": "LayoutPinOffset",
-      "name": "end"
+      "name": "end",
+      "description": "У конца родителя: справа, а в письме справа налево — слева"
     },
     {
       "$ref": "LayoutPinOffset",
-      "name": "center"
+      "name": "center",
+      "description": "В центре родителя по горизонтали"
     },
     {
       "$ref": "LayoutPinStretchHorizontal",

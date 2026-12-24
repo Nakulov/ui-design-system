@@ -7,11 +7,13 @@
       "name": "fixed",
       "type": "integer",
       "min": 1,
+      "description": "Число колонок (строк), одинаковое при любом размере окна",
       "sample": 4
     },
     {
       "$ref": "foundation/size/Size",
-      "name": "adaptive"
+      "name": "adaptive",
+      "description": "Наименьшая ширина колонки (высота строки): колонок (строк) столько, сколько поместится в окно"
     }
   ]
 }

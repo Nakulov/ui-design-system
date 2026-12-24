@@ -5,15 +5,18 @@
   "oneOf": [
     {
       "$ref": "LayoutPinOffset",
-      "name": "top"
+      "name": "top",
+      "description": "У верхнего края родителя"
     },
     {
       "$ref": "LayoutPinOffset",
-      "name": "bottom"
+      "name": "bottom",
+      "description": "У нижнего края родителя"
     },
     {
       "$ref": "LayoutPinOffset",
-      "name": "center"
+      "name": "center",
+      "description": "В центре родителя по вертикали"
     },
     {
       "$ref": "LayoutPinStretchVertical",

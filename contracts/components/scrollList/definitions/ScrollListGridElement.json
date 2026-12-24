@@ -5,7 +5,8 @@
   "oneOf": [
     {
       "$ref": "ScrollListHeader",
-      "name": "header"
+      "name": "header",
+      "description": "Заголовок раздела на всю строку (весь столбец): прилипает к началу окна, пока виден его раздел"
     },
     {
       "$ref": "ScrollListGridItem",

@@ -129,7 +129,7 @@
   - [x] Задача 3: плагин показывает описание варианта
   - [x] Приёмка
 - PR 2: каждый вариант `oneOf` описан
-  - [ ] Задача 4: описания вариантов в 17 контрактах
+  - [x] Задача 4: описания вариантов в 17 контрактах
   - [ ] Задача 5: вариант без описания — ошибка
   - [ ] Приёмка
 - PR 3: классы и поля моделей несут описание контракта
@@ -435,8 +435,8 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 ### Задача 4: описания вариантов в 17 контрактах
 - Изменить: контракты из таблицы — поле `description` варианта
 
-- [ ] 1. Тест: не применим — данные контрактов; проверяют `validate.py` и `kotlin build`
-- [ ] 2. Правка: у варианта добавить `"description"`. У элемента со ссылкой — последним полем, после `name`; у элемента с `type` — перед `sample`:
+- [x] 1. Тест: не применим — данные контрактов; проверяют `validate.py` и `kotlin build`
+- [x] 2. Правка: у варианта добавить `"description"`. У элемента со ссылкой — последним полем, после `name`; у элемента с `type` — перед `sample`:
 ```json
     {
       "$ref": "ImageResource",
@@ -480,10 +480,10 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
 | `contracts/core/layout/definitions/LayoutSizing.json` | `fixed` | Заданный размер: не зависит от содержимого и места в родителе |
 | `contracts/core/padding/Padding.json` | `all` | Одинаковый отступ со всех сторон |
 
-- [ ] 3. Запустить `python3 tools/sync.py` — код выхода 0, `git status` без новых файлов
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется
-- [ ] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Варианты oneOf описаны в контрактах»
+- [x] 3. Запустить `python3 tools/sync.py` — код выхода 0, `git status` без новых файлов
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `kotlin/models/api/` не меняется
+- [x] 5. Запустить `python3 tools/validate.py` — `Ошибок нет`; отдельным вызовом `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Варианты oneOf описаны в контрактах»
 
 ### Задача 5: вариант без описания — ошибка
 - Изменить: `tools/validation/check_contracts.py` — `check_variant_descriptions` требует нужное описание
