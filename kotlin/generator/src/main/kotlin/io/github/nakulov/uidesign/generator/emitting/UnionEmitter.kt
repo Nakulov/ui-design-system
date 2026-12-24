@@ -18,6 +18,7 @@ internal class UnionEmitter(
     private val fields: FieldCode,
     private val requires: RequireCode,
     private val annotations: SerialAnnotations,
+    private val documentation: DocumentationAnnotations,
 ) {
 
     fun getType(declaration: Declaration.UnionType): TypeSpec {
@@ -64,6 +65,7 @@ internal class UnionEmitter(
                 requires = requires.getCode(data),
             )
         }
+        builder.addAnnotations(documentation.getAnnotations(variant.documentation))
         // Вариант-объект пишет сериализатор класса; у варианта-значения класс — только контейнер `value`.
         if (variant is Variant.Data && !variant.isValue) {
             builder.addAnnotation(annotations.getSerializable())

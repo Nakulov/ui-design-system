@@ -25,10 +25,12 @@ internal class KotlinOutput(
         types,
         values,
     )
+    private val documentation = DocumentationAnnotations(names)
     private val fields = FieldCode(
-        types,
-        values,
-        annotations,
+        types = types,
+        values = values,
+        annotations = annotations,
+        documentation = documentation,
     )
     private val objects = ObjectEmitter(
         names = names,
@@ -38,9 +40,10 @@ internal class KotlinOutput(
     )
     private val bases = BaseEmitter(fields, annotations)
     private val enums = EnumEmitter(
-        types,
-        values,
-        annotations,
+        types = types,
+        values = values,
+        annotations = annotations,
+        documentation = documentation,
     )
     private val unions = UnionEmitter(
         names = names,
@@ -49,8 +52,13 @@ internal class KotlinOutput(
         fields = fields,
         requires = requires,
         annotations = annotations,
+        documentation = documentation,
     )
-    private val opens = OpenEmitter(names, fields)
+    private val opens = OpenEmitter(
+        names,
+        fields,
+        documentation,
+    )
     private val interactions = InteractionEmitter(
         names = names,
         types = types,
@@ -102,16 +110,39 @@ internal class KotlinOutput(
             .build()
     }
 
-    // Рядом с типом — его сериализатор формата: у `oneOf` (кроме открытого), `base` и роли.
-    private fun getTypes(declaration: Declaration): List<TypeSpec> = when (declaration) {
-        is Declaration.ObjectType -> listOf(objects.getType(declaration))
-        is Declaration.BaseType -> listOf(bases.getType(declaration), serializers.getBase(declaration))
-        is Declaration.EnumType -> listOf(enums.getType(declaration))
-        is Declaration.UnionType -> listOf(unions.getType(declaration), serializers.getUnion(declaration))
-        is Declaration.OpenType -> listOf(opens.getType(declaration))
-        is Declaration.InteractionType -> listOf(interactions.getType(declaration))
-        is Declaration.RoleType -> listOf(roles.getType(declaration), serializers.getRole(declaration))
-        is Declaration.NamedType -> listOf(named.getType(declaration))
+    // Рядом с типом — его сериализатор формата; документация — только у типа, первой из аннотаций.
+    private fun getTypes(declaration: Declaration): List<TypeSpec> {
+        val builder = getType(declaration).toBuilder()
+        builder.annotations
+            .addAll(index = 0, elements = documentation.getAnnotations(declaration.documentation))
+        return listOfNotNull(builder.build(), findSerializer(declaration))
+    }
+
+    private fun getType(declaration: Declaration): TypeSpec = when (declaration) {
+        is Declaration.ObjectType -> objects.getType(declaration)
+        is Declaration.BaseType -> bases.getType(declaration)
+        is Declaration.EnumType -> enums.getType(declaration)
+        is Declaration.UnionType -> unions.getType(declaration)
+        is Declaration.OpenType -> opens.getType(declaration)
+        is Declaration.InteractionType -> interactions.getType(declaration)
+        is Declaration.RoleType -> roles.getType(declaration)
+        is Declaration.NamedType -> named.getType(declaration)
+    }
+
+    // Сериализатор формата — у `oneOf` (кроме открытого), `base` и роли.
+    private fun findSerializer(declaration: Declaration): TypeSpec? = when (declaration) {
+        is Declaration.BaseType -> serializers.getBase(declaration)
+
+        is Declaration.UnionType -> serializers.getUnion(declaration)
+
+        is Declaration.RoleType -> serializers.getRole(declaration)
+
+        is Declaration.ObjectType,
+        is Declaration.EnumType,
+        is Declaration.OpenType,
+        is Declaration.InteractionType,
+        is Declaration.NamedType,
+        -> null
     }
 
     // Сериализатор — на пару «oneOf, вариант», сколько бы полей ни сужали тип до неё; лежит рядом с oneOf.

@@ -21,11 +21,13 @@
     },
     {
       "$ref": "ScrollListPager",
-      "name": "verticalPager"
+      "name": "verticalPager",
+      "description": "Пейджер с прокруткой по вертикали: страницы друг под другом"
     },
     {
       "$ref": "ScrollListPager",
-      "name": "horizontalPager"
+      "name": "horizontalPager",
+      "description": "Пейджер с прокруткой по горизонтали: страницы в ряд"
     }
   ]
 }

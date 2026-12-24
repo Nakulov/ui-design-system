@@ -1,5 +1,6 @@
 package io.github.nakulov.uidesign.generator.reading
 
+import io.github.nakulov.uidesign.generator.files.GeneratorFiles
 import io.github.nakulov.uidesign.generator.files.TextFile
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -17,13 +18,17 @@ private val SERVICE_FILES = setOf(
 )
 
 // Пути — от папки contracts/: <слой>/<сущность>/<Имя>.json и <слой>/<сущность>/definitions/<Имя>.json
-// (docs/project/contracts/files.md). Неизвестное поле, вид, тип или статус — ошибка с местом, а не пропуск.
+// (docs/project/contracts/files.md); из README сущности — «Поведение» главного контракта. Неизвестное поле, вид, тип
+// или статус — ошибка с местом, а не пропуск.
 internal class ContractReader {
 
+    private val section = BehaviorSection()
+
     fun read(files: List<TextFile>): Checked<List<ContractSource>> {
+        val textsByPath = files.associate { file -> file.path to file.text }
         val read = files.filter { file -> isContract(file.path) }
             .sortedBy { file -> file.path }
-            .map { file -> readFile(file) }
+            .map { file -> readFile(file, textsByPath) }
         val problems = read.flatMap { checked -> checked.problems }
         // С ошибками контракты дальше не идут: генератор печатает ошибки и ничего не пишет.
         val sources = if (problems.isEmpty()) {
@@ -45,7 +50,7 @@ internal class ContractReader {
         }
     }
 
-    private fun readFile(file: TextFile): Checked<ContractSource?> {
+    private fun readFile(file: TextFile, textsByPath: Map<String, String>): Checked<ContractSource?> {
         val path = "contracts/${file.path}"
         val json = runCatching { Json.parseToJsonElement(file.text) }
             .getOrNull() as? JsonObject
@@ -59,10 +64,14 @@ internal class ContractReader {
             place = "",
         )
         val entityName = parts[1].replaceFirstChar { char -> char.uppercaseChar() }
+        val isPublic = parts.size == ROOT_DEPTH && parts.last() == entityName
         val source = ContractSource(
             id = "${parts[0]}/${parts[1]}/${parts.last()}",
             root = root,
-            isPublic = parts.size == ROOT_DEPTH && parts.last() == entityName,
+            isPublic = isPublic,
+            behavior = textsByPath["${parts[0]}/${parts[1]}/${GeneratorFiles.README}"]
+                ?.takeIf { _ -> isPublic }
+                ?.let { readme -> section.findText(readme) },
         )
         return Checked(value = source, problems = findRootProblems(root))
     }

@@ -29,7 +29,7 @@ internal fun makeReaderFiles(): List<TextFile> {
         TextFile(path = READER_SPACING_PATH, text = READER_SPACING_TEXT),
         TextFile(path = "foundation/spacing/figma.json", text = "[]"),
         TextFile(path = "foundation/spacing/samples/max.json", text = "[]"),
-        TextFile(path = "foundation/spacing/README.md", text = "# Spacing"),
+        TextFile(path = "foundation/spacing/README.md", text = FULL_README),
     )
 }
 
@@ -46,6 +46,7 @@ internal fun makeReaderSources(): Checked<List<ContractSource>> {
             place = "",
         ),
         isPublic = true,
+        behavior = BEHAVIOR_TEXT,
     )
     val kind = ContractSource(
         id = "foundation/spacing/SpacingKind",

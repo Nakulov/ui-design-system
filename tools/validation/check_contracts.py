@@ -1,6 +1,7 @@
 """Проверки контрактов: ссылки, типы свойств, варианты, компоненты (docs/project/contracts/format.md)."""
 
 import re
+from collections import Counter
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -121,6 +122,35 @@ def check_contract_names(repo: Repo) -> Iterator[Problem]:
             yield Problem(
                 path, f"имя «{name}» уже есть: {others} (docs/project/contracts/files.md, «Структура каталогов»)"
             )
+
+
+def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
+    """Проверяет `description` элементов `oneOf`: есть, если вариант не описан своим объектом или перечислением.
+
+    Args:
+        repo: Содержимое репозитория.
+
+    Yields:
+        По ошибке на элемент с лишним `description` или без нужного.
+    """
+    registry = repo.registry
+    elements = [(contract, element) for contract in registry for element in contract.data.get("oneOf", [])]
+    targets = [registry.resolve(contract, element.get("$ref")) for contract, element in elements]
+    uses = Counter(target.id for target in targets if target is not None)
+    for (contract, element), target in zip(elements, targets, strict=True):
+        if "$ref" in element and target is None:
+            continue
+        described = target is not None and (
+            element.get("inline") or (target.type == "object" and target.kind == "helper" and uses[target.id] == 1)
+        )
+        name = element.get("name") or element["$ref"]
+        if described and "description" in element:
+            yield Problem(
+                contract_path(contract),
+                f"«{name}»: description не указывается — вариант описывает {target.name} {COMPOSITION}",
+            )
+        if not described and "description" not in element:
+            yield Problem(contract_path(contract), f"«{name}»: нет description — вариант ничем не описан {COMPOSITION}")
 
 
 def _refs(repo: Repo) -> Iterator[tuple[Path, str, str]]:

@@ -12,6 +12,7 @@ internal class FieldLinker(
     private val graph: ContractGraph,
     private val resolver: TypeResolver,
     private val values: ValueLinker,
+    private val documentation: DocumentationLinker,
 ) {
 
     fun getFields(source: ContractSource): List<Field> {
@@ -55,6 +56,7 @@ internal class FieldLinker(
             default = findDefault(prop, type),
             defaultsTo = prop.findString(Constructs.DEFAULTS_TO),
             notLessThan = prop.findString(Constructs.NOT_LESS_THAN),
+            documentation = documentation.getDocumentation(prop),
         )
     }
 

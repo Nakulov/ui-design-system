@@ -6,6 +6,7 @@ import kotlin.io.path.createDirectories
 import kotlin.io.path.extension
 import kotlin.io.path.invariantSeparatorsPathString
 import kotlin.io.path.isRegularFile
+import kotlin.io.path.name
 import kotlin.io.path.readText
 import kotlin.io.path.writeText
 
@@ -19,7 +20,9 @@ internal class DiskFiles(
     private val testOutput: Path,
 ) : GeneratorFiles {
 
-    override fun readContracts(): List<TextFile> = readJson(contracts)
+    override fun readContracts(): List<TextFile> = readFiles(contracts) { path ->
+        path.extension == JSON || path.name == GeneratorFiles.README
+    }
 
     override fun readSchema(): TextFile = TextFile(
         path = schema.fileName
@@ -28,11 +31,10 @@ internal class DiskFiles(
     )
 
     // Шрифты, символы и палитры темы генератору не нужны: имена ролей — только в `<Роль>.values.json`.
-    override fun readThemes(): List<TextFile> = readJson(themes)
-        .filter { file ->
-            file.path
-                .endsWith(GeneratorFiles.VALUES_SUFFIX)
-        }
+    override fun readThemes(): List<TextFile> = readFiles(themes) { path ->
+        path.name
+            .endsWith(GeneratorFiles.VALUES_SUFFIX)
+    }
 
     override fun replaceOutput(files: List<TextFile>) {
         replace(output, files)
@@ -42,18 +44,19 @@ internal class DiskFiles(
         replace(testOutput, files)
     }
 
-    private fun readJson(root: Path): List<TextFile> = Files.walk(root).use { paths ->
-        paths.filter { path -> path.isRegularFile() && path.extension == JSON }
-            .toList()
-            .map { path ->
-                TextFile(
-                    path = root.relativize(path)
-                        .invariantSeparatorsPathString,
-                    text = path.readText(),
-                )
-            }
-            .sortedBy { file -> file.path }
-    }
+    private fun readFiles(root: Path, filePredicate: (Path) -> Boolean): List<TextFile> = Files.walk(root)
+        .use { paths ->
+            paths.filter { path -> path.isRegularFile() && filePredicate(path) }
+                .toList()
+                .map { path ->
+                    TextFile(
+                        path = root.relativize(path)
+                            .invariantSeparatorsPathString,
+                        text = path.readText(),
+                    )
+                }
+                .sortedBy { file -> file.path }
+        }
 
     private fun replace(root: Path, files: List<TextFile>) {
         root.toFile()

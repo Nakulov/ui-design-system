@@ -10,7 +10,8 @@
   "oneOf": [
     {
       "$ref": "foundation/spacing/Spacing",
-      "name": "all"
+      "name": "all",
+      "description": "Одинаковый отступ со всех сторон"
     },
     {
       "$ref": "PaddingSymmetric",

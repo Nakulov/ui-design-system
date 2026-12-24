@@ -7,6 +7,7 @@
       "name": "count",
       "type": "integer",
       "min": 1,
+      "description": "Сколько колонок (строк) занимает элемент",
       "sample": 2
     },
     {

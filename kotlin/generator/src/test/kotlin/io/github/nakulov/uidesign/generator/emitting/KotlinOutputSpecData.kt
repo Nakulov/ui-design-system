@@ -5,8 +5,13 @@ import io.github.nakulov.uidesign.generator.linking.Bounds
 import io.github.nakulov.uidesign.generator.linking.COMPONENT_ENTITY
 import io.github.nakulov.uidesign.generator.linking.COMPONENT_TYPE
 import io.github.nakulov.uidesign.generator.linking.Declaration
+import io.github.nakulov.uidesign.generator.linking.Documentation
+import io.github.nakulov.uidesign.generator.linking.FIGMA
 import io.github.nakulov.uidesign.generator.linking.Field
 import io.github.nakulov.uidesign.generator.linking.Name
+import io.github.nakulov.uidesign.generator.linking.RELEASED
+import io.github.nakulov.uidesign.generator.linking.RELEASE_VERSION
+import io.github.nakulov.uidesign.generator.linking.Release
 import io.github.nakulov.uidesign.generator.linking.TypeUse
 import io.github.nakulov.uidesign.generator.linking.Value
 import io.github.nakulov.uidesign.generator.linking.Variant
@@ -401,6 +406,94 @@ public data class Feed<T : Component>(
     public val banner: Banner<out Component>? = null,
 )
 """
+const val NOTE_DESCRIPTION = "Заметка · за ${'$'}5 в \"\"\"кавычках\"\"\""
+const val NOTE_BEHAVIOR = "### Цена\n\nПоказывает ${'$'}5 · 100 % в \"\"\"кавычках\"\"\"."
+const val NOTE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.components.note
+
+import io.github.nakulov.uidesign.runtime.documentation.Documentation
+import io.github.nakulov.uidesign.runtime.documentation.Platform
+import io.github.nakulov.uidesign.runtime.documentation.Release
+import io.github.nakulov.uidesign.runtime.documentation.ReleaseStatus
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Documentation(
+    description = "Заметка · за ${'$'}{'${'$'}'}5 в \"\"\"кавычках\"\"\"",
+    behavior = ${"\"\"\""}
+    ### Цена
+
+    Показывает ${'$'}{'${'$'}'}5 ${'$'}{'\u00B7'} 100 % в ${'$'}{"\"\"\""}кавычках${'$'}{"\"\"\""}.
+    ${"\"\"\""},
+)
+@Serializable
+public data class Note(
+    @Documentation(description = "Текст заметки")
+    @Release(
+        platform = Platform.ANDROID,
+        status = ReleaseStatus.RELEASED,
+        version = "1.5",
+    )
+    @Release(
+        platform = Platform.FIGMA,
+        status = ReleaseStatus.WILL_NOT_BE_RELEASED,
+    )
+    @SerialName("title")
+    public val title: String,
+)
+"""
+const val SHAPE_ENTITY = "core/shape"
+const val ROUND_VARIANT = "round"
+const val ROUND_DESCRIPTION = "Без углов"
+const val SHAPE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.shape
+
+import io.github.nakulov.uidesign.runtime.documentation.Documentation
+import kotlinx.serialization.Serializable
+
+@Serializable(with = ShapeSerializer::class)
+public sealed interface Shape {
+    @Documentation(description = "Без углов")
+    public data object Round : Shape
+}
+"""
+const val SHAPE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.shape
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+
+public object ShapeSerializer : OneOfSerializer<Shape>(
+    serialName = "core/shape/Shape",
+    variants = listOf(
+        OneOfVariant.Empty(name = "round", value = Shape.Round),
+    ),
+)
+"""
+const val SIDE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.shape
+
+import io.github.nakulov.uidesign.runtime.documentation.Documentation
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+public enum class Side {
+    @Documentation(description = "Без углов")
+    @SerialName("round")
+    Round,
+}
+"""
+const val SIGNAL_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.shape
+
+import io.github.nakulov.uidesign.runtime.documentation.Documentation
+
+public interface Signal {
+    @Documentation(description = "Без углов")
+    public interface Round : Signal
+}
+"""
 const val ENTRY_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign
 
@@ -627,7 +720,7 @@ internal fun makeMarkSerializerFile(): TextFile {
 internal fun makeGestureDeclaration(): Declaration {
     return Declaration.OpenType(
         name = makeGestureName(),
-        variants = listOf(TAP, HOLD),
+        variants = listOf(Variant.Empty(name = TAP), Variant.Empty(name = HOLD)),
         fields = listOf(makePayloadField(isOverride = false)),
     )
 }
@@ -828,6 +921,77 @@ internal fun makeFrameFiles(): List<TextFile> {
         ),
         TextFile(path = "io/github/nakulov/uidesign/core/size/SizeSerializer.kt", text = SIZE_SERIALIZER_TEXT),
     )
+}
+
+internal fun makeNoteDeclaration(): Declaration {
+    return Declaration.ObjectType(
+        name = Name(entity = "components/note", simple = "Note"),
+        fields = listOf(
+            Field(
+                name = "title",
+                type = TypeUse.Primitive(kind = Constructs.STRING),
+                isRequired = true,
+                documentation = Documentation(
+                    description = "Текст заметки",
+                    releases = listOf(
+                        Release(
+                            platform = Constructs.ANDROID,
+                            status = RELEASED,
+                            version = RELEASE_VERSION,
+                        ),
+                        Release(platform = FIGMA, status = Constructs.WILL_NOT_BE_RELEASED),
+                    ),
+                ),
+            ),
+        ),
+        documentation = Documentation(description = NOTE_DESCRIPTION, behavior = NOTE_BEHAVIOR),
+    )
+}
+
+internal fun makeNoteFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/components/note/Note.kt", text = NOTE_TEXT)
+}
+
+internal fun makeShapeDeclaration(): Declaration {
+    return Declaration.UnionType(
+        name = Name(entity = SHAPE_ENTITY, simple = "Shape"),
+        variants = listOf(makeRoundEntry()),
+    )
+}
+
+internal fun makeSideDeclaration(): Declaration {
+    return Declaration.EnumType(
+        name = Name(entity = SHAPE_ENTITY, simple = "Side"),
+        entries = listOf(makeRoundEntry()),
+    )
+}
+
+internal fun makeSignalDeclaration(): Declaration {
+    return Declaration.OpenType(
+        name = Name(entity = SHAPE_ENTITY, simple = "Signal"),
+        variants = listOf(makeRoundEntry()),
+        fields = emptyList(),
+    )
+}
+
+private fun makeRoundEntry(): Variant.Empty {
+    return Variant.Empty(name = ROUND_VARIANT, documentation = Documentation(description = ROUND_DESCRIPTION))
+}
+
+internal fun makeShapeFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/shape/Shape.kt", text = SHAPE_TEXT)
+}
+
+internal fun makeShapeSerializerFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/shape/ShapeSerializer.kt", text = SHAPE_SERIALIZER_TEXT)
+}
+
+internal fun makeSideFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/shape/Side.kt", text = SIDE_TEXT)
+}
+
+internal fun makeSignalFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/shape/Signal.kt", text = SIGNAL_TEXT)
 }
 
 internal fun makeEntryFile(): TextFile {

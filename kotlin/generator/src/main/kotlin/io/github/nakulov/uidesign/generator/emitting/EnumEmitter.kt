@@ -12,6 +12,7 @@ internal class EnumEmitter(
     private val types: TypeNames,
     private val values: ValueCode,
     private val annotations: SerialAnnotations,
+    private val documentation: DocumentationAnnotations,
 ) {
 
     fun getType(declaration: Declaration.EnumType): TypeSpec {
@@ -36,6 +37,7 @@ internal class EnumEmitter(
 
     private fun makeConstant(entry: Variant.Empty): TypeSpec {
         val constant = TypeSpec.anonymousClassBuilder()
+            .addAnnotations(documentation.getAnnotations(entry.documentation))
             .addAnnotation(annotations.getSerialName(entry.name))
         entry.value?.let { value ->
             constant.addSuperclassConstructorParameter(

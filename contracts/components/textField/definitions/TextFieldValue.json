@@ -6,6 +6,7 @@
     {
       "name": "plain",
       "type": "string",
+      "description": "Текст без оформления",
       "sample": "anna@example.com"
     }
   ]
