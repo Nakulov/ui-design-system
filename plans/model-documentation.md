@@ -150,7 +150,7 @@
   - [x] Задача 14: аннотация `@Release`
   - [x] Задача 15: `releaseVersions` в связывании
   - [x] Задача 16: `@Release` в выводе
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - модель в IDE — проверяет человек (раздел «После завершения»); страницы в Figma — раньше, в приёмке PR 1 и PR 2
@@ -2369,18 +2369,18 @@ internal class DocumentationLinker(
 - [x] 6. Коммит — тест и код вместе: «Модели несут релизные версии контракта»
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `Required test coverage of 95.0% reached`
-- [ ] Запустить `grep -q 'status = ReleaseStatus.WILL_NOT_BE_RELEASED' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/TextTruncation.kt` — код выхода 0
-- [ ] Что даёт этот PR — проверено: у `TextTruncation.Start` стоит `@Release` с Figma, у `Text` — три платформы
-- [ ] Крайние случаи обработаны: статус строкой и объектом; версии нет; `releaseVersions` нет — аннотации нет; `inline`
-- [ ] Критерии цели — описания. Запустить `grep -q 'description = "Одинаковый отступ со всех сторон"' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/core/padding/Padding.kt` — код выхода 0; в том же файле описаны класс `Padding`, варианты `All`, `Symmetric`, `Sides` и поле `Symmetric.horizontal`; в `components/text/TextTruncation.kt` — значения перечисления
-- [ ] Критерии цели — поведение. Запустить `grep -rl 'behavior = """' kotlin/models/build/generated/contracts/commonMain | wc -l | grep -qw 14` — код выхода 0: столько же README в `contracts/` с разделом «## Поведение»
-- [ ] Критерии цели — версии. Запустить `grep -c '@Release(' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/Text.kt | grep -qx 5` — код выхода 0: три платформы у класса, по записи у `events` (из `Component.events`) и `truncation`
-- [ ] Критерии цели — формат. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`: случаи `test_variant_description_missing` и `test_variant_description_extra`
-- [ ] Документация: `docs/project/contracts/format.md`, `docs/project/architecture/README.md` обновлены
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `Required test coverage of 95.0% reached`
+- [x] Запустить `grep -q 'status = ReleaseStatus.WILL_NOT_BE_RELEASED' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/TextTruncation.kt` — код выхода 0
+- [x] Что даёт этот PR — проверено: у `TextTruncation.Start` стоит `@Release` с Figma, у `Text` — три платформы
+- [x] Крайние случаи обработаны: статус строкой и объектом; версии нет; `releaseVersions` нет — аннотации нет; `inline`
+- [x] Критерии цели — описания. Запустить `grep -q 'description = "Одинаковый отступ со всех сторон"' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/core/padding/Padding.kt` — код выхода 0; в том же файле описаны класс `Padding`, варианты `All`, `Symmetric`, `Sides` и поле `Symmetric.horizontal`; в `components/text/TextTruncation.kt` — значения перечисления
+- [x] Критерии цели — поведение. Запустить `grep -rl 'behavior = """' kotlin/models/build/generated/contracts/commonMain | wc -l | grep -qw 14` — код выхода 0: столько же README в `contracts/` с разделом «## Поведение»
+- [x] Критерии цели — версии. Запустить `grep -c '@Release(' kotlin/models/build/generated/contracts/commonMain/io/github/nakulov/uidesign/components/text/Text.kt | grep -qx 5` — код выхода 0: три платформы у класса, по записи у `events` (из `Component.events`) и `truncation`
+- [x] Критерии цели — формат. Запустить `pytest tests/test_check_contracts.py --no-cov` — `passed`: случаи `test_variant_description_missing` и `test_variant_description_extra`
+- [x] Документация: `docs/project/contracts/format.md`, `docs/project/architecture/README.md` обновлены
 
 ## Открыто
 Нет.
