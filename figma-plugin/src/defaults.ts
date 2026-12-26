@@ -16,6 +16,7 @@ type Json = Record<string, unknown>;
  */
 export function withDefaults(bundle: Bundle): Bundle {
     const filler = new Filler(bundle.contracts);
+    // oxlint-disable-next-line unicorn/consistent-function-scoping -- бейзлайн
     const each = <T>(items: Record<string, T>, fill: (item: T) => T): Record<string, T> =>
         Object.fromEntries(Object.entries(items).map(([key, item]) => [key, fill(item)]));
     return {
@@ -46,6 +47,7 @@ class Filler {
     constructor(contracts: Record<Id, Contract>) {
         this.contracts = contracts;
         this.components = new Map(
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             Object.values(contracts)
                 .filter((contract) => contract.extends)
                 .map((contract) => [contract.name, contract]),
@@ -62,12 +64,15 @@ class Filler {
 
     /** Модель компонента без обёртки: поля базовой модели с `default` из `overrides`, затем собственные свойства. */
     private component(value: unknown, contract: Contract): unknown {
+        // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
         const base = contract.extends ? this.contracts[contract.extends] : undefined;
         const overrides = new Map((contract.overrides ?? []).map((item) => [item.name, item]));
+        // oxlint-disable-next-line oxc/no-map-spread, typescript/no-unsafe-type-assertion -- бейзлайн
         const inherited = ((base?.properties as Property[] | undefined) ?? []).map((prop) => {
             const override = overrides.get(prop.name);
             return override && "default" in override ? { ...prop, default: override.default } : prop;
         });
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         return this.object(value, [...inherited, ...((contract.properties as Property[] | undefined) ?? [])]);
     }
 
@@ -92,13 +97,16 @@ class Filler {
         const items = type.items;
         if (type.type === "array")
             return Array.isArray(value) && items ? value.map((item) => this.value(item, items)) : value;
+        // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
         const contract = type.$ref ? this.contracts[type.$ref] : undefined;
         if (!contract) return value;
         if (contract.type === "base") return this.entry(value);
         if (contract.type === "object") {
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             return contract.extends
                 ? this.component(value, contract)
-                : this.object(value, (contract.properties as Property[] | undefined) ?? []);
+                : // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
+                  this.object(value, (contract.properties as Property[] | undefined) ?? []);
         }
         if (contract.type === "oneOf") return this.variant(value, contract);
         return value;
@@ -108,9 +116,12 @@ class Filler {
     private variant(value: unknown, contract: Contract): unknown {
         if (!isObject(value) || Object.keys(value).length !== 1) return value;
         const [name, inner] = Object.entries(value)[0];
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         const item = ((contract.oneOf as Variant[] | undefined) ?? []).find(
             (element) =>
+                // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
                 !element.inline &&
+                // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
                 (element.name ?? (element.$ref ? this.contracts[element.$ref]?.name : undefined)) === name,
         );
         return item ? { [name]: this.value(inner, item) } : value;
@@ -123,5 +134,6 @@ function isObject(value: unknown): value is Json {
 
 /** Копия значения JSON: подставленное значение не делит объекты с контрактом и соседним свойством. */
 function copy<T>(value: T): T {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
     return JSON.parse(JSON.stringify(value)) as T;
 }

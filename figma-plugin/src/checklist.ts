@@ -7,6 +7,7 @@ import { variantName } from "./presets";
 import type { Build, ChecklistView, Imports } from "./messages";
 
 /** `Container`, `Pressable` и `ScrollList` всегда рисуются телом: у них сокращённый чеклист (docs/project/figma/checklist.md, «Почему пункты отличаются»). */
+// oxlint-disable-next-line unicorn/prefer-set-has -- бейзлайн
 const FRAMES = ["components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"];
 
 /** Обязательные секции манифеста (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
@@ -49,11 +50,15 @@ export function scope(id: Id): ChecklistScope | undefined {
     return undefined;
 }
 
+// oxlint-disable-next-line typescript/no-unnecessary-type-parameters -- бейзлайн
 export function readJson<T>(node: BaseNode, key: string): T {
     try {
+        // oxlint-disable-next-line typescript/no-unsafe-assignment -- бейзлайн
         const data = JSON.parse(ref(node, key) || "{}");
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         return typeof data === "object" && data !== null ? (data as T) : ({} as T);
     } catch {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         return {} as T;
     }
 }
@@ -89,15 +94,20 @@ export class AutoChecks {
 
     private clean(builds: Build[]): string | null {
         const missing = builds.filter((b) => !this.imports[b]);
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         if (missing.length) return `не строилось: ${missing.join(", ")}`;
+        // oxlint-disable-next-line typescript/no-non-null-assertion -- бейзлайн
         const dirty = builds.filter((b) => this.imports[b]!.source.dirty);
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         return dirty.length ? `сборка с незакоммиченными изменениями: ${dirty.join(", ")}` : null;
     }
 
     private current(builds: Build[]): string | null {
         const differ = builds.filter(
+            // oxlint-disable-next-line typescript/no-non-null-assertion, typescript/no-unnecessary-type-assertion -- бейзлайн
             (b) => !this.imports[b] || compare(this.imports[b]!.source, this.bundle.source) !== "совпадает",
         );
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         return differ.length ? `сборка не совпадает с открытым набором: ${differ.join(", ")}` : null;
     }
 
@@ -106,6 +116,7 @@ export class AutoChecks {
         if (kind === "foundation") return null;
         const types = new Set((this.bundle.manifests[id]?.sections ?? []).map((s) => s.type));
         const missing = REQUIRED[kind].filter((type) => !types.has(type));
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         return missing.length ? `в манифесте нет секций: ${missing.join(", ")}` : null;
     }
 
@@ -126,12 +137,16 @@ export class AutoChecks {
                 const actual = new Set(node.children.map((n) => n.name));
                 const missing = [...expected].filter((name) => !actual.has(name));
                 const extra = [...actual].filter((name) => !expected.has(name));
+                // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
                 if (missing.length) problems.push(`${target.name}: нет variant ${missing.join("; ")}`);
+                // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
                 if (extra.length) problems.push(`${target.name}: лишние variant ${extra.join("; ")}`);
             }
         }
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         if (!problems.length && !this.targets.some((t) => t.id === id)) problems.push("нет figma.json или образцов");
         problems.push(...this.presets(id));
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         return problems.length ? problems.join("; ") : null;
     }
 
@@ -140,6 +155,7 @@ export class AutoChecks {
         const page = figma.root.children.find((p) => ref(p, "role") === "presets");
         const problems: string[] = [];
         for (const [key, preset] of Object.entries(this.bundle.presets).filter(([, p]) => p.root === id)) {
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             const node = page?.children.find((n) => ref(n) === key && n.type === "COMPONENT_SET") as
                 | ComponentSetNode
                 | undefined;
@@ -150,7 +166,9 @@ export class AutoChecks {
             const axes = Object.entries(node.componentPropertyDefinitions)
                 .filter(([, d]) => d.type === "VARIANT")
                 .map(([axis]) => axis)
+                // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
                 .sort();
+            // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
             if (axes.join(",") !== Object.keys(preset.axes).sort().join(","))
                 problems.push(`${preset.name}: оси ${axes.join(", ")} вместо ${Object.keys(preset.axes).join(", ")}`);
             const expected = new Set(preset.variants.map((v) => variantName(preset, v.axes)));
@@ -179,6 +197,7 @@ export class AutoChecks {
                     .map((v) => ref(v)),
             );
             const missing = spec.variables.filter((v) => !variables.has(v.ref)).map((v) => v.name);
+            // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
             if (missing.length)
                 problems.push(
                     `нет переменных ${missing.slice(0, 5).join(", ")}${missing.length > 5 ? ` и ещё ${missing.length - 5}` : ""}`,
@@ -190,22 +209,28 @@ export class AutoChecks {
             const missing = Object.keys(this.bundle.icons)
                 .filter((icon) => !components.has(icon))
                 .map((icon) => icon.split("#")[1]);
+            // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
             if (missing.length) problems.push(`нет символов ${missing.join(", ")}`);
         }
         if (!spec && id !== ICON) problems.push("сущность не отображается в Figma");
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         return problems.length ? problems.join("; ") : null;
     }
 
     /** Привязки величин в Figma-компонентах сущности; вложенные экземпляры не проверяются. */
+    // oxlint-disable-next-line require-await, typescript/require-await -- бейзлайн
     private async bound(id: Id): Promise<string | null> {
         const page = figma.root.children.find((p) => ref(p, "role") === "components");
         const roots = page?.children.filter((n) => ref(n) === id || ref(n).startsWith(`${id}#`)) ?? [];
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         if (!roots.length) return "нет Figma-компонента";
         const problems = new Set<string>();
+        // oxlint-disable-next-line complexity -- бейзлайн
         const visit = (node: SceneNode) => {
             if (node.type === "INSTANCE") return;
             const bound = (node as { boundVariables?: Record<string, unknown> }).boundVariables ?? {};
             for (const key of ["fills", "strokes"] as const) {
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 const paints = (node as Partial<GeometryMixin>)[key];
                 if (
                     Array.isArray(paints) &&
@@ -215,22 +240,29 @@ export class AutoChecks {
                 }
             }
             for (const field of NUMBER_FIELDS) {
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 const value = (node as unknown as Record<string, unknown>)[field];
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion, typescript/strict-boolean-expressions -- бейзлайн
                 if (field === "strokeWeight" && !(node as Partial<GeometryMixin>).strokes?.length) continue;
                 if (
                     (field === "itemSpacing" || field === "counterAxisSpacing") &&
+                    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                     (node as Partial<AutoLayoutMixin>).layoutMode === "NONE"
                 )
                     continue;
                 if (
                     field === "itemSpacing" &&
+                    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                     (node as Partial<AutoLayoutMixin>).primaryAxisAlignItems === "SPACE_BETWEEN"
                 )
                     continue;
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 if (field === "counterAxisSpacing" && (node as Partial<AutoLayoutMixin>).layoutWrap !== "WRAP")
                     continue;
+                // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
                 if (typeof value === "number" && value > 0 && !bound[field]) problems.add(`${node.name}: ${field}`);
             }
+            // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
             if (node.type === "TEXT" && node.characters.length) {
                 const styled = node.getStyledTextSegments(["textStyleId"]).every((s) => s.textStyleId);
                 if (!styled) problems.add(`${node.name}: стиль текста`);
@@ -242,6 +274,7 @@ export class AutoChecks {
             else visit(root);
         }
         const list = [...problems];
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         return list.length
             ? `не привязано: ${list.slice(0, 5).join(", ")}${list.length > 5 ? ` и ещё ${list.length - 5}` : ""}`
             : null;
@@ -255,6 +288,7 @@ export function stale(checks: Checks, current: Source): boolean {
 
 /** Самая старая сборка отметок. */
 export function oldest(checks: Checks): Check | undefined {
+    // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
     return Object.values(checks).sort((a, b) => (a.committedAt ?? "").localeCompare(b.committedAt ?? ""))[0];
 }
 
@@ -268,6 +302,7 @@ export function view(bundle: Bundle | undefined, page: PageNode): ChecklistView 
         page: page.name,
         items: bundle.checklist.items
             .filter((item) => item.kind === "manual" && item.appliesTo.includes(kind))
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             .map((item) => ({ number: item.number, text: item.text, checked: !!checks[item.number] })),
     };
 }

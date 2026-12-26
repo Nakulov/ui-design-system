@@ -1,3 +1,4 @@
+/* oxlint-disable max-lines -- бейзлайн */
 // Страницы документации: страницы foundation, core и компонентов, Release Checklist (docs/project/figma/documentation.md).
 import type { Bundle, Contract, Element, Id, ManifestExample, ManifestSection, Source } from "./bundle";
 import {
@@ -36,7 +37,9 @@ type Release = Record<string, { status: string; version?: string }>;
 /** Итоговые статусы уровня: свои поверх родительских; версия — своя или ближайшего предка (docs/project/contracts/release.md, «Наследование статусов»). */
 function inherit(parent: Release, own: unknown): Release {
     const result = { ...parent };
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
     for (const [key, value] of Object.entries((own ?? {}) as Record<string, unknown>)) {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         const { status, version } = (typeof value === "string" ? { status: value } : value) as {
             status: string;
             version?: string;
@@ -48,7 +51,9 @@ function inherit(parent: Release, own: unknown): Release {
 
 /** Версия `a` позже `b`; уровень без версии — раньше любой версии. */
 function later(a: string | undefined, b: string | undefined): boolean {
+    // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
     if (!a) return false;
+    // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
     if (!b) return true;
     const [x, y] = [a, b].map((v) => v.split(".").map(Number));
     for (let i = 0; i < Math.max(x.length, y.length); i++) {
@@ -57,16 +62,25 @@ function later(a: string | undefined, b: string | undefined): boolean {
     return false;
 }
 
+/** Поле контракта, если оно строка, иначе `fallback`: поле с объектом не превращается в «[object Object]». */
+function stringOr(value: unknown, fallback: string): string {
+    return typeof value === "string" ? value : fallback;
+}
+
 /** Фрагменты строки по подмножеству Markdown: код, жирный, ссылка (docs/project/figma/manifest.md, «Источники текстов»). */
 function inline(text: string): Span[] {
     const spans: Span[] = [];
+    // oxlint-disable-next-line require-unicode-regexp -- бейзлайн
     const pattern = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\([^)]+\)/g;
     let last = 0;
     for (const match of text.matchAll(pattern)) {
+        // oxlint-disable-next-line typescript/no-non-null-assertion, typescript/no-unnecessary-type-assertion -- бейзлайн
         if (match.index! > last) spans.push({ text: { value: text.slice(last, match.index) } });
         if (match[1] !== undefined) spans.push({ text: { value: match[1], typography: "code" } });
+        // oxlint-disable-next-line no-negated-condition, unicorn/no-negated-condition -- бейзлайн
         else if (match[2] !== undefined) spans.push({ text: { value: match[2], typography: "bodyMediumEmphasized" } });
         else spans.push({ text: { value: match[3], color: "primary", decoration: "underline" } });
+        // oxlint-disable-next-line typescript/no-non-null-assertion, typescript/no-unnecessary-type-assertion -- бейзлайн
         last = match.index! + match[0].length;
     }
     if (last < text.length) spans.push({ text: { value: text.slice(last) } });
@@ -78,11 +92,13 @@ function blocks(markdown: string): { marker?: string; text: string }[] {
     const result: { marker?: string; text: string }[] = [];
     let open = false;
     for (const line of markdown.split("\n")) {
+        // oxlint-disable-next-line require-unicode-regexp -- бейзлайн
         const item = line.match(/^(-|\d+\.)\s+(.*)$/);
         if (!line.trim()) open = false;
         else if (item) {
             result.push({ marker: item[1] === "-" ? "•" : item[1], text: item[2] });
             open = true;
+            // oxlint-disable-next-line unicorn/prefer-at -- бейзлайн
         } else if (open) result[result.length - 1].text += ` ${line.trim()}`;
         else {
             result.push({ text: line.trim() });
@@ -106,27 +122,36 @@ export class DocumentationBuilder {
         this.tokens = await Tokens.load(this.bundle);
         await figma.loadAllPagesAsync();
         this.checks = new AutoChecks(this.bundle, readImports());
+        // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
         const foundation = Object.entries(this.bundle.contracts)
             .filter(([id]) => id.startsWith("foundation/") && isMain(id) && this.bundle.values[id])
+            // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
             .sort(([, a], [, b]) => a.name.localeCompare(b.name));
         // Страницы core и компонентов — у сущностей с манифестом (docs/project/figma/manifest.md, «Структура»).
         const manifested = (layer: string) =>
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             Object.entries(this.bundle.contracts)
                 .filter(([id]) => id.startsWith(layer) && this.bundle.manifests[id])
+                // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
                 .sort(([, a], [, b]) => a.name.localeCompare(b.name));
         const core = manifested("core/");
         const components = manifested("components/");
         const pages = async (entities: [Id, Contract][], build: (id: Id) => Model) => {
             const result: PageNode[] = [];
             for (const [id, contract] of entities) {
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 const page = await this.page(
                     (p) => ref(p) === id,
                     contract.name,
+                    // oxlint-disable-next-line typescript/no-confusing-void-expression -- бейзлайн
                     (p) => mark(p, id),
                 );
                 const warnings = this.report.data().warnings.length;
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 await this.draw(page, id, build(id));
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 await this.presets(page, id);
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 if (scope(id)) await this.checklist(page, id, this.report.data().warnings.length - warnings);
                 result.push(page);
             }
@@ -139,12 +164,14 @@ export class DocumentationBuilder {
         return this.report;
     }
 
+    // oxlint-disable-next-line require-await, typescript/require-await -- бейзлайн
     private async page(
         find: (page: PageNode) => boolean,
         name: string,
         init: (page: PageNode) => void,
     ): Promise<PageNode> {
         let page = figma.root.children.find(find);
+        // oxlint-disable-next-line no-negated-condition, unicorn/no-negated-condition -- бейзлайн
         if (!page) {
             page = figma.createPage();
             page.name = name;
@@ -158,11 +185,13 @@ export class DocumentationBuilder {
     private element(id: Id, values: Record<string, unknown>): Model {
         const element = this.bundle.documentation[id] as Element | undefined;
         if (!element) throw new Error(`нет элемента ${id}`);
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         return fill(element.model, values) as Model;
     }
 
     private markdown(text: string | undefined): Model[] {
         return blocks(text ?? "").map((block) =>
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             block.marker
                 ? this.element(`${ELEMENTS}listItem`, { marker: block.marker, text: inline(block.text) })
                 : this.element(`${ELEMENTS}paragraph`, { text: inline(block.text) }),
@@ -203,6 +232,7 @@ export class DocumentationBuilder {
                 ];
             case "usage": {
                 const usage = this.markdown(this.bundle.texts[id]?.[USAGE]);
+                // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
                 return usage.length ? [this.section(title, usage)] : [];
             }
             case "platformSupport":
@@ -216,9 +246,10 @@ export class DocumentationBuilder {
      *  `fill` рисуется в карточке `exampleWide` ширины карточки Samples: у `example` её ширину задала бы подпись. */
     private grid(examples: ManifestExample[]): Model {
         const items = examples.map((example) => {
-            const preview = (
-                example.demo ? this.element(example.demo, {}) : this.bundle.samples[example.sample!]
-            ) as Model;
+            const preview =
+                // oxlint-disable-next-line typescript/no-non-null-assertion, typescript/no-unsafe-type-assertion, typescript/strict-boolean-expressions -- бейзлайн
+                (example.demo ? this.element(example.demo, {}) : this.bundle.samples[example.sample!]) as Model;
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             const root = Object.values(preview)[0] as { layout?: { width?: { sizing?: unknown } } };
             const element = root.layout?.width?.sizing === "fill" ? "exampleWide" : "example";
             return this.element(`${ELEMENTS}${element}`, { preview, caption: example.caption ?? "" });
@@ -228,9 +259,11 @@ export class DocumentationBuilder {
 
     /** Строка `Component` у компонента: поля базовой модели, у уточнённых `variants` — варианты (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
     private base(contract: Contract): Model[] {
+        // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
         const base = contract.extends ? this.bundle.contracts[contract.extends] : undefined;
         if (!base) return [];
         const overrides = contract.overrides ?? [];
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         const fields = (base.properties as Record<string, unknown>[]).map((prop) => {
             const variants = overrides.find((item) => item.name === prop.name)?.variants;
             return variants ? `${String(prop.name)} (${variants.join(", ")})` : String(prop.name);
@@ -255,29 +288,33 @@ export class DocumentationBuilder {
                 description,
                 platforms: this.platforms(inherit(release, own)),
             });
+        // oxlint-disable-next-line no-shadow -- бейзлайн
         const target = (ref: unknown) => (typeof ref === "string" ? this.bundle.contracts[ref] : undefined);
         if (contract.type === "object" || contract.type === "base") {
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             return (contract.properties as Record<string, unknown>[]).map((prop) => {
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 const items = prop.items as Record<string, unknown> | undefined;
                 const type =
                     prop.type === "array"
-                        ? `${target(items?.$ref)?.name ?? items?.type}[]`
+                        ? `${target(items?.$ref)?.name ?? stringOr(items?.type, "—")}[]`
                         : (target(prop.$ref)?.name ?? String(prop.type));
-                return row(String(prop.name), type, String(prop.description ?? ""), prop.releaseVersions);
+                return row(String(prop.name), type, stringOr(prop.description, ""), prop.releaseVersions);
             });
         }
         // Описание варианта — `description` элемента, а без него — вспомогательного определения сущности (format.md,
         // «Композиция типов», правило 9). Описание общего типа (`Spacing`) говорит о типе, а не о варианте, и не выводится.
         const directory = id.slice(0, id.lastIndexOf("/") + 1);
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         return (contract.oneOf as Record<string, unknown>[]).map((element) => {
             const kind = target(element.$ref);
-            const name = String(element.name ?? (kind ? kind.name[0].toLowerCase() + kind.name.slice(1) : ""));
+            const name = stringOr(element.name, kind ? kind.name[0].toLowerCase() + kind.name.slice(1) : "");
             const own =
                 typeof element.$ref === "string" && element.$ref.startsWith(directory) ? kind?.description : undefined;
             return row(
                 name,
-                kind?.name ?? String(element.type ?? "—"),
-                String(element.description ?? own ?? "—"),
+                kind?.name ?? stringOr(element.type, "—"),
+                stringOr(element.description, own ?? "—"),
                 element.releaseVersions ?? kind?.releaseVersions,
             );
         });
@@ -295,11 +332,14 @@ export class DocumentationBuilder {
             for (const level of levels) {
                 const version = level.release[key]?.version;
                 if (level.release[key]?.status !== "released" || !later(version, level.parent[key]?.version)) continue;
+                // oxlint-disable-next-line typescript/no-non-null-assertion -- бейзлайн
                 groups.set(version!, [...(groups.get(version!) ?? []), level.path]);
             }
+            // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
             const versions = [...groups.keys()].sort((a, b) => (later(a, b) ? 1 : later(b, a) ? -1 : 0));
             return [
                 this.releaseRow(name, own.version ?? "✓", contract.name),
+                // oxlint-disable-next-line typescript/no-non-null-assertion -- бейзлайн
                 ...versions.map((version) => this.releaseRow("", version, groups.get(version)!.join(", "))),
             ];
         });
@@ -321,6 +361,7 @@ export class DocumentationBuilder {
     ): { path: string; release: Release; parent: Release }[] {
         if (seen.has(contract)) return [];
         seen = new Set([...seen, contract]);
+        // oxlint-disable-next-line no-shadow -- бейзлайн
         const inside = (ref: unknown) =>
             typeof ref === "string" && ref.startsWith(directory) ? this.bundle.contracts[ref] : undefined;
         const result: { path: string; release: Release; parent: Release }[] = [];
@@ -329,19 +370,25 @@ export class DocumentationBuilder {
             result.push({ path: prefix + name, release: own, parent: release });
             if (nested) result.push(...this.levels(directory, nested, `${prefix}${name}.`, own, seen));
         };
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         for (const prop of (contract.properties ?? []) as Record<string, unknown>[]) {
             level(
                 String(prop.name),
                 prop,
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 inside(prop.$ref ?? (prop.items as Record<string, unknown> | undefined)?.$ref),
             );
         }
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         for (const value of (contract.values ?? []) as Record<string, unknown>[]) level(String(value.name), value);
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         for (const element of (contract.oneOf ?? []) as Record<string, unknown>[]) {
             const target = typeof element.$ref === "string" ? this.bundle.contracts[element.$ref] : undefined;
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             if (element.inline && target) {
                 // Развёрнутые значения входят в путь без имени элемента; сравниваются с контрактом, содержащим `oneOf`.
                 const own = inherit(release, element.releaseVersions);
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 for (const value of (target.values ?? []) as Record<string, unknown>[]) {
                     result.push({
                         path: prefix + String(value.name),
@@ -351,7 +398,7 @@ export class DocumentationBuilder {
                 }
                 continue;
             }
-            const name = String(element.name ?? (target ? target.name[0].toLowerCase() + target.name.slice(1) : ""));
+            const name = stringOr(element.name, target ? target.name[0].toLowerCase() + target.name.slice(1) : "");
             level(name, element, inside(element.$ref));
         }
         return result;
@@ -360,8 +407,10 @@ export class DocumentationBuilder {
     /** Выпущенные платформы с версией через « · »; если нигде не выпущено — «не выпущено». */
     private platforms(release: Release): string {
         const released = PLATFORMS.filter(([key]) => release[key]?.status === "released").map(([key, name]) =>
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             release[key].version ? `${name} ${release[key].version}` : name,
         );
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         return released.length ? released.join(" · ") : "не выпущено";
     }
 
@@ -383,6 +432,7 @@ export class DocumentationBuilder {
                 this.element(`${ELEMENTS}heading`, { text: contract.name }),
                 this.element(`${ELEMENTS}description`, { text: contract.description }),
                 this.section("Values", [this.element(`${ELEMENTS}table`, { rows })]),
+                // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
                 ...(usage.length ? [this.section("Usage", usage)] : []),
             ],
         });
@@ -396,12 +446,15 @@ export class DocumentationBuilder {
 
     private format(value: unknown): string {
         if (typeof value === "number" || typeof value === "string") return String(value);
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         const v = value as Record<string, unknown>;
         if (typeof v.alias === "string") {
             const [target, name] = v.alias.split("#");
             return this.format(this.bundle.values[target]?.modes[0].values[name]);
         }
+        // oxlint-disable-next-line typescript/restrict-template-expressions -- бейзлайн
         if ("fontSize" in v) return `${v.fontSize} / ${v.lineHeight} · ${v.fontWeight}`;
+        // oxlint-disable-next-line typescript/restrict-template-expressions -- бейзлайн
         if ("blur" in v) return `y ${v.offsetY} · blur ${v.blur}`;
         return "—";
     }
@@ -413,7 +466,9 @@ export class DocumentationBuilder {
     private async presets(page: PageNode, id: Id) {
         const presets = Object.entries(this.bundle.presets)
             .filter(([, preset]) => preset.root === id)
+            // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
             .sort(([, a], [, b]) => a.name.localeCompare(b.name));
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         if (!presets.length) {
             page.children.find((n) => ref(n, "role") === "presets")?.remove();
             return;
@@ -466,6 +521,7 @@ export class DocumentationBuilder {
     /** Область плагина на странице: фрейм с ролью, перерисованный по модели. */
     private async area(page: PageNode, id: Id, role: string, name: string, model: Model): Promise<FrameNode> {
         await figma.setCurrentPageAsync(page);
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         let frame = page.children.find((n) => ref(n, "role") === role) as FrameNode | undefined;
         if (!frame) {
             frame = figma.createFrame();
@@ -480,6 +536,7 @@ export class DocumentationBuilder {
         frame.fills = [];
         frame.clipsContent = false;
         const reuse = new Map<string, SceneNode>();
+        // oxlint-disable-next-line unicorn/no-useless-spread -- бейзлайн
         for (const node of [...frame.children]) {
             if (ref(node, "slot")) reuse.set(ref(node, "slot"), node);
             else node.remove();
@@ -495,12 +552,14 @@ export class DocumentationBuilder {
      * (docs/project/figma/documentation.md, «Порядок страниц и размещение областей»).
      */
     private place(page: PageNode) {
+        // oxlint-disable-next-line unicorn/prefer-set-has -- бейзлайн
         const own = ["generated", "checklist", "presets", "custom"];
         const generated = page.children.find((n) => ref(n, "role") === "generated");
         const checklist = page.children.find((n) => ref(n, "role") === "checklist");
         const presets = page.children.find((n) => ref(n, "role") === "presets");
         const others = page.children.filter((n) => !own.includes(ref(n, "role")));
         if (generated) {
+            // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
             generated.x = others.length ? Math.min(...others.map((n) => n.x)) - generated.width - GAP : 0;
             generated.y = 0;
         }
@@ -517,8 +576,10 @@ export class DocumentationBuilder {
     /** Release Checklist сущности: автоматические пункты по проверкам, ручные отметки сохраняются (docs/project/figma/documentation.md, «Release Checklist»). */
     private async checklist(page: PageNode, id: Id, warnings: number) {
         const auto: Auto = {};
+        // oxlint-disable-next-line typescript/no-non-null-assertion -- бейзлайн
         for (const [number, reason] of Object.entries(await this.checks.run(id, scope(id)!, warnings))) {
             auto[number] = reason === null;
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             if (reason) this.report.warn(`${page.name} › Release Checklist, пункт ${number}: ${reason}`);
         }
         const frame = page.children.find((n) => ref(n, "role") === "checklist");
@@ -540,12 +601,15 @@ export class DocumentationBuilder {
 
     /** Фрейм чеклиста: статус и счёт, сборка отметок, автоматические и ручные пункты; current — сборка документации в файле. */
     private async drawChecklist(page: PageNode, id: Id, auto: Auto, checks: Checks, current: Source) {
+        // oxlint-disable-next-line typescript/no-non-null-assertion -- бейзлайн
         const items = this.bundle.checklist.items.filter((item) => item.appliesTo.includes(scope(id)!));
         const automatic = items.filter((item) => item.kind === "auto");
         const manual = items.filter((item) => item.kind === "manual");
         const status = inherit({}, this.bundle.contracts[id].releaseVersions).figma?.status ?? "—";
         const passed = automatic.filter((item) => auto[item.number]).length;
+        // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
         const checked = manual.filter((item) => checks[item.number]).length;
+        // oxlint-disable-next-line no-shadow -- бейзлайн
         const rows = (list: typeof items, mark: (number: number) => string) =>
             list.map((item) =>
                 this.element(`${ELEMENTS}checklistRow`, {
@@ -560,6 +624,7 @@ export class DocumentationBuilder {
                 ? `Отметки на сборке ${first.commit?.slice(0, 7) ?? "вне Git"} · ${first.committedAt?.slice(0, 10) ?? "без даты"}`
                 : "Отметок нет",
         });
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         if (first && stale(checks, current)) (build.Text as Model).color = { solid: "error" };
         const model = this.element(`${ELEMENTS}page`, {
             sections: [
@@ -572,6 +637,7 @@ export class DocumentationBuilder {
                     this.element(`${ELEMENTS}table`, { rows: rows(automatic, (n) => (auto[n] ? "✓" : "✗")) }),
                 ]),
                 this.section("Ручные", [
+                    // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
                     this.element(`${ELEMENTS}table`, { rows: rows(manual, (n) => (checks[n] ? "✓" : "—")) }),
                 ]),
             ],
@@ -584,6 +650,7 @@ export class DocumentationBuilder {
 
     /** Порядок страниц: Foundation, Core, Components, затем библиотека (docs/project/figma/documentation.md, «Порядок страниц и размещение областей»). */
     private order(foundation: PageNode[], core: PageNode[], components: PageNode[]) {
+        // oxlint-disable-next-line unicorn/consistent-function-scoping -- бейзлайн
         const separator = (role: string, name: string) => {
             let page = figma.root.children.find((p) => ref(p, "role") === role);
             if (!page) {
@@ -599,11 +666,14 @@ export class DocumentationBuilder {
         const ordered = [
             separator("separator:foundation", "——— Foundation ———"),
             ...foundation,
+            // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
             ...(core.length ? [separator("separator:core", "——— Core ———"), ...core] : []),
+            // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
             ...(components.length ? [separator("separator:components", "——— Components ———"), ...components] : []),
             separator("separator:library", "——— Library ———"),
             ...library,
         ];
+        // oxlint-disable-next-line typescript/no-confusing-void-expression -- бейзлайн
         ordered.forEach((page, index) => figma.root.insertChild(index, page));
     }
 }

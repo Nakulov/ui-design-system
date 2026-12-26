@@ -1,3 +1,4 @@
+/* oxlint-disable max-lines -- бейзлайн */
 // Страница Presets: Component Set пресетов из описаний (docs/project/figma/presets.md).
 // Ниже «…» — разделы этого файла: «Правила пресета», «Описание пресета», «Сборка плагином».
 import type { Bundle, Id, Preset, PresetLayout } from "./bundle";
@@ -49,10 +50,13 @@ export function variantName(preset: Preset, values: Values): string {
 function references(preset: Preset): Id[] {
     const result = new Set<Id>();
     const walk = (node: unknown) => {
+        // oxlint-disable-next-line unicorn/no-array-callback-reference -- бейзлайн
         if (Array.isArray(node)) node.forEach(walk);
+        // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
         else if (node && typeof node === "object") {
             const entries = Object.entries(node);
             if (entries.length === 1 && entries[0][0] === "preset") {
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 const target = (entries[0][1] as { ref?: unknown }).ref;
                 if (typeof target === "string") result.add(target);
                 return;
@@ -91,19 +95,24 @@ export class PresetsBuilder {
         const tokens = await Tokens.load(this.bundle);
         const page = await this.page();
         const ids = Object.keys(this.bundle.presets);
+        // oxlint-disable-next-line unicorn/no-useless-spread -- бейзлайн
         for (const node of [...page.children]) {
+            // oxlint-disable-next-line no-await-in-loop -- бейзлайн
             if (ref(node) && !ids.includes(ref(node))) await this.remove(node);
         }
         let y = 0;
         const built = new Map<Id, ComponentSetNode>();
         for (const id of this.order()) {
+            // oxlint-disable-next-line no-await-in-loop -- бейзлайн
             const set = await this.preset(page, id, tokens);
             if (set) built.set(id, set);
         }
         // На странице — по алфавиту сверху вниз, подписи — рядом со своим набором.
+        // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
         for (const id of [...built.keys()].sort((a, b) =>
             this.bundle.presets[a].name.localeCompare(this.bundle.presets[b].name),
         )) {
+            // oxlint-disable-next-line typescript/no-non-null-assertion -- бейзлайн
             const set = built.get(id)!;
             const labels = page.children.find((n) => ref(n) === id && ref(n, "role") === LABELS);
             set.x = LABEL_WIDTH;
@@ -137,13 +146,16 @@ export class PresetsBuilder {
         const visit = (id: Id, from: Id[]) => {
             if (result.includes(id) || from.includes(id)) return;
             const preset = this.bundle.presets[id];
+            // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
             for (const target of references(preset).sort()) {
+                // oxlint-disable-next-line no-negated-condition, typescript/strict-boolean-expressions, unicorn/no-negated-condition -- бейзлайн
                 if (!this.bundle.presets[target])
                     this.report.warn(`${preset.name}: ссылка на пресет ${target}, которого нет в наборе`);
                 else visit(target, [...from, id]);
             }
             result.push(id);
         };
+        // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
         for (const id of Object.keys(this.bundle.presets).sort((a, b) =>
             this.bundle.presets[a].name.localeCompare(this.bundle.presets[b].name),
         ))
@@ -153,7 +165,9 @@ export class PresetsBuilder {
 
     private async remove(node: SceneNode) {
         if (node.type === "COMPONENT_SET") {
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             for (const variant of [...node.children] as ComponentNode[])
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 await removeVariant(variant, node.name, this.report);
             this.report.deleted("пресеты");
         }
@@ -164,8 +178,10 @@ export class PresetsBuilder {
      * Component Set пресета по идентификатору, варианты — по значениям осей; тело перерисовывается на месте («Сборка плагином»,
      * «Повторный импорт»).
      */
+    // oxlint-disable-next-line complexity, max-lines-per-function -- бейзлайн
     private async preset(page: PageNode, id: Id, tokens: Tokens): Promise<ComponentSetNode | undefined> {
         const preset = this.bundle.presets[id];
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         if (!preset.variants.length) return undefined;
         const existing = page.children.find((n) => ref(n) === id && ref(n, "role") !== LABELS);
         const set = existing?.type === "COMPONENT_SET" ? existing : undefined;
@@ -189,11 +205,14 @@ export class PresetsBuilder {
                 // Привязки к свойствам набора снимаются до отрисовки и ставятся заново в `swaps`; слои внутри экземпляров — не
                 // свои, их привязки задаёт их Figma-компонент.
                 for (const layer of ownLayers(node))
+                    // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
                     if (Object.keys(layer.componentPropertyReferences ?? {}).length)
                         layer.componentPropertyReferences = {};
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 const model = variant.model as Model;
                 const slot = Object.values(model)[0].id ?? "root";
                 const label = `${preset.name} (${Object.values(variant.axes).join(", ")})`;
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 const drawn = await new Renderer(tokens, this.report, label, false, true).draw(
                     model,
                     holder,
@@ -217,9 +236,11 @@ export class PresetsBuilder {
             }
         } finally {
             // Вариант, вынесенный перед ошибкой, возвращается в набор: иначе он остался бы отдельным компонентом.
+            // oxlint-disable-next-line unicorn/no-useless-spread -- бейзлайн
             for (const child of [...holder.children]) (set ?? page).appendChild(child);
             holder.remove();
         }
+        // oxlint-disable-next-line no-await-in-loop -- бейзлайн
         for (const node of old.values()) await removeVariant(node, preset.name, this.report);
         const result = set ?? figma.combineAsVariants([...nodes.values()], page);
         result.name = preset.name;
@@ -237,8 +258,11 @@ export class PresetsBuilder {
      */
     private async migrate(set: ComponentSetNode, preset: Preset): Promise<Map<string, ComponentNode>> {
         // Вариант с именем не по осям (например, после прерванной сборки) ломает набор: Figma не отдаёт его свойства.
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         for (const node of [...set.children] as ComponentNode[]) {
+            // oxlint-disable-next-line require-unicode-regexp -- бейзлайн
             if (!node.name.split(", ").every((pair) => /^[^=]+=[^=]+$/.test(pair)))
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 await removeVariant(node, preset.name, this.report);
         }
         const axes = Object.keys(preset.axes);
@@ -246,13 +270,16 @@ export class PresetsBuilder {
             .filter(([axis, definition]) => definition.type === "VARIANT" && !axes.includes(axis))
             .map(([axis, definition]) => [axis, definition.variantOptions?.[0]] as const);
         const result = new Map<string, ComponentNode>();
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         for (const node of [...set.children] as ComponentNode[]) {
+            // oxlint-disable-next-line typescript/no-deprecated -- бейзлайн
             const own = node.variantProperties ?? {};
             const name = variantName(
                 preset,
                 Object.fromEntries(axes.map((axis) => [axis, own[axis] ?? preset.axes[axis][0]])),
             );
             if (removed.some(([axis, first]) => own[axis] !== first) || result.has(name))
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 await removeVariant(node, preset.name, this.report);
             else result.set(name, node);
         }
@@ -267,6 +294,7 @@ export class PresetsBuilder {
                 try {
                     if (layer.isExposedInstance !== exposed) layer.isExposedInstance = exposed;
                 } catch (e) {
+                    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                     this.report.warn(`${label}: ${layer.name} не выставлен наружу: ${(e as Error).message}`);
                 }
                 return;
@@ -287,10 +315,13 @@ export class PresetsBuilder {
             const first = values.findIndex((value, index) => current[index] !== value);
             if (first < 0) continue;
             for (const value of values.slice(first)) {
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 const nodes = (set.children as ComponentNode[]).filter(
+                    // oxlint-disable-next-line typescript/no-deprecated -- бейзлайн
                     (node) => node.variantProperties?.[axis] === value,
                 );
                 try {
+                    // oxlint-disable-next-line typescript/no-non-null-assertion -- бейзлайн
                     for (const node of nodes) set.parent!.appendChild(node);
                 } finally {
                     for (const node of nodes) set.appendChild(node);
@@ -309,6 +340,7 @@ export class PresetsBuilder {
                 const node = tokens.library(value);
                 return node
                     ? [
+                          // oxlint-disable-next-line typescript/no-unnecessary-type-assertion -- бейзлайн
                           {
                               type: node.type === "COMPONENT_SET" ? "COMPONENT_SET" : "COMPONENT",
                               key: node.key,
@@ -317,21 +349,26 @@ export class PresetsBuilder {
                     : [];
             });
             let first: string | undefined;
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             for (const variant of set.children as ComponentNode[]) {
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 const layer = (ownLayers(variant).find((n) => n.type === "INSTANCE" && ref(n, "id") === place) ??
                     null) as InstanceNode | null;
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 const main = layer && (await layer.getMainComponentAsync());
                 if (!layer || !main) continue;
                 first ??= main.id;
                 const name =
                     main.id === first
                         ? place
-                        : `${place} (${Object.values(variant.variantProperties ?? {}).join(", ")})`;
+                        : // oxlint-disable-next-line typescript/no-deprecated -- бейзлайн
+                          `${place} (${Object.values(variant.variantProperties ?? {}).join(", ")})`;
                 const key = Object.entries(set.componentPropertyDefinitions).find(
                     ([k, d]) => k.split("#")[0] === name && d.type === "INSTANCE_SWAP",
                 )?.[0];
                 const property =
                     key ?? set.addComponentProperty(name, "INSTANCE_SWAP", main.id, { preferredValues: preferred });
+                // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
                 if (key) set.editComponentProperty(key, { defaultValue: main.id, preferredValues: preferred });
                 layer.componentPropertyReferences = { mainComponent: property };
             }
@@ -350,6 +387,7 @@ export class PresetsBuilder {
      * Витрина по `layout`: блоки друг под другом, каждый в рамке с заголовком, в блоке строки и столбцы; без `layout` —
      * одна строка в порядке описания. Клетки без варианта пустые («Сборка плагином», «Витрина по `layout`»).
      */
+    // oxlint-disable-next-line max-lines-per-function -- бейзлайн
     private async showcase(
         page: PageNode,
         set: ComponentSetNode,
@@ -391,6 +429,7 @@ export class PresetsBuilder {
             for (const [index, row] of rows.entries()) {
                 if (!cells[index].some(Boolean)) continue;
                 const height = Math.max(...cells[index].map((n) => n?.height ?? 0));
+                // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
                 if (Object.keys(row).length)
                     marks.push({ text: Object.values(row).join(" · "), x: -LABEL_WIDTH + 16, y: y + height / 2 - 8 });
                 let x = left;
@@ -421,7 +460,9 @@ export class PresetsBuilder {
      * Фрейм подписей значений осей и рамок блоков поверх набора; координаты — от левого верхнего угла набора. Рамки без
      * заливки и лежат в промежутках между клетками, поэтому варианты под ними видны.
      */
+    // oxlint-disable-next-line max-lines-per-function -- бейзлайн
     private async labels(page: PageNode, id: Id, marks: Mark[], tokens: Tokens) {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         let frame = page.children.find((n) => ref(n) === id && ref(n, "role") === LABELS) as FrameNode | undefined;
         if (!frame) {
             frame = figma.createFrame();
@@ -434,6 +475,7 @@ export class PresetsBuilder {
         frame.clipsContent = false;
         frame.locked = true;
         frame.resize(1, 1);
+        // oxlint-disable-next-line unicorn/no-useless-spread -- бейзлайн
         for (const child of [...frame.children]) child.remove();
         const style = tokens.textStyle(LABEL_STYLE);
         const font = style?.fontName ?? { family: "Inter", style: "Regular" };
@@ -476,6 +518,7 @@ export class PresetsBuilder {
             const text = figma.createText();
             frame.appendChild(text);
             text.fontName = font;
+            // oxlint-disable-next-line no-await-in-loop -- бейзлайн
             if (style) await text.setTextStyleIdAsync(style.id);
             text.characters = item.text;
             text.fills = paint(LABEL_COLOR);

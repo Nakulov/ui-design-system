@@ -101,9 +101,9 @@
   - [x] Задача 5: правила формата TS-FMT
   - [x] Приёмка
 - PR 3: Oxlint с бейзлайном проверяет код плагина
-  - [ ] Задача 6: необработанный промис и «[object Object]» исправлены
-  - [ ] Задача 7: Oxlint — конфиг, скрипт, бейзлайн, шаг CI
-  - [ ] Задача 8: правила Oxlint TS-LINT, TS-TEST-4, строки TS-FMT и TS-LINT в README раздела, команда `lint` в оглавлении
+  - [x] Задача 6: необработанный промис и «[object Object]» исправлены
+  - [x] Задача 7: Oxlint — конфиг, скрипт, бейзлайн, шаг CI
+  - [x] Задача 8: правила Oxlint TS-LINT, TS-TEST-4, строки TS-FMT и TS-LINT в README раздела, команда `lint` в оглавлении
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -583,8 +583,8 @@
 
 Изменение поведения без автоматического теста: код обращается к Figma API (TS-TEST-2), проверка — в Figma до слияния (приёмка PR 3).
 
-- [ ] 1. Тест: не применим — Figma API, подставного нет (TS-TEST-2); проверка — `typecheck`, `build`, затем в Figma.
-- [ ] 2. `figma-plugin/src/code.ts` — было:
+- [x] 1. Тест: не применим — Figma API, подставного нет (TS-TEST-2); проверка — `typecheck`, `build`, затем в Figma.
+- [x] 2. `figma-plugin/src/code.ts` — было:
   ```ts
   figma.clientStorage.getAsync(URL_KEY).then((url) => send({ type: "url", url: typeof url === "string" ? url : "" }));
   ```
@@ -607,7 +607,7 @@
       send({ type: "url", url: typeof url === "string" ? url : "" });
   }
   ```
-- [ ] 3. `figma-plugin/src/documentation.ts` — после функции `later` (перед JSDoc «Фрагменты строки по подмножеству Markdown»):
+- [x] 3. `figma-plugin/src/documentation.ts` — после функции `later` (перед JSDoc «Фрагменты строки по подмножеству Markdown»):
   ```ts
   /** Поле контракта, если оно строка, иначе `fallback`: поле с объектом не превращается в «[object Object]». */
   function stringOr(value: unknown, fallback: string): string {
@@ -621,7 +621,7 @@
   - было `kind?.name ?? String(element.type ?? "—"),`, стало `kind?.name ?? stringOr(element.type, "—"),`;
   - было `String(element.description ?? own ?? "—"),`, стало `stringOr(element.description, own ?? "—"),`;
   - было `const name = String(element.name ?? (target ? target.name[0].toLowerCase() + target.name.slice(1) : ""));`, стало `const name = stringOr(element.name, target ? target.name[0].toLowerCase() + target.name.slice(1) : "");`.
-- [ ] 4. `figma-plugin/src/samples.ts` — было:
+- [x] 4. `figma-plugin/src/samples.ts` — было:
   ```ts
               const width =
                   (
@@ -643,17 +643,17 @@
                       >,
                   )[0]?.layout?.width?.sizing?.fixed?.custom?.value ?? 0;
   ```
-- [ ] 5. Запустить `npm --prefix figma-plugin run format` — затем `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] 6. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `python3 tools/bundle.py` — код выхода 0; `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] 7. Коммит «Плагин обрабатывает ошибку загрузки адреса и не выводит [object Object]»
+- [x] 5. Запустить `npm --prefix figma-plugin run format` — затем `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] 6. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `python3 tools/bundle.py` — код выхода 0; `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] 7. Коммит «Плагин обрабатывает ошибку загрузки адреса и не выводит [object Object]»
 
 ### Задача 7: Oxlint — конфиг, скрипт, бейзлайн, шаг CI
 - Создать: `figma-plugin/.oxlintrc.json`
 - Изменить: `figma-plugin/package.json`, `package-lock.json`, `.github/workflows/check.yml`, 12 файлов `figma-plugin/src/*.ts` — бейзлайн
 
-- [ ] 1. Тест: не применим — конфиг и бейзлайн; проверка — `lint`.
-- [ ] 2. Запустить `npm --prefix figma-plugin install --save-dev --save-exact oxlint@1.99.0 oxlint-tsgolint@7.0.2009` — в `package.json` `"oxlint": "1.99.0"`, `"oxlint-tsgolint": "7.0.2009"`
-- [ ] 3. `figma-plugin/.oxlintrc.json`:
+- [x] 1. Тест: не применим — конфиг и бейзлайн; проверка — `lint`.
+- [x] 2. Запустить `npm --prefix figma-plugin install --save-dev --save-exact oxlint@1.99.0 oxlint-tsgolint@7.0.2009` — в `package.json` `"oxlint": "1.99.0"`, `"oxlint-tsgolint": "7.0.2009"`
+- [x] 3. `figma-plugin/.oxlintrc.json`:
   ```jsonc
   {
     // Основа и исключения — docs/project/typescript/lint.md: у каждого исключения тот же ID.
@@ -709,8 +709,8 @@
       "format:check": "oxfmt --check 'src/**/*.ts'",
       "lint": "oxlint --type-aware --deny-warnings --report-unused-disable-directives src"
   ```
-- [ ] 4. Запустить `npm --prefix figma-plugin run lint` — падает: `src/<файл>.ts:<строка>:<столбец>: error …` по 12 файлам, `render.ts` среди них нет; `src/code.ts:20` `no-floating-promises` и `documentation.ts` `no-base-to-string` — нет (исправлены в задаче 6)
-- [ ] 5. Скрипт бейзлайна — Write во временную папку сессии `<временная папка>/baseline.mjs` (в репозиторий не идёт):
+- [x] 4. Запустить `npm --prefix figma-plugin run lint` — падает: `src/<файл>.ts:<строка>:<столбец>: error …` по 12 файлам, `render.ts` среди них нет; `src/code.ts:20` `no-floating-promises` и `documentation.ts` `no-base-to-string` — нет (исправлены в задаче 6)
+- [x] 5. Скрипт бейзлайна — Write во временную папку сессии `<временная папка>/baseline.mjs` (в репозиторий не идёт):
   ```js
   // Бейзлайн Oxlint (TS-LINT-2): перед строкой с замечаниями — `// oxlint-disable-next-line <правила> -- бейзлайн`,
   // замечание `max-lines` — `/* oxlint-disable max-lines -- бейзлайн */` первой строкой файла: Oxlint ставит его на конец
@@ -762,9 +762,9 @@
       console.log(`${filename}: ${[...lines.values()].reduce((sum, rules) => sum + rules.size, 0)} замечаний`);
   }
   ```
-- [ ] 6. Запустить `node <временная папка>/baseline.mjs figma-plugin` — 12 строк `src/<файл>.ts: N замечаний`, в сумме ≈ 301 (опыт при плане: `documentation.ts` 73, `presets.ts` 46, `checklist.ts` 38, `components.ts` 37, `foundation.ts` 34, `ui.ts` 31, `samples.ts` 14, `defaults.ts` 13, `code.ts` 7, `imports.ts` 4, `bundle.ts` 3, `ids.ts` 1)
-- [ ] 7. Запустить `npm --prefix figma-plugin run format` — oxfmt переносит часть комментариев бейзлайна
-- [ ] 8. Запустить `npm --prefix figma-plugin run lint` — ожидаемо одно расхождение после переноса: `documentation.ts` в методе `grid` — `error typescript(no-unsafe-type-assertion)` на строке `(example.demo ? … ) as Model;` и `Unused oxlint-disable directive` над `const preview =`. Правка — было:
+- [x] 6. Запустить `node <временная папка>/baseline.mjs figma-plugin` — 12 строк `src/<файл>.ts: N замечаний`, в сумме ≈ 301 (опыт при плане: `documentation.ts` 73, `presets.ts` 46, `checklist.ts` 38, `components.ts` 37, `foundation.ts` 34, `ui.ts` 31, `samples.ts` 14, `defaults.ts` 13, `code.ts` 7, `imports.ts` 4, `bundle.ts` 3, `ids.ts` 1)
+- [x] 7. Запустить `npm --prefix figma-plugin run format` — oxfmt переносит часть комментариев бейзлайна
+- [x] 8. Запустить `npm --prefix figma-plugin run lint` — ожидаемо одно расхождение после переноса: `documentation.ts` в методе `grid` — `error typescript(no-unsafe-type-assertion)` на строке `(example.demo ? … ) as Model;` и `Unused oxlint-disable directive` над `const preview =`. Правка — было:
   ```ts
               // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
               const preview =
@@ -776,8 +776,8 @@
                   // oxlint-disable-next-line typescript/no-non-null-assertion, typescript/no-unsafe-type-assertion, typescript/strict-boolean-expressions -- бейзлайн
   ```
   Другие расхождения того же вида (замечание без подавления и `Unused oxlint-disable directive` рядом) — так же: правила переносятся в комментарий прямо над строкой замечания, лишний комментарий удаляется; ⚠️ в «Прогрессе», если такие были
-- [ ] 9. Запустить `npm --prefix figma-plugin run lint` — код выхода 0, вывода oxlint нет; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] 10. `.github/workflows/check.yml`, шаг «Плагин Figma» — было:
+- [x] 9. Запустить `npm --prefix figma-plugin run lint` — код выхода 0, вывода oxlint нет; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] 10. `.github/workflows/check.yml`, шаг «Плагин Figma» — было:
   ```yaml
             npm run format:check
             npm run build
@@ -788,7 +788,7 @@
             npm run lint
             npm run build
   ```
-- [ ] 11. Коммит «Oxlint с бейзлайном проверяет код плагина»
+- [x] 11. Коммит «Oxlint с бейзлайном проверяет код плагина»
 
 ### Задача 8: правила Oxlint TS-LINT, TS-TEST-4, строки TS-FMT и TS-LINT в README раздела, команда `lint` в оглавлении
 - Создать: `docs/project/typescript/lint.md`
@@ -796,8 +796,8 @@
 - Изменить: `docs/project/typescript/testing.md` — TS-TEST-4
 - Изменить: `docs/project/README.md` — команда `lint`
 
-- [ ] 1. Тест: не применим — документация.
-- [ ] 2. `docs/project/typescript/lint.md`:
+- [x] 1. Тест: не применим — документация.
+- [x] 2. `docs/project/typescript/lint.md`:
   ````markdown
   # Правила Oxlint — TS-LINT
 
@@ -891,7 +891,7 @@
   "ignorePatterns": ["src/render.ts", "src/layout.ts"]
   ```
   ````
-- [ ] 3. `docs/project/typescript/testing.md` — в конец:
+- [x] 3. `docs/project/typescript/testing.md` — в конец:
   ````markdown
 
   ### TS-TEST-4. `test` и `describe` из `node:test` — без `await`
@@ -909,7 +909,7 @@
   });
   ```
   ````
-- [ ] 4. `docs/project/typescript/README.md` — в таблицу «Файлы» после строки `TS-TEST`:
+- [x] 4. `docs/project/typescript/README.md` — в таблицу «Файлы» после строки `TS-TEST`:
   ```markdown
   | `TS-FMT` | [formatting.md](formatting.md) | форматтер, отступ и ширина строки, JSDoc |
   | `TS-LINT` | [lint.md](lint.md) | исключения Oxlint, `oxlint-disable`, `.oxlintrc.json` |
@@ -933,22 +933,22 @@
   | `npm --prefix figma-plugin run format:check` | `All matched files use the correct format.` | `Format issues found in above <N> files.` — исправить: `npm --prefix figma-plugin run format` |
   | `npm --prefix figma-plugin run lint` | код выхода 0, вывода oxlint нет | `src/<файл>.ts:<строка>:<столбец>: error <правило>: <сообщение>` или `warning: Unused oxlint-disable directive` |
   ```
-- [ ] 5. `docs/project/README.md` — строка кода TypeScript: «Запусти» — было `` `typecheck`, `format`, `format:check` ``, стало `` `typecheck`, `format`, `format:check`, `lint` ``; в «Командах» после `npm --prefix figma-plugin run format:check`:
+- [x] 5. `docs/project/README.md` — строка кода TypeScript: «Запусти» — было `` `typecheck`, `format`, `format:check` ``, стало `` `typecheck`, `format`, `format:check`, `lint` ``; в «Командах» после `npm --prefix figma-plugin run format:check`:
   ```sh
   npm --prefix figma-plugin run lint
   ```
-- [ ] 6. Коммит «Правила Oxlint для TypeScript»
+- [x] 6. Коммит «Правила Oxlint для TypeScript»
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] Что даёт этот PR — проверено: временно удалить одну строку `-- бейзлайн` в `ids.ts` — `lint` падает на `require-unicode-regexp`; вернуть
-- [ ] Крайние случаи: временно добавить `// oxlint-disable-next-line no-shadow -- бейзлайн` над строкой без замечаний — `lint` падает на `Unused oxlint-disable directive`; убрать. Пробный `src/probe.test.ts` с `test(…)` (как в приёмке PR 1) — `lint` без `no-floating-promises`; файл удалить
-- [ ] Проверка в Figma по `docs/project/figma/check.md` — до слияния, сценарий — в «Вручную» PR: `python3 tools/bundle.py`, `npm --prefix figma-plugin run build`, плагин из `figma-plugin/manifest.json`; при запуске поле «Адрес набора» показывает сохранённый адрес, без сохранённого — пусто, «Загрузить с GitHub» грузит набор по адресу по умолчанию; пять кнопок сборки — без ошибок; на страницах документации в таблицах свойств и вариантов нет «[object Object]», имена, типы и описания — как на `dev`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] Что даёт этот PR — проверено: временно удалить одну строку `-- бейзлайн` в `ids.ts` — `lint` падает на `require-unicode-regexp`; вернуть
+- [x] Крайние случаи: временно добавить `// oxlint-disable-next-line no-shadow -- бейзлайн` над строкой без замечаний — `lint` падает на `Unused oxlint-disable directive`; убрать. Пробный `src/probe.test.ts` с `test(…)` (как в приёмке PR 1) — `lint` без `no-floating-promises`; файл удалить
+- [x] Проверка в Figma по `docs/project/figma/check.md` — до слияния, сценарий — в «Вручную» PR: `python3 tools/bundle.py`, `npm --prefix figma-plugin run build`, плагин из `figma-plugin/manifest.json`; при запуске поле «Адрес набора» показывает сохранённый адрес, без сохранённого — пусто, «Загрузить с GitHub» грузит набор по адресу по умолчанию; пять кнопок сборки — без ошибок; на страницах документации в таблицах свойств и вариантов нет «[object Object]», имена, типы и описания — как на `dev` — ✋ вручную: не автоматизируется, проверяет человек
 - [ ] Последний блок: критерии цели из «Обзора» — по пунктам; CI PR зелёный
-- [ ] Документация: `docs/project/typescript/` — правила TS-TEST-1…4, TS-FMT-1…3, TS-LINT-1…7; ID в комментариях `.oxlintrc.json` совпадают с `lint.md`
+- [x] Документация: `docs/project/typescript/` — правила TS-TEST-1…4, TS-FMT-1…3, TS-LINT-1…7; ID в комментариях `.oxlintrc.json` совпадают с `lint.md`
 
 ## Открыто
 - нет

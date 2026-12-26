@@ -25,6 +25,7 @@ const BUILDS: Record<Build, string> = {
     screens: "Экраны",
 };
 
+// oxlint-disable-next-line typescript/no-unnecessary-type-parameters, typescript/no-unsafe-type-assertion, unicorn/prefer-query-selector -- бейзлайн
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const file = element<HTMLInputElement>("file");
 const url = element<HTMLInputElement>("url");
@@ -60,6 +61,7 @@ function row(table: HTMLTableElement, label: string, value: string | number) {
 
 /** «dev · 48bcb86 · 26.10.2026 11:40»: время коммита как записано, без перевода в пояс пользователя (docs/project/architecture/bundle.md, «Источник»). */
 function sourceText(source: Source): string {
+    // oxlint-disable-next-line require-unicode-regexp -- бейзлайн
     const time = source.committedAt?.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/);
     const parts = [
         source.branch,
@@ -73,10 +75,12 @@ function sourceText(source: Source): string {
 function showImports() {
     importsTable.replaceChildren();
     for (const [key, label] of Object.entries(BUILDS)) {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         const value = imports[key as Build];
         const text = value ? sourceText(value.source) : "не строилось";
         row(importsTable, label, value && opened ? `${text} · ${compare(value.source, opened)}` : text);
         if (value)
+            // oxlint-disable-next-line unicorn/prefer-at -- бейзлайн
             importsTable.rows[importsTable.rows.length - 1].title =
                 `Собрано ${new Date(value.importedAt).toLocaleString("ru-RU")}`;
     }
@@ -86,6 +90,7 @@ function showSummary(data: Summary) {
     summary.replaceChildren();
     row(summary, "Источник", sourceText(data.source));
     row(summary, "Тема", data.theme);
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
     for (const [key, label] of Object.entries(COUNTS)) row(summary, label, data.counts[key as keyof Summary["counts"]]);
     for (const [spec, version] of Object.entries(data.specVersions)) row(summary, spec, version);
     summary.hidden = false;
@@ -110,6 +115,7 @@ function showReport(title: string, data: ReportData) {
         item.textContent = warning;
         list.append(item);
     }
+    // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
     report.replaceChildren(heading, table, ...(data.warnings.length ? [list] : []));
     report.hidden = false;
 }
@@ -125,8 +131,10 @@ function showChecklist(view: ChecklistView | null) {
             const box = document.createElement("input");
             box.type = "checkbox";
             box.checked = item.checked;
+            // oxlint-disable-next-line typescript/no-confusing-void-expression, unicorn/prefer-add-event-listener -- бейзлайн
             box.onchange = () => send({ type: "toggleCheck", number: item.number });
             // Разметка Markdown в окне не нужна: код в строке показывается без обратных кавычек.
+            // oxlint-disable-next-line require-unicode-regexp, unicorn/prefer-string-replace-all -- бейзлайн
             label.append(box, `${item.number}. ${item.text.replace(/`/g, "")}`);
             return label;
         }),
@@ -134,8 +142,10 @@ function showChecklist(view: ChecklistView | null) {
 }
 
 url.placeholder = DEFAULT_URL;
+// oxlint-disable-next-line typescript/no-confusing-void-expression, unicorn/prefer-add-event-listener -- бейзлайн
 url.onchange = () => send({ type: "saveUrl", url: url.value.trim() });
 
+// oxlint-disable-next-line unicorn/prefer-add-event-listener -- бейзлайн
 element<HTMLButtonElement>("github").onclick = async () => {
     const address = url.value.trim() || DEFAULT_URL;
     show({ type: "busy", message: "Загружается набор…" });
@@ -155,14 +165,22 @@ element<HTMLButtonElement>("github").onclick = async () => {
     }
     send({ type: "load", text: await response.text(), origin: "github" });
 };
+// oxlint-disable-next-line typescript/no-confusing-void-expression, unicorn/prefer-add-event-listener -- бейзлайн
 element<HTMLButtonElement>("open").onclick = () => file.click();
+// oxlint-disable-next-line typescript/no-confusing-void-expression, unicorn/prefer-add-event-listener -- бейзлайн
 foundation.onclick = () => send({ type: "buildFoundation" });
+// oxlint-disable-next-line typescript/no-confusing-void-expression, unicorn/prefer-add-event-listener -- бейзлайн
 components.onclick = () => send({ type: "buildComponents" });
+// oxlint-disable-next-line typescript/no-confusing-void-expression, unicorn/prefer-add-event-listener -- бейзлайн
 samples.onclick = () => send({ type: "renderSamples" });
+// oxlint-disable-next-line typescript/no-confusing-void-expression, unicorn/prefer-add-event-listener -- бейзлайн
 screens.onclick = () => send({ type: "renderScreens" });
+// oxlint-disable-next-line typescript/no-confusing-void-expression, unicorn/prefer-add-event-listener -- бейзлайн
 documentation.onclick = () => send({ type: "buildDocumentation" });
+// oxlint-disable-next-line typescript/no-confusing-void-expression, unicorn/prefer-add-event-listener -- бейзлайн
 element<HTMLButtonElement>("resetChecks").onclick = () => send({ type: "resetChecks" });
 
+// oxlint-disable-next-line unicorn/prefer-add-event-listener -- бейзлайн
 file.onchange = async () => {
     const chosen = file.files?.[0];
     file.value = "";
@@ -211,4 +229,5 @@ function show(message: ToUi) {
     }
 }
 
+// oxlint-disable-next-line typescript/no-confusing-void-expression -- бейзлайн
 onmessage = (event: MessageEvent<{ pluginMessage: ToUi }>) => show(event.data.pluginMessage);

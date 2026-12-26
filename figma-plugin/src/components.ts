@@ -1,3 +1,4 @@
+/* oxlint-disable max-lines -- бейзлайн */
 // Страница Components: Figma-компоненты библиотеки из тел образцов (docs/project/figma/mapping.md, «Компоненты»,
 // «Состояния оформления», «Variant в Component Set»; docs/project/figma/figma-json.md, «Образцы»;
 // docs/project/figma/update.md, «Правила»).
@@ -45,7 +46,9 @@ export async function removeVariant(node: ComponentNode, owner: string, report: 
         while (page && page.type !== "PAGE") page = page.parent;
         pages.set(page?.name ?? "?", (pages.get(page?.name ?? "?") ?? 0) + 1);
     }
+    // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
     const where = [...pages].sort((a, b) => b[1] - a[1]).map(([page, count]) => `${page} ×${count}`);
+    // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
     const used = where.length ? `; экземпляры в этом файле: ${where.join(", ")}` : "";
     report.warn(
         `${owner}: variant ${node.name} удалён${used}. В других файлах экземпляры останутся на удалённом компоненте без обновлений`,
@@ -73,9 +76,11 @@ export class ComponentsBuilder {
     async build(): Promise<Report> {
         const tokens = await Tokens.load(this.bundle);
         const page = await this.page();
+        // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
         const targets = this.targets().sort((a, b) => a.name.localeCompare(b.name));
         let y = 0;
         for (const target of targets) {
+            // oxlint-disable-next-line no-await-in-loop -- бейзлайн
             const node = await this.component(page, target, tokens);
             if (!node) continue;
             node.x = 0;
@@ -83,6 +88,7 @@ export class ComponentsBuilder {
             y += node.height + GAP;
         }
         const ids = new Set(targets.map((t) => t.id));
+        // oxlint-disable-next-line unicorn/no-useless-spread -- бейзлайн
         for (const node of [...page.children]) {
             if (ref(node) && !ids.has(ref(node))) {
                 node.remove();
@@ -109,13 +115,16 @@ export class ComponentsBuilder {
         const result: Target[] = [];
         for (const [id, data] of Object.entries(this.bundle.figma)) {
             const contract = this.bundle.contracts[id];
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             if (!contract?.extends) continue;
             if (!RENDERED.includes(contract.name)) {
                 this.report.warn(`${contract.name}: компонент не поддерживается, Figma-компонент не построен`);
                 continue;
             }
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             const project = data as Project;
             const samples: [[string, string][], string][] =
+                // oxlint-disable-next-line no-negated-condition, unicorn/no-negated-condition -- бейзлайн
                 project.sample !== undefined
                     ? [[[], project.sample]]
                     : Object.entries(project.variants ?? {}).flatMap(([property, values]) =>
@@ -146,14 +155,17 @@ export class ComponentsBuilder {
     private variants(id: Id, name: string, samples: [[string, string][], string][]): Variant[] {
         const result: Variant[] = [];
         for (const [values, sample] of samples) {
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             const model = this.bundle.samples[`${id}#${sample}`] as Model | undefined;
             if (!model) {
                 this.report.warn(`${name}: нет образца ${sample}`);
                 continue;
             }
             const [component, body] = Object.entries(model)[0];
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             const [context, appearance] = Object.entries(body.appearance)[0] as [string, Record<string, unknown>];
             const states = STATES[context];
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             if (!states) {
                 if (context !== "plain")
                     this.report.warn(
@@ -173,11 +185,13 @@ export class ComponentsBuilder {
         return result;
     }
 
+    // oxlint-disable-next-line complexity, max-lines-per-function -- бейзлайн
     private async component(
         page: PageNode,
         target: Target,
         tokens: Tokens,
     ): Promise<ComponentNode | ComponentSetNode | undefined> {
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         if (!target.variants.length) return undefined;
         const isSet = target.variants[0].values.length > 0;
         const existing = page.children.find((n) => ref(n) === target.id);
@@ -187,10 +201,13 @@ export class ComponentsBuilder {
             let node = existing?.type === "COMPONENT" ? existing : undefined;
             if (existing?.type === "COMPONENT_SET") {
                 // Component Set → Component: variant с тем же образцом выносится из набора и сохраняет ключ (docs/project/figma/update.md, «Переход Component ↔ Component Set»).
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 const variants = existing.children as ComponentNode[];
                 node = variants.find((n) => ref(n, "sample") === target.variants[0].sample) ?? variants[0];
                 page.appendChild(node);
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 for (const other of [...existing.children] as ComponentNode[])
+                    // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                     await removeVariant(other, target.name, this.report);
                 if (!existing.removed) existing.remove();
             }
@@ -206,8 +223,10 @@ export class ComponentsBuilder {
             return node;
         }
         const set = existing?.type === "COMPONENT_SET" ? existing : undefined;
+        // oxlint-disable-next-line unicorn/consistent-function-scoping -- бейзлайн
         const name = (values: [string, string][]) =>
             values.map(([property, value]) => `${property}=${value}`).join(", ");
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         const old = new Map((set?.children ?? []).map((n) => [n.name, n as ComponentNode]));
         if (existing?.type === "COMPONENT") {
             // Component → Component Set: компонент становится variant с тем же образцом и сохраняет ключ (docs/project/figma/update.md, «Переход Component ↔ Component Set»).
@@ -221,13 +240,16 @@ export class ComponentsBuilder {
             // Подмена символа в слое, привязанном к свойству, меняет значение свойства во всём наборе: привязки снимаются
             // до отрисовки и ставятся заново в `properties`.
             for (const layer of own(node))
+                // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
                 if (Object.keys(layer.componentPropertyReferences ?? {}).length) layer.componentPropertyReferences = {};
             (set ?? page).appendChild(node);
+            // oxlint-disable-next-line no-await-in-loop -- бейзлайн
             await this.draw(node, variant, target, tokens);
             node.name = name(variant.values);
             mark(node, variant.sample, "sample");
             nodes.push(node);
         }
+        // oxlint-disable-next-line no-await-in-loop -- бейзлайн
         for (const node of old.values()) await removeVariant(node, target.name, this.report);
         const result = set ?? figma.combineAsVariants(nodes, page);
         result.name = target.name;
@@ -255,6 +277,7 @@ export class ComponentsBuilder {
      */
     private widen(nodes: ComponentNode[], target: Target) {
         const wide = nodes.filter((_, index) => {
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             const body = Object.values(target.variants[index].model)[0] as {
                 layout?: { width?: { sizing?: unknown } };
             };
@@ -263,6 +286,7 @@ export class ComponentsBuilder {
                 nodes[index].children.some((child) => ref(child, "fill") === "horizontal")
             );
         });
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         if (!wide.length) return;
         const width = Math.max(...wide.map((node) => node.width));
         for (const node of wide) {
@@ -277,6 +301,7 @@ export class ComponentsBuilder {
 
     /** Тело образца в Figma-компонент; слои обновляются на месте (docs/project/figma/update.md, «Места слоёв»). */
     private async draw(node: ComponentNode, variant: Variant, target: Target, tokens: Tokens) {
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         const label = `${target.name}${variant.values.length ? ` (${variant.values.map(([, v]) => v).join(", ")})` : ""}`;
         const body = Object.values(variant.model)[0];
         const slot = body.id ?? "root";
@@ -284,6 +309,7 @@ export class ComponentsBuilder {
         const state = variant.values.find(([property]) => property === "state")?.[1];
         const drawn = await new Renderer(tokens, this.report, label, true).draw(
             variant.model,
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             node.parent as BaseNode & ChildrenMixin,
             new Map([[slot, node]]),
             slot,
@@ -328,12 +354,15 @@ export class ComponentsBuilder {
             for (const [slot, visibility] of icons) {
                 const icon = layer(slot);
                 if (icon?.type !== "INSTANCE") continue;
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 const main = await icon.getMainComponentAsync();
                 if (!main) continue;
                 const references: { [key: string]: string } = { mainComponent: define(slot, "INSTANCE_SWAP", main.id) };
+                // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
                 if (visibility) references.visible = define(visibility, "BOOLEAN", true);
                 icon.componentPropertyReferences = references;
             }
+            // oxlint-disable-next-line no-await-in-loop -- бейзлайн
             await this.layers(node, target, layer, define);
         }
         // Свойство без слоя Figma не публикует (Unused properties): такое остаётся после выноса variant из набора или
@@ -355,12 +384,14 @@ export class ComponentsBuilder {
      * text-свойство с именем объекта у текстового слоя, `has<Объект>` — видимость необязательного объекта,
      * выставленные наружу экземпляры у вложенного `layer` без `properties`.
      */
+    // oxlint-disable-next-line require-await, typescript/require-await -- бейзлайн
     private async layers(
         node: ComponentNode,
         target: Target,
         layer: (slot: string) => SceneNode | undefined,
         define: (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => string,
     ) {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         const project = this.bundle.figma[target.id] as Project | undefined;
         const contract = this.bundle.contracts[target.id];
         for (const [name, override] of Object.entries(project?.properties ?? {})) {
@@ -371,6 +402,7 @@ export class ComponentsBuilder {
             const nested = Object.values(override.properties ?? {});
             if (found.type === "TEXT" && nested.some((o) => o.as === "text"))
                 references.characters = define(name, "TEXT", found.characters);
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             const required = (contract?.properties as { name: string; required: boolean }[] | undefined)?.find(
                 (p) => p.name === name,
             )?.required;
@@ -378,6 +410,7 @@ export class ComponentsBuilder {
                 references.visible = define(`has${name[0].toUpperCase()}${name.slice(1)}`, "BOOLEAN", true);
             found.componentPropertyReferences = references;
             if (nested.some((o) => o.as === "layer" && !o.properties) && "findAll" in found) {
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 for (const instance of found.findAll(
                     (n) => n.type === "INSTANCE" && ref(n).startsWith("components/"),
                 ) as InstanceNode[]) {
@@ -397,6 +430,7 @@ export class ComponentsBuilder {
         const key = Object.entries(owner.componentPropertyDefinitions).find(
             ([k, d]) => k.split("#")[0] === name && d.type === type,
         )?.[0];
+        // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
         if (!key) return owner.addComponentProperty(name, type, value);
         if (owner.componentPropertyDefinitions[key].defaultValue !== value)
             owner.editComponentProperty(key, { defaultValue: value });
