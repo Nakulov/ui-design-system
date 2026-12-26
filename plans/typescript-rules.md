@@ -566,12 +566,12 @@
 - [x] 4. Коммит «Правила формата TypeScript»
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — `⚡ Done`
 - [ ] Что даёт этот PR — проверено: `git diff dev --stat -- figma-plugin/src` — 14 файлов, `render.ts` среди них нет; `git diff dev -w --stat -- figma-plugin/src` заметно меньше — правка в основном отступы и переносы
-- [ ] Крайние случаи: отступ 4 пробела — oxfmt взял его из `.editorconfig`
-- [ ] Проверка в Figma по `docs/project/figma/check.md` — до слияния, сценарий — в «Вручную» PR: тот же прогон, что в приёмке PR 1 — пять кнопок сборки без ошибок, отчёт как на `dev` (форматирование не меняет поведения)
+- [x] Крайние случаи: отступ 4 пробела — oxfmt взял его из `.editorconfig`
+- [x] Проверка в Figma по `docs/project/figma/check.md` — до слияния, сценарий — в «Вручную» PR: тот же прогон, что в приёмке PR 1 — пять кнопок сборки без ошибок, отчёт как на `dev` (форматирование не меняет поведения) — ✋ вручную: не автоматизируется, проверяет человек
 
 ## PR 3: Oxlint с бейзлайном проверяет код плагина
 **Объём:** `figma-plugin/package.json`, `package-lock.json`, `.oxlintrc.json`, `.github/workflows/check.yml` — линтер и CI; 12 файлов `figma-plugin/src/` — бейзлайн и три исправления; `docs/project/typescript/lint.md`, `README.md`, `testing.md`, `docs/project/README.md` — правила и команды; ≈ 20 файлов
