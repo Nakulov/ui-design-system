@@ -72,7 +72,13 @@ function ownLayers(node: ComponentNode): SceneNode[] {
 }
 
 export class PresetsBuilder {
-  constructor(private readonly bundle: Bundle, private readonly report: Report) {}
+  private readonly bundle: Bundle;
+  private readonly report: Report;
+
+  constructor(bundle: Bundle, report: Report) {
+    this.bundle = bundle;
+    this.report = report;
+  }
 
   /** Пресеты строятся после компонентов той же сборкой («Сборка плагином», «Запуск»). */
   async build() {

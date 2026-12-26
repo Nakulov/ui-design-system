@@ -54,8 +54,11 @@ function own(node: ChildrenMixin): SceneNode[] {
 
 export class ComponentsBuilder {
   private readonly report = new Report();
+  private readonly bundle: Bundle;
 
-  constructor(private readonly bundle: Bundle) {}
+  constructor(bundle: Bundle) {
+    this.bundle = bundle;
+  }
 
   async build(): Promise<Report> {
     const tokens = await Tokens.load(this.bundle);

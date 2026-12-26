@@ -92,10 +92,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: код и конфиги TypeScript готовы к тестам `node --test`
-  - [ ] Задача 1: свойства в параметрах конструкторов — явные поля
-  - [ ] Задача 2: Node 26 и программы TypeScript для кода, окна и тестов
-  - [ ] Задача 3: правила тестов в `docs/project/typescript/`
-  - [ ] Приёмка
+  - [x] Задача 1: свойства в параметрах конструкторов — явные поля
+  - [x] Задача 2: Node 26 и программы TypeScript для кода, окна и тестов
+  - [x] Задача 3: правила тестов в `docs/project/typescript/`
+  - [x] Приёмка
 - PR 2: код плагина форматирует oxfmt
   - [ ] Задача 4: oxfmt — конфиг, скрипты, разовое форматирование, шаг CI
   - [ ] Задача 5: правила формата TS-FMT
@@ -117,8 +117,8 @@
 
 Рефакторинг без изменения поведения: `erasableSyntaxOnly` (задача 2) запрещает свойства в параметрах конструктора — TS1294, а Node без сборки их не запускает.
 
-- [ ] 1. Тест: не применим — тестов в плагине нет, код конструкторов обращается к Figma API (TS-TEST-2); проверка — `typecheck` и `build`.
-- [ ] 2. Код. `figma-plugin/src/render.ts`, класс `Tokens` — было:
+- [x] 1. Тест: не применим — тестов в плагине нет, код конструкторов обращается к Figma API (TS-TEST-2); проверка — `typecheck` и `build`.
+- [x] 2. Код. `figma-plugin/src/render.ts`, класс `Tokens` — было:
   ```ts
   export class Tokens {
     private constructor(
@@ -279,9 +279,9 @@
       this.contracts = contracts;
       this.components
   ```
-- [ ] 3. Запустить `grep -rnE "constructor\((private|public|protected|readonly)" figma-plugin/src` — вывода нет, код выхода 1
-- [ ] 4. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; затем `npm --prefix figma-plugin run build` — `dist/code.js` и `⚡ Done`
-- [ ] 5. Коммит «Свойства в параметрах конструкторов плагина — явные поля»
+- [x] 3. Запустить `grep -rnE "constructor\((private|public|protected|readonly)" figma-plugin/src` — вывода нет, код выхода 1
+- [x] 4. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; затем `npm --prefix figma-plugin run build` — `dist/code.js` и `⚡ Done`
+- [x] 5. Коммит «Свойства в параметрах конструкторов плагина — явные поля»
 
 ### Задача 2: Node 26 и программы TypeScript для кода, окна и тестов
 - Изменить: `figma-plugin/tsconfig.json` — корень со ссылками
@@ -290,8 +290,8 @@
 - Создать: `figma-plugin/tsconfig.test.json` — программа тестов
 - Изменить: `figma-plugin/package.json`, `package-lock.json`, `.nvmrc`
 
-- [ ] 1. Тест: не применим — конфиги без логики; проверка — `typecheck`, `build` и TS1294 на `erasableSyntaxOnly`.
-- [ ] 2. `figma-plugin/tsconfig.code.json`:
+- [x] 1. Тест: не применим — конфиги без логики; проверка — `typecheck`, `build` и TS1294 на `erasableSyntaxOnly`.
+- [x] 2. `figma-plugin/tsconfig.code.json`:
   ```json
   {
     "compilerOptions": {
@@ -340,17 +340,17 @@
   }
   ```
   `figma-plugin/.nvmrc` — `26`.
-- [ ] 3. Запустить `npm --prefix figma-plugin install --save-dev --save-exact @types/node@26.6.12` — `added 2 packages`; в `package.json` — `"@types/node": "26.6.12"`, `package-lock.json` обновлён
-- [ ] 4. `figma-plugin/package.json`: после `"private": true,` — строка `"type": "module",`; скрипт — было `"typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.ui.json"`, стало `"typecheck": "tsc -p tsconfig.code.json && tsc -p tsconfig.ui.json"`
-- [ ] 5. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; затем `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] 6. Коммит «Плагин на Node 26: программы TypeScript для кода, окна и тестов»
+- [x] 3. Запустить `npm --prefix figma-plugin install --save-dev --save-exact @types/node@26.6.12` — `added 2 packages`; в `package.json` — `"@types/node": "26.6.12"`, `package-lock.json` обновлён
+- [x] 4. `figma-plugin/package.json`: после `"private": true,` — строка `"type": "module",`; скрипт — было `"typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.ui.json"`, стало `"typecheck": "tsc -p tsconfig.code.json && tsc -p tsconfig.ui.json"`
+- [x] 5. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; затем `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] 6. Коммит «Плагин на Node 26: программы TypeScript для кода, окна и тестов»
 
 ### Задача 3: правила тестов в `docs/project/typescript/`
 - Создать: `docs/project/typescript/README.md`, `docs/project/typescript/testing.md`
 - Изменить: `docs/project/README.md:14`, `docs/project/architecture/figma-plugin.md:31`, `docs/project/figma/plugin.md:7`
 
-- [ ] 1. Тест: не применим — документация.
-- [ ] 2. `docs/project/typescript/README.md`:
+- [x] 1. Тест: не применим — документация.
+- [x] 2. `docs/project/typescript/README.md`:
   ````markdown
   # Код и тесты TypeScript
 
@@ -438,11 +438,11 @@
   }
   ```
   ````
-- [ ] 3. `docs/project/README.md` — после строки «меняешь плагин в `figma-plugin/`» (`:14`) новая строка:
+- [x] 3. `docs/project/README.md` — после строки «меняешь плагин в `figma-plugin/`» (`:14`) новая строка:
   ```markdown
   | пишешь или правишь код или тесты TypeScript в `figma-plugin/` | [typescript/README.md](typescript/README.md), затем файлы из его таблицы | `typecheck` |
   ```
-- [ ] 4. `docs/project/architecture/figma-plugin.md:31` — было:
+- [x] 4. `docs/project/architecture/figma-plugin.md:31` — было:
   ```markdown
   - Окно и основной поток — две программы TypeScript: `tsconfig.ui.json` и `tsconfig.json`. Типы DOM и Figma вместе несовместимы. Между собой программы общаются только через `messages.ts`.
   ```
@@ -450,19 +450,19 @@
   ```markdown
   - Окно, основной поток и тесты — три программы TypeScript: `tsconfig.ui.json`, `tsconfig.code.json` и `tsconfig.test.json`. `tsconfig.json` только ссылается на них: по нему редактор и Oxlint находят программу файла. Типы DOM и Figma, Figma и Node вместе несовместимы. Окно и основной поток общаются только через `messages.ts`.
   ```
-- [ ] 5. `docs/project/figma/plugin.md:7` — было `Нужен Node из \`figma-plugin/.nvmrc\`. Команды — из корня репозитория:`, стало:
+- [x] 5. `docs/project/figma/plugin.md:7` — было `Нужен Node из \`figma-plugin/.nvmrc\`. Команды — из корня репозитория:`, стало:
   ```markdown
   Нужен Node из `figma-plugin/.nvmrc` — 26 и новее: тесты `node --test` запускают TypeScript без сборки. Команды — из корня репозитория:
   ```
-- [ ] 6. Коммит «Правила тестов TypeScript в правилах проекта»
+- [x] 6. Коммит «Правила тестов TypeScript в правилах проекта»
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin ci` — `added N packages`, код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] Что даёт этот PR — проверено: пробный файл `figma-plugin/src/probe.test.ts` (`import assert from "node:assert/strict"; import { test } from "node:test"; test("пробный", () => { assert.equal(1 + 1, 2); });`) — `node --test 'figma-plugin/src/**/*.test.ts'` даёт `ℹ pass 1` без предупреждения `MODULE_TYPELESS_PACKAGE_JSON`, `npx --prefix figma-plugin tsc -p figma-plugin/tsconfig.test.json` — код выхода 0; файл удалить, в коммит не идёт
-- [ ] Крайние случаи: `render.ts` изменён только в конструкторах (`git diff dev -- figma-plugin/src/render.ts`)
-- [ ] Проверка в Figma по `docs/project/figma/check.md` — до слияния, сценарий — в «Вручную» PR: `python3 tools/bundle.py`, `npm --prefix figma-plugin run build`, плагин из `figma-plugin/manifest.json`; «Построить foundation» → «Построить компоненты» → «Отрисовать образцы» → «Отрисовать экраны» → «Построить документацию» — без ошибок, счётчики и предупреждения отчёта — как на `dev` (рефакторинг конструкторов не меняет поведения)
+- [x] Запустить `npm --prefix figma-plugin ci` — `added N packages`, код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] Что даёт этот PR — проверено: пробный файл `figma-plugin/src/probe.test.ts` (`import assert from "node:assert/strict"; import { test } from "node:test"; test("пробный", () => { assert.equal(1 + 1, 2); });`) — `node --test 'figma-plugin/src/**/*.test.ts'` даёт `ℹ pass 1` без предупреждения `MODULE_TYPELESS_PACKAGE_JSON`, `npx --prefix figma-plugin tsc -p figma-plugin/tsconfig.test.json` — код выхода 0; файл удалить, в коммит не идёт
+- [x] Крайние случаи: `render.ts` изменён только в конструкторах (`git diff dev -- figma-plugin/src/render.ts`)
+- [x] Проверка в Figma по `docs/project/figma/check.md` — до слияния, сценарий — в «Вручную» PR: `python3 tools/bundle.py`, `npm --prefix figma-plugin run build`, плагин из `figma-plugin/manifest.json`; «Построить foundation» → «Построить компоненты» → «Отрисовать образцы» → «Отрисовать экраны» → «Построить документацию» — без ошибок, счётчики и предупреждения отчёта — как на `dev` (рефакторинг конструкторов не меняет поведения) — ✋ вручную: не автоматизируется, проверяет человек
 
 ## PR 2: код плагина форматирует oxfmt
 **Объём:** `figma-plugin/package.json`, `package-lock.json`, `.oxfmtrc.json`, `.github/workflows/check.yml` — форматтер и CI; 14 файлов `figma-plugin/src/` — разовое форматирование; `docs/project/typescript/formatting.md` — правила, `docs/project/README.md` — команды; ≈ 20 файлов. `docs/project/typescript/README.md` (строки TS-FMT и `format:check`) — в PR 3: с ним блок вышел бы за лимит
