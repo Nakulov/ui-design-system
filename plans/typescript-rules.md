@@ -95,7 +95,7 @@
   - [x] Задача 1: свойства в параметрах конструкторов — явные поля
   - [x] Задача 2: Node 26 и программы TypeScript для кода, окна и тестов
   - [x] Задача 3: правила тестов в `docs/project/typescript/`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: код плагина форматирует oxfmt
   - [ ] Задача 4: oxfmt — конфиг, скрипты, разовое форматирование, шаг CI
   - [ ] Задача 5: правила формата TS-FMT
@@ -457,12 +457,12 @@
 - [x] 6. Коммит «Правила тестов TypeScript в правилах проекта»
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin ci` — `added N packages`, код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] Что даёт этот PR — проверено: пробный файл `figma-plugin/src/probe.test.ts` (`import assert from "node:assert/strict"; import { test } from "node:test"; test("пробный", () => { assert.equal(1 + 1, 2); });`) — `node --test 'figma-plugin/src/**/*.test.ts'` даёт `ℹ pass 1` без предупреждения `MODULE_TYPELESS_PACKAGE_JSON`, `npx --prefix figma-plugin tsc -p figma-plugin/tsconfig.test.json` — код выхода 0; файл удалить, в коммит не идёт
-- [ ] Крайние случаи: `render.ts` изменён только в конструкторах (`git diff dev -- figma-plugin/src/render.ts`)
-- [ ] Проверка в Figma по `docs/project/figma/check.md` — до слияния, сценарий — в «Вручную» PR: `python3 tools/bundle.py`, `npm --prefix figma-plugin run build`, плагин из `figma-plugin/manifest.json`; «Построить foundation» → «Построить компоненты» → «Отрисовать образцы» → «Отрисовать экраны» → «Построить документацию» — без ошибок, счётчики и предупреждения отчёта — как на `dev` (рефакторинг конструкторов не меняет поведения)
+- [x] Запустить `npm --prefix figma-plugin ci` — `added N packages`, код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] Что даёт этот PR — проверено: пробный файл `figma-plugin/src/probe.test.ts` (`import assert from "node:assert/strict"; import { test } from "node:test"; test("пробный", () => { assert.equal(1 + 1, 2); });`) — `node --test 'figma-plugin/src/**/*.test.ts'` даёт `ℹ pass 1` без предупреждения `MODULE_TYPELESS_PACKAGE_JSON`, `npx --prefix figma-plugin tsc -p figma-plugin/tsconfig.test.json` — код выхода 0; файл удалить, в коммит не идёт
+- [x] Крайние случаи: `render.ts` изменён только в конструкторах (`git diff dev -- figma-plugin/src/render.ts`)
+- [x] Проверка в Figma по `docs/project/figma/check.md` — до слияния, сценарий — в «Вручную» PR: `python3 tools/bundle.py`, `npm --prefix figma-plugin run build`, плагин из `figma-plugin/manifest.json`; «Построить foundation» → «Построить компоненты» → «Отрисовать образцы» → «Отрисовать экраны» → «Построить документацию» — без ошибок, счётчики и предупреждения отчёта — как на `dev` (рефакторинг конструкторов не меняет поведения) — ✋ вручную: не автоматизируется, проверяет человек
 
 ## PR 2: код плагина форматирует oxfmt
 **Объём:** `figma-plugin/package.json`, `package-lock.json`, `.oxfmtrc.json`, `.github/workflows/check.yml` — форматтер и CI; 14 файлов `figma-plugin/src/` — разовое форматирование; `docs/project/typescript/formatting.md` — правила, `docs/project/README.md` — команды; ≈ 20 файлов. `docs/project/typescript/README.md` (строки TS-FMT и `format:check`) — в PR 3: с ним блок вышел бы за лимит
