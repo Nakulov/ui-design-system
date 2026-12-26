@@ -12,6 +12,7 @@
 | меняешь `figma.json` или отображение в Figma | [figma/mapping.md](figma/mapping.md), [figma/figma-json.md](figma/figma-json.md) | `validate.py` |
 | меняешь пресет в `figma/presets/` | [figma/presets.md](figma/presets.md) | `presets.py`, `validate.py` |
 | меняешь плагин в `figma-plugin/` | [architecture/figma-plugin.md](architecture/figma-plugin.md), [figma/mapping.md](figma/mapping.md), [figma/update.md](figma/update.md), [figma/render.md](figma/render.md) | `typecheck`, `build` |
+| пишешь или правишь код или тесты TypeScript в `figma-plugin/` | [typescript/README.md](typescript/README.md), затем файлы из его таблицы | `typecheck` |
 | меняешь код в `tools/` | [architecture/README.md](architecture/README.md) | `ruff format`, `ruff check`, `pytest`, `validate.py` |
 | меняешь генератор или модели в `kotlin/` | [architecture/README.md](architecture/README.md), [contracts/format.md](contracts/format.md) | `updateKotlinAbi`, `kotlin build` |
 | меняешь то, что рисует плагин | [figma/check.md](figma/check.md), [figma/plugin.md](figma/plugin.md) | `bundle.py`, `build`, затем проверка в Figma |

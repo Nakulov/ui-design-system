@@ -41,8 +41,10 @@ export function withDefaults(bundle: Bundle): Bundle {
 class Filler {
   /** Компоненты — реализации базовой модели — по имени: имя — ключ обёртки в модели. */
   private readonly components: Map<string, Contract>;
+  private readonly contracts: Record<Id, Contract>;
 
-  constructor(private readonly contracts: Record<Id, Contract>) {
+  constructor(contracts: Record<Id, Contract>) {
+    this.contracts = contracts;
     this.components = new Map(Object.values(contracts).filter((contract) => contract.extends).map((contract) => [contract.name, contract]));
   }
 

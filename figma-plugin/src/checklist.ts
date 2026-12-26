@@ -51,8 +51,12 @@ export function readJson<T>(node: BaseNode, key: string): T {
 export class AutoChecks {
   private readonly targets;
   private readonly specs;
+  private readonly bundle: Bundle;
+  private readonly imports: Imports;
 
-  constructor(private readonly bundle: Bundle, private readonly imports: Imports) {
+  constructor(bundle: Bundle, imports: Imports) {
+    this.bundle = bundle;
+    this.imports = imports;
     this.targets = new ComponentsBuilder(bundle).targets();
     this.specs = new FoundationBuilder(bundle).collectionSpecs();
   }
