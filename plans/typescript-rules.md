@@ -98,7 +98,7 @@
   - [x] Приёмка
 - PR 2: код плагина форматирует oxfmt
   - [x] Задача 4: oxfmt — конфиг, скрипты, разовое форматирование, шаг CI
-  - [ ] Задача 5: правила формата TS-FMT
+  - [x] Задача 5: правила формата TS-FMT
   - [ ] Приёмка
 - PR 3: Oxlint с бейзлайном проверяет код плагина
   - [ ] Задача 6: необработанный промис и «[object Object]» исправлены
@@ -511,8 +511,8 @@
 - Создать: `docs/project/typescript/formatting.md`
 - Изменить: `docs/project/README.md` — команды `format`, `format:check`
 
-- [ ] 1. Тест: не применим — документация.
-- [ ] 2. `docs/project/typescript/formatting.md`:
+- [x] 1. Тест: не применим — документация.
+- [x] 2. `docs/project/typescript/formatting.md`:
   ````markdown
   # Форматирование — TS-FMT
 
@@ -557,13 +557,13 @@
   export function later(a: string | undefined, b: string | undefined): boolean {
   ```
   ````
-- [ ] 3. `docs/project/README.md` — строка кода TypeScript (задача 3): «Запусти» — было `` `typecheck` ``, стало `` `typecheck`, `format`, `format:check` ``; в «Командах» после `npm --prefix figma-plugin run typecheck`:
+- [x] 3. `docs/project/README.md` — строка кода TypeScript (задача 3): «Запусти» — было `` `typecheck` ``, стало `` `typecheck`, `format`, `format:check` ``; в «Командах» после `npm --prefix figma-plugin run typecheck`:
   ```sh
   npm --prefix figma-plugin run format              # форматирует код плагина
   npm --prefix figma-plugin run format:check
   ```
   абзац под командами — было «CI запускает то же в задании `check`, кроме `sync.py`, `presets.py`, `validate_model.py` и `updateKotlinAbi`;», стало «CI запускает то же в задании `check`, кроме `sync.py`, `presets.py`, `validate_model.py`, `updateKotlinAbi` и `format`;»
-- [ ] 4. Коммит «Правила формата TypeScript»
+- [x] 4. Коммит «Правила формата TypeScript»
 
 ### Приёмка
 - [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
