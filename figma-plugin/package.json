@@ -1,15 +1,23 @@
 {
   "name": "ui-design-system-figma-plugin",
   "private": true,
+  "type": "module",
   "description": "Плагин Figma: библиотека и документация дизайн-системы из набора данных (docs/project/architecture/bundle.md)",
   "scripts": {
     "build": "node build.mjs",
     "watch": "node build.mjs --watch",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.ui.json"
+    "typecheck": "tsc -p tsconfig.code.json && tsc -p tsconfig.ui.json",
+    "format": "oxfmt 'src/**/*.ts'",
+    "format:check": "oxfmt --check 'src/**/*.ts'",
+    "lint": "oxlint --type-aware --deny-warnings --report-unused-disable-directives src"
   },
   "devDependencies": {
     "@figma/plugin-typings": "1.142.0",
+    "@types/node": "26.6.12",
     "esbuild": "0.28.2",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.0.2009",
     "typescript": "7.0.2"
   }
 }

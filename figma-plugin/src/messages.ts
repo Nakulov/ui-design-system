@@ -2,7 +2,16 @@
 import type { Origin, Source, Summary } from "./bundle";
 import type { ReportData } from "./report";
 
-export type ToPlugin = { type: "load"; text: string; origin: Origin } | { type: "saveUrl"; url: string } | { type: "buildFoundation" } | { type: "renderSamples" } | { type: "renderScreens" } | { type: "buildComponents" } | { type: "buildDocumentation" } | { type: "toggleCheck"; number: number } | { type: "resetChecks" };
+export type ToPlugin =
+    | { type: "load"; text: string; origin: Origin }
+    | { type: "saveUrl"; url: string }
+    | { type: "buildFoundation" }
+    | { type: "renderSamples" }
+    | { type: "renderScreens" }
+    | { type: "buildComponents" }
+    | { type: "buildDocumentation" }
+    | { type: "toggleCheck"; number: number }
+    | { type: "resetChecks" };
 
 /** Сборки плагина; у каждой своя метка в файле (docs/project/figma/update.md, «Метка сборки»). */
 export type Build = "foundation" | "components" | "documentation" | "samples" | "screens";
@@ -17,10 +26,10 @@ export type Imports = Partial<Record<Build, Import>>;
 export type ChecklistView = { page: string; items: { number: number; text: string; checked: boolean }[] };
 
 export type ToUi =
-  | { type: "url"; url: string }
-  | { type: "imports"; imports: Imports }
-  | { type: "loaded"; summary: Summary }
-  | { type: "error"; message: string }
-  | { type: "busy"; message: string }
-  | { type: "report"; title: string; report: ReportData }
-  | { type: "checklist"; checklist: ChecklistView | null };
+    | { type: "url"; url: string }
+    | { type: "imports"; imports: Imports }
+    | { type: "loaded"; summary: Summary }
+    | { type: "error"; message: string }
+    | { type: "busy"; message: string }
+    | { type: "report"; title: string; report: ReportData }
+    | { type: "checklist"; checklist: ChecklistView | null };

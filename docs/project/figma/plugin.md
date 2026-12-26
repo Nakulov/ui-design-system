@@ -4,7 +4,7 @@
 
 ## Сборка
 
-Нужен Node из `figma-plugin/.nvmrc`. Команды — из корня репозитория:
+Нужен Node из `figma-plugin/.nvmrc` — 26 и новее: тесты `node --test` запускают TypeScript без сборки. Команды — из корня репозитория:
 
 ```sh
 python3 tools/bundle.py                    # набор из текущей ветки: build/bundle.json

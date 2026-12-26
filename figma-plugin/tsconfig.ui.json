@@ -1,8 +1,9 @@
 {
-  "extends": "./tsconfig.json",
+  "extends": "./tsconfig.code.json",
   "compilerOptions": {
     "lib": ["es2020", "dom"],
     "types": []
   },
-  "files": ["src/ui.ts"]
+  "include": ["src/ui.ts"],
+  "exclude": []
 }

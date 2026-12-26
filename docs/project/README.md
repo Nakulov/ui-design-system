@@ -12,6 +12,7 @@
 | меняешь `figma.json` или отображение в Figma | [figma/mapping.md](figma/mapping.md), [figma/figma-json.md](figma/figma-json.md) | `validate.py` |
 | меняешь пресет в `figma/presets/` | [figma/presets.md](figma/presets.md) | `presets.py`, `validate.py` |
 | меняешь плагин в `figma-plugin/` | [architecture/figma-plugin.md](architecture/figma-plugin.md), [figma/mapping.md](figma/mapping.md), [figma/update.md](figma/update.md), [figma/render.md](figma/render.md) | `typecheck`, `build` |
+| пишешь или правишь код или тесты TypeScript в `figma-plugin/` | [typescript/README.md](typescript/README.md), затем файлы из его таблицы | `typecheck`, `format`, `format:check`, `lint` |
 | меняешь код в `tools/` | [architecture/README.md](architecture/README.md) | `ruff format`, `ruff check`, `pytest`, `validate.py` |
 | меняешь генератор или модели в `kotlin/` | [architecture/README.md](architecture/README.md), [contracts/format.md](contracts/format.md) | `updateKotlinAbi`, `kotlin build` |
 | меняешь то, что рисует плагин | [figma/check.md](figma/check.md), [figma/plugin.md](figma/plugin.md) | `bundle.py`, `build`, затем проверка в Figma |
@@ -35,12 +36,15 @@ ruff format
 ruff check
 pytest
 npm --prefix figma-plugin run typecheck
+npm --prefix figma-plugin run format              # форматирует код плагина
+npm --prefix figma-plugin run format:check
+npm --prefix figma-plugin run lint
 npm --prefix figma-plugin run build
 kotlin/gradlew -p kotlin build                     # генератор и модели Kotlin
 kotlin/gradlew -p kotlin updateKotlinAbi           # эталоны ABI — после правки контрактов или kotlin/
 ```
 
-CI запускает то же в задании `check`, кроме `sync.py`, `presets.py`, `validate_model.py` и `updateKotlinAbi`; `kotlin build` — в PR, который меняет `contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`, и на каждом слиянии в `dev`. Забытый запуск первых двух ловит `validate.py`, забытый `updateKotlinAbi` — `checkKotlinAbi` в `kotlin build`. На слиянии в `dev` после `check` задание `publish-kotlin` публикует сборку `dev` моделей Kotlin — [Публикация](architecture/README.md#публикация).
+CI запускает то же в задании `check`, кроме `sync.py`, `presets.py`, `validate_model.py`, `updateKotlinAbi` и `format`; `kotlin build` — в PR, который меняет `contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`, и на каждом слиянии в `dev`. Забытый запуск первых двух ловит `validate.py`, забытый `updateKotlinAbi` — `checkKotlinAbi` в `kotlin build`. На слиянии в `dev` после `check` задание `publish-kotlin` публикует сборку `dev` моделей Kotlin — [Публикация](architecture/README.md#публикация).
 
 ## Тесты Python
 
