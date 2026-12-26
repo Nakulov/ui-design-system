@@ -93,7 +93,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: код и конфиги TypeScript готовы к тестам `node --test`
   - [x] Задача 1: свойства в параметрах конструкторов — явные поля
-  - [ ] Задача 2: Node 26 и программы TypeScript для кода, окна и тестов
+  - [x] Задача 2: Node 26 и программы TypeScript для кода, окна и тестов
   - [ ] Задача 3: правила тестов в `docs/project/typescript/`
   - [ ] Приёмка
 - PR 2: код плагина форматирует oxfmt
@@ -290,8 +290,8 @@
 - Создать: `figma-plugin/tsconfig.test.json` — программа тестов
 - Изменить: `figma-plugin/package.json`, `package-lock.json`, `.nvmrc`
 
-- [ ] 1. Тест: не применим — конфиги без логики; проверка — `typecheck`, `build` и TS1294 на `erasableSyntaxOnly`.
-- [ ] 2. `figma-plugin/tsconfig.code.json`:
+- [x] 1. Тест: не применим — конфиги без логики; проверка — `typecheck`, `build` и TS1294 на `erasableSyntaxOnly`.
+- [x] 2. `figma-plugin/tsconfig.code.json`:
   ```json
   {
     "compilerOptions": {
@@ -340,10 +340,10 @@
   }
   ```
   `figma-plugin/.nvmrc` — `26`.
-- [ ] 3. Запустить `npm --prefix figma-plugin install --save-dev --save-exact @types/node@26.6.12` — `added 2 packages`; в `package.json` — `"@types/node": "26.6.12"`, `package-lock.json` обновлён
-- [ ] 4. `figma-plugin/package.json`: после `"private": true,` — строка `"type": "module",`; скрипт — было `"typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.ui.json"`, стало `"typecheck": "tsc -p tsconfig.code.json && tsc -p tsconfig.ui.json"`
-- [ ] 5. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; затем `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] 6. Коммит «Плагин на Node 26: программы TypeScript для кода, окна и тестов»
+- [x] 3. Запустить `npm --prefix figma-plugin install --save-dev --save-exact @types/node@26.6.12` — `added 2 packages`; в `package.json` — `"@types/node": "26.6.12"`, `package-lock.json` обновлён
+- [x] 4. `figma-plugin/package.json`: после `"private": true,` — строка `"type": "module",`; скрипт — было `"typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.ui.json"`, стало `"typecheck": "tsc -p tsconfig.code.json && tsc -p tsconfig.ui.json"`
+- [x] 5. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; затем `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] 6. Коммит «Плагин на Node 26: программы TypeScript для кода, окна и тестов»
 
 ### Задача 3: правила тестов в `docs/project/typescript/`
 - Создать: `docs/project/typescript/README.md`, `docs/project/typescript/testing.md`
