@@ -53,3 +53,18 @@ class Range {
     constructor(private readonly from: number) {}
 }
 ```
+
+### TS-TEST-4. `test` и `describe` из `node:test` — без `await`
+Почему: `test()` возвращает промис, и `no-floating-promises` считал бы забытым каждый тест, хотя раннер сам их ждёт. Для `*.test.ts` они — `allowForKnownSafeCalls` ([no-floating-promises](https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises.html)); другие промисы в тестах по-прежнему ловятся.
+Проверка: Oxlint `typescript/no-floating-promises`, `overrides` для `src/**/*.test.ts` в `.oxlintrc.json`
+```ts
+// Разрешено
+test("более поздняя версия", () => {
+    assert.equal(later("2.0", "1.0"), true);
+});
+
+// Запрещено — обёртка ради правила
+void test("более поздняя версия", () => {
+    assert.equal(later("2.0", "1.0"), true);
+});
+```

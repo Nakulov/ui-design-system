@@ -103,7 +103,7 @@
 - PR 3: Oxlint с бейзлайном проверяет код плагина
   - [x] Задача 6: необработанный промис и «[object Object]» исправлены
   - [x] Задача 7: Oxlint — конфиг, скрипт, бейзлайн, шаг CI
-  - [ ] Задача 8: правила Oxlint TS-LINT, TS-TEST-4, строки TS-FMT и TS-LINT в README раздела, команда `lint` в оглавлении
+  - [x] Задача 8: правила Oxlint TS-LINT, TS-TEST-4, строки TS-FMT и TS-LINT в README раздела, команда `lint` в оглавлении
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -796,8 +796,8 @@
 - Изменить: `docs/project/typescript/testing.md` — TS-TEST-4
 - Изменить: `docs/project/README.md` — команда `lint`
 
-- [ ] 1. Тест: не применим — документация.
-- [ ] 2. `docs/project/typescript/lint.md`:
+- [x] 1. Тест: не применим — документация.
+- [x] 2. `docs/project/typescript/lint.md`:
   ````markdown
   # Правила Oxlint — TS-LINT
 
@@ -891,7 +891,7 @@
   "ignorePatterns": ["src/render.ts", "src/layout.ts"]
   ```
   ````
-- [ ] 3. `docs/project/typescript/testing.md` — в конец:
+- [x] 3. `docs/project/typescript/testing.md` — в конец:
   ````markdown
 
   ### TS-TEST-4. `test` и `describe` из `node:test` — без `await`
@@ -909,7 +909,7 @@
   });
   ```
   ````
-- [ ] 4. `docs/project/typescript/README.md` — в таблицу «Файлы» после строки `TS-TEST`:
+- [x] 4. `docs/project/typescript/README.md` — в таблицу «Файлы» после строки `TS-TEST`:
   ```markdown
   | `TS-FMT` | [formatting.md](formatting.md) | форматтер, отступ и ширина строки, JSDoc |
   | `TS-LINT` | [lint.md](lint.md) | исключения Oxlint, `oxlint-disable`, `.oxlintrc.json` |
@@ -933,11 +933,11 @@
   | `npm --prefix figma-plugin run format:check` | `All matched files use the correct format.` | `Format issues found in above <N> files.` — исправить: `npm --prefix figma-plugin run format` |
   | `npm --prefix figma-plugin run lint` | код выхода 0, вывода oxlint нет | `src/<файл>.ts:<строка>:<столбец>: error <правило>: <сообщение>` или `warning: Unused oxlint-disable directive` |
   ```
-- [ ] 5. `docs/project/README.md` — строка кода TypeScript: «Запусти» — было `` `typecheck`, `format`, `format:check` ``, стало `` `typecheck`, `format`, `format:check`, `lint` ``; в «Командах» после `npm --prefix figma-plugin run format:check`:
+- [x] 5. `docs/project/README.md` — строка кода TypeScript: «Запусти» — было `` `typecheck`, `format`, `format:check` ``, стало `` `typecheck`, `format`, `format:check`, `lint` ``; в «Командах» после `npm --prefix figma-plugin run format:check`:
   ```sh
   npm --prefix figma-plugin run lint
   ```
-- [ ] 6. Коммит «Правила Oxlint для TypeScript»
+- [x] 6. Коммит «Правила Oxlint для TypeScript»
 
 ### Приёмка
 - [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
