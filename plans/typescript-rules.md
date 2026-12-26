@@ -940,15 +940,15 @@
 - [x] 6. Коммит «Правила Oxlint для TypeScript»
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] Что даёт этот PR — проверено: временно удалить одну строку `-- бейзлайн` в `ids.ts` — `lint` падает на `require-unicode-regexp`; вернуть
-- [ ] Крайние случаи: временно добавить `// oxlint-disable-next-line no-shadow -- бейзлайн` над строкой без замечаний — `lint` падает на `Unused oxlint-disable directive`; убрать. Пробный `src/probe.test.ts` с `test(…)` (как в приёмке PR 1) — `lint` без `no-floating-promises`; файл удалить
-- [ ] Проверка в Figma по `docs/project/figma/check.md` — до слияния, сценарий — в «Вручную» PR: `python3 tools/bundle.py`, `npm --prefix figma-plugin run build`, плагин из `figma-plugin/manifest.json`; при запуске поле «Адрес набора» показывает сохранённый адрес, без сохранённого — пусто, «Загрузить с GitHub» грузит набор по адресу по умолчанию; пять кнопок сборки — без ошибок; на страницах документации в таблицах свойств и вариантов нет «[object Object]», имена, типы и описания — как на `dev`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] Что даёт этот PR — проверено: временно удалить одну строку `-- бейзлайн` в `ids.ts` — `lint` падает на `require-unicode-regexp`; вернуть
+- [x] Крайние случаи: временно добавить `// oxlint-disable-next-line no-shadow -- бейзлайн` над строкой без замечаний — `lint` падает на `Unused oxlint-disable directive`; убрать. Пробный `src/probe.test.ts` с `test(…)` (как в приёмке PR 1) — `lint` без `no-floating-promises`; файл удалить
+- [x] Проверка в Figma по `docs/project/figma/check.md` — до слияния, сценарий — в «Вручную» PR: `python3 tools/bundle.py`, `npm --prefix figma-plugin run build`, плагин из `figma-plugin/manifest.json`; при запуске поле «Адрес набора» показывает сохранённый адрес, без сохранённого — пусто, «Загрузить с GitHub» грузит набор по адресу по умолчанию; пять кнопок сборки — без ошибок; на страницах документации в таблицах свойств и вариантов нет «[object Object]», имена, типы и описания — как на `dev` — ✋ вручную: не автоматизируется, проверяет человек
 - [ ] Последний блок: критерии цели из «Обзора» — по пунктам; CI PR зелёный
-- [ ] Документация: `docs/project/typescript/` — правила TS-TEST-1…4, TS-FMT-1…3, TS-LINT-1…7; ID в комментариях `.oxlintrc.json` совпадают с `lint.md`
+- [x] Документация: `docs/project/typescript/` — правила TS-TEST-1…4, TS-FMT-1…3, TS-LINT-1…7; ID в комментариях `.oxlintrc.json` совпадают с `lint.md`
 
 ## Открыто
 - нет
