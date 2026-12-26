@@ -97,7 +97,7 @@
   - [x] Задача 3: правила тестов в `docs/project/typescript/`
   - [x] Приёмка
 - PR 2: код плагина форматирует oxfmt
-  - [ ] Задача 4: oxfmt — конфиг, скрипты, разовое форматирование, шаг CI
+  - [x] Задача 4: oxfmt — конфиг, скрипты, разовое форматирование, шаг CI
   - [ ] Задача 5: правила формата TS-FMT
   - [ ] Приёмка
 - PR 3: Oxlint с бейзлайном проверяет код плагина
@@ -471,9 +471,9 @@
 - Создать: `figma-plugin/.oxfmtrc.json`
 - Изменить: `figma-plugin/package.json`, `package-lock.json`, `.github/workflows/check.yml:66-69`, 14 файлов `figma-plugin/src/*.ts` (кроме `render.ts`)
 
-- [ ] 1. Тест: не применим — проверка формата и есть тест: `format:check`.
-- [ ] 2. Запустить `npm --prefix figma-plugin install --save-dev --save-exact oxfmt@0.84.0` — в `package.json` `"oxfmt": "0.84.0"`
-- [ ] 3. `figma-plugin/.oxfmtrc.json`:
+- [x] 1. Тест: не применим — проверка формата и есть тест: `format:check`.
+- [x] 2. Запустить `npm --prefix figma-plugin install --save-dev --save-exact oxfmt@0.84.0` — в `package.json` `"oxfmt": "0.84.0"`
+- [x] 3. `figma-plugin/.oxfmtrc.json`:
   ```json
   {
     "$schema": "./node_modules/oxfmt/configuration_schema.json",
@@ -487,9 +487,9 @@
       "format": "oxfmt 'src/**/*.ts'",
       "format:check": "oxfmt --check 'src/**/*.ts'"
   ```
-- [ ] 4. Запустить `npm --prefix figma-plugin run format` — `Finished in …ms on 14 files`
-- [ ] 5. Запустить `git status --short figma-plugin/src` — изменены 14 файлов: `bundle.ts`, `checklist.ts`, `code.ts`, `components.ts`, `defaults.ts`, `documentation.ts`, `foundation.ts`, `ids.ts`, `imports.ts`, `messages.ts`, `presets.ts`, `report.ts`, `samples.ts`, `ui.ts`; `render.ts` — нет. Отступ — 4 пробела (из `.editorconfig`)
-- [ ] 6. `.github/workflows/check.yml`, шаг «Плагин Figma» — было:
+- [x] 4. Запустить `npm --prefix figma-plugin run format` — `Finished in …ms on 14 files`
+- [x] 5. Запустить `git status --short figma-plugin/src` — изменены 14 файлов: `bundle.ts`, `checklist.ts`, `code.ts`, `components.ts`, `defaults.ts`, `documentation.ts`, `foundation.ts`, `ids.ts`, `imports.ts`, `messages.ts`, `presets.ts`, `report.ts`, `samples.ts`, `ui.ts`; `render.ts` — нет. Отступ — 4 пробела (из `.editorconfig`)
+- [x] 6. `.github/workflows/check.yml`, шаг «Плагин Figma» — было:
   ```yaml
           run: |
             npm ci
@@ -504,8 +504,8 @@
             npm run format:check
             npm run build
   ```
-- [ ] 7. Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] 8. Коммит «Код плагина форматирует oxfmt»
+- [x] 7. Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] 8. Коммит «Код плагина форматирует oxfmt»
 
 ### Задача 5: правила формата TS-FMT
 - Создать: `docs/project/typescript/formatting.md`
