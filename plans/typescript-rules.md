@@ -101,7 +101,7 @@
   - [x] Задача 5: правила формата TS-FMT
   - [x] Приёмка
 - PR 3: Oxlint с бейзлайном проверяет код плагина
-  - [ ] Задача 6: необработанный промис и «[object Object]» исправлены
+  - [x] Задача 6: необработанный промис и «[object Object]» исправлены
   - [ ] Задача 7: Oxlint — конфиг, скрипт, бейзлайн, шаг CI
   - [ ] Задача 8: правила Oxlint TS-LINT, TS-TEST-4, строки TS-FMT и TS-LINT в README раздела, команда `lint` в оглавлении
   - [ ] Приёмка
@@ -583,8 +583,8 @@
 
 Изменение поведения без автоматического теста: код обращается к Figma API (TS-TEST-2), проверка — в Figma до слияния (приёмка PR 3).
 
-- [ ] 1. Тест: не применим — Figma API, подставного нет (TS-TEST-2); проверка — `typecheck`, `build`, затем в Figma.
-- [ ] 2. `figma-plugin/src/code.ts` — было:
+- [x] 1. Тест: не применим — Figma API, подставного нет (TS-TEST-2); проверка — `typecheck`, `build`, затем в Figma.
+- [x] 2. `figma-plugin/src/code.ts` — было:
   ```ts
   figma.clientStorage.getAsync(URL_KEY).then((url) => send({ type: "url", url: typeof url === "string" ? url : "" }));
   ```
@@ -607,7 +607,7 @@
       send({ type: "url", url: typeof url === "string" ? url : "" });
   }
   ```
-- [ ] 3. `figma-plugin/src/documentation.ts` — после функции `later` (перед JSDoc «Фрагменты строки по подмножеству Markdown»):
+- [x] 3. `figma-plugin/src/documentation.ts` — после функции `later` (перед JSDoc «Фрагменты строки по подмножеству Markdown»):
   ```ts
   /** Поле контракта, если оно строка, иначе `fallback`: поле с объектом не превращается в «[object Object]». */
   function stringOr(value: unknown, fallback: string): string {
@@ -621,7 +621,7 @@
   - было `kind?.name ?? String(element.type ?? "—"),`, стало `kind?.name ?? stringOr(element.type, "—"),`;
   - было `String(element.description ?? own ?? "—"),`, стало `stringOr(element.description, own ?? "—"),`;
   - было `const name = String(element.name ?? (target ? target.name[0].toLowerCase() + target.name.slice(1) : ""));`, стало `const name = stringOr(element.name, target ? target.name[0].toLowerCase() + target.name.slice(1) : "");`.
-- [ ] 4. `figma-plugin/src/samples.ts` — было:
+- [x] 4. `figma-plugin/src/samples.ts` — было:
   ```ts
               const width =
                   (
@@ -643,9 +643,9 @@
                       >,
                   )[0]?.layout?.width?.sizing?.fixed?.custom?.value ?? 0;
   ```
-- [ ] 5. Запустить `npm --prefix figma-plugin run format` — затем `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] 6. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `python3 tools/bundle.py` — код выхода 0; `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] 7. Коммит «Плагин обрабатывает ошибку загрузки адреса и не выводит [object Object]»
+- [x] 5. Запустить `npm --prefix figma-plugin run format` — затем `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] 6. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `python3 tools/bundle.py` — код выхода 0; `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] 7. Коммит «Плагин обрабатывает ошибку загрузки адреса и не выводит [object Object]»
 
 ### Задача 7: Oxlint — конфиг, скрипт, бейзлайн, шаг CI
 - Создать: `figma-plugin/.oxlintrc.json`

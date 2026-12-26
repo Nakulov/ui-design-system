@@ -178,14 +178,12 @@ export class SamplesBuilder {
             card.counterAxisSizingMode = "FIXED";
             // Корень с фиксированной шириной больше карточки (например, страница документации) расширяет карточку.
             const width =
-                (
-                    Object.values(
-                        model as Record<
-                            string,
-                            { layout?: { width?: { sizing?: { fixed?: { custom?: { value?: number } } } } } }
-                        >,
-                    )[0]?.layout?.width?.sizing as { fixed?: { custom?: { value?: number } } } | undefined
-                )?.fixed?.custom?.value ?? 0;
+                Object.values(
+                    model as Record<
+                        string,
+                        { layout?: { width?: { sizing?: { fixed?: { custom?: { value?: number } } } } } }
+                    >,
+                )[0]?.layout?.width?.sizing?.fixed?.custom?.value ?? 0;
             const base = row.name === "Documentation" ? DOCUMENTATION_CARD_WIDTH : CARD_WIDTH;
             card.resize(Math.max(base, width + 2 * CARD_PADDING), card.height);
             card.paddingLeft = card.paddingRight = card.paddingTop = card.paddingBottom = CARD_PADDING;

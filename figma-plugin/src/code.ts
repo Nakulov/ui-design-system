@@ -17,13 +17,22 @@ let bundle: Bundle | undefined;
 const URL_KEY = "bundleUrl";
 
 figma.showUI(__html__, { width: 360, height: 560, themeColors: true });
-figma.clientStorage.getAsync(URL_KEY).then((url) => send({ type: "url", url: typeof url === "string" ? url : "" }));
+// Хранилище недоступно — окно показывает адрес по умолчанию, как без сохранённого адреса.
+sendUrl().catch(() => {
+    send({ type: "url", url: "" });
+});
 send({ type: "imports", imports: readImports() });
 sendChecklist();
 figma.on("currentpagechange", sendChecklist);
 
 function send(message: ToUi) {
     figma.ui.postMessage(message);
+}
+
+/** Адрес набора, сохранённый пользователем, — в окно; не сохранён — пустая строка, окно покажет адрес по умолчанию. */
+async function sendUrl() {
+    const url: unknown = await figma.clientStorage.getAsync(URL_KEY);
+    send({ type: "url", url: typeof url === "string" ? url : "" });
 }
 
 /** Ручные пункты Release Checklist открытой страницы (docs/project/figma/documentation.md, «Release Checklist»). */

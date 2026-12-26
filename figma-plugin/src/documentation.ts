@@ -57,6 +57,11 @@ function later(a: string | undefined, b: string | undefined): boolean {
     return false;
 }
 
+/** Поле контракта, если оно строка, иначе `fallback`: поле с объектом не превращается в «[object Object]». */
+function stringOr(value: unknown, fallback: string): string {
+    return typeof value === "string" ? value : fallback;
+}
+
 /** Фрагменты строки по подмножеству Markdown: код, жирный, ссылка (docs/project/figma/manifest.md, «Источники текстов»). */
 function inline(text: string): Span[] {
     const spans: Span[] = [];
@@ -261,9 +266,9 @@ export class DocumentationBuilder {
                 const items = prop.items as Record<string, unknown> | undefined;
                 const type =
                     prop.type === "array"
-                        ? `${target(items?.$ref)?.name ?? items?.type}[]`
+                        ? `${target(items?.$ref)?.name ?? stringOr(items?.type, "—")}[]`
                         : (target(prop.$ref)?.name ?? String(prop.type));
-                return row(String(prop.name), type, String(prop.description ?? ""), prop.releaseVersions);
+                return row(String(prop.name), type, stringOr(prop.description, ""), prop.releaseVersions);
             });
         }
         // Описание варианта — `description` элемента, а без него — вспомогательного определения сущности (format.md,
@@ -271,13 +276,13 @@ export class DocumentationBuilder {
         const directory = id.slice(0, id.lastIndexOf("/") + 1);
         return (contract.oneOf as Record<string, unknown>[]).map((element) => {
             const kind = target(element.$ref);
-            const name = String(element.name ?? (kind ? kind.name[0].toLowerCase() + kind.name.slice(1) : ""));
+            const name = stringOr(element.name, kind ? kind.name[0].toLowerCase() + kind.name.slice(1) : "");
             const own =
                 typeof element.$ref === "string" && element.$ref.startsWith(directory) ? kind?.description : undefined;
             return row(
                 name,
-                kind?.name ?? String(element.type ?? "—"),
-                String(element.description ?? own ?? "—"),
+                kind?.name ?? stringOr(element.type, "—"),
+                stringOr(element.description, own ?? "—"),
                 element.releaseVersions ?? kind?.releaseVersions,
             );
         });
@@ -351,7 +356,7 @@ export class DocumentationBuilder {
                 }
                 continue;
             }
-            const name = String(element.name ?? (target ? target.name[0].toLowerCase() + target.name.slice(1) : ""));
+            const name = stringOr(element.name, target ? target.name[0].toLowerCase() + target.name.slice(1) : "");
             level(name, element, inside(element.$ref));
         }
         return result;
