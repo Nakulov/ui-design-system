@@ -1,3 +1,4 @@
+/* oxlint-disable max-lines -- бейзлайн */
 // Построение foundation в Figma: коллекции переменных, текстовые стили, стили эффектов, компоненты символов
 // (docs/project/figma/mapping.md, «Foundation-сущности»; docs/project/figma/figma-json.md, «Файл foundation-сущности»;
 // docs/project/figma/update.md, «Правила»).
@@ -69,6 +70,7 @@ function figmaValue(raw: Raw, kind: Kind, variables: Map<Id, Variable>): Variabl
         if (!target) throw new Error(`нет переменной цели алиаса ${raw.alias}`);
         return figma.variables.createVariableAlias(target);
     }
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
     return kind === "COLOR" ? rgba(raw as string) : raw;
 }
 
@@ -96,6 +98,7 @@ export class FoundationBuilder {
         await this.index();
         const specs = this.collectionSpecs();
         // Сначала коллекции без алиасов — цели алиасов (палитра), затем остальные.
+        // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
         const ordered = [...specs].sort((a, b) => Number(this.hasAliases(a)) - Number(this.hasAliases(b)));
         for (const spec of ordered) this.syncCollection(spec);
         await this.syncTextStyles();
@@ -130,6 +133,7 @@ export class FoundationBuilder {
 
     /** Коллекции: простые величины, параметры типографики и Elevation
      * (docs/project/figma/mapping.md, «Foundation-сущности»). */
+    // oxlint-disable-next-line max-lines-per-function -- бейзлайн
     collectionSpecs(): CollectionSpec[] {
         const specs: CollectionSpec[] = [];
         for (const [id, values] of this.entities()) {
@@ -149,7 +153,9 @@ export class FoundationBuilder {
                         ref: `${id}#${variant}`,
                         name: `${base}/${variant}`,
                         kind,
+                        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                         values: modeValues(values, variant, modes) as Record<string, Raw>,
+                        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                         scopes: internal ? [] : ((project?.scopes ?? []) as VariableScope[]),
                         hidden: internal || project?.publish === false,
                     })),
@@ -167,6 +173,7 @@ export class FoundationBuilder {
                             values: Object.fromEntries(
                                 Object.entries(modeValues(values, variant, modes)).map(([mode, style]) => [
                                     mode,
+                                    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                                     (style as Typography)[p.param as keyof Typography] ?? 0,
                                 ]),
                             ),
@@ -188,6 +195,7 @@ export class FoundationBuilder {
                             values: Object.fromEntries(
                                 Object.entries(modeValues(values, variant, modes)).map(([mode, style]) => [
                                     mode,
+                                    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                                     (style as Elevation)[p.param as keyof Elevation] ?? 0,
                                 ]),
                             ),
@@ -222,6 +230,7 @@ export class FoundationBuilder {
         const ids = new Map<string, string>();
         const existing = new Map(collection.modes.map((m) => [m.name, m.modeId]));
         const first = collection.modes[0];
+        // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
         if (!existing.has(modes[0]) && first && !modes.includes(first.name)) {
             collection.renameMode(first.modeId, modes[0]);
             existing.delete(first.name);
@@ -229,12 +238,15 @@ export class FoundationBuilder {
         }
         for (const mode of modes) {
             const id = existing.get(mode);
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             if (id) ids.set(mode, id);
             else {
                 try {
                     ids.set(mode, collection.addMode(mode));
                 } catch (e) {
+                    // oxlint-disable-next-line preserve-caught-error -- бейзлайн
                     throw new Error(
+                        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                         `Коллекция ${collection.name}: не удалось добавить режим «${mode}». Число режимов ограничено тарифом Figma (${(e as Error).message})`,
                     );
                 }
@@ -264,10 +276,12 @@ export class FoundationBuilder {
         variable.scopes = spec.scopes;
         variable.hiddenFromPublishing = spec.hidden;
         for (const [mode, raw] of Object.entries(spec.values)) {
+            // oxlint-disable-next-line typescript/no-non-null-assertion -- бейзлайн
             variable.setValueForMode(modeIds.get(mode)!, figmaValue(raw, spec.kind, this.variables));
         }
         if (isNew) this.report.created("переменные");
         else if (
+            // oxlint-disable-next-line no-negated-condition, unicorn/no-negated-condition -- бейзлайн
             before !==
             JSON.stringify([variable.name, variable.scopes, variable.hiddenFromPublishing, variable.valuesByMode])
         )
@@ -281,6 +295,7 @@ export class FoundationBuilder {
 
     /** Текстовые стили, привязанные к переменным параметров
      * (docs/project/figma/mapping.md, «Foundation-сущности»). */
+    // oxlint-disable-next-line max-lines-per-function -- бейзлайн
     private async syncTextStyles() {
         const entity = this.entity("TypographyStyle");
         if (!entity) return;
@@ -288,9 +303,11 @@ export class FoundationBuilder {
         const base = prefix(this.bundle.contracts[id].name);
         const existing = new Map((await figma.getLocalTextStylesAsync()).map((s) => [ref(s), s]));
         for (const [variant, raw] of Object.entries(values.modes[0].values)) {
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             const value = raw as Typography;
             const font = { family: value.fontFamily, style: FONT_STYLE[value.fontWeight] ?? "Regular" };
             try {
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 await figma.loadFontAsync(font);
             } catch {
                 this.report.warn(`Стиль ${base}/${variant} пропущен: нет шрифта ${font.family} ${font.style}`);
@@ -324,6 +341,7 @@ export class FoundationBuilder {
             }
             if (isNew) this.report.created("текстовые стили");
             else if (
+                // oxlint-disable-next-line no-negated-condition, unicorn/no-negated-condition -- бейзлайн
                 before !==
                 JSON.stringify([
                     style.name,
@@ -348,6 +366,7 @@ export class FoundationBuilder {
         const base = prefix(this.bundle.contracts[id].name);
         const existing = new Map((await figma.getLocalEffectStylesAsync()).map((s) => [ref(s), s]));
         for (const [variant, raw] of Object.entries(values.modes[0].values)) {
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             const value = raw as Elevation;
             let effect: Effect = {
                 type: "DROP_SHADOW",
@@ -374,6 +393,7 @@ export class FoundationBuilder {
             style.name = `${base}/${variant}`;
             style.effects = [effect];
             if (isNew) this.report.created("стили эффектов");
+            // oxlint-disable-next-line no-negated-condition, unicorn/no-negated-condition -- бейзлайн
             else if (before !== JSON.stringify([style.name, style.effects])) this.report.updated("стили эффектов");
             else this.report.unchanged("стили эффектов");
         }
@@ -432,6 +452,7 @@ export class FoundationBuilder {
                 mark(component, iconRef);
                 area.appendChild(component);
             }
+            // oxlint-disable-next-line unicorn/no-useless-spread -- бейзлайн
             for (const child of [...component.children]) child.remove();
             // Рисунок в собственном размере SVG; вектор сохраняет положение внутри рамки рисунка.
             const drawing = figma.createNodeFromSvg(icon.svg);
@@ -456,6 +477,7 @@ export class FoundationBuilder {
     }
 
     /** Удаление объектов, исчезнувших из контрактов, с отчётом об использованиях (docs/project/figma/update.md, «Правила»). */
+    // oxlint-disable-next-line complexity, max-lines-per-function -- бейзлайн
     private async deleteStale(specs: CollectionSpec[]) {
         const wanted = new Set<Id>([
             ...specs.map((s) => s.ref),
@@ -468,21 +490,25 @@ export class FoundationBuilder {
                     id: variable.id,
                     name: variable.name,
                     kind: "переменные",
+                    // oxlint-disable-next-line typescript/no-confusing-void-expression -- бейзлайн
                     remove: () => variable.remove(),
                 });
         }
         const typography = this.entity("TypographyStyle")?.[0];
         const elevation = this.entity("ElevationStyle")?.[0];
         const styleRefs = (entity: Id | undefined) =>
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             new Set(entity ? Object.keys(this.bundle.values[entity].modes[0].values).map((v) => `${entity}#${v}`) : []);
         const textRefs = styleRefs(typography);
         const effectRefs = styleRefs(elevation);
         for (const style of await figma.getLocalTextStylesAsync()) {
             if (ref(style) && !textRefs.has(ref(style)))
+                // oxlint-disable-next-line typescript/no-confusing-void-expression -- бейзлайн
                 stale.push({ id: style.id, name: style.name, kind: "текстовые стили", remove: () => style.remove() });
         }
         for (const style of await figma.getLocalEffectStylesAsync()) {
             if (ref(style) && !effectRefs.has(ref(style)))
+                // oxlint-disable-next-line typescript/no-confusing-void-expression -- бейзлайн
                 stale.push({ id: style.id, name: style.name, kind: "стили эффектов", remove: () => style.remove() });
         }
         const page = figma.root.children.find((p) => ref(p) === ICON);
@@ -492,6 +518,7 @@ export class FoundationBuilder {
                     id: component.id,
                     name: component.name,
                     kind: "символы",
+                    // oxlint-disable-next-line typescript/no-confusing-void-expression -- бейзлайн
                     remove: () => component.remove(),
                 });
             }
@@ -527,6 +554,7 @@ async function findUsages(ids: Set<string>): Promise<Map<string, string[]>> {
     const aliases = (value: unknown, where: string) => {
         JSON.stringify(value, (key, item) => {
             if (key === "id" && typeof item === "string") add(item, where);
+            // oxlint-disable-next-line typescript/no-unsafe-return -- бейзлайн
             return item;
         });
     };
@@ -540,10 +568,12 @@ async function findUsages(ids: Set<string>): Promise<Map<string, string[]>> {
             if ("strokes" in node) aliases(node.strokes, where);
             if ("effects" in node) aliases(node.effects, where);
             for (const key of ["fillStyleId", "strokeStyleId", "effectStyleId", "textStyleId"] as const) {
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 const value = (node as unknown as Record<string, unknown>)[key];
                 if (typeof value === "string") add(value, where);
             }
             if (node.type === "INSTANCE") {
+                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 const main = await node.getMainComponentAsync();
                 if (main) add(main.id, where);
             }

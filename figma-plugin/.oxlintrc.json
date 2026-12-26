@@ -1,0 +1,48 @@
+{
+  // Основа и исключения — docs/project/typescript/lint.md: у каждого исключения тот же ID.
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error"
+  },
+  "rules": {
+    // TS-LINT-3: из restriction — только эти три.
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "complexity": ["error", { "max": 20 }],
+    // TS-LINT-4
+    "max-lines": ["error", { "max": 300, "skipComments": true }],
+    "max-lines-per-function": ["error", { "max": 50, "skipComments": true }],
+    // TS-LINT-1
+    "typescript/prefer-readonly-parameter-types": "off",
+    // TS-LINT-5
+    "unicorn/prefer-dom-node-append": "off",
+    "unicorn/require-post-message-target-origin": "off",
+    // TS-LINT-6
+    "unicorn/prefer-top-level-await": "off"
+  },
+  "overrides": [
+    {
+      // TS-TEST-4
+      "files": ["src/**/*.test.ts"],
+      "rules": {
+        "typescript/no-floating-promises": [
+          "error",
+          { "allowForKnownSafeCalls": [{ "from": "package", "package": "node:test", "name": ["test", "describe"] }] }
+        ]
+      }
+    },
+    {
+      // TS-LINT-5: окно — DOM, правила о DOM в нём действуют.
+      "files": ["src/ui.ts"],
+      "rules": {
+        "unicorn/prefer-dom-node-append": "error",
+        "unicorn/require-post-message-target-origin": "error"
+      }
+    }
+  ],
+  // TS-LINT-7
+  "ignorePatterns": ["src/render.ts"]
+}

@@ -131,6 +131,7 @@ const SECTIONS = [
 
 /** Сравнение сборки в файле с открытым набором (docs/project/figma/update.md, «Метка сборки»). */
 export function compare(built: Source, bundle: Source): string {
+    // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
     if (built.dirty || bundle.dirty || !built.commit || !bundle.commit) return "нельзя сравнить";
     if (built.commit === bundle.commit) return "совпадает";
     const difference = Date.parse(built.committedAt ?? "") - Date.parse(bundle.committedAt ?? "");
@@ -169,9 +170,11 @@ export function readBundle(data: unknown, origin: Origin): { bundle: Bundle; sum
     if (missing.length > 0) {
         return { error: `В наборе нет разделов: ${missing.join(", ")}` };
     }
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
     const bundle = candidate as Bundle;
     if (!Array.isArray(bundle.checklist.items)) return { error: "В наборе нет пунктов чеклиста: checklist.items" };
     // У чеклиста считаются пункты, у остальных разделов — ключи.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
     const counts = Object.fromEntries(
         SECTIONS.map((key) => [
             key,

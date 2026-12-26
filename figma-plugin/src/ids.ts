@@ -34,6 +34,7 @@ export function isMain(id: string): boolean {
 
 /** Префикс имён в Figma: имя контракта в lowerCamelCase без суффикса Role (`spacing/xs2`, `color/primary`). */
 export function prefix(contractName: string): string {
+    // oxlint-disable-next-line require-unicode-regexp -- бейзлайн
     const name = contractName.replace(/Role$/, "");
     return name[0].toLowerCase() + name.slice(1);
 }

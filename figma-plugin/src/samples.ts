@@ -18,15 +18,18 @@ const DOCUMENTATION_CARD_WIDTH = 600;
 const CARD_PADDING = 16;
 const LABEL_FONT: FontName = { family: "Inter", style: "Regular" };
 /** Образцы, сгенерированные из контракта (docs/project/contracts/files.md, «Образцы»): проверяют ветки ядра, а не вид. */
+// oxlint-disable-next-line unicorn/prefer-set-has -- бейзлайн
 const GENERATED = ["min", "max"];
 /** Строка элементов оформления, превью и демонстраций документации (docs/project/figma/documentation.md, «Библиотека оформления»). */
 const DOCUMENTATION = "figma/documentation/elements";
 /** Превью и демонстрации лежат в сущности и подписываются с ней: `Documentation#layout/widthSizing`,
  *  `Documentation#spacing/preview`; элементы оформления — по имени: `Documentation#heading`. */
+// oxlint-disable-next-line require-unicode-regexp -- бейзлайн
 const IN_ENTITY = /^[a-z][A-Za-z0-9]*\/([a-z][A-Za-z0-9]*)\/(?:demos\/)?([a-z][A-Za-z0-9]*)$/;
 
 function label(key: string): string {
     const match = key.startsWith(DOCUMENTATION) ? null : IN_ENTITY.exec(key);
+    // oxlint-disable-next-line typescript/no-non-null-assertion -- бейзлайн
     return match ? `${match[1]}/${match[2]}` : key.split("/").pop()!;
 }
 
@@ -36,9 +39,11 @@ type Row = { id: Id; name: string; cards: [string, string, unknown][] };
 /** Модель элемента с подставленными дырками; дырка-список внутри массива разворачивается. */
 export function fill(node: unknown, values: Record<string, unknown>): unknown {
     const hole = (item: unknown) => typeof item === "string" && item.startsWith("$") && item.slice(1) in values;
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
     if (hole(node)) return values[(node as string).slice(1)];
     if (Array.isArray(node))
         return node.flatMap((item) =>
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             hole(item) && Array.isArray(fill(item, values)) ? (fill(item, values) as unknown[]) : [fill(item, values)],
         );
     if (typeof node === "object" && node !== null)
@@ -87,6 +92,7 @@ export class SamplesBuilder {
             row.name = group.name;
             autoLayout(row, "HORIZONTAL", 24);
             row.counterAxisAlignItems = "MIN";
+            // oxlint-disable-next-line no-await-in-loop -- бейзлайн
             await this.cards(row, group.cards, tokens);
         }
         for (const row of rows.values()) {
@@ -104,6 +110,7 @@ export class SamplesBuilder {
             name,
             model,
         ]);
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         return cards.length ? [{ id: SCREENS_ROW, name: "Screens", cards }] : [];
     }
 
@@ -131,7 +138,9 @@ export class SamplesBuilder {
                 ),
             ]),
         };
+        // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
         const ordered = [...groups.values()].sort((a, b) => a.id.localeCompare(b.id));
+        // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         if (documentation.cards.length) ordered.push(documentation);
         return ordered;
     }
@@ -162,6 +171,7 @@ export class SamplesBuilder {
     /** Карточки образцов и экранов: подпись (`<Компонент>#<образец>` или имя экрана) и отрисованная модель. */
     private async cards(row: FrameNode, samples: [string, string, unknown][], tokens: Tokens) {
         const cards = new Map(row.children.filter((n): n is FrameNode => n.type === "FRAME").map((n) => [ref(n), n]));
+        // oxlint-disable-next-line no-shadow -- бейзлайн
         for (const [key, label, model] of samples) {
             let card = cards.get(key);
             cards.delete(key);
@@ -179,6 +189,7 @@ export class SamplesBuilder {
             // Корень с фиксированной шириной больше карточки (например, страница документации) расширяет карточку.
             const width =
                 Object.values(
+                    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                     model as Record<
                         string,
                         { layout?: { width?: { sizing?: { fixed?: { custom?: { value?: number } } } } } }
@@ -193,11 +204,13 @@ export class SamplesBuilder {
             this.label(card, GENERATED.includes(key.split("#")[1]) ? `${label} · сгенерирован` : label, tokens);
             // Слои обновляются на месте по месту в модели (docs/project/figma/render.md, «Общие правила»).
             const reuse = new Map<string, SceneNode>();
+            // oxlint-disable-next-line unicorn/no-useless-spread -- бейзлайн
             for (const node of [...card.children]) {
                 if (ref(node, "role") === "label") continue;
                 if (ref(node, "slot")) reuse.set(ref(node, "slot"), node);
                 else node.remove();
             }
+            // oxlint-disable-next-line no-await-in-loop -- бейзлайн
             await new Renderer(tokens, this.report, label).draw(model, card, reuse);
             for (const node of reuse.values()) node.remove();
         }
@@ -208,6 +221,7 @@ export class SamplesBuilder {
     }
 
     private label(card: FrameNode, text: string, tokens: Tokens) {
+        // oxlint-disable-next-line no-shadow -- бейзлайн
         let label = child(card, (n): n is TextNode => n.type === "TEXT" && ref(n, "role") === "label");
         if (!label) {
             label = figma.createText();

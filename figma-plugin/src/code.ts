@@ -40,6 +40,7 @@ function sendChecklist() {
     send({ type: "checklist", checklist: view(bundle, figma.currentPage) });
 }
 
+// oxlint-disable-next-line typescript/no-misused-promises, typescript/strict-void-return, unicorn/prefer-add-event-listener -- бейзлайн
 figma.ui.onmessage = async (message: ToPlugin) => {
     if (message.type === "load") load(message.text, message.origin);
     else if (message.type === "saveUrl")
@@ -74,6 +75,7 @@ figma.ui.onmessage = async (message: ToPlugin) => {
         const key = String(message.number);
         await check((checks, current) => {
             const { [key]: old, ...rest } = checks;
+            // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             return old ? rest : { ...checks, [key]: current };
         });
     } else if (message.type === "resetChecks") await check(() => ({}));
@@ -85,6 +87,7 @@ async function check(change: (checks: Checks, current: Checks[string]) => Checks
     try {
         await new DocumentationBuilder(bundle).updateChecks(figma.currentPage, change);
     } catch (e) {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         send({ type: "error", message: `Отметки не изменены: ${(e as Error).message}` });
     }
     sendChecklist();
@@ -105,6 +108,7 @@ async function run(key: Build, busy: string, done: string, failed: string, build
         send({ type: "report", title: done, report: report.data() });
         figma.notify(done);
     } catch (e) {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         send({ type: "error", message: `${failed}: ${(e as Error).message}` });
     }
     sendChecklist();
@@ -115,6 +119,7 @@ function load(text: string, origin: Origin) {
     try {
         data = JSON.parse(text);
     } catch (e) {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         send({ type: "error", message: `Некорректный JSON: ${(e as Error).message}` });
         return;
     }

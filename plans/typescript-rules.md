@@ -102,7 +102,7 @@
   - [x] Приёмка
 - PR 3: Oxlint с бейзлайном проверяет код плагина
   - [x] Задача 6: необработанный промис и «[object Object]» исправлены
-  - [ ] Задача 7: Oxlint — конфиг, скрипт, бейзлайн, шаг CI
+  - [x] Задача 7: Oxlint — конфиг, скрипт, бейзлайн, шаг CI
   - [ ] Задача 8: правила Oxlint TS-LINT, TS-TEST-4, строки TS-FMT и TS-LINT в README раздела, команда `lint` в оглавлении
   - [ ] Приёмка
 
@@ -651,9 +651,9 @@
 - Создать: `figma-plugin/.oxlintrc.json`
 - Изменить: `figma-plugin/package.json`, `package-lock.json`, `.github/workflows/check.yml`, 12 файлов `figma-plugin/src/*.ts` — бейзлайн
 
-- [ ] 1. Тест: не применим — конфиг и бейзлайн; проверка — `lint`.
-- [ ] 2. Запустить `npm --prefix figma-plugin install --save-dev --save-exact oxlint@1.99.0 oxlint-tsgolint@7.0.2009` — в `package.json` `"oxlint": "1.99.0"`, `"oxlint-tsgolint": "7.0.2009"`
-- [ ] 3. `figma-plugin/.oxlintrc.json`:
+- [x] 1. Тест: не применим — конфиг и бейзлайн; проверка — `lint`.
+- [x] 2. Запустить `npm --prefix figma-plugin install --save-dev --save-exact oxlint@1.99.0 oxlint-tsgolint@7.0.2009` — в `package.json` `"oxlint": "1.99.0"`, `"oxlint-tsgolint": "7.0.2009"`
+- [x] 3. `figma-plugin/.oxlintrc.json`:
   ```jsonc
   {
     // Основа и исключения — docs/project/typescript/lint.md: у каждого исключения тот же ID.
@@ -709,8 +709,8 @@
       "format:check": "oxfmt --check 'src/**/*.ts'",
       "lint": "oxlint --type-aware --deny-warnings --report-unused-disable-directives src"
   ```
-- [ ] 4. Запустить `npm --prefix figma-plugin run lint` — падает: `src/<файл>.ts:<строка>:<столбец>: error …` по 12 файлам, `render.ts` среди них нет; `src/code.ts:20` `no-floating-promises` и `documentation.ts` `no-base-to-string` — нет (исправлены в задаче 6)
-- [ ] 5. Скрипт бейзлайна — Write во временную папку сессии `<временная папка>/baseline.mjs` (в репозиторий не идёт):
+- [x] 4. Запустить `npm --prefix figma-plugin run lint` — падает: `src/<файл>.ts:<строка>:<столбец>: error …` по 12 файлам, `render.ts` среди них нет; `src/code.ts:20` `no-floating-promises` и `documentation.ts` `no-base-to-string` — нет (исправлены в задаче 6)
+- [x] 5. Скрипт бейзлайна — Write во временную папку сессии `<временная папка>/baseline.mjs` (в репозиторий не идёт):
   ```js
   // Бейзлайн Oxlint (TS-LINT-2): перед строкой с замечаниями — `// oxlint-disable-next-line <правила> -- бейзлайн`,
   // замечание `max-lines` — `/* oxlint-disable max-lines -- бейзлайн */` первой строкой файла: Oxlint ставит его на конец
@@ -762,9 +762,9 @@
       console.log(`${filename}: ${[...lines.values()].reduce((sum, rules) => sum + rules.size, 0)} замечаний`);
   }
   ```
-- [ ] 6. Запустить `node <временная папка>/baseline.mjs figma-plugin` — 12 строк `src/<файл>.ts: N замечаний`, в сумме ≈ 301 (опыт при плане: `documentation.ts` 73, `presets.ts` 46, `checklist.ts` 38, `components.ts` 37, `foundation.ts` 34, `ui.ts` 31, `samples.ts` 14, `defaults.ts` 13, `code.ts` 7, `imports.ts` 4, `bundle.ts` 3, `ids.ts` 1)
-- [ ] 7. Запустить `npm --prefix figma-plugin run format` — oxfmt переносит часть комментариев бейзлайна
-- [ ] 8. Запустить `npm --prefix figma-plugin run lint` — ожидаемо одно расхождение после переноса: `documentation.ts` в методе `grid` — `error typescript(no-unsafe-type-assertion)` на строке `(example.demo ? … ) as Model;` и `Unused oxlint-disable directive` над `const preview =`. Правка — было:
+- [x] 6. Запустить `node <временная папка>/baseline.mjs figma-plugin` — 12 строк `src/<файл>.ts: N замечаний`, в сумме ≈ 301 (опыт при плане: `documentation.ts` 73, `presets.ts` 46, `checklist.ts` 38, `components.ts` 37, `foundation.ts` 34, `ui.ts` 31, `samples.ts` 14, `defaults.ts` 13, `code.ts` 7, `imports.ts` 4, `bundle.ts` 3, `ids.ts` 1)
+- [x] 7. Запустить `npm --prefix figma-plugin run format` — oxfmt переносит часть комментариев бейзлайна
+- [x] 8. Запустить `npm --prefix figma-plugin run lint` — ожидаемо одно расхождение после переноса: `documentation.ts` в методе `grid` — `error typescript(no-unsafe-type-assertion)` на строке `(example.demo ? … ) as Model;` и `Unused oxlint-disable directive` над `const preview =`. Правка — было:
   ```ts
               // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
               const preview =
@@ -776,8 +776,8 @@
                   // oxlint-disable-next-line typescript/no-non-null-assertion, typescript/no-unsafe-type-assertion, typescript/strict-boolean-expressions -- бейзлайн
   ```
   Другие расхождения того же вида (замечание без подавления и `Unused oxlint-disable directive` рядом) — так же: правила переносятся в комментарий прямо над строкой замечания, лишний комментарий удаляется; ⚠️ в «Прогрессе», если такие были
-- [ ] 9. Запустить `npm --prefix figma-plugin run lint` — код выхода 0, вывода oxlint нет; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] 10. `.github/workflows/check.yml`, шаг «Плагин Figma» — было:
+- [x] 9. Запустить `npm --prefix figma-plugin run lint` — код выхода 0, вывода oxlint нет; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run build` — `⚡ Done`
+- [x] 10. `.github/workflows/check.yml`, шаг «Плагин Figma» — было:
   ```yaml
             npm run format:check
             npm run build
@@ -788,7 +788,7 @@
             npm run lint
             npm run build
   ```
-- [ ] 11. Коммит «Oxlint с бейзлайном проверяет код плагина»
+- [x] 11. Коммит «Oxlint с бейзлайном проверяет код плагина»
 
 ### Задача 8: правила Oxlint TS-LINT, TS-TEST-4, строки TS-FMT и TS-LINT в README раздела, команда `lint` в оглавлении
 - Создать: `docs/project/typescript/lint.md`
