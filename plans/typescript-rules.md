@@ -99,7 +99,7 @@
 - PR 2: код плагина форматирует oxfmt
   - [x] Задача 4: oxfmt — конфиг, скрипты, разовое форматирование, шаг CI
   - [x] Задача 5: правила формата TS-FMT
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: Oxlint с бейзлайном проверяет код плагина
   - [ ] Задача 6: необработанный промис и «[object Object]» исправлены
   - [ ] Задача 7: Oxlint — конфиг, скрипт, бейзлайн, шаг CI
@@ -569,7 +569,7 @@
 - [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
 - [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
 - [x] Запустить `npm --prefix figma-plugin run build` — `⚡ Done`
-- [ ] Что даёт этот PR — проверено: `git diff origin/long/453-typescript-rules --stat -- figma-plugin/src` — 14 файлов, `render.ts` среди них нет; `git diff origin/long/453-typescript-rules -w --stat -- figma-plugin/src` заметно меньше — правка в основном отступы и переносы
+- [x] Что даёт этот PR — проверено: `git diff origin/long/453-typescript-rules --stat -- figma-plugin/src` — 14 файлов, `render.ts` среди них нет; `git diff origin/long/453-typescript-rules -w --stat -- figma-plugin/src` заметно меньше — правка в основном отступы и переносы
 - [x] Крайние случаи: отступ 4 пробела — oxfmt взял его из `.editorconfig`
 - [x] Проверка в Figma по `docs/project/figma/check.md` — до слияния, сценарий — в «Вручную» PR: тот же прогон, что в приёмке PR 1 — пять кнопок сборки без ошибок, отчёт как на `dev` (форматирование не меняет поведения) — ✋ вручную: не автоматизируется, проверяет человек
 
