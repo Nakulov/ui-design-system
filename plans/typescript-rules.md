@@ -94,7 +94,7 @@
 - PR 1: код и конфиги TypeScript готовы к тестам `node --test`
   - [x] Задача 1: свойства в параметрах конструкторов — явные поля
   - [x] Задача 2: Node 26 и программы TypeScript для кода, окна и тестов
-  - [ ] Задача 3: правила тестов в `docs/project/typescript/`
+  - [x] Задача 3: правила тестов в `docs/project/typescript/`
   - [ ] Приёмка
 - PR 2: код плагина форматирует oxfmt
   - [ ] Задача 4: oxfmt — конфиг, скрипты, разовое форматирование, шаг CI
@@ -349,8 +349,8 @@
 - Создать: `docs/project/typescript/README.md`, `docs/project/typescript/testing.md`
 - Изменить: `docs/project/README.md:14`, `docs/project/architecture/figma-plugin.md:31`, `docs/project/figma/plugin.md:7`
 
-- [ ] 1. Тест: не применим — документация.
-- [ ] 2. `docs/project/typescript/README.md`:
+- [x] 1. Тест: не применим — документация.
+- [x] 2. `docs/project/typescript/README.md`:
   ````markdown
   # Код и тесты TypeScript
 
@@ -438,11 +438,11 @@
   }
   ```
   ````
-- [ ] 3. `docs/project/README.md` — после строки «меняешь плагин в `figma-plugin/`» (`:14`) новая строка:
+- [x] 3. `docs/project/README.md` — после строки «меняешь плагин в `figma-plugin/`» (`:14`) новая строка:
   ```markdown
   | пишешь или правишь код или тесты TypeScript в `figma-plugin/` | [typescript/README.md](typescript/README.md), затем файлы из его таблицы | `typecheck` |
   ```
-- [ ] 4. `docs/project/architecture/figma-plugin.md:31` — было:
+- [x] 4. `docs/project/architecture/figma-plugin.md:31` — было:
   ```markdown
   - Окно и основной поток — две программы TypeScript: `tsconfig.ui.json` и `tsconfig.json`. Типы DOM и Figma вместе несовместимы. Между собой программы общаются только через `messages.ts`.
   ```
@@ -450,11 +450,11 @@
   ```markdown
   - Окно, основной поток и тесты — три программы TypeScript: `tsconfig.ui.json`, `tsconfig.code.json` и `tsconfig.test.json`. `tsconfig.json` только ссылается на них: по нему редактор и Oxlint находят программу файла. Типы DOM и Figma, Figma и Node вместе несовместимы. Окно и основной поток общаются только через `messages.ts`.
   ```
-- [ ] 5. `docs/project/figma/plugin.md:7` — было `Нужен Node из \`figma-plugin/.nvmrc\`. Команды — из корня репозитория:`, стало:
+- [x] 5. `docs/project/figma/plugin.md:7` — было `Нужен Node из \`figma-plugin/.nvmrc\`. Команды — из корня репозитория:`, стало:
   ```markdown
   Нужен Node из `figma-plugin/.nvmrc` — 26 и новее: тесты `node --test` запускают TypeScript без сборки. Команды — из корня репозитория:
   ```
-- [ ] 6. Коммит «Правила тестов TypeScript в правилах проекта»
+- [x] 6. Коммит «Правила тестов TypeScript в правилах проекта»
 
 ### Приёмка
 - [ ] Запустить `npm --prefix figma-plugin ci` — `added N packages`, код выхода 0
