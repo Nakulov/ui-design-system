@@ -57,8 +57,13 @@ function child<T extends SceneNode>(parent: ChildrenMixin, test: (node: SceneNod
 
 export class SamplesBuilder {
   private readonly report = new Report();
+  private readonly bundle: Bundle;
+  private readonly kind: Kind;
 
-  constructor(private readonly bundle: Bundle, private readonly kind: Kind = SAMPLES) {}
+  constructor(bundle: Bundle, kind: Kind = SAMPLES) {
+    this.bundle = bundle;
+    this.kind = kind;
+  }
 
   async build(): Promise<Report> {
     const tokens = await Tokens.load(this.bundle);

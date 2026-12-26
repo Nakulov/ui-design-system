@@ -92,7 +92,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: код и конфиги TypeScript готовы к тестам `node --test`
-  - [ ] Задача 1: свойства в параметрах конструкторов — явные поля
+  - [x] Задача 1: свойства в параметрах конструкторов — явные поля
   - [ ] Задача 2: Node 26 и программы TypeScript для кода, окна и тестов
   - [ ] Задача 3: правила тестов в `docs/project/typescript/`
   - [ ] Приёмка
@@ -117,8 +117,8 @@
 
 Рефакторинг без изменения поведения: `erasableSyntaxOnly` (задача 2) запрещает свойства в параметрах конструктора — TS1294, а Node без сборки их не запускает.
 
-- [ ] 1. Тест: не применим — тестов в плагине нет, код конструкторов обращается к Figma API (TS-TEST-2); проверка — `typecheck` и `build`.
-- [ ] 2. Код. `figma-plugin/src/render.ts`, класс `Tokens` — было:
+- [x] 1. Тест: не применим — тестов в плагине нет, код конструкторов обращается к Figma API (TS-TEST-2); проверка — `typecheck` и `build`.
+- [x] 2. Код. `figma-plugin/src/render.ts`, класс `Tokens` — было:
   ```ts
   export class Tokens {
     private constructor(
@@ -279,9 +279,9 @@
       this.contracts = contracts;
       this.components
   ```
-- [ ] 3. Запустить `grep -rnE "constructor\((private|public|protected|readonly)" figma-plugin/src` — вывода нет, код выхода 1
-- [ ] 4. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; затем `npm --prefix figma-plugin run build` — `dist/code.js` и `⚡ Done`
-- [ ] 5. Коммит «Свойства в параметрах конструкторов плагина — явные поля»
+- [x] 3. Запустить `grep -rnE "constructor\((private|public|protected|readonly)" figma-plugin/src` — вывода нет, код выхода 1
+- [x] 4. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; затем `npm --prefix figma-plugin run build` — `dist/code.js` и `⚡ Done`
+- [x] 5. Коммит «Свойства в параметрах конструкторов плагина — явные поля»
 
 ### Задача 2: Node 26 и программы TypeScript для кода, окна и тестов
 - Изменить: `figma-plugin/tsconfig.json` — корень со ссылками

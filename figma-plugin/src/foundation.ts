@@ -66,8 +66,11 @@ export class FoundationBuilder {
   private variables = new Map<Id, Variable>();
   private collections = new Map<Id, VariableCollection>();
   private readonly report = new Report();
+  private readonly bundle: Bundle;
 
-  constructor(private readonly bundle: Bundle) {}
+  constructor(bundle: Bundle) {
+    this.bundle = bundle;
+  }
 
   async build(): Promise<Report> {
     await this.index();

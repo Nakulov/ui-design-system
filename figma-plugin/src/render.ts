@@ -128,14 +128,28 @@ function variant<T = unknown>(value: unknown): [string, T] {
 
 /** Переменные, стили и символы foundation, построенные плагином (docs/project/figma/mapping.md, «Foundation-сущности»). */
 export class Tokens {
+  private readonly bundle: Bundle;
+  private readonly variables: Map<Id, Variable>;
+  private readonly textStyles: Map<Id, TextStyle>;
+  private readonly effectStyles: Map<Id, EffectStyle>;
+  private readonly icons: Map<Id, ComponentNode>;
+  private readonly components: Map<Id, ComponentNode | ComponentSetNode>;
+
   private constructor(
-    private readonly bundle: Bundle,
-    private readonly variables: Map<Id, Variable>,
-    private readonly textStyles: Map<Id, TextStyle>,
-    private readonly effectStyles: Map<Id, EffectStyle>,
-    private readonly icons: Map<Id, ComponentNode>,
-    private readonly components: Map<Id, ComponentNode | ComponentSetNode>,
-  ) {}
+    bundle: Bundle,
+    variables: Map<Id, Variable>,
+    textStyles: Map<Id, TextStyle>,
+    effectStyles: Map<Id, EffectStyle>,
+    icons: Map<Id, ComponentNode>,
+    components: Map<Id, ComponentNode | ComponentSetNode>,
+  ) {
+    this.bundle = bundle;
+    this.variables = variables;
+    this.textStyles = textStyles;
+    this.effectStyles = effectStyles;
+    this.icons = icons;
+    this.components = components;
+  }
 
   /** Компоненты без Figma-компонента в библиотеке, о которых уже предупредили за этот прогон. */
   readonly missing = new Set<Id>();
@@ -217,6 +231,11 @@ export class Renderer {
   private readonly fonts = new Set<string>();
   /** Состояние корня варианта пресета с осью `state` (docs/project/figma/presets.md, «Описание пресета», «Ось `state`»): модель корня и значение оси. */
   private root?: { model: Base; state: string };
+  private readonly tokens: Tokens;
+  private readonly report: Report;
+  private readonly label: string;
+  private readonly library: boolean;
+  private instances: boolean;
 
   /**
    * `library` — тело Figma-компонента библиотеки: картинки по адресу не загружаются
@@ -225,10 +244,13 @@ export class Renderer {
    * `instances` — вложенные компоненты рисуются экземплярами; у образца библиотеки — нет, у пресета — да
    * (docs/project/figma/presets.md, «Правила пресета», «Тело читаемо»). Корень, который рисуется в сам Figma-компонент, всегда тело.
    */
-  constructor(
-    private readonly tokens: Tokens, private readonly report: Report, private readonly label: string,
-    private readonly library = false, private instances = !library,
-  ) {}
+  constructor(tokens: Tokens, report: Report, label: string, library = false, instances = !library) {
+    this.tokens = tokens;
+    this.report = report;
+    this.label = label;
+    this.library = library;
+    this.instances = instances;
+  }
 
   /**
    * Рисует модель последним ребёнком `parent`. Корень из `reuse` с местом `slot` (или `id` модели) обновляется на

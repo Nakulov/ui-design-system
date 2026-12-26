@@ -78,8 +78,11 @@ export class DocumentationBuilder {
   private readonly report = new Report();
   private tokens!: Tokens;
   private checks!: AutoChecks;
+  private readonly bundle: Bundle;
 
-  constructor(private readonly bundle: Bundle) {}
+  constructor(bundle: Bundle) {
+    this.bundle = bundle;
+  }
 
   async build(): Promise<Report> {
     this.tokens = await Tokens.load(this.bundle);
