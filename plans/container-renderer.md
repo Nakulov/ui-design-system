@@ -103,7 +103,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин рисует Container из реестра
-  - [ ] Задача 1: порядок шагов раскладки — вложенные раньше родителей
+  - [x] Задача 1: порядок шагов раскладки — вложенные раньше родителей
   - [ ] Задача 2: шаг раскладки в контексте и `setup` с контекстом внутри `try`
   - [ ] Задача 3: расчёт раскладки наложения по оси
   - [ ] Задача 4: отрисовщик Container в реестре
@@ -120,7 +120,7 @@
 - Создать: `figma-plugin/src/render/drawing/nesting.ts` — порядок шагов по глубине узла
 - Создать: `figma-plugin/src/render/drawing/nesting.test.ts` — порядок по глубине и при равной глубине
 
-- [ ] 1. Тест: вложенные раньше родителей; одна глубина — в порядке добавления; пусто — пусто
+- [x] 1. Тест: вложенные раньше родителей; одна глубина — в порядке добавления; пусто — пусто
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
@@ -143,7 +143,7 @@
       assert.deepEqual(deepestFirst([]), []);
   });
   ```
-- [ ] 2. Минимальный код: группы по глубине от самой большой к 1, без `sort` (`unicorn/no-array-sort`; `toSorted` нет в `lib: es2020`)
+- [x] 2. Минимальный код: группы по глубине от самой большой к 1, без `sort` (`unicorn/no-array-sort`; `toSorted` нет в `lib: es2020`)
   ```ts
   // Порядок шагов раскладки: вложенные узлы раньше родителей (docs/project/figma/render.md, «Контейнер», п. 3).
 
@@ -165,10 +165,10 @@
       return ordered;
   }
   ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0
-- [ ] 4. Запустить `node --test figma-plugin/src/render/drawing/nesting.test.ts` — `ℹ fail 0`
-- [ ] 5. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — без вывода `tsc`; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, без вывода
-- [ ] 6. Коммит — тест и код вместе: «Порядок шагов раскладки: вложенные раньше родителей»
+- [x] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0
+- [x] 4. Запустить `node --test figma-plugin/src/render/drawing/nesting.test.ts` — `ℹ fail 0`
+- [x] 5. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — без вывода `tsc`; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, без вывода
+- [x] 6. Коммит — тест и код вместе: «Порядок шагов раскладки: вложенные раньше родителей»
 
 ### Задача 2: шаг раскладки в контексте и `setup` с контекстом внутри `try`
 - Изменить: `figma-plugin/src/render/drawing/run.ts:46,102-111` — очередь `arrangements`, метод `arrange`, проход до `placements`
