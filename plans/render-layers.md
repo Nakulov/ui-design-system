@@ -165,7 +165,7 @@
   - [x] Задача 2: Положение закреплённого слоя
   - [x] Задача 3: Показанное состояние оформления
   - [x] Задача 4: Foundation-сущности в Figma
-  - [ ] Задача 5: Поля базовой модели на корне
+  - [x] Задача 5: Поля базовой модели на корне
   - [ ] Приёмка
 - PR 2: обход дерева рисует Text
   - [ ] Задача 6: Выбор variant
@@ -905,7 +905,7 @@ export async function applyShadow(env: Env, node: BlendMixin, shadow: Shadow): P
 - Создать: `figma-plugin/src/render/core/appearance.ts` — оформление и слой наложения
 - Создать: `figma-plugin/src/render/core/base.ts` — сброс корня и поля базовой модели
 
-- [ ] 1. Код: `figma-plugin/src/render/core/layout.ts`
+- [x] 1. Код: `figma-plugin/src/render/core/layout.ts`
 ```ts
 // Размеры и положение корня по `layout` (docs/project/figma/render.md, «Базовая модель»).
 import { SIZE, SPACING } from "../../ids.ts";
