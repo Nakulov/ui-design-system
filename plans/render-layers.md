@@ -181,7 +181,7 @@
   - [x] Задача 14: Геометрия индикаторов
   - [x] Задача 15: Индикаторы в обходе
   - [x] Задача 16: Удаление `render.ts`, исключений и обновление документов
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Закрыть #332 как вошедшую: тесты расчётов слоёв появились (журнал эпика #451, «касается #332»).
@@ -2871,16 +2871,16 @@ import { drawIndicated } from "./indicators.ts";
 - [x] 9. Коммит
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0 (набор для проверки в Figma)
-- [ ] Что даёт этот PR — проверено в Figma по `docs/project/figma/check.md`: сценарий в «Проверке в Figma» ниже, пользователь пишет «отрисовал», ассистент сверяет структуру через Figma MCP
-- [ ] Крайние случаи обработаны: модель с индикаторами, у которых содержимое не в реестре, — носитель нарисован, индикатор пропущен с сообщением «не поддерживается»; страницы не падают
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `architecture/figma-plugin.md`, `contracts/new-component.md`, `figma/render.md`, `typescript/lint.md`, `typescript/formatting.md` (задача 16)
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0 (набор для проверки в Figma)
+- [x] Что даёт этот PR — проверено в Figma по `docs/project/figma/check.md`: сценарий в «Проверке в Figma» ниже, пользователь пишет «отрисовал», ассистент сверяет структуру через Figma MCP — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Крайние случаи обработаны: модель с индикаторами, у которых содержимое не в реестре, — носитель нарисован, индикатор пропущен с сообщением «не поддерживается»; страницы не падают
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `architecture/figma-plugin.md`, `contracts/new-component.md`, `figma/render.md`, `typescript/lint.md`, `typescript/formatting.md` (задача 16)
 
 **Проверка в Figma** (PluginTest, «Вручную» PR):
 1. «Построить foundation», затем «Построить компоненты». На странице `Components` — `Text` и `text/icon`. В отчёте для остальных компонентов — «компонент не поддерживается, Figma-компонент не построен». Страница `Presets` строится; варианты пресетов из компонентов вне реестра — с сообщениями в отчёте, сборка не падает.
