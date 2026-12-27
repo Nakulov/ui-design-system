@@ -4,14 +4,16 @@ import { ref } from "../../ids.ts";
 import { applyBase, resetRoot } from "../core/base.ts";
 import { collapseEmpty, isAuto } from "../core/layout.ts";
 import type { Plain } from "../core/model.ts";
-import { shownPlain } from "../core/shown.ts";
 import { errorText } from "../foundation/tokens.ts";
 import type { RenderContext, Target } from "./component.ts";
-import { keptOf, layerName, markPlace } from "./layers.ts";
+import { keptOf, layerName, markPlace, removeReplaced } from "./layers.ts";
 import type { LibraryNode } from "./library.ts";
 import { finishRoot } from "./root.ts";
-import type { Drawn } from "./run.ts";
+import { type Drawn, shownOf } from "./run.ts";
 import { describe, matches, type Values, withDefaultState } from "./variants.ts";
+
+/** Хвост сообщения об отказе от экземпляра: `<причина>, <DRAWN_AS_BODY>`. */
+export const DRAWN_AS_BODY = "нарисовано телом (docs/project/figma/render.md, «Общие правила»)";
 
 /** Variant набора с этими значениями; у Figma-компонента без набора — он сам. */
 export function mainOf(library: LibraryNode, values: Values): ComponentNode | undefined {
@@ -82,7 +84,7 @@ async function fill(instance: InstanceNode, node: Drawn, plain: Plain, ctx: Rend
     finishRoot(instance, plain, kept, ctx);
     await fixProperties(instance);
     collapseEmpty(instance, node.model.layout);
-    if (node.old !== undefined && node.old !== instance && !node.old.removed) node.old.remove();
+    removeReplaced(node.old, instance);
 }
 
 /**
@@ -99,10 +101,10 @@ export async function drawInstance(node: Drawn, ctx: RenderContext): Promise<Ins
     const states = library.type === "COMPONENT_SET" && "state" in library.componentPropertyDefinitions;
     const values = withDefaultState(target.values, states);
     const main = mainOf(library, values);
-    const plain = shownPlain(node.model.appearance, node.model.selected === true, ctx.active(node.model));
+    const plain = shownOf(node.model, ctx);
     const reason = refusal(main, plain, values);
     if (main === undefined || reason !== undefined) {
-        ctx.warn(`${reason}, нарисовано телом (docs/project/figma/render.md, «Общие правила»)`);
+        ctx.warn(`${reason}, ${DRAWN_AS_BODY}`);
         return undefined;
     }
     const instance = await instanceOf(main, node.old);

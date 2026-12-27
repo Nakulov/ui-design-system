@@ -24,6 +24,11 @@ export function claim(kept: Kept, slot: string): SceneNode | undefined {
     return old;
 }
 
+/** Удаляет прежний слой места, если на месте теперь другой слой; уже удалённый не трогает. */
+export function removeReplaced(old: SceneNode | undefined, node: SceneNode): void {
+    if (old !== undefined && old !== node && !old.removed) old.remove();
+}
+
 /** Дочерние слои с местом без сброса: у экземпляра слои не удаляются. */
 export function keptOf(node: ChildrenMixin): Kept {
     return new Map(node.children.filter((n) => ref(n, "slot") !== "").map((n) => [ref(n, "slot"), n]));

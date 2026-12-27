@@ -5,7 +5,7 @@ import { styleOverlay } from "../core/appearance.ts";
 import type { Box } from "../core/layout.ts";
 import type { Plain } from "../core/model.ts";
 import type { Kept, RenderContext } from "./component.ts";
-import { attach, take } from "./layers.ts";
+import { attach, removeLeftovers, take } from "./layers.ts";
 
 /**
  * Наложение — верхний слой корня поверх детей, метка `role` = `overlay`. Слои, которых нет в модели, у тела удаляются,
@@ -18,8 +18,9 @@ export function finishRoot(root: Box, plain: Plain, kept: Kept, ctx: RenderConte
         mark(layer, "overlay", "role");
         styleOverlay(ctx, root, layer, plain);
     }
-    for (const leftover of kept.values()) {
-        if (ctx.instance) leftover.visible = false;
-        else leftover.remove();
+    if (ctx.instance) {
+        for (const leftover of kept.values()) leftover.visible = false;
+    } else {
+        removeLeftovers(kept);
     }
 }

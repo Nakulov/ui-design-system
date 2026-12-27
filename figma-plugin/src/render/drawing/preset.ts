@@ -4,7 +4,7 @@ import type { Id } from "../../bundle.ts";
 import { applyLayout, isAuto } from "../core/layout.ts";
 import { isRecord, type Layout } from "../core/model.ts";
 import { instanceOf, mainOf } from "./instance.ts";
-import { claim, layerName, markPlace } from "./layers.ts";
+import { claim, layerName, markPlace, removeReplaced } from "./layers.ts";
 import type { Run, Spot } from "./run.ts";
 import { describe } from "./variants.ts";
 
@@ -39,6 +39,6 @@ export async function drawPreset(data: unknown, spot: Spot, run: Run, at: string
     node.name = layerName(name, data.id);
     markPlace(node, data.ref, data.id, key);
     if (data.layout !== undefined) applyLayout(run.env(at), node, data.layout, isAuto(spot.parent));
-    if (old !== undefined && old !== node && !old.removed) old.remove();
+    removeReplaced(old, node);
     return node;
 }

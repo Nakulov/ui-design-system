@@ -3,10 +3,10 @@
 import type { Id } from "../../bundle.ts";
 import type { Box } from "../core/layout.ts";
 import { isRecord, type Base } from "../core/model.ts";
+import type { ComponentRenderer, Kept, RenderContext, Target } from "../drawing/component.ts";
 import { paint } from "../foundation/color.ts";
 import { iconComponent, setIcon } from "../foundation/icon.ts";
 import { bindIconSize, setRangeRole, setText } from "../foundation/typography.ts";
-import type { ComponentRenderer, Kept, RenderContext, Target } from "../drawing/component.ts";
 import {
     textForm,
     type Decoration,

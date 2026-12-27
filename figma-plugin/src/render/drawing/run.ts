@@ -2,11 +2,11 @@
 import type { Id } from "../../bundle.ts";
 import type { Report } from "../../report.ts";
 import type { LayoutEnv } from "../core/layout.ts";
-import type { Base } from "../core/model.ts";
-import { activeState, type Active } from "../core/shown.ts";
+import type { Base, Plain } from "../core/model.ts";
+import { activeState, type Active, shownPlain } from "../core/shown.ts";
 import { errorText } from "../foundation/tokens.ts";
 import { Fonts } from "../foundation/typography.ts";
-import type { ComponentRenderer, Kept } from "./component.ts";
+import type { ComponentRenderer, Kept, RenderContext } from "./component.ts";
 import type { LibraryTokens } from "./library.ts";
 
 /** Место узла в обходе: родитель, прежние слои родителя, путь для сообщений и место в модели. */
@@ -30,6 +30,11 @@ export type Drawn = {
     readonly at: string;
     readonly spot: Spot;
 };
+
+/** Показанное оформление модели: по `appearance`, `selected` и активному состоянию (`RenderContext.active`). */
+export function shownOf(model: Base, ctx: RenderContext): Plain {
+    return shownPlain(model.appearance, model.selected === true, ctx.active(model));
+}
 
 /** Настройки отрисовки со страницы (`Renderer`). */
 export type Settings = { readonly label: string; readonly library: boolean; readonly instances: boolean };

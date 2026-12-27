@@ -2,12 +2,11 @@
 import { ref } from "../../ids.ts";
 import { applyBase } from "../core/base.ts";
 import { collapseEmpty, isAuto } from "../core/layout.ts";
-import { shownPlain } from "../core/shown.ts";
 import { errorText } from "../foundation/tokens.ts";
 import type { RenderContext } from "./component.ts";
-import { layerName, markPlace, place, resetBody } from "./layers.ts";
+import { layerName, markPlace, place, removeReplaced, resetBody } from "./layers.ts";
 import { finishRoot } from "./root.ts";
-import type { Drawn } from "./run.ts";
+import { type Drawn, shownOf } from "./run.ts";
 
 /**
  * Фрейм тела: Figma-компонент — корень своего образца (docs/project/figma/figma-json.md, «Образцы»), в том числе
@@ -17,8 +16,9 @@ function bodyFrame(node: Drawn): FrameNode | ComponentNode {
     const { old } = node;
     if (old?.type === "COMPONENT") return old;
     if (old?.type === "FRAME" && ref(old) === node.contract) return old;
-    if (old !== undefined && !old.removed) old.remove();
-    return figma.createFrame();
+    const frame = figma.createFrame();
+    removeReplaced(old, frame);
+    return frame;
 }
 
 /** Раскладка корня по умолчанию: строка, содержимое по центру. */
@@ -41,7 +41,7 @@ export async function drawBody(node: Drawn, ctx: RenderContext): Promise<FrameNo
     markPlace(frame, node.contract, node.model.id, node.key);
     if (node.renderer.setup) node.renderer.setup(frame, node.model);
     else defaultSetup(frame);
-    const plain = shownPlain(node.model.appearance, node.model.selected === true, ctx.active(node.model));
+    const plain = shownOf(node.model, ctx);
     try {
         await applyBase(ctx, frame, node.model, plain, isAuto(node.spot.parent));
         await node.renderer.content(frame, node.model, kept, ctx);

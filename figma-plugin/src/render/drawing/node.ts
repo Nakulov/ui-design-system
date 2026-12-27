@@ -4,7 +4,7 @@ import type { Box } from "../core/layout.ts";
 import { firstEntry, isBase } from "../core/model.ts";
 import { drawBody } from "./body.ts";
 import type { RenderContext } from "./component.ts";
-import { drawInstance } from "./instance.ts";
+import { DRAWN_AS_BODY, drawInstance } from "./instance.ts";
 import { attach, claim, take } from "./layers.ts";
 import { drawPreset } from "./preset.ts";
 import type { Drawn, Run, Spot } from "./run.ts";
@@ -40,7 +40,7 @@ async function drawComponent(node: Drawn, run: Run): Promise<Box> {
             const instance = await drawInstance(node, context(run, node.at, true));
             if (instance) return instance;
         } else if (refusal.reason !== undefined) {
-            ctx.warn(`${refusal.reason}, нарисовано телом (docs/project/figma/render.md, «Общие правила»)`);
+            ctx.warn(`${refusal.reason}, ${DRAWN_AS_BODY}`);
         }
     }
     return drawBody(node, ctx);
