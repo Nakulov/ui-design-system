@@ -67,8 +67,8 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин рисует Image
   - [x] Задача 1: расчёты Image без Figma API
-  - [ ] Задача 2: отрисовщик Image в реестре
-  - [ ] Приёмка
+  - [x] Задача 2: отрисовщик Image в реестре
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка в Figma в открытом PR по `docs/project/figma/check.md` — сценарий в «После завершения».
@@ -250,7 +250,7 @@
 
 Тест: не применим — код вызывает Figma API, подставного API нет (TS-TEST-2); расчёты покрыты в задаче 1, отрисовка проверяется в Figma («После завершения»).
 
-- [ ] 1. Код: `figma-plugin/src/render/components/image.ts`
+- [x] 1. Код: `figma-plugin/src/render/components/image.ts`
   ```ts
   // Отрисовка `Image` и источника изображения для компонентов, чей контракт ссылается на `ImageSource`
   // (docs/project/figma/render.md, «Изображение»; docs/project/figma/mapping.md, «Правила отображения», п. 12).
@@ -470,7 +470,7 @@
       },
   };
   ```
-- [ ] 2. Изменить `figma-plugin/src/render/index.ts`: импорт и строка реестра
+- [x] 2. Изменить `figma-plugin/src/render/index.ts`: импорт и строка реестра
   ```ts
   // было
   import type { Report } from "../report.ts";
@@ -485,20 +485,20 @@
   …
   const REGISTRY: readonly ComponentRenderer[] = [text, image];
   ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки)
-- [ ] 4. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, вывода нет
-- [ ] 5. Запустить `npm --prefix figma-plugin run build` — код выхода 0 (до коммита: плагин собирается)
-- [ ] 6. Коммит — `image.ts` и строка реестра вместе
+- [x] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки)
+- [x] 4. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, вывода нет
+- [x] 5. Запустить `npm --prefix figma-plugin run build` — код выхода 0 (до коммита: плагин собирается)
+- [x] 6. Коммит — `image.ts` и строка реестра вместе
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `Image` в `REGISTRY`, `RENDERED` содержит `Image`
-- [ ] Крайние случаи обработаны: нет символа (`iconComponent` — сообщение), адрес `.invalid` (без сообщения), неудачная загрузка в экземпляре (заглушка) и в теле (`error` → `placeholder` → пусто), библиотека (заглушка `surface2`), обе оси `hug` (символ в собственном размере)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `Image` в `REGISTRY`, `RENDERED` содержит `Image`
+- [x] Крайние случаи обработаны: нет символа (`iconComponent` — сообщение), адрес `.invalid` (без сообщения), неудачная загрузка в экземпляре (заглушка) и в теле (`error` → `placeholder` → пусто), библиотека (заглушка `surface2`), обе оси `hug` (символ в собственном размере)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 Нет.
