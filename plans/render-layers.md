@@ -176,7 +176,7 @@
   - [x] Задача 11: Экземпляр и вложенный пресет
   - [x] Задача 12: Узел обхода и вход отрисовки
   - [x] Задача 13: Отрисовщик Text и реестр
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: страницы рисуют новой отрисовкой
   - [ ] Задача 14: Геометрия индикаторов
   - [ ] Задача 15: Индикаторы в обходе
@@ -2376,13 +2376,13 @@ export class Renderer extends DrawingRenderer {
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `components/` импортирует из `drawing/` только типы (`grep -n "from \"../drawing" figma-plugin/src/render/components/*.ts` — только `import type`); `drawing/` не импортирует `components/`
-- [ ] Крайние случаи обработаны: запись не по формату, компонент вне реестра, нет Figma-компонента (сообщение раз за прогон), нет variant, нет слоя наложения, исключение в экземпляре (тело) и в теле (недорисован с сообщением)
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `components/` импортирует из `drawing/` только типы (`grep -n "from \"../drawing" figma-plugin/src/render/components/*.ts` — только `import type`); `drawing/` не импортирует `components/`
+- [x] Крайние случаи обработаны: запись не по формату, компонент вне реестра, нет Figma-компонента (сообщение раз за прогон), нет variant, нет слоя наложения, исключение в экземпляре (тело) и в теле (недорисован с сообщением)
 
 ## PR 3: страницы рисуют новой отрисовкой
 **Объём:** `figma-plugin/src/render/drawing/{corners,corners.test,cutout,indicators,node}.ts`, `figma-plugin/.oxlintrc.json`, `figma-plugin/.oxfmtrc.json`, документы — 5 файлов; удаление `figma-plugin/src/render.ts`; ≈ 12 файлов.
