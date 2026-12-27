@@ -33,6 +33,8 @@ export type RenderContext = LayoutEnv & {
     attach(root: Box, node: SceneNode, first?: boolean): void;
     /** Вложенные компоненты внутри `step` рисуются экземплярами. */
     withInstances<T>(step: () => Promise<T>): Promise<T>;
+    /** Шаг раскладки корня: после обхода, до отложенных шагов `defer`; шаги вложенных узлов — раньше родителей. */
+    arrange(step: () => void): void;
     /** Активное состояние модели (docs/project/figma/render.md, «Pressable», п. 1). */
     active(model: Base): Active;
 };
@@ -43,8 +45,11 @@ export type ComponentRenderer = {
     readonly name: string;
     /** Всегда тело: Figma-компонента у компонента нет (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»). */
     readonly frame?: boolean;
-    /** Раскладка корня тела до полей базовой модели; без неё — строка с содержимым по центру. */
-    setup?(frame: FrameNode | ComponentNode, model: Base): void;
+    /**
+     * Раскладка корня тела до полей базовой модели; без неё — строка с содержимым по центру. Исключение оставляет тело
+     * недорисованным с сообщением.
+     */
+    setup?(frame: FrameNode | ComponentNode, model: Base, ctx: RenderContext): void;
     /** Figma-компонент и значения variant для модели; без неё — Figma-компонент контракта без variant. */
     variant?(model: Base, contract: Id): Target;
     /** Причина рисовать телом вместо экземпляра; `undefined` — экземпляр. */

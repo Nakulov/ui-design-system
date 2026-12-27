@@ -23,6 +23,9 @@ function context(run: Run, at: string, instance: boolean): RenderContext {
         take,
         attach,
         withInstances: (step) => run.withInstances(step),
+        arrange: (step) => {
+            run.arrange(at, step);
+        },
         active: (model) => run.active(model),
     };
 }

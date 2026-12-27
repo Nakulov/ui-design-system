@@ -104,7 +104,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин рисует Container из реестра
   - [x] Задача 1: порядок шагов раскладки — вложенные раньше родителей
-  - [ ] Задача 2: шаг раскладки в контексте и `setup` с контекстом внутри `try`
+  - [x] Задача 2: шаг раскладки в контексте и `setup` с контекстом внутри `try`
   - [ ] Задача 3: расчёт раскладки наложения по оси
   - [ ] Задача 4: отрисовщик Container в реестре
   - [ ] Задача 5: отображение Container в `render.md` и `mapping.md`
@@ -178,7 +178,7 @@
 
 Тест: не применим — код обращается к Figma API и состоянию обхода (TS-TEST-2); порядок проверяет тест задачи 1, поведение — проверка в Figma. Пока шагов раскладки никто не регистрирует, поведение не меняется.
 
-- [ ] 1. `run.ts`: импорт и очередь шагов раскладки
+- [x] 1. `run.ts`: импорт и очередь шагов раскладки
   ```ts
   import { deepestFirst } from "./nesting.ts";
   ```
@@ -186,7 +186,7 @@
   ```ts
       private readonly arrangements: { at: string; step: () => void }[] = [];
   ```
-- [ ] 2. `run.ts`: метод `arrange` перед `place` и проход раскладки в `place` (замена строк 102-111)
+- [x] 2. `run.ts`: метод `arrange` перед `place` и проход раскладки в `place` (замена строк 102-111)
   ```ts
       /** Шаг раскладки узла с путём `at`: после обхода, до отложенных шагов; вложенные узлы — раньше родителей. */
       arrange(at: string, step: () => void): void {
@@ -207,7 +207,7 @@
           }
       }
   ```
-- [ ] 3. `component.ts`: метод контекста после `withInstances` (строки 34-35) и новая сигнатура `setup` (замена строк 46-47)
+- [x] 3. `component.ts`: метод контекста после `withInstances` (строки 34-35) и новая сигнатура `setup` (замена строк 46-47)
   ```ts
       /** Шаг раскладки корня: после обхода, до отложенных шагов `defer`; шаги вложенных узлов — раньше родителей. */
       arrange(step: () => void): void;
@@ -219,13 +219,13 @@
        */
       setup?(frame: FrameNode | ComponentNode, model: Base, ctx: RenderContext): void;
   ```
-- [ ] 4. `node.ts`: в `context` после `withInstances` (строка 25)
+- [x] 4. `node.ts`: в `context` после `withInstances` (строка 25)
   ```ts
           arrange: (step) => {
               run.arrange(at, step);
           },
   ```
-- [ ] 5. `body.ts`: `setup` внутри `try` (замена строк 31-55 — комментарий и вся функция `drawBody`)
+- [x] 5. `body.ts`: `setup` внутри `try` (замена строк 31-55 — комментарий и вся функция `drawBody`)
   ```ts
   /**
    * Рисует тело: фрейм на месте, метки, раскладка, поля базовой модели, содержимое, наложение, лишние слои, сжатие
@@ -253,9 +253,9 @@
       return frame;
   }
   ```
-- [ ] 6. Запустить `npm --prefix figma-plugin run format` — код выхода 0
-- [ ] 7. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — без вывода `tsc`; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, без вывода
-- [ ] 8. Коммит: «Шаг раскладки в контексте отрисовщика, setup с контекстом внутри try»
+- [x] 6. Запустить `npm --prefix figma-plugin run format` — код выхода 0
+- [x] 7. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — без вывода `tsc`; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, без вывода
+- [x] 8. Коммит: «Шаг раскладки в контексте отрисовщика, setup с контекстом внутри try»
 
 ### Задача 3: расчёт раскладки наложения по оси
 - Создать: `figma-plugin/src/render/components/overlay.ts` — размер `hug` и положение детей по одной оси, таблица `CONSTRAINT`
