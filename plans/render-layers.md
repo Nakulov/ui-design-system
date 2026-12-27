@@ -170,7 +170,7 @@
 - PR 2: обход дерева рисует Text
   - [x] Задача 6: Выбор variant
   - [x] Задача 7: Форма Text
-  - [ ] Задача 8: Типографика и символы в Figma
+  - [x] Задача 8: Типографика и символы в Figma
   - [ ] Задача 9: Интерфейс отрисовщика и состояние отрисовки
   - [ ] Задача 10: Слои по месту и тело
   - [ ] Задача 11: Экземпляр и вложенный пресет
@@ -1345,7 +1345,7 @@ export function textForm(content: TextContent): TextForm {
 - Создать: `figma-plugin/src/render/foundation/typography.ts`
 - Создать: `figma-plugin/src/render/foundation/icon.ts`
 
-- [ ] 1. Код: `figma-plugin/src/render/foundation/typography.ts`
+- [x] 1. Код: `figma-plugin/src/render/foundation/typography.ts`
 ```ts
 // Роль типографики в Figma: текстовый стиль `typography/<роль>` и кегль роли
 // (docs/project/figma/mapping.md, «Foundation-сущности», п. 9).
@@ -1434,8 +1434,8 @@ export async function setIcon(env: Env, instance: InstanceNode, component: Compo
     if (vector && "fills" in vector) vector.fills = [paint(env, color)];
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 9: Интерфейс отрисовщика и состояние отрисовки
 Тест: не применим — код с Figma API (TS-TEST-2); проверка в Figma — приёмка PR 3. Задачи 9–12 — обход дерева в порядке зависимостей: каждая собирается сама.
