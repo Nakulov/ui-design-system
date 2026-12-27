@@ -105,7 +105,7 @@
 - PR 1: плагин рисует Container из реестра
   - [x] Задача 1: порядок шагов раскладки — вложенные раньше родителей
   - [x] Задача 2: шаг раскладки в контексте и `setup` с контекстом внутри `try`
-  - [ ] Задача 3: расчёт раскладки наложения по оси
+  - [x] Задача 3: расчёт раскладки наложения по оси
   - [ ] Задача 4: отрисовщик Container в реестре
   - [ ] Задача 5: отображение Container в `render.md` и `mapping.md`
   - [ ] Приёмка
@@ -261,12 +261,12 @@
 - Создать: `figma-plugin/src/render/components/overlay.ts` — размер `hug` и положение детей по одной оси, таблица `CONSTRAINT`
 - Создать: `figma-plugin/src/render/components/overlay.test.ts` — `hug`, `fill`, MIN/CENTER/MAX
 
-- [ ] 1. Тест
+- [x] 1. Тест
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
-  import { MIN_SIZE } from "../core/pinned.ts";
-  import { overlayAxis, type OverlayAxis, type OverlayItem } from "./overlay.ts";
+  import { MIN_SIZE, type Placed } from "../core/pinned.ts";
+  import { overlayAxis, type Align, type OverlayAxis, type OverlayItem } from "./overlay.ts";
 
   const FIXED: OverlayAxis = { size: 100, hug: false, edges: { near: 10, far: 20 } };
   const HUG: OverlayAxis = { size: 1, hug: true, edges: { near: 4, far: 6 } };
@@ -306,16 +306,17 @@
       );
   });
 
+  function at(align: Align): Placed[] {
+      return overlayAxis(FIXED, align, [item(30)]).items.map((entry) => entry.placed);
+  }
+
   test("start, center, end — MIN, CENTER, MAX внутри отступов", () => {
-      const at = (align: "start" | "center" | "end") =>
-          overlayAxis(FIXED, align, [item(30)]).items.map((entry) => entry.placed);
       assert.deepEqual(at("start"), [{ position: 10, length: 30, constraint: "MIN" }]);
       assert.deepEqual(at("center"), [{ position: 30, length: 30, constraint: "CENTER" }]);
       assert.deepEqual(at("end"), [{ position: 50, length: 30, constraint: "MAX" }]);
   });
 
   test("top и bottom — как start и end", () => {
-      const at = (align: "top" | "bottom") => overlayAxis(FIXED, align, [item(30)]).items.map((entry) => entry.placed);
       assert.deepEqual(at("top"), [{ position: 10, length: 30, constraint: "MIN" }]);
       assert.deepEqual(at("bottom"), [{ position: 50, length: 30, constraint: "MAX" }]);
   });
@@ -338,7 +339,7 @@
       );
   });
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
   ```ts
   // Раскладка наложения по одной оси: размер `hug` и положение детей в потоке
   // (docs/project/figma/render.md, «Контейнер», п. 3).
@@ -372,7 +373,11 @@
    * Раскладка наложения по оси: у `hug` размер — самый длинный ребёнок без `fill` и отступы, не меньше `MIN_SIZE`, иначе
    * текущий; ребёнок с `fill` растянут на область внутри отступов (STRETCH), остальные стоят в ней по `align`.
    */
-  export function overlayAxis<T extends OverlayItem>(axis: OverlayAxis, align: Align, items: readonly T[]): OverlayLine<T> {
+  export function overlayAxis<T extends OverlayItem>(
+      axis: OverlayAxis,
+      align: Align,
+      items: readonly T[],
+  ): OverlayLine<T> {
       const { near, far } = axis.edges;
       const longest = Math.max(0, ...items.filter((item) => !item.fill).map((item) => item.length));
       const size = axis.hug ? Math.max(longest + near + far, MIN_SIZE) : axis.size;
@@ -389,10 +394,10 @@
       };
   }
   ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0
-- [ ] 4. Запустить `node --test figma-plugin/src/render/components/overlay.test.ts` — `ℹ fail 0`
-- [ ] 5. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — без вывода `tsc`; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, без вывода
-- [ ] 6. Коммит — тест и код вместе: «Расчёт раскладки наложения Container по оси»
+- [x] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0
+- [x] 4. Запустить `node --test figma-plugin/src/render/components/overlay.test.ts` — `ℹ fail 0`
+- [x] 5. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — без вывода `tsc`; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, без вывода
+- [x] 6. Коммит — тест и код вместе: «Расчёт раскладки наложения Container по оси»
 
 ### Задача 4: отрисовщик Container в реестре
 - Изменить: `figma-plugin/src/render/core/layout.ts:52,87-105` — `resizeKeepingFill`, `collapseEmpty` через него, комментарий `pin`
