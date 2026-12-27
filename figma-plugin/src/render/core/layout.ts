@@ -20,10 +20,10 @@ export function isAuto(parent: BaseNode | null): boolean {
     return parent !== null && "layoutMode" in parent && parent.layoutMode !== "NONE";
 }
 
-type Axis = { sizing: "layoutSizingHorizontal" | "layoutSizingVertical"; size: "width" | "height"; name: string };
+type Axis = { sizing: "layoutSizingHorizontal" | "layoutSizingVertical"; size: "width" | "height" };
 
-const HORIZONTAL: Axis = { sizing: "layoutSizingHorizontal", size: "width", name: "Width" };
-const VERTICAL: Axis = { sizing: "layoutSizingVertical", size: "height", name: "Height" };
+const HORIZONTAL: Axis = { sizing: "layoutSizingHorizontal", size: "width" };
+const VERTICAL: Axis = { sizing: "layoutSizingVertical", size: "height" };
 
 function applyBound(env: Env, frame: Box, axis: Axis, bound: "min" | "max", token: Token): void {
     const field = axis === HORIZONTAL ? (`${bound}Width` as const) : (`${bound}Height` as const);

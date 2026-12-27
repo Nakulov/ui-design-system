@@ -5,28 +5,8 @@ import { CORNER_RADIUS } from "../../ids.ts";
 import type { Token } from "./token.ts";
 import type { Env } from "./tokens.ts";
 
-/** Поля слоя, которые принимают величину шкалы. */
-export type ScaleField =
-    | "width"
-    | "height"
-    | "itemSpacing"
-    | "counterAxisSpacing"
-    | "paddingLeft"
-    | "paddingRight"
-    | "paddingTop"
-    | "paddingBottom"
-    | "topLeftRadius"
-    | "topRightRadius"
-    | "bottomLeftRadius"
-    | "bottomRightRadius"
-    | "minWidth"
-    | "maxWidth"
-    | "minHeight"
-    | "maxHeight"
-    | "strokeWeight";
-
 /** Все поля шкал: их привязки снимаются при сбросе корня. */
-export const SCALE_FIELDS: readonly ScaleField[] = [
+export const SCALE_FIELDS = [
     "width",
     "height",
     "itemSpacing",
@@ -44,7 +24,10 @@ export const SCALE_FIELDS: readonly ScaleField[] = [
     "minHeight",
     "maxHeight",
     "strokeWeight",
-];
+] as const;
+
+/** Поля слоя, которые принимают величину шкалы. */
+export type ScaleField = (typeof SCALE_FIELDS)[number];
 
 /** Слой, который принимает величины шкал. */
 export type Scaled = FrameNode | ComponentNode | InstanceNode | RectangleNode;
