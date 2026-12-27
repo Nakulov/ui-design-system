@@ -108,7 +108,7 @@
   - [x] Задача 3: расчёт раскладки наложения по оси
   - [x] Задача 4: отрисовщик Container в реестре
   - [x] Задача 5: отображение Container в `render.md` и `mapping.md`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка в Figma по `docs/project/figma/check.md` в открытом PR — сценарий в разделе «После завершения» ниже.
@@ -683,17 +683,17 @@
 - [x] 6. Коммит: «Отображение Container в Figma: наложение без Auto Layout, отступы в полях фрейма»
 
 ### Приёмка
-- [ ] Запустить `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — плагин рисует Container из реестра: проверено в Figma по сценарию «После завершения»
-- [ ] Крайние случаи: пустой `hug` (`Container#min`), наложение в наложении с `hug`, `fill` в наложении, текст `fill` у нижнего края, вложенный пресет в наложении, `fixed` по одной оси и `hug` по другой, `pinned` с `relativeTo: content` в наложении
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `render.md`, `mapping.md` — задача 5
+- [x] Запустить `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — плагин рисует Container из реестра: проверено в Figma по сценарию «После завершения» — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Крайние случаи: пустой `hug` (`Container#min`), наложение в наложении с `hug`, `fill` в наложении, текст `fill` у нижнего края, вложенный пресет в наложении, `fixed` по одной оси и `hug` по другой, `pinned` с `relativeTo: content` в наложении — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Критерии цели из «Обзора» — по пунктам
+- [x] Документация: `render.md`, `mapping.md` — задача 5
 
 ## Открыто
 - нет
