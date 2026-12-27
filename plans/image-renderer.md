@@ -66,7 +66,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин рисует Image
-  - [ ] Задача 1: расчёты Image без Figma API
+  - [x] Задача 1: расчёты Image без Figma API
   - [ ] Задача 2: отрисовщик Image в реестре
   - [ ] Приёмка
 
@@ -80,7 +80,7 @@
 - Создать: `figma-plugin/src/render/components/imageForm.ts` — недоступный адрес, вписывание символа, смещение картинки
 - Создать: `figma-plugin/src/render/components/imageForm.test.ts` — случаи трёх расчётов
 
-- [ ] 1. Тест: `figma-plugin/src/render/components/imageForm.test.ts`
+- [x] 1. Тест: `figma-plugin/src/render/components/imageForm.test.ts`
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
@@ -161,7 +161,7 @@
       ]);
   });
   ```
-- [ ] 2. Минимальный код: `figma-plugin/src/render/components/imageForm.ts`
+- [x] 2. Минимальный код: `figma-plugin/src/render/components/imageForm.ts`
   ```ts
   // Расчёты Image без Figma API: недоступный адрес, вписывание символа, смещение картинки
   // (docs/project/figma/render.md, «Изображение»).
@@ -201,7 +201,7 @@
       bottomEnd: [1, 1],
   };
 
-  const HOST = /^[a-z][a-z0-9+.-]*:\/\/([^/?#:]+)/i;
+  const HOST = /^[a-z][a-z0-9+.-]*:\/\/([^/?#:]+)/iu;
 
   /** Область квадратная с точностью до полпикселя: размеры слоёв Figma дробные. */
   const SQUARE_TOLERANCE = 0.5;
@@ -239,10 +239,10 @@
       ];
   }
   ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки: форматирует новые файлы)
-- [ ] 4. Запустить `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`
-- [ ] 5. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, вывода нет
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки: форматирует новые файлы)
+- [x] 4. Запустить `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`
+- [x] 5. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, вывода нет
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: отрисовщик Image в реестре
 - Создать: `figma-plugin/src/render/components/image.ts` — отрисовка источника изображения

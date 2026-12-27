@@ -1,0 +1,78 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { iconFit, imageTransform, isUnreachable } from "./imageForm.ts";
+
+test("хост в домене .invalid — недоступен", () => {
+    assert.equal(isUnreachable("https://cdn.example.invalid/items/42.jpg"), true);
+    assert.equal(isUnreachable("https://CDN.EXAMPLE.INVALID/items/42.jpg"), true);
+    assert.equal(isUnreachable("https://cdn.example.invalid:8080/items/42.jpg"), true);
+});
+
+test("хост invalid целиком — недоступен", () => {
+    assert.equal(isUnreachable("https://invalid/42.jpg"), true);
+});
+
+test("invalid не в конце хоста или в пути — адрес обычный", () => {
+    assert.equal(isUnreachable("https://invalid.example.com/42.jpg"), false);
+    assert.equal(isUnreachable("https://example.com/invalid/42.invalid"), false);
+    assert.equal(isUnreachable("https://example.invalidx/42.jpg"), false);
+});
+
+test("не адрес — не недоступен", () => {
+    assert.equal(isUnreachable("product.invalid"), false);
+});
+
+test("квадратная область при осях не hug — символ растягивается", () => {
+    const fit = iconFit({ width: 48, height: 48 }, { width: 16, height: 16 }, { width: false, height: false });
+    assert.equal(fit, "fill");
+});
+
+test("неквадратная область — масштаб по меньшей оси", () => {
+    const fit = iconFit({ width: 48, height: 32 }, { width: 16, height: 16 }, { width: false, height: false });
+    assert.deepEqual(fit, { width: 32, height: 32 });
+});
+
+test("ось hug не ограничивает масштаб", () => {
+    const fit = iconFit({ width: 48, height: 10 }, { width: 16, height: 16 }, { width: false, height: true });
+    assert.deepEqual(fit, { width: 48, height: 48 });
+});
+
+test("обе оси hug — собственный размер", () => {
+    const fit = iconFit({ width: 48, height: 32 }, { width: 16, height: 16 }, { width: true, height: true });
+    assert.deepEqual(fit, { width: 16, height: 16 });
+});
+
+test("пустая область — масштаб не меньше 0,01", () => {
+    const fit = iconFit({ width: 0, height: 10 }, { width: 100, height: 100 }, { width: false, height: false });
+    assert.deepEqual(fit, { width: 1, height: 1 });
+});
+
+test("crop: видна доля картинки по широкой оси, сдвиг по alignment", () => {
+    const layer = { width: 100, height: 100 };
+    const picture = { width: 200, height: 100 };
+    assert.deepEqual(imageTransform(layer, picture, "crop", "topStart"), [
+        [0.5, 0, 0],
+        [0, 1, 0],
+    ]);
+    assert.deepEqual(imageTransform(layer, picture, "crop", "center"), [
+        [0.5, 0, 0.25],
+        [0, 1, 0],
+    ]);
+    assert.deepEqual(imageTransform(layer, picture, "crop", "bottomEnd"), [
+        [0.5, 0, 0.5],
+        [0, 1, 0],
+    ]);
+});
+
+test("fit: поля по узкой оси, сдвиг по alignment", () => {
+    const layer = { width: 100, height: 100 };
+    const picture = { width: 200, height: 100 };
+    assert.deepEqual(imageTransform(layer, picture, "fit", "bottomCenter"), [
+        [1, 0, 0],
+        [0, 2, -1],
+    ]);
+    assert.deepEqual(imageTransform(layer, picture, "fit", "centerStart"), [
+        [1, 0, 0],
+        [0, 2, -0.5],
+    ]);
+});
