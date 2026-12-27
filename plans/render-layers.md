@@ -171,7 +171,7 @@
   - [x] Задача 6: Выбор variant
   - [x] Задача 7: Форма Text
   - [x] Задача 8: Типографика и символы в Figma
-  - [ ] Задача 9: Интерфейс отрисовщика и состояние отрисовки
+  - [x] Задача 9: Интерфейс отрисовщика и состояние отрисовки
   - [ ] Задача 10: Слои по месту и тело
   - [ ] Задача 11: Экземпляр и вложенный пресет
   - [ ] Задача 12: Узел обхода и вход отрисовки
@@ -1443,7 +1443,7 @@ export async function setIcon(env: Env, instance: InstanceNode, component: Compo
 - Создать: `figma-plugin/src/render/drawing/library.ts` — Figma-компоненты библиотеки на прогон
 - Создать: `figma-plugin/src/render/drawing/run.ts` — состояние одной отрисовки, очередь отложенных шагов
 
-- [ ] 1. Код: `figma-plugin/src/render/drawing/component.ts`
+- [x] 1. Код: `figma-plugin/src/render/drawing/component.ts`
 ```ts
 // Интерфейс отрисовщика компонента и контекст, который ему даёт обход (docs/project/architecture/figma-plugin.md).
 import type { Id } from "../../bundle.ts";
@@ -1671,8 +1671,8 @@ export class Run {
     }
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 10: Слои по месту и тело
 Тест: не применим — код с Figma API (TS-TEST-2); проверка в Figma — приёмка PR 3.
