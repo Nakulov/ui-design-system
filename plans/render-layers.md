@@ -174,7 +174,7 @@
   - [x] Задача 9: Интерфейс отрисовщика и состояние отрисовки
   - [x] Задача 10: Слои по месту и тело
   - [x] Задача 11: Экземпляр и вложенный пресет
-  - [ ] Задача 12: Узел обхода и вход отрисовки
+  - [x] Задача 12: Узел обхода и вход отрисовки
   - [ ] Задача 13: Отрисовщик Text и реестр
   - [ ] Приёмка
 - PR 3: страницы рисуют новой отрисовкой
@@ -2042,7 +2042,7 @@ export async function drawPreset(data: unknown, spot: Spot, run: Run, at: string
 - Создать: `figma-plugin/src/render/drawing/node.ts` — узел обхода
 - Создать: `figma-plugin/src/render/drawing/renderer.ts` — отрисовка модели со страницы
 
-- [ ] 1. Код: `figma-plugin/src/render/drawing/node.ts`
+- [x] 1. Код: `figma-plugin/src/render/drawing/node.ts`
 ```ts
 // Обход дерева модели: узел — пресет или компонент реестра, экземпляр или тело
 // (docs/project/figma/render.md, «Общие правила»).
@@ -2185,8 +2185,8 @@ export class Renderer {
     }
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 13: Отрисовщик Text и реестр
 Тест: не применим — код с Figma API (TS-TEST-2); форма Text протестирована в задаче 7, проверка в Figma — приёмка PR 3.
