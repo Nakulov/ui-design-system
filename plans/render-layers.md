@@ -168,7 +168,7 @@
   - [x] Задача 5: Поля базовой модели на корне
   - [x] Приёмка
 - PR 2: обход дерева рисует Text
-  - [ ] Задача 6: Выбор variant
+  - [x] Задача 6: Выбор variant
   - [ ] Задача 7: Форма Text
   - [ ] Задача 8: Типографика и символы в Figma
   - [ ] Задача 9: Интерфейс отрисовщика и состояние отрисовки
@@ -1137,7 +1137,7 @@ export async function applyBase(env: LayoutEnv, frame: Box, model: Base, plain: 
 - Создать: `figma-plugin/src/render/drawing/variants.ts` — совпадение значений, сообщение, ось `state`
 - Создать: `figma-plugin/src/render/drawing/variants.test.ts`
 
-- [ ] 1. Тест: `figma-plugin/src/render/drawing/variants.test.ts`
+- [x] 1. Тест: `figma-plugin/src/render/drawing/variants.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -1175,7 +1175,7 @@ test("без оси state значения не меняются", () => {
     assert.deepEqual(withDefaultState({ source: "remote" }, false), { source: "remote" });
 });
 ```
-- [ ] 2. Минимальный код: `figma-plugin/src/render/drawing/variants.ts`
+- [x] 2. Минимальный код: `figma-plugin/src/render/drawing/variants.ts`
 ```ts
 // Выбор variant Figma-компонента по значениям модели (docs/project/figma/render.md, «Общие правила», п. 2).
 
@@ -1199,9 +1199,9 @@ export function withDefaultState(values: Values, hasState: boolean): Values {
     return hasState && !("state" in values) ? { ...values, state: "default" } : values;
 }
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 7: Форма Text
 - Создать: `figma-plugin/src/render/components/textForm.ts` — типы содержимого `Text` и выбор формы
