@@ -168,15 +168,15 @@
   - [x] Задача 5: Поля базовой модели на корне
   - [x] Приёмка
 - PR 2: обход дерева рисует Text
-  - [ ] Задача 6: Выбор variant
-  - [ ] Задача 7: Форма Text
-  - [ ] Задача 8: Типографика и символы в Figma
-  - [ ] Задача 9: Интерфейс отрисовщика и состояние отрисовки
-  - [ ] Задача 10: Слои по месту и тело
-  - [ ] Задача 11: Экземпляр и вложенный пресет
-  - [ ] Задача 12: Узел обхода и вход отрисовки
-  - [ ] Задача 13: Отрисовщик Text и реестр
-  - [ ] Приёмка
+  - [x] Задача 6: Выбор variant
+  - [x] Задача 7: Форма Text
+  - [x] Задача 8: Типографика и символы в Figma
+  - [x] Задача 9: Интерфейс отрисовщика и состояние отрисовки
+  - [x] Задача 10: Слои по месту и тело
+  - [x] Задача 11: Экземпляр и вложенный пресет
+  - [x] Задача 12: Узел обхода и вход отрисовки
+  - [x] Задача 13: Отрисовщик Text и реестр
+  - [x] Приёмка
 - PR 3: страницы рисуют новой отрисовкой
   - [ ] Задача 14: Геометрия индикаторов
   - [ ] Задача 15: Индикаторы в обходе
@@ -1137,7 +1137,7 @@ export async function applyBase(env: LayoutEnv, frame: Box, model: Base, plain: 
 - Создать: `figma-plugin/src/render/drawing/variants.ts` — совпадение значений, сообщение, ось `state`
 - Создать: `figma-plugin/src/render/drawing/variants.test.ts`
 
-- [ ] 1. Тест: `figma-plugin/src/render/drawing/variants.test.ts`
+- [x] 1. Тест: `figma-plugin/src/render/drawing/variants.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -1175,7 +1175,7 @@ test("без оси state значения не меняются", () => {
     assert.deepEqual(withDefaultState({ source: "remote" }, false), { source: "remote" });
 });
 ```
-- [ ] 2. Минимальный код: `figma-plugin/src/render/drawing/variants.ts`
+- [x] 2. Минимальный код: `figma-plugin/src/render/drawing/variants.ts`
 ```ts
 // Выбор variant Figma-компонента по значениям модели (docs/project/figma/render.md, «Общие правила», п. 2).
 
@@ -1199,15 +1199,15 @@ export function withDefaultState(values: Values, hasState: boolean): Values {
     return hasState && !("state" in values) ? { ...values, state: "default" } : values;
 }
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 7: Форма Text
 - Создать: `figma-plugin/src/render/components/textForm.ts` — типы содержимого `Text` и выбор формы
 - Создать: `figma-plugin/src/render/components/textForm.test.ts`
 
-- [ ] 1. Тест: `figma-plugin/src/render/components/textForm.test.ts`
+- [x] 1. Тест: `figma-plugin/src/render/components/textForm.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -1281,7 +1281,7 @@ test("только символ — text/icon с пустым текстом, с
     assert.deepEqual(form.parts, []);
 });
 ```
-- [ ] 2. Минимальный код: `figma-plugin/src/render/components/textForm.ts`
+- [x] 2. Минимальный код: `figma-plugin/src/render/components/textForm.ts`
 ```ts
 // Форма `Text` в Figma: текстовый слой или `text/icon` с символами по краям
 // (docs/project/figma/render.md, «Текст с символами», п. 1).
@@ -1336,16 +1336,16 @@ export function textForm(content: TextContent): TextForm {
     return { icon: leading !== undefined || trailing !== undefined, leading, trailing, parts, replaced };
 }
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`, среди пройденных `✔ только символ — text/icon с пустым текстом, символ до текста`
-- [ ] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`, среди пройденных `✔ только символ — text/icon с пустым текстом, символ до текста`
+- [x] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 8: Типографика и символы в Figma
 Тест: не применим — код с Figma API (TS-TEST-2).
 - Создать: `figma-plugin/src/render/foundation/typography.ts`
 - Создать: `figma-plugin/src/render/foundation/icon.ts`
 
-- [ ] 1. Код: `figma-plugin/src/render/foundation/typography.ts`
+- [x] 1. Код: `figma-plugin/src/render/foundation/typography.ts`
 ```ts
 // Роль типографики в Figma: текстовый стиль `typography/<роль>` и кегль роли
 // (docs/project/figma/mapping.md, «Foundation-сущности», п. 9).
@@ -1434,8 +1434,8 @@ export async function setIcon(env: Env, instance: InstanceNode, component: Compo
     if (vector && "fills" in vector) vector.fills = [paint(env, color)];
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 9: Интерфейс отрисовщика и состояние отрисовки
 Тест: не применим — код с Figma API (TS-TEST-2); проверка в Figma — приёмка PR 3. Задачи 9–12 — обход дерева в порядке зависимостей: каждая собирается сама.
@@ -1443,7 +1443,7 @@ export async function setIcon(env: Env, instance: InstanceNode, component: Compo
 - Создать: `figma-plugin/src/render/drawing/library.ts` — Figma-компоненты библиотеки на прогон
 - Создать: `figma-plugin/src/render/drawing/run.ts` — состояние одной отрисовки, очередь отложенных шагов
 
-- [ ] 1. Код: `figma-plugin/src/render/drawing/component.ts`
+- [x] 1. Код: `figma-plugin/src/render/drawing/component.ts`
 ```ts
 // Интерфейс отрисовщика компонента и контекст, который ему даёт обход (docs/project/architecture/figma-plugin.md).
 import type { Id } from "../../bundle.ts";
@@ -1671,8 +1671,8 @@ export class Run {
     }
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 10: Слои по месту и тело
 Тест: не применим — код с Figma API (TS-TEST-2); проверка в Figma — приёмка PR 3.
@@ -1680,7 +1680,7 @@ export class Run {
 - Создать: `figma-plugin/src/render/drawing/root.ts` — наложение и лишние слои корня
 - Создать: `figma-plugin/src/render/drawing/body.ts` — тело компонента
 
-- [ ] 1. Код: `figma-plugin/src/render/drawing/layers.ts`
+- [x] 1. Код: `figma-plugin/src/render/drawing/layers.ts`
 ```ts
 // Слои по месту в модели: поиск, сброс, добавление, имя и метки (docs/project/figma/update.md, «Места слоёв»).
 import type { Id } from "../../bundle.ts";
@@ -1858,15 +1858,15 @@ export async function drawBody(node: Drawn, ctx: RenderContext): Promise<FrameNo
     return frame;
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 11: Экземпляр и вложенный пресет
 Тест: не применим — код с Figma API (TS-TEST-2); выбор variant протестирован в задаче 6, проверка в Figma — приёмка PR 3.
 - Создать: `figma-plugin/src/render/drawing/instance.ts` — экземпляр Figma-компонента
 - Создать: `figma-plugin/src/render/drawing/preset.ts` — вложенный пресет
 
-- [ ] 1. Код: `figma-plugin/src/render/drawing/instance.ts`
+- [x] 1. Код: `figma-plugin/src/render/drawing/instance.ts`
 ```ts
 // Экземпляр Figma-компонента библиотеки (docs/project/figma/render.md, «Общие правила», п. 1, 4, 7;
 // docs/project/figma/update.md, «Правила», п. 8).
@@ -2034,15 +2034,15 @@ export async function drawPreset(data: unknown, spot: Spot, run: Run, at: string
     return node;
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 12: Узел обхода и вход отрисовки
 Тест: не применим — код с Figma API (TS-TEST-2); проверка в Figma — приёмка PR 3.
 - Создать: `figma-plugin/src/render/drawing/node.ts` — узел обхода
 - Создать: `figma-plugin/src/render/drawing/renderer.ts` — отрисовка модели со страницы
 
-- [ ] 1. Код: `figma-plugin/src/render/drawing/node.ts`
+- [x] 1. Код: `figma-plugin/src/render/drawing/node.ts`
 ```ts
 // Обход дерева модели: узел — пресет или компонент реестра, экземпляр или тело
 // (docs/project/figma/render.md, «Общие правила»).
@@ -2185,15 +2185,15 @@ export class Renderer {
     }
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 13: Отрисовщик Text и реестр
 Тест: не применим — код с Figma API (TS-TEST-2); форма Text протестирована в задаче 7, проверка в Figma — приёмка PR 3.
 - Создать: `figma-plugin/src/render/components/text.ts`
 - Создать: `figma-plugin/src/render/index.ts`
 
-- [ ] 1. Код: `figma-plugin/src/render/components/text.ts`
+- [x] 1. Код: `figma-plugin/src/render/components/text.ts`
 ```ts
 // Отрисовка `Text` (docs/project/figma/render.md, «Текст с символами»; docs/project/figma/mapping.md,
 // «Правила отображения», п. 11).
@@ -2372,17 +2372,17 @@ export class Renderer extends DrawingRenderer {
     }
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `components/` импортирует из `drawing/` только типы (`grep -n "from \"../drawing" figma-plugin/src/render/components/*.ts` — только `import type`); `drawing/` не импортирует `components/`
-- [ ] Крайние случаи обработаны: запись не по формату, компонент вне реестра, нет Figma-компонента (сообщение раз за прогон), нет variant, нет слоя наложения, исключение в экземпляре (тело) и в теле (недорисован с сообщением)
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `components/` импортирует из `drawing/` только типы (`grep -n "from \"../drawing" figma-plugin/src/render/components/*.ts` — только `import type`); `drawing/` не импортирует `components/`
+- [x] Крайние случаи обработаны: запись не по формату, компонент вне реестра, нет Figma-компонента (сообщение раз за прогон), нет variant, нет слоя наложения, исключение в экземпляре (тело) и в теле (недорисован с сообщением)
 
 ## PR 3: страницы рисуют новой отрисовкой
 **Объём:** `figma-plugin/src/render/drawing/{corners,corners.test,cutout,indicators,node}.ts`, `figma-plugin/.oxlintrc.json`, `figma-plugin/.oxfmtrc.json`, документы — 5 файлов; удаление `figma-plugin/src/render.ts`; ≈ 12 файлов.
