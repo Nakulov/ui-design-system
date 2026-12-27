@@ -162,7 +162,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: основа слоёв — foundation и core с тестами расчётов
   - [x] Задача 1: Базовая модель, стороны отступа и запуск тестов
-  - [ ] Задача 2: Положение закреплённого слоя
+  - [x] Задача 2: Положение закреплённого слоя
   - [ ] Задача 3: Показанное состояние оформления
   - [ ] Задача 4: Foundation-сущности в Figma
   - [ ] Задача 5: Поля базовой модели на корне
@@ -372,7 +372,7 @@ npm --prefix figma-plugin test                    # тесты плагина: n
 - Создать: `figma-plugin/src/render/core/pinned.ts` — положение по оси в родителе
 - Создать: `figma-plugin/src/render/core/pinned.test.ts` — края, центр, растяжение, прижатие длины
 
-- [ ] 1. Тест: `figma-plugin/src/render/core/pinned.test.ts`
+- [x] 1. Тест: `figma-plugin/src/render/core/pinned.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -430,7 +430,7 @@ test("bottom — от нижнего края, MAX", () => {
     });
 });
 ```
-- [ ] 2. Минимальный код: `figma-plugin/src/render/core/pinned.ts`
+- [x] 2. Минимальный код: `figma-plugin/src/render/core/pinned.ts`
 ```ts
 // Координаты закреплённого слоя по краям родителя (docs/project/figma/render.md, «Базовая модель»).
 import type { Token } from "../foundation/token.ts";
@@ -490,9 +490,9 @@ export function placeVertical(
     return { position: (size - length) / 2 + offset(pin.center.offset), length, constraint: "CENTER" };
 }
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`, среди пройденных `✔ stretch — отступы больше размера: длина не меньше наименьшей`
-- [ ] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint` — как в задаче 1
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`, среди пройденных `✔ stretch — отступы больше размера: длина не меньше наименьшей`
+- [x] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint` — как в задаче 1
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 3: Показанное состояние оформления
 - Создать: `figma-plugin/src/render/core/shown.ts` — показанное и активное состояние
