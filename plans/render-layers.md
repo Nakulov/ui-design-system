@@ -178,7 +178,7 @@
   - [x] Задача 13: Отрисовщик Text и реестр
   - [x] Приёмка
 - PR 3: страницы рисуют новой отрисовкой
-  - [ ] Задача 14: Геометрия индикаторов
+  - [x] Задача 14: Геометрия индикаторов
   - [ ] Задача 15: Индикаторы в обходе
   - [ ] Задача 16: Удаление `render.ts`, исключений и обновление документов
   - [ ] Приёмка
@@ -2391,7 +2391,7 @@ export class Renderer extends DrawingRenderer {
 - Создать: `figma-plugin/src/render/drawing/corners.ts`
 - Создать: `figma-plugin/src/render/drawing/corners.test.ts`
 
-- [ ] 1. Тест: `figma-plugin/src/render/drawing/corners.test.ts`
+- [x] 1. Тест: `figma-plugin/src/render/drawing/corners.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -2440,7 +2440,7 @@ test("область маски — все прямоугольники с за�
     assert.deepEqual(maskArea(boxes, { x: 100, y: 50 }), { left: -1, top: -5, right: 45, bottom: 21 });
 });
 ```
-- [ ] 2. Минимальный код: `figma-plugin/src/render/drawing/corners.ts`
+- [x] 2. Минимальный код: `figma-plugin/src/render/drawing/corners.ts`
 ```ts
 // Геометрия индикаторов: точка угла носителя, вырез и область маски (docs/project/figma/render.md, «Слои индикаторов»).
 import type { Anchor } from "../core/model.ts";
@@ -2513,9 +2513,9 @@ export function maskArea(boxes: readonly Rectangle[], origin: Point): Area {
     };
 }
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 15: Индикаторы в обходе
 Тест: не применим — код с Figma API (TS-TEST-2); геометрия протестирована в задаче 14. Вырез в Figma проверяет #459 — в #454 содержимое индикаторов (Badge, Image) не в реестре.
