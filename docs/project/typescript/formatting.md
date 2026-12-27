@@ -18,7 +18,7 @@ function send(message: ToUi) {
 ```
 
 ### TS-FMT-2. Код форматирует oxfmt
-Почему: один формат без споров на ревью; ручное выравнивание oxfmt перепишет. `render.ts` не форматируется (`ignorePatterns` в `.oxfmtrc.json`): старая отрисовка заменяется новой целиком, и исключение уходит вместе с файлом.
+Почему: один формат без споров на ревью; ручное выравнивание oxfmt перепишет.
 Проверка: `npm --prefix figma-plugin run format:check`; исправить — `npm --prefix figma-plugin run format`
 ```ts
 // Разрешено — как оставил oxfmt

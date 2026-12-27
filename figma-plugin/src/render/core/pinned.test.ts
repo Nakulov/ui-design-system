@@ -41,9 +41,33 @@ test("stretch — длина между отступами, STRETCH", () => {
     });
 });
 
+test("stretch по горизонтали — длина между отступами родителя и смещениями, STRETCH", () => {
+    assert.deepEqual(placeHorizontal({ stretch: { start: "s", end: "m" } }, 100, 20, { near: 4, far: 6 }, offset), {
+        position: 12,
+        length: 70,
+        constraint: "STRETCH",
+    });
+});
+
 test("stretch — отступы больше размера: длина не меньше наименьшей", () => {
     const placed = placeHorizontal({ stretch: { start: "m", end: "m" } }, 10, 5, NO_EDGES, offset);
     assert.equal(placed.length, MIN_SIZE);
+});
+
+test("top — от верхнего края с отступом родителя и смещением, MIN", () => {
+    assert.deepEqual(placeVertical({ top: { offset: "s" } }, 50, 10, { near: 3, far: 5 }, offset), {
+        position: 11,
+        length: 10,
+        constraint: "MIN",
+    });
+});
+
+test("center по вертикали — по середине со смещением, CENTER", () => {
+    assert.deepEqual(placeVertical({ center: { offset: { custom: { value: -4 } } } }, 50, 10, NO_EDGES, offset), {
+        position: 16,
+        length: 10,
+        constraint: "CENTER",
+    });
 });
 
 test("bottom — от нижнего края, MAX", () => {

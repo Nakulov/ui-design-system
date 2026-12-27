@@ -42,7 +42,7 @@ function isType<T extends SceneNode>(node: SceneNode | undefined, type: T["type"
 export function take<T extends SceneNode>(kept: Kept, slot: string, type: T["type"], create: () => T): T {
     const old = claim(kept, slot);
     const node = isType<T>(old, type) ? old : create();
-    if (old !== undefined && old !== node) old.remove();
+    removeReplaced(old, node);
     mark(node, slot, "slot");
     node.visible = true;
     return node;

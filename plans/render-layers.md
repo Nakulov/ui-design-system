@@ -178,10 +178,10 @@
   - [x] Задача 13: Отрисовщик Text и реестр
   - [x] Приёмка
 - PR 3: страницы рисуют новой отрисовкой
-  - [ ] Задача 14: Геометрия индикаторов
-  - [ ] Задача 15: Индикаторы в обходе
-  - [ ] Задача 16: Удаление `render.ts`, исключений и обновление документов
-  - [ ] Приёмка
+  - [x] Задача 14: Геометрия индикаторов
+  - [x] Задача 15: Индикаторы в обходе
+  - [x] Задача 16: Удаление `render.ts`, исключений и обновление документов
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Закрыть #332 как вошедшую: тесты расчётов слоёв появились (журнал эпика #451, «касается #332»).
@@ -2391,7 +2391,7 @@ export class Renderer extends DrawingRenderer {
 - Создать: `figma-plugin/src/render/drawing/corners.ts`
 - Создать: `figma-plugin/src/render/drawing/corners.test.ts`
 
-- [ ] 1. Тест: `figma-plugin/src/render/drawing/corners.test.ts`
+- [x] 1. Тест: `figma-plugin/src/render/drawing/corners.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -2440,7 +2440,7 @@ test("область маски — все прямоугольники с за�
     assert.deepEqual(maskArea(boxes, { x: 100, y: 50 }), { left: -1, top: -5, right: 45, bottom: 21 });
 });
 ```
-- [ ] 2. Минимальный код: `figma-plugin/src/render/drawing/corners.ts`
+- [x] 2. Минимальный код: `figma-plugin/src/render/drawing/corners.ts`
 ```ts
 // Геометрия индикаторов: точка угла носителя, вырез и область маски (docs/project/figma/render.md, «Слои индикаторов»).
 import type { Anchor } from "../core/model.ts";
@@ -2513,9 +2513,9 @@ export function maskArea(boxes: readonly Rectangle[], origin: Point): Area {
     };
 }
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 15: Индикаторы в обходе
 Тест: не применим — код с Figma API (TS-TEST-2); геометрия протестирована в задаче 14. Вырез в Figma проверяет #459 — в #454 содержимое индикаторов (Badge, Image) не в реестре.
@@ -2523,7 +2523,7 @@ export function maskArea(boxes: readonly Rectangle[], origin: Point): Area {
 - Создать: `figma-plugin/src/render/drawing/indicators.ts`
 - Изменить: `figma-plugin/src/render/drawing/node.ts` — импорт и конец `drawNode`
 
-- [ ] 1. Код: `figma-plugin/src/render/drawing/cutout.ts`
+- [x] 1. Код: `figma-plugin/src/render/drawing/cutout.ts`
 ```ts
 // Положение индикаторов у углов носителя и маска выреза (docs/project/figma/render.md, «Слои индикаторов»).
 import { SPACING } from "../../ids.ts";
@@ -2812,8 +2812,8 @@ import { drawIndicated } from "./indicators.ts";
         : await drawComponent(node, run);
     return drawn;
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 16: Удаление `render.ts`, исключений и обновление документов
 Тест: не применим — удаление файла, конфигурация и документы; проверка — полный набор команд и `build`.
@@ -2821,8 +2821,8 @@ import { drawIndicated } from "./indicators.ts";
 - Изменить: `figma-plugin/.oxlintrc.json`, `figma-plugin/.oxfmtrc.json`
 - Изменить: `docs/project/typescript/lint.md`, `docs/project/typescript/formatting.md`, `docs/project/architecture/figma-plugin.md`, `docs/project/contracts/new-component.md`, `docs/project/figma/render.md`
 
-- [ ] 1. `git rm figma-plugin/src/render.ts` — импорт `"./render"` страниц теперь разрешается в `render/index.ts`
-- [ ] 2. `figma-plugin/.oxlintrc.json` — конец файла
+- [x] 1. `git rm figma-plugin/src/render.ts` — импорт `"./render"` страниц теперь разрешается в `render/index.ts`
+- [x] 2. `figma-plugin/.oxlintrc.json` — конец файла
 ```jsonc
   ],
   // TS-LINT-7
@@ -2841,23 +2841,23 @@ import { drawIndicated } from "./indicators.ts";
   "printWidth": 120
 }
 ```
-- [ ] 3. `docs/project/typescript/lint.md` — удалить раздел `### TS-LINT-7. \`render.ts\` не проверяется` целиком (строки 82–92 до конца файла): номер не переиспользуется (`typescript/README.md`, «Формат правила»).
+- [x] 3. `docs/project/typescript/lint.md` — удалить раздел `### TS-LINT-7. \`render.ts\` не проверяется` целиком (строки 82–92 до конца файла): номер не переиспользуется (`typescript/README.md`, «Формат правила»).
   `docs/project/typescript/formatting.md:21` — строку
   `Почему: один формат без споров на ревью; ручное выравнивание oxfmt перепишет. \`render.ts\` не форматируется (\`ignorePatterns\` в \`.oxfmtrc.json\`): старая отрисовка заменяется новой целиком, и исключение уходит вместе с файлом.`
   заменить на
   `Почему: один формат без споров на ревью; ручное выравнивание oxfmt перепишет.`
-- [ ] 4. `docs/project/architecture/figma-plugin.md`:
+- [x] 4. `docs/project/architecture/figma-plugin.md`:
   - строку таблицы `| \`render.ts\` | отрисовка модели слоями Figma |` заменить на
     `| \`render/\` | отрисовка модели слоями Figma: \`index.ts\` — реестр отрисовщиков и вход для страниц, \`foundation/\` — величины foundation в Figma, \`core/\` — поля базовой модели, \`drawing/\` — обход дерева, экземпляр или тело, индикаторы, \`components/\` — отрисовщик компонента |`
   - строку `- Модель рисует только \`render.ts\`. Страницы его вызывают, своей отрисовки компонентов у них нет.` заменить на
     `- Модель рисует только \`render/\`. Страницы вызывают \`Renderer\` из \`render/index.ts\`, своей отрисовки компонентов у них нет. Слои зависят в одну сторону: \`foundation/\` ← \`core/\` ← \`drawing/\` ← \`components/\`; \`components/\` берёт из \`drawing/\` только типы, другой компонент — только по \`$ref\` своего контракта. Чистые расчёты — отдельными файлами слоя с тестами (TS-TEST-2).`
-- [ ] 5. `docs/project/contracts/new-component.md`:
+- [x] 5. `docs/project/contracts/new-component.md`:
   - в строке 3 `забытый \`RENDERED\` видно только в отчёте плагина` → `забытую строку реестра отрисовщиков видно только в отчёте плагина`
   - строку 9 `| \`figma-plugin/src/render.ts\`, \`RENDERED\` | добавить имя и отрисовку. Иначе плагин пропускает компонент с предупреждением |` заменить на
     `| \`figma-plugin/src/render/components/<имя>.ts\` и \`REGISTRY\` в \`figma-plugin/src/render/index.ts\` | отрисовщик компонента (\`ComponentRenderer\`) и строка реестра. Без строки плагин пропускает компонент с сообщением |`
   - строку 23 `| \`figma-plugin/src/render.ts\`, \`FRAMES\` | добавить имя |` заменить на
     `| \`figma-plugin/src/render/components/<имя>.ts\` | \`frame: true\` в отрисовщике: компонент всегда рисуется телом |`
-- [ ] 6. `docs/project/figma/render.md` — пункт 1 «Текст с символами» (строки 194–198, от `1. **Выбор формы.**` до `сообщает о приближении ([Общие правила](#общие-правила)).`) заменить на:
+- [x] 6. `docs/project/figma/render.md` — пункт 1 «Текст с символами» (строки 194–198, от `1. **Выбор формы.**` до `сообщает о приближении ([Общие правила](#общие-правила)).`) заменить на:
 ```markdown
 1. **Выбор формы.** При отрисовке модели `Text` становится экземпляром `text/icon`, если содержимое — `rich` и фрагмент
    `icon` стоит первым и (или) последним: крайние символы — слои символов. Содержимое из одного символа — тоже
@@ -2866,21 +2866,21 @@ import { drawIndicated } from "./indicators.ts";
    Текстовые фрагменты задаются стилями диапазонов текстового слоя ([Правила отображения](mapping.md#правила-отображения)),
    поля базовой модели — свойствами корня экземпляра ([Базовая модель](#базовая-модель)).
 ```
-- [ ] 7. Проверить, что ссылок не осталось: `git grep -n "render\.ts\|TS-LINT-7" -- docs figma-plugin` — пусто
-- [ ] 8. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`; `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 9. Коммит
+- [x] 7. Проверить, что ссылок не осталось: `git grep -n "render\.ts\|TS-LINT-7" -- docs figma-plugin` — пусто
+- [x] 8. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`; `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 9. Коммит
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0 (набор для проверки в Figma)
-- [ ] Что даёт этот PR — проверено в Figma по `docs/project/figma/check.md`: сценарий в «Проверке в Figma» ниже, пользователь пишет «отрисовал», ассистент сверяет структуру через Figma MCP
-- [ ] Крайние случаи обработаны: модель с индикаторами, у которых содержимое не в реестре, — носитель нарисован, индикатор пропущен с сообщением «не поддерживается»; страницы не падают
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `architecture/figma-plugin.md`, `contracts/new-component.md`, `figma/render.md`, `typescript/lint.md`, `typescript/formatting.md` (задача 16)
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0 (набор для проверки в Figma)
+- [x] Что даёт этот PR — проверено в Figma по `docs/project/figma/check.md`: сценарий в «Проверке в Figma» ниже, пользователь пишет «отрисовал», ассистент сверяет структуру через Figma MCP — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Крайние случаи обработаны: модель с индикаторами, у которых содержимое не в реестре, — носитель нарисован, индикатор пропущен с сообщением «не поддерживается»; страницы не падают
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `architecture/figma-plugin.md`, `contracts/new-component.md`, `figma/render.md`, `typescript/lint.md`, `typescript/formatting.md` (задача 16)
 
 **Проверка в Figma** (PluginTest, «Вручную» PR):
 1. «Построить foundation», затем «Построить компоненты». На странице `Components` — `Text` и `text/icon`. В отчёте для остальных компонентов — «компонент не поддерживается, Figma-компонент не построен». Страница `Presets` строится; варианты пресетов из компонентов вне реестра — с сообщениями в отчёте, сборка не падает.

@@ -8,8 +8,8 @@ import { errorText } from "../foundation/tokens.ts";
 import type { RenderContext, Target } from "./component.ts";
 import { keptOf, layerName, markPlace, removeReplaced } from "./layers.ts";
 import type { LibraryNode } from "./library.ts";
-import { finishRoot } from "./root.ts";
-import { type Drawn, shownOf } from "./run.ts";
+import { finishRoot, shownOf } from "./root.ts";
+import type { Drawn } from "./run.ts";
 import { describe, matches, type Values, withDefaultState } from "./variants.ts";
 
 /** Хвост сообщения об отказе от экземпляра: `<причина>, <DRAWN_AS_BODY>`. */
