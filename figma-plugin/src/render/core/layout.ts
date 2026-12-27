@@ -49,7 +49,7 @@ function applyDimension(env: Env, frame: Box, axis: Axis, dimension: Dimension, 
     if (dimension.max !== undefined) applyBound(env, frame, axis, "max", dimension.max);
 }
 
-/** Координаты и констрейнты закреплённого слоя; отступы родителя — из полей Auto Layout при `relativeTo: content`. */
+/** Координаты и констрейнты закреплённого слоя; отступы родителя — из его полей при `relativeTo: content`. */
 function pin(env: Env, frame: Box, pinned: Pinned): void {
     // Экземпляр, удалённый после сбоя (нарисован телом), не размещается.
     if (frame.removed) return;
@@ -84,6 +84,16 @@ export function applyLayout(env: LayoutEnv, frame: Box, layout: Layout, parentAu
     }
 }
 
+/** Новый размер корня; растянутое по оси (FILL) остаётся растянутым: изменение размера фиксирует оба измерения. */
+export function resizeKeepingFill(frame: Box, width: number, height: number): void {
+    if (width === frame.width && height === frame.height) return;
+    const horizontal = frame.layoutSizingHorizontal;
+    const vertical = frame.layoutSizingVertical;
+    frame.resize(width, height);
+    if (horizontal === "FILL") frame.layoutSizingHorizontal = "FILL";
+    if (vertical === "FILL") frame.layoutSizingVertical = "FILL";
+}
+
 /**
  * Пустой фрейм с Auto Layout в Figma не сжимается по содержимому: при `hug` его размер по оси — сумма отступов, как на
  * платформах (docs/project/figma/render.md, «Базовая модель», п. 4).
@@ -95,11 +105,5 @@ export function collapseEmpty(frame: Box, layout: Layout): void {
         layout.width.sizing === "hug" ? Math.max(frame.paddingLeft + frame.paddingRight, MIN_SIZE) : frame.width;
     const height =
         layout.height.sizing === "hug" ? Math.max(frame.paddingTop + frame.paddingBottom, MIN_SIZE) : frame.height;
-    if (width === frame.width && height === frame.height) return;
-    const horizontal = frame.layoutSizingHorizontal;
-    const vertical = frame.layoutSizingVertical;
-    frame.resize(width, height);
-    // Изменение размера фиксирует оба измерения: растянутое возвращается к FILL.
-    if (horizontal === "FILL") frame.layoutSizingHorizontal = "FILL";
-    if (vertical === "FILL") frame.layoutSizingVertical = "FILL";
+    resizeKeepingFill(frame, width, height);
 }

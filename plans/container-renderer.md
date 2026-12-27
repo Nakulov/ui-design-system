@@ -106,7 +106,7 @@
   - [x] Задача 1: порядок шагов раскладки — вложенные раньше родителей
   - [x] Задача 2: шаг раскладки в контексте и `setup` с контекстом внутри `try`
   - [x] Задача 3: расчёт раскладки наложения по оси
-  - [ ] Задача 4: отрисовщик Container в реестре
+  - [x] Задача 4: отрисовщик Container в реестре
   - [ ] Задача 5: отображение Container в `render.md` и `mapping.md`
   - [ ] Приёмка
 
@@ -406,11 +406,11 @@
 
 Тест: не применим — `container.ts` и `resizeKeepingFill` работают с узлами Figma (TS-TEST-2); расчёт оси проверен в задаче 3, порядок осей и остальное — проверка в Figma («После завершения»). `collapseEmpty` меняется без изменения поведения.
 
-- [ ] 1. `core/layout.ts`: комментарий `pin` (строка 52)
+- [x] 1. `core/layout.ts`: комментарий `pin` (строка 52)
   ```ts
   /** Координаты и констрейнты закреплённого слоя; отступы родителя — из его полей при `relativeTo: content`. */
   ```
-- [ ] 2. `core/layout.ts`: `resizeKeepingFill` перед `collapseEmpty` и `collapseEmpty` через него (замена строк 87-105)
+- [x] 2. `core/layout.ts`: `resizeKeepingFill` перед `collapseEmpty` и `collapseEmpty` через него (замена строк 87-105)
   ```ts
   /** Новый размер корня; растянутое по оси (FILL) остаётся растянутым: изменение размера фиксирует оба измерения. */
   export function resizeKeepingFill(frame: Box, width: number, height: number): void {
@@ -436,7 +436,7 @@
       resizeKeepingFill(frame, width, height);
   }
   ```
-- [ ] 3. Создать `components/container.ts`
+- [x] 3. Создать `components/container.ts`
   ```ts
   // Отрисовка `Container`: фрейм с раскладкой детей — Auto Layout строкой, колонкой, с переносом или наложение без него
   // (docs/project/figma/render.md, «Контейнер»; docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
@@ -518,7 +518,12 @@
   }
 
   /** С переносом: как строка или колонка, `WRAP` и распределение строк (колонок); запасных путей нет (п. 5). */
-  function setupWrap(frame: FrameNode | ComponentNode, mode: "HORIZONTAL" | "VERTICAL", wrapped: Wrapped, ctx: RenderContext) {
+  function setupWrap(
+      frame: FrameNode | ComponentNode,
+      mode: "HORIZONTAL" | "VERTICAL",
+      wrapped: Wrapped,
+      ctx: RenderContext,
+  ) {
       setupLine(frame, mode, wrapped, ctx);
       frame.layoutWrap = "WRAP";
       if (wrapped.lineDistribution === "spaceBetween") {
@@ -618,17 +623,17 @@
       },
   };
   ```
-- [ ] 4. `index.ts`: импорт после строки 2 и строка реестра (строка 11)
+- [x] 4. `index.ts`: импорт после строки 2 и строка реестра (строка 11)
   ```ts
   import { container } from "./components/container.ts";
   ```
   ```ts
   const REGISTRY: readonly ComponentRenderer[] = [text, image, pressable, container];
   ```
-- [ ] 5. Запустить `npm --prefix figma-plugin run format` — код выхода 0
-- [ ] 6. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — без вывода `tsc`; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, без вывода
-- [ ] 7. Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 8. Коммит: «Плагин Figma рисует Container отрисовщиком из реестра»
+- [x] 5. Запустить `npm --prefix figma-plugin run format` — код выхода 0
+- [x] 6. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — без вывода `tsc`; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0, без вывода
+- [x] 7. Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 8. Коммит: «Плагин Figma рисует Container отрисовщиком из реестра»
 
 ### Задача 5: отображение Container в `render.md` и `mapping.md`
 - Изменить: `docs/project/figma/render.md:67-69,128,133` — отступы наложения, строка `overlay`, пункты 3–5
