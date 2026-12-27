@@ -163,7 +163,7 @@
 - PR 1: основа слоёв — foundation и core с тестами расчётов
   - [x] Задача 1: Базовая модель, стороны отступа и запуск тестов
   - [x] Задача 2: Положение закреплённого слоя
-  - [ ] Задача 3: Показанное состояние оформления
+  - [x] Задача 3: Показанное состояние оформления
   - [ ] Задача 4: Foundation-сущности в Figma
   - [ ] Задача 5: Поля базовой модели на корне
   - [ ] Приёмка
@@ -498,7 +498,7 @@ export function placeVertical(
 - Создать: `figma-plugin/src/render/core/shown.ts` — показанное и активное состояние
 - Создать: `figma-plugin/src/render/core/shown.test.ts` — варианты оформления и состояния
 
-- [ ] 1. Тест: `figma-plugin/src/render/core/shown.test.ts`
+- [x] 1. Тест: `figma-plugin/src/render/core/shown.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -548,7 +548,7 @@ test("незнакомое значение оси — по enabled", () => {
     assert.equal(activeState(false, "hovered"), "disabled");
 });
 ```
-- [ ] 2. Минимальный код: `figma-plugin/src/render/core/shown.ts`
+- [x] 2. Минимальный код: `figma-plugin/src/render/core/shown.ts`
 ```ts
 // Показанное состояние оформления (docs/project/figma/render.md, «Общие правила», п. 2; «Pressable», п. 1).
 import type { Appearance, Plain } from "./model.ts";
@@ -585,9 +585,9 @@ export function shownPlain(appearance: Appearance, selected: boolean, active: Ac
     return appearance.focusable[active === "pressed" ? "default" : active];
 }
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 4: Foundation-сущности в Figma
 Тест: не применим — код с Figma API проверяется в Figma (TS-TEST-2); проверка — в приёмке PR 3.
