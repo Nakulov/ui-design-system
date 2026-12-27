@@ -166,7 +166,7 @@
   - [x] Задача 3: Показанное состояние оформления
   - [x] Задача 4: Foundation-сущности в Figma
   - [x] Задача 5: Поля базовой модели на корне
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: обход дерева рисует Text
   - [ ] Задача 6: Выбор variant
   - [ ] Задача 7: Форма Text
@@ -1117,18 +1117,18 @@ export async function applyBase(env: LayoutEnv, frame: Box, model: Base, plain: 
     await applyAppearance(env, frame, plain);
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `foundation/` не импортирует `core/` и `drawing/`, `core/` не импортирует `drawing/` (`grep -rn "drawing/" figma-plugin/src/render/core figma-plugin/src/render/foundation` — пусто)
-- [ ] Крайние случаи обработаны: `stretch` с отступами больше размера, незнакомое значение оси `state`, `custom` в `sides`
-- [ ] Документация: `docs/project/README.md` — `test` в «Запусти» и «Командах» (задача 1)
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `foundation/` не импортирует `core/` и `drawing/`, `core/` не импортирует `drawing/` (`grep -rn "drawing/" figma-plugin/src/render/core figma-plugin/src/render/foundation` — пусто)
+- [x] Крайние случаи обработаны: `stretch` с отступами больше размера, незнакомое значение оси `state`, `custom` в `sides`
+- [x] Документация: `docs/project/README.md` — `test` в «Запусти» и «Командах» (задача 1)
 
 ## PR 2: обход дерева рисует Text
 **Объём:** `figma-plugin/src/render/foundation/{typography,icon}.ts`, `figma-plugin/src/render/drawing/` (12), `figma-plugin/src/render/components/` (3), `figma-plugin/src/render/index.ts`; ≈ 18 файлов. Страницы по-прежнему импортируют `"./render"`, и он разрешается в `render.ts`: файл лежит рядом с папкой и находится первым. Новая отрисовка собирается и проверяется, в Figma её проверяет PR 3. Модели с индикаторами до PR 3 рисуются без индикаторов.
