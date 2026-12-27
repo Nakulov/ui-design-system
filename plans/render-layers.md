@@ -161,12 +161,12 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: основа слоёв — foundation и core с тестами расчётов
-  - [ ] Задача 1: Базовая модель, стороны отступа и запуск тестов
-  - [ ] Задача 2: Положение закреплённого слоя
-  - [ ] Задача 3: Показанное состояние оформления
-  - [ ] Задача 4: Foundation-сущности в Figma
-  - [ ] Задача 5: Поля базовой модели на корне
-  - [ ] Приёмка
+  - [x] Задача 1: Базовая модель, стороны отступа и запуск тестов
+  - [x] Задача 2: Положение закреплённого слоя
+  - [x] Задача 3: Показанное состояние оформления
+  - [x] Задача 4: Foundation-сущности в Figma
+  - [x] Задача 5: Поля базовой модели на корне
+  - [x] Приёмка
 - PR 2: обход дерева рисует Text
   - [ ] Задача 6: Выбор variant
   - [ ] Задача 7: Форма Text
@@ -198,7 +198,7 @@
 - Изменить: `.github/workflows/check.yml:68` — `npm test`
 - Изменить: `docs/project/README.md` — `test` в строке TypeScript и в «Командах»
 
-- [ ] 1. Тест: стороны отступа — `figma-plugin/src/render/core/sides.test.ts`
+- [x] 1. Тест: стороны отступа — `figma-plugin/src/render/core/sides.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -222,7 +222,7 @@ test("sides — стороны как заданы, custom сохраняетс�
     assert.deepEqual(paddingSides({ sides }), sides);
 });
 ```
-- [ ] 2. Минимальный код: типы величин, базовая модель, стороны отступа, запуск тестов
+- [x] 2. Минимальный код: типы величин, базовая модель, стороны отступа, запуск тестов
 
 `figma-plugin/src/render/foundation/token.ts`:
 ```ts
@@ -364,15 +364,15 @@ export function paddingSides(padding: Padding): Sides {
 ```sh
 npm --prefix figma-plugin test                    # тесты плагина: node --test
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ pass 3`, `ℹ fail 0`
-- [ ] 4. Запустить `npm --prefix figma-plugin run format` (после правки), затем проверки языка: `npm --prefix figma-plugin run typecheck` (код выхода 0), `npm --prefix figma-plugin run format:check` (`All matched files use the correct format.`), `npm --prefix figma-plugin run lint` (код выхода 0)
-- [ ] 5. Коммит — тест, код, `package.json`, `check.yml`, `README.md` вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ pass 3`, `ℹ fail 0`
+- [x] 4. Запустить `npm --prefix figma-plugin run format` (после правки), затем проверки языка: `npm --prefix figma-plugin run typecheck` (код выхода 0), `npm --prefix figma-plugin run format:check` (`All matched files use the correct format.`), `npm --prefix figma-plugin run lint` (код выхода 0)
+- [x] 5. Коммит — тест, код, `package.json`, `check.yml`, `README.md` вместе
 
 ### Задача 2: Положение закреплённого слоя
 - Создать: `figma-plugin/src/render/core/pinned.ts` — положение по оси в родителе
 - Создать: `figma-plugin/src/render/core/pinned.test.ts` — края, центр, растяжение, прижатие длины
 
-- [ ] 1. Тест: `figma-plugin/src/render/core/pinned.test.ts`
+- [x] 1. Тест: `figma-plugin/src/render/core/pinned.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -430,7 +430,7 @@ test("bottom — от нижнего края, MAX", () => {
     });
 });
 ```
-- [ ] 2. Минимальный код: `figma-plugin/src/render/core/pinned.ts`
+- [x] 2. Минимальный код: `figma-plugin/src/render/core/pinned.ts`
 ```ts
 // Координаты закреплённого слоя по краям родителя (docs/project/figma/render.md, «Базовая модель»).
 import type { Token } from "../foundation/token.ts";
@@ -490,15 +490,15 @@ export function placeVertical(
     return { position: (size - length) / 2 + offset(pin.center.offset), length, constraint: "CENTER" };
 }
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`, среди пройденных `✔ stretch — отступы больше размера: длина не меньше наименьшей`
-- [ ] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint` — как в задаче 1
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`, среди пройденных `✔ stretch — отступы больше размера: длина не меньше наименьшей`
+- [x] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint` — как в задаче 1
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 3: Показанное состояние оформления
 - Создать: `figma-plugin/src/render/core/shown.ts` — показанное и активное состояние
 - Создать: `figma-plugin/src/render/core/shown.test.ts` — варианты оформления и состояния
 
-- [ ] 1. Тест: `figma-plugin/src/render/core/shown.test.ts`
+- [x] 1. Тест: `figma-plugin/src/render/core/shown.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -548,7 +548,7 @@ test("незнакомое значение оси — по enabled", () => {
     assert.equal(activeState(false, "hovered"), "disabled");
 });
 ```
-- [ ] 2. Минимальный код: `figma-plugin/src/render/core/shown.ts`
+- [x] 2. Минимальный код: `figma-plugin/src/render/core/shown.ts`
 ```ts
 // Показанное состояние оформления (docs/project/figma/render.md, «Общие правила», п. 2; «Pressable», п. 1).
 import type { Appearance, Plain } from "./model.ts";
@@ -585,9 +585,9 @@ export function shownPlain(appearance: Appearance, selected: boolean, active: Ac
     return appearance.focusable[active === "pressed" ? "default" : active];
 }
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 4: Foundation-сущности в Figma
 Тест: не применим — код с Figma API проверяется в Figma (TS-TEST-2); проверка — в приёмке PR 3.
@@ -596,7 +596,7 @@ export function shownPlain(appearance: Appearance, selected: boolean, active: Ac
 - Создать: `figma-plugin/src/render/foundation/color.ts` — заливка ролью, перепривязка заливок
 - Создать: `figma-plugin/src/render/foundation/elevation.ts` — тень
 
-- [ ] 1. Код: `figma-plugin/src/render/foundation/tokens.ts`
+- [x] 1. Код: `figma-plugin/src/render/foundation/tokens.ts`
 ```ts
 // Переменные, стили и символы foundation в файле (docs/project/figma/mapping.md, «Foundation-сущности»).
 import type { Bundle, Id } from "../../bundle.ts";
@@ -895,8 +895,8 @@ export async function applyShadow(env: Env, node: BlendMixin, shadow: Shadow): P
     node.effects = [typeof value.color === "string" ? roleColor(env, effect, value.color) : effect];
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `npm --prefix figma-plugin test` (`ℹ fail 0`), `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `npm --prefix figma-plugin test` (`ℹ fail 0`), `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 5: Поля базовой модели на корне
 Тест: не применим — код с Figma API (TS-TEST-2); расчёты вынесены в задачи 1–3, проверка в Figma — приёмка PR 3.
@@ -905,7 +905,7 @@ export async function applyShadow(env: Env, node: BlendMixin, shadow: Shadow): P
 - Создать: `figma-plugin/src/render/core/appearance.ts` — оформление и слой наложения
 - Создать: `figma-plugin/src/render/core/base.ts` — сброс корня и поля базовой модели
 
-- [ ] 1. Код: `figma-plugin/src/render/core/layout.ts`
+- [x] 1. Код: `figma-plugin/src/render/core/layout.ts`
 ```ts
 // Размеры и положение корня по `layout` (docs/project/figma/render.md, «Базовая модель»).
 import { SIZE, SPACING } from "../../ids.ts";
@@ -1117,18 +1117,18 @@ export async function applyBase(env: LayoutEnv, frame: Box, model: Base, plain: 
     await applyAppearance(env, frame, plain);
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `foundation/` не импортирует `core/` и `drawing/`, `core/` не импортирует `drawing/` (`grep -rn "drawing/" figma-plugin/src/render/core figma-plugin/src/render/foundation` — пусто)
-- [ ] Крайние случаи обработаны: `stretch` с отступами больше размера, незнакомое значение оси `state`, `custom` в `sides`
-- [ ] Документация: `docs/project/README.md` — `test` в «Запусти» и «Командах» (задача 1)
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `foundation/` не импортирует `core/` и `drawing/`, `core/` не импортирует `drawing/` (`grep -rn "drawing/" figma-plugin/src/render/core figma-plugin/src/render/foundation` — пусто)
+- [x] Крайние случаи обработаны: `stretch` с отступами больше размера, незнакомое значение оси `state`, `custom` в `sides`
+- [x] Документация: `docs/project/README.md` — `test` в «Запусти» и «Командах» (задача 1)
 
 ## PR 2: обход дерева рисует Text
 **Объём:** `figma-plugin/src/render/foundation/{typography,icon}.ts`, `figma-plugin/src/render/drawing/` (12), `figma-plugin/src/render/components/` (3), `figma-plugin/src/render/index.ts`; ≈ 18 файлов. Страницы по-прежнему импортируют `"./render"`, и он разрешается в `render.ts`: файл лежит рядом с папкой и находится первым. Новая отрисовка собирается и проверяется, в Figma её проверяет PR 3. Модели с индикаторами до PR 3 рисуются без индикаторов.

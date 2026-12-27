@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build.mjs",
     "watch": "node build.mjs --watch",
-    "typecheck": "tsc -p tsconfig.code.json && tsc -p tsconfig.ui.json",
+    "typecheck": "tsc -p tsconfig.code.json && tsc -p tsconfig.ui.json && tsc -p tsconfig.test.json",
+    "test": "node --test 'src/**/*.test.ts'",
     "format": "oxfmt 'src/**/*.ts'",
     "format:check": "oxfmt --check 'src/**/*.ts'",
     "lint": "oxlint --type-aware --deny-warnings --report-unused-disable-directives src"
