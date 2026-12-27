@@ -175,7 +175,7 @@
   - [x] Задача 10: Слои по месту и тело
   - [x] Задача 11: Экземпляр и вложенный пресет
   - [x] Задача 12: Узел обхода и вход отрисовки
-  - [ ] Задача 13: Отрисовщик Text и реестр
+  - [x] Задача 13: Отрисовщик Text и реестр
   - [ ] Приёмка
 - PR 3: страницы рисуют новой отрисовкой
   - [ ] Задача 14: Геометрия индикаторов
@@ -2193,7 +2193,7 @@ export class Renderer {
 - Создать: `figma-plugin/src/render/components/text.ts`
 - Создать: `figma-plugin/src/render/index.ts`
 
-- [ ] 1. Код: `figma-plugin/src/render/components/text.ts`
+- [x] 1. Код: `figma-plugin/src/render/components/text.ts`
 ```ts
 // Отрисовка `Text` (docs/project/figma/render.md, «Текст с символами»; docs/project/figma/mapping.md,
 // «Правила отображения», п. 11).
@@ -2372,8 +2372,8 @@ export class Renderer extends DrawingRenderer {
     }
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Приёмка
 - [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
