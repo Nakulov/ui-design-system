@@ -179,7 +179,7 @@
   - [x] Приёмка
 - PR 3: страницы рисуют новой отрисовкой
   - [x] Задача 14: Геометрия индикаторов
-  - [ ] Задача 15: Индикаторы в обходе
+  - [x] Задача 15: Индикаторы в обходе
   - [ ] Задача 16: Удаление `render.ts`, исключений и обновление документов
   - [ ] Приёмка
 
@@ -2523,7 +2523,7 @@ export function maskArea(boxes: readonly Rectangle[], origin: Point): Area {
 - Создать: `figma-plugin/src/render/drawing/indicators.ts`
 - Изменить: `figma-plugin/src/render/drawing/node.ts` — импорт и конец `drawNode`
 
-- [ ] 1. Код: `figma-plugin/src/render/drawing/cutout.ts`
+- [x] 1. Код: `figma-plugin/src/render/drawing/cutout.ts`
 ```ts
 // Положение индикаторов у углов носителя и маска выреза (docs/project/figma/render.md, «Слои индикаторов»).
 import { SPACING } from "../../ids.ts";
@@ -2812,8 +2812,8 @@ import { drawIndicated } from "./indicators.ts";
         : await drawComponent(node, run);
     return drawn;
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 16: Удаление `render.ts`, исключений и обновление документов
 Тест: не применим — удаление файла, конфигурация и документы; проверка — полный набор команд и `build`.
