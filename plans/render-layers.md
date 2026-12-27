@@ -164,7 +164,7 @@
   - [x] Задача 1: Базовая модель, стороны отступа и запуск тестов
   - [x] Задача 2: Положение закреплённого слоя
   - [x] Задача 3: Показанное состояние оформления
-  - [ ] Задача 4: Foundation-сущности в Figma
+  - [x] Задача 4: Foundation-сущности в Figma
   - [ ] Задача 5: Поля базовой модели на корне
   - [ ] Приёмка
 - PR 2: обход дерева рисует Text
@@ -596,7 +596,7 @@ export function shownPlain(appearance: Appearance, selected: boolean, active: Ac
 - Создать: `figma-plugin/src/render/foundation/color.ts` — заливка ролью, перепривязка заливок
 - Создать: `figma-plugin/src/render/foundation/elevation.ts` — тень
 
-- [ ] 1. Код: `figma-plugin/src/render/foundation/tokens.ts`
+- [x] 1. Код: `figma-plugin/src/render/foundation/tokens.ts`
 ```ts
 // Переменные, стили и символы foundation в файле (docs/project/figma/mapping.md, «Foundation-сущности»).
 import type { Bundle, Id } from "../../bundle.ts";
@@ -895,8 +895,8 @@ export async function applyShadow(env: Env, node: BlendMixin, shadow: Shadow): P
     node.effects = [typeof value.color === "string" ? roleColor(env, effect, value.color) : effect];
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `npm --prefix figma-plugin test` (`ℹ fail 0`), `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `npm --prefix figma-plugin test` (`ℹ fail 0`), `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 5: Поля базовой модели на корне
 Тест: не применим — код с Figma API (TS-TEST-2); расчёты вынесены в задачи 1–3, проверка в Figma — приёмка PR 3.
