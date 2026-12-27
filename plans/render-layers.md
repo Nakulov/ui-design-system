@@ -173,7 +173,7 @@
   - [x] Задача 8: Типографика и символы в Figma
   - [x] Задача 9: Интерфейс отрисовщика и состояние отрисовки
   - [x] Задача 10: Слои по месту и тело
-  - [ ] Задача 11: Экземпляр и вложенный пресет
+  - [x] Задача 11: Экземпляр и вложенный пресет
   - [ ] Задача 12: Узел обхода и вход отрисовки
   - [ ] Задача 13: Отрисовщик Text и реестр
   - [ ] Приёмка
@@ -1866,7 +1866,7 @@ export async function drawBody(node: Drawn, ctx: RenderContext): Promise<FrameNo
 - Создать: `figma-plugin/src/render/drawing/instance.ts` — экземпляр Figma-компонента
 - Создать: `figma-plugin/src/render/drawing/preset.ts` — вложенный пресет
 
-- [ ] 1. Код: `figma-plugin/src/render/drawing/instance.ts`
+- [x] 1. Код: `figma-plugin/src/render/drawing/instance.ts`
 ```ts
 // Экземпляр Figma-компонента библиотеки (docs/project/figma/render.md, «Общие правила», п. 1, 4, 7;
 // docs/project/figma/update.md, «Правила», п. 8).
@@ -2034,8 +2034,8 @@ export async function drawPreset(data: unknown, spot: Spot, run: Run, at: string
     return node;
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 12: Узел обхода и вход отрисовки
 Тест: не применим — код с Figma API (TS-TEST-2); проверка в Figma — приёмка PR 3.
