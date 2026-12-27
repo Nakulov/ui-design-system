@@ -169,7 +169,7 @@
   - [x] Приёмка
 - PR 2: обход дерева рисует Text
   - [x] Задача 6: Выбор variant
-  - [ ] Задача 7: Форма Text
+  - [x] Задача 7: Форма Text
   - [ ] Задача 8: Типографика и символы в Figma
   - [ ] Задача 9: Интерфейс отрисовщика и состояние отрисовки
   - [ ] Задача 10: Слои по месту и тело
@@ -1207,7 +1207,7 @@ export function withDefaultState(values: Values, hasState: boolean): Values {
 - Создать: `figma-plugin/src/render/components/textForm.ts` — типы содержимого `Text` и выбор формы
 - Создать: `figma-plugin/src/render/components/textForm.test.ts`
 
-- [ ] 1. Тест: `figma-plugin/src/render/components/textForm.test.ts`
+- [x] 1. Тест: `figma-plugin/src/render/components/textForm.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -1281,7 +1281,7 @@ test("только символ — text/icon с пустым текстом, с
     assert.deepEqual(form.parts, []);
 });
 ```
-- [ ] 2. Минимальный код: `figma-plugin/src/render/components/textForm.ts`
+- [x] 2. Минимальный код: `figma-plugin/src/render/components/textForm.ts`
 ```ts
 // Форма `Text` в Figma: текстовый слой или `text/icon` с символами по краям
 // (docs/project/figma/render.md, «Текст с символами», п. 1).
@@ -1336,9 +1336,9 @@ export function textForm(content: TextContent): TextForm {
     return { icon: leading !== undefined || trailing !== undefined, leading, trailing, parts, replaced };
 }
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`, среди пройденных `✔ только символ — text/icon с пустым текстом, символ до текста`
-- [ ] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`, среди пройденных `✔ только символ — text/icon с пустым текстом, символ до текста`
+- [x] 4. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `format:check`, `lint`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 8: Типографика и символы в Figma
 Тест: не применим — код с Figma API (TS-TEST-2).
