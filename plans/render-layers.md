@@ -172,7 +172,7 @@
   - [x] Задача 7: Форма Text
   - [x] Задача 8: Типографика и символы в Figma
   - [x] Задача 9: Интерфейс отрисовщика и состояние отрисовки
-  - [ ] Задача 10: Слои по месту и тело
+  - [x] Задача 10: Слои по месту и тело
   - [ ] Задача 11: Экземпляр и вложенный пресет
   - [ ] Задача 12: Узел обхода и вход отрисовки
   - [ ] Задача 13: Отрисовщик Text и реестр
@@ -1680,7 +1680,7 @@ export class Run {
 - Создать: `figma-plugin/src/render/drawing/root.ts` — наложение и лишние слои корня
 - Создать: `figma-plugin/src/render/drawing/body.ts` — тело компонента
 
-- [ ] 1. Код: `figma-plugin/src/render/drawing/layers.ts`
+- [x] 1. Код: `figma-plugin/src/render/drawing/layers.ts`
 ```ts
 // Слои по месту в модели: поиск, сброс, добавление, имя и метки (docs/project/figma/update.md, «Места слоёв»).
 import type { Id } from "../../bundle.ts";
@@ -1858,8 +1858,8 @@ export async function drawBody(node: Drawn, ctx: RenderContext): Promise<FrameNo
     return frame;
 }
 ```
-- [ ] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
-- [ ] 3. Коммит
+- [x] 2. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`
+- [x] 3. Коммит
 
 ### Задача 11: Экземпляр и вложенный пресет
 Тест: не применим — код с Figma API (TS-TEST-2); выбор variant протестирован в задаче 6, проверка в Figma — приёмка PR 3.
