@@ -180,7 +180,7 @@
 - PR 3: страницы рисуют новой отрисовкой
   - [x] Задача 14: Геометрия индикаторов
   - [x] Задача 15: Индикаторы в обходе
-  - [ ] Задача 16: Удаление `render.ts`, исключений и обновление документов
+  - [x] Задача 16: Удаление `render.ts`, исключений и обновление документов
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2821,8 +2821,8 @@ import { drawIndicated } from "./indicators.ts";
 - Изменить: `figma-plugin/.oxlintrc.json`, `figma-plugin/.oxfmtrc.json`
 - Изменить: `docs/project/typescript/lint.md`, `docs/project/typescript/formatting.md`, `docs/project/architecture/figma-plugin.md`, `docs/project/contracts/new-component.md`, `docs/project/figma/render.md`
 
-- [ ] 1. `git rm figma-plugin/src/render.ts` — импорт `"./render"` страниц теперь разрешается в `render/index.ts`
-- [ ] 2. `figma-plugin/.oxlintrc.json` — конец файла
+- [x] 1. `git rm figma-plugin/src/render.ts` — импорт `"./render"` страниц теперь разрешается в `render/index.ts`
+- [x] 2. `figma-plugin/.oxlintrc.json` — конец файла
 ```jsonc
   ],
   // TS-LINT-7
@@ -2841,23 +2841,23 @@ import { drawIndicated } from "./indicators.ts";
   "printWidth": 120
 }
 ```
-- [ ] 3. `docs/project/typescript/lint.md` — удалить раздел `### TS-LINT-7. \`render.ts\` не проверяется` целиком (строки 82–92 до конца файла): номер не переиспользуется (`typescript/README.md`, «Формат правила»).
+- [x] 3. `docs/project/typescript/lint.md` — удалить раздел `### TS-LINT-7. \`render.ts\` не проверяется` целиком (строки 82–92 до конца файла): номер не переиспользуется (`typescript/README.md`, «Формат правила»).
   `docs/project/typescript/formatting.md:21` — строку
   `Почему: один формат без споров на ревью; ручное выравнивание oxfmt перепишет. \`render.ts\` не форматируется (\`ignorePatterns\` в \`.oxfmtrc.json\`): старая отрисовка заменяется новой целиком, и исключение уходит вместе с файлом.`
   заменить на
   `Почему: один формат без споров на ревью; ручное выравнивание oxfmt перепишет.`
-- [ ] 4. `docs/project/architecture/figma-plugin.md`:
+- [x] 4. `docs/project/architecture/figma-plugin.md`:
   - строку таблицы `| \`render.ts\` | отрисовка модели слоями Figma |` заменить на
     `| \`render/\` | отрисовка модели слоями Figma: \`index.ts\` — реестр отрисовщиков и вход для страниц, \`foundation/\` — величины foundation в Figma, \`core/\` — поля базовой модели, \`drawing/\` — обход дерева, экземпляр или тело, индикаторы, \`components/\` — отрисовщик компонента |`
   - строку `- Модель рисует только \`render.ts\`. Страницы его вызывают, своей отрисовки компонентов у них нет.` заменить на
     `- Модель рисует только \`render/\`. Страницы вызывают \`Renderer\` из \`render/index.ts\`, своей отрисовки компонентов у них нет. Слои зависят в одну сторону: \`foundation/\` ← \`core/\` ← \`drawing/\` ← \`components/\`; \`components/\` берёт из \`drawing/\` только типы, другой компонент — только по \`$ref\` своего контракта. Чистые расчёты — отдельными файлами слоя с тестами (TS-TEST-2).`
-- [ ] 5. `docs/project/contracts/new-component.md`:
+- [x] 5. `docs/project/contracts/new-component.md`:
   - в строке 3 `забытый \`RENDERED\` видно только в отчёте плагина` → `забытую строку реестра отрисовщиков видно только в отчёте плагина`
   - строку 9 `| \`figma-plugin/src/render.ts\`, \`RENDERED\` | добавить имя и отрисовку. Иначе плагин пропускает компонент с предупреждением |` заменить на
     `| \`figma-plugin/src/render/components/<имя>.ts\` и \`REGISTRY\` в \`figma-plugin/src/render/index.ts\` | отрисовщик компонента (\`ComponentRenderer\`) и строка реестра. Без строки плагин пропускает компонент с сообщением |`
   - строку 23 `| \`figma-plugin/src/render.ts\`, \`FRAMES\` | добавить имя |` заменить на
     `| \`figma-plugin/src/render/components/<имя>.ts\` | \`frame: true\` в отрисовщике: компонент всегда рисуется телом |`
-- [ ] 6. `docs/project/figma/render.md` — пункт 1 «Текст с символами» (строки 194–198, от `1. **Выбор формы.**` до `сообщает о приближении ([Общие правила](#общие-правила)).`) заменить на:
+- [x] 6. `docs/project/figma/render.md` — пункт 1 «Текст с символами» (строки 194–198, от `1. **Выбор формы.**` до `сообщает о приближении ([Общие правила](#общие-правила)).`) заменить на:
 ```markdown
 1. **Выбор формы.** При отрисовке модели `Text` становится экземпляром `text/icon`, если содержимое — `rich` и фрагмент
    `icon` стоит первым и (или) последним: крайние символы — слои символов. Содержимое из одного символа — тоже
@@ -2866,9 +2866,9 @@ import { drawIndicated } from "./indicators.ts";
    Текстовые фрагменты задаются стилями диапазонов текстового слоя ([Правила отображения](mapping.md#правила-отображения)),
    поля базовой модели — свойствами корня экземпляра ([Базовая модель](#базовая-модель)).
 ```
-- [ ] 7. Проверить, что ссылок не осталось: `git grep -n "render\.ts\|TS-LINT-7" -- docs figma-plugin` — пусто
-- [ ] 8. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`; `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 9. Коммит
+- [x] 7. Проверить, что ссылок не осталось: `git grep -n "render\.ts\|TS-LINT-7" -- docs figma-plugin` — пусто
+- [x] 8. `npm --prefix figma-plugin run format` (после правки), проверки языка: `typecheck`, `test`, `format:check`, `lint`; `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 9. Коммит
 
 ### Приёмка
 - [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
