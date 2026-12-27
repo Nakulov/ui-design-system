@@ -1,0 +1,22 @@
+// Отрисовка модели слоями Figma (docs/project/figma/render.md): реестр отрисовщиков компонентов и вход для страниц.
+import type { Report } from "../report.ts";
+import { text } from "./components/text.ts";
+import type { ComponentRenderer } from "./drawing/component.ts";
+import { LibraryTokens } from "./drawing/library.ts";
+import { Renderer as DrawingRenderer } from "./drawing/renderer.ts";
+
+/** Отрисовщики компонентов: компонент без строки плагин не рисует и сообщает об этом. */
+const REGISTRY: readonly ComponentRenderer[] = [text];
+
+/** Компоненты, которые плагин умеет рисовать; остальные пропускаются с сообщением — и в модели, и на странице Components. */
+export const RENDERED: readonly string[] = REGISTRY.map((renderer) => renderer.name);
+
+/** Величины foundation и Figma-компоненты библиотеки на прогон. */
+export { LibraryTokens as Tokens };
+
+/** Отрисовка одной модели со страницы с реестром плагина; параметры — как у `drawing/renderer.ts`. */
+export class Renderer extends DrawingRenderer {
+    constructor(tokens: LibraryTokens, report: Report, label: string, library = false, instances = !library) {
+        super(REGISTRY, tokens, report, label, library, instances);
+    }
+}
