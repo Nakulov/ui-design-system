@@ -8,6 +8,7 @@ import { errorText } from "../foundation/tokens.ts";
 import { Fonts } from "../foundation/typography.ts";
 import type { ComponentRenderer, Kept } from "./component.ts";
 import type { LibraryTokens } from "./library.ts";
+import { deepestFirst } from "./nesting.ts";
 
 /** Место узла в обходе: родитель, прежние слои родителя, путь для сообщений и место в модели. */
 export type Spot = {
@@ -44,6 +45,7 @@ export class Run {
     private readonly report: Report;
     private readonly label: string;
     private readonly placements: { at: string; step: () => void }[] = [];
+    private readonly arrangements: { at: string; step: () => void }[] = [];
     private root: { model: Base; state: string } | undefined;
 
     constructor(registry: readonly ComponentRenderer[], tokens: LibraryTokens, report: Report, settings: Settings) {
@@ -99,9 +101,17 @@ export class Run {
         }
     }
 
-    /** Выполняет отложенные шаги в порядке добавления; сбой шага — сообщение, остальные шаги выполняются. */
+    /** Шаг раскладки узла с путём `at`: после обхода, до отложенных шагов; вложенные узлы — раньше родителей. */
+    arrange(at: string, step: () => void): void {
+        this.arrangements.push({ at, step });
+    }
+
+    /**
+     * Выполняет шаги раскладки от вложенных узлов к родителям, затем отложенные шаги в порядке добавления; сбой шага —
+     * сообщение, остальные шаги выполняются.
+     */
     place(): void {
-        for (const { at, step } of this.placements) {
+        for (const { at, step } of [...deepestFirst(this.arrangements), ...this.placements]) {
             try {
                 step();
             } catch (error) {

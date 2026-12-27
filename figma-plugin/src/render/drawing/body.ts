@@ -30,7 +30,7 @@ function defaultSetup(frame: FrameNode | ComponentNode): void {
 
 /**
  * Рисует тело: фрейм на месте, метки, раскладка, поля базовой модели, содержимое, наложение, лишние слои, сжатие
- * пустого. Исключение в полях базовой модели или содержимом оставляет фрейм недорисованным с меткой места и
+ * пустого. Исключение в раскладке, полях базовой модели или содержимом оставляет фрейм недорисованным с меткой места и
  * сообщением: соседи рисуются дальше.
  */
 export async function drawBody(node: Drawn, ctx: RenderContext): Promise<FrameNode | ComponentNode> {
@@ -39,10 +39,10 @@ export async function drawBody(node: Drawn, ctx: RenderContext): Promise<FrameNo
     place(node.spot.parent, frame);
     if (frame.type === "FRAME") frame.name = layerName(node.renderer.name, node.model.id);
     markPlace(frame, node.contract, node.model.id, node.key);
-    if (node.renderer.setup) node.renderer.setup(frame, node.model);
-    else defaultSetup(frame);
     const plain = shownOf(node.model, ctx);
     try {
+        if (node.renderer.setup) node.renderer.setup(frame, node.model, ctx);
+        else defaultSetup(frame);
         await applyBase(ctx, frame, node.model, plain, isAuto(node.spot.parent));
         await node.renderer.content(frame, node.model, kept, ctx);
     } catch (error) {
