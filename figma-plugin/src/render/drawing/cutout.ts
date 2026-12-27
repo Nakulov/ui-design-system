@@ -7,6 +7,7 @@ import { errorText, type Env } from "../foundation/tokens.ts";
 import {
     type Area,
     type Cut,
+    type Point,
     type Radii,
     cornerConstraints,
     cornerField,
@@ -16,13 +17,13 @@ import {
 } from "./corners.ts";
 
 /** Нарисованный индикатор: фрейм-якорь, корень содержимого и модель индикатора. */
-export type Placed = { holder: FrameNode; node: Box; indicator: Indicator };
+export type PlacedIndicator = { holder: FrameNode; node: Box; indicator: Indicator };
 
 /** Вырез у своего угла. */
 type AnchoredCut = Cut & { anchor: Anchor };
 
 /** Центр фрейма-якоря — в точке угла носителя, констрейнты — по углу. */
-function placeHolder(item: Placed, carrier: Box): { x: number; y: number } {
+function placeHolder(item: PlacedIndicator, carrier: Box): Point {
     const { anchor } = item.indicator;
     const center = cornerPoint(anchor, carrier, carrier[cornerField(anchor)]);
     item.holder.x = center.x - item.holder.width / 2;
@@ -94,7 +95,12 @@ function bounds(node: Box): Rect | null {
  * Фреймы-якоря — у углов носителя; индикаторы с `gap` — под маской и видны сквозь вырез, без `gap` — над носителем.
  * Маска не построилась — индикаторы поверх носителя без выреза и сообщение.
  */
-export function cutout(env: Env, wrapper: FrameNode | ComponentNode, carrier: Box, placed: readonly Placed[]): void {
+export function cutout(
+    env: Env,
+    wrapper: FrameNode | ComponentNode,
+    carrier: Box,
+    placed: readonly PlacedIndicator[],
+): void {
     const cuts: AnchoredCut[] = [];
     const below: FrameNode[] = [];
     for (const item of placed) {

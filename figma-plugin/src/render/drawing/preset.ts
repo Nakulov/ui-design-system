@@ -3,6 +3,7 @@
 import type { Id } from "../../bundle.ts";
 import { applyLayout, isAuto } from "../core/layout.ts";
 import { isRecord, type Layout } from "../core/model.ts";
+import { errorText } from "../foundation/tokens.ts";
 import { instanceOf, mainOf } from "./instance.ts";
 import { claim, layerName, markPlace, removeReplaced } from "./layers.ts";
 import type { Run, Spot } from "./run.ts";
@@ -15,7 +16,10 @@ function isPresetNode(value: unknown): value is PresetNode {
     return isRecord(value) && typeof value.ref === "string" && isRecord(value.axes);
 }
 
-/** Экземпляр варианта по `axes`, размеры в родителе — по `layout` узла; пресета или варианта нет — сообщение. */
+/**
+ * Экземпляр варианта по `axes`, размеры в родителе — по `layout` узла; пресета или варианта нет — сообщение.
+ * Исключение в размерах оставляет экземпляр недорисованным с сообщением.
+ */
 export async function drawPreset(data: unknown, spot: Spot, run: Run, at: string): Promise<InstanceNode | undefined> {
     if (!isPresetNode(data)) {
         run.warn(at, "узел пресета не по формату, не отрисован");
@@ -38,7 +42,11 @@ export async function drawPreset(data: unknown, spot: Spot, run: Run, at: string
     spot.parent.appendChild(node);
     node.name = layerName(name, data.id);
     markPlace(node, data.ref, data.id, key);
-    if (data.layout !== undefined) applyLayout(run.env(at), node, data.layout, isAuto(spot.parent));
+    try {
+        if (data.layout !== undefined) applyLayout(run.env(at), node, data.layout, isAuto(spot.parent));
+    } catch (error) {
+        run.warn(at, `не отрисован до конца: ${errorText(error)}`);
+    }
     removeReplaced(old, node);
     return node;
 }

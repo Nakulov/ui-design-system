@@ -69,3 +69,21 @@ test("только символ — text/icon с пустым текстом, с
     assert.equal(form.trailing, undefined);
     assert.deepEqual(form.parts, []);
 });
+
+test("два символа без текста — оба по краям, текст пустой", () => {
+    const form = textForm({ rich: { spans: [STAR, ARROW] } });
+    assert.equal(form.icon, true);
+    assert.deepEqual(form.leading, { name: "star" });
+    assert.deepEqual(form.trailing, { name: "arrow", typography: "labelSmall", color: "primary" });
+    assert.deepEqual(form.parts, []);
+    assert.deepEqual(form.replaced, []);
+});
+
+test("пустые фрагменты — текстовый слой без кусков", () => {
+    const form = textForm({ rich: { spans: [] } });
+    assert.equal(form.icon, false);
+    assert.equal(form.leading, undefined);
+    assert.equal(form.trailing, undefined);
+    assert.deepEqual(form.parts, []);
+    assert.deepEqual(form.replaced, []);
+});

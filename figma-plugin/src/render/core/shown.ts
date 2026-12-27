@@ -7,7 +7,7 @@ export type Active = "default" | "pressed" | "focused" | "disabled";
 const ACTIVE: ReadonlySet<string> = new Set(["default", "pressed", "focused", "disabled"]);
 
 /** Значение оси `state` — активное состояние. */
-export function isActive(value: string): value is Active {
+function isActive(value: string): value is Active {
     return ACTIVE.has(value);
 }
 

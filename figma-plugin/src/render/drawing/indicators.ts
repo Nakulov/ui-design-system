@@ -2,8 +2,9 @@
 import { mark, ref } from "../../ids.ts";
 import { applyLayout, type Box, isAuto, type LayoutEnv } from "../core/layout.ts";
 import { firstEntry, type Indicator, isRecord, type Layout } from "../core/model.ts";
+import { errorText } from "../foundation/tokens.ts";
 import type { Kept } from "./component.ts";
-import { cutout, type Placed } from "./cutout.ts";
+import { cutout, type PlacedIndicator } from "./cutout.ts";
 import { claim, place, removeLeftovers, resetBody, take } from "./layers.ts";
 import type { Drawn, Run, Spot } from "./run.ts";
 
@@ -75,7 +76,7 @@ function indicatorKey(indicator: Indicator, slot: string): string {
 
 /** Индикаторы во фреймах-якорях по порядку модели; ненарисованное содержимое — без якоря (о нём сообщил обход). */
 async function drawIndicators(node: Drawn, wrapper: FrameNode | ComponentNode, kept: Kept, draw: DrawEntry) {
-    const placed: Placed[] = [];
+    const placed: PlacedIndicator[] = [];
     for (const [index, indicator] of (node.model.indicators ?? []).entries()) {
         const slot = `indicators[${index}]`;
         // oxlint-disable-next-line no-await-in-loop -- слои индикаторов создаются по порядку модели: порядок слоёв — порядок модели
@@ -97,7 +98,8 @@ async function drawIndicators(node: Drawn, wrapper: FrameNode | ComponentNode, k
 /**
  * Обёртка с Auto Layout занимает место носителя у родителя и повторяет его размер; носитель — во фрейме `carrier` без
  * обрезки: маска Figma не режет фрейм с `clipsContent`. Фреймы-якоря и маска выреза — в обёртке, вырез — отложенным
- * шагом, когда размеры готовы.
+ * шагом, когда размеры готовы. Исключение в размерах `layout` оставляет обёртку недорисованной с сообщением: соседи
+ * рисуются дальше.
  */
 export async function drawIndicated(node: Drawn, run: Run, draw: DrawEntry): Promise<FrameNode | ComponentNode> {
     const env = run.env(node.at);
@@ -115,8 +117,13 @@ export async function drawIndicated(node: Drawn, run: Run, draw: DrawEntry): Pro
     holder.name = "carrier";
     mark(holder, "carrier", "role");
     const flow: Layout = { ...node.model.layout, position: "flow" };
-    row(env, wrapper, node.model.layout, isAuto(node.spot.parent));
-    row(env, holder, flow, true);
+    try {
+        row(env, wrapper, node.model.layout, isAuto(node.spot.parent));
+        row(env, holder, flow, true);
+    } catch (error) {
+        env.warn(`не отрисован до конца: ${errorText(error)}`);
+        return wrapper;
+    }
     const carrierEntry = { [node.renderer.name]: { ...node.model, indicators: undefined, layout: flow } };
     const carrier = await draw(carrierEntry, {
         parent: holder,

@@ -22,18 +22,20 @@ test("скругление больше половины стороны приж
 
 test("поле скругления и констрейнты — по углу", () => {
     assert.equal(cornerField("topStart"), "topLeftRadius");
+    assert.equal(cornerField("topEnd"), "topRightRadius");
+    assert.equal(cornerField("bottomStart"), "bottomLeftRadius");
     assert.equal(cornerField("bottomEnd"), "bottomRightRadius");
     assert.deepEqual(cornerConstraints("topEnd"), { horizontal: "MAX", vertical: "MIN" });
     assert.deepEqual(cornerConstraints("bottomStart"), { horizontal: "MIN", vertical: "MAX" });
 });
 
-test("вырез — индикатор, расширенный на gap, скругления + gap", () => {
-    assert.deepEqual(cutAround({ x: 40, y: 0 }, { width: 8, height: 8 }, [4, 4, 4, 4], 2), {
+test("вырез — индикатор, расширенный на gap, скругления + gap в том же порядке углов", () => {
+    assert.deepEqual(cutAround({ x: 40, y: 0 }, { width: 8, height: 8 }, [1, 2, 3, 4], 2), {
         x: 34,
         y: -6,
         width: 12,
         height: 12,
-        radii: [6, 6, 6, 6],
+        radii: [3, 4, 5, 6],
     });
 });
 
