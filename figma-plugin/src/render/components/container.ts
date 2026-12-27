@@ -2,12 +2,12 @@
 // (docs/project/figma/render.md, «Контейнер»; docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
 import { SPACING } from "../../ids.ts";
 import { resizeKeepingFill, type Box } from "../core/layout.ts";
-import { firstEntry, isRecord, type Base, type Layout } from "../core/model.ts";
+import { isRecord, type Base, type Layout } from "../core/model.ts";
 import type { Placed } from "../core/pinned.ts";
 import type { ComponentRenderer, RenderContext } from "../drawing/component.ts";
 import { assignScale } from "../foundation/scale.ts";
 import type { Token } from "../foundation/token.ts";
-import { CONSTRAINT, overlayAxis, type Align, type OverlayAlignment } from "./overlay.ts";
+import { CONSTRAINT, inFlow, layoutOf, overlayAxis, type Align, type OverlayAlignment } from "./containerForm.ts";
 
 /** Выравнивание поперёк оси (`alignment`): как положение, `baseline` — BASELINE, в том числе с переносом. */
 const ALIGNMENT = { ...CONSTRAINT, baseline: "BASELINE" } as const;
@@ -51,16 +51,6 @@ function isContainerModel(model: Base): model is ContainerModel {
 function containerModel(model: Base): ContainerModel {
     if (!isContainerModel(model)) throw new TypeError("модель Container без arrangement");
     return model;
-}
-
-function isLayout(value: unknown): value is Layout {
-    return isRecord(value) && isRecord(value.width) && isRecord(value.height);
-}
-
-/** `layout` записи ребёнка: у компонента — всегда, у вложенного пресета — если задан. */
-function layoutOf(entry: unknown): Layout | undefined {
-    const data = firstEntry(entry)?.[1];
-    return isRecord(data) && isLayout(data.layout) ? data.layout : undefined;
 }
 
 /** Строка или колонка без переноса: направление, выравнивание поперёк оси, распределение вдоль оси. */
@@ -143,9 +133,7 @@ function layoutAlong(frame: Box, layout: Layout, side: Side, align: Align, flow:
  */
 function layoutOverlay(frame: Box, layout: Layout, alignment: OverlayAlignment, children: readonly Child[]): void {
     if (frame.removed) return;
-    const flow = children.filter(
-        (child) => !child.node.removed && (child.layout === undefined || child.layout.position === "flow"),
-    );
+    const flow = children.filter((child) => !child.node.removed && inFlow(child.layout));
     layoutAlong(frame, layout, HORIZONTAL, alignment.horizontal, flow);
     layoutAlong(frame, layout, VERTICAL, alignment.vertical, flow);
 }
