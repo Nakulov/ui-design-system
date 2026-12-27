@@ -161,7 +161,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: основа слоёв — foundation и core с тестами расчётов
-  - [ ] Задача 1: Базовая модель, стороны отступа и запуск тестов
+  - [x] Задача 1: Базовая модель, стороны отступа и запуск тестов
   - [ ] Задача 2: Положение закреплённого слоя
   - [ ] Задача 3: Показанное состояние оформления
   - [ ] Задача 4: Foundation-сущности в Figma
@@ -198,7 +198,7 @@
 - Изменить: `.github/workflows/check.yml:68` — `npm test`
 - Изменить: `docs/project/README.md` — `test` в строке TypeScript и в «Командах»
 
-- [ ] 1. Тест: стороны отступа — `figma-plugin/src/render/core/sides.test.ts`
+- [x] 1. Тест: стороны отступа — `figma-plugin/src/render/core/sides.test.ts`
 ```ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -222,7 +222,7 @@ test("sides — стороны как заданы, custom сохраняетс�
     assert.deepEqual(paddingSides({ sides }), sides);
 });
 ```
-- [ ] 2. Минимальный код: типы величин, базовая модель, стороны отступа, запуск тестов
+- [x] 2. Минимальный код: типы величин, базовая модель, стороны отступа, запуск тестов
 
 `figma-plugin/src/render/foundation/token.ts`:
 ```ts
@@ -364,9 +364,9 @@ export function paddingSides(padding: Padding): Sides {
 ```sh
 npm --prefix figma-plugin test                    # тесты плагина: node --test
 ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `ℹ pass 3`, `ℹ fail 0`
-- [ ] 4. Запустить `npm --prefix figma-plugin run format` (после правки), затем проверки языка: `npm --prefix figma-plugin run typecheck` (код выхода 0), `npm --prefix figma-plugin run format:check` (`All matched files use the correct format.`), `npm --prefix figma-plugin run lint` (код выхода 0)
-- [ ] 5. Коммит — тест, код, `package.json`, `check.yml`, `README.md` вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `ℹ pass 3`, `ℹ fail 0`
+- [x] 4. Запустить `npm --prefix figma-plugin run format` (после правки), затем проверки языка: `npm --prefix figma-plugin run typecheck` (код выхода 0), `npm --prefix figma-plugin run format:check` (`All matched files use the correct format.`), `npm --prefix figma-plugin run lint` (код выхода 0)
+- [x] 5. Коммит — тест, код, `package.json`, `check.yml`, `README.md` вместе
 
 ### Задача 2: Положение закреплённого слоя
 - Создать: `figma-plugin/src/render/core/pinned.ts` — положение по оси в родителе
