@@ -4,6 +4,7 @@ import type { Id } from "../../bundle.ts";
 import type { Box } from "../core/layout.ts";
 import { isRecord, type Base, type Layout } from "../core/model.ts";
 import type { ComponentRenderer, Kept, RenderContext, Target } from "../drawing/component.ts";
+import type { Size } from "../drawing/corners.ts";
 import { paint } from "../foundation/color.ts";
 import { iconComponent, setIcon } from "../foundation/icon.ts";
 import type { Color } from "../foundation/token.ts";
@@ -15,7 +16,6 @@ import {
     type Axes,
     type ImageAlignment,
     type ImageScale,
-    type Size,
 } from "./imageForm.ts";
 
 /** Ресурс темы (contracts/components/image/definitions/ImageResource.json). */
@@ -89,6 +89,9 @@ async function drawResource(
     const component = iconComponent(ctx, resource.icon.name);
     if (component === undefined) return;
     const instance = ctx.take(kept, "icon", "INSTANCE", () => component.createInstance());
+    // Прежний слой мог остаться растянутым (FILL) с прошлой отрисовки: собственный размер, пока fitIcon не впишет.
+    instance.layoutSizingHorizontal = "FIXED";
+    instance.layoutSizingVertical = "FIXED";
     await setIcon(ctx, instance, component, resource.icon.color);
     ctx.attach(root, instance);
     if (fitTo === undefined) return;
