@@ -49,6 +49,14 @@ def test_sections_copied_as_is() -> None:
     assert result["checklist"] == {"items": []}
 
 
+def test_frames_sorted() -> None:
+    assert bundle()["frames"] == [
+        "components/container/Container",
+        "components/pressable/Pressable",
+        "components/scrollList/ScrollList",
+    ]
+
+
 def test_contracts_sorted_with_resolved_refs() -> None:
     contracts = bundle()["contracts"]
 

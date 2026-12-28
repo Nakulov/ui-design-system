@@ -87,7 +87,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: новый компонент в плагине — отрисовщик и строка реестра
-  - [ ] Задача 1: раздел набора `frames`
+  - [x] Задача 1: раздел набора `frames`
   - [ ] Задача 2: ошибка валидатора о `figma.json` у компонента-фрейма
   - [ ] Задача 3: плагин берёт компоненты-фреймы из набора
   - [ ] Задача 4: text-свойство слоя `text` — из отрисовщика
@@ -107,7 +107,7 @@
 - Изменить: `docs/project/architecture/bundle.md` — «Структура» и подраздел
 - Изменить: `figma-plugin/src/bundle.ts:56` — `Bundle.frames`
 
-- [ ] 1. Падающий тест: `frames` — отсортированный список компонентов-фреймов. В `tests/test_collect.py` после `test_sections_copied_as_is`:
+- [x] 1. Падающий тест: `frames` — отсортированный список компонентов-фреймов. В `tests/test_collect.py` после `test_sections_copied_as_is`:
   ```python
   def test_frames_sorted() -> None:
       assert bundle()["frames"] == [
@@ -116,8 +116,8 @@
           "components/scrollList/ScrollList",
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_collect.py --no-cov` — падает: `KeyError: 'frames'` в `test_frames_sorted`
-- [ ] 3. Минимальный код. `tools/bundling/collect.py` — импорт:
+- [x] 2. Запустить `pytest tests/test_collect.py --no-cov` — падает: `KeyError: 'frames'` в `test_frames_sorted`
+- [x] 3. Минимальный код. `tools/bundling/collect.py` — импорт:
   ```python
   from registry.contracts import (
       COLOR_ROLE,
@@ -166,10 +166,10 @@
   3. Плагин рисует такие компоненты телом и строит для них сокращённый чеклист — значение `container` в `appliesTo`
      ([Данные чеклиста](../figma/checklist.md#данные-чеклиста)).
   ```
-- [ ] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format` (после правки), затем проверки: `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 6. Запустить `python3 tools/bundle.py` — код выхода 0; в `build/bundle.json` `frames` — `components/container/Container`, `components/pressable/Pressable`, `components/scrollList/ScrollList`, `specVersions.bundleFormat` — `0.20`
-- [ ] 7. Коммит — тест и код вместе: «Набор передаёт плагину компоненты-фреймы»
+- [x] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format` (после правки), затем проверки: `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 6. Запустить `python3 tools/bundle.py` — код выхода 0; в `build/bundle.json` `frames` — `components/container/Container`, `components/pressable/Pressable`, `components/scrollList/ScrollList`, `specVersions.bundleFormat` — `0.20`
+- [x] 7. Коммит — тест и код вместе: «Набор передаёт плагину компоненты-фреймы»
 
 ### Задача 2: ошибка валидатора о `figma.json` у компонента-фрейма
 - Изменить: `tools/validation/check_figma.py:47,119-140` — обратное правило
