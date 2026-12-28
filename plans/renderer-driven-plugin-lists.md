@@ -92,7 +92,7 @@
   - [x] Задача 3: плагин берёт компоненты-фреймы из набора
   - [x] Задача 4: text-свойство слоя `text` — из отрисовщика
   - [x] Задача 5: `new-component.md` без ручных списков плагина
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - проверка в Figma по `docs/project/figma/check.md` в открытом PR — сценарий в «После завершения» ниже.
@@ -398,20 +398,20 @@
 - [x] 3. Коммит: «Новый компонент в плагине — отрисовщик и строка реестра»
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `git grep -n "TEXT_PROPERTY\[\|const FRAMES\|frame: true\|renderer.frame" -- figma-plugin/src` — вывода нет; в `build/bundle.json` `frames` — три идентификатора по алфавиту, `specVersions.bundleFormat` — `0.20`
-- [ ] Крайние случаи обработаны: фрейм без `figma.json` — ошибок нет (`test_frame_without_file`); `text/icon` — контракт Text, предупреждения нет; Badge и TextField вне реестра — «не поддерживается», без нового предупреждения
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `docs/project/architecture/bundle.md`, `docs/project/contracts/new-component.md` — обновлены в задачах 1 и 5
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Что даёт этот PR — проверено: `git grep -n "TEXT_PROPERTY\[\|const FRAMES\|frame: true\|renderer.frame" -- figma-plugin/src` — вывода нет; в `build/bundle.json` `frames` — три идентификатора по алфавиту, `specVersions.bundleFormat` — `0.20`
+- [x] Крайние случаи обработаны: фрейм без `figma.json` — ошибок нет (`test_frame_without_file`); `text/icon` — контракт Text, предупреждения нет; Badge и TextField вне реестра — «не поддерживается», без нового предупреждения
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `docs/project/architecture/bundle.md`, `docs/project/contracts/new-component.md` — обновлены в задачах 1 и 5
 
 ## Открыто
 - нет
