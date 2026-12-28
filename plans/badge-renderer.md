@@ -71,7 +71,7 @@
   - [x] Задача 1: Расчёты Badge без Figma API
   - [x] Задача 2: Отрисовщик Badge в реестре
   - [x] Задача 3: Правило минимальной ширины в `mapping.md`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка в Figma по `docs/project/figma/check.md` — сценарий в разделе «После завершения».
@@ -308,16 +308,16 @@
 - [x] 3. Коммит: «Правило минимальной ширины Badge в mapping.md»
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Что даёт этот PR — Badge в `RENDERED`, обход находит отрисовщик в реестре
-- [ ] Крайние случаи: пустой бейдж (`min`, `dot`), картинка по адресу — тело с сообщением, своя `width.min` (`max`)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам; пункты про Figma — в проверке «После завершения»
-- [ ] Документация: `docs/project/figma/mapping.md`, п. 13 — задача 3
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Что даёт этот PR — Badge в `RENDERED`, обход находит отрисовщик в реестре
+- [x] Крайние случаи: пустой бейдж (`min`, `dot`), картинка по адресу — тело с сообщением, своя `width.min` (`max`)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам; пункты про Figma — в проверке «После завершения»
+- [x] Документация: `docs/project/figma/mapping.md`, п. 13 — задача 3
 
 ## Открыто
 - нет
