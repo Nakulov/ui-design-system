@@ -5,7 +5,7 @@
 import type { Bundle, Id } from "./bundle";
 import { mark, ref } from "./ids";
 import { PresetsBuilder } from "./presets";
-import { RENDERED, Renderer, Tokens } from "./render";
+import { RENDERED, Renderer, TEXT_PROPERTY, Tokens } from "./render";
 import { Report } from "./report";
 
 const ROLE = "components";
@@ -16,11 +16,9 @@ const STATES: Record<string, string[]> = {
     control: ["default", "pressed", "disabled"],
     focusable: ["default", "focused", "disabled"],
 };
-/**
- * Свойства Figma на слоях тела по месту слоя (docs/project/figma/mapping.md, «Правила отображения»;
- * docs/project/figma/render.md, «Текст с символами»).
- */
-const TEXT_PROPERTY: Record<string, string> = { Text: "content", Badge: "text", TextField: "value" };
+/** Предупреждение о слое `text` образца без text-свойства (docs/project/contracts/new-component.md, «Любой компонент»). */
+const UNBOUND_TEXT =
+    "слой text образца без text-свойства — нет textProperty в отрисовщике (docs/project/contracts/new-component.md)";
 
 /** Переопределение свойства в `figma.json`: вид и вложенные переопределения у `layer`
  * (docs/project/figma/figma-json.md, «Переопределения свойств»). */
@@ -32,6 +30,8 @@ type Project = {
     properties?: Record<string, Override>;
 };
 type Model = Record<string, { id?: string; appearance: Record<string, unknown>; [field: string]: unknown }>;
+/** Определяет свойство Figma-компонента по имени, виду и значению по умолчанию и возвращает его ключ. */
+type DefineProperty = (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => string;
 /** Variant Figma-компонента: значения variant-свойств, образец и его модель. */
 export type Variant = { values: [string, string][]; sample: string; model: Model };
 /** Figma-компонент: идентификатор (docs/project/figma/update.md, «Идентификация объектов»), имя, контракт и variant. */
@@ -63,6 +63,12 @@ function own(node: ChildrenMixin): SceneNode[] {
         child,
         ...(child.type !== "INSTANCE" && "children" in child ? own(child) : []),
     ]);
+}
+
+/** Привязывает текстовый слой `text` к text-свойству отрисовщика `property`; нет слоя или свойства — ничего не делает. */
+function bindText(text: SceneNode | undefined, property: string | undefined, define: DefineProperty): void {
+    if (text?.type !== "TEXT" || property === undefined) return;
+    text.componentPropertyReferences = { characters: define(property, "TEXT", text.characters) };
 }
 
 export class ComponentsBuilder {
@@ -327,8 +333,10 @@ export class ComponentsBuilder {
         // получает своё свойство `<имя> (<значения variant>)`
         // (docs/project/figma/figma-json.md, «Образцы»).
         const first = new Map<string, string | boolean>();
+        const property = TEXT_PROPERTY.get(target.contract);
+        let unbound = false;
         for (const [index, node] of nodes.entries()) {
-            const define = (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => {
+            const define: DefineProperty = (name, type, value) => {
                 if (!first.has(name)) first.set(name, value);
                 if (first.get(name) === value) return this.define(owner, name, type, value);
                 return this.define(
@@ -340,11 +348,8 @@ export class ComponentsBuilder {
             };
             const layer = (slot: string) => own(node).find((n) => ref(n, "slot") === slot);
             const text = layer("text");
-            if (text?.type === "TEXT" && TEXT_PROPERTY[target.contract]) {
-                text.componentPropertyReferences = {
-                    characters: define(TEXT_PROPERTY[target.contract], "TEXT", text.characters),
-                };
-            }
+            bindText(text, property, define);
+            unbound ||= text?.type === "TEXT" && property === undefined;
             const icons: [string, string | undefined][] = isIcon
                 ? [
                       ["leadingIcon", "leading"],
@@ -365,6 +370,7 @@ export class ComponentsBuilder {
             // oxlint-disable-next-line no-await-in-loop -- бейзлайн
             await this.layers(node, target, layer, define);
         }
+        if (unbound) this.report.warn(`${target.name}: ${UNBOUND_TEXT}`);
         // Свойство без слоя Figma не публикует (Unused properties): такое остаётся после выноса variant из набора или
         // удаления variant, который один его использовал.
         const used = new Set(
@@ -389,7 +395,7 @@ export class ComponentsBuilder {
         node: ComponentNode,
         target: Target,
         layer: (slot: string) => SceneNode | undefined,
-        define: (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => string,
+        define: DefineProperty,
     ) {
         // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         const project = this.bundle.figma[target.id] as Project | undefined;

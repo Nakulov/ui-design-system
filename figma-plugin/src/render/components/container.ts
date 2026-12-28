@@ -141,7 +141,6 @@ function layoutOverlay(frame: Box, layout: Layout, alignment: OverlayAlignment, 
 /** `Container`: всегда тело — фрейм с раскладкой по `arrangement`, дети в порядке модели (первый — нижний слой). */
 export const container: ComponentRenderer = {
     name: "Container",
-    frame: true,
 
     /** Раскладка по таблице «Контейнер»: наложение — фрейм без Auto Layout. */
     setup(frame, base, ctx) {

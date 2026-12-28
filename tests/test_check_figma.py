@@ -15,6 +15,8 @@ FOUNDATION = "(docs/project/figma/figma-json.md, «Файл foundation-сущн�
 COMPONENT = "(docs/project/figma/figma-json.md, «Файл Figma-компонента»)"
 OVERRIDES = "(docs/project/figma/figma-json.md, «Переопределения свойств»)"
 HIDDEN = {"figma": "willNotBeReleased"}
+FRAME_FOLDER = Path("contracts/components/container")
+FRAME_FIGMA = FRAME_FOLDER / "figma.json"
 
 
 def prop(name: str, *, required: bool = True, **kind: object) -> dict:
@@ -171,6 +173,24 @@ def test_file_left_out_by_load_is_not_missing() -> None:
     main = contract(FOLDER / "Image.json", type="object", extends="Base")
 
     assert list(check_figma_components(Repo(files=frozenset({FIGMA}), registry=Registry([main])))) == []
+
+
+def test_frame_with_file() -> None:
+    main = contract(FRAME_FOLDER / "Container.json", type="object", extends="Base")
+    repo = Repo(files=frozenset({FRAME_FIGMA}), registry=Registry([main]))
+
+    assert [str(problem) for problem in check_figma_components(repo)] == [
+        (
+            f"{FRAME_FIGMA}: компонент-фрейм без Figma-компонента: figma.json не нужен "
+            "(docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»)"
+        )
+    ]
+
+
+def test_frame_without_file() -> None:
+    main = contract(FRAME_FOLDER / "Container.json", type="object", extends="Base")
+
+    assert list(check_figma_components(Repo(registry=Registry([main])))) == []
 
 
 def test_component_fields() -> None:

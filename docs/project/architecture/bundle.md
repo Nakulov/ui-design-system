@@ -37,6 +37,7 @@
     }
   },
   "figma": { "foundation/spacing/Spacing": { "scopes": ["GAP"] } },
+  "frames": ["components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"],
   "samples": { "components/badge/Badge#count": { "Badge": { "…": "…" } } },
   "screens": { "androidMessages": { "Container": { "…": "…" } } },
   "presets": { "figma/presets/ImageIndicator": { "name": "ImageIndicator", "root": "components/image/Image", "…": "…" } },
@@ -56,6 +57,7 @@
 | `contracts`     | Все контракты репозитория по идентификаторам ([Контракты](#контракты)).          |
 | `values`        | Величины по идентификатору контракта: файлы значений темы и закрытые шкалы из контрактов ([Значения](#значения)). |
 | `figma`         | Файлы `figma.json` по идентификатору контракта ([Отображение в Figma](#отображение-в-figma)). |
+| `frames`        | Компоненты, которые рисуются фреймом, без Figma-компонента ([Компоненты-фреймы](#компоненты-фреймы)). |
 | `samples`       | Образцы из каталогов `samples/` ([Образцы](#образцы)).                           |
 | `screens`       | Демо-экраны из каталога `screens/` ([Демо-экраны](#демо-экраны)).                |
 | `presets`       | Описания пресетов из `figma/presets/` ([Пресеты](#пресеты)).                     |
@@ -107,6 +109,14 @@
 
 1. Ключ — идентификатор контракта, на который ссылается `$ref` файла `figma.json` ([figma-json.md](../figma/figma-json.md)).
 2. Значение — содержимое файла без `$ref`. Ссылки внутри, если появятся, переписываются так же, как в «[Контрактах](#контракты)».
+
+### Компоненты-фреймы
+
+1. Массив идентификаторов публичных контрактов компонентов, которые рисуются фреймом, без Figma-компонента и
+   `figma.json` ([Контейнер, Pressable и ScrollList](../figma/mapping.md#контейнер-pressable-и-scrolllist)), по алфавиту.
+2. Источник — `FRAMES` в `tools/registry/contracts.py`: по нему же валидатор решает, нужен ли компоненту `figma.json`.
+3. Плагин рисует такие компоненты телом и строит для них сокращённый чеклист — значение `container` в `appliesTo`
+   ([Данные чеклиста](../figma/checklist.md#данные-чеклиста)).
 
 ### Элементы оформления документации
 

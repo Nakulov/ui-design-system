@@ -54,6 +54,8 @@ export type Bundle = {
     contracts: Record<Id, Contract>;
     values: Record<Id, Values>;
     figma: Record<Id, FigmaProject>;
+    /** Компоненты, которые рисуются фреймом, без Figma-компонента (bundle.md, «Компоненты-фреймы»). */
+    frames: Id[];
     samples: Record<Id, unknown>;
     /** Демо-экраны по имени файла (bundle.md, «Демо-экраны»). */
     screens: Record<string, unknown>;

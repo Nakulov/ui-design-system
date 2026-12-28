@@ -120,6 +120,7 @@ async function drawIcon(root: Box, span: SpanIcon, slot: string, model: TextMode
 /** `Text`: тело — строка из символа до текста, текстового слоя и символа после; экземпляр — `Text` или `text/icon`. */
 export const text: ComponentRenderer = {
     name: "Text",
+    textProperty: "content",
 
     /** Строка, символы прижаты к первой строке текста (п. 3). */
     setup(frame) {

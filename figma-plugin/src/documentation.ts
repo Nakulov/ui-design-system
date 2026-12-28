@@ -151,8 +151,9 @@ export class DocumentationBuilder {
                 await this.draw(page, id, build(id));
                 // oxlint-disable-next-line no-await-in-loop -- бейзлайн
                 await this.presets(page, id);
-                // oxlint-disable-next-line no-await-in-loop -- бейзлайн
-                if (scope(id)) await this.checklist(page, id, this.report.data().warnings.length - warnings);
+                if (scope(id, this.bundle))
+                    // oxlint-disable-next-line no-await-in-loop -- бейзлайн
+                    await this.checklist(page, id, this.report.data().warnings.length - warnings);
                 result.push(page);
             }
             return result;
@@ -577,7 +578,7 @@ export class DocumentationBuilder {
     private async checklist(page: PageNode, id: Id, warnings: number) {
         const auto: Auto = {};
         // oxlint-disable-next-line typescript/no-non-null-assertion -- бейзлайн
-        for (const [number, reason] of Object.entries(await this.checks.run(id, scope(id)!, warnings))) {
+        for (const [number, reason] of Object.entries(await this.checks.run(id, scope(id, this.bundle)!, warnings))) {
             auto[number] = reason === null;
             // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
             if (reason) this.report.warn(`${page.name} › Release Checklist, пункт ${number}: ${reason}`);
@@ -602,7 +603,7 @@ export class DocumentationBuilder {
     /** Фрейм чеклиста: статус и счёт, сборка отметок, автоматические и ручные пункты; current — сборка документации в файле. */
     private async drawChecklist(page: PageNode, id: Id, auto: Auto, checks: Checks, current: Source) {
         // oxlint-disable-next-line typescript/no-non-null-assertion -- бейзлайн
-        const items = this.bundle.checklist.items.filter((item) => item.appliesTo.includes(scope(id)!));
+        const items = this.bundle.checklist.items.filter((item) => item.appliesTo.includes(scope(id, this.bundle)!));
         const automatic = items.filter((item) => item.kind === "auto");
         const manual = items.filter((item) => item.kind === "manual");
         const status = inherit({}, this.bundle.contracts[id].releaseVersions).figma?.status ?? "—";

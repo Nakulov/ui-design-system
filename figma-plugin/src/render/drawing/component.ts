@@ -43,8 +43,11 @@ export type RenderContext = LayoutEnv & {
 export type ComponentRenderer = {
     /** Имя компонента — ключ записи модели. */
     readonly name: string;
-    /** Всегда тело: Figma-компонента у компонента нет (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»). */
-    readonly frame?: boolean;
+    /**
+     * Text-свойство Figma у слоя с местом `text` (docs/project/figma/mapping.md, «Правила отображения», п. 11); без
+     * него слой не привязан, а страница Components предупреждает в отчёте.
+     */
+    readonly textProperty?: string;
     /**
      * Раскладка корня тела до полей базовой модели; без неё — строка с содержимым по центру. Исключение оставляет тело
      * недорисованным с сообщением.
