@@ -93,7 +93,7 @@
   - [x] Задача 2: модель и метки ScrollList
   - [x] Задача 3: расчёты списка
   - [x] Задача 4: расчёты сетки
-  - [ ] Задача 5: расчёты пейджера
+  - [x] Задача 5: расчёты пейджера
   - [ ] Задача 6: отрисовщик ScrollList и строка реестра
   - [ ] Задача 7: правила — папка на компонент и окно пейджера
   - [ ] Приёмка
@@ -616,7 +616,7 @@
 - Создать: `figma-plugin/src/render/components/scrollList/pagerForm.ts` — показанная страница, сообщение о прижатии, начало `content`, размер окна `hug` (`render.md` «Список», п. 9, 10)
 - Создать: `figma-plugin/src/render/components/scrollList/pagerForm.test.ts`
 
-- [ ] 1. Тест `pagerForm.test.ts`:
+- [x] 1. Тест `pagerForm.test.ts`:
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
@@ -648,7 +648,7 @@
       assert.equal(hugSize(0, NO_EDGES), MIN_SIZE);
   });
   ```
-- [ ] 2. Минимальный код `pagerForm.ts`:
+- [x] 2. Минимальный код `pagerForm.ts`:
   ```ts
   // Расчёты пейджера без Figma API: показанная страница, начало содержимого, размер окна `hug`
   // (docs/project/figma/render.md, «Список», п. 9, 10).
@@ -681,9 +681,9 @@
       return Math.max(content + padding.near + padding.far, MIN_SIZE);
   }
   ```
-- [ ] 3. Запустить `node --test 'figma-plugin/src/render/components/scrollList/pagerForm.test.ts'` — `ℹ fail 0`
-- [ ] 4. Проверки языка — как в задаче 2, шаг 4
-- [ ] 5. Коммит «Расчёты пейджера ScrollList» — тест и код вместе
+- [x] 3. Запустить `node --test 'figma-plugin/src/render/components/scrollList/pagerForm.test.ts'` — `ℹ fail 0`
+- [x] 4. Проверки языка — как в задаче 2, шаг 4
+- [x] 5. Коммит «Расчёты пейджера ScrollList» — тест и код вместе
 
 ### Задача 6: отрисовщик ScrollList и строка реестра
 - Создать: `figma-plugin/src/render/components/scrollList/frames.ts` — фреймы списка: содержимое, ячейки, их оси
