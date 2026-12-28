@@ -1,7 +1,7 @@
 // Расчёты Container без Figma API: дети наложения в потоке, размер `hug` и положение детей по одной оси
 // (docs/project/figma/render.md, «Контейнер», п. 3).
-import { firstEntry, isRecord, type Layout } from "../core/model.ts";
-import { MIN_SIZE, type Edges, type Placed } from "../core/pinned.ts";
+import { firstEntry, isRecord, type Layout } from "../../core/model.ts";
+import { MIN_SIZE, type Edges, type Placed } from "../../core/pinned.ts";
 
 /** Констрейнт по положению у края или центра: `start`/`top` — MIN, `center` — CENTER, `end`/`bottom` — MAX. */
 export const CONSTRAINT = { start: "MIN", top: "MIN", center: "CENTER", end: "MAX", bottom: "MAX" } as const;

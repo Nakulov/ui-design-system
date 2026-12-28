@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Layout } from "../core/model.ts";
-import type { Token } from "../foundation/token.ts";
+import type { Layout } from "../../core/model.ts";
+import type { Token } from "../../foundation/token.ts";
 import { badgeKind, minWidthRule, needsBody } from "./badgeForm.ts";
 
 const TEXT = { text: { value: "99+", typography: "labelSmall", color: "onError" } };

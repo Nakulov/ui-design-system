@@ -1,14 +1,14 @@
 // Отрисовка `Image` и источника изображения для компонентов, чей контракт ссылается на `ImageSource`
 // (docs/project/figma/render.md, «Изображение»; docs/project/figma/mapping.md, «Правила отображения», п. 12).
-import type { Id } from "../../bundle.ts";
-import type { Box } from "../core/layout.ts";
-import { isRecord, type Base, type Layout } from "../core/model.ts";
-import type { ComponentRenderer, Kept, RenderContext, Target } from "../drawing/component.ts";
-import type { Size } from "../drawing/corners.ts";
-import { paint } from "../foundation/color.ts";
-import { iconComponent, setIcon } from "../foundation/icon.ts";
-import type { Color } from "../foundation/token.ts";
-import { errorText } from "../foundation/tokens.ts";
+import type { Id } from "../../../bundle.ts";
+import type { Box } from "../../core/layout.ts";
+import { isRecord, type Base, type Layout } from "../../core/model.ts";
+import type { ComponentRenderer, Kept, RenderContext, Target } from "../../drawing/component.ts";
+import type { Size } from "../../drawing/corners.ts";
+import { paint } from "../../foundation/color.ts";
+import { iconComponent, setIcon } from "../../foundation/icon.ts";
+import type { Color } from "../../foundation/token.ts";
+import { errorText } from "../../foundation/tokens.ts";
 import {
     iconFit,
     imageTransform,

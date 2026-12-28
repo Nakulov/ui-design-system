@@ -1,15 +1,15 @@
 // Отрисовка `Badge` (docs/project/figma/mapping.md, «Правила отображения», п. 13).
-import type { Id } from "../../bundle.ts";
-import { SIZE } from "../../ids.ts";
-import type { Box } from "../core/layout.ts";
-import { isRecord, type Base } from "../core/model.ts";
-import type { ComponentRenderer, Kept, Refusal, RenderContext, Target } from "../drawing/component.ts";
-import { paint } from "../foundation/color.ts";
-import { assignScale } from "../foundation/scale.ts";
-import type { Color } from "../foundation/token.ts";
-import { setText } from "../foundation/typography.ts";
+import type { Id } from "../../../bundle.ts";
+import { SIZE } from "../../../ids.ts";
+import type { Box } from "../../core/layout.ts";
+import { isRecord, type Base } from "../../core/model.ts";
+import type { ComponentRenderer, Kept, Refusal, RenderContext, Target } from "../../drawing/component.ts";
+import { paint } from "../../foundation/color.ts";
+import { assignScale } from "../../foundation/scale.ts";
+import type { Color } from "../../foundation/token.ts";
+import { setText } from "../../foundation/typography.ts";
+import { drawSource, type ImageSource } from "../image/image.ts";
 import { badgeKind, minWidthRule, needsBody } from "./badgeForm.ts";
-import { drawSource, type ImageSource } from "./image.ts";
 
 /** Текст бейджа (contracts/components/badge/definitions/BadgeText.json). */
 type BadgeText = { value: string; typography: string; color: Color };

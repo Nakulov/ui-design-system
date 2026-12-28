@@ -1,17 +1,17 @@
 // Отрисовка `TextField` (docs/project/figma/render.md, «Поле ввода»; docs/project/figma/mapping.md,
 // «Правила отображения», п. 14).
-import type { Id } from "../../bundle.ts";
-import { mark, ref, SPACING } from "../../ids.ts";
-import { isAuto, type Box } from "../core/layout.ts";
-import { isRecord, type Base } from "../core/model.ts";
-import type { ComponentRenderer, Kept, Refusal, RenderContext, Target } from "../drawing/component.ts";
-import { paint } from "../foundation/color.ts";
-import { iconComponent, setIcon } from "../foundation/icon.ts";
-import { assignScale } from "../foundation/scale.ts";
-import type { Token } from "../foundation/token.ts";
-import { setText } from "../foundation/typography.ts";
-import { styleRanges } from "./text.ts";
-import type { TextContent } from "./textForm.ts";
+import type { Id } from "../../../bundle.ts";
+import { mark, ref, SPACING } from "../../../ids.ts";
+import { isAuto, type Box } from "../../core/layout.ts";
+import { isRecord, type Base } from "../../core/model.ts";
+import type { ComponentRenderer, Kept, Refusal, RenderContext, Target } from "../../drawing/component.ts";
+import { paint } from "../../foundation/color.ts";
+import { iconComponent, setIcon } from "../../foundation/icon.ts";
+import { assignScale } from "../../foundation/scale.ts";
+import type { Token } from "../../foundation/token.ts";
+import { setText } from "../../foundation/typography.ts";
+import { styleRanges } from "../text/text.ts";
+import type { TextContent } from "../text/textForm.ts";
 import {
     clearEnabled,
     clearIcon,

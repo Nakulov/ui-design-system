@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MIN_SIZE, type Placed } from "../core/pinned.ts";
+import { MIN_SIZE, type Placed } from "../../core/pinned.ts";
 import { inFlow, layoutOf, overlayAxis, type Align, type OverlayAxis, type OverlayItem } from "./containerForm.ts";
 
 const FIXED: OverlayAxis = { size: 100, hug: false, edges: { near: 10, far: 20 } };

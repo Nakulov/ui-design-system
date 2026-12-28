@@ -6,7 +6,7 @@ import { applyPadding } from "../../core/padding.ts";
 import { NO_EDGES } from "../../core/pinned.ts";
 import type { Kept, RenderContext } from "../../drawing/component.ts";
 import { assignScale } from "../../foundation/scale.ts";
-import { CONSTRAINT } from "../containerForm.ts";
+import { CONSTRAINT } from "../container/containerForm.ts";
 import type { ListView } from "./contentForm.ts";
 import { axisEdges, axisLength, drawCell, drawContent, finishContent, fixAxis, sizeAxes } from "./frames.ts";
 import { fractionLength, fractionValid, listAlign, listOrder } from "./listForm.ts";
