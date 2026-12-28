@@ -80,7 +80,7 @@
   - [x] Задача 2: расчёты поля без Figma API
   - [x] Задача 3: отрисовщик TextField в реестре
   - [x] Задача 4: символ в подсказке — в `render.md`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка в Figma по `docs/project/figma/check.md` — сценарий в «После завершения» ниже.
@@ -738,15 +738,15 @@
 - [x] 2. Коммит «Символ в подсказке поля — пробел с сообщением»
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — код выхода 0, `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — `TextField` в `REGISTRY`, `RENDERED` содержит `TextField`, `TEXT_PROPERTY` — `TextField → value`
-- [ ] Крайние случаи обработаны: пустое поле без подсказки, `secure` с составными символами, `multi` с `unlimited`, кнопка очистки скрыта по `visibility`, символ в подсказке
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `render.md`, «Поле ввода», п. 3 — задача 4
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — код выхода 0, `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — `TextField` в `REGISTRY`, `RENDERED` содержит `TextField`, `TEXT_PROPERTY` — `TextField → value`
+- [x] Крайние случаи обработаны: пустое поле без подсказки, `secure` с составными символами, `multi` с `unlimited`, кнопка очистки скрыта по `visibility`, символ в подсказке
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `render.md`, «Поле ввода», п. 3 — задача 4
 
 ## Открыто
 - нет
