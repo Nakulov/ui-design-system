@@ -1,7 +1,7 @@
 // Расчёты Badge без Figma API: вид содержимого, отказ от экземпляра, минимальная ширина
 // (docs/project/figma/mapping.md, «Правила отображения», п. 13).
-import { isRecord, type Layout } from "../core/model.ts";
-import type { Token } from "../foundation/token.ts";
+import { isRecord, type Layout } from "../../core/model.ts";
+import type { Token } from "../../foundation/token.ts";
 
 /** Вид содержимого — значение variant-свойства `content` Figma-компонента. */
 export type BadgeKind = "none" | "text" | "image";

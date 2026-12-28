@@ -1,6 +1,6 @@
 // Расчёты Image без Figma API: недоступный адрес, вписывание символа, смещение картинки
 // (docs/project/figma/render.md, «Изображение»).
-import type { Size } from "../drawing/corners.ts";
+import type { Size } from "../../drawing/corners.ts";
 
 /** Оси с размером `hug`: по ним символ не вписывается. */
 export type Axes = { width: boolean; height: boolean };

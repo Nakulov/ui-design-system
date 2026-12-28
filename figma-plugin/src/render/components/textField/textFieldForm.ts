@@ -1,9 +1,9 @@
 // Расчёты TextField без Figma API: способ отрисовки, variant, текст, подсказка, кнопка очистки, курсор
 // (docs/project/figma/render.md, «Поле ввода»).
-import { firstEntry, isRecord } from "../core/model.ts";
-import type { Active } from "../core/shown.ts";
-import type { Color } from "../foundation/token.ts";
-import type { SpanText, TextContent, TextPart } from "./textForm.ts";
+import { firstEntry, isRecord } from "../../core/model.ts";
+import type { Active } from "../../core/shown.ts";
+import type { Color } from "../../foundation/token.ts";
+import type { SpanText, TextContent, TextPart } from "../text/textForm.ts";
 
 /** Состояние поля в статичном макете: нажатия у поля нет. */
 export type FieldState = "default" | "focused" | "disabled";

@@ -1,12 +1,12 @@
 // Отрисовка `Container`: фрейм с раскладкой детей — Auto Layout строкой, колонкой, с переносом или наложение без него
 // (docs/project/figma/render.md, «Контейнер»; docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
-import { SPACING } from "../../ids.ts";
-import { resizeKeepingFill, type Box } from "../core/layout.ts";
-import { isRecord, type Base, type Layout } from "../core/model.ts";
-import type { Placed } from "../core/pinned.ts";
-import type { ComponentRenderer, RenderContext } from "../drawing/component.ts";
-import { assignScale } from "../foundation/scale.ts";
-import type { Token } from "../foundation/token.ts";
+import { SPACING } from "../../../ids.ts";
+import { resizeKeepingFill, type Box } from "../../core/layout.ts";
+import { isRecord, type Base, type Layout } from "../../core/model.ts";
+import type { Placed } from "../../core/pinned.ts";
+import type { ComponentRenderer, RenderContext } from "../../drawing/component.ts";
+import { assignScale } from "../../foundation/scale.ts";
+import type { Token } from "../../foundation/token.ts";
 import { CONSTRAINT, inFlow, layoutOf, overlayAxis, type Align, type OverlayAlignment } from "./containerForm.ts";
 
 /** Выравнивание поперёк оси (`alignment`): как положение, `baseline` — BASELINE, в том числе с переносом. */

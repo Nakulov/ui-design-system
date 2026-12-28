@@ -1,7 +1,7 @@
 // Отрисовка `Pressable`: рамка с полями базовой модели и дерево активного состояния
 // (docs/project/figma/render.md, «Pressable»; docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
-import { isRecord, type Base } from "../core/model.ts";
-import type { ComponentRenderer } from "../drawing/component.ts";
+import { isRecord, type Base } from "../../core/model.ts";
+import type { ComponentRenderer } from "../../drawing/component.ts";
 
 /** Деревья состояний; `pressed` и `disabled` без своих деревьев дополнены копией `default` в `defaults.ts`. */
 type PressableStates = { default: unknown; pressed: unknown; disabled: unknown };

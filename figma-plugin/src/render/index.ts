@@ -1,12 +1,12 @@
 // Отрисовка модели слоями Figma (docs/project/figma/render.md): реестр отрисовщиков компонентов и вход для страниц.
 import type { Report } from "../report.ts";
-import { badge } from "./components/badge.ts";
-import { container } from "./components/container.ts";
-import { image } from "./components/image.ts";
-import { pressable } from "./components/pressable.ts";
+import { badge } from "./components/badge/badge.ts";
+import { container } from "./components/container/container.ts";
+import { image } from "./components/image/image.ts";
+import { pressable } from "./components/pressable/pressable.ts";
 import { scrollList } from "./components/scrollList/scrollList.ts";
-import { text } from "./components/text.ts";
-import { textField } from "./components/textField.ts";
+import { text } from "./components/text/text.ts";
+import { textField } from "./components/textField/textField.ts";
 import type { ComponentRenderer } from "./drawing/component.ts";
 import { LibraryTokens } from "./drawing/library.ts";
 import { Renderer as DrawingRenderer } from "./drawing/renderer.ts";

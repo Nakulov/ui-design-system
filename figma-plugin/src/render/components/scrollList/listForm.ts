@@ -1,7 +1,7 @@
 // Расчёты списка без Figma API: порядок ячеек, доля окна, положение содержимого (docs/project/figma/render.md,
 // «Список», п. 4, 5). Расчёты окна, общие для всех видов, — `windowForm.ts`.
 import { MIN_SIZE } from "../../core/pinned.ts";
-import { CONSTRAINT, type Align } from "../containerForm.ts";
+import { CONSTRAINT, type Align } from "../container/containerForm.ts";
 
 /** Номера элементов в порядке слоёв: у `reversed` — с конца, первый элемент модели — у конца оси. */
 export function listOrder(count: number, reversed: boolean): number[] {

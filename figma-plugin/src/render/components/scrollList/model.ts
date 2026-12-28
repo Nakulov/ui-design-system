@@ -1,7 +1,7 @@
 // Модель `ScrollList` (contracts/components/scrollList/ScrollList.json): вид содержимого, элементы и страницы.
 import { isRecord, type Base, type Padding } from "../../core/model.ts";
 import type { Token } from "../../foundation/token.ts";
-import type { Align } from "../containerForm.ts";
+import type { Align } from "../container/containerForm.ts";
 
 /** Элемент списка (ScrollListHeader.json, ScrollListItem.json); у заголовка `viewportFraction` нет. */
 export type ListCell = { component: unknown; viewportFraction?: number };
