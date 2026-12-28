@@ -92,7 +92,7 @@
   - [x] Задача 1: промежутки сетки принимают величину `Spacing`
   - [x] Задача 2: модель и метки ScrollList
   - [x] Задача 3: расчёты списка
-  - [ ] Задача 4: расчёты сетки
+  - [x] Задача 4: расчёты сетки
   - [ ] Задача 5: расчёты пейджера
   - [ ] Задача 6: отрисовщик ScrollList и строка реестра
   - [ ] Задача 7: правила — папка на компонент и окно пейджера
@@ -460,7 +460,7 @@
 - Создать: `figma-plugin/src/render/components/scrollList/gridForm.ts` — ширина элемента, число колонок, расстановка (`render.md` «Список», п. 7, 8)
 - Создать: `figma-plugin/src/render/components/scrollList/gridForm.test.ts`
 
-- [ ] 1. Тест `gridForm.test.ts`:
+- [x] 1. Тест `gridForm.test.ts`:
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
@@ -476,11 +476,11 @@
   }
 
   test("ширина — заголовок и full на всю строку, без span — 1, число не прижато", () => {
-      assert.equal(cellSpan("header", undefined), "full");
+      assert.equal(cellSpan("header"), "full");
       assert.equal(cellSpan("item", "full"), "full");
       assert.equal(cellSpan("item", { count: 2 }), 2);
       assert.equal(cellSpan("item", { count: 0 }), 0);
-      assert.equal(cellSpan("item", undefined), 1);
+      assert.equal(cellSpan("item"), 1);
   });
 
   test("fixed — число, меньше 1 — 1, дробное — вниз", () => {
@@ -540,7 +540,7 @@
       assert.deepEqual([plan.items.length, plan.rows, plan.columns], [0, 0, 3]);
   });
   ```
-- [ ] 2. Минимальный код `gridForm.ts`:
+- [x] 2. Минимальный код `gridForm.ts`:
   ```ts
   // Расчёты сетки без Figma API: ширина элемента, число колонок (строк), расстановка ячеек
   // (docs/project/figma/render.md, «Список», п. 7, 8).
@@ -548,7 +548,7 @@
   import type { GridSpan, Span } from "./model.ts";
 
   /** Ширина элемента (п. 7): заголовок и `full` — на всю строку, иначе `count` без прижатия, без `span` — 1. */
-  export function cellSpan(element: "header" | "item", span: GridSpan | undefined): Span {
+  export function cellSpan(element: "header" | "item", span?: GridSpan): Span {
       if (element === "header" || span === "full") return "full";
       return span?.count ?? 1;
   }
@@ -605,14 +605,12 @@
           used += width;
       }
       const lines = items.length === 0 ? 0 : line + 1;
-      return vertical
-          ? { items: placed, rows: lines, columns: count }
-          : { items: placed, rows: count, columns: lines };
+      return vertical ? { items: placed, rows: lines, columns: count } : { items: placed, rows: count, columns: lines };
   }
   ```
-- [ ] 3. Запустить `node --test 'figma-plugin/src/render/components/scrollList/gridForm.test.ts'` — `ℹ fail 0`
-- [ ] 4. Проверки языка — как в задаче 2, шаг 4
-- [ ] 5. Коммит «Расчёты сетки ScrollList» — тест и код вместе
+- [x] 3. Запустить `node --test 'figma-plugin/src/render/components/scrollList/gridForm.test.ts'` — `ℹ fail 0`
+- [x] 4. Проверки языка — как в задаче 2, шаг 4
+- [x] 5. Коммит «Расчёты сетки ScrollList» — тест и код вместе
 
 ### Задача 5: расчёты пейджера
 - Создать: `figma-plugin/src/render/components/scrollList/pagerForm.ts` — показанная страница, сообщение о прижатии, начало `content`, размер окна `hug` (`render.md` «Список», п. 9, 10)
