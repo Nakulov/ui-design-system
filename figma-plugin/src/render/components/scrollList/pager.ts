@@ -6,24 +6,18 @@ import { applyPadding } from "../../core/padding.ts";
 import { NO_EDGES } from "../../core/pinned.ts";
 import type { Kept, RenderContext } from "../../drawing/component.ts";
 import { assignScale } from "../../foundation/scale.ts";
+import type { PagerView } from "./contentForm.ts";
 import { axisEdges, axisLength, drawCell, drawContent, finishContent, fixAxis, sizeAxes } from "./frames.ts";
-import { hugs, room, type Hugs } from "./listForm.ts";
 import { cellMarks } from "./marks.ts";
-import type { PagerContent, ScrollListModel } from "./model.ts";
+import type { ScrollListModel } from "./model.ts";
 import { hugSize, initialPageIssue, pagerStart, shownPage } from "./pagerForm.ts";
-
-/** Вид пейджера и его значение. */
-export type PagerSpec = {
-    readonly vertical: boolean;
-    readonly kind: "verticalPager" | "horizontalPager";
-    readonly pager: PagerContent;
-};
+import { hugs, room, type Hugs } from "./windowForm.ts";
 
 /** Раскладка пейджера: ось, показанная страница, оси окна с `hug`. */
 type PagerAxes = { readonly vertical: boolean; readonly shown: number; readonly hug: Hugs };
 
 /** Страницы `page` в порядке модели. */
-async function drawPages(content: FrameNode, cells: Kept, spec: PagerSpec, ctx: RenderContext) {
+async function drawPages(content: FrameNode, cells: Kept, spec: PagerView, ctx: RenderContext) {
     const pages: FrameNode[] = [];
     for (const [index, component] of (spec.pager.children ?? []).entries()) {
         // oxlint-disable-next-line no-await-in-loop -- страницы рисуются по порядку: порядок слоёв — порядок модели
@@ -80,7 +74,7 @@ function placePager(root: Box, content: FrameNode, pages: readonly FrameNode[], 
  * Пейджер: `content` с `contentPadding` и `gap`, HUG по обеим осям до раскладки; `initialPage` вне страниц — с
  * сообщением.
  */
-export async function drawPager(root: Box, model: ScrollListModel, spec: PagerSpec, kept: Kept, ctx: RenderContext) {
+export async function drawPager(root: Box, model: ScrollListModel, spec: PagerView, kept: Kept, ctx: RenderContext) {
     const { vertical, pager } = spec;
     const { content, cells } = await drawContent(root, kept, ctx);
     content.layoutMode = vertical ? "VERTICAL" : "HORIZONTAL";

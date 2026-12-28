@@ -35,11 +35,16 @@ export function sizeAxes(node: FrameNode, vertical: boolean, along: Sizing, acro
     node.layoutSizingHorizontal = vertical ? across : along;
 }
 
+/** Размер слоя только по оси `vertical`; поперёк не меняется. */
+export function sizeAxis(node: FrameNode, vertical: boolean, sizing: Sizing): void {
+    if (vertical) node.layoutSizingVertical = sizing;
+    else node.layoutSizingHorizontal = sizing;
+}
+
 /** Длина слоя по оси FIXED; растянутое поперёк остаётся растянутым. */
 export function fixAxis(node: FrameNode, vertical: boolean, length: number): void {
     resizeKeepingFill(node, vertical ? node.width : length, vertical ? length : node.height);
-    if (vertical) node.layoutSizingVertical = "FIXED";
-    else node.layoutSizingHorizontal = "FIXED";
+    sizeAxis(node, vertical, "FIXED");
 }
 
 /** Фрейм `content` в окне: прежний или новый, сброшенный, без заливки; прежние ячейки — по местам. */

@@ -1,25 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Layout } from "../../core/model.ts";
-import { MIN_SIZE, NO_EDGES } from "../../core/pinned.ts";
-import { fractionLength, fractionValid, hugs, listAlign, listOrder, room, type ListPosition } from "./listForm.ts";
+import { MIN_SIZE } from "../../core/pinned.ts";
+import { fractionLength, fractionValid, listAlign, listOrder, type ListPosition } from "./listForm.ts";
 
 test("порядок слоёв — порядок модели, у reversed — с конца", () => {
     assert.deepEqual(listOrder(3, false), [0, 1, 2]);
     assert.deepEqual(listOrder(3, true), [2, 1, 0]);
     assert.deepEqual(listOrder(0, true), []);
-});
-
-test("оси hug — вдоль оси прокрутки и поперёк", () => {
-    const layout: Layout = { width: { sizing: "hug" }, height: { sizing: "fill" }, position: "flow" };
-    assert.deepEqual(hugs(layout, true), { along: false, across: true });
-    assert.deepEqual(hugs(layout, false), { along: true, across: false });
-});
-
-test("место для ячеек — окно без отступов окна и contentPadding, не меньше MIN_SIZE", () => {
-    assert.equal(room(300, { near: 16, far: 16 }, { near: 8, far: 8 }), 252);
-    assert.equal(room(300, NO_EDGES, NO_EDGES), 300);
-    assert.equal(room(10, { near: 16, far: 16 }, NO_EDGES), MIN_SIZE);
 });
 
 test("доля окна — 0 < значение ≤ 1", () => {
@@ -41,6 +28,10 @@ test("содержимое короче окна — по position", () => {
     assert.equal(listAlign(SHORT), "CENTER");
     assert.equal(listAlign({ ...SHORT, position: "bottom" }), "MAX");
     assert.equal(listAlign({ ...SHORT, reversed: true, position: "top" }), "MIN");
+});
+
+test("содержимое длиной в окно — по position, а не к концу у reversed", () => {
+    assert.equal(listAlign({ ...SHORT, content: 300, reversed: true, position: "top" }), "MIN");
 });
 
 test("содержимое длиннее окна — к началу, у reversed — к концу", () => {

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { MIN_SIZE } from "../../core/pinned.ts";
 import { cellSpan, gridPlan, trackCount, type GridPlace } from "./gridForm.ts";
 import type { Span } from "./model.ts";
 
@@ -29,6 +30,10 @@ test("adaptive — сколько дорожек не уже наименьше�
     assert.equal(trackCount({ adaptive: 100 }, 340, 20), 3);
     assert.equal(trackCount({ adaptive: 100 }, 339, 20), 2);
     assert.equal(trackCount({ adaptive: 500 }, 340, 20), 1);
+});
+
+test("adaptive меньше MIN_SIZE — дорожки шириной MIN_SIZE, число конечное", () => {
+    assert.equal(trackCount({ adaptive: 0 }, 340, 0), Math.floor(340 / MIN_SIZE));
 });
 
 test("вертикальная — строки заполняются слева направо", () => {

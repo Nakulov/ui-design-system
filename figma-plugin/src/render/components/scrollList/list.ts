@@ -7,17 +7,12 @@ import { NO_EDGES } from "../../core/pinned.ts";
 import type { Kept, RenderContext } from "../../drawing/component.ts";
 import { assignScale } from "../../foundation/scale.ts";
 import { CONSTRAINT } from "../containerForm.ts";
+import type { ListView } from "./contentForm.ts";
 import { axisEdges, axisLength, drawCell, drawContent, finishContent, fixAxis, sizeAxes } from "./frames.ts";
-import { fractionLength, fractionValid, hugs, listAlign, listOrder, room } from "./listForm.ts";
+import { fractionLength, fractionValid, listAlign, listOrder } from "./listForm.ts";
 import { cellMarks } from "./marks.ts";
-import type { ListCell, ListContent, ListElement, ScrollListModel } from "./model.ts";
-
-/** Вид списка и его значение. */
-export type ListSpec = {
-    readonly vertical: boolean;
-    readonly kind: "vertical" | "horizontal";
-    readonly list: ListContent;
-};
+import type { ListCell, ListElement, ScrollListModel } from "./model.ts";
+import { hugs, room } from "./windowForm.ts";
 
 /** Ячейка с `viewportFraction`: размер считается после обхода (п. 5). */
 type Fraction = { readonly cell: FrameNode; readonly fraction: number };
@@ -27,7 +22,7 @@ function elementOf(element: ListElement): ["header" | "item", ListCell] {
 }
 
 /** Ячейки в порядке слоёв (у `reversed` — обратном); ячейки с долей окна — для раскладки. */
-async function drawCells(content: FrameNode, cells: Kept, spec: ListSpec, ctx: RenderContext): Promise<Fraction[]> {
+async function drawCells(content: FrameNode, cells: Kept, spec: ListView, ctx: RenderContext): Promise<Fraction[]> {
     const children = spec.list.children ?? [];
     const fractions: Fraction[] = [];
     for (const index of listOrder(children.length, spec.list.reversed)) {
@@ -62,7 +57,7 @@ function placeList(
     root: Box,
     content: FrameNode,
     fractions: readonly Fraction[],
-    spec: ListSpec,
+    spec: ListView,
     hug: boolean,
     ctx: RenderContext,
 ) {
@@ -87,7 +82,7 @@ function placeList(
 }
 
 /** Список: окно по `position`, `content` с `contentPadding` и `gap` — поперёк FILL (у окна `hug` — HUG), вдоль HUG. */
-export async function drawList(root: Box, model: ScrollListModel, spec: ListSpec, kept: Kept, ctx: RenderContext) {
+export async function drawList(root: Box, model: ScrollListModel, spec: ListView, kept: Kept, ctx: RenderContext) {
     const { vertical, list } = spec;
     root.primaryAxisAlignItems = CONSTRAINT[list.position];
     root.counterAxisAlignItems = "MIN";

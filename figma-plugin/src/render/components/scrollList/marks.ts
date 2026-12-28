@@ -1,5 +1,6 @@
 // Метки окна и ячеек `ScrollList` в `sharedPluginData` (docs/project/figma/render.md, «Список», п. 1).
-import type { ContentEntry, GridTracks, ListContent, Span } from "./model.ts";
+import type { ContentView, GridView, ListView, PagerView } from "./contentForm.ts";
+import type { Span } from "./model.ts";
 
 /** Метки окна; пустое значение стирает прежнюю метку: окно переиспользуется при смене вида. */
 export type WindowMarks = {
@@ -19,33 +20,27 @@ function flag(on: boolean): string {
     return on ? "true" : "";
 }
 
-function listMarks(content: string, list: ListContent): WindowMarks {
-    return { ...EMPTY, content, reversed: flag(list.reversed), snapToItem: flag(list.snapToItem) };
+function listMarks({ kind, list }: ListView): WindowMarks {
+    return { ...EMPTY, content: kind, reversed: flag(list.reversed), snapToItem: flag(list.snapToItem) };
 }
 
-function gridMarks(content: string, tracks: GridTracks, snapToItem: boolean): WindowMarks {
+function gridMarks({ kind, tracks, snapToItem }: GridView): WindowMarks {
     const adaptive = "adaptive" in tracks ? JSON.stringify(tracks.adaptive) : "";
-    return { ...EMPTY, content, snapToItem: flag(snapToItem), adaptive };
+    return { ...EMPTY, content: kind, snapToItem: flag(snapToItem), adaptive };
 }
 
-function pagerMarks(content: string, initialPage: number): WindowMarks {
-    return { ...EMPTY, content, initialPage: initialPage === 0 ? "" : String(initialPage) };
+function pagerMarks({ kind, pager }: PagerView): WindowMarks {
+    return { ...EMPTY, content: kind, initialPage: pager.initialPage === 0 ? "" : String(pager.initialPage) };
 }
 
 /**
  * Метки окна по виду содержимого: список — `reversed`, `snapToItem`; сетка — `adaptive` (значение `Size` в JSON),
  * `snapToItem` у `horizontalGrid`; пейджер — `initialPage`, если не 0. Флаги — `true` только у включённых.
  */
-export function windowMarks(content: ContentEntry): WindowMarks {
-    if ("vertical" in content) return listMarks("vertical", content.vertical);
-    if ("horizontal" in content) return listMarks("horizontal", content.horizontal);
-    if ("verticalGrid" in content) return gridMarks("verticalGrid", content.verticalGrid.columns, false);
-    if ("horizontalGrid" in content) {
-        const grid = content.horizontalGrid;
-        return gridMarks("horizontalGrid", grid.rows, grid.snapToItem);
-    }
-    if ("verticalPager" in content) return pagerMarks("verticalPager", content.verticalPager.initialPage);
-    return pagerMarks("horizontalPager", content.horizontalPager.initialPage);
+export function windowMarks(view: ContentView): WindowMarks {
+    if (view.type === "list") return listMarks(view);
+    if (view.type === "grid") return gridMarks(view);
+    return pagerMarks(view);
 }
 
 /** Метки ячейки: вид элемента, `viewportFraction` — если задан, `span` — у элемента сетки, если не 1. */

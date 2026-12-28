@@ -6,19 +6,12 @@ import { applyPadding } from "../../core/padding.ts";
 import { NO_EDGES } from "../../core/pinned.ts";
 import type { Kept, RenderContext } from "../../drawing/component.ts";
 import { assignScale } from "../../foundation/scale.ts";
-import { axisEdges, axisLength, drawCell, drawContent, finishContent, sizeAxes } from "./frames.ts";
+import type { GridView } from "./contentForm.ts";
+import { axisEdges, axisLength, drawCell, drawContent, finishContent, sizeAxes, sizeAxis } from "./frames.ts";
 import { cellSpan, gridPlan, trackCount, type GridPlan, type Tracks } from "./gridForm.ts";
-import { hugs, room } from "./listForm.ts";
 import { cellMarks } from "./marks.ts";
-import type { GridContent, GridElement, GridTracks, ScrollListModel, Span } from "./model.ts";
-
-/** Вид сетки, её значение и колонки (у `horizontalGrid` — строки). */
-export type GridSpec = {
-    readonly vertical: boolean;
-    readonly kind: "verticalGrid" | "horizontalGrid";
-    readonly grid: GridContent;
-    readonly tracks: GridTracks;
-};
+import type { GridElement, ScrollListModel, Span } from "./model.ts";
+import { hugs, room } from "./windowForm.ts";
 
 /** Нарисованная ячейка и её ширина в колонках (строках). */
 type GridCell = { readonly cell: FrameNode; readonly span: Span };
@@ -30,7 +23,7 @@ function gridElementOf(element: GridElement) {
 }
 
 /** Ячейки в порядке модели; до расстановки — по одной в строке (столбце), `span` меньше 1 — с сообщением (п. 7). */
-async function drawGridCells(content: FrameNode, cells: Kept, spec: GridSpec, ctx: RenderContext) {
+async function drawGridCells(content: FrameNode, cells: Kept, spec: GridView, ctx: RenderContext) {
     const drawn: GridCell[] = [];
     for (const [index, element] of (spec.grid.children ?? []).entries()) {
         const { name, component, span: modelSpan } = gridElementOf(element);
@@ -59,7 +52,7 @@ async function drawGridCells(content: FrameNode, cells: Kept, spec: GridSpec, ct
 }
 
 /** Колонки (строки) для расчёта: `adaptive` — величина `Size` в пунктах; `fixed` меньше 1 — с сообщением (п. 7). */
-function tracksOf(spec: GridSpec, ctx: RenderContext): Tracks {
+function tracksOf(spec: GridView, ctx: RenderContext): Tracks {
     const { tracks } = spec;
     if ("adaptive" in tracks) return { adaptive: ctx.tokens.number(SIZE, tracks.adaptive) };
     if (tracks.fixed < 1) ctx.warn(`${spec.vertical ? "columns" : "rows"} ${tracks.fixed} меньше 1, нарисовано как 1`);
@@ -111,8 +104,7 @@ function placeGrid(content: FrameNode, drawn: readonly GridCell[], vertical: boo
     const gap = vertical ? content.gridColumnGap : content.gridRowGap;
     const plan = gridPlan(drawn, trackCount(tracks, space, gap), vertical);
     const acrossHug = (vertical ? content.layoutSizingHorizontal : content.layoutSizingVertical) === "HUG";
-    if (vertical) content.layoutSizingVertical = "FIXED";
-    else content.layoutSizingHorizontal = "FIXED";
+    sizeAxis(content, vertical, "FIXED");
     parkCells(content, plan);
     for (const { item, place } of plan.items) {
         item.cell.setGridChildPosition(place.row, place.column);
@@ -124,12 +116,11 @@ function placeGrid(content: FrameNode, drawn: readonly GridCell[], vertical: boo
     for (const track of vertical ? content.gridColumnSizes : content.gridRowSizes)
         track.type = acrossHug ? "HUG" : "FLEX";
     hugTracksAlong(content, vertical);
-    if (vertical) content.layoutSizingVertical = "HUG";
-    else content.layoutSizingHorizontal = "HUG";
+    sizeAxis(content, vertical, "HUG");
 }
 
 /** Сетка: окно у начала, `content` — `GRID` `MANUAL` с `contentPadding`, промежутками `Spacing` и ячейками. */
-export async function drawGrid(root: Box, model: ScrollListModel, spec: GridSpec, kept: Kept, ctx: RenderContext) {
+export async function drawGrid(root: Box, model: ScrollListModel, spec: GridView, kept: Kept, ctx: RenderContext) {
     const { vertical, grid } = spec;
     root.primaryAxisAlignItems = "MIN";
     root.counterAxisAlignItems = "MIN";

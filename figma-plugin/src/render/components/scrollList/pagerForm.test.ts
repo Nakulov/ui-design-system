@@ -16,6 +16,7 @@ test("сообщение — только о прижатой initialPage", () =
     assert.equal(initialPageIssue(-1, 3), "initialPage -1 меньше 0, показана первая страница");
     assert.equal(initialPageIssue(3, 3), "initialPage 3 больше числа страниц, показана последняя");
     assert.equal(initialPageIssue(5, 0), undefined);
+    assert.equal(initialPageIssue(-1, 0), "initialPage -1 меньше 0, показана первая страница");
 });
 
 test("начало content — отступ окна минус показанные страницы с промежутками", () => {

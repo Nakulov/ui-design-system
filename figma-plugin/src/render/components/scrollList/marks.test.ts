@@ -1,19 +1,24 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cellMarks, windowMarks } from "./marks.ts";
-import type { HorizontalGrid, ListContent, VerticalGrid } from "./model.ts";
+import { contentView } from "./contentForm.ts";
+import { cellMarks, windowMarks, type WindowMarks } from "./marks.ts";
+import type { ContentEntry, HorizontalGrid, ListContent, VerticalGrid } from "./model.ts";
 
 const LIST: ListContent = { alignment: "start", gap: "zero", position: "top", reversed: false, snapToItem: false };
 const GRID = { rowGap: "zero", columnGap: "zero" } as const;
 const EMPTY = { content: "", reversed: "", snapToItem: "", adaptive: "", initialPage: "" };
 
+function marksOf(content: ContentEntry): WindowMarks {
+    return windowMarks(contentView(content));
+}
+
 test("список — вид, reversed и snapToItem только включённые", () => {
-    assert.deepEqual(windowMarks({ vertical: { ...LIST, reversed: true } }), {
+    assert.deepEqual(marksOf({ vertical: { ...LIST, reversed: true } }), {
         ...EMPTY,
         content: "vertical",
         reversed: "true",
     });
-    assert.deepEqual(windowMarks({ horizontal: { ...LIST, snapToItem: true } }), {
+    assert.deepEqual(marksOf({ horizontal: { ...LIST, snapToItem: true } }), {
         ...EMPTY,
         content: "horizontal",
         snapToItem: "true",
@@ -22,12 +27,12 @@ test("список — вид, reversed и snapToItem только включё�
 
 test("вертикальная сетка — adaptive значением Size в JSON, без snapToItem", () => {
     const grid: VerticalGrid = { ...GRID, columns: { adaptive: "l" } };
-    assert.deepEqual(windowMarks({ verticalGrid: grid }), { ...EMPTY, content: "verticalGrid", adaptive: '"l"' });
+    assert.deepEqual(marksOf({ verticalGrid: grid }), { ...EMPTY, content: "verticalGrid", adaptive: '"l"' });
 });
 
 test("горизонтальная сетка — snapToItem; fixed без метки adaptive", () => {
     const grid: HorizontalGrid = { ...GRID, rows: { fixed: 2 }, snapToItem: true };
-    assert.deepEqual(windowMarks({ horizontalGrid: grid }), {
+    assert.deepEqual(marksOf({ horizontalGrid: grid }), {
         ...EMPTY,
         content: "horizontalGrid",
         snapToItem: "true",
@@ -36,15 +41,15 @@ test("горизонтальная сетка — snapToItem; fixed без ме�
 
 test("adaptive custom — объект в JSON", () => {
     const grid: VerticalGrid = { ...GRID, columns: { adaptive: { custom: { value: 96 } } } };
-    assert.equal(windowMarks({ verticalGrid: grid }).adaptive, '{"custom":{"value":96}}');
+    assert.equal(marksOf({ verticalGrid: grid }).adaptive, '{"custom":{"value":96}}');
 });
 
 test("пейджер — initialPage, если не 0", () => {
-    assert.deepEqual(windowMarks({ verticalPager: { gap: "zero", initialPage: 0 } }), {
+    assert.deepEqual(marksOf({ verticalPager: { gap: "zero", initialPage: 0 } }), {
         ...EMPTY,
         content: "verticalPager",
     });
-    assert.equal(windowMarks({ horizontalPager: { gap: "zero", initialPage: 2 } }).initialPage, "2");
+    assert.equal(marksOf({ horizontalPager: { gap: "zero", initialPage: 2 } }).initialPage, "2");
 });
 
 test("ячейка списка — element и viewportFraction, если задан", () => {

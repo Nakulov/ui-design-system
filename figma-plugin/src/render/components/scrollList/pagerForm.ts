@@ -7,7 +7,10 @@ export function shownPage(initialPage: number, count: number): number {
     return Math.min(Math.max(initialPage, 0), Math.max(count - 1, 0));
 }
 
-/** Сообщение о прижатой `initialPage` (п. 10); в пределах или без страниц — `undefined`. */
+/**
+ * Сообщение о прижатой `initialPage` (п. 10): меньше 0 — всегда, больше последней страницы — если страницы есть; в
+ * пределах — `undefined`.
+ */
 export function initialPageIssue(initialPage: number, count: number): string | undefined {
     if (initialPage < 0) return `initialPage ${initialPage} меньше 0, показана первая страница`;
     if (count > 0 && initialPage > count - 1) {
