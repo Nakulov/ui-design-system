@@ -90,7 +90,7 @@
   - [x] Задача 1: раздел набора `frames`
   - [x] Задача 2: ошибка валидатора о `figma.json` у компонента-фрейма
   - [x] Задача 3: плагин берёт компоненты-фреймы из набора
-  - [ ] Задача 4: text-свойство слоя `text` — из отрисовщика
+  - [x] Задача 4: text-свойство слоя `text` — из отрисовщика
   - [ ] Задача 5: `new-component.md` без ручных списков плагина
   - [ ] Приёмка
 
@@ -303,7 +303,7 @@
 
 Тест: не применим — таблица и предупреждение рядом с Figma API, вынос однострочника ради теста не нужен (TS-TEST-2, журнал груминга); проверка — в Figma.
 
-- [ ] 1. Код. `figma-plugin/src/render/drawing/component.ts` — в `ComponentRenderer` после `readonly name: string;`:
+- [x] 1. Код. `figma-plugin/src/render/drawing/component.ts` — в `ComponentRenderer` после `readonly name: string;`:
   ```ts
       /**
        * Text-свойство Figma у слоя с местом `text` (docs/project/figma/mapping.md, «Правила отображения», п. 11); без
@@ -373,11 +373,11 @@
   ```ts
           if (unbound) this.report.warn(`${target.name}: ${UNBOUND_TEXT}`);
   ```
-- [ ] 2. Запустить `npm --prefix figma-plugin run format` (после правки) — код выхода 0
-- [ ] 3. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0 (без `max-lines-per-function` у `properties`)
-- [ ] 4. Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 5. Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] 6. Коммит: «Text-свойство слоя text объявляет отрисовщик»
+- [x] 2. Запустить `npm --prefix figma-plugin run format` (после правки) — код выхода 0
+- [x] 3. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0 (без `max-lines-per-function` у `properties`)
+- [x] 4. Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 5. Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] 6. Коммит: «Text-свойство слоя text объявляет отрисовщик»
 
 ### Задача 5: `new-component.md` без ручных списков плагина
 - Изменить: `docs/project/contracts/new-component.md` — таблицы «Любой компонент» и «Компонент-фрейм»

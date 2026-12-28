@@ -14,6 +14,16 @@ const REGISTRY: readonly ComponentRenderer[] = [text, image, pressable, containe
 /** Компоненты, которые плагин умеет рисовать; остальные пропускаются с сообщением — и в модели, и на странице Components. */
 export const RENDERED: readonly string[] = REGISTRY.map((renderer) => renderer.name);
 
+/**
+ * Text-свойство Figma слоя `text` по имени компонента (`ComponentRenderer.textProperty`); компонента нет — слой не
+ * привязан.
+ */
+export const TEXT_PROPERTY: ReadonlyMap<string, string> = new Map(
+    REGISTRY.flatMap((renderer): [string, string][] =>
+        renderer.textProperty === undefined ? [] : [[renderer.name, renderer.textProperty]],
+    ),
+);
+
 /** Величины foundation и Figma-компоненты библиотеки на прогон. */
 export { LibraryTokens as Tokens };
 
