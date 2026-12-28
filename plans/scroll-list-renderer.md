@@ -96,7 +96,7 @@
   - [x] Задача 5: расчёты пейджера
   - [x] Задача 6: отрисовщик ScrollList и строка реестра
   - [x] Задача 7: правила — папка на компонент и окно пейджера
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - проверка в Figma по `docs/project/figma/check.md` — сценарий в разделе «После завершения»
@@ -1259,16 +1259,16 @@
 - [x] 9. Коммит «Правила: папка на компонент, окно пейджера без Auto Layout»
 
 ### Приёмка
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `REGISTRY` содержит `scrollList`, все шесть видов `content` разобраны в `scrollList.ts`
-- [ ] Крайние случаи обработаны: пустой список, сетка, пейджер (`finishContent`, `placeGrid` без ячеек); `viewportFraction`, `span`, `fixed`, `initialPage` вне пределов — сообщения; окно, удалённое после сбоя, — без раскладки
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `render.md` «Список», `architecture/figma-plugin.md`, `contracts/new-component.md` — задача 7
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `REGISTRY` содержит `scrollList`, все шесть видов `content` разобраны в `scrollList.ts`
+- [x] Крайние случаи обработаны: пустой список, сетка, пейджер (`finishContent`, `placeGrid` без ячеек); `viewportFraction`, `span`, `fixed`, `initialPage` вне пределов — сообщения; окно, удалённое после сбоя, — без раскладки
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `render.md` «Список», `architecture/figma-plugin.md`, `contracts/new-component.md` — задача 7
 
 ## Открыто
 - нет
