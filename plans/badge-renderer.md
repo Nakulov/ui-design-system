@@ -69,7 +69,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин рисует Badge отрисовщиком из реестра
   - [x] Задача 1: Расчёты Badge без Figma API
-  - [ ] Задача 2: Отрисовщик Badge в реестре
+  - [x] Задача 2: Отрисовщик Badge в реестре
   - [ ] Задача 3: Правило минимальной ширины в `mapping.md`
   - [ ] Приёмка
 
@@ -188,7 +188,7 @@
 
 Тест: не применим — код обращается к Figma API (TS-TEST-2), его расчёты покрыты в задаче 1; проверка — в Figma («После завершения»).
 
-- [ ] 1. Код: `badge.ts`
+- [x] 1. Код: `badge.ts`
   ```ts
   // Отрисовка `Badge` (docs/project/figma/mapping.md, «Правила отображения», п. 13).
   import type { Id } from "../../bundle.ts";
@@ -264,7 +264,7 @@
       },
   };
   ```
-- [ ] 2. Код: строка реестра в `index.ts`
+- [x] 2. Код: строка реестра в `index.ts`
   ```ts
   // было
   import type { Report } from "../report.ts";
@@ -279,10 +279,10 @@
   …
   const REGISTRY: readonly ComponentRenderer[] = [text, image, badge, pressable, container];
   ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0
-- [ ] 4. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] 5. Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 6. Коммит: «Отрисовщик Badge в реестре»
+- [x] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0
+- [x] 4. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] 5. Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 6. Коммит: «Отрисовщик Badge в реестре»
 
 ### Задача 3: Правило минимальной ширины в `mapping.md`
 - Изменить: `docs/project/figma/mapping.md:277-282` — п. 13
