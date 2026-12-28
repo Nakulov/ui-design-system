@@ -6,8 +6,7 @@
 
 | Где | Что сделать |
 |-----|-------------|
-| `figma-plugin/src/render/components/<имя>.ts` и `REGISTRY` в `figma-plugin/src/render/index.ts` | отрисовщик компонента (`ComponentRenderer`) и строка реестра. Без строки плагин пропускает компонент с сообщением |
-| `figma-plugin/src/components.ts`, `TEXT_PROPERTY` | добавить свойство с текстом, если оно есть |
+| `figma-plugin/src/render/components/<имя>.ts` и `REGISTRY` в `figma-plugin/src/render/index.ts` | отрисовщик компонента (`ComponentRenderer`) и строка реестра. Без строки плагин пропускает компонент с сообщением. `textProperty` — если в образце есть слой `text` с text-свойством; забытое — предупреждение в отчёте плагина |
 | `contracts/foundation/`, `themes/default/` | добавить величины, если нужны новые: у закрытой шкалы — полем `value` в контракте, у остальных — в теме |
 | README компонента | заполнить по [шаблону](files.md#readme-сущности) |
 | [figma/render.md](../figma/render.md) | добавить подраздел, если отрисовка не сводится к общим правилам |
@@ -18,7 +17,5 @@
 
 | Где | Что сделать |
 |-----|-------------|
-| `tools/registry/contracts.py`, `FRAMES` | добавить идентификатор контракта |
-| `figma-plugin/src/checklist.ts`, `FRAMES` | добавить идентификатор контракта |
-| `figma-plugin/src/render/components/<имя>.ts` | `frame: true` в отрисовщике: компонент всегда рисуется телом |
+| `tools/registry/contracts.py`, `FRAMES` | добавить идентификатор контракта: плагин получает список через набор ([Компоненты-фреймы](../architecture/bundle.md#компоненты-фреймы)); забытый фрейм валидатор считает компонентом без `figma.json` |
 | описания, где такие компоненты перечислены поимённо | найти: `git grep -nE "Pressable.*ScrollList" -- "*.md"` |
