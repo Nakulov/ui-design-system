@@ -1,6 +1,7 @@
 {
   "Image": {
     "id": "checkout.payButton",
+    "testId": "checkout.payButton",
     "layout": {
       "width": {
         "sizing": "hug",

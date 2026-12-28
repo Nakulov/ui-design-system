@@ -4,6 +4,7 @@ import io.github.nakulov.uidesign.core.appearance.Appearance
 import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.core.component.ComponentId
 import io.github.nakulov.uidesign.core.component.ComponentIndicator
+import io.github.nakulov.uidesign.core.component.ComponentTestId
 import io.github.nakulov.uidesign.core.layout.Layout
 import io.github.nakulov.uidesign.core.layout.LayoutDimension
 import io.github.nakulov.uidesign.core.layout.LayoutSizing
@@ -30,6 +31,8 @@ data class ProductBanner(
     override val appearance: Appearance = Appearance.Plain(),
     @SerialName("id")
     override val id: ComponentId? = null,
+    @SerialName("testId")
+    override val testId: ComponentTestId? = null,
     @SerialName("indicators")
     override val indicators: List<ComponentIndicator>? = null,
     @SerialName("events")
