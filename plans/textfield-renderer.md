@@ -77,7 +77,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин рисует TextField отрисовщиком из реестра
   - [x] Задача 1: слои вложенного фрейма в контексте отрисовщика
-  - [ ] Задача 2: расчёты поля без Figma API
+  - [x] Задача 2: расчёты поля без Figma API
   - [ ] Задача 3: отрисовщик TextField в реестре
   - [ ] Задача 4: символ в подсказке — в `render.md`
   - [ ] Приёмка
@@ -155,7 +155,7 @@
 
 Новый код.
 
-- [ ] 1. Тест `textFieldForm.test.ts`:
+- [x] 1. Тест `textFieldForm.test.ts`:
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
@@ -179,18 +179,22 @@
 
   /** Кнопка очистки с деревьями состояний; без `pressed` и `disabled` — копии `default`, как после `defaults.ts`. */
   function clear(states: Record<string, unknown>): Record<string, unknown> {
-      return { visibility: "always", gap: "s", button: { states: { pressed: states.default, disabled: states.default, ...states } } };
+      return {
+          visibility: "always",
+          gap: "s",
+          button: { states: { pressed: states.default, disabled: states.default, ...states } },
+      };
   }
 
   test("пустое value и value без plain — пустой текст", () => {
       assert.equal(fieldText({ plain: "" }), "");
-      assert.equal(fieldText(undefined), "");
+      assert.equal(fieldText(), "");
       assert.equal(fieldText({ plain: "anna@example.com" }), "anna@example.com");
   });
 
   test("variant: filled по пустоте текста, state — disabled при enabled = false", () => {
       assert.deepEqual(fieldValues("", true), { filled: "false", state: "default" });
-      assert.deepEqual(fieldValues("a", undefined), { filled: "true", state: "default" });
+      assert.deepEqual(fieldValues("a"), { filled: "true", state: "default" });
       assert.deepEqual(fieldValues("a", false), { filled: "true", state: "disabled" });
   });
 
@@ -247,7 +251,9 @@
   });
 
   test("в disabled цвета фрагментов подсказки не действуют, остальной стиль остаётся", () => {
-      const span = { text: { value: "Найти", typography: "labelLarge", color: "primary", decoration: "underline" as const } };
+      const span = {
+          text: { value: "Найти", typography: "labelLarge", color: "primary", decoration: "underline" as const },
+      };
       assert.deepEqual(placeholderParts({ rich: { spans: [span] } }, false).parts, [
           { value: "Найти", style: { value: "Найти", typography: "labelLarge", decoration: "underline" } },
       ]);
@@ -272,10 +278,10 @@
       assert.equal(cursorHeight({ unit: "PIXELS", value: 24 }, 16), 24);
       assert.equal(cursorHeight({ unit: "PERCENT", value: 150 }, 16), 24);
       assert.equal(cursorHeight({ unit: "AUTO" }, 32), 38.4);
-      assert.equal(cursorHeight(undefined, undefined), 19.2);
+      assert.equal(cursorHeight(), 19.2);
   });
   ```
-- [ ] 2. Минимальный код `textFieldForm.ts`:
+- [x] 2. Минимальный код `textFieldForm.ts`:
   ```ts
   // Расчёты TextField без Figma API: способ отрисовки, variant, текст, подсказка, кнопка очистки, курсор
   // (docs/project/figma/render.md, «Поле ввода»).
@@ -303,12 +309,12 @@
   const PERCENT = 100;
 
   /** Текст поля: `value.plain` (contracts/components/textField/definitions/TextFieldValue.json); нет — пусто. */
-  export function fieldText(value: unknown): string {
+  export function fieldText(value?: unknown): string {
       return isRecord(value) && typeof value.plain === "string" ? value.plain : "";
   }
 
   /** Variant экземпляра (п. 1): `filled` — по пустоте текста, `state` — `disabled` при `enabled = false`. */
-  export function fieldValues(text: string, enabled: boolean | undefined): Record<string, string> {
+  export function fieldValues(text: string, enabled?: boolean): Record<string, string> {
       return { filled: String(text !== ""), state: enabled === false ? "disabled" : "default" };
   }
 
@@ -317,9 +323,9 @@
       return active === "pressed" ? "default" : active;
   }
 
-  /** Показанный текст (п. 3): при `secure` — `•` на каждый символ. */
+  /** Показанный текст (п. 3): при `secure` — `•` на каждый код Unicode, как у суррогатной пары в тесте. */
   export function shownText(text: string, secure: boolean): string {
-      return secure ? "•".repeat([...text].length) : text;
+      return secure ? "•".repeat(Array.from(text).length) : text;
   }
 
   function isIconTree(tree: unknown): tree is IconTree {
@@ -337,7 +343,9 @@
       const tree = states.default;
       if (!isIconTree(tree)) return undefined;
       const same = JSON.stringify(tree);
-      return Object.values(states).every((other) => JSON.stringify(other) === same) ? tree.Image.source.resource.icon : undefined;
+      return Object.values(states).every((other) => JSON.stringify(other) === same)
+          ? tree.Image.source.resource.icon
+          : undefined;
   }
 
   /** Рисовать телом (п. 1): есть край или кнопка очистки — не одно дерево `default` с `Image`-символом. */
@@ -388,20 +396,20 @@
   }
 
   /** Высота курсора — высота строки роли (п. 4); стиля нет — кегль по умолчанию. */
-  export function cursorHeight(line: RoleLine | undefined, fontSize = DEFAULT_FONT_SIZE): number {
+  export function cursorHeight(line?: RoleLine, fontSize = DEFAULT_FONT_SIZE): number {
       if (line?.unit === "PIXELS") return line.value;
       if (line?.unit === "PERCENT") return (fontSize * line.value) / PERCENT;
       return fontSize * AUTO_LINE;
   }
   ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0
-- [ ] 4. Запустить `node --test 'figma-plugin/src/render/components/textFieldForm.test.ts'` — `ℹ fail 0`
-- [ ] 5. Запустить проверки:
+- [x] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0
+- [x] 4. Запустить `node --test 'figma-plugin/src/render/components/textFieldForm.test.ts'` — `ℹ fail 0`
+- [x] 5. Запустить проверки:
   - `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода `tsc` нет
   - `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`
   - `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
   - `npm --prefix figma-plugin run lint` — код выхода 0, вывода oxlint нет
-- [ ] 6. Коммит «Расчёты поля ввода без Figma API» — тест и код вместе
+- [x] 6. Коммит «Расчёты поля ввода без Figma API» — тест и код вместе
 
 ### Задача 3: отрисовщик TextField в реестре
 - Изменить: `figma-plugin/src/render/components/text.ts:48` — экспорт `styleRanges`
