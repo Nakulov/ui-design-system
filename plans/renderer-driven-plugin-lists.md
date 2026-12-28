@@ -88,7 +88,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: новый компонент в плагине — отрисовщик и строка реестра
   - [x] Задача 1: раздел набора `frames`
-  - [ ] Задача 2: ошибка валидатора о `figma.json` у компонента-фрейма
+  - [x] Задача 2: ошибка валидатора о `figma.json` у компонента-фрейма
   - [ ] Задача 3: плагин берёт компоненты-фреймы из набора
   - [ ] Задача 4: text-свойство слоя `text` — из отрисовщика
   - [ ] Задача 5: `new-component.md` без ручных списков плагина
@@ -176,7 +176,7 @@
 - Изменить: `tests/test_check_figma.py` — фрейм с `figma.json` и без
 - Изменить: `.coveragerc` — `fail_under`, если замер вырос
 
-- [ ] 1. Падающий тест. В `tests/test_check_figma.py` — константы после `HIDDEN = …`:
+- [x] 1. Падающий тест. В `tests/test_check_figma.py` — константы после `HIDDEN = …`:
   ```python
   FRAME_FOLDER = Path("contracts/components/container")
   FRAME_FIGMA = FRAME_FOLDER / "figma.json"
@@ -188,8 +188,10 @@
       repo = Repo(files=frozenset({FRAME_FIGMA}), registry=Registry([main]))
 
       assert [str(problem) for problem in check_figma_components(repo)] == [
-          f"{FRAME_FIGMA}: компонент-фрейм без Figma-компонента: figma.json не нужен "
-          "(docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»)"
+          (
+              f"{FRAME_FIGMA}: компонент-фрейм без Figma-компонента: figma.json не нужен "
+              "(docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»)"
+          )
       ]
 
 
@@ -198,8 +200,8 @@
 
       assert list(check_figma_components(Repo(registry=Registry([main])))) == []
   ```
-- [ ] 2. Запустить `pytest tests/test_check_figma.py --no-cov` — падает `test_frame_with_file`: `assert [] == ['contracts/components/container/figma.json: компонент-фрейм без Figma-компонента: …']`; `test_frame_without_file` проходит и на старом коде — страхует, что фрейм без файла не получил «нет figma.json»
-- [ ] 3. Минимальный код. `tools/validation/check_figma.py` — константа после `WHERE_OVERRIDES = …`:
+- [x] 2. Запустить `pytest tests/test_check_figma.py --no-cov` — падает `test_frame_with_file`: `assert [] == ['contracts/components/container/figma.json: компонент-фрейм без Figma-компонента: …']`; `test_frame_without_file` проходит и на старом коде — страхует, что фрейм без файла не получил «нет figma.json»
+- [x] 3. Минимальный код. `tools/validation/check_figma.py` — константа после `WHERE_OVERRIDES = …`:
   ```python
   WHERE_FRAMES = "(docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»)"
   ```
@@ -226,9 +228,9 @@
               continue
   ```
   (прежняя строка `path = _file(contract)` после `_needs_figma` удаляется; остальное тело без изменений)
-- [ ] 4. Запустить `pytest tests/test_check_figma.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format` (после правки), затем проверки: `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог пройден; строка `TOTAL` отчёта — процент покрытия: округлённый вниз больше 95 — поставить его в `fail_under` в `.coveragerc` (PY-TEST-2), иначе файл не трогать; `python3 tools/validate.py` — `Ошибок нет`
-- [ ] 6. Коммит — тест и код вместе: «Валидатор не пускает figma.json у компонента-фрейма»
+- [x] 4. Запустить `pytest tests/test_check_figma.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format` (после правки), затем проверки: `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог пройден; строка `TOTAL` отчёта — процент покрытия: округлённый вниз больше 95 — поставить его в `fail_under` в `.coveragerc` (PY-TEST-2), иначе файл не трогать; `python3 tools/validate.py` — `Ошибок нет`
+- [x] 6. Коммит — тест и код вместе: «Валидатор не пускает figma.json у компонента-фрейма»
 
 ### Задача 3: плагин берёт компоненты-фреймы из набора
 - Изменить: `figma-plugin/src/render/drawing/library.ts` — `frame(id)`

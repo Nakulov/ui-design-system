@@ -46,6 +46,7 @@ PRIMITIVES: dict[str, tuple[str | None, set[str]]] = {
 WHERE_FOUNDATION = "(docs/project/figma/figma-json.md, «Файл foundation-сущности»)"
 WHERE_COMPONENT = "(docs/project/figma/figma-json.md, «Файл Figma-компонента»)"
 WHERE_OVERRIDES = "(docs/project/figma/figma-json.md, «Переопределения свойств»)"
+WHERE_FRAMES = "(docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»)"
 
 Own = dict[str, tuple[Contract, dict[str, Json]]]  # имя свойства → контракт, где оно объявлено, и само свойство
 
@@ -117,18 +118,20 @@ def _value_type(repo: Repo, contract: Contract) -> object:
 
 
 def check_figma_components(repo: Repo) -> Iterator[Problem]:
-    """Проверяет figma.json компонентов: образцы и переопределения свойств.
+    """Проверяет figma.json компонентов: наличие, образцы и переопределения свойств.
 
     Args:
         repo: Содержимое репозитория.
 
     Yields:
-        Ошибки наличия файла, образцов и переопределений.
+        Ошибки лишнего файла у компонента-фрейма, недостающего файла, образцов и переопределений.
     """
     for contract in repo.registry:
+        path = _file(contract)
+        if contract.id in FRAMES and path in repo.files:
+            yield Problem(path, f"компонент-фрейм без Figma-компонента: {path.name} не нужен {WHERE_FRAMES}")
         if not _needs_figma(contract):
             continue
-        path = _file(contract)
         if path not in repo.files:
             yield Problem(contract_path(contract), f"нет {path.name}: образец Figma-компонента {WHERE_COMPONENT}")
         if path not in repo.figma:
