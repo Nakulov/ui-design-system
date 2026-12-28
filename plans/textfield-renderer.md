@@ -78,7 +78,7 @@
 - PR 1: плагин рисует TextField отрисовщиком из реестра
   - [x] Задача 1: слои вложенного фрейма в контексте отрисовщика
   - [x] Задача 2: расчёты поля без Figma API
-  - [ ] Задача 3: отрисовщик TextField в реестре
+  - [x] Задача 3: отрисовщик TextField в реестре
   - [ ] Задача 4: символ в подсказке — в `render.md`
   - [ ] Приёмка
 
@@ -418,12 +418,12 @@
 
 Код Figma API — тест: не применим (TS-TEST-2): расчёты вынесены в задаче 2, отрисовка проверяется в Figma («После завершения»).
 
-- [ ] 1. `text.ts:47` — экспорт с JSDoc:
+- [x] 1. `text.ts:47` — экспорт с JSDoc:
   ```ts
   /** Стили фрагментов — диапазоны текстового слоя: роль, цвет, линия (docs/project/figma/mapping.md, п. 11). */
   export async function styleRanges(node: TextNode, parts: readonly TextPart[], ctx: RenderContext): Promise<void> {
   ```
-- [ ] 2. `textField.ts`:
+- [x] 2. `textField.ts`:
   ```ts
   // Отрисовка `TextField` (docs/project/figma/render.md, «Поле ввода»; docs/project/figma/mapping.md,
   // «Правила отображения», п. 14).
@@ -541,7 +541,13 @@
   }
 
   /** Подсказка `placeholder` (п. 3): стиль и цвет подсказки, фрагменты — диапазоны, в `disabled` — без их цветов. */
-  async function drawPlaceholder(area: FrameNode, model: TextFieldModel, state: FieldState, inner: Kept, ctx: RenderContext) {
+  async function drawPlaceholder(
+      area: FrameNode,
+      model: TextFieldModel,
+      state: FieldState,
+      inner: Kept,
+      ctx: RenderContext,
+  ) {
       const { placeholder } = model;
       if (placeholder === undefined) return;
       const form = placeholderParts(placeholder.content, state !== "disabled");
@@ -640,7 +646,14 @@
   }
 
   /** Край (п. 7): фрейм на всю высоту корня с отступом `gap` к тексту и деревом состояния по `verticalAlignment`. */
-  async function drawEdge(root: Box, edge: Edge, slot: "leading" | "trailing", state: FieldState, kept: Kept, ctx: RenderContext) {
+  async function drawEdge(
+      root: Box,
+      edge: Edge,
+      slot: "leading" | "trailing",
+      state: FieldState,
+      kept: Kept,
+      ctx: RenderContext,
+  ) {
       const box = ctx.take(kept, slot, "FRAME", () => figma.createFrame());
       const inner = await ctx.layers(box);
       ctx.attach(root, box);
@@ -694,7 +707,7 @@
       },
   };
   ```
-- [ ] 3. `index.ts` — импорт и строка реестра:
+- [x] 3. `index.ts` — импорт и строка реестра:
   ```ts
   import { text } from "./components/text.ts";
   import { textField } from "./components/textField.ts";
@@ -702,14 +715,14 @@
   ```ts
   const REGISTRY: readonly ComponentRenderer[] = [text, image, badge, pressable, container, textField];
   ```
-- [ ] 4. Запустить `npm --prefix figma-plugin run format` — код выхода 0
-- [ ] 5. Запустить проверки:
+- [x] 4. Запустить `npm --prefix figma-plugin run format` — код выхода 0
+- [x] 5. Запустить проверки:
   - `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода `tsc` нет
   - `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`
   - `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
   - `npm --prefix figma-plugin run lint` — код выхода 0, вывода oxlint нет
-- [ ] 6. Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 7. Коммит «Плагин Figma рисует TextField отрисовщиком из реестра»
+- [x] 6. Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 7. Коммит «Плагин Figma рисует TextField отрисовщиком из реестра»
 
 ### Задача 4: символ в подсказке — в `render.md`
 - Изменить: `docs/project/figma/render.md:265` — п. 3 «Поле ввода»
