@@ -68,7 +68,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин рисует Badge отрисовщиком из реестра
-  - [ ] Задача 1: Расчёты Badge без Figma API
+  - [x] Задача 1: Расчёты Badge без Figma API
   - [ ] Задача 2: Отрисовщик Badge в реестре
   - [ ] Задача 3: Правило минимальной ширины в `mapping.md`
   - [ ] Приёмка
@@ -83,7 +83,7 @@
 - Создать: `figma-plugin/src/render/components/badgeForm.ts` — вид содержимого, отказ от экземпляра, правило минимальной ширины
 - Создать: `figma-plugin/src/render/components/badgeForm.test.ts` — эти расчёты
 
-- [ ] 1. Тест: вид содержимого, картинка по адресу, правило ширины по высоте и `width.min`
+- [x] 1. Тест: вид содержимого, картинка по адресу, правило ширины по высоте и `width.min`
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
@@ -143,7 +143,7 @@
       assert.equal(minWidthRule(layout("hug", "xs")), "none");
   });
   ```
-- [ ] 2. Минимальный код: `badgeForm.ts`
+- [x] 2. Минимальный код: `badgeForm.ts`
   ```ts
   // Расчёты Badge без Figma API: вид содержимого, отказ от экземпляра, минимальная ширина
   // (docs/project/figma/mapping.md, «Правила отображения», п. 13).
@@ -177,10 +177,10 @@
       return typeof sizing === "object" ? { token: sizing.fixed } : "height";
   }
   ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0
-- [ ] 4. Запустить `node --test figma-plugin/src/render/components/badgeForm.test.ts` — `ℹ fail 0`
-- [ ] 5. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] 6. Коммит — тест и код вместе: «Расчёты Badge без Figma API»
+- [x] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0
+- [x] 4. Запустить `node --test figma-plugin/src/render/components/badgeForm.test.ts` — `ℹ fail 0`
+- [x] 5. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] 6. Коммит — тест и код вместе: «Расчёты Badge без Figma API»
 
 ### Задача 2: Отрисовщик Badge в реестре
 - Создать: `figma-plugin/src/render/components/badge.ts` — отрисовщик `Badge`
