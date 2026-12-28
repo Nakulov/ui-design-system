@@ -28,9 +28,14 @@ export function fieldText(value?: unknown): string {
     return isRecord(value) && typeof value.plain === "string" ? value.plain : "";
 }
 
-/** Variant экземпляра (п. 1): `filled` — по пустоте текста, `state` — `disabled` при `enabled = false`. */
-export function fieldValues(text: string, enabled?: boolean): Record<string, string> {
-    return { filled: String(text !== ""), state: enabled === false ? "disabled" : "default" };
+/** Поле заполнено: текст `value` не пуст — variant `filled`, кнопка очистки, текст или подсказка. */
+export function fieldFilled(value?: unknown): boolean {
+    return fieldText(value) !== "";
+}
+
+/** Variant экземпляра (п. 1): `filled` — по пустоте текста `value`, `state` — `disabled` при `enabled = false`. */
+export function fieldValues(value: unknown, enabled?: boolean): Record<string, string> {
+    return { filled: String(fieldFilled(value)), state: enabled === false ? "disabled" : "default" };
 }
 
 /** Состояние поля по активному состоянию модели: нажатие у поля — `default`. */

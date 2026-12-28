@@ -17,6 +17,7 @@ import {
     clearIcon,
     clearShown,
     cursorHeight,
+    fieldFilled,
     fieldState,
     fieldText,
     fieldValues,
@@ -102,15 +103,27 @@ function setLines(node: TextNode, model: TextFieldModel): void {
     }
 }
 
+/** Текстовый слой области (п. 3): прежний слой сброшен, затем текст, стиль роли и цвет. */
+async function drawFieldText(
+    area: FrameNode,
+    layer: { name: "text" | "placeholder"; text: string; typography: string; color: string },
+    inner: Kept,
+    ctx: RenderContext,
+): Promise<TextNode> {
+    const node = ctx.take(inner, layer.name, "TEXT", () => figma.createText());
+    await resetText(node, ctx);
+    await setText(ctx, ctx.fonts, node, layer.text, layer.typography);
+    node.fills = [paint(ctx, layer.color)];
+    ctx.attach(area, node);
+    node.name = layer.name;
+    return node;
+}
+
 /** Текст `text` (п. 3): стиль и цвет состояния, при `secure` — точки. */
 async function drawValue(area: FrameNode, model: TextFieldModel, state: FieldState, inner: Kept, ctx: RenderContext) {
-    const node = ctx.take(inner, "text", "TEXT", () => figma.createText());
-    await resetText(node, ctx);
-    await setText(ctx, ctx.fonts, node, shownText(fieldText(model.value), model.secure), model.typography);
-    node.fills = [paint(ctx, model.color[state].solid)];
-    ctx.attach(area, node);
-    node.name = "text";
-    setLines(node, model);
+    const text = shownText(fieldText(model.value), model.secure);
+    const layer = { name: "text" as const, text, typography: model.typography, color: model.color[state].solid };
+    setLines(await drawFieldText(area, layer, inner, ctx), model);
 }
 
 /** Подсказка `placeholder` (п. 3): стиль и цвет подсказки, фрагменты — диапазоны, в `disabled` — без их цветов. */
@@ -127,12 +140,10 @@ async function drawPlaceholder(
     for (const name of form.replaced) {
         ctx.warn(`символ ${name} в подсказке поля заменён пробелом (docs/project/figma/render.md, «Поле ввода»)`);
     }
-    const node = ctx.take(inner, "placeholder", "TEXT", () => figma.createText());
-    await resetText(node, ctx);
-    await setText(ctx, ctx.fonts, node, form.parts.map((part) => part.value).join(""), placeholder.typography);
-    node.fills = [paint(ctx, placeholder.color[state].solid)];
-    ctx.attach(area, node);
-    node.name = "placeholder";
+    const text = form.parts.map((part) => part.value).join("");
+    const { typography } = placeholder;
+    const layer = { name: "placeholder" as const, text, typography, color: placeholder.color[state].solid };
+    const node = await drawFieldText(area, layer, inner, ctx);
     await styleRanges(node, form.parts, ctx);
     setLines(node, model);
 }
@@ -164,7 +175,14 @@ function layoutArea(area: FrameNode, root: Box, model: TextFieldModel): void {
 }
 
 /** Текстовая область `field` (п. 2–4): текст или подсказка, курсор в `focused` — после текста или перед подсказкой. */
-async function drawArea(root: Box, model: TextFieldModel, state: FieldState, kept: Kept, ctx: RenderContext) {
+async function drawArea(
+    root: Box,
+    model: TextFieldModel,
+    state: FieldState,
+    filled: boolean,
+    kept: Kept,
+    ctx: RenderContext,
+) {
     const area = ctx.take(kept, "field", "FRAME", () => figma.createFrame());
     const inner = await ctx.layers(area);
     ctx.attach(root, area);
@@ -173,7 +191,6 @@ async function drawArea(root: Box, model: TextFieldModel, state: FieldState, kep
     area.primaryAxisAlignItems = AREA_ALIGN[model.alignment];
     area.counterAxisAlignItems = crossAlign(model);
     const focused = state === "focused";
-    const filled = fieldText(model.value) !== "";
     if (!filled && model.placeholder !== undefined) {
         if (focused) drawCursor(area, model, model.placeholder.typography, inner, ctx);
         await drawPlaceholder(area, model, state, inner, ctx);
@@ -197,8 +214,12 @@ async function swapClearIcon(box: FrameNode, clear: ClearButton, ctx: RenderCont
     if (component !== undefined) await setIcon(ctx, slot, component, icon.color);
 }
 
-/** Кнопка очистки (п. 5): фрейм с отступом `gap` слева, внутри `Pressable` с `enabled` от поля; символ — экземпляр. */
+/**
+ * Кнопка очистки (п. 5): фрейм с отступом `gap` слева, внутри `Pressable` с `enabled` от поля; символ — экземпляр.
+ * В экземпляре — только если она есть в variant: в variant `filled = false` слоя `clearButton` нет.
+ */
 async function drawClear(root: Box, clear: ClearButton, enabled: boolean, kept: Kept, ctx: RenderContext) {
+    if (ctx.instance && !kept.has("clearButton")) return;
     const box = ctx.take(kept, "clearButton", "FRAME", () => figma.createFrame());
     const inner = await ctx.layers(box);
     ctx.attach(root, box);
@@ -258,7 +279,7 @@ export const textField: ComponentRenderer = {
     },
 
     variant(model: Base, contract: Id): Target {
-        return { id: contract, values: fieldValues(fieldText(model.value), model.enabled) };
+        return { id: contract, values: fieldValues(model.value, model.enabled) };
     },
 
     refuseInstance(model: Base): Refusal | undefined {
@@ -268,10 +289,10 @@ export const textField: ComponentRenderer = {
     async content(root, base, kept, ctx) {
         const model = fieldModel(base);
         const state = fieldState(ctx.active(model));
-        const filled = fieldText(model.value) !== "";
+        const filled = fieldFilled(model.value);
         root.counterAxisAlignItems = crossAlign(model);
         if (model.leading !== undefined) await drawEdge(root, model.leading, "leading", state, kept, ctx);
-        await drawArea(root, model, state, kept, ctx);
+        await drawArea(root, model, state, filled, kept, ctx);
         const clear = model.clearButton;
         if (clear !== undefined && clearShown(clear.visibility, state, filled)) {
             await drawClear(root, clear, clearEnabled(state, filled), kept, ctx);

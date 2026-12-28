@@ -5,6 +5,7 @@ import {
     clearIcon,
     clearShown,
     cursorHeight,
+    fieldFilled,
     fieldState,
     fieldText,
     fieldValues,
@@ -27,16 +28,24 @@ function clear(states: Record<string, unknown>): Record<string, unknown> {
     };
 }
 
-test("пустое value и value без plain — пустой текст", () => {
+test("пустое value, без value и value без строкового plain — пустой текст", () => {
     assert.equal(fieldText({ plain: "" }), "");
     assert.equal(fieldText(), "");
+    assert.equal(fieldText({}), "");
+    assert.equal(fieldText({ plain: 1 }), "");
     assert.equal(fieldText({ plain: "anna@example.com" }), "anna@example.com");
 });
 
+test("поле заполнено, если текст value не пуст", () => {
+    assert.equal(fieldFilled({ plain: "a" }), true);
+    assert.equal(fieldFilled({ plain: "" }), false);
+    assert.equal(fieldFilled({}), false);
+});
+
 test("variant: filled по пустоте текста, state — disabled при enabled = false", () => {
-    assert.deepEqual(fieldValues("", true), { filled: "false", state: "default" });
-    assert.deepEqual(fieldValues("a"), { filled: "true", state: "default" });
-    assert.deepEqual(fieldValues("a", false), { filled: "true", state: "disabled" });
+    assert.deepEqual(fieldValues({ plain: "" }, true), { filled: "false", state: "default" });
+    assert.deepEqual(fieldValues({ plain: "a" }), { filled: "true", state: "default" });
+    assert.deepEqual(fieldValues({ plain: "a" }, false), { filled: "true", state: "disabled" });
 });
 
 test("состояние поля: нажатия у поля нет — default", () => {
@@ -49,6 +58,7 @@ test("secure — точка на каждый символ, в том числе
     assert.equal(shownText("пароль", true), "••••••");
     assert.equal(shownText("a😀", true), "••");
     assert.equal(shownText("пароль", false), "пароль");
+    assert.equal(shownText("", true), "");
 });
 
 test("без краёв и кнопки очистки — экземпляр", () => {
@@ -99,12 +109,17 @@ test("в disabled цвета фрагментов подсказки не дей
         { value: "Найти", style: { value: "Найти", typography: "labelLarge", decoration: "underline" } },
     ]);
     assert.deepEqual(placeholderParts({ rich: { spans: [span] } }, true).parts, [{ value: "Найти", style: span.text }]);
+    const colored = { text: { value: "Найти", color: "primary" } };
+    assert.deepEqual(placeholderParts({ rich: { spans: [colored] } }, false).parts, [
+        { value: "Найти", style: { value: "Найти" } },
+    ]);
 });
 
 test("видимость кнопки очистки: always, whileEditing — в focused, whileNotEmpty — при тексте", () => {
     assert.equal(clearShown("always", "default", false), true);
     assert.equal(clearShown("whileEditing", "focused", false), true);
     assert.equal(clearShown("whileEditing", "default", true), false);
+    assert.equal(clearShown("whileEditing", "disabled", true), false);
     assert.equal(clearShown("whileNotEmpty", "focused", true), true);
     assert.equal(clearShown("whileNotEmpty", "focused", false), false);
 });
