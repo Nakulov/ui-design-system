@@ -6,7 +6,7 @@ import type { Box } from "../core/layout.ts";
 import type { Base, Plain } from "../core/model.ts";
 import { shownPlain } from "../core/shown.ts";
 import type { Kept, RenderContext } from "./component.ts";
-import { attach, removeLeftovers, take } from "./layers.ts";
+import { attach, take } from "./layers.ts";
 
 /** Показанное оформление модели: по `appearance`, `selected` и активному состоянию (`RenderContext.active`). */
 export function shownOf(model: Base, ctx: RenderContext): Plain {
@@ -15,7 +15,7 @@ export function shownOf(model: Base, ctx: RenderContext): Plain {
 
 /**
  * Наложение — верхний слой корня поверх детей, метка `role` = `overlay`. Слои, которых нет в модели, у тела удаляются,
- * у экземпляра скрываются: менять состав экземпляра Figma не даёт.
+ * у экземпляра скрываются ({@link RenderContext.drop}).
  */
 export function finishRoot(root: Box, plain: Plain, kept: Kept, ctx: RenderContext): void {
     if (plain.overlay !== undefined) {
@@ -24,9 +24,5 @@ export function finishRoot(root: Box, plain: Plain, kept: Kept, ctx: RenderConte
         mark(layer, "overlay", "role");
         styleOverlay(ctx, root, layer, plain);
     }
-    if (ctx.instance) {
-        for (const leftover of kept.values()) leftover.visible = false;
-    } else {
-        removeLeftovers(kept);
-    }
+    ctx.drop(kept);
 }

@@ -45,7 +45,7 @@ function textModel(model: Base): TextModel {
 }
 
 /** Стили фрагментов — диапазоны текстового слоя: роль, цвет, линия (docs/project/figma/mapping.md, п. 11). */
-async function styleRanges(node: TextNode, parts: readonly TextPart[], ctx: RenderContext): Promise<void> {
+export async function styleRanges(node: TextNode, parts: readonly TextPart[], ctx: RenderContext): Promise<void> {
     let start = 0;
     for (const part of parts) {
         const end = start + part.value.length;
