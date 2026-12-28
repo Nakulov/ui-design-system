@@ -30,6 +30,8 @@ type Project = {
     properties?: Record<string, Override>;
 };
 type Model = Record<string, { id?: string; appearance: Record<string, unknown>; [field: string]: unknown }>;
+/** Определяет свойство Figma-компонента по имени, виду и значению по умолчанию и возвращает его ключ. */
+type DefineProperty = (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => string;
 /** Variant Figma-компонента: значения variant-свойств, образец и его модель. */
 export type Variant = { values: [string, string][]; sample: string; model: Model };
 /** Figma-компонент: идентификатор (docs/project/figma/update.md, «Идентификация объектов»), имя, контракт и variant. */
@@ -64,11 +66,7 @@ function own(node: ChildrenMixin): SceneNode[] {
 }
 
 /** Привязывает текстовый слой `text` к text-свойству отрисовщика `property`; нет слоя или свойства — ничего не делает. */
-function bindText(
-    text: SceneNode | undefined,
-    property: string | undefined,
-    define: (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => string,
-): void {
+function bindText(text: SceneNode | undefined, property: string | undefined, define: DefineProperty): void {
     if (text?.type !== "TEXT" || property === undefined) return;
     text.componentPropertyReferences = { characters: define(property, "TEXT", text.characters) };
 }
@@ -338,7 +336,7 @@ export class ComponentsBuilder {
         const property = TEXT_PROPERTY.get(target.contract);
         let unbound = false;
         for (const [index, node] of nodes.entries()) {
-            const define = (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => {
+            const define: DefineProperty = (name, type, value) => {
                 if (!first.has(name)) first.set(name, value);
                 if (first.get(name) === value) return this.define(owner, name, type, value);
                 return this.define(
@@ -397,7 +395,7 @@ export class ComponentsBuilder {
         node: ComponentNode,
         target: Target,
         layer: (slot: string) => SceneNode | undefined,
-        define: (name: string, type: "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", value: string | boolean) => string,
+        define: DefineProperty,
     ) {
         // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
         const project = this.bundle.figma[target.id] as Project | undefined;
