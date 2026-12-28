@@ -94,7 +94,7 @@
   - [x] Задача 3: расчёты списка
   - [x] Задача 4: расчёты сетки
   - [x] Задача 5: расчёты пейджера
-  - [ ] Задача 6: отрисовщик ScrollList и строка реестра
+  - [x] Задача 6: отрисовщик ScrollList и строка реестра
   - [ ] Задача 7: правила — папка на компонент и окно пейджера
   - [ ] Приёмка
 
@@ -695,7 +695,7 @@
 
 Тест: не применим — код с Figma API, проверяется в Figma (TS-TEST-2, сценарий «После завершения»); расчёты вынесены и покрыты в задачах 2–5.
 
-- [ ] 1. `frames.ts`:
+- [x] 1. `frames.ts`:
   ```ts
   // Фреймы `ScrollList`: содержимое `content`, ячейки с компонентом, отступы и длины по оси
   // (docs/project/figma/render.md, «Список», п. 1, 2).
@@ -790,7 +790,7 @@
       return cell;
   }
   ```
-- [ ] 2. `list.ts`:
+- [x] 2. `list.ts`:
   ```ts
   // Список `vertical`, `horizontal`: `content` — Auto Layout по оси, ячейки элементов, доля окна и положение
   // (docs/project/figma/render.md, «Список», п. 3–5).
@@ -890,7 +890,7 @@
       });
   }
   ```
-- [ ] 3. `grid.ts`:
+- [x] 3. `grid.ts`:
   ```ts
   // Сетка `verticalGrid`, `horizontalGrid`: `content` — Auto Layout `GRID` с явной расстановкой ячеек
   // (docs/project/figma/render.md, «Список», п. 6–8).
@@ -1044,7 +1044,7 @@
       });
   }
   ```
-- [ ] 4. `pager.ts`:
+- [x] 4. `pager.ts`:
   ```ts
   // Пейджер `verticalPager`, `horizontalPager`: окно без Auto Layout, `content` — Auto Layout по оси со страницами,
   // сдвинутый к показанной странице (docs/project/figma/render.md, «Список», п. 9, 10).
@@ -1146,7 +1146,7 @@
       });
   }
   ```
-- [ ] 5. `scrollList.ts`:
+- [x] 5. `scrollList.ts`:
   ```ts
   // Отрисовка `ScrollList`: окно с полями базовой модели и содержимое — список, сетка или пейджер
   // (docs/project/figma/render.md, «Список»; docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»).
@@ -1197,14 +1197,14 @@
       },
   };
   ```
-- [ ] 6. `index.ts`: после `import { pressable } from "./components/pressable.ts";` добавить `import { scrollList } from "./components/scrollList/scrollList.ts";`; строку 14 заменить:
+- [x] 6. `index.ts`: после `import { pressable } from "./components/pressable.ts";` добавить `import { scrollList } from "./components/scrollList/scrollList.ts";`; строку 14 заменить:
   ```ts
   const REGISTRY: readonly ComponentRenderer[] = [text, image, badge, pressable, container, textField, scrollList];
   ```
-- [ ] 7. Запустить `npm --prefix figma-plugin run format` (после правки) — переносит длинные строки кода шагов 1–5 по ширине 120; комментарии oxfmt не переносит — в коде плана они уже не длиннее 120
-- [ ] 8. Проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0. Падение `max-lines-per-function` или `complexity` — вынести ветку в функцию того же файла, не глушить
-- [ ] 9. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] 10. Коммит «Плагин Figma рисует ScrollList отрисовщиком из реестра»
+- [x] 7. Запустить `npm --prefix figma-plugin run format` (после правки) — переносит длинные строки кода шагов 1–5 по ширине 120; комментарии oxfmt не переносит — в коде плана они уже не длиннее 120
+- [x] 8. Проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0. Падение `max-lines-per-function` или `complexity` — вынести ветку в функцию того же файла, не глушить
+- [x] 9. Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] 10. Коммит «Плагин Figma рисует ScrollList отрисовщиком из реестра»
 
 ### Задача 7: правила — папка на компонент и окно пейджера
 - Изменить: `docs/project/architecture/figma-plugin.md:16,31` — `components/<имя>/`, главный файл `<имя>.ts`

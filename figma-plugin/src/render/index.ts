@@ -4,6 +4,7 @@ import { badge } from "./components/badge.ts";
 import { container } from "./components/container.ts";
 import { image } from "./components/image.ts";
 import { pressable } from "./components/pressable.ts";
+import { scrollList } from "./components/scrollList/scrollList.ts";
 import { text } from "./components/text.ts";
 import { textField } from "./components/textField.ts";
 import type { ComponentRenderer } from "./drawing/component.ts";
@@ -11,7 +12,7 @@ import { LibraryTokens } from "./drawing/library.ts";
 import { Renderer as DrawingRenderer } from "./drawing/renderer.ts";
 
 /** Отрисовщики компонентов: компонент без строки плагин не рисует и сообщает об этом. */
-const REGISTRY: readonly ComponentRenderer[] = [text, image, badge, pressable, container, textField];
+const REGISTRY: readonly ComponentRenderer[] = [text, image, badge, pressable, container, textField, scrollList];
 
 /** Компоненты, которые плагин умеет рисовать; остальные пропускаются с сообщением — и в модели, и на странице Components. */
 export const RENDERED: readonly string[] = REGISTRY.map((renderer) => renderer.name);
