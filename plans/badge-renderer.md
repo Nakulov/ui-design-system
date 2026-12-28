@@ -35,7 +35,7 @@
 - Зависимости: прежняя отрисовка — `git show 99872d1^:figma-plugin/src/render.ts`, `badge()` на :1782, отказ на :402, variant на :499.
 
 ## Структура файлов
-- Создать: `figma-plugin/src/render/components/badgeForm.ts` — расчёты Badge без Figma API; вход: `badgeKind(content: unknown): BadgeKind`, `needsBody(content: unknown): boolean`, `minWidthRule(layout: Layout): MinWidthRule`
+- Создать: `figma-plugin/src/render/components/badgeForm.ts` — расчёты Badge без Figma API; вход: `badgeKind(content?: unknown): BadgeKind`, `needsBody(content?: unknown): boolean`, `minWidthRule(layout: Layout): MinWidthRule`
 - Создать: `figma-plugin/src/render/components/badgeForm.test.ts` — вид содержимого, отказ, правило ширины
 - Создать: `figma-plugin/src/render/components/badge.ts` — отрисовщик `Badge`; вход: `badge: ComponentRenderer`
 - Изменить: `figma-plugin/src/render/index.ts:2-11` — импорт и строка `badge` в `REGISTRY`
@@ -104,7 +104,7 @@
   }
 
   test("без содержимого — variant none", () => {
-      assert.equal(badgeKind(undefined), "none");
+      assert.equal(badgeKind(), "none");
   });
 
   test("текст — variant text", () => {
@@ -123,7 +123,7 @@
   test("символ, текст и пустой бейдж — экземпляр", () => {
       assert.equal(needsBody(ICON), false);
       assert.equal(needsBody(TEXT), false);
-      assert.equal(needsBody(undefined), false);
+      assert.equal(needsBody(), false);
   });
 
   test("высота fixed — минимальная ширина той же величиной Size", () => {
@@ -160,13 +160,13 @@
   export type MinWidthRule = { token: Token } | "height" | "none";
 
   /** Вид содержимого бейджа (contracts/components/badge/definitions/BadgeContent.json); не задано — `none`. */
-  export function badgeKind(content: unknown): BadgeKind {
+  export function badgeKind(content?: unknown): BadgeKind {
       if (!isRecord(content)) return "none";
       return "text" in content ? "text" : "image";
   }
 
   /** Картинка по адресу: в variant `image` Figma-компонента её нет, бейдж рисуется телом (п. 13). */
-  export function needsBody(content: unknown): boolean {
+  export function needsBody(content?: unknown): boolean {
       return isRecord(content) && isRecord(content.image) && "remote" in content.image;
   }
 
