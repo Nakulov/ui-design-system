@@ -11,6 +11,8 @@ export const SCALE_FIELDS = [
     "height",
     "itemSpacing",
     "counterAxisSpacing",
+    "gridRowGap",
+    "gridColumnGap",
     "paddingLeft",
     "paddingRight",
     "paddingTop",

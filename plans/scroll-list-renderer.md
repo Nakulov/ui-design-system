@@ -89,7 +89,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин рисует ScrollList отрисовщиком из реестра
-  - [ ] Задача 1: промежутки сетки принимают величину `Spacing`
+  - [x] Задача 1: промежутки сетки принимают величину `Spacing`
   - [ ] Задача 2: модель и метки ScrollList
   - [ ] Задача 3: расчёты списка
   - [ ] Задача 4: расчёты сетки
@@ -109,17 +109,17 @@
 
 Тест: не применим — список полей Figma без расчёта; поля есть в `VariableBindableNodeField` (`@figma/plugin-typings`, `plugin-api.d.ts:6994-6995`) — несуществующее поле поймает `typecheck` в `core/base.ts:13`; привязка проверяется в Figma (сценарий, п. 5).
 
-- [ ] 1. В `SCALE_FIELDS` после `"counterAxisSpacing",` добавить две строки:
+- [x] 1. В `SCALE_FIELDS` после `"counterAxisSpacing",` добавить две строки:
   ```ts
       "counterAxisSpacing",
       "gridRowGap",
       "gridColumnGap",
       "paddingLeft",
   ```
-- [ ] 2. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода `tsc` нет
-- [ ] 3. Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] 4. Запустить `npm --prefix figma-plugin run lint` — код выхода 0, вывода нет
-- [ ] 5. Коммит «Промежутки сетки принимают величину Spacing»
+- [x] 2. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода `tsc` нет
+- [x] 3. Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] 4. Запустить `npm --prefix figma-plugin run lint` — код выхода 0, вывода нет
+- [x] 5. Коммит «Промежутки сетки принимают величину Spacing»
 
 ### Задача 2: модель и метки ScrollList
 - Создать: `figma-plugin/src/render/components/scrollList/model.ts` — типы модели и проверка
