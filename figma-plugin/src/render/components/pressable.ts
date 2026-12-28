@@ -23,7 +23,6 @@ function pressableModel(model: Base): PressableModel {
  */
 export const pressable: ComponentRenderer = {
     name: "Pressable",
-    frame: true,
 
     async content(root, base, kept, ctx) {
         const model = pressableModel(base);

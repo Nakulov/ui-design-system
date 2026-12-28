@@ -89,7 +89,7 @@
 - PR 1: новый компонент в плагине — отрисовщик и строка реестра
   - [x] Задача 1: раздел набора `frames`
   - [x] Задача 2: ошибка валидатора о `figma.json` у компонента-фрейма
-  - [ ] Задача 3: плагин берёт компоненты-фреймы из набора
+  - [x] Задача 3: плагин берёт компоненты-фреймы из набора
   - [ ] Задача 4: text-свойство слоя `text` — из отрисовщика
   - [ ] Задача 5: `new-component.md` без ручных списков плагина
   - [ ] Приёмка
@@ -242,7 +242,7 @@
 
 Тест: не применим — `LibraryTokens` обращается к `figma.root`, `checklist.ts` импортирует `components.ts` (TS-TEST-2); проверка — в Figma (Приёмка, «После завершения»).
 
-- [ ] 1. Код. `figma-plugin/src/render/drawing/library.ts` — метод после `library(id)`:
+- [x] 1. Код. `figma-plugin/src/render/drawing/library.ts` — метод после `library(id)`:
   ```ts
       /**
        * Компонент рисуется фреймом, всегда телом: Figma-компонента у него нет
@@ -289,11 +289,11 @@
   ```ts
           const items = this.bundle.checklist.items.filter((item) => item.appliesTo.includes(scope(id, this.bundle)!));
   ```
-- [ ] 2. Запустить `npm --prefix figma-plugin run format` (после правки) — код выхода 0
-- [ ] 3. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0 (без `Unused oxlint-disable directive`)
-- [ ] 4. Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 5. Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] 6. Коммит: «Плагин берёт компоненты-фреймы из набора»
+- [x] 2. Запустить `npm --prefix figma-plugin run format` (после правки) — код выхода 0
+- [x] 3. Запустить проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0 (без `Unused oxlint-disable directive`)
+- [x] 4. Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 5. Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] 6. Коммит: «Плагин берёт компоненты-фреймы из набора»
 
 ### Задача 4: text-свойство слоя `text` — из отрисовщика
 - Изменить: `figma-plugin/src/render/drawing/component.ts` — `textProperty`

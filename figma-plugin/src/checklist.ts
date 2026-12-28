@@ -6,10 +6,6 @@ import { ICON, ref } from "./ids";
 import { variantName } from "./presets";
 import type { Build, ChecklistView, Imports } from "./messages";
 
-/** `Container`, `Pressable` и `ScrollList` всегда рисуются телом: у них сокращённый чеклист (docs/project/figma/checklist.md, «Почему пункты отличаются»). */
-// oxlint-disable-next-line unicorn/prefer-set-has -- бейзлайн
-const FRAMES = ["components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"];
-
 /** Обязательные секции манифеста (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
 const REQUIRED: Record<Exclude<ChecklistScope, "foundation">, string[]> = {
     component: ["overview", "properties", "variants", "usage", "platformSupport"],
@@ -42,9 +38,10 @@ export type Checks = Record<string, Check>;
 /** Результат автоматического пункта: пройден или нет. */
 export type Auto = Record<string, boolean>;
 
-/** Вид чеклиста сущности; без чеклиста — undefined. */
-export function scope(id: Id): ChecklistScope | undefined {
-    if (id.startsWith("components/")) return FRAMES.includes(id) ? "container" : "component";
+/** Вид чеклиста сущности; без чеклиста — undefined. Компонент из `bundle.frames` всегда рисуется телом: у него
+ * сокращённый чеклист (docs/project/figma/checklist.md, «Почему пункты отличаются»). */
+export function scope(id: Id, bundle: Bundle): ChecklistScope | undefined {
+    if (id.startsWith("components/")) return bundle.frames.includes(id) ? "container" : "component";
     if (id.startsWith("foundation/")) return "foundation";
     if (id.startsWith("core/")) return "core";
     return undefined;
@@ -294,9 +291,10 @@ export function oldest(checks: Checks): Check | undefined {
 
 /** Ручные пункты Release Checklist страницы для окна плагина; без набора или фрейма — null (docs/project/figma/documentation.md, «Release Checklist»). */
 export function view(bundle: Bundle | undefined, page: PageNode): ChecklistView | null {
+    if (!bundle) return null;
     const frame = page.children.find((n) => ref(n, "role") === "checklist");
-    const kind = frame && scope(ref(frame));
-    if (!bundle || !frame || !kind) return null;
+    const kind = frame && scope(ref(frame), bundle);
+    if (!frame || !kind) return null;
     const checks = readJson<Checks>(frame, CHECKS_KEY);
     return {
         page: page.name,

@@ -38,6 +38,14 @@ export class LibraryTokens extends Tokens {
         return node !== undefined && !node.removed ? node : undefined;
     }
 
+    /**
+     * Компонент рисуется фреймом, всегда телом: Figma-компонента у него нет
+     * (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»; список — `bundle.frames`).
+     */
+    frame(id: Id): boolean {
+        return this.bundle.frames.includes(id);
+    }
+
     /** Figma-компонент, построенный в этом прогоне: следующие компоненты и пресеты рисуют его экземплярами. */
     register(id: Id, node: LibraryNode): void {
         this.components.set(id, node);

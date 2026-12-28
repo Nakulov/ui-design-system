@@ -32,7 +32,7 @@ function context(run: Run, at: string, instance: boolean): RenderContext {
 
 /** Экземпляр нужен: вложенные рисуются экземплярами, у компонента есть Figma-компонент, корень — не сам компонент. */
 function wantsInstance(node: Drawn, run: Run): boolean {
-    return run.instances && node.renderer.frame !== true && node.old?.type !== "COMPONENT";
+    return run.instances && !run.tokens.frame(node.contract) && node.old?.type !== "COMPONENT";
 }
 
 /** Компонент реестра: экземпляр, если можно (иначе причина — в отчёт), или тело. */

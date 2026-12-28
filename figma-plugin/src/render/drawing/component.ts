@@ -43,8 +43,6 @@ export type RenderContext = LayoutEnv & {
 export type ComponentRenderer = {
     /** Имя компонента — ключ записи модели. */
     readonly name: string;
-    /** Всегда тело: Figma-компонента у компонента нет (docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»). */
-    readonly frame?: boolean;
     /**
      * Раскладка корня тела до полей базовой модели; без неё — строка с содержимым по центру. Исключение оставляет тело
      * недорисованным с сообщением.
