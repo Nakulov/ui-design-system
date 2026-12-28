@@ -63,11 +63,13 @@ export const badge: ComponentRenderer = {
     },
 
     async content(root, model, kept, ctx) {
+        // До содержимого: картинка по адресу растягивается по ширине, только если у корня уже есть `minWidth`
+        // (render.md, «Изображение», п. 3).
+        keepMinWidth(root, model, ctx);
         const { content } = model;
         if (isBadgeContent(content)) {
             if ("text" in content) await drawText(root, content.text, kept, ctx);
             else await drawSource(root, content.image, model.layout, false, kept, ctx);
         }
-        keepMinWidth(root, model, ctx);
     },
 };
