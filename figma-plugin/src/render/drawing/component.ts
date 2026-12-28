@@ -33,6 +33,13 @@ export type RenderContext = LayoutEnv & {
     attach(root: Box, node: SceneNode, first?: boolean): void;
     /** Вложенные компоненты внутри `step` рисуются экземплярами. */
     withInstances<T>(step: () => Promise<T>): Promise<T>;
+    /**
+     * Прежние слои с местом во вложенном фрейме отрисовщика (`field`, `clearButton`): в теле фрейм сброшен — слои без
+     * места удалены, Auto Layout снят; в экземпляре — слои как есть.
+     */
+    layers(frame: FrameNode): Promise<Kept>;
+    /** Слои, которых нет в модели: в теле удаляются, в экземпляре скрываются — менять его состав Figma не даёт. */
+    drop(kept: Kept): void;
     /** Шаг раскладки корня: после обхода, до отложенных шагов `defer`; шаги вложенных узлов — раньше родителей. */
     arrange(step: () => void): void;
     /** Активное состояние модели (docs/project/figma/render.md, «Pressable», п. 1). */

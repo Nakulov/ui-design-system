@@ -6,7 +6,7 @@ import { drawBody } from "./body.ts";
 import type { RenderContext } from "./component.ts";
 import { drawIndicated } from "./indicators.ts";
 import { DRAWN_AS_BODY, drawInstance } from "./instance.ts";
-import { attach, claim, take } from "./layers.ts";
+import { attach, claim, keptOf, removeLeftovers, resetBody, take } from "./layers.ts";
 import { drawPreset } from "./preset.ts";
 import type { Drawn, Run, Spot } from "./run.ts";
 
@@ -23,6 +23,14 @@ function context(run: Run, at: string, instance: boolean): RenderContext {
         take,
         attach,
         withInstances: (step) => run.withInstances(step),
+        layers: (frame) => (instance ? Promise.resolve(keptOf(frame)) : resetBody(frame)),
+        drop: (kept) => {
+            if (instance) {
+                for (const leftover of kept.values()) leftover.visible = false;
+            } else {
+                removeLeftovers(kept);
+            }
+        },
         arrange: (step) => {
             run.arrange(at, step);
         },

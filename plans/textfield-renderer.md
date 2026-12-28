@@ -76,7 +76,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин рисует TextField отрисовщиком из реестра
-  - [ ] Задача 1: слои вложенного фрейма в контексте отрисовщика
+  - [x] Задача 1: слои вложенного фрейма в контексте отрисовщика
   - [ ] Задача 2: расчёты поля без Figma API
   - [ ] Задача 3: отрисовщик TextField в реестре
   - [ ] Задача 4: символ в подсказке — в `render.md`
@@ -95,7 +95,7 @@
 
 Рефакторинг без изменения поведения корня и новый метод контекста — код Figma API, тест: не применим — подставного Figma API нет (TS-TEST-2); поведение проверяется прогоном всех тестов и ручной проверкой в Figma.
 
-- [ ] 1. `component.ts` — после `withInstances` в `RenderContext`:
+- [x] 1. `component.ts` — после `withInstances` в `RenderContext`:
   ```ts
       /** Вложенные компоненты внутри `step` рисуются экземплярами. */
       withInstances<T>(step: () => Promise<T>): Promise<T>;
@@ -107,7 +107,7 @@
       /** Слои, которых нет в модели: в теле удаляются, в экземпляре скрываются — менять его состав Figma не даёт. */
       drop(kept: Kept): void;
   ```
-- [ ] 2. `node.ts` — импорт и реализация в `context()`:
+- [x] 2. `node.ts` — импорт и реализация в `context()`:
   ```ts
   import { attach, claim, keptOf, removeLeftovers, resetBody, take } from "./layers.ts";
   ```
@@ -122,7 +122,7 @@
               }
           },
   ```
-- [ ] 3. `root.ts` — `finishRoot` вызывает контекст; импорт без `removeLeftovers`:
+- [x] 3. `root.ts` — `finishRoot` вызывает контекст; импорт без `removeLeftovers`:
   ```ts
   import { attach, take } from "./layers.ts";
   ```
@@ -141,13 +141,13 @@
       ctx.drop(kept);
   }
   ```
-- [ ] 4. Запустить `npm --prefix figma-plugin run format` — код выхода 0
-- [ ] 5. Запустить проверки:
+- [x] 4. Запустить `npm --prefix figma-plugin run format` — код выхода 0
+- [x] 5. Запустить проверки:
   - `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода `tsc` нет
   - `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`
   - `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
   - `npm --prefix figma-plugin run lint` — код выхода 0, вывода oxlint нет
-- [ ] 6. Коммит «Слои вложенного фрейма в контексте отрисовщика»
+- [x] 6. Коммит «Слои вложенного фрейма в контексте отрисовщика»
 
 ### Задача 2: расчёты поля без Figma API
 - Создать: `figma-plugin/src/render/components/textFieldForm.ts` — отказ, variant, состояние, текст, подсказка, кнопка очистки, высота курсора
