@@ -90,7 +90,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин рисует ScrollList отрисовщиком из реестра
   - [x] Задача 1: промежутки сетки принимают величину `Spacing`
-  - [ ] Задача 2: модель и метки ScrollList
+  - [x] Задача 2: модель и метки ScrollList
   - [ ] Задача 3: расчёты списка
   - [ ] Задача 4: расчёты сетки
   - [ ] Задача 5: расчёты пейджера
@@ -126,7 +126,7 @@
 - Создать: `figma-plugin/src/render/components/scrollList/marks.ts` — метки окна и ячейки (`render.md` «Список», п. 1)
 - Создать: `figma-plugin/src/render/components/scrollList/marks.test.ts` — метки по виду содержимого и элементу
 
-- [ ] 1. Тест `marks.test.ts`:
+- [x] 1. Тест `marks.test.ts`:
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
@@ -197,7 +197,7 @@
       assert.deepEqual(cellMarks("page"), { element: "page", viewportFraction: "", span: "" });
   });
   ```
-- [ ] 2. Минимальный код. `model.ts`:
+- [x] 2. Минимальный код. `model.ts`:
   ```ts
   // Модель `ScrollList` (contracts/components/scrollList/ScrollList.json): вид содержимого, элементы и страницы.
   import { isRecord, type Base, type Padding } from "../../core/model.ts";
@@ -331,9 +331,9 @@
       };
   }
   ```
-- [ ] 3. Запустить `node --test 'figma-plugin/src/render/components/scrollList/marks.test.ts'` — `ℹ fail 0`
-- [ ] 4. Проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run format` (после правки), затем `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] 5. Коммит «Модель и метки ScrollList» — тест и код вместе
+- [x] 3. Запустить `node --test 'figma-plugin/src/render/components/scrollList/marks.test.ts'` — `ℹ fail 0`
+- [x] 4. Проверки языка: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin run format` (после правки), затем `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] 5. Коммит «Модель и метки ScrollList» — тест и код вместе
 
 ### Задача 3: расчёты списка
 - Создать: `figma-plugin/src/render/components/scrollList/listForm.ts` — порядок ячеек, оси `hug`, место для ячеек, доля окна, положение (`render.md` «Список», п. 4, 5, 9)
