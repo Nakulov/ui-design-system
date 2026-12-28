@@ -6,7 +6,7 @@
 
 | Где | Что сделать |
 |-----|-------------|
-| `figma-plugin/src/render/components/<имя>.ts` и `REGISTRY` в `figma-plugin/src/render/index.ts` | отрисовщик компонента (`ComponentRenderer`) и строка реестра. Без строки плагин пропускает компонент с сообщением. `textProperty` — если в образце есть слой `text` с text-свойством; забытое — предупреждение в отчёте плагина |
+| `figma-plugin/src/render/components/<имя>/<имя>.ts` и `REGISTRY` в `figma-plugin/src/render/index.ts` | отрисовщик компонента (`ComponentRenderer`) и строка реестра. Папка компонента — [Устройство плагина](../architecture/figma-plugin.md#правила). Без строки плагин пропускает компонент с сообщением. `textProperty` — если в образце есть слой `text` с text-свойством; забытое — предупреждение в отчёте плагина |
 | `contracts/foundation/`, `themes/default/` | добавить величины, если нужны новые: у закрытой шкалы — полем `value` в контракте, у остальных — в теме |
 | README компонента | заполнить по [шаблону](files.md#readme-сущности) |
 | [figma/render.md](../figma/render.md) | добавить подраздел, если отрисовка не сводится к общим правилам |
