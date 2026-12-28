@@ -4,6 +4,7 @@ import io.github.nakulov.uidesign.core.appearance.Appearance
 import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.core.component.ComponentId
 import io.github.nakulov.uidesign.core.component.ComponentIndicator
+import io.github.nakulov.uidesign.core.component.ComponentTestId
 import io.github.nakulov.uidesign.core.event.Event
 import io.github.nakulov.uidesign.core.layout.Layout
 import io.github.nakulov.uidesign.core.layout.LayoutDimension
@@ -23,6 +24,7 @@ fun makeHugLayout(): Layout {
 fun makeLeaf(): Component {
     return object : Component {
         override val id: ComponentId? = null
+        override val testId: ComponentTestId? = null
         override val layout: Layout = makeHugLayout()
         override val padding: Padding = Padding.All(value = Spacing.Zero)
         override val appearance: Appearance = Appearance.Plain()
@@ -34,6 +36,7 @@ fun makeLeaf(): Component {
 fun makeOtherLeaf(): Component {
     return object : Component {
         override val id: ComponentId? = null
+        override val testId: ComponentTestId? = null
         override val layout: Layout = makeHugLayout()
         override val padding: Padding = Padding.All(value = Spacing.Zero)
         override val appearance: Appearance = Appearance.Plain()
