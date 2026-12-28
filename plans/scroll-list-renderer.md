@@ -91,7 +91,7 @@
 - PR 1: плагин рисует ScrollList отрисовщиком из реестра
   - [x] Задача 1: промежутки сетки принимают величину `Spacing`
   - [x] Задача 2: модель и метки ScrollList
-  - [ ] Задача 3: расчёты списка
+  - [x] Задача 3: расчёты списка
   - [ ] Задача 4: расчёты сетки
   - [ ] Задача 5: расчёты пейджера
   - [ ] Задача 6: отрисовщик ScrollList и строка реестра
@@ -339,7 +339,7 @@
 - Создать: `figma-plugin/src/render/components/scrollList/listForm.ts` — порядок ячеек, оси `hug`, место для ячеек, доля окна, положение (`render.md` «Список», п. 4, 5, 9)
 - Создать: `figma-plugin/src/render/components/scrollList/listForm.test.ts`
 
-- [ ] 1. Тест `listForm.test.ts`:
+- [x] 1. Тест `listForm.test.ts`:
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
@@ -396,7 +396,7 @@
       assert.equal(listAlign({ ...SHORT, hug: true, content: 500, position: "end" }), "MAX");
   });
   ```
-- [ ] 2. Минимальный код `listForm.ts`:
+- [x] 2. Минимальный код `listForm.ts`:
   ```ts
   // Расчёты списка без Figma API: порядок ячеек, доля окна, положение содержимого (docs/project/figma/render.md,
   // «Список», п. 4, 5, 9). `hugs` и `room` — расчёты окна, общие для всех видов: их берут и сетка, и пейджер.
@@ -452,9 +452,9 @@
       return CONSTRAINT[list.position];
   }
   ```
-- [ ] 3. Запустить `node --test 'figma-plugin/src/render/components/scrollList/listForm.test.ts'` — `ℹ fail 0`
-- [ ] 4. Проверки языка — как в задаче 2, шаг 4
-- [ ] 5. Коммит «Расчёты списка ScrollList» — тест и код вместе
+- [x] 3. Запустить `node --test 'figma-plugin/src/render/components/scrollList/listForm.test.ts'` — `ℹ fail 0`
+- [x] 4. Проверки языка — как в задаче 2, шаг 4
+- [x] 5. Коммит «Расчёты списка ScrollList» — тест и код вместе
 
 ### Задача 4: расчёты сетки
 - Создать: `figma-plugin/src/render/components/scrollList/gridForm.ts` — ширина элемента, число колонок, расстановка (`render.md` «Список», п. 7, 8)
