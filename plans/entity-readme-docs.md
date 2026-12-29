@@ -85,7 +85,7 @@
   - [x] Приёмка
 - PR 2: Бандл и генератор читают README из docs/
   - [x] Задача 3: Тексты бандла берутся из docs/README.md
-  - [ ] Задача 4: Генератор Kotlin читает «Поведение» из docs/README.md
+  - [x] Задача 4: Генератор Kotlin читает «Поведение» из docs/README.md
   - [ ] Приёмка
 - PR 3: Правило раскладки записано и ссылки ведут на новое место
   - [ ] Задача 5: Правила CTR-LAYOUT и раскладка в files.md
@@ -302,7 +302,7 @@
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/reading/ContractReader.kt:9,72` — путь README
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/reading/ContractReaderSpecData.kt:32` — README в `docs/`
 
-- [ ] 1. Падающий тест: `ContractReaderSpecData.kt:32` — было:
+- [x] 1. Падающий тест: `ContractReaderSpecData.kt:32` — было:
   ```kotlin
           TextFile(path = "foundation/spacing/README.md", text = FULL_README),
   ```
@@ -310,8 +310,8 @@
   ```kotlin
           TextFile(path = "foundation/spacing/docs/README.md", text = FULL_README),
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — падает случай «файлы: контракт, определение, служебные файлы и образцы»: у `foundation/spacing/Spacing` ожидалось `behavior=<текст «Поведение»>`, а пришло `behavior=null`.
-- [ ] 3. Минимальный код: `ContractReader.kt` — после строки 9 `private const val DEFINITIONS = "definitions"` добавить:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — падает случай «файлы: контракт, определение, служебные файлы и образцы»: у `foundation/spacing/Spacing` ожидалось `behavior=<текст «Поведение»>`, а пришло `behavior=null`.
+- [x] 3. Минимальный код: `ContractReader.kt` — после строки 9 `private const val DEFINITIONS = "definitions"` добавить:
   ```kotlin
   private const val DOCS = "docs"
   ```
@@ -323,10 +323,10 @@
   ```kotlin
               behavior = textsByPath["${parts[0]}/${parts[1]}/$DOCS/${GeneratorFiles.README}"]
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `git status --short kotlin` показывает только файлы этой задачи.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
-- [ ] 7. Коммит — тест и код вместе.
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `git status --short kotlin` показывает только файлы этой задачи.
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
+- [x] 7. Коммит — тест и код вместе.
 
 ### Приёмка
 - [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
