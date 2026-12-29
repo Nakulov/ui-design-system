@@ -192,7 +192,7 @@
   - `](samples/` → `](../samples/` в `contracts/components/{badge,container,image,pressable,scrollList,text,textField}/docs/README.md` и `contracts/core/event/docs/README.md`;
   - `](../../../docs/` → `](../../../../docs/` в `contracts/foundation/{colorRole,icon,typographyRole}/docs/README.md`;
   - `](definitions/` → `](../definitions/` в `contracts/foundation/{borderWidth,elevation}/docs/README.md`.
-- [x] 7. Запустить `python3 tools/sync.py` — `git status --short` не показывает изменённых файлов, кроме файлов этой задачи.
+- [x] 7. Запустить `python3 tools/sync.py`, затем `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short` не показывает изменённых файлов, кроме файлов этой задачи: эталоны ABI содержат только объявление `Documentation.behavior`, без текстов README.
 - [x] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `git grep -nE "(components|core|foundation)/[a-zA-Z]+/README\.md" -- tools contracts tests ':!tests/test_collect.py'` — вывода нет (`tests/test_collect.py` правит задача 3 в PR 2).
 - [x] 9. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`, `ruff check` — `All checks passed!`, `pytest` — `N passed`, порог покрытия пройден.
 - [x] 10. Коммит — тесты, код и перенос вместе.
