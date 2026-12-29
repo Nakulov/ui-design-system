@@ -126,7 +126,7 @@
   - [x] Задача 8: Формат набора и плагина в документах проекта
   - [x] Приёмка
 - PR 4: ссылки на образцы в данных — путь от корня
-  - [ ] Задача 9: Ссылки `sample` в `docs.json` — путь от корня
+  - [x] Задача 9: Ссылки `sample` в `docs.json` — путь от корня
   - [ ] Задача 10: Ссылки на образцы в `figma.json` — путь от корня
   - [ ] Приёмка
 
@@ -774,7 +774,7 @@
 - Изменить: `tests/test_collect.py` — `test_manifest_examples_by_id`
 - Изменить: 7 `contracts/components/*/docs.json`, `schemas/docs.schema.json:68`
 
-- [ ] 1. Падающий тест. `tests/test_check_documentation.py`:
+- [x] 1. Падающий тест. `tests/test_check_documentation.py`:
   ```python
   def test_valid_manifests() -> None:
       sample, demo = {"id": "icon", "sample": SAMPLE.as_posix()}, {"id": "sizing", "demo": "sizing"}
@@ -826,12 +826,15 @@
   ```
   `tests/test_collect.py`, `test_manifest_examples_by_id`:
   ```python
-      count, label = "contracts/components/badge/samples/BadgeCountSample.json", "contracts/components/text/samples/TextLabelSample.json"
+      count, label = (
+          "contracts/components/badge/samples/BadgeCountSample.json",
+          "contracts/components/text/samples/TextLabelSample.json",
+      )
       examples = [{"demo": "sizes", "title": "Размеры"}, {"sample": count}, {"sample": label}]
   ```
   и ожидаемые `{"sample": count}`, `{"sample": label}`.
-- [ ] 2. Запустить `pytest tests/test_check_documentation.py tests/test_collect.py --no-cov` — падает на проверках: в `test_valid_manifests` — `sample «contracts/components/image/samples/icon.json» — нет образца компонента…`; в `test_example_of_component` — тексты сообщений; в `test_manifest_examples_by_id` — `'contracts/components/badge/samples/contracts/components/badge/samples/BadgeCountSample.json.json'`.
-- [ ] 3. Минимальный код `tools/validation/check_documentation.py` — импорты (блок `TYPE_CHECKING` уходит: `Path` нужен во время выполнения):
+- [x] 2. Запустить `pytest tests/test_check_documentation.py tests/test_collect.py --no-cov` — падает на проверках: в `test_valid_manifests` — `sample «contracts/components/image/samples/icon.json» — нет образца компонента…`; в `test_example_of_component` — тексты сообщений; в `test_manifest_examples_by_id` — `'contracts/components/badge/samples/contracts/components/badge/samples/BadgeCountSample.json.json'`.
+- [x] 3. Минимальный код `tools/validation/check_documentation.py` — импорты (блок `TYPE_CHECKING` уходит: `Path` нужен во время выполнения):
   ```python
   import json
   import re
@@ -897,9 +900,9 @@
   Импорт `Registry` в `collect.py` — убрать, если `ruff check` покажет `F401`.
   Данные — в каждом из 7 `contracts/components/<сущность>/docs.json`: `"sample": "<имя>"` → `"sample": "contracts/components/<сущность>/samples/<имя>.json"`, например в `contracts/components/badge/docs.json` `"sample": "BadgeCountSample"` → `"sample": "contracts/components/badge/samples/BadgeCountSample.json"`.
   `schemas/docs.schema.json:68`: `"description": "У компонента: имя образца или «Контракт#имя»."` → `"description": "У компонента: путь образца от корня репозитория, например contracts/components/badge/samples/BadgeCountSample.json."`
-- [ ] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_check_documentation.py tests/test_collect.py --no-cov` — `N passed`.
-- [ ] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
-- [ ] 6. Коммит — тест, код и данные вместе.
+- [x] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_check_documentation.py tests/test_collect.py --no-cov` — `N passed`.
+- [x] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
+- [x] 6. Коммит — тест, код и данные вместе.
 
 ### Задача 10: Ссылки на образцы в `figma.json` — путь от корня
 - Изменить: `tools/validation/check_figma.py:195-245`

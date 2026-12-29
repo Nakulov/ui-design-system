@@ -7,7 +7,7 @@
       "examples": [
         {
           "id": "main",
-          "sample": "TextFieldEmailSample",
+          "sample": "contracts/components/textField/samples/TextFieldEmailSample.json",
           "caption": "Поле e-mail с подсказкой и кнопкой очистки"
         }
       ]
@@ -24,37 +24,37 @@
       "examples": [
         {
           "id": "email",
-          "sample": "TextFieldEmailSample",
+          "sample": "contracts/components/textField/samples/TextFieldEmailSample.json",
           "caption": "E-mail с подсказкой поля и кнопкой очистки"
         },
         {
           "id": "password",
-          "sample": "TextFieldPasswordSample",
+          "sample": "contracts/components/textField/samples/TextFieldPasswordSample.json",
           "caption": "Пароль: скрытый ввод и глазок справа"
         },
         {
           "id": "search",
-          "sample": "TextFieldSearchSample",
+          "sample": "contracts/components/textField/samples/TextFieldSearchSample.json",
           "caption": "Поиск: лупа слева и кнопка очистки"
         },
         {
           "id": "message",
-          "sample": "TextFieldMessageSample",
+          "sample": "contracts/components/textField/samples/TextFieldMessageSample.json",
           "caption": "Сообщение: до пяти строк, кнопка отправки внизу справа"
         },
         {
           "id": "amount",
-          "sample": "TextFieldAmountSample",
+          "sample": "contracts/components/textField/samples/TextFieldAmountSample.json",
           "caption": "Сумма: текст по правому краю и знак валюты"
         },
         {
           "id": "smsCode",
-          "sample": "TextFieldSmsCodeSample",
+          "sample": "contracts/components/textField/samples/TextFieldSmsCodeSample.json",
           "caption": "Код из SMS: по центру, фокус при появлении"
         },
         {
           "id": "disabledFilled",
-          "sample": "TextFieldDisabledFilledSample",
+          "sample": "contracts/components/textField/samples/TextFieldDisabledFilledSample.json",
           "caption": "Недоступное заполненное поле"
         }
       ]

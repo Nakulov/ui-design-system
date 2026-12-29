@@ -200,21 +200,21 @@ def _manifests(repo: Repo) -> dict[str, Json]:
     result = {}
     for path, data in sorted(repo.manifests.items()):
         owner = repo.registry.by_id[ref_id(ROOT / path, data["$ref"])]
-        result[owner.id] = {"sections": [_section(repo.registry, owner, section) for section in data["sections"]]}
+        result[owner.id] = {"sections": [_section(owner, section) for section in data["sections"]]}
     return result
 
 
-def _section(registry: Registry, owner: Contract, section: dict[str, Json]) -> dict[str, Json]:
+def _section(owner: Contract, section: dict[str, Json]) -> dict[str, Json]:
     if "examples" not in section:
         return section
-    return {**section, "examples": [_example(registry, owner, example) for example in section["examples"]]}
+    return {**section, "examples": [_example(owner, example) for example in section["examples"]]}
 
 
-def _example(registry: Registry, owner: Contract, example: dict[str, Json]) -> dict[str, Json]:
-    """Пример: demo — идентификатор демонстрации, sample — ключ образца (bundle.md, «Манифесты документации»)."""
+def _example(owner: Contract, example: dict[str, Json]) -> dict[str, Json]:
+    """Пример: demo — идентификатор демонстрации; sample — уже путь от корня, ключ образца.
+
+    Формат — bundle.md, «Манифесты документации».
+    """
     if "demo" in example:
         return {**example, "demo": element_id(owner.entity / DEMOS / f"{example['demo']}.json")}
-    contract, _, name = example["sample"].rpartition("#")
-    if contract:
-        owner = next(c for c in registry if c.kind == "public" and c.layer == "components" and c.name == contract)
-    return {**example, "sample": _sample_path(owner, name)}
+    return example

@@ -277,7 +277,11 @@ def test_texts_by_readme_section() -> None:
 
 
 def test_manifest_examples_by_id() -> None:
-    examples = [{"demo": "sizes", "title": "Размеры"}, {"sample": "min"}, {"sample": "Text#label"}]
+    count, label = (
+        "contracts/components/badge/samples/BadgeCountSample.json",
+        "contracts/components/text/samples/TextLabelSample.json",
+    )
+    examples = [{"demo": "sizes", "title": "Размеры"}, {"sample": count}, {"sample": label}]
     sections = [{"id": "overview"}, {"id": "usage", "examples": examples}]
     files = {Path("contracts/components/badge/docs.json"): {"$ref": "Badge", "sections": sections}}
 
@@ -289,8 +293,8 @@ def test_manifest_examples_by_id() -> None:
                     "id": "usage",
                     "examples": [
                         {"demo": "components/badge/demos/sizes", "title": "Размеры"},
-                        {"sample": "contracts/components/badge/samples/min.json"},
-                        {"sample": "contracts/components/text/samples/label.json"},
+                        {"sample": count},
+                        {"sample": label},
                     ],
                 },
             ]
