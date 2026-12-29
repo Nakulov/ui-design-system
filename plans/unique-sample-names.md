@@ -115,7 +115,7 @@
   - [x] Задача 1: Сгенерированные образцы — `<Контракт>SampleMin/Max`
   - [x] Задача 2: Плагин помечает сгенерированный образец по окончанию имени
   - [x] Задача 3: Правило CTR-LAYOUT-3 и ссылки на образцы в документах проекта
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: именованные образцы — `<Контракт><Случай>Sample`
   - [ ] Задача 4: Переименовать именованные образцы и ссылки на них
   - [ ] Приёмка
@@ -413,19 +413,19 @@
 - [x] 10. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] `kotlin/gradlew -p kotlin updateKotlinAbi`, затем `git status --porcelain kotlin` — вывода нет
-- [ ] Что даёт этот PR — проверено: `git ls-files 'contracts/**/samples/min.json' 'contracts/**/samples/max.json'` — вывода нет
-- [ ] Крайние случаи: `python3 tools/sync.py` — вывода `обновлён …samples…` нет
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] `kotlin/gradlew -p kotlin updateKotlinAbi`, затем `git status --porcelain kotlin` — вывода нет
+- [x] Что даёт этот PR — проверено: `git ls-files 'contracts/**/samples/min.json' 'contracts/**/samples/max.json'` — вывода нет
+- [x] Крайние случаи: `python3 tools/sync.py` — вывода `обновлён …samples…` нет
 
 ## PR 2: именованные образцы — `<Контракт><Случай>Sample`
 **Объём:** 41 переименование без правок; 8 README, 7 `docs.json`, 4 `figma.json` — ссылки на новые имена; ≈ 19 файлов
