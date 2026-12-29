@@ -5,7 +5,7 @@ from pathlib import Path
 
 from registry.contracts import NAMED, Contract, has_default, takes_no_items
 
-# Окончание имени сгенерированного образца по режиму генерации (docs/project/contracts/layout.md, CTR-LAYOUT-3).
+# Суффикс имени сгенерированного образца по режиму генерации (docs/project/contracts/layout.md, CTR-LAYOUT-3).
 GENERATED = {"min": "SampleMin", "max": "SampleMax"}
 
 # Величины-заглушки примитивных типов без подсказки sample; name — имя ближайшего свойства или варианта
@@ -28,7 +28,7 @@ def dumps(value):  # noqa: ANN001, ANN201
 def required_samples(contract: Contract) -> dict[str, str]:
     """Возвращает сгенерированные образцы публичного контракта.
 
-    У object — min и max, у base их нет по типу. Имя файла — имя главного контракта и окончание режима
+    У object — min и max, у base их нет по типу. Имя файла — имя главного контракта и суффикс режима
     (docs/project/contracts/layout.md, CTR-LAYOUT-3).
 
     Args:
@@ -44,9 +44,9 @@ def required_samples(contract: Contract) -> dict[str, str]:
 
 
 def is_generated(path: Path) -> bool:
-    """Проверяет, сгенерирован ли образец: имя кончается на SampleMin или SampleMax.
+    """Проверяет, сгенерирован ли образец: суффикс имени — SampleMin или SampleMax.
 
-    Окончание однозначно: имя именованного образца кончается на Sample (docs/project/contracts/layout.md,
+    Суффикс однозначен: у именованного образца суффикс Sample (docs/project/contracts/layout.md,
     CTR-LAYOUT-3).
 
     Args:
