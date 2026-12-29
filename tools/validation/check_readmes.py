@@ -10,6 +10,7 @@ from urllib.parse import unquote
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
+from generation.samples import is_generated
 from validation.problem import Problem
 from validation.repo import Repo
 
@@ -17,7 +18,6 @@ WHERE = "(docs/project/contracts/files.md, «README сущности»)"
 REQUIRED_SECTION = "Когда использовать"
 EXAMPLES_SECTION = "Примеры"
 SECTIONS = [REQUIRED_SECTION, "Поведение", "Почему так", EXAMPLES_SECTION]
-GENERATED = ("min", "max")  # образцы из контракта: в README о них сказать нечего
 CODE_BLOCKS = ("fence", "code_block")
 EXTERNAL = re.compile(r"[a-z][a-z0-9+.-]*:")
 HEADING_TOKENS = 3  # открытие, текст и закрытие заголовка
@@ -77,7 +77,7 @@ def _example_problems(repo: Repo, path: Path, sections: list[tuple[str, list[Tok
         _resolve(path, target) for title, content in sections if title == EXAMPLES_SECTION for target in _links(content)
     }
     for sample in sorted(file for file in repo.files if file.parent == path.parent.parent / "samples"):
-        if sample.stem not in GENERATED and sample not in shown:
+        if not is_generated(sample) and sample not in shown:
             yield Problem(path, f"в разделе «{EXAMPLES_SECTION}» нет ссылки на samples/{sample.name} {WHERE}")
 
 

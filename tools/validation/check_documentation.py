@@ -190,7 +190,7 @@ def _example_messages(repo: Repo, owner: Contract, example: dict[str, str], at: 
     name = example.get(source, "")
     if is_component and not _sample_exists(repo, owner, name):
         yield (
-            f"{at}: sample «{name}» — нет образца компонента; min и max не используются "
+            f"{at}: sample «{name}» — нет образца компонента; сгенерированные не используются "
             "(docs/project/figma/manifest.md, «Примеры компонентов»)"
         )
     if not is_component and contract_path(owner).parent / DEMOS / f"{name}.json" not in repo.files:
@@ -202,7 +202,7 @@ def _sample_exists(repo: Repo, owner: Contract, reference: str) -> bool:
     component, _, name = reference.rpartition("#")
     owners = [c for c in repo.registry if c.kind == "public" and c.layer == "components" and c.name == component]
     target: Contract | None = next(iter(owners), None) if component else owner
-    if target is None or name in required_samples(target):
+    if target is None or f"{name}.json" in required_samples(target).values():
         return False
     path: Path = contract_path(target).parent / "samples" / f"{name}.json"
     return path in repo.files

@@ -13,6 +13,7 @@ PREVIEW = SIZE.with_name("preview.json")
 DEMO = LAYOUT.parent / "demos/sizing.json"
 ELEMENT = Path("figma/documentation/elements/heading.json")
 SAMPLE = IMAGE.parent / "samples/icon.json"
+GENERATED_SAMPLE = IMAGE.parent / "samples/ImageSampleMin.json"
 LIBRARY = "(docs/project/figma/documentation.md, «Библиотека оформления»)"
 SECTIONS = "(docs/project/figma/manifest.md, «Секции по видам сущностей»)"
 PLATFORMS = {"id": "platformSupport", "type": "platformSupport", "title": "Platform Support"}
@@ -53,7 +54,7 @@ def manifest(path: Path, *sections: dict, name: str | None = None) -> list[str]:
     docs = path.with_name("docs.json")
     others = {other.with_name("docs.json") for other in (IMAGE, LAYOUT)}
     found = {docs: {"$ref": name or path.stem, "sections": list(sections)}}
-    repo = Repo(files=frozenset({SAMPLE, DEMO, *others}), registry=REGISTRY, manifests=found)
+    repo = Repo(files=frozenset({SAMPLE, GENERATED_SAMPLE, DEMO, *others}), registry=REGISTRY, manifests=found)
     prefix = f"{docs}: "
     return [str(problem).removeprefix(prefix) for problem in check_manifests(repo)]
 
@@ -178,7 +179,7 @@ def test_section(path: Path, wrong: dict, message: str) -> None:
     assert manifest(path, wrong, PLATFORMS) == [f"sections[0]: {message}"]
 
 
-@pytest.mark.parametrize("name", ["min", "lost", "Lost#icon"])
+@pytest.mark.parametrize("name", ["ImageSampleMin", "lost", "Lost#icon"])
 def test_example_of_component(name: str) -> None:
     assert manifest(IMAGE, section("variants", {"id": "a", "sample": name, "demo": "sizing"}), PLATFORMS) == [
         (
@@ -186,7 +187,7 @@ def test_example_of_component(name: str) -> None:
             "(docs/project/figma/manifest.md, «Примеры»)"
         ),
         (
-            f"sections[0].examples[0]: sample «{name}» — нет образца компонента; min и max не используются "
+            f"sections[0].examples[0]: sample «{name}» — нет образца компонента; сгенерированные не используются "
             "(docs/project/figma/manifest.md, «Примеры компонентов»)"
         ),
     ]

@@ -21,8 +21,8 @@ def write(path, text):  # noqa: ANN001, ANN201, D103
 def main():  # noqa: ANN201, D103
     registry = load_registry()
     for contract in registry:
-        for mode in required_samples(contract):
-            write(contract.path.parent / "samples" / f"{mode}.json", dumps(generate(registry, contract, mode)))
+        for mode, name in required_samples(contract).items():
+            write(contract.path.parent / "samples" / name, dumps(generate(registry, contract, mode)))
     write(idea.PATH, idea.json_schemas(registry))
 
 

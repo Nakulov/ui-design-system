@@ -17,9 +17,9 @@ const CARD_WIDTH = 360;
 const DOCUMENTATION_CARD_WIDTH = 600;
 const CARD_PADDING = 16;
 const LABEL_FONT: FontName = { family: "Inter", style: "Regular" };
-/** Образцы, сгенерированные из контракта (docs/project/contracts/files.md, «Образцы»): проверяют ветки ядра, а не вид. */
-// oxlint-disable-next-line unicorn/prefer-set-has -- бейзлайн
-const GENERATED = ["min", "max"];
+/** Образцы, сгенерированные из контракта: проверяют ветки ядра, а не вид
+ *  (docs/project/contracts/layout.md, CTR-LAYOUT-3). */
+const GENERATED = /Sample(?:Min|Max)$/u;
 /** Строка элементов оформления, превью и демонстраций документации (docs/project/figma/documentation.md, «Библиотека оформления»). */
 const DOCUMENTATION = "figma/documentation/elements";
 /** Превью и демонстрации лежат в сущности и подписываются с ней: `Documentation#layout/widthSizing`,
@@ -201,7 +201,7 @@ export class SamplesBuilder {
             card.cornerRadius = 8;
             card.fills = [this.paint(tokens, "background")];
             card.strokes = [this.paint(tokens, "outline")];
-            this.label(card, GENERATED.includes(key.split("#")[1]) ? `${label} · сгенерирован` : label, tokens);
+            this.label(card, GENERATED.test(key) ? `${label} · сгенерирован` : label, tokens);
             // Слои обновляются на месте по месту в модели (docs/project/figma/render.md, «Общие правила»).
             const reuse = new Map<string, SceneNode>();
             // oxlint-disable-next-line unicorn/no-useless-spread -- бейзлайн

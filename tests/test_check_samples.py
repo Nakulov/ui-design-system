@@ -5,7 +5,7 @@ from validation.check_samples import check_samples, check_screens
 from validation.repo import Repo
 
 FOLDER = Path("contracts/components/image")
-MIN, MAX, ICON = (FOLDER / f"samples/{name}.json" for name in ("min", "max", "icon"))
+MIN, MAX, ICON = (FOLDER / f"samples/{name}.json" for name in ("ImageSampleMin", "ImageSampleMax", "icon"))
 HOME = Path("screens/home.json")
 SMALL, FULL = {"Image": {"id": "id"}}, {"Image": {"id": "id", "label": "label"}}
 VALID = {MIN: SMALL, MAX: FULL, ICON: {"Image": {"id": "icon"}}}
@@ -86,7 +86,7 @@ def badge_samples(variants: list[str]) -> list[str]:
             "overrides": [{"name": "marks", "variants": variants}],
         },
     )
-    json = {BADGE / f"samples/{name}.json": {"Badge": {"id": "id"}} for name in ("min", "max")}
+    json = {BADGE / f"samples/{name}.json": {"Badge": {"id": "id"}} for name in ("BadgeSampleMin", "BadgeSampleMax")}
     repo = Repo(files=frozenset(json), registry=Registry([base, look, badge]), json=json)
     return [str(problem) for problem in check_samples(repo)]
 
@@ -97,19 +97,16 @@ def test_max_without_array_of_empty_variants() -> None:
 
 def test_max_requires_array_of_variants() -> None:
     found = badge_samples(["plain"])
-    max_path = BADGE / "samples/max.json"
+    max_path = BADGE / "samples/BadgeSampleMax.json"
 
     assert found[0].startswith(f"{max_path}: образец устарел: python3 tools/sync.py\n")
     assert found[1:] == [f"{max_path}: модель.Badge: в max все свойства, нет: marks"]
 
 
 def test_named_sample() -> None:
-    path = FOLDER / "samples/Big.json"
+    path = FOLDER / "samples/ImageBigSample.json"
 
-    assert samples(VALID | {path: {"Image": {"id": 1}}}) == [
-        f"{path}: имя образца не в lowerCamelCase",
-        f"{path}: модель.Image.id: 1 — не string",
-    ]
+    assert samples(VALID | {path: {"Image": {"id": 1}}}) == [f"{path}: модель.Image.id: 1 — не string"]
 
 
 def test_component_sample_has_name_key() -> None:

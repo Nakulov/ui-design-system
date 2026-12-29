@@ -30,9 +30,9 @@
   "$ref": "Badge",
   "variants": {
     "content": {
-      "none": "dot",
-      "text": "count",
-      "image": "icon"
+      "none": "contracts/components/badge/samples/BadgeDotSample.json",
+      "text": "contracts/components/badge/samples/BadgeCountSample.json",
+      "image": "contracts/components/badge/samples/BadgeIconSample.json"
     }
   }
 }
@@ -61,7 +61,7 @@
 ```json
 {
   "$ref": "TextField",
-  "variants": { "filled": { "false": "emailEmpty", "true": "email" } },
+  "variants": { "filled": { "false": "contracts/components/textField/samples/TextFieldEmailEmptySample.json", "true": "contracts/components/textField/samples/TextFieldEmailSample.json" } },
   "properties": {
     "value":       { "as": "text" },
     "color":       { "as": "override" },
@@ -81,8 +81,8 @@
 
 ### Образцы
 
-Образец — модель компонента из файла `samples/<имя>.json` его каталога ([Образцы](../contracts/files.md#образцы));
-в файле указывается его имя без расширения. Плагин рисует тело образца по правилам [Отрисовки модели](render.md)
+Образец — модель компонента из файла `samples/` его каталога ([Образцы](../contracts/files.md#образцы));
+в файле указывается путь от корня репозитория ([CTR-LAYOUT-3](../contracts/layout.md)), например `contracts/components/badge/samples/BadgeCountSample.json`. Плагин рисует тело образца по правилам [Отрисовки модели](render.md)
 и превращает его в Figma-компонент или variant Component Set. Устройство слоёв, величины корня и оформление
 по состояниям Figma-компонент получает от образца.
 

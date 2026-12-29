@@ -112,10 +112,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сгенерированные образцы и правило имён — по CTR-LAYOUT-3
-  - [ ] Задача 1: Сгенерированные образцы — `<Контракт>SampleMin/Max`
-  - [ ] Задача 2: Плагин помечает сгенерированный образец по окончанию имени
-  - [ ] Задача 3: Правило CTR-LAYOUT-3 и ссылки на образцы в документах проекта
-  - [ ] Приёмка
+  - [x] Задача 1: Сгенерированные образцы — `<Контракт>SampleMin/Max`
+  - [x] Задача 2: Плагин помечает сгенерированный образец по окончанию имени
+  - [x] Задача 3: Правило CTR-LAYOUT-3 и ссылки на образцы в документах проекта
+  - [x] Приёмка
 - PR 2: именованные образцы — `<Контракт><Случай>Sample`
   - [ ] Задача 4: Переименовать именованные образцы и ссылки на них
   - [ ] Приёмка
@@ -147,7 +147,7 @@
 - Переименовать: 16 файлов `samples/min.json`, `samples/max.json`
 - Одна задача, а не две: после переименования `check_readmes` со старым `GENERATED` требует ссылки на `…SampleMin.json`, а с `is_generated` до переименования — на `min.json`; `validate.py` зелёный только при всём вместе.
 
-- [ ] 1. Падающий тест: имена сгенерированных из `contract.name`; в `tests/test_samples.py` импорт — `from generation.samples import generate, required_samples`, в конец файла:
+- [x] 1. Падающий тест: имена сгенерированных из `contract.name`; в `tests/test_samples.py` импорт — `from generation.samples import generate, required_samples`, в конец файла:
   ```python
   def test_required_samples_named_by_main_contract() -> None:
       size = Contract(FOLDER / "Size.json", SIZE)
@@ -202,8 +202,8 @@
   ```python
       assert report(text, "count", "BadgeSampleMin", "BadgeSampleMax") == []
   ```
-- [ ] 2. Запустить `pytest tests/test_samples.py tests/test_check_samples.py tests/test_check_documentation.py tests/test_check_readmes.py --no-cov` — падает на проверках: в `test_full_readme` — `assert ['…README.md: в разделе «Примеры» нет ссылки на samples/BadgeSampleMax.json …', …] == []`; `assert ('min', 'max') == {'min': 'SizeSampleMin.json', 'max': 'SizeSampleMax.json'}`; в `test_check_samples` — в выводе лишние `contracts/components/image/samples/min.json: нет образца: python3 tools/sync.py` и `…/samples/ImageBigSample.json: имя образца не в lowerCamelCase`; в `test_example_of_component[ImageSampleMin]` — нет второго сообщения. `test_contracts.py` в этот запуск не входит: до переименования (шаг 6) он падает на `FileNotFoundError`, это ожидаемо.
-- [ ] 3. Минимальный код. `tools/generation/samples.py` — заголовок и `required_samples`:
+- [x] 2. Запустить `pytest tests/test_samples.py tests/test_check_samples.py tests/test_check_documentation.py tests/test_check_readmes.py --no-cov` — падает на проверках: в `test_full_readme` — `assert ['…README.md: в разделе «Примеры» нет ссылки на samples/BadgeSampleMax.json …', …] == []`; `assert ('min', 'max') == {'min': 'SizeSampleMin.json', 'max': 'SizeSampleMax.json'}`; в `test_check_samples` — в выводе лишние `contracts/components/image/samples/min.json: нет образца: python3 tools/sync.py` и `…/samples/ImageBigSample.json: имя образца не в lowerCamelCase`; в `test_example_of_component[ImageSampleMin]` — нет второго сообщения. `test_contracts.py` в этот запуск не входит: до переименования (шаг 6) он падает на `FileNotFoundError`, это ожидаемо.
+- [x] 3. Минимальный код. `tools/generation/samples.py` — заголовок и `required_samples`:
   ```python
   """Образцы: генерация min и max, формат файлов (docs/project/contracts/files.md, «Образцы»)."""
 
@@ -279,7 +279,7 @@
       if target is None or f"{name}.json" in required_samples(target).values():
           return False
   ```
-- [ ] 4. Тест `is_generated` (новый код: до функции не компилируется, поэтому пишется здесь, после шага 3, и не входит в «падает» шага 2) — в `tests/test_samples.py` импорт `from generation.samples import generate, is_generated, required_samples`, в конец:
+- [x] 4. Тест `is_generated` (новый код: до функции не компилируется, поэтому пишется здесь, после шага 3, и не входит в «падает» шага 2) — в `tests/test_samples.py` импорт `from generation.samples import generate, is_generated, required_samples`, в конец:
   ```python
   @pytest.mark.parametrize("name", ["SizeSampleMin", "SizeSampleMax"])
   def test_generated_sample(name: str) -> None:
@@ -290,7 +290,7 @@
   def test_named_sample_not_generated(name: str) -> None:
       assert not is_generated(FOLDER / f"samples/{name}.json")
   ```
-- [ ] 5. Минимальный код, сгенерированные в README. `tools/generation/samples.py` — импорты и функция под `required_samples`:
+- [x] 5. Минимальный код, сгенерированные в README. `tools/generation/samples.py` — импорты и функция под `required_samples`:
   ```python
   import json
   from pathlib import Path
@@ -317,20 +317,20 @@
   ```python
           if not is_generated(sample) and sample not in shown:
   ```
-- [ ] 6. Переименовать сгенерированные — по одной команде `git mv` на файл, для `<сущность>/<Контракт>` из списка: `components/badge/Badge`, `components/container/Container`, `components/image/Image`, `components/pressable/Pressable`, `components/scrollList/ScrollList`, `components/text/Text`, `components/textField/TextField`, `core/layout/Layout`:
+- [x] 6. Переименовать сгенерированные — по одной команде `git mv` на файл, для `<сущность>/<Контракт>` из списка: `components/badge/Badge`, `components/container/Container`, `components/image/Image`, `components/pressable/Pressable`, `components/scrollList/ScrollList`, `components/text/Text`, `components/textField/TextField`, `core/layout/Layout`:
   `git mv contracts/<сущность>/samples/min.json contracts/<сущность>/samples/<Контракт>SampleMin.json` и
   `git mv contracts/<сущность>/samples/max.json contracts/<сущность>/samples/<Контракт>SampleMax.json`, например
   `git mv contracts/components/badge/samples/min.json contracts/components/badge/samples/BadgeSampleMin.json`.
-- [ ] 7. После правки: `python3 tools/sync.py` — вывода `обновлён …samples…` нет (переименованные совпадают с генератором); `ruff format` — код выхода 0.
-- [ ] 8. Запустить `pytest tests/test_samples.py tests/test_check_samples.py tests/test_check_documentation.py tests/test_check_readmes.py tests/test_contracts.py --no-cov` — `N passed`.
-- [ ] 9. Проверки: `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
-- [ ] 10. Коммит — тесты, код и переименования вместе.
+- [x] 7. После правки: `python3 tools/sync.py` — вывода `обновлён …samples…` нет (переименованные совпадают с генератором); `ruff format` — код выхода 0.
+- [x] 8. Запустить `pytest tests/test_samples.py tests/test_check_samples.py tests/test_check_documentation.py tests/test_check_readmes.py tests/test_contracts.py --no-cov` — `N passed`.
+- [x] 9. Проверки: `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
+- [x] 10. Коммит — тесты, код и переименования вместе.
 
 ### Задача 2: Плагин помечает сгенерированный образец по окончанию имени
 - Изменить: `figma-plugin/src/samples.ts:20-22,204`
 
-- [ ] 1. Тест: не применим — `samples.ts` обращается к Figma API (TS-TEST-2); проверка в Figma после PR 3.
-- [ ] 2. Код: строки 20-22 (с комментарием бейзлайна `unicorn/prefer-set-has` — он уходит вместе с массивом):
+- [x] 1. Тест: не применим — `samples.ts` обращается к Figma API (TS-TEST-2); проверка в Figma после PR 3.
+- [x] 2. Код: строки 20-22 (с комментарием бейзлайна `unicorn/prefer-set-has` — он уходит вместе с массивом):
   ```ts
   /** Образцы, сгенерированные из контракта: проверяют ветки ядра, а не вид
    *  (docs/project/contracts/layout.md, CTR-LAYOUT-3). */
@@ -340,15 +340,15 @@
   ```ts
               this.label(card, GENERATED.test(key) ? `${label} · сгенерирован` : label, tokens);
   ```
-- [ ] 3. После правки: `npm --prefix figma-plugin run format` — код выхода 0.
-- [ ] 4. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
-- [ ] 5. Коммит.
+- [x] 3. После правки: `npm --prefix figma-plugin run format` — код выхода 0.
+- [x] 4. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
+- [x] 5. Коммит.
 
 ### Задача 3: Правило CTR-LAYOUT-3 и ссылки на образцы в документах проекта
 - Изменить: `docs/project/contracts/layout.md`, `docs/project/contracts/samples.md`, `docs/project/contracts/files.md`, `docs/project/figma/check.md:40`, `docs/project/architecture/README.md:34`, `docs/project/figma/manifest.md`, `docs/project/figma/figma-json.md`
 
-- [ ] 1. Тест: не применим — текст правил без логики; формат ссылок проверяет `validate.py` (`check_readmes` — цели ссылок в README, к `docs/project/` не применяется), поэтому цели новых ссылок сверить глазами.
-- [ ] 2. `layout.md`:
+- [x] 1. Тест: не применим — текст правил без логики; формат ссылок проверяет `validate.py` (`check_readmes` — цели ссылок в README, к `docs/project/` не применяется), поэтому цели новых ссылок сверить глазами.
+- [x] 2. `layout.md`:
   - строка 13 дерева: `    label.json` → `    TextLabelSample.json`
   - строка 40: `ссылки README на образцы — \`../samples/<случай>.json\`` → `ссылки README на образцы — \`../samples/<имя образца>.json\``
   - строки 49, 55, 57: `[Счётчик](samples/count.json)` → `[Счётчик](samples/BadgeCountSample.json)`; `[Счётчик](../samples/count.json)` → `[Счётчик](../samples/BadgeCountSample.json)`; `    count.json` → `    BadgeCountSample.json`
@@ -375,14 +375,14 @@
     BadgeSampleMax.json
   ```
   ````
-- [ ] 3. `samples.md`:
+- [x] 3. `samples.md`:
   - строка 3: `Как генерируются \`min.json\` и \`max.json\`` → `Как генерируются \`<Контракт>SampleMin.json\` и \`<Контракт>SampleMax.json\``
   - строка 5: `### CTR-SAMPLE-1. \`min.json\` и \`max.json\` — осмысленные модели` → `### CTR-SAMPLE-1. \`…SampleMin.json\` и \`…SampleMax.json\` — осмысленные модели`
   - строка 11: `// Запрещено — в max.json попадёт строка "value"` → `// Запрещено — в TextFieldSampleMax.json попадёт строка "value"`
   - строка 18: `Ветка, которой нет в \`max.json\`` → `Ветка, которой нет в \`…SampleMax.json\``
   - строка 19: `Почему: \`max.json\` берёт` → `Почему: \`…SampleMax.json\` берёт`
   - строка 21: `\`samples/icon.json\`` → `\`samples/ImageIconSample.json\``, `\`samples/productPhoto.json\`` → `\`samples/ImageProductPhotoSample.json\``
-- [ ] 4. `files.md`:
+- [x] 4. `files.md`:
   - строки 33-34: `        min.json` / `        max.json` → `        LayoutSampleMin.json` / `        LayoutSampleMax.json`
   - строки 90-92, таблица:
     ```markdown
@@ -398,34 +398,34 @@
   - строка 100: `4. \`min.json\` и \`max.json\` генерируются из контракта` → `4. Они генерируются из контракта`
   - строка 106: `вложенный компонент — \`min.json\` того же компонента;` → `вложенный компонент — \`…SampleMin.json\` того же компонента;`
   - строка 164: `- [<Что показывает>](../samples/<случай>.json)` → `- [<Что показывает>](../samples/<Контракт><Случай>Sample.json)`
-- [ ] 5. `check.md:40`: `2. Нужен особый случай — временный образец \`samples/<случай>.json\`. До коммита он удаляется. \`min.json\` и \`max.json\` руками не правятся.` → `2. Нужен особый случай — временный образец \`samples/<Контракт><Случай>Sample.json\`. До коммита он удаляется. Сгенерированные \`…SampleMin.json\` и \`…SampleMax.json\` руками не правятся.`
-- [ ] 6. `architecture/README.md:34`: `| \`tools/sync.py\` | обновляет \`min.json\` и \`max.json\`, \`.idea/jsonSchemas.xml\` |` → `| \`tools/sync.py\` | обновляет сгенерированные образцы \`<Контракт>SampleMin.json\` и \`<Контракт>SampleMax.json\`, \`.idea/jsonSchemas.xml\` |`
-- [ ] 7. `manifest.md`:
+- [x] 5. `check.md:40`: `2. Нужен особый случай — временный образец \`samples/<случай>.json\`. До коммита он удаляется. \`min.json\` и \`max.json\` руками не правятся.` → `2. Нужен особый случай — временный образец \`samples/<Контракт><Случай>Sample.json\`. До коммита он удаляется. Сгенерированные \`…SampleMin.json\` и \`…SampleMax.json\` руками не правятся.`
+- [x] 6. `architecture/README.md:34`: `| \`tools/sync.py\` | обновляет \`min.json\` и \`max.json\`, \`.idea/jsonSchemas.xml\` |` → `| \`tools/sync.py\` | обновляет сгенерированные образцы \`<Контракт>SampleMin.json\` и \`<Контракт>SampleMax.json\`, \`.idea/jsonSchemas.xml\` |`
+- [x] 7. `manifest.md`:
   - строки 13, 21, 142: `"sample": "count"` → `"sample": "contracts/components/badge/samples/BadgeCountSample.json"`
   - строка 20: `"sample": "dot"` → `"sample": "contracts/components/badge/samples/BadgeDotSample.json"`
   - строка 148: `| \`sample\` | Имя файла образца без \`.json\` из каталога \`samples/\` компонента; образец другого компонента — \`<Контракт>#<имя>\`, например \`Text#label\`. |` → `| \`sample\` | Путь файла образца от корня репозитория ([CTR-LAYOUT-3](../contracts/layout.md)): образец этого или другого компонента, например \`contracts/components/text/samples/TextLabelSample.json\`. |`
   - строка 154: `Сгенерированные \`min\` и \`max\` проверяют` → `Сгенерированные \`…SampleMin\` и \`…SampleMax\` проверяют`
-- [ ] 8. `figma-json.md`:
+- [x] 8. `figma-json.md`:
   - строки 33-35 примера Badge: `"none": "dot"`, `"text": "count"`, `"image": "icon"` → `"none": "contracts/components/badge/samples/BadgeDotSample.json"`, `"text": "contracts/components/badge/samples/BadgeCountSample.json"`, `"image": "contracts/components/badge/samples/BadgeIconSample.json"`
   - строка 64: `"variants": { "filled": { "false": "emailEmpty", "true": "email" } },` → `"variants": { "filled": { "false": "contracts/components/textField/samples/TextFieldEmailEmptySample.json", "true": "contracts/components/textField/samples/TextFieldEmailSample.json" } },`
   - строки 84-85: `Образец — модель компонента из файла \`samples/<имя>.json\` его каталога ([Образцы](../contracts/files.md#образцы));` / `в файле указывается его имя без расширения.` → `Образец — модель компонента из файла \`samples/\` его каталога ([Образцы](../contracts/files.md#образцы));` / `в файле указывается путь от корня репозитория ([CTR-LAYOUT-3](../contracts/layout.md)), например \`contracts/components/badge/samples/BadgeCountSample.json\`.`
-- [ ] 9. Проверки языка: не применимы — Markdown.
-- [ ] 10. Коммит.
+- [x] 9. Проверки языка: не применимы — Markdown.
+- [x] 10. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] `kotlin/gradlew -p kotlin updateKotlinAbi`, затем `git status --porcelain kotlin` — вывода нет
-- [ ] Что даёт этот PR — проверено: `git ls-files 'contracts/**/samples/min.json' 'contracts/**/samples/max.json'` — вывода нет
-- [ ] Крайние случаи: `python3 tools/sync.py` — вывода `обновлён …samples…` нет
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] `kotlin/gradlew -p kotlin updateKotlinAbi`, затем `git status --porcelain kotlin` — вывода нет
+- [x] Что даёт этот PR — проверено: `git ls-files 'contracts/**/samples/min.json' 'contracts/**/samples/max.json'` — вывода нет
+- [x] Крайние случаи: `python3 tools/sync.py` — вывода `обновлён …samples…` нет
 
 ## PR 2: именованные образцы — `<Контракт><Случай>Sample`
 **Объём:** 41 переименование без правок; 8 README, 7 `docs.json`, 4 `figma.json` — ссылки на новые имена; ≈ 19 файлов
