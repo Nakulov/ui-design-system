@@ -202,14 +202,14 @@ def test_component_fields() -> None:
         f"{FIGMA}: $ref «Badge», ожидается «Image»",
         f"{FIGMA}: задаётся ровно одно из полей sample и variants {COMPONENT}",
         f"{FIGMA}: iconSample — только у Text (docs/project/figma/render.md, «Текст с символами»)",
-        f"{FIGMA}: iconSample: нет образца {path('lost')}",
+        f"{FIGMA}: iconSample: нет сэмпла {path('lost')}",
     ]
 
 
 def test_sample_with_indicators() -> None:
     assert component({"sample": path("icon")}, samples={"icon": {"indicators": []}}) == [
         (
-            f"{FIGMA}: sample: образец {path('icon')} с индикаторами: они в Figma-компоненты не входят "
+            f"{FIGMA}: sample: сэмпл {path('icon')} с индикаторами: они в Figma-компоненты не входят "
             "(docs/project/figma/figma-json.md, «Образцы»)"
         )
     ]
@@ -220,7 +220,7 @@ def test_sample_of_other_component() -> None:
 
     assert component({"sample": other}) == [
         (
-            f"{FIGMA}: sample: «{other}» — не образец Image: "
+            f"{FIGMA}: sample: «{other}» — не сэмпл Image: "
             f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
         )
     ]
@@ -243,8 +243,8 @@ def test_variants() -> None:
         {"variants": {"scale": {"none": path("icon"), "crop": path("lost"), "fit": path("icon")}}}, scale
     ) == [
         f"{FIGMA}: variants.scale: «none» — не значение свойства (fit, crop)",
-        f"{FIGMA}: variants.scale.crop: нет образца {path('lost')}",
-        f"{FIGMA}: variants.scale.fit: у образца {path('icon')} значение «none»",
+        f"{FIGMA}: variants.scale.crop: нет сэмпла {path('lost')}",
+        f"{FIGMA}: variants.scale.fit: у сэмпла {path('icon')} значение «none»",
     ]
 
 
@@ -257,7 +257,7 @@ def test_variant_of_other_component() -> None:
 
     assert [str(problem) for problem in check_figma_components(repo)] == [
         (
-            f"{FIGMA}: variants.scale.fit: «{other.as_posix()}» — не образец Image: "
+            f"{FIGMA}: variants.scale.fit: «{other.as_posix()}» — не сэмпл Image: "
             f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
         )
     ]
@@ -280,7 +280,7 @@ def test_filled() -> None:
     assert component(project | valid, value, samples=samples) == []
     wrong = {"variants": {"filled": {"false": path("full"), "some": path("full")}}}
     assert component(project | wrong, value, samples=samples) == [
-        f"{FIGMA}: variants.filled.false: у образца {path('full')} значение «true»",
+        f"{FIGMA}: variants.filled.false: у сэмпла {path('full')} значение «true»",
         f"{FIGMA}: variants.filled: «some» — не значение свойства (false, true)",
     ]
 

@@ -25,7 +25,7 @@ test("образцы компонентов — строка на владель
     ]);
 });
 
-test("образцы core не рисуются", () => {
+test("сэмплы core не рисуются", () => {
     const event = "contracts/core/event/samples/EventClickSample.json";
 
     assert.deepEqual(sampleRows({ [event]: { owner: "core/event/Event", model: {} } }), []);

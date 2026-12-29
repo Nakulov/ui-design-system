@@ -191,7 +191,7 @@ def test_section(path: Path, wrong: dict, message: str) -> None:
     assert manifest(path, wrong, PLATFORMS) == [f"sections[0]: {message}"]
 
 
-NOT_SAMPLE = "не образец компонента: ожидается путь contracts/components/<сущность>/samples/<имя>.json"
+NOT_SAMPLE = "не сэмпл компонента: ожидается путь contracts/components/<сущность>/samples/<имя>.json"
 
 
 @pytest.mark.parametrize(
@@ -201,7 +201,7 @@ NOT_SAMPLE = "не образец компонента: ожидается пу�
         ("contracts/core/layout/samples/LayoutSampleMin.json", NOT_SAMPLE),
         ("contracts/components/lost/samples/LostSample.json", NOT_SAMPLE),
         ("contracts/components/image/samples/ImageLostSample.json", "нет файла"),
-        (GENERATED_SAMPLE.as_posix(), "сгенерированный образец в документации не используется"),
+        (GENERATED_SAMPLE.as_posix(), "сгенерированный сэмпл в документации не используется"),
     ],
 )
 def test_example_of_component(reference: str, problem: str) -> None:

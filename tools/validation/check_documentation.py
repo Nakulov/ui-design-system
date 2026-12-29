@@ -192,7 +192,7 @@ def _example_messages(repo: Repo, owner: Contract, example: dict[str, str], at: 
 
 
 def _sample_problem(repo: Repo, reference: str) -> str | None:
-    """Проверяет ссылку на образец: путь от корня к образцу компонента, не сгенерированному.
+    """Проверяет ссылку на сэмпл: путь от корня к сэмплу компонента, не сгенерированному.
 
     Args:
         repo: Содержимое репозитория.
@@ -204,9 +204,9 @@ def _sample_problem(repo: Repo, reference: str) -> str | None:
     path = Path(reference)
     owner = repo.registry.by_entity.get(ROOT / path.parent.parent)
     if path.parent.name != "samples" or owner is None or owner.layer != "components":
-        return "не образец компонента: ожидается путь contracts/components/<сущность>/samples/<имя>.json"
+        return "не сэмпл компонента: ожидается путь contracts/components/<сущность>/samples/<имя>.json"
     if path not in repo.files:
         return "нет файла"
     if is_generated(path):
-        return "сгенерированный образец в документации не используется"
+        return "сгенерированный сэмпл в документации не используется"
     return None

@@ -198,21 +198,21 @@ def _field_messages(component: _Component) -> Iterator[str]:
 
 
 def _sample_messages(component: _Component, reference: str, at: str) -> Iterator[str]:
-    """Образец — файл из samples/ этого компонента, его корень — без индикаторов.
+    """Сэмпл — файл из samples/ этого компонента, его корень — без индикаторов.
 
     Правило — docs/project/figma/figma-json.md, «Образцы».
     """
     folder = _samples_folder(component)
     if Path(reference).parent != folder:
         yield (
-            f"{at}: «{reference}» — не образец {component.contract.name}: "
+            f"{at}: «{reference}» — не сэмпл {component.contract.name}: "
             f"ожидается путь {folder.as_posix()}/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
         )
     elif Path(reference) not in component.repo.files:
-        yield f"{at}: нет образца {reference}"
+        yield f"{at}: нет сэмпла {reference}"
     elif "indicators" in _model(component, reference):
         yield (
-            f"{at}: образец {reference} с индикаторами: они в Figma-компоненты не входят "
+            f"{at}: сэмпл {reference} с индикаторами: они в Figma-компоненты не входят "
             "(docs/project/figma/figma-json.md, «Образцы»)"
         )
 
@@ -245,7 +245,7 @@ def _variant_messages(component: _Component) -> Iterator[str]:
             if Path(sample).parent == _samples_folder(component) and Path(sample) in component.repo.json:
                 actual = _filled(component, sample) if name == FILLED else _variant_value(component, name, sample)
                 if actual != value:
-                    yield f"{at}: у образца {sample} значение «{actual}»"
+                    yield f"{at}: у сэмпла {sample} значение «{actual}»"
 
 
 def _has_text_value(component: _Component) -> bool:

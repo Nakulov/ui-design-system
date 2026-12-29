@@ -2,19 +2,19 @@
 // (docs/project/architecture/bundle.md, «Образцы»).
 import type { Id, Sample } from "./bundle.ts";
 
-/** Сгенерированный образец —`<Контракт>SampleMin.json` или `<Контракт>SampleMax.json`, узнаётся по суффиксу имени
+/** Сгенерированный сэмпл — `<Контракт>SampleMin.json` или `<Контракт>SampleMax.json`, узнаётся по суффиксу имени
  *  (docs/project/contracts/layout.md, CTR-LAYOUT-3). */
 const GENERATED = /Sample(?:Min|Max)\.json$/u;
 const EXTENSION = ".json";
 
-/** Карточка образца: ключ — путь файла, подпись — имя файла, модель. */
+/** Карточка сэмпла: ключ — путь файла, подпись — имя файла, модель. */
 export type SampleCard = { key: string; label: string; model: unknown };
 
-/** Строка образцов одного компонента: идентификатор владельца и карточки в порядке набора. */
+/** Строка сэмплов одного компонента: идентификатор владельца и карточки в порядке набора. */
 export type SampleRow = { owner: Id; cards: SampleCard[] };
 
-/** Образцы компонентов по владельцам, строки — по идентификатору владельца;
- *  образцы core — фрагменты модели и не рисуются. */
+/** Сэмплы компонентов по владельцам, строки — по идентификатору владельца;
+ *  сэмплы core — фрагменты модели и не рисуются. */
 export function sampleRows(samples: Record<string, Sample>): SampleRow[] {
     const rows = new Map<Id, SampleRow>();
     for (const [key, sample] of Object.entries(samples)) {

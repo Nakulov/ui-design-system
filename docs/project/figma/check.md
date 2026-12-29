@@ -25,7 +25,7 @@ Figma MCP недоступен — шаги 3 и 4 пропускаются, о�
 ## Figma MCP
 
 - По умолчанию — только чтение.
-- Тестовый файл — [PluginTest](https://www.figma.com/design/OcmhZW9KunFMsbpUN0DIN7/PluginTest): образцы на странице `Samples`, карточки подписаны именем файла образца, например `BadgeCountSample`.
+- Тестовый файл — [PluginTest](https://www.figma.com/design/OcmhZW9KunFMsbpUN0DIN7/PluginTest): сэмплы на странице `Samples`, карточки подписаны именем файла сэмпла, например `BadgeCountSample`.
 - Подключение опубликованной библиотеки проверяется в [PluginTest Consumer](https://www.figma.com/design/SArxlOpJOh5mBaGudxE2Jn).
 - Структура читается одним вызовом на все затронутые образцы. В ответе — только нужные поля: скриншоты и полные деревья намного дороже.
 - Слои ищутся по меткам плагина в `sharedPluginData`, пространство `uiContracts`: `ref`, `slot`, `role`. По типу или имени не искать: первый `TEXT` в карточке — её подпись, а не текст образца.
