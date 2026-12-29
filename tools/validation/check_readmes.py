@@ -76,7 +76,7 @@ def _example_problems(repo: Repo, path: Path, sections: list[tuple[str, list[Tok
     shown = {
         _resolve(path, target) for title, content in sections if title == EXAMPLES_SECTION for target in _links(content)
     }
-    for sample in sorted(file for file in repo.files if file.parent == path.parent / "samples"):
+    for sample in sorted(file for file in repo.files if file.parent == path.parent.parent / "samples"):
         if sample.stem not in GENERATED and sample not in shown:
             yield Problem(path, f"в разделе «{EXAMPLES_SECTION}» нет ссылки на samples/{sample.name} {WHERE}")
 

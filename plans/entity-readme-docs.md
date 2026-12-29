@@ -81,7 +81,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: README сущности лежит в docs/, валидатор его принимает
   - [x] Задача 1: Валидатор раскладки ждёт docs/README.md, README перенесены
-  - [ ] Задача 2: Проверка README ищет образцы на уровень выше docs/
+  - [x] Задача 2: Проверка README ищет образцы на уровень выше docs/
   - [ ] Приёмка
 - PR 2: Бандл и генератор читают README из docs/
   - [ ] Задача 3: Тексты бандла берутся из docs/README.md
@@ -201,7 +201,7 @@
 - Изменить: `tools/validation/check_readmes.py:79` — каталог образцов
 - Изменить: `tests/test_check_readmes.py` — README в `docs/`, ссылки от него
 
-- [ ] 1. Падающий тест: `tests/test_check_readmes.py`.
+- [x] 1. Падающий тест: `tests/test_check_readmes.py`.
 
   Строки 9 и 13 — было:
   ```python
@@ -238,8 +238,8 @@
   def test_broken_link(target: str) -> None:
       assert report(f"{INTRO}{WHEN}\n![a]({target})\n") == [f"{README}: ссылка на несуществующий файл {target} {WHERE}"]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_readmes.py --no-cov` — падает только `test_sample_not_in_examples`: `assert [] == ['contracts/components/badge/docs/README.md: в разделе «Примеры» нет ссылки на samples/count.json …']` — образцы ищутся в `docs/samples`.
-- [ ] 3. Минимальный код: `tools/validation/check_readmes.py:79` — было:
+- [x] 2. Запустить `pytest tests/test_check_readmes.py --no-cov` — падает только `test_sample_not_in_examples`: `assert [] == ['contracts/components/badge/docs/README.md: в разделе «Примеры» нет ссылки на samples/count.json …']` — образцы ищутся в `docs/samples`.
+- [x] 3. Минимальный код: `tools/validation/check_readmes.py:79` — было:
   ```python
       for sample in sorted(file for file in repo.files if file.parent == path.parent / "samples"):
   ```
@@ -247,9 +247,9 @@
   ```python
       for sample in sorted(file for file in repo.files if file.parent == path.parent.parent / "samples"):
   ```
-- [ ] 4. Запустить `pytest tests/test_check_readmes.py --no-cov` — `N passed`.
-- [ ] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — `N files already formatted`, `All checks passed!`, `N passed`, `Ошибок нет`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `pytest tests/test_check_readmes.py --no-cov` — `N passed`.
+- [x] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — `N files already formatted`, `All checks passed!`, `N passed`, `Ошибок нет`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Приёмка
 - [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
