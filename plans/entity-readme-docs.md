@@ -82,7 +82,7 @@
 - PR 1: README сущности лежит в docs/, валидатор его принимает
   - [x] Задача 1: Валидатор раскладки ждёт docs/README.md, README перенесены
   - [x] Задача 2: Проверка README ищет образцы на уровень выше docs/
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: Бандл и генератор читают README из docs/
   - [ ] Задача 3: Тексты бандла берутся из docs/README.md
   - [ ] Задача 4: Генератор Kotlin читает «Поведение» из docs/README.md
@@ -252,13 +252,13 @@
 - [x] 6. Коммит — тест и код вместе.
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
-- [ ] Запустить `test -z "$(git grep -nE '(components|core|foundation)/[a-zA-Z]+/README\.md' -- tools contracts tests ':!tests/test_collect.py')"` — код выхода 0: в коде и контрактах старых путей нет; `tests/test_collect.py` правит задача 3 в PR 2
-- [ ] Что даёт этот PR — проверено: README всех 20 сущностей в `docs/`, `validate.py` его принимает, образцы и ссылки README проверяются от нового места
-- [ ] Крайние случаи обработаны: `README.md` в корне сущности — посторонний файл (`test_foreign_item_of_entity[README.md]`), образец без ссылки в «Примерах» находится от `docs/README.md` (`test_sample_not_in_examples`)
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
+- [x] Запустить `test -z "$(git grep -nE '(components|core|foundation)/[a-zA-Z]+/README\.md' -- tools contracts tests ':!tests/test_collect.py')"` — код выхода 0: в коде и контрактах старых путей нет; `tests/test_collect.py` правит задача 3 в PR 2
+- [x] Что даёт этот PR — проверено: README всех 20 сущностей в `docs/`, `validate.py` его принимает, образцы и ссылки README проверяются от нового места
+- [x] Крайние случаи обработаны: `README.md` в корне сущности — посторонний файл (`test_foreign_item_of_entity[README.md]`), образец без ссылки в «Примерах» находится от `docs/README.md` (`test_sample_not_in_examples`)
 
 ## PR 2: Бандл и генератор читают README из docs/
 **Объём:** `tools/bundling/collect.py`, `tests/test_collect.py`, `ContractReader.kt`, `ContractReaderSpecData.kt`; ≈ 4 файла
