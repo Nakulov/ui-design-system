@@ -193,7 +193,7 @@
   - `](../../../docs/` → `](../../../../docs/` в `contracts/foundation/{colorRole,icon,typographyRole}/docs/README.md`;
   - `](definitions/` → `](../definitions/` в `contracts/foundation/{borderWidth,elevation}/docs/README.md`.
 - [x] 7. Запустить `python3 tools/sync.py` — `git status --short` не показывает изменённых файлов, кроме файлов этой задачи.
-- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `git grep -nE "(components|core|foundation)/[a-zA-Z]+/README\.md" -- tools contracts tests` — вывода нет.
+- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `git grep -nE "(components|core|foundation)/[a-zA-Z]+/README\.md" -- tools contracts tests ':!tests/test_collect.py'` — вывода нет (`tests/test_collect.py` правит задача 3 в PR 2).
 - [x] 9. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`, `ruff check` — `All checks passed!`, `pytest` — `N passed`, порог покрытия пройден.
 - [x] 10. Коммит — тесты, код и перенос вместе.
 
@@ -256,7 +256,7 @@
 - [ ] Запустить `ruff check` — `All checks passed!`
 - [ ] Запустить `ruff format --check` — `N files already formatted`
 - [ ] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
-- [ ] Запустить `test -z "$(git grep -nE '(components|core|foundation)/[a-zA-Z]+/README\.md' -- tools contracts tests)"` — код выхода 0: в коде и контрактах старых путей нет
+- [ ] Запустить `test -z "$(git grep -nE '(components|core|foundation)/[a-zA-Z]+/README\.md' -- tools contracts tests ':!tests/test_collect.py')"` — код выхода 0: в коде и контрактах старых путей нет; `tests/test_collect.py` правит задача 3 в PR 2
 - [ ] Что даёт этот PR — проверено: README всех 20 сущностей в `docs/`, `validate.py` его принимает, образцы и ссылки README проверяются от нового места
 - [ ] Крайние случаи обработаны: `README.md` в корне сущности — посторонний файл (`test_foreign_item_of_entity[README.md]`), образец без ссылки в «Примерах» находится от `docs/README.md` (`test_sample_not_in_examples`)
 
