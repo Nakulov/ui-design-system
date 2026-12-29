@@ -59,7 +59,8 @@ export type Bundle = {
     figma: Record<Id, FigmaProject>;
     /** Компоненты, которые рисуются фреймом, без Figma-компонента (bundle.md, «Компоненты-фреймы»). */
     frames: Id[];
-    samples: Record<Id, unknown>;
+    /** Образцы по пути файла от корня репозитория (bundle.md, «Образцы»). */
+    samples: Record<string, Sample>;
     /** Демо-экраны по имени файла (bundle.md, «Демо-экраны»). */
     screens: Record<string, unknown>;
     /** Описания пресетов по идентификатору figma/presets/<Имя> (bundle.md, «Пресеты»). */
@@ -101,8 +102,9 @@ export type ChecklistItem = { number: number; kind: "auto" | "manual"; text: str
 
 export type Checklist = { items: ChecklistItem[] };
 
-/** Пример секции: демонстрация core или образец компонента по идентификатору и подпись (docs/project/figma/manifest.md, «Примеры»). */
-export type ManifestExample = { id: string; demo?: Id; sample?: Id; caption?: string };
+/** Пример секции: демонстрация core по идентификатору или образец компонента — путь файла от корня, ключ `samples`
+ *  (bundle.md, «Манифесты документации»). */
+export type ManifestExample = { id: string; demo?: Id; sample?: string; caption?: string };
 
 export type ManifestSection = { id: string; type: string; title?: string; examples?: ManifestExample[] };
 

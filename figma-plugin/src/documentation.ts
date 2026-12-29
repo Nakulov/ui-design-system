@@ -249,7 +249,7 @@ export class DocumentationBuilder {
         const items = examples.map((example) => {
             const preview =
                 // oxlint-disable-next-line typescript/no-non-null-assertion, typescript/no-unsafe-type-assertion, typescript/strict-boolean-expressions -- бейзлайн
-                (example.demo ? this.element(example.demo, {}) : this.bundle.samples[example.sample!]) as Model;
+                (example.demo ? this.element(example.demo, {}) : this.bundle.samples[example.sample!].model) as Model;
             // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
             const root = Object.values(preview)[0] as { layout?: { width?: { sizing?: unknown } } };
             const element = root.layout?.width?.sizing === "fill" ? "exampleWide" : "example";

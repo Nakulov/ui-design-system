@@ -122,7 +122,7 @@
 - PR 3: образец в наборе — по пути от корня
   - [x] Задача 5: `collect.py` — ключ образца путь, значение `{ owner, model }`
   - [x] Задача 6: Строки страницы Samples — чистый расчёт `sampleCards.ts`
-  - [ ] Задача 7: Плагин читает образцы нового набора
+  - [x] Задача 7: Плагин читает образцы нового набора
   - [ ] Задача 8: Формат набора и плагина в документах проекта
   - [ ] Приёмка
 - PR 4: ссылки на образцы в данных — путь от корня
@@ -665,8 +665,8 @@
 ### Задача 7: Плагин читает образцы нового набора
 - Изменить: `figma-plugin/src/bundle.ts:59`, `figma-plugin/src/defaults.ts:2,24`, `figma-plugin/src/components.ts:146-168`, `figma-plugin/src/documentation.ts:252`, `figma-plugin/src/samples.ts`
 
-- [ ] 1. Тест: не применим — код с Figma API (TS-TEST-2); расчёт строк покрыт в задаче 6, остальное — проверка в Figma.
-- [ ] 2. `bundle.ts:59`:
+- [x] 1. Тест: не применим — код с Figma API (TS-TEST-2); расчёт строк покрыт в задаче 6, остальное — проверка в Figma.
+- [x] 2. `bundle.ts:59`:
   ```ts
       /** Образцы по пути файла от корня репозитория (bundle.md, «Образцы»). */
       samples: Record<string, Sample>;
@@ -681,7 +681,7 @@
   ```ts
           samples: each(bundle.samples, (sample: Sample) => ({ ...sample, model: filler.entry(sample.model) })),
   ```
-- [ ] 3. `components.ts`: импорт `Sample` в существующий `import type { … } from "./bundle";`; вызовы — `variants: this.variants(contract.name, samples),` и `variants: this.variants("text/icon", [[[], project.iconSample]]),`; метод:
+- [x] 3. `components.ts`: импорт `Sample` в существующий `import type { … } from "./bundle";`; вызовы — `variants: this.variants(contract.name, samples),` и `variants: this.variants("text/icon", [[[], project.iconSample]]),`; метод:
   ```ts
       private variants(name: string, samples: [[string, string][], string][]): Variant[] {
           const result: Variant[] = [];
@@ -691,11 +691,11 @@
               const model = found?.model as Model | undefined;
   ```
   (остальное тело без изменений; строка бейзлайна та же — она переехала с прежним приведением `as Model | undefined`)
-- [ ] 4. `documentation.ts:252`:
+- [x] 4. `documentation.ts:252`:
   ```ts
                   (example.demo ? this.element(example.demo, {}) : this.bundle.samples[example.sample!].model) as Model;
   ```
-- [ ] 5. `samples.ts`: удалить `GENERATED` и его JSDoc (строки 20-21 после задачи 2); импорт `import { sampleRows } from "./sampleCards";`; метод `samples()`:
+- [x] 5. `samples.ts`: удалить `GENERATED` и его JSDoc (строки 20-21 после задачи 2); импорт `import { sampleRows } from "./sampleCards";`; метод `samples()`:
   ```ts
       private samples(): Row[] {
           // Образцы публичных контрактов компонентов по владельцам (bundle.md, «Образцы»).
@@ -723,9 +723,9 @@
       }
   ```
   (уходят прежняя группировка и сортировка с бейзлайном `unicorn/no-array-sort`); JSDoc `cards` — `/** Карточки образцов и экранов: подпись (имя файла образца или имя экрана) и отрисованная модель. */`; строка подписи — `this.label(card, label, tokens);`.
-- [ ] 6. После правки: `npm --prefix figma-plugin run format` — код выхода 0.
-- [ ] 7. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
-- [ ] 8. Коммит.
+- [x] 6. После правки: `npm --prefix figma-plugin run format` — код выхода 0.
+- [x] 7. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
+- [x] 8. Коммит.
 
 ### Задача 8: Формат набора и плагина в документах проекта
 - Изменить: `docs/project/architecture/bundle.md:18-19,41,92-95,110-111,132-135`, `docs/project/architecture/figma-plugin.md`, `docs/project/figma/check.md:28`

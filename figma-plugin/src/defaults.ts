@@ -1,5 +1,5 @@
 // Дополнение моделей набора значениями по умолчанию из контрактов (docs/project/figma/render.md, «Общие правила»).
-import type { Bundle, Contract, Element, Id, Preset } from "./bundle";
+import type { Bundle, Contract, Element, Id, Preset, Sample } from "./bundle";
 
 /** Тип значения: свойство, элемент массива (`items`) или элемент `oneOf` (docs/project/contracts/format.md, «Свойства»). */
 type TypeRef = { type?: string; $ref?: Id; items?: TypeRef };
@@ -21,7 +21,7 @@ export function withDefaults(bundle: Bundle): Bundle {
         Object.fromEntries(Object.entries(items).map(([key, item]) => [key, fill(item)]));
     return {
         ...bundle,
-        samples: each(bundle.samples, (model) => filler.entry(model)),
+        samples: each(bundle.samples, (sample: Sample) => ({ ...sample, model: filler.entry(sample.model) })),
         screens: each(bundle.screens, (model) => filler.entry(model)),
         presets: each(bundle.presets, (preset: Preset) => ({
             ...preset,

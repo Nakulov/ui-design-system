@@ -2,7 +2,7 @@
 // Страница Components: Figma-компоненты библиотеки из тел образцов (docs/project/figma/mapping.md, «Компоненты»,
 // «Состояния оформления», «Variant в Component Set»; docs/project/figma/figma-json.md, «Образцы»;
 // docs/project/figma/update.md, «Правила»).
-import type { Bundle, Id } from "./bundle";
+import type { Bundle, Id, Sample } from "./bundle";
 import { mark, ref } from "./ids";
 import { PresetsBuilder } from "./presets";
 import { RENDERED, Renderer, TEXT_PROPERTY, Tokens } from "./render";
@@ -142,14 +142,14 @@ export class ComponentsBuilder {
                 id,
                 name: contract.name,
                 contract: contract.name,
-                variants: this.variants(id, contract.name, samples),
+                variants: this.variants(contract.name, samples),
             });
             if (project.iconSample !== undefined) {
                 result.push({
                     id: `${id}#icon`,
                     name: "text/icon",
                     contract: contract.name,
-                    variants: this.variants(id, "text/icon", [[[], project.iconSample]]),
+                    variants: this.variants("text/icon", [[[], project.iconSample]]),
                 });
             }
         }
@@ -158,11 +158,12 @@ export class ComponentsBuilder {
 
     /** Variant: образцы значений, умноженные на состояния оформления образца
      * (docs/project/figma/mapping.md, «Состояния оформления»). */
-    private variants(id: Id, name: string, samples: [[string, string][], string][]): Variant[] {
+    private variants(name: string, samples: [[string, string][], string][]): Variant[] {
         const result: Variant[] = [];
         for (const [values, sample] of samples) {
+            const found = this.bundle.samples[sample] as Sample | undefined;
             // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
-            const model = this.bundle.samples[`${id}#${sample}`] as Model | undefined;
+            const model = found?.model as Model | undefined;
             if (!model) {
                 this.report.warn(`${name}: нет образца ${sample}`);
                 continue;
