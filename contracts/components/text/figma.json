@@ -1,7 +1,7 @@
 {
   "$ref": "Text",
-  "sample": "TextLabelSample",
-  "iconSample": "TextIconLabelSample",
+  "sample": "contracts/components/text/samples/TextLabelSample.json",
+  "iconSample": "contracts/components/text/samples/TextIconLabelSample.json",
   "properties": {
     "content": {
       "as": "text"

@@ -127,7 +127,7 @@
   - [x] Приёмка
 - PR 4: ссылки на образцы в данных — путь от корня
   - [x] Задача 9: Ссылки `sample` в `docs.json` — путь от корня
-  - [ ] Задача 10: Ссылки на образцы в `figma.json` — путь от корня
+  - [x] Задача 10: Ссылки на образцы в `figma.json` — путь от корня
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -911,7 +911,7 @@
 - Изменить: `tests/test_collect.py` — `test_figma_sample_refs_as_paths` → как есть
 - Изменить: 4 `contracts/components/{badge,text,image,textField}/figma.json`, `schemas/figma.schema.json:52,65,69`
 
-- [ ] 1. Падающий тест. `tests/test_check_figma.py` — после функции `component`:
+- [x] 1. Падающий тест. `tests/test_check_figma.py` — после функции `component`:
   ```python
   def path(name: str) -> str:
       return (FOLDER / f"samples/{name}.json").as_posix()
@@ -940,20 +940,24 @@
       other = "contracts/components/text/samples/TextLabelSample.json"
 
       assert component({"sample": other}) == [
-          f"{FIGMA}: sample: «{other}» — не образец Image: "
-          f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
+          (
+              f"{FIGMA}: sample: «{other}» — не образец Image: "
+              f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
+          )
       ]
   ```
   `tests/test_collect.py` — `test_figma_sample_refs_as_paths` заменить:
   ```python
   def test_figma_sample_refs_as_is() -> None:
       sample = "contracts/components/badge/samples/BadgeDotSample.json"
-      files = {Path("contracts/components/badge/figma.json"): {"$ref": "Badge", "variants": {"content": {"none": sample}}}}
+      files = {
+          Path("contracts/components/badge/figma.json"): {"$ref": "Badge", "variants": {"content": {"none": sample}}}
+      }
 
       assert bundle(figma=files)["figma"] == {BADGE: {"variants": {"content": {"none": sample}}}}
   ```
-- [ ] 2. Запустить `pytest tests/test_check_figma.py tests/test_collect.py --no-cov` — падает на проверках: `нет образца samples/contracts/components/image/samples/icon.json.json` (функция `path` в тесте — новая, но вызывается только в данных, компилируется на старом коде); нет сообщения «не образец Image»; `'contracts/components/badge/samples/contracts/components/badge/samples/BadgeDotSample.json.json'`.
-- [ ] 3. Минимальный код `tools/validation/check_figma.py`:
+- [x] 2. Запустить `pytest tests/test_check_figma.py tests/test_collect.py --no-cov` — падает на проверках: `нет образца samples/contracts/components/image/samples/icon.json.json` (функция `path` в тесте — новая, но вызывается только в данных, компилируется на старом коде); нет сообщения «не образец Image»; `'contracts/components/badge/samples/contracts/components/badge/samples/BadgeDotSample.json.json'`.
+- [x] 3. Минимальный код `tools/validation/check_figma.py`:
   ```python
   def _sample_messages(component: _Component, reference: str, at: str) -> Iterator[str]:
       """Образец — файл из samples/ этого компонента, его корень — без индикаторов.
@@ -1008,9 +1012,9 @@
   - строка 52: `"description": "Образец Figma-компонента без variant с образцами; задаётся либо sample, либо variants."` → `"description": "Путь образца от корня репозитория — образец Figma-компонента без variant с образцами; задаётся либо sample, либо variants."`
   - строка 65: `"description": "Имя свойства или filled → значение variant → образец."` → `"description": "Имя свойства или filled → значение variant → путь образца от корня репозитория."`
   - строка 69: `"description": "Только у Text: образец компонента text/icon."` → `"description": "Только у Text: путь образца компонента text/icon от корня репозитория."`
-- [ ] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_check_figma.py tests/test_collect.py --no-cov` — `N passed`.
-- [ ] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
-- [ ] 6. Коммит — тест, код и данные вместе.
+- [x] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_check_figma.py tests/test_collect.py --no-cov` — `N passed`.
+- [x] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
+- [x] 6. Коммит — тест, код и данные вместе.
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — код выхода 0

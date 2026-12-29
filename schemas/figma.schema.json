@@ -49,7 +49,7 @@
         },
         "sample": {
           "type": "string",
-          "description": "Образец Figma-компонента без variant с образцами; задаётся либо sample, либо variants."
+          "description": "Путь образца от корня репозитория — образец Figma-компонента без variant с образцами; задаётся либо sample, либо variants."
         },
         "variants": {
           "type": "object",
@@ -62,11 +62,11 @@
               "type": "string"
             }
           },
-          "description": "Имя свойства или filled → значение variant → образец."
+          "description": "Имя свойства или filled → значение variant → путь образца от корня репозитория."
         },
         "iconSample": {
           "type": "string",
-          "description": "Только у Text: образец компонента text/icon."
+          "description": "Только у Text: путь образца компонента text/icon от корня репозитория."
         },
         "properties": {
           "$ref": "#/$defs/overrides"

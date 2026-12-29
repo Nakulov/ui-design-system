@@ -134,34 +134,9 @@ def _figma(repo: Repo) -> dict[str, Json]:
     result = {}
     for path, data in sorted(repo.figma.items()):
         file = ROOT / path
-        owner = repo.registry.by_id[ref_id(file, data["$ref"])]
-        content = _sample_refs({key: item for key, item in data.items() if key != "$ref"}, owner)
-        result[owner.id] = _rewrite_refs(content, file)
+        content = {key: item for key, item in data.items() if key != "$ref"}
+        result[ref_id(file, data["$ref"])] = _rewrite_refs(content, file)
     return result
-
-
-def _sample_refs(content: dict[str, Json], owner: Contract) -> dict[str, Json]:
-    """Ссылки figma.json на сэмплы — пути от корня, ключи samples (bundle.md, «Отображение в Figma»).
-
-    Нужна, пока ссылки в figma.json — имена файлов, а не пути.
-    """
-    result = {
-        key: _sample_path(owner, item) if key in ("sample", "iconSample") else item for key, item in content.items()
-    }
-    if "variants" in result:
-        result["variants"] = {
-            name: {value: _sample_path(owner, sample) for value, sample in values.items()}
-            for name, values in result["variants"].items()
-        }
-    return result
-
-
-def _sample_path(owner: Contract, name: str) -> str:
-    """Путь сэмпла от корня по имени файла без .json.
-
-    Нужна, пока ссылки в docs.json и figma.json — имена файлов, а не пути.
-    """
-    return (owner.entity.relative_to(ROOT) / "samples" / f"{name}.json").as_posix()
 
 
 def _samples(repo: Repo) -> dict[str, Json]:

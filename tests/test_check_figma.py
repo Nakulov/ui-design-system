@@ -56,6 +56,10 @@ def component(project: dict | None, *properties: dict, name: str = "Image", samp
     return [str(problem) for problem in check_figma_components(repo)]
 
 
+def path(name: str) -> str:
+    return (FOLDER / f"samples/{name}.json").as_posix()
+
+
 def foundation(project: dict | None, kind: object = "integer") -> list[str]:
     figma = {} if project is None else {SIZE_FIGMA: {"$ref": "Size"} | project}
     registry = Registry([contract(SIZE, type="enum", values=[]), *HELPERS])
@@ -127,15 +131,15 @@ def test_valid_component() -> None:
         "frame": {"as": "layer", "properties": {"width": {"as": "override"}}},
         "enabled": {"as": "state"},
     }
-    project = {"variants": {"scale": {"fit": "fit", "none": "icon"}}, "properties": overrides}
+    project = {"variants": {"scale": {"fit": path("fit"), "none": path("icon")}}, "properties": overrides}
 
     assert component(project, *properties, samples={"icon": {}, "fit": {"scale": "fit"}}) == []
 
 
 def test_named_string_shown_as_text() -> None:
-    project = {"sample": "icon", "properties": {"code": {"as": "override"}}}
+    project = {"sample": path("icon"), "properties": {"code": {"as": "override"}}}
 
-    assert component({"sample": "icon"}, ref("code", "Code")) == []
+    assert component({"sample": path("icon")}, ref("code", "Code")) == []
     assert component(project, ref("code", "Code")) == [
         (
             f"{FIGMA}: properties.code: as «override» недопустимо, допустимо: нет "
@@ -146,10 +150,10 @@ def test_named_string_shown_as_text() -> None:
 
 @pytest.mark.parametrize("name", ["Percent", "Ratio"])
 def test_named_number_shown_as_number(name: str) -> None:
-    allowed = {"sample": "icon", "properties": {"value": {"as": "override"}}}
-    wrong = {"sample": "icon", "properties": {"value": {"as": "text"}}}
+    allowed = {"sample": path("icon"), "properties": {"value": {"as": "override"}}}
+    wrong = {"sample": path("icon"), "properties": {"value": {"as": "text"}}}
 
-    assert component({"sample": "icon"}, ref("value", name)) == [
+    assert component({"sample": path("icon")}, ref("value", name)) == [
         (
             f"{FIGMA}: properties: свойство «value» не отображается в Figma: "
             "нужно переопределение или figma: willNotBeReleased "
@@ -194,25 +198,36 @@ def test_frame_without_file() -> None:
 
 
 def test_component_fields() -> None:
-    assert component({"$ref": "Badge", "iconSample": "lost"}) == [
+    assert component({"$ref": "Badge", "iconSample": path("lost")}) == [
         f"{FIGMA}: $ref «Badge», ожидается «Image»",
         f"{FIGMA}: задаётся ровно одно из полей sample и variants {COMPONENT}",
         f"{FIGMA}: iconSample — только у Text (docs/project/figma/render.md, «Текст с символами»)",
-        f"{FIGMA}: iconSample: нет образца samples/lost.json",
+        f"{FIGMA}: iconSample: нет образца {path('lost')}",
     ]
 
 
 def test_sample_with_indicators() -> None:
-    assert component({"sample": "icon"}, samples={"icon": {"indicators": []}}) == [
+    assert component({"sample": path("icon")}, samples={"icon": {"indicators": []}}) == [
         (
-            f"{FIGMA}: sample: образец icon с индикаторами: они в Figma-компоненты не входят "
+            f"{FIGMA}: sample: образец {path('icon')} с индикаторами: они в Figma-компоненты не входят "
             "(docs/project/figma/figma-json.md, «Образцы»)"
         )
     ]
 
 
+def test_sample_of_other_component() -> None:
+    other = "contracts/components/text/samples/TextLabelSample.json"
+
+    assert component({"sample": other}) == [
+        (
+            f"{FIGMA}: sample: «{other}» — не образец Image: "
+            f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
+        )
+    ]
+
+
 def test_reserved_property_name() -> None:
-    assert component({"sample": "icon"}, prop("state", type="string")) == [
+    assert component({"sample": path("icon")}, prop("state", type="string")) == [
         (
             f"{FOLDER}/Image.json: свойство «state»: имя зарезервировано для variant Figma "
             "(docs/project/figma/mapping.md, «Состояния оформления»)"
@@ -223,16 +238,18 @@ def test_reserved_property_name() -> None:
 def test_variants() -> None:
     scale = ref("scale", "Scale")
 
-    assert component({"variants": {"lost": {"a": "icon"}}}) == [f"{FIGMA}: variants: «lost» — не свойство Image"]
-    assert component({"variants": {"scale": {"none": "icon", "crop": "lost", "fit": "icon"}}}, scale) == [
+    assert component({"variants": {"lost": {"a": path("icon")}}}) == [f"{FIGMA}: variants: «lost» — не свойство Image"]
+    assert component(
+        {"variants": {"scale": {"none": path("icon"), "crop": path("lost"), "fit": path("icon")}}}, scale
+    ) == [
         f"{FIGMA}: variants.scale: «none» — не значение свойства (fit, crop)",
-        f"{FIGMA}: variants.scale.crop: нет образца samples/lost.json",
-        f"{FIGMA}: variants.scale.fit: у образца icon значение «none»",
+        f"{FIGMA}: variants.scale.crop: нет образца {path('lost')}",
+        f"{FIGMA}: variants.scale.fit: у образца {path('icon')} значение «none»",
     ]
 
 
 def test_variant_with_data() -> None:
-    project = {"variants": {"source": {"url": "icon"}}}
+    project = {"variants": {"source": {"url": path("icon")}}}
 
     assert component(project, ref("source", "Source"), samples={"icon": {"source": {"url": "a"}}}) == []
 
@@ -241,21 +258,21 @@ def test_filled() -> None:
     value, project = ref("value", "Source"), {"properties": {"value": {"as": "text"}}}
     samples = {"empty": {"value": {"url": ""}}, "full": {"value": {"url": "a"}}}
 
-    assert component({"variants": {"filled": {"false": "full"}}}) == [
+    assert component({"variants": {"filled": {"false": path("full")}}}) == [
         f"{FIGMA}: variants.filled: только у компонента со свойством value — oneOf с вариантом string"
     ]
-    valid = {"variants": {"filled": {"false": "empty", "true": "full"}}}
+    valid = {"variants": {"filled": {"false": path("empty"), "true": path("full")}}}
     assert component(project | valid, value, samples=samples) == []
-    wrong = {"variants": {"filled": {"false": "full", "some": "full"}}}
+    wrong = {"variants": {"filled": {"false": path("full"), "some": path("full")}}}
     assert component(project | wrong, value, samples=samples) == [
-        f"{FIGMA}: variants.filled.false: у образца full значение «true»",
+        f"{FIGMA}: variants.filled.false: у образца {path('full')} значение «true»",
         f"{FIGMA}: variants.filled: «some» — не значение свойства (false, true)",
     ]
 
 
 def test_override_of_foreign_property_and_variant() -> None:
     project = {
-        "variants": {"scale": {"none": "icon"}},
+        "variants": {"scale": {"none": path("icon")}},
         "properties": {"lost": {"as": "text"}, "scale": {"as": "mode"}},
     }
 
@@ -276,7 +293,7 @@ def test_override_of_foreign_property_and_variant() -> None:
     ],
 )
 def test_override_kind_not_allowed(kind: dict, allowed: str) -> None:
-    project = {"sample": "icon", "properties": {"a": {"as": "state"}}}
+    project = {"sample": path("icon"), "properties": {"a": {"as": "state"}}}
 
     assert component(project, prop("a", **kind)) == [
         (
@@ -287,7 +304,7 @@ def test_override_kind_not_allowed(kind: dict, allowed: str) -> None:
 
 
 def test_nested_overrides_only_for_layer_of_object() -> None:
-    project = {"sample": "icon", "properties": {"label": {"as": "layer", "properties": {}}}}
+    project = {"sample": path("icon"), "properties": {"label": {"as": "layer", "properties": {}}}}
 
     assert component(project, ref("label", "components/text/Text")) == [
         f"{FIGMA}: properties.label: вложенные properties — только у as: layer объекта, не компонента {OVERRIDES}"
@@ -295,7 +312,7 @@ def test_nested_overrides_only_for_layer_of_object() -> None:
 
 
 def test_property_without_mapping() -> None:
-    project = {"sample": "icon", "properties": {"frame": {"as": "layer", "properties": {}}}}
+    project = {"sample": path("icon"), "properties": {"frame": {"as": "layer", "properties": {}}}}
 
     assert component(project, ref("frame", "Frame")) == [
         (
