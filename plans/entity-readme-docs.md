@@ -104,7 +104,7 @@
 - Изменить: `tests/test_check_layout.py` — допустимые имена, `README.md` в корне посторонний, сообщение
 - Перенести: 20 `contracts/<слой>/<сущность>/README.md` → `…/docs/README.md`, в 13 — правка ссылок
 
-- [ ] 1. Падающий тест: `tests/test_check_layout.py` — заменить три теста.
+- [x] 1. Падающий тест: `tests/test_check_layout.py` — заменить три теста.
 
   `test_valid_folders`:
   ```python
@@ -145,8 +145,8 @@
           f"contracts/core/Text_Field: нет docs/README.md {README_WHERE}",
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает: в `test_valid_folders` `assert [Problem(... 'contracts/foundation/size/docs' ... посторонний файл сущности ...)] == []`; в `test_foreign_item_of_entity[README.md]` `assert [] == [...]`, в остальных — список допустимых имён с `README.md` и без `docs/`; в `test_entity_name_contract_and_readme` — `нет README.md` вместо `нет docs/README.md`.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает: в `test_valid_folders` `assert [Problem(... 'contracts/foundation/size/docs' ... посторонний файл сущности ...)] == []`; в `test_foreign_item_of_entity[README.md]` `assert [] == [...]`, в остальных — список допустимых имён с `README.md` и без `docs/`; в `test_entity_name_contract_and_readme` — `нет README.md` вместо `нет docs/README.md`.
+- [x] 3. Минимальный код.
 
   `tools/registry/contracts.py:33-35` — было:
   ```python
@@ -182,20 +182,20 @@
           if entity / ENTITY_README not in repo.files:
               yield Problem(entity, f"нет {ENTITY_README.as_posix()} {README_WHERE}")
   ```
-- [ ] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`.
-- [ ] 5. Перенос README. Каталоги `docs/` — одной командой:
+- [x] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`.
+- [x] 5. Перенос README. Каталоги `docs/` — одной командой:
   ```sh
   mkdir -p contracts/components/scrollList/docs contracts/components/textField/docs contracts/components/image/docs contracts/components/pressable/docs contracts/components/container/docs contracts/components/text/docs contracts/components/badge/docs contracts/core/appearance/docs contracts/core/layout/docs contracts/core/component/docs contracts/core/padding/docs contracts/core/event/docs contracts/foundation/borderWidth/docs contracts/foundation/typographyRole/docs contracts/foundation/spacing/docs contracts/foundation/elevation/docs contracts/foundation/cornerRadius/docs contracts/foundation/size/docs contracts/foundation/icon/docs contracts/foundation/colorRole/docs
   ```
   Затем на каждую из 20 сущностей — отдельной командой `git mv contracts/<слой>/<сущность>/README.md contracts/<слой>/<сущность>/docs/README.md`: `components/` — `scrollList`, `textField`, `image`, `pressable`, `container`, `text`, `badge`; `core/` — `appearance`, `layout`, `component`, `padding`, `event`; `foundation/` — `borderWidth`, `typographyRole`, `spacing`, `elevation`, `cornerRadius`, `size`, `icon`, `colorRole`.
-- [ ] 6. Ссылки в перенесённых README — Edit с `replace_all`:
+- [x] 6. Ссылки в перенесённых README — Edit с `replace_all`:
   - `](samples/` → `](../samples/` в `contracts/components/{badge,container,image,pressable,scrollList,text,textField}/docs/README.md` и `contracts/core/event/docs/README.md`;
   - `](../../../docs/` → `](../../../../docs/` в `contracts/foundation/{colorRole,icon,typographyRole}/docs/README.md`;
   - `](definitions/` → `](../definitions/` в `contracts/foundation/{borderWidth,elevation}/docs/README.md`.
-- [ ] 7. Запустить `python3 tools/sync.py` — `git status --short` не показывает изменённых файлов, кроме файлов этой задачи.
+- [x] 7. Запустить `python3 tools/sync.py` — `git status --short` не показывает изменённых файлов, кроме файлов этой задачи.
 - [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `git grep -nE "(components|core|foundation)/[a-zA-Z]+/README\.md" -- tools contracts tests` — вывода нет.
-- [ ] 9. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`, `ruff check` — `All checks passed!`, `pytest` — `N passed`, порог покрытия пройден.
-- [ ] 10. Коммит — тесты, код и перенос вместе.
+- [x] 9. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`, `ruff check` — `All checks passed!`, `pytest` — `N passed`, порог покрытия пройден.
+- [x] 10. Коммит — тесты, код и перенос вместе.
 
 ### Задача 2: Проверка README ищет образцы на уровень выше docs/
 - Изменить: `tools/validation/check_readmes.py:79` — каталог образцов
