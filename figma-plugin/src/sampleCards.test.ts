@@ -25,13 +25,13 @@ test("образцы компонентов — строка на владель
     ]);
 });
 
-test("образцы core не рисуются", () => {
+test("сэмплы core не рисуются", () => {
     const event = "contracts/core/event/samples/EventClickSample.json";
 
     assert.deepEqual(sampleRows({ [event]: { owner: "core/event/Event", model: {} } }), []);
 });
 
-test("подпись — имя файла, сгенерированный помечен", () => {
+test("подпись карточки — имя файла без .json, у SampleMin и SampleMax — пометка «сгенерирован»", () => {
     assert.equal(sampleLabel(COUNT), "BadgeCountSample");
     assert.equal(
         sampleLabel("contracts/components/badge/samples/BadgeSampleMin.json"),

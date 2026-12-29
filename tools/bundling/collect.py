@@ -141,9 +141,9 @@ def _figma(repo: Repo) -> dict[str, Json]:
 
 
 def _sample_refs(content: dict[str, Json], owner: Contract) -> dict[str, Json]:
-    """Ссылки figma.json на образцы — пути от корня, ключи samples (bundle.md, «Отображение в Figma»).
+    """Ссылки figma.json на сэмплы — пути от корня, ключи samples (bundle.md, «Отображение в Figma»).
 
-    Переходно: убирается, когда ссылки в данных станут путями (#486, PR 4).
+    Нужна, пока ссылки в figma.json — имена файлов, а не пути.
     """
     result = {
         key: _sample_path(owner, item) if key in ("sample", "iconSample") else item for key, item in content.items()
@@ -157,7 +157,10 @@ def _sample_refs(content: dict[str, Json], owner: Contract) -> dict[str, Json]:
 
 
 def _sample_path(owner: Contract, name: str) -> str:
-    """Путь образца от корня по имени файла без .json; переходно, до ссылок путём в данных (#486, PR 4)."""
+    """Путь сэмпла от корня по имени файла без .json.
+
+    Нужна, пока ссылки в docs.json и figma.json — имена файлов, а не пути.
+    """
     return (owner.entity.relative_to(ROOT) / "samples" / f"{name}.json").as_posix()
 
 
