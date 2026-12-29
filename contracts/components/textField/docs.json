@@ -7,7 +7,7 @@
       "examples": [
         {
           "id": "main",
-          "sample": "email",
+          "sample": "TextFieldEmailSample",
           "caption": "Поле e-mail с подсказкой и кнопкой очистки"
         }
       ]
@@ -24,37 +24,37 @@
       "examples": [
         {
           "id": "email",
-          "sample": "email",
+          "sample": "TextFieldEmailSample",
           "caption": "E-mail с подсказкой поля и кнопкой очистки"
         },
         {
           "id": "password",
-          "sample": "password",
+          "sample": "TextFieldPasswordSample",
           "caption": "Пароль: скрытый ввод и глазок справа"
         },
         {
           "id": "search",
-          "sample": "search",
+          "sample": "TextFieldSearchSample",
           "caption": "Поиск: лупа слева и кнопка очистки"
         },
         {
           "id": "message",
-          "sample": "message",
+          "sample": "TextFieldMessageSample",
           "caption": "Сообщение: до пяти строк, кнопка отправки внизу справа"
         },
         {
           "id": "amount",
-          "sample": "amount",
+          "sample": "TextFieldAmountSample",
           "caption": "Сумма: текст по правому краю и знак валюты"
         },
         {
           "id": "smsCode",
-          "sample": "smsCode",
+          "sample": "TextFieldSmsCodeSample",
           "caption": "Код из SMS: по центру, фокус при появлении"
         },
         {
           "id": "disabledFilled",
-          "sample": "disabledFilled",
+          "sample": "TextFieldDisabledFilledSample",
           "caption": "Недоступное заполненное поле"
         }
       ]

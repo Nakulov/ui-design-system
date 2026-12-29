@@ -7,7 +7,7 @@
       "examples": [
         {
           "id": "main",
-          "sample": "insufficientFunds",
+          "sample": "PressableInsufficientFundsSample",
           "caption": "Кнопка оплаты: в недоступном состоянии другая подпись и подсказка по нажатию"
         }
       ]
@@ -24,22 +24,22 @@
       "examples": [
         {
           "id": "defaultOnly",
-          "sample": "defaultOnly",
+          "sample": "PressableDefaultOnlySample",
           "caption": "Одно дерево: нажатие показывает наложение рамки"
         },
         {
           "id": "pressedLabel",
-          "sample": "pressedLabel",
+          "sample": "PressablePressedLabelSample",
           "caption": "Другой цвет подписи при нажатии"
         },
         {
           "id": "insufficientFunds",
-          "sample": "insufficientFunds",
+          "sample": "PressableInsufficientFundsSample",
           "caption": "Другой текст и своё событие в недоступном состоянии"
         },
         {
           "id": "productCard",
-          "sample": "productCard",
+          "sample": "PressableProductCardSample",
           "caption": "Нажимаемая карточка с вложенной недоступной кнопкой"
         }
       ]
