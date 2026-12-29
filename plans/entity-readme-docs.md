@@ -86,7 +86,7 @@
 - PR 2: Бандл и генератор читают README из docs/
   - [x] Задача 3: Тексты бандла берутся из docs/README.md
   - [x] Задача 4: Генератор Kotlin читает «Поведение» из docs/README.md
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: Правило раскладки записано и ссылки ведут на новое место
   - [ ] Задача 5: Правила CTR-LAYOUT и раскладка в files.md
   - [ ] Задача 6: Ссылки на README сущностей в правилах и плагине
@@ -329,15 +329,15 @@
 - [x] 7. Коммит — тест и код вместе.
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py | grep -q 'texts: 20,'` — код выхода 0: тексты всех 20 README в бандле
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `grep -rl 'behavior = ' kotlin/models/build/generated --include=*.kt | grep -c . | grep -qx 14` — код выхода 0: «Поведение» в 14 моделях, как до переноса
-- [ ] Что даёт этот PR — проверено: бандл и генератор находят README в `docs/`
-- [ ] Крайние случаи обработаны: корневой `README.md` репозитория в тексты не попадает (`test_texts_by_readme_section`)
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py | grep -q 'texts: 20,'` — код выхода 0: тексты всех 20 README в бандле
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `grep -rl 'behavior = ' kotlin/models/build/generated --include=*.kt | grep -c . | grep -qx 14` — код выхода 0: «Поведение» в 14 моделях, как до переноса
+- [x] Что даёт этот PR — проверено: бандл и генератор находят README в `docs/`
+- [x] Крайние случаи обработаны: корневой `README.md` репозитория в тексты не попадает (`test_texts_by_readme_section`)
 
 ## PR 3: Правило раскладки записано и ссылки ведут на новое место
 **Объём:** `docs/project/contracts/layout.md`, `files.md`, `contracts/README.md`, `docs/project/README.md`, `format.md`, `figma/mapping.md`, `figma/presets.md`, `figma/render.md`, `padding.ts`, `sides.ts`, `token.ts`; ≈ 11 файлов
