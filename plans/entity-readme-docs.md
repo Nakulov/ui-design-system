@@ -501,7 +501,7 @@
 
 Тест: не применим — правка ссылок и комментариев без логики; проверка — поиск старого пути (шаг 3).
 
-- [ ] 1. Edit с `replace_all` в каждом файле:
+- [x] 1. Edit с `replace_all` в каждом файле:
   - `format.md`, `mapping.md`, `presets.md`: `contracts/core/component/README.md` → `contracts/core/component/docs/README.md`;
   - `render.md`: `contracts/components/pressable/README.md` → `contracts/components/pressable/docs/README.md`, `contracts/components/textField/README.md` → `contracts/components/textField/docs/README.md`, `contracts/components/scrollList/README.md` → `contracts/components/scrollList/docs/README.md`;
   - `padding.ts`, `sides.ts`: `contracts/core/padding/README.md` → `contracts/core/padding/docs/README.md`;
@@ -517,10 +517,10 @@
      * (contracts/foundation/colorRole/docs/README.md, «Светлый и тёмный режим»).
      */
     ```
-- [ ] 2. Запустить `npm --prefix figma-plugin run format` — файлы плагина не меняются, кроме трёх правленых.
+- [x] 2. Запустить `npm --prefix figma-plugin run format` — файлы плагина не меняются, кроме трёх правленых.
 - [ ] 3. Запустить `git grep -nE "(components|core|foundation)/[a-zA-Z]+/README\.md"` — вывода нет.
-- [ ] 4. Запустить `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run format:check`, `npm --prefix figma-plugin run lint` — код выхода 0.
-- [ ] 5. Коммит.
+- [x] 4. Запустить `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run format:check`, `npm --prefix figma-plugin run lint` — код выхода 0.
+- [x] 5. Коммит.
 
 ### Приёмка
 - [ ] Запустить `test -z "$(git grep -nE '(components|core|foundation)/[a-zA-Z]+/README\.md')"` — код выхода 0: старых путей нет

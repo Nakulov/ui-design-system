@@ -1,4 +1,4 @@
-// Стороны отступа из записи `Padding` (contracts/core/padding/README.md).
+// Стороны отступа из записи `Padding` (contracts/core/padding/docs/README.md).
 import type { Token } from "../foundation/token.ts";
 import type { Padding } from "./model.ts";
 
