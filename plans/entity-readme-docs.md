@@ -80,9 +80,9 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: README сущности лежит в docs/, валидатор его принимает
-  - [ ] Задача 1: Валидатор раскладки ждёт docs/README.md, README перенесены
-  - [ ] Задача 2: Проверка README ищет образцы на уровень выше docs/
-  - [ ] Приёмка
+  - [x] Задача 1: Валидатор раскладки ждёт docs/README.md, README перенесены
+  - [x] Задача 2: Проверка README ищет образцы на уровень выше docs/
+  - [x] Приёмка
 - PR 2: Бандл и генератор читают README из docs/
   - [ ] Задача 3: Тексты бандла берутся из docs/README.md
   - [ ] Задача 4: Генератор Kotlin читает «Поведение» из docs/README.md
@@ -104,7 +104,7 @@
 - Изменить: `tests/test_check_layout.py` — допустимые имена, `README.md` в корне посторонний, сообщение
 - Перенести: 20 `contracts/<слой>/<сущность>/README.md` → `…/docs/README.md`, в 13 — правка ссылок
 
-- [ ] 1. Падающий тест: `tests/test_check_layout.py` — заменить три теста.
+- [x] 1. Падающий тест: `tests/test_check_layout.py` — заменить три теста.
 
   `test_valid_folders`:
   ```python
@@ -145,8 +145,8 @@
           f"contracts/core/Text_Field: нет docs/README.md {README_WHERE}",
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает: в `test_valid_folders` `assert [Problem(... 'contracts/foundation/size/docs' ... посторонний файл сущности ...)] == []`; в `test_foreign_item_of_entity[README.md]` `assert [] == [...]`, в остальных — список допустимых имён с `README.md` и без `docs/`; в `test_entity_name_contract_and_readme` — `нет README.md` вместо `нет docs/README.md`.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает: в `test_valid_folders` `assert [Problem(... 'contracts/foundation/size/docs' ... посторонний файл сущности ...)] == []`; в `test_foreign_item_of_entity[README.md]` `assert [] == [...]`, в остальных — список допустимых имён с `README.md` и без `docs/`; в `test_entity_name_contract_and_readme` — `нет README.md` вместо `нет docs/README.md`.
+- [x] 3. Минимальный код.
 
   `tools/registry/contracts.py:33-35` — было:
   ```python
@@ -182,26 +182,26 @@
           if entity / ENTITY_README not in repo.files:
               yield Problem(entity, f"нет {ENTITY_README.as_posix()} {README_WHERE}")
   ```
-- [ ] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`.
-- [ ] 5. Перенос README. Каталоги `docs/` — одной командой:
+- [x] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`.
+- [x] 5. Перенос README. Каталоги `docs/` — одной командой:
   ```sh
   mkdir -p contracts/components/scrollList/docs contracts/components/textField/docs contracts/components/image/docs contracts/components/pressable/docs contracts/components/container/docs contracts/components/text/docs contracts/components/badge/docs contracts/core/appearance/docs contracts/core/layout/docs contracts/core/component/docs contracts/core/padding/docs contracts/core/event/docs contracts/foundation/borderWidth/docs contracts/foundation/typographyRole/docs contracts/foundation/spacing/docs contracts/foundation/elevation/docs contracts/foundation/cornerRadius/docs contracts/foundation/size/docs contracts/foundation/icon/docs contracts/foundation/colorRole/docs
   ```
   Затем на каждую из 20 сущностей — отдельной командой `git mv contracts/<слой>/<сущность>/README.md contracts/<слой>/<сущность>/docs/README.md`: `components/` — `scrollList`, `textField`, `image`, `pressable`, `container`, `text`, `badge`; `core/` — `appearance`, `layout`, `component`, `padding`, `event`; `foundation/` — `borderWidth`, `typographyRole`, `spacing`, `elevation`, `cornerRadius`, `size`, `icon`, `colorRole`.
-- [ ] 6. Ссылки в перенесённых README — Edit с `replace_all`:
+- [x] 6. Ссылки в перенесённых README — Edit с `replace_all`:
   - `](samples/` → `](../samples/` в `contracts/components/{badge,container,image,pressable,scrollList,text,textField}/docs/README.md` и `contracts/core/event/docs/README.md`;
   - `](../../../docs/` → `](../../../../docs/` в `contracts/foundation/{colorRole,icon,typographyRole}/docs/README.md`;
   - `](definitions/` → `](../definitions/` в `contracts/foundation/{borderWidth,elevation}/docs/README.md`.
-- [ ] 7. Запустить `python3 tools/sync.py` — `git status --short` не показывает изменённых файлов, кроме файлов этой задачи.
-- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `git grep -nE "(components|core|foundation)/[a-zA-Z]+/README\.md" -- tools contracts tests` — вывода нет.
-- [ ] 9. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`, `ruff check` — `All checks passed!`, `pytest` — `N passed`, порог покрытия пройден.
-- [ ] 10. Коммит — тесты, код и перенос вместе.
+- [x] 7. Запустить `python3 tools/sync.py`, затем `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short` не показывает изменённых файлов, кроме файлов этой задачи: эталоны ABI содержат только объявление `Documentation.behavior`, без текстов README.
+- [x] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `git grep -nE "(components|core|foundation)/[a-zA-Z]+/README\.md" -- tools contracts tests ':!tests/test_collect.py'` — вывода нет (`tests/test_collect.py` правит задача 3 в PR 2).
+- [x] 9. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`, `ruff check` — `All checks passed!`, `pytest` — `N passed`, порог покрытия пройден.
+- [x] 10. Коммит — тесты, код и перенос вместе.
 
 ### Задача 2: Проверка README ищет образцы на уровень выше docs/
 - Изменить: `tools/validation/check_readmes.py:79` — каталог образцов
 - Изменить: `tests/test_check_readmes.py` — README в `docs/`, ссылки от него
 
-- [ ] 1. Падающий тест: `tests/test_check_readmes.py`.
+- [x] 1. Падающий тест: `tests/test_check_readmes.py`.
 
   Строки 9 и 13 — было:
   ```python
@@ -238,8 +238,8 @@
   def test_broken_link(target: str) -> None:
       assert report(f"{INTRO}{WHEN}\n![a]({target})\n") == [f"{README}: ссылка на несуществующий файл {target} {WHERE}"]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_readmes.py --no-cov` — падает только `test_sample_not_in_examples`: `assert [] == ['contracts/components/badge/docs/README.md: в разделе «Примеры» нет ссылки на samples/count.json …']` — образцы ищутся в `docs/samples`.
-- [ ] 3. Минимальный код: `tools/validation/check_readmes.py:79` — было:
+- [x] 2. Запустить `pytest tests/test_check_readmes.py --no-cov` — падает только `test_sample_not_in_examples`: `assert [] == ['contracts/components/badge/docs/README.md: в разделе «Примеры» нет ссылки на samples/count.json …']` — образцы ищутся в `docs/samples`.
+- [x] 3. Минимальный код: `tools/validation/check_readmes.py:79` — было:
   ```python
       for sample in sorted(file for file in repo.files if file.parent == path.parent / "samples"):
   ```
@@ -247,18 +247,18 @@
   ```python
       for sample in sorted(file for file in repo.files if file.parent == path.parent.parent / "samples"):
   ```
-- [ ] 4. Запустить `pytest tests/test_check_readmes.py --no-cov` — `N passed`.
-- [ ] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — `N files already formatted`, `All checks passed!`, `N passed`, `Ошибок нет`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `pytest tests/test_check_readmes.py --no-cov` — `N passed`.
+- [x] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — `N files already formatted`, `All checks passed!`, `N passed`, `Ошибок нет`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
-- [ ] Запустить `test -z "$(git grep -nE '(components|core|foundation)/[a-zA-Z]+/README\.md' -- tools contracts tests)"` — код выхода 0: в коде и контрактах старых путей нет
-- [ ] Что даёт этот PR — проверено: README всех 20 сущностей в `docs/`, `validate.py` его принимает, образцы и ссылки README проверяются от нового места
-- [ ] Крайние случаи обработаны: `README.md` в корне сущности — посторонний файл (`test_foreign_item_of_entity[README.md]`), образец без ссылки в «Примерах» находится от `docs/README.md` (`test_sample_not_in_examples`)
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
+- [x] Запустить `test -z "$(git grep -nE '(components|core|foundation)/[a-zA-Z]+/README\.md' -- tools contracts tests ':!tests/test_collect.py')"` — код выхода 0: в коде и контрактах старых путей нет; `tests/test_collect.py` правит задача 3 в PR 2
+- [x] Что даёт этот PR — проверено: README всех 20 сущностей в `docs/`, `validate.py` его принимает, образцы и ссылки README проверяются от нового места
+- [x] Крайние случаи обработаны: `README.md` в корне сущности — посторонний файл (`test_foreign_item_of_entity[README.md]`), образец без ссылки в «Примерах» находится от `docs/README.md` (`test_sample_not_in_examples`)
 
 ## PR 2: Бандл и генератор читают README из docs/
 **Объём:** `tools/bundling/collect.py`, `tests/test_collect.py`, `ContractReader.kt`, `ContractReaderSpecData.kt`; ≈ 4 файла

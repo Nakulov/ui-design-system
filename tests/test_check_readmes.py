@@ -6,11 +6,11 @@ from validation.check_readmes import SECTIONS, check_readmes
 from validation.repo import Repo
 
 FOLDER = Path("contracts/components/badge")
-README = FOLDER / "README.md"
+README = FOLDER / "docs" / "README.md"
 WHERE = "(docs/project/contracts/files.md, «README сущности»)"
 INTRO = "# Badge\n\nМетка на углу.\n"
 WHEN = "\n## Когда использовать\n\nСчётчик.\n"
-EXAMPLES = "\n## Примеры\n\n- [Счётчик](samples/count.json)\n"
+EXAMPLES = "\n## Примеры\n\n- [Счётчик](../samples/count.json)\n"
 
 
 def report(text: str, *samples: str) -> list[str]:
@@ -73,22 +73,22 @@ def test_code_block(block: str) -> None:
     assert report(f"{INTRO}{WHEN}\n{block}\n") == [f"{README}:{line}: блок кода: в README только код в строке {WHERE}"]
 
 
-@pytest.mark.parametrize("text", [INTRO + WHEN, f"{INTRO}{WHEN}\n[Счётчик](samples/count.json)\n"])
+@pytest.mark.parametrize("text", [INTRO + WHEN, f"{INTRO}{WHEN}\n[Счётчик](../samples/count.json)\n"])
 def test_sample_not_in_examples(text: str) -> None:
     assert report(text, "count") == [f"{README}: в разделе «Примеры» нет ссылки на samples/count.json {WHERE}"]
 
 
 def test_links() -> None:
-    text = "[a](../../../docs/a.md#раздел) [b](#поведение) [c](https://example.com) [d](../badge)"
+    text = "[a](../../../../docs/a.md#раздел) [b](#поведение) [c](https://example.com) [d](../../badge)"
 
     assert report(f"{INTRO}{WHEN}\n{text}\n") == []
 
 
 def test_link_with_encoded_path() -> None:
-    assert report(f"{INTRO}{WHEN}\n[a](<../../../docs/Общий файл.md>)\n") == []
+    assert report(f"{INTRO}{WHEN}\n[a](<../../../../docs/Общий файл.md>)\n") == []
 
 
-@pytest.mark.parametrize("target", ["samples/lost.json", "../../../../a.md"])
+@pytest.mark.parametrize("target", ["../samples/lost.json", "../../../../../a.md"])
 def test_broken_link(target: str) -> None:
     assert report(f"{INTRO}{WHEN}\n![a]({target})\n") == [f"{README}: ссылка на несуществующий файл {target} {WHERE}"]
 

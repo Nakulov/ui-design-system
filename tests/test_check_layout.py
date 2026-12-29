@@ -21,7 +21,14 @@ def folders(path: str) -> list[str]:
 
 
 def test_valid_folders() -> None:
-    names = ("Size.json", "README.md", "figma.json", "definitions/SizeScale.json", "samples/min.json", "demos/all.json")
+    names = (
+        "Size.json",
+        "docs/README.md",
+        "figma.json",
+        "definitions/SizeScale.json",
+        "samples/min.json",
+        "demos/all.json",
+    )
     repo = files(*(f"{ENTITY}/{name}" for name in names))
 
     assert list(check_contract_folders(repo)) == []
@@ -53,12 +60,12 @@ def test_foreign_path(path: str, expected: str) -> None:
     assert folders(path) == [expected]
 
 
-@pytest.mark.parametrize("name", ["notes.md", "old/a.json"])
+@pytest.mark.parametrize("name", ["notes.md", "old/a.json", "README.md"])
 def test_foreign_item_of_entity(name: str) -> None:
     assert folders(f"{ENTITY}/{name}") == [
         (
-            f"{ENTITY}/{Path(name).parts[0]}: посторонний файл сущности, допустимы: Size.json, README.md, docs.json, "
-            f"figma.json, preview.json, definitions/, demos/, samples/ {WHERE}"
+            f"{ENTITY}/{Path(name).parts[0]}: посторонний файл сущности, допустимы: Size.json, docs.json, "
+            f"figma.json, preview.json, definitions/, demos/, docs/, samples/ {WHERE}"
         )
     ]
 
@@ -69,7 +76,7 @@ def test_entity_name_contract_and_readme() -> None:
     ] == [
         "contracts/core/Text_Field: имя каталога сущности не в lowerCamelCase",
         f"contracts/core/Text_Field: нет главного контракта Text_Field.json {WHERE}",
-        f"contracts/core/Text_Field: нет README.md {README_WHERE}",
+        f"contracts/core/Text_Field: нет docs/README.md {README_WHERE}",
     ]
 
 
