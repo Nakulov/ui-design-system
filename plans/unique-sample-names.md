@@ -120,11 +120,11 @@
   - [x] Задача 4: Переименовать именованные образцы и ссылки на них
   - [x] Приёмка
 - PR 3: образец в наборе — по пути от корня
-  - [ ] Задача 5: `collect.py` — ключ образца путь, значение `{ owner, model }`
-  - [ ] Задача 6: Строки страницы Samples — чистый расчёт `sampleCards.ts`
-  - [ ] Задача 7: Плагин читает образцы нового набора
-  - [ ] Задача 8: Формат набора и плагина в документах проекта
-  - [ ] Приёмка
+  - [x] Задача 5: `collect.py` — ключ образца путь, значение `{ owner, model }`
+  - [x] Задача 6: Строки страницы Samples — чистый расчёт `sampleCards.ts`
+  - [x] Задача 7: Плагин читает образцы нового набора
+  - [x] Задача 8: Формат набора и плагина в документах проекта
+  - [x] Приёмка
 - PR 4: ссылки на образцы в данных — путь от корня
   - [ ] Задача 9: Ссылки `sample` в `docs.json` — путь от корня
   - [ ] Задача 10: Ссылки на образцы в `figma.json` — путь от корня
@@ -478,7 +478,7 @@
 - Изменить: `tests/test_collect.py:105,215-222,261-279`
 - Изменить: `spec-versions.json` — `"bundleFormat": "0.21"`
 
-- [ ] 1. Падающий тест. `tests/test_collect.py:105`:
+- [x] 1. Падающий тест. `tests/test_collect.py:105`:
   ```python
       assert list(result["samples"]) == [
           "contracts/components/badge/samples/min.json",
@@ -510,8 +510,8 @@
           "figma"
       ] == {BADGE: {"sample": f"{folder}/b.json"}}
   ```
-- [ ] 2. Запустить `pytest tests/test_collect.py --no-cov` — падает на проверках: `assert ['components/badge/Badge#min', …] == ['contracts/components/badge/samples/min.json', …]`, `{'iconSample': 'a', …} == {'iconSample': 'contracts/components/badge/samples/a.json', …}`.
-- [ ] 3. Минимальный код `tools/bundling/collect.py`:
+- [x] 2. Запустить `pytest tests/test_collect.py --no-cov` — падает на проверках: `assert ['components/badge/Badge#min', …] == ['contracts/components/badge/samples/min.json', …]`, `{'iconSample': 'a', …} == {'iconSample': 'contracts/components/badge/samples/a.json', …}`.
+- [x] 3. Минимальный код `tools/bundling/collect.py`:
   ```python
   def _figma(repo: Repo) -> dict[str, Json]:
       result = {}
@@ -560,16 +560,16 @@
     "bundleFormat": "0.21"
   }
   ```
-- [ ] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`.
-- [ ] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`.
+- [x] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Задача 6: Строки страницы Samples — чистый расчёт `sampleCards.ts`
 - Создать: `figma-plugin/src/sampleCards.ts` — строки Samples по владельцам, подписи карточек
 - Создать: `figma-plugin/src/sampleCards.test.ts`
 - Изменить: `figma-plugin/src/bundle.ts` — новый тип `Sample` (нужен расчёту); поле `samples` меняет задача 7
 
-- [ ] 1. Тест `figma-plugin/src/sampleCards.test.ts`:
+- [x] 1. Тест `figma-plugin/src/sampleCards.test.ts`:
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
@@ -606,11 +606,17 @@
 
   test("подпись — имя файла, сгенерированный помечен", () => {
       assert.equal(sampleLabel(COUNT), "BadgeCountSample");
-      assert.equal(sampleLabel("contracts/components/badge/samples/BadgeSampleMin.json"), "BadgeSampleMin · сгенерирован");
-      assert.equal(sampleLabel("contracts/components/badge/samples/BadgeSampleMax.json"), "BadgeSampleMax · сгенерирован");
+      assert.equal(
+          sampleLabel("contracts/components/badge/samples/BadgeSampleMin.json"),
+          "BadgeSampleMin · сгенерирован",
+      );
+      assert.equal(
+          sampleLabel("contracts/components/badge/samples/BadgeSampleMax.json"),
+          "BadgeSampleMax · сгенерирован",
+      );
   });
   ```
-- [ ] 2. Минимальный код. `bundle.ts` — тип перед `export type Bundle` (поле `samples` пока прежнее, иначе `typecheck` упадёт до задачи 7):
+- [x] 2. Минимальный код. `bundle.ts` — тип перед `export type Bundle` (поле `samples` пока прежнее, иначе `typecheck` упадёт до задачи 7):
   ```ts
   /** Образец: идентификатор публичного контракта сущности и модель из файла (bundle.md, «Образцы»). */
   export type Sample = { owner: Id; model: unknown };
@@ -652,15 +658,15 @@
   }
   ```
   Если `lint` не находит `unicorn/no-array-sort` на этой строке (`Unused oxlint-disable directive`) — убрать комментарий.
-- [ ] 3. После правки: `npm --prefix figma-plugin run format` — код выхода 0. Запустить `node --test figma-plugin/src/sampleCards.test.ts` — `ℹ fail 0`.
-- [ ] 4. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0.
-- [ ] 5. Коммит — тест, `sampleCards.ts` и тип `Sample`.
+- [x] 3. После правки: `npm --prefix figma-plugin run format` — код выхода 0. Запустить `node --test figma-plugin/src/sampleCards.test.ts` — `ℹ fail 0`.
+- [x] 4. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0.
+- [x] 5. Коммит — тест, `sampleCards.ts` и тип `Sample`.
 
 ### Задача 7: Плагин читает образцы нового набора
 - Изменить: `figma-plugin/src/bundle.ts:59`, `figma-plugin/src/defaults.ts:2,24`, `figma-plugin/src/components.ts:146-168`, `figma-plugin/src/documentation.ts:252`, `figma-plugin/src/samples.ts`
 
-- [ ] 1. Тест: не применим — код с Figma API (TS-TEST-2); расчёт строк покрыт в задаче 6, остальное — проверка в Figma.
-- [ ] 2. `bundle.ts:59`:
+- [x] 1. Тест: не применим — код с Figma API (TS-TEST-2); расчёт строк покрыт в задаче 6, остальное — проверка в Figma.
+- [x] 2. `bundle.ts:59`:
   ```ts
       /** Образцы по пути файла от корня репозитория (bundle.md, «Образцы»). */
       samples: Record<string, Sample>;
@@ -675,7 +681,7 @@
   ```ts
           samples: each(bundle.samples, (sample: Sample) => ({ ...sample, model: filler.entry(sample.model) })),
   ```
-- [ ] 3. `components.ts`: импорт `Sample` в существующий `import type { … } from "./bundle";`; вызовы — `variants: this.variants(contract.name, samples),` и `variants: this.variants("text/icon", [[[], project.iconSample]]),`; метод:
+- [x] 3. `components.ts`: импорт `Sample` в существующий `import type { … } from "./bundle";`; вызовы — `variants: this.variants(contract.name, samples),` и `variants: this.variants("text/icon", [[[], project.iconSample]]),`; метод:
   ```ts
       private variants(name: string, samples: [[string, string][], string][]): Variant[] {
           const result: Variant[] = [];
@@ -685,11 +691,11 @@
               const model = found?.model as Model | undefined;
   ```
   (остальное тело без изменений; строка бейзлайна та же — она переехала с прежним приведением `as Model | undefined`)
-- [ ] 4. `documentation.ts:252`:
+- [x] 4. `documentation.ts:252`:
   ```ts
                   (example.demo ? this.element(example.demo, {}) : this.bundle.samples[example.sample!].model) as Model;
   ```
-- [ ] 5. `samples.ts`: удалить `GENERATED` и его JSDoc (строки 20-21 после задачи 2); импорт `import { sampleRows } from "./sampleCards";`; метод `samples()`:
+- [x] 5. `samples.ts`: удалить `GENERATED` и его JSDoc (строки 20-21 после задачи 2); импорт `import { sampleRows } from "./sampleCards";`; метод `samples()`:
   ```ts
       private samples(): Row[] {
           // Образцы публичных контрактов компонентов по владельцам (bundle.md, «Образцы»).
@@ -717,15 +723,15 @@
       }
   ```
   (уходят прежняя группировка и сортировка с бейзлайном `unicorn/no-array-sort`); JSDoc `cards` — `/** Карточки образцов и экранов: подпись (имя файла образца или имя экрана) и отрисованная модель. */`; строка подписи — `this.label(card, label, tokens);`.
-- [ ] 6. После правки: `npm --prefix figma-plugin run format` — код выхода 0.
-- [ ] 7. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
-- [ ] 8. Коммит.
+- [x] 6. После правки: `npm --prefix figma-plugin run format` — код выхода 0.
+- [x] 7. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
+- [x] 8. Коммит.
 
 ### Задача 8: Формат набора и плагина в документах проекта
 - Изменить: `docs/project/architecture/bundle.md:18-19,41,92-95,110-111,132-135`, `docs/project/architecture/figma-plugin.md`, `docs/project/figma/check.md:28`
 
-- [ ] 1. Тест: не применим — текст без логики.
-- [ ] 2. `bundle.md`:
+- [x] 1. Тест: не применим — текст без логики.
+- [x] 2. `bundle.md`:
   - строки 18-19: `2. Вариант, образец или символ указывается после \`#\`: \`themes/default/ColorPalette#gold68\`,` / `   \`components/badge/Badge#count\`, \`foundation/icon/Icon#close\`.` → `2. Вариант или символ указывается после \`#\`: \`themes/default/ColorPalette#gold68\`, \`foundation/icon/Icon#close\`.` / `   Образец — путь файла от корня репозитория ([Образцы](#образцы)).`
   - строка 41: `  "samples": { "components/badge/Badge#count": { "Badge": { "…": "…" } } },` → `  "samples": { "contracts/components/badge/samples/BadgeCountSample.json": { "owner": "components/badge/Badge", "model": { "Badge": { "…": "…" } } } },`
   - «Образцы», пункты 1-2:
@@ -739,24 +745,24 @@
     ```
   - «Отображение в Figma», п. 2 — дописать предложение: `Ссылки на образцы (\`sample\`, \`iconSample\`, значения \`variants\`) — пути от корня, ключи \`samples\`.`
   - «Манифесты документации», п. 2: `…, а \`sample\` — ключом примера в` / `\`samples\` ([Образцы](#образцы)), например \`components/text/Text#label\` для \`label\` в манифесте \`Text\` и для` / `\`Text#label\` в манифесте другого компонента.` → `…; \`sample\` — путь образца от корня, он же ключ в \`samples\` ([Образцы](#образцы)).`
-- [ ] 3. `figma-plugin.md`, таблица «Файлы», после строки `samples.ts`: `| \`sampleCards.ts\` | строки страницы \`Samples\`: образцы компонентов по владельцам, подписи карточек |`
-- [ ] 4. `check.md:28`: `образцы на странице \`Samples\`, карточки \`<Компонент>#<образец>\`.` → `образцы на странице \`Samples\`, карточки подписаны именем файла образца, например \`BadgeCountSample\`.`
-- [ ] 5. Проверки языка: не применимы — Markdown.
-- [ ] 6. Коммит.
+- [x] 3. `figma-plugin.md`, таблица «Файлы», после строки `samples.ts`: `| \`sampleCards.ts\` | строки страницы \`Samples\`: образцы компонентов по владельцам, подписи карточек |`
+- [x] 4. `check.md:28`: `образцы на странице \`Samples\`, карточки \`<Компонент>#<образец>\`.` → `образцы на странице \`Samples\`, карточки подписаны именем файла образца, например \`BadgeCountSample\`.`
+- [x] 5. Проверки языка: не применимы — Markdown.
+- [x] 6. Коммит.
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: в `build/bundle.json` ключи `samples` начинаются с `contracts/`, у каждого значения есть `owner` и `model`; `sample` примеров манифестов и ссылки `figma` — ключи `samples`
-- [ ] Крайние случаи: образцы `core/event` есть в `samples` набора, на странице Samples строки для них нет (тест задачи 6)
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: в `build/bundle.json` ключи `samples` начинаются с `contracts/`, у каждого значения есть `owner` и `model`; `sample` примеров манифестов и ссылки `figma` — ключи `samples`
+- [x] Крайние случаи: образцы `core/event` есть в `samples` набора, на странице Samples строки для них нет (тест задачи 6)
 
 ## PR 4: ссылки на образцы в данных — путь от корня
 **Объём:** 7 `docs.json`, 4 `figma.json` — ссылки путём; `check_documentation.py`, `check_figma.py`, `collect.py` и их тесты; `schemas/docs.schema.json`, `schemas/figma.schema.json`; ≈ 19 файлов

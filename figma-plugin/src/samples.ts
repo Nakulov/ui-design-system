@@ -4,6 +4,7 @@ import type { Bundle, Element, Id } from "./bundle";
 import { COLOR, mark, ref } from "./ids";
 import { Renderer, Tokens } from "./render";
 import { Report } from "./report";
+import { sampleRows } from "./sampleCards";
 
 /** Страница построителя: роль страницы и корня, имя страницы, вид объектов в отчёте. */
 export type Kind = { role: string; name: string; counted: string };
@@ -17,9 +18,6 @@ const CARD_WIDTH = 360;
 const DOCUMENTATION_CARD_WIDTH = 600;
 const CARD_PADDING = 16;
 const LABEL_FONT: FontName = { family: "Inter", style: "Regular" };
-/** Образцы, сгенерированные из контракта: проверяют ветки ядра, а не вид
- *  (docs/project/contracts/layout.md, CTR-LAYOUT-3). */
-const GENERATED = /Sample(?:Min|Max)$/u;
 /** Строка элементов оформления, превью и демонстраций документации (docs/project/figma/documentation.md, «Библиотека оформления»). */
 const DOCUMENTATION = "figma/documentation/elements";
 /** Превью и демонстрации лежат в сущности и подписываются с ней: `Documentation#layout/widthSizing`,
@@ -115,16 +113,12 @@ export class SamplesBuilder {
     }
 
     private samples(): Row[] {
-        // Образцы публичных контрактов компонентов; образцы core — фрагменты модели и не рисуются.
-        const groups = new Map<Id, Row>();
-        for (const [key, model] of Object.entries(this.bundle.samples)) {
-            const contract = key.split("#")[0];
-            if (!contract.startsWith("components/")) continue;
-            const name = this.bundle.contracts[contract].name;
-            const row = groups.get(contract) ?? { id: contract, name, cards: [] };
-            row.cards.push([key, `${name}#${key.split("#")[1]}`, model]);
-            groups.set(contract, row);
-        }
+        // Сэмплы публичных контрактов компонентов по владельцам (bundle.md, «Образцы»).
+        const ordered: Row[] = sampleRows(this.bundle.samples).map((row) => ({
+            id: row.owner,
+            name: this.bundle.contracts[row.owner].name,
+            cards: row.cards.map((card): [string, string, unknown] => [card.key, card.label, card.model]),
+        }));
         const elements = Object.entries(this.bundle.documentation ?? {});
         const documentation: Row = {
             id: DOCUMENTATION,
@@ -138,8 +132,6 @@ export class SamplesBuilder {
                 ),
             ]),
         };
-        // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
-        const ordered = [...groups.values()].sort((a, b) => a.id.localeCompare(b.id));
         // oxlint-disable-next-line unicorn/explicit-length-check -- бейзлайн
         if (documentation.cards.length) ordered.push(documentation);
         return ordered;
@@ -168,7 +160,7 @@ export class SamplesBuilder {
         return root;
     }
 
-    /** Карточки образцов и экранов: подпись (`<Компонент>#<образец>` или имя экрана) и отрисованная модель. */
+    /** Карточки сэмплов и экранов: подпись (имя файла сэмпла или имя экрана) и отрисованная модель. */
     private async cards(row: FrameNode, samples: [string, string, unknown][], tokens: Tokens) {
         const cards = new Map(row.children.filter((n): n is FrameNode => n.type === "FRAME").map((n) => [ref(n), n]));
         // oxlint-disable-next-line no-shadow -- бейзлайн
@@ -201,7 +193,7 @@ export class SamplesBuilder {
             card.cornerRadius = 8;
             card.fills = [this.paint(tokens, "background")];
             card.strokes = [this.paint(tokens, "outline")];
-            this.label(card, GENERATED.test(key) ? `${label} · сгенерирован` : label, tokens);
+            this.label(card, label, tokens);
             // Слои обновляются на месте по месту в модели (docs/project/figma/render.md, «Общие правила»).
             const reuse = new Map<string, SceneNode>();
             // oxlint-disable-next-line unicorn/no-useless-spread -- бейзлайн
