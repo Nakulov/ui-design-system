@@ -29,7 +29,7 @@ internal fun makeReaderFiles(): List<TextFile> {
         TextFile(path = READER_SPACING_PATH, text = READER_SPACING_TEXT),
         TextFile(path = "foundation/spacing/figma.json", text = "[]"),
         TextFile(path = "foundation/spacing/samples/max.json", text = "[]"),
-        TextFile(path = "foundation/spacing/README.md", text = FULL_README),
+        TextFile(path = "foundation/spacing/docs/README.md", text = FULL_README),
     )
 }
 

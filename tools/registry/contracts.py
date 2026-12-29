@@ -30,9 +30,11 @@ SCREENS = (
 DEFINITIONS = "definitions"  # вспомогательные определения (docs/project/contracts/files.md, «Структура каталогов»)
 PREVIEW = "preview.json"  # превью величин foundation (docs/project/figma/documentation.md, «Библиотека оформления»)
 DEMOS = "demos"  # демонстрации core: demos/<имя>.json (docs/project/figma/documentation.md, «Библиотека оформления»)
+DOCS = "docs"  # документация сущности (docs/project/contracts/files.md, «README сущности»)
+ENTITY_README = Path(DOCS, "README.md")  # README от каталога сущности
 # служебные файлы сущности (docs/project/contracts/files.md, «Структура каталогов»)
-SERVICE_FILES = {"README.md", "figma.json", "docs.json", PREVIEW}
-SERVICE_DIRS = {DEFINITIONS, "samples", DEMOS}
+SERVICE_FILES = {"figma.json", "docs.json", PREVIEW}
+SERVICE_DIRS = {DEFINITIONS, "samples", DEMOS, DOCS}
 COMPONENT = "core/component/Component"
 # Роль цвета: в величине закрытой шкалы — только custom (docs/project/contracts/format.md, «Перечисления»).
 COLOR_ROLE = "foundation/colorRole/ColorRole"
@@ -717,14 +719,14 @@ class Registry:  # noqa: D101
 
     def model_errors(self, value, kind, at):  # noqa: ANN001, ANN201
         """Ошибки модели: запись значений (docs/project/contracts/format.md, «Запись значений») и правила дерева
-        (contracts/core/component/README.md, «Поле `id`»;
+        (contracts/core/component/docs/README.md, «Поле `id`»;
         contracts/components/pressable/definitions/PressableStates.json).
         """  # noqa: D205
         yield from self.value_errors(value, kind, at)
         yield from self.tree_errors(value, kind, at)
 
     def tree_errors(self, value, kind, at):  # noqa: ANN001, ANN201, C901
-        """Правила дерева модели, заданные словами (contracts/core/component/README.md, «Поле `id`»;
+        """Правила дерева модели, заданные словами (contracts/core/component/docs/README.md, «Поле `id`»;
         contracts/components/pressable/definitions/PressableStates.json,
         contracts/components/textField/definitions/TextFieldStates.json): `id` уникален в
         дереве, где деревья одного объекта состояний (`PressableStates`, `TextFieldStates`) учитываются по максимуму;
@@ -766,7 +768,7 @@ class Registry:  # noqa: D101
         for duplicate in sorted(n for n, count in total.items() if count > 1):
             yield (
                 f"{at}: id «{duplicate}» встречается больше одного раза "
-                "(contracts/core/component/README.md, «Поле `id`»)"
+                "(contracts/core/component/docs/README.md, «Поле `id`»)"
             )
 
     def state_trees(self, value, kind, at):  # noqa: ANN001, ANN201

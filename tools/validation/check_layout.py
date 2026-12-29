@@ -5,7 +5,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from generation import idea
-from registry.contracts import DEFINITIONS, DEMOS, LOWER_CAMEL, ROOT, SERVICE_DIRS, SERVICE_FILES, pascal
+from registry.contracts import DEFINITIONS, DEMOS, ENTITY_README, LOWER_CAMEL, ROOT, SERVICE_DIRS, SERVICE_FILES, pascal
 from validation.problem import Problem
 from validation.repo import Repo
 from validation.stale import stale
@@ -61,8 +61,8 @@ def check_entities(repo: Repo) -> Iterator[Problem]:
         main = f"{pascal(entity.name)}.json"
         if entity / main not in repo.files:
             yield Problem(entity, f"нет главного контракта {main} {WHERE}")
-        if entity / "README.md" not in repo.files:
-            yield Problem(entity, f"нет README.md {README_WHERE}")
+        if entity / ENTITY_README not in repo.files:
+            yield Problem(entity, f"нет {ENTITY_README.as_posix()} {README_WHERE}")
 
 
 def check_theme_names(repo: Repo) -> Iterator[Problem]:

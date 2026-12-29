@@ -7,6 +7,7 @@ import kotlinx.serialization.json.JsonObject
 
 private const val JSON = ".json"
 private const val DEFINITIONS = "definitions"
+private const val DOCS = "docs"
 private const val ROOT_DEPTH = 3
 private const val DEFINITION_DEPTH = 4
 private const val NOT_OBJECT = "не JSON-объект"
@@ -69,7 +70,7 @@ internal class ContractReader {
             id = "${parts[0]}/${parts[1]}/${parts.last()}",
             root = root,
             isPublic = isPublic,
-            behavior = textsByPath["${parts[0]}/${parts[1]}/${GeneratorFiles.README}"]
+            behavior = textsByPath["${parts[0]}/${parts[1]}/$DOCS/${GeneratorFiles.README}"]
                 ?.takeIf { _ -> isPublic }
                 ?.let { readme -> section.findText(readme) },
         )
