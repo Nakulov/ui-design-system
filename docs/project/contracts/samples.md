@@ -1,24 +1,24 @@
 # Образцы — CTR-SAMPLE
 
-Формат правил — [README.md](README.md#формат-правила). Как генерируются `min.json` и `max.json` — [files.md](files.md#образцы).
+Формат правил — [README.md](README.md#формат-правила). Как генерируются `<Контракт>SampleMin.json` и `<Контракт>SampleMax.json` — [files.md](files.md#образцы).
 
-### CTR-SAMPLE-1. `min.json` и `max.json` — осмысленные модели
+### CTR-SAMPLE-1. `…SampleMin.json` и `…SampleMax.json` — осмысленные модели
 Почему: по ним работают документация и отрисовка в Figma. Строка `value` вместо адреса почты ничего не показывает.
 Проверка: ревью — просмотр обоих файлов
 Значение бессмысленно — добавь подсказку `sample` у типа, свойства или элемента `oneOf`. Сами файлы руками не правятся.
 
 ```json
-// Запрещено — в max.json попадёт строка "value"
+// Запрещено — в TextFieldSampleMax.json попадёт строка "value"
 { "name": "TextFieldValue", "type": "string" }
 
 // Разрешено
 { "name": "TextFieldValue", "type": "string", "sample": "anna@example.com" }
 ```
 
-### CTR-SAMPLE-2. Ветка, которой нет в `max.json`, покрыта именованным образцом
-Почему: `max.json` берёт у `oneOf` один вариант. Остальные без образца никто не отрисует и не проверит.
+### CTR-SAMPLE-2. Ветка, которой нет в `…SampleMax.json`, покрыта именованным образцом
+Почему: `…SampleMax.json` берёт у `oneOf` один вариант. Остальные без образца никто не отрисует и не проверит.
 Проверка: ревью
-Пример: образец с символом у `Image` — `samples/icon.json`, с загружаемой картинкой — `samples/productPhoto.json`.
+Пример: образец с символом у `Image` — `samples/ImageIconSample.json`, с загружаемой картинкой — `samples/ImageProductPhotoSample.json`.
 
 ### CTR-SAMPLE-3. Картинка по адресу — из `assets/images/` или с хостом `.invalid`
 Почему: чужой адрес может исчезнуть, и образец сломается без правок в репозитории.

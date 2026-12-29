@@ -114,7 +114,7 @@
 - PR 1: сгенерированные образцы и правило имён — по CTR-LAYOUT-3
   - [x] Задача 1: Сгенерированные образцы — `<Контракт>SampleMin/Max`
   - [x] Задача 2: Плагин помечает сгенерированный образец по окончанию имени
-  - [ ] Задача 3: Правило CTR-LAYOUT-3 и ссылки на образцы в документах проекта
+  - [x] Задача 3: Правило CTR-LAYOUT-3 и ссылки на образцы в документах проекта
   - [ ] Приёмка
 - PR 2: именованные образцы — `<Контракт><Случай>Sample`
   - [ ] Задача 4: Переименовать именованные образцы и ссылки на них
@@ -347,8 +347,8 @@
 ### Задача 3: Правило CTR-LAYOUT-3 и ссылки на образцы в документах проекта
 - Изменить: `docs/project/contracts/layout.md`, `docs/project/contracts/samples.md`, `docs/project/contracts/files.md`, `docs/project/figma/check.md:40`, `docs/project/architecture/README.md:34`, `docs/project/figma/manifest.md`, `docs/project/figma/figma-json.md`
 
-- [ ] 1. Тест: не применим — текст правил без логики; формат ссылок проверяет `validate.py` (`check_readmes` — цели ссылок в README, к `docs/project/` не применяется), поэтому цели новых ссылок сверить глазами.
-- [ ] 2. `layout.md`:
+- [x] 1. Тест: не применим — текст правил без логики; формат ссылок проверяет `validate.py` (`check_readmes` — цели ссылок в README, к `docs/project/` не применяется), поэтому цели новых ссылок сверить глазами.
+- [x] 2. `layout.md`:
   - строка 13 дерева: `    label.json` → `    TextLabelSample.json`
   - строка 40: `ссылки README на образцы — \`../samples/<случай>.json\`` → `ссылки README на образцы — \`../samples/<имя образца>.json\``
   - строки 49, 55, 57: `[Счётчик](samples/count.json)` → `[Счётчик](samples/BadgeCountSample.json)`; `[Счётчик](../samples/count.json)` → `[Счётчик](../samples/BadgeCountSample.json)`; `    count.json` → `    BadgeCountSample.json`
@@ -375,14 +375,14 @@
     BadgeSampleMax.json
   ```
   ````
-- [ ] 3. `samples.md`:
+- [x] 3. `samples.md`:
   - строка 3: `Как генерируются \`min.json\` и \`max.json\`` → `Как генерируются \`<Контракт>SampleMin.json\` и \`<Контракт>SampleMax.json\``
   - строка 5: `### CTR-SAMPLE-1. \`min.json\` и \`max.json\` — осмысленные модели` → `### CTR-SAMPLE-1. \`…SampleMin.json\` и \`…SampleMax.json\` — осмысленные модели`
   - строка 11: `// Запрещено — в max.json попадёт строка "value"` → `// Запрещено — в TextFieldSampleMax.json попадёт строка "value"`
   - строка 18: `Ветка, которой нет в \`max.json\`` → `Ветка, которой нет в \`…SampleMax.json\``
   - строка 19: `Почему: \`max.json\` берёт` → `Почему: \`…SampleMax.json\` берёт`
   - строка 21: `\`samples/icon.json\`` → `\`samples/ImageIconSample.json\``, `\`samples/productPhoto.json\`` → `\`samples/ImageProductPhotoSample.json\``
-- [ ] 4. `files.md`:
+- [x] 4. `files.md`:
   - строки 33-34: `        min.json` / `        max.json` → `        LayoutSampleMin.json` / `        LayoutSampleMax.json`
   - строки 90-92, таблица:
     ```markdown
@@ -398,19 +398,19 @@
   - строка 100: `4. \`min.json\` и \`max.json\` генерируются из контракта` → `4. Они генерируются из контракта`
   - строка 106: `вложенный компонент — \`min.json\` того же компонента;` → `вложенный компонент — \`…SampleMin.json\` того же компонента;`
   - строка 164: `- [<Что показывает>](../samples/<случай>.json)` → `- [<Что показывает>](../samples/<Контракт><Случай>Sample.json)`
-- [ ] 5. `check.md:40`: `2. Нужен особый случай — временный образец \`samples/<случай>.json\`. До коммита он удаляется. \`min.json\` и \`max.json\` руками не правятся.` → `2. Нужен особый случай — временный образец \`samples/<Контракт><Случай>Sample.json\`. До коммита он удаляется. Сгенерированные \`…SampleMin.json\` и \`…SampleMax.json\` руками не правятся.`
-- [ ] 6. `architecture/README.md:34`: `| \`tools/sync.py\` | обновляет \`min.json\` и \`max.json\`, \`.idea/jsonSchemas.xml\` |` → `| \`tools/sync.py\` | обновляет сгенерированные образцы \`<Контракт>SampleMin.json\` и \`<Контракт>SampleMax.json\`, \`.idea/jsonSchemas.xml\` |`
-- [ ] 7. `manifest.md`:
+- [x] 5. `check.md:40`: `2. Нужен особый случай — временный образец \`samples/<случай>.json\`. До коммита он удаляется. \`min.json\` и \`max.json\` руками не правятся.` → `2. Нужен особый случай — временный образец \`samples/<Контракт><Случай>Sample.json\`. До коммита он удаляется. Сгенерированные \`…SampleMin.json\` и \`…SampleMax.json\` руками не правятся.`
+- [x] 6. `architecture/README.md:34`: `| \`tools/sync.py\` | обновляет \`min.json\` и \`max.json\`, \`.idea/jsonSchemas.xml\` |` → `| \`tools/sync.py\` | обновляет сгенерированные образцы \`<Контракт>SampleMin.json\` и \`<Контракт>SampleMax.json\`, \`.idea/jsonSchemas.xml\` |`
+- [x] 7. `manifest.md`:
   - строки 13, 21, 142: `"sample": "count"` → `"sample": "contracts/components/badge/samples/BadgeCountSample.json"`
   - строка 20: `"sample": "dot"` → `"sample": "contracts/components/badge/samples/BadgeDotSample.json"`
   - строка 148: `| \`sample\` | Имя файла образца без \`.json\` из каталога \`samples/\` компонента; образец другого компонента — \`<Контракт>#<имя>\`, например \`Text#label\`. |` → `| \`sample\` | Путь файла образца от корня репозитория ([CTR-LAYOUT-3](../contracts/layout.md)): образец этого или другого компонента, например \`contracts/components/text/samples/TextLabelSample.json\`. |`
   - строка 154: `Сгенерированные \`min\` и \`max\` проверяют` → `Сгенерированные \`…SampleMin\` и \`…SampleMax\` проверяют`
-- [ ] 8. `figma-json.md`:
+- [x] 8. `figma-json.md`:
   - строки 33-35 примера Badge: `"none": "dot"`, `"text": "count"`, `"image": "icon"` → `"none": "contracts/components/badge/samples/BadgeDotSample.json"`, `"text": "contracts/components/badge/samples/BadgeCountSample.json"`, `"image": "contracts/components/badge/samples/BadgeIconSample.json"`
   - строка 64: `"variants": { "filled": { "false": "emailEmpty", "true": "email" } },` → `"variants": { "filled": { "false": "contracts/components/textField/samples/TextFieldEmailEmptySample.json", "true": "contracts/components/textField/samples/TextFieldEmailSample.json" } },`
   - строки 84-85: `Образец — модель компонента из файла \`samples/<имя>.json\` его каталога ([Образцы](../contracts/files.md#образцы));` / `в файле указывается его имя без расширения.` → `Образец — модель компонента из файла \`samples/\` его каталога ([Образцы](../contracts/files.md#образцы));` / `в файле указывается путь от корня репозитория ([CTR-LAYOUT-3](../contracts/layout.md)), например \`contracts/components/badge/samples/BadgeCountSample.json\`.`
-- [ ] 9. Проверки языка: не применимы — Markdown.
-- [ ] 10. Коммит.
+- [x] 9. Проверки языка: не применимы — Markdown.
+- [x] 10. Коммит.
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — код выхода 0
