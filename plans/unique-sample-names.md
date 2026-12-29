@@ -128,7 +128,7 @@
 - PR 4: ссылки на образцы в данных — путь от корня
   - [x] Задача 9: Ссылки `sample` в `docs.json` — путь от корня
   - [x] Задача 10: Ссылки на образцы в `figma.json` — путь от корня
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка в Figma по `docs/project/figma/check.md` — сценарий в «После завершения» ниже.
@@ -1017,16 +1017,16 @@
 - [x] 6. Коммит — тест, код и данные вместе.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -nE '"(sample|iconSample|none|text|image|resource|remote|false|true)": "' -- 'contracts/*/*/docs.json' 'contracts/*/*/figma.json' | grep -v '": "contracts/'` — вывода нет; `git grep -n '#' -- tools/bundling/collect.py tools/validation/check_documentation.py | grep -i sample` — вывода нет
-- [ ] Крайние случаи: ссылка на образец другого компонента в `docs.json` проходит (тест `test_example_of_other_component`), в `figma.json` — ошибка (тест `test_sample_of_other_component`)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам; `git ls-files 'contracts/**/samples/min.json' 'contracts/**/samples/max.json'` — вывода нет; `updateKotlinAbi` не меняет эталоны
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -nE '"(sample|iconSample|none|text|image|resource|remote|false|true)": "' -- 'contracts/*/*/docs.json' 'contracts/*/*/figma.json' | grep -v '": "contracts/'` — вывода нет; `git grep -n '#' -- tools/bundling/collect.py tools/validation/check_documentation.py | grep -i sample` — вывода нет
+- [x] Крайние случаи: ссылка на образец другого компонента в `docs.json` проходит (тест `test_example_of_other_component`), в `figma.json` — ошибка (тест `test_sample_of_other_component`)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам; `git ls-files 'contracts/**/samples/min.json' 'contracts/**/samples/max.json'` — вывода нет; `updateKotlinAbi` не меняет эталоны
 
 ## Открыто
 - нет
