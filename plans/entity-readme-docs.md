@@ -80,7 +80,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: README сущности лежит в docs/, валидатор его принимает
-  - [ ] Задача 1: Валидатор раскладки ждёт docs/README.md, README перенесены
+  - [x] Задача 1: Валидатор раскладки ждёт docs/README.md, README перенесены
   - [ ] Задача 2: Проверка README ищет образцы на уровень выше docs/
   - [ ] Приёмка
 - PR 2: Бандл и генератор читают README из docs/
@@ -193,7 +193,7 @@
   - `](../../../docs/` → `](../../../../docs/` в `contracts/foundation/{colorRole,icon,typographyRole}/docs/README.md`;
   - `](definitions/` → `](../definitions/` в `contracts/foundation/{borderWidth,elevation}/docs/README.md`.
 - [x] 7. Запустить `python3 tools/sync.py` — `git status --short` не показывает изменённых файлов, кроме файлов этой задачи.
-- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `git grep -nE "(components|core|foundation)/[a-zA-Z]+/README\.md" -- tools contracts tests ':!tests/test_collect.py'` — вывода нет (`tests/test_collect.py` правит задача 3 в PR 2).
+- [x] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `git grep -nE "(components|core|foundation)/[a-zA-Z]+/README\.md" -- tools contracts tests ':!tests/test_collect.py'` — вывода нет (`tests/test_collect.py` правит задача 3 в PR 2).
 - [x] 9. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`, `ruff check` — `All checks passed!`, `pytest` — `N passed`, порог покрытия пройден.
 - [x] 10. Коммит — тесты, код и перенос вместе.
 
