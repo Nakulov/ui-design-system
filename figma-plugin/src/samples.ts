@@ -113,7 +113,7 @@ export class SamplesBuilder {
     }
 
     private samples(): Row[] {
-        // Сэмплы публичных контрактов компонентов по владельцам (bundle.md, «Образцы»).
+        // Образцы публичных контрактов компонентов по владельцам (bundle.md, «Образцы»).
         const ordered: Row[] = sampleRows(this.bundle.samples).map((row) => ({
             id: row.owner,
             name: this.bundle.contracts[row.owner].name,
@@ -160,7 +160,7 @@ export class SamplesBuilder {
         return root;
     }
 
-    /** Карточки сэмплов и экранов: подпись (имя файла сэмпла или имя экрана) и отрисованная модель. */
+    /** Карточки образцов и экранов: подпись (имя файла образца или имя экрана) и отрисованная модель. */
     private async cards(row: FrameNode, samples: [string, string, unknown][], tokens: Tokens) {
         const cards = new Map(row.children.filter((n): n is FrameNode => n.type === "FRAME").map((n) => [ref(n), n]));
         // oxlint-disable-next-line no-shadow -- бейзлайн

@@ -199,6 +199,7 @@ NOT_SAMPLE = "не образец компонента: ожидается пу�
     [
         ("icon", NOT_SAMPLE),
         ("contracts/core/layout/samples/LayoutSampleMin.json", NOT_SAMPLE),
+        ("contracts/components/lost/samples/LostSample.json", NOT_SAMPLE),
         ("contracts/components/image/samples/ImageLostSample.json", "нет файла"),
         (GENERATED_SAMPLE.as_posix(), "сгенерированный образец в документации не используется"),
     ],

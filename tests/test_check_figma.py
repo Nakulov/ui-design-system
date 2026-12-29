@@ -248,6 +248,21 @@ def test_variants() -> None:
     ]
 
 
+def test_variant_of_other_component() -> None:
+    other = Path("contracts/components/text/samples/TextLabelSample.json")
+    main = contract(FOLDER / "Image.json", type="object", extends="Base", properties=[ref("scale", "Scale")])
+    json = {other: {"Text": {}}}
+    figma = {FIGMA: {"$ref": "Image", "variants": {"scale": {"fit": other.as_posix()}}}}
+    repo = Repo(files=frozenset({*json, *figma}), json=json, figma=figma, registry=Registry([main, *HELPERS]))
+
+    assert [str(problem) for problem in check_figma_components(repo)] == [
+        (
+            f"{FIGMA}: variants.scale.fit: «{other.as_posix()}» — не образец Image: "
+            f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
+        )
+    ]
+
+
 def test_variant_with_data() -> None:
     project = {"variants": {"source": {"url": path("icon")}}}
 
