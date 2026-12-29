@@ -121,7 +121,7 @@
   - [x] Приёмка
 - PR 3: образец в наборе — по пути от корня
   - [x] Задача 5: `collect.py` — ключ образца путь, значение `{ owner, model }`
-  - [ ] Задача 6: Строки страницы Samples — чистый расчёт `sampleCards.ts`
+  - [x] Задача 6: Строки страницы Samples — чистый расчёт `sampleCards.ts`
   - [ ] Задача 7: Плагин читает образцы нового набора
   - [ ] Задача 8: Формат набора и плагина в документах проекта
   - [ ] Приёмка
@@ -569,7 +569,7 @@
 - Создать: `figma-plugin/src/sampleCards.test.ts`
 - Изменить: `figma-plugin/src/bundle.ts` — новый тип `Sample` (нужен расчёту); поле `samples` меняет задача 7
 
-- [ ] 1. Тест `figma-plugin/src/sampleCards.test.ts`:
+- [x] 1. Тест `figma-plugin/src/sampleCards.test.ts`:
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
@@ -606,11 +606,17 @@
 
   test("подпись — имя файла, сгенерированный помечен", () => {
       assert.equal(sampleLabel(COUNT), "BadgeCountSample");
-      assert.equal(sampleLabel("contracts/components/badge/samples/BadgeSampleMin.json"), "BadgeSampleMin · сгенерирован");
-      assert.equal(sampleLabel("contracts/components/badge/samples/BadgeSampleMax.json"), "BadgeSampleMax · сгенерирован");
+      assert.equal(
+          sampleLabel("contracts/components/badge/samples/BadgeSampleMin.json"),
+          "BadgeSampleMin · сгенерирован",
+      );
+      assert.equal(
+          sampleLabel("contracts/components/badge/samples/BadgeSampleMax.json"),
+          "BadgeSampleMax · сгенерирован",
+      );
   });
   ```
-- [ ] 2. Минимальный код. `bundle.ts` — тип перед `export type Bundle` (поле `samples` пока прежнее, иначе `typecheck` упадёт до задачи 7):
+- [x] 2. Минимальный код. `bundle.ts` — тип перед `export type Bundle` (поле `samples` пока прежнее, иначе `typecheck` упадёт до задачи 7):
   ```ts
   /** Образец: идентификатор публичного контракта сущности и модель из файла (bundle.md, «Образцы»). */
   export type Sample = { owner: Id; model: unknown };
@@ -652,9 +658,9 @@
   }
   ```
   Если `lint` не находит `unicorn/no-array-sort` на этой строке (`Unused oxlint-disable directive`) — убрать комментарий.
-- [ ] 3. После правки: `npm --prefix figma-plugin run format` — код выхода 0. Запустить `node --test figma-plugin/src/sampleCards.test.ts` — `ℹ fail 0`.
-- [ ] 4. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0.
-- [ ] 5. Коммит — тест, `sampleCards.ts` и тип `Sample`.
+- [x] 3. После правки: `npm --prefix figma-plugin run format` — код выхода 0. Запустить `node --test figma-plugin/src/sampleCards.test.ts` — `ℹ fail 0`.
+- [x] 4. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0.
+- [x] 5. Коммит — тест, `sampleCards.ts` и тип `Sample`.
 
 ### Задача 7: Плагин читает образцы нового набора
 - Изменить: `figma-plugin/src/bundle.ts:59`, `figma-plugin/src/defaults.ts:2,24`, `figma-plugin/src/components.ts:146-168`, `figma-plugin/src/documentation.ts:252`, `figma-plugin/src/samples.ts`

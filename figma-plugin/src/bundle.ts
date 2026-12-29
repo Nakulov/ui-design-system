@@ -47,6 +47,9 @@ export type FigmaProject = { scopes?: string[]; publish?: boolean; [field: strin
 /** Состояние репозитория, из которого собран набор (bundle.md, «Источник»); вне Git — null. */
 export type Source = { commit: string | null; committedAt: string | null; branch: string | null; dirty: boolean };
 
+/** Образец: идентификатор публичного контракта сущности и модель из файла (bundle.md, «Образцы»). */
+export type Sample = { owner: Id; model: unknown };
+
 export type Bundle = {
     specVersions: Record<string, string>;
     source: Source;
