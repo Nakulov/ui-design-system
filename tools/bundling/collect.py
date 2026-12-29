@@ -134,9 +134,31 @@ def _figma(repo: Repo) -> dict[str, Json]:
     result = {}
     for path, data in sorted(repo.figma.items()):
         file = ROOT / path
-        content = {key: item for key, item in data.items() if key != "$ref"}
-        result[ref_id(file, data["$ref"])] = _rewrite_refs(content, file)
+        owner = repo.registry.by_id[ref_id(file, data["$ref"])]
+        content = _sample_refs({key: item for key, item in data.items() if key != "$ref"}, owner)
+        result[owner.id] = _rewrite_refs(content, file)
     return result
+
+
+def _sample_refs(content: dict[str, Json], owner: Contract) -> dict[str, Json]:
+    """Ссылки figma.json на образцы — пути от корня, ключи samples (bundle.md, «Отображение в Figma»).
+
+    Переходно: убирается, когда ссылки в данных станут путями (#486, PR 4).
+    """
+    result = {
+        key: _sample_path(owner, item) if key in ("sample", "iconSample") else item for key, item in content.items()
+    }
+    if "variants" in result:
+        result["variants"] = {
+            name: {value: _sample_path(owner, sample) for value, sample in values.items()}
+            for name, values in result["variants"].items()
+        }
+    return result
+
+
+def _sample_path(owner: Contract, name: str) -> str:
+    """Путь образца от корня по имени файла без .json; переходно, до ссылок путём в данных (#486, PR 4)."""
+    return (owner.entity.relative_to(ROOT) / "samples" / f"{name}.json").as_posix()
 
 
 def _samples(repo: Repo) -> dict[str, Json]:
@@ -144,7 +166,7 @@ def _samples(repo: Repo) -> dict[str, Json]:
     for path, data in sorted(repo.json.items()):
         owner = repo.registry.by_entity.get(ROOT / path.parent.parent)
         if path.parent.name == "samples" and owner is not None:
-            result[f"{owner.id}#{path.stem}"] = data
+            result[path.as_posix()] = {"owner": owner.id, "model": data}
     return result
 
 
@@ -192,4 +214,4 @@ def _example(registry: Registry, owner: Contract, example: dict[str, Json]) -> d
     contract, _, name = example["sample"].rpartition("#")
     if contract:
         owner = next(c for c in registry if c.kind == "public" and c.layer == "components" and c.name == contract)
-    return {**example, "sample": f"{owner.id}#{name}"}
+    return {**example, "sample": _sample_path(owner, name)}

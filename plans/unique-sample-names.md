@@ -120,7 +120,7 @@
   - [x] Задача 4: Переименовать именованные образцы и ссылки на них
   - [x] Приёмка
 - PR 3: образец в наборе — по пути от корня
-  - [ ] Задача 5: `collect.py` — ключ образца путь, значение `{ owner, model }`
+  - [x] Задача 5: `collect.py` — ключ образца путь, значение `{ owner, model }`
   - [ ] Задача 6: Строки страницы Samples — чистый расчёт `sampleCards.ts`
   - [ ] Задача 7: Плагин читает образцы нового набора
   - [ ] Задача 8: Формат набора и плагина в документах проекта
@@ -478,7 +478,7 @@
 - Изменить: `tests/test_collect.py:105,215-222,261-279`
 - Изменить: `spec-versions.json` — `"bundleFormat": "0.21"`
 
-- [ ] 1. Падающий тест. `tests/test_collect.py:105`:
+- [x] 1. Падающий тест. `tests/test_collect.py:105`:
   ```python
       assert list(result["samples"]) == [
           "contracts/components/badge/samples/min.json",
@@ -510,8 +510,8 @@
           "figma"
       ] == {BADGE: {"sample": f"{folder}/b.json"}}
   ```
-- [ ] 2. Запустить `pytest tests/test_collect.py --no-cov` — падает на проверках: `assert ['components/badge/Badge#min', …] == ['contracts/components/badge/samples/min.json', …]`, `{'iconSample': 'a', …} == {'iconSample': 'contracts/components/badge/samples/a.json', …}`.
-- [ ] 3. Минимальный код `tools/bundling/collect.py`:
+- [x] 2. Запустить `pytest tests/test_collect.py --no-cov` — падает на проверках: `assert ['components/badge/Badge#min', …] == ['contracts/components/badge/samples/min.json', …]`, `{'iconSample': 'a', …} == {'iconSample': 'contracts/components/badge/samples/a.json', …}`.
+- [x] 3. Минимальный код `tools/bundling/collect.py`:
   ```python
   def _figma(repo: Repo) -> dict[str, Json]:
       result = {}
@@ -560,9 +560,9 @@
     "bundleFormat": "0.21"
   }
   ```
-- [ ] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`.
-- [ ] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`.
+- [x] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Задача 6: Строки страницы Samples — чистый расчёт `sampleCards.ts`
 - Создать: `figma-plugin/src/sampleCards.ts` — строки Samples по владельцам, подписи карточек
