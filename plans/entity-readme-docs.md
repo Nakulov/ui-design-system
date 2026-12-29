@@ -88,7 +88,7 @@
   - [x] Задача 4: Генератор Kotlin читает «Поведение» из docs/README.md
   - [x] Приёмка
 - PR 3: Правило раскладки записано и ссылки ведут на новое место
-  - [ ] Задача 5: Правила CTR-LAYOUT и раскладка в files.md
+  - [x] Задача 5: Правила CTR-LAYOUT и раскладка в files.md
   - [ ] Задача 6: Ссылки на README сущностей в правилах и плагине
   - [ ] Приёмка
 
@@ -350,7 +350,7 @@
 
 Тест: не применим — правка без логики (тексты правил); проверки языка не применимы.
 
-- [ ] 1. Создать `docs/project/contracts/layout.md`:
+- [x] 1. Создать `docs/project/contracts/layout.md`:
   ````markdown
   # Раскладка каталога сущности — CTR-LAYOUT
 
@@ -411,7 +411,7 @@
       count.json
   ```
   ````
-- [ ] 2. `docs/project/contracts/files.md` — дерево «Структуры каталогов». Было:
+- [x] 2. `docs/project/contracts/files.md` — дерево «Структуры каталогов». Было:
   ```
         Spacing.json     — главный контракт
         README.md
@@ -457,7 +457,7 @@
           README.md
         samples/
   ```
-- [ ] 3. `files.md`, пункты 2, 3, 5. П. 2 — было `совпадает с именем файла.` (конец пункта), стало:
+- [x] 3. `files.md`, пункты 2, 3, 5. П. 2 — было `совпадает с именем файла.` (конец пункта), стало:
   ```
      совпадает с именем файла. Что ещё лежит в корне каталога — [раскладка каталога сущности](layout.md).
   ```
@@ -477,8 +477,8 @@
   ```
      | `docs/`          | Документация сущности: `docs/README.md`.       | [README сущности](#readme-сущности), CTR-LAYOUT-2 в [layout.md](layout.md). |
   ```
-- [ ] 4. `files.md:72` — `../../../contracts/core/component/README.md` → `../../../contracts/core/component/docs/README.md`.
-- [ ] 5. `files.md`, «README сущности». Было:
+- [x] 4. `files.md:72` — `../../../contracts/core/component/README.md` → `../../../contracts/core/component/docs/README.md`.
+- [x] 5. `files.md`, «README сущности». Было:
   ```
   Каждый каталог сущности содержит `README.md`. Он отвечает человеку и агенту на то, чего не видно из контракта: когда
   ```
@@ -487,13 +487,13 @@
   README сущности лежит в `docs/README.md` её каталога ([CTR-LAYOUT-2](layout.md)). Он отвечает человеку и агенту на то, чего не видно из контракта: когда
   ```
   В заготовке было `- [<Что показывает>](samples/<случай>.json) — <на что смотреть>.`, стало `- [<Что показывает>](../samples/<случай>.json) — <на что смотреть>.`
-- [ ] 6. `docs/project/contracts/README.md` — после строки `` | `CTR-FILE` | [files.md](files.md) | ссылки на типы, статусы выпуска, README сущности | `` добавить:
+- [x] 6. `docs/project/contracts/README.md` — после строки `` | `CTR-FILE` | [files.md](files.md) | ссылки на типы, статусы выпуска, README сущности | `` добавить:
   ```
   | `CTR-LAYOUT` | [layout.md](layout.md) | раскладка каталога сущности: корень, документация |
   ```
-- [ ] 7. `docs/project/README.md:9` — `[files.md](contracts/files.md), ` → `[files.md](contracts/files.md), [layout.md](contracts/layout.md), `.
-- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`.
-- [ ] 9. Коммит.
+- [x] 7. `docs/project/README.md:9` — `[files.md](contracts/files.md), ` → `[files.md](contracts/files.md), [layout.md](contracts/layout.md), `.
+- [x] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`.
+- [x] 9. Коммит.
 
 ### Задача 6: Ссылки на README сущностей в правилах и плагине
 - Изменить: `docs/project/contracts/format.md:399`, `docs/project/figma/mapping.md:13`, `docs/project/figma/presets.md:68,70`, `docs/project/figma/render.md:230,249,292,335,342,351` — ссылки
