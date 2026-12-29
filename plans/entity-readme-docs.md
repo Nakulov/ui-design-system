@@ -519,7 +519,7 @@
     ```
 - [x] 2. Запустить `npm --prefix figma-plugin run format` — файлы плагина не меняются, кроме трёх правленых.
 - [x] 3. Запустить `git grep -nE "[/(](components|core|foundation)/[a-zA-Z]+/README\.md" -- ":!plans"` — вывода нет.
-- [x] 4. Запустить `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run format:check`, `npm --prefix figma-plugin run lint` — код выхода 0.
+- [x] 4. Запустить `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run format:check`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin run build` — код выхода 0.
 - [x] 5. Коммит.
 
 ### Приёмка
@@ -529,6 +529,7 @@
 - [x] Запустить `npm --prefix figma-plugin test` — код выхода 0
 - [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
 - [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
 - [x] Что даёт этот PR — проверено: `layout.md` с CTR-LAYOUT-1 и -2, ссылки из `files.md`, `contracts/README.md`, `docs/project/README.md`
 - [x] Крайние случаи обработаны: ссылки с якорями (`#поведение`, `#поле-id`, `#сетка`) сохранили якорь
 - [x] Последний блок: критерии цели из «Обзора» — по пунктам
