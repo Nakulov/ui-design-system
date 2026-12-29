@@ -124,7 +124,7 @@
   - [x] Задача 6: Строки страницы Samples — чистый расчёт `sampleCards.ts`
   - [x] Задача 7: Плагин читает образцы нового набора
   - [x] Задача 8: Формат набора и плагина в документах проекта
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: ссылки на образцы в данных — путь от корня
   - [ ] Задача 9: Ссылки `sample` в `docs.json` — путь от корня
   - [ ] Задача 10: Ссылки на образцы в `figma.json` — путь от корня
@@ -751,18 +751,18 @@
 - [x] 6. Коммит.
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: в `build/bundle.json` ключи `samples` начинаются с `contracts/`, у каждого значения есть `owner` и `model`; `sample` примеров манифестов и ссылки `figma` — ключи `samples`
-- [ ] Крайние случаи: образцы `core/event` есть в `samples` набора, на странице Samples строки для них нет (тест задачи 6)
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: в `build/bundle.json` ключи `samples` начинаются с `contracts/`, у каждого значения есть `owner` и `model`; `sample` примеров манифестов и ссылки `figma` — ключи `samples`
+- [x] Крайние случаи: образцы `core/event` есть в `samples` набора, на странице Samples строки для них нет (тест задачи 6)
 
 ## PR 4: ссылки на образцы в данных — путь от корня
 **Объём:** 7 `docs.json`, 4 `figma.json` — ссылки путём; `check_documentation.py`, `check_figma.py`, `collect.py` и их тесты; `schemas/docs.schema.json`, `schemas/figma.schema.json`; ≈ 19 файлов
