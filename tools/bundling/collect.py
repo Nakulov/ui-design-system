@@ -7,6 +7,7 @@ from registry.contracts import (
     COLOR_ROLE,
     DEFAULT_THEME,
     DEMOS,
+    DOCS,
     FRAMES,
     ICON,
     ROOT,
@@ -158,8 +159,8 @@ def _icons(repo: Repo, values: dict[str, Json]) -> dict[str, Json]:
 def _texts(repo: Repo) -> dict[str, Json]:
     result = {}
     for path, text in sorted(repo.readmes.items()):
-        owner = repo.registry.by_entity.get(ROOT / path.parent)
-        if owner is not None:
+        owner = repo.registry.by_entity.get(ROOT / path.parent.parent)
+        if path.parent.name == DOCS and owner is not None:
             result[owner.id] = _sections(text)
     return result
 

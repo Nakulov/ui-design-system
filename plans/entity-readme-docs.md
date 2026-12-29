@@ -84,9 +84,9 @@
   - [x] Задача 2: Проверка README ищет образцы на уровень выше docs/
   - [x] Приёмка
 - PR 2: Бандл и генератор читают README из docs/
-  - [ ] Задача 3: Тексты бандла берутся из docs/README.md
-  - [ ] Задача 4: Генератор Kotlin читает «Поведение» из docs/README.md
-  - [ ] Приёмка
+  - [x] Задача 3: Тексты бандла берутся из docs/README.md
+  - [x] Задача 4: Генератор Kotlin читает «Поведение» из docs/README.md
+  - [x] Приёмка
 - PR 3: Правило раскладки записано и ссылки ведут на новое место
   - [ ] Задача 5: Правила CTR-LAYOUT и раскладка в files.md
   - [ ] Задача 6: Ссылки на README сущностей в правилах и плагине
@@ -267,7 +267,7 @@
 - Изменить: `tools/bundling/collect.py:6-18,158-163` — владелец README
 - Изменить: `tests/test_collect.py:246-255` — README в `docs/`
 
-- [ ] 1. Падающий тест: `tests/test_collect.py`, `test_texts_by_readme_section` — стало:
+- [x] 1. Падающий тест: `tests/test_collect.py`, `test_texts_by_readme_section` — стало:
   ```python
   def test_texts_by_readme_section() -> None:
       readmes = {
@@ -283,8 +283,8 @@
           TEXT: {},
       }
   ```
-- [ ] 2. Запустить `pytest tests/test_collect.py --no-cov` — падает: `assert {} == {'components/badge/Badge': {...}, 'components/text/Text': {}}` — README в `docs/` не находит владельца.
-- [ ] 3. Минимальный код: `tools/bundling/collect.py` — в импорт из `registry.contracts` после `DEMOS,` добавить строку `    DOCS,`; `_texts` — стало:
+- [x] 2. Запустить `pytest tests/test_collect.py --no-cov` — падает: `assert {} == {'components/badge/Badge': {...}, 'components/text/Text': {}}` — README в `docs/` не находит владельца.
+- [x] 3. Минимальный код: `tools/bundling/collect.py` — в импорт из `registry.contracts` после `DEMOS,` добавить строку `    DOCS,`; `_texts` — стало:
   ```python
   def _texts(repo: Repo) -> dict[str, Json]:
       result = {}
@@ -294,15 +294,15 @@
               result[owner.id] = _sections(text)
       return result
   ```
-- [ ] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`.
-- [ ] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — `N files already formatted`, `All checks passed!`, `N passed`, `Ошибок нет`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`.
+- [x] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — `N files already formatted`, `All checks passed!`, `N passed`, `Ошибок нет`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Задача 4: Генератор Kotlin читает «Поведение» из docs/README.md
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/reading/ContractReader.kt:9,72` — путь README
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/reading/ContractReaderSpecData.kt:32` — README в `docs/`
 
-- [ ] 1. Падающий тест: `ContractReaderSpecData.kt:32` — было:
+- [x] 1. Падающий тест: `ContractReaderSpecData.kt:32` — было:
   ```kotlin
           TextFile(path = "foundation/spacing/README.md", text = FULL_README),
   ```
@@ -310,8 +310,8 @@
   ```kotlin
           TextFile(path = "foundation/spacing/docs/README.md", text = FULL_README),
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — падает случай «файлы: контракт, определение, служебные файлы и образцы»: у `foundation/spacing/Spacing` ожидалось `behavior=<текст «Поведение»>`, а пришло `behavior=null`.
-- [ ] 3. Минимальный код: `ContractReader.kt` — после строки 9 `private const val DEFINITIONS = "definitions"` добавить:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — падает случай «файлы: контракт, определение, служебные файлы и образцы»: у `foundation/spacing/Spacing` ожидалось `behavior=<текст «Поведение»>`, а пришло `behavior=null`.
+- [x] 3. Минимальный код: `ContractReader.kt` — после строки 9 `private const val DEFINITIONS = "definitions"` добавить:
   ```kotlin
   private const val DOCS = "docs"
   ```
@@ -323,21 +323,21 @@
   ```kotlin
               behavior = textsByPath["${parts[0]}/${parts[1]}/$DOCS/${GeneratorFiles.README}"]
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `git status --short kotlin` показывает только файлы этой задачи.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
-- [ ] 7. Коммит — тест и код вместе.
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `git status --short kotlin` показывает только файлы этой задачи.
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` и `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
+- [x] 7. Коммит — тест и код вместе.
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py | grep -q 'texts: 20,'` — код выхода 0: тексты всех 20 README в бандле
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `grep -rl 'behavior = ' kotlin/models/build/generated --include=*.kt | grep -c . | grep -qx 14` — код выхода 0: «Поведение» в 14 моделях, как до переноса
-- [ ] Что даёт этот PR — проверено: бандл и генератор находят README в `docs/`
-- [ ] Крайние случаи обработаны: корневой `README.md` репозитория в тексты не попадает (`test_texts_by_readme_section`)
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py | grep -q 'texts: 20,'` — код выхода 0: тексты всех 20 README в бандле
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `grep -rl 'behavior = ' kotlin/models/build/generated --include=*.kt | grep -c . | grep -qx 14` — код выхода 0: «Поведение» в 14 моделях, как до переноса
+- [x] Что даёт этот PR — проверено: бандл и генератор находят README в `docs/`
+- [x] Крайние случаи обработаны: корневой `README.md` репозитория в тексты не попадает (`test_texts_by_readme_section`)
 
 ## PR 3: Правило раскладки записано и ссылки ведут на новое место
 **Объём:** `docs/project/contracts/layout.md`, `files.md`, `contracts/README.md`, `docs/project/README.md`, `format.md`, `figma/mapping.md`, `figma/presets.md`, `figma/render.md`, `padding.ts`, `sides.ts`, `token.ts`; ≈ 11 файлов

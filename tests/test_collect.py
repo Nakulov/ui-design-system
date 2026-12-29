@@ -245,8 +245,10 @@ def test_presets_and_elements_by_path() -> None:
 def test_texts_by_readme_section() -> None:
     readmes = {
         Path("README.md"): "## Запуск\n",
-        Path("contracts/components/badge/README.md"): "# Badge\n\n## Назначение\n\nМетка.\n\n### Вид\n\n## Варианты\n",
-        Path("contracts/components/text/README.md"): "# Text\n",
+        Path("contracts/components/badge/docs/README.md"): (
+            "# Badge\n\n## Назначение\n\nМетка.\n\n### Вид\n\n## Варианты\n"
+        ),
+        Path("contracts/components/text/docs/README.md"): "# Text\n",
     }
 
     assert bundle(readmes=readmes)["texts"] == {
