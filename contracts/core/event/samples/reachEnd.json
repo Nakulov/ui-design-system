@@ -1,7 +1,0 @@
-{
-  "reachEnd": {
-    "payload": {
-      "action": "loadMoreOrders"
-    }
-  }
-}

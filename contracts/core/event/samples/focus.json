@@ -1,8 +1,0 @@
-{
-  "focus": {
-    "payload": {
-      "action": "trackFieldFocus",
-      "field": "email"
-    }
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "change": {
-    "payload": {
-      "action": "searchQueryChanged"
-    }
-  }
-}

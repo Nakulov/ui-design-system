@@ -1,7 +1,0 @@
-{
-  "unfocus": {
-    "payload": {
-      "action": "validateEmail"
-    }
-  }
-}

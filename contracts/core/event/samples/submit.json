@@ -1,7 +1,0 @@
-{
-  "submit": {
-    "payload": {
-      "action": "login"
-    }
-  }
-}
