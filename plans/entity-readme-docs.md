@@ -84,7 +84,7 @@
   - [x] Задача 2: Проверка README ищет образцы на уровень выше docs/
   - [x] Приёмка
 - PR 2: Бандл и генератор читают README из docs/
-  - [ ] Задача 3: Тексты бандла берутся из docs/README.md
+  - [x] Задача 3: Тексты бандла берутся из docs/README.md
   - [ ] Задача 4: Генератор Kotlin читает «Поведение» из docs/README.md
   - [ ] Приёмка
 - PR 3: Правило раскладки записано и ссылки ведут на новое место
@@ -267,7 +267,7 @@
 - Изменить: `tools/bundling/collect.py:6-18,158-163` — владелец README
 - Изменить: `tests/test_collect.py:246-255` — README в `docs/`
 
-- [ ] 1. Падающий тест: `tests/test_collect.py`, `test_texts_by_readme_section` — стало:
+- [x] 1. Падающий тест: `tests/test_collect.py`, `test_texts_by_readme_section` — стало:
   ```python
   def test_texts_by_readme_section() -> None:
       readmes = {
@@ -283,8 +283,8 @@
           TEXT: {},
       }
   ```
-- [ ] 2. Запустить `pytest tests/test_collect.py --no-cov` — падает: `assert {} == {'components/badge/Badge': {...}, 'components/text/Text': {}}` — README в `docs/` не находит владельца.
-- [ ] 3. Минимальный код: `tools/bundling/collect.py` — в импорт из `registry.contracts` после `DEMOS,` добавить строку `    DOCS,`; `_texts` — стало:
+- [x] 2. Запустить `pytest tests/test_collect.py --no-cov` — падает: `assert {} == {'components/badge/Badge': {...}, 'components/text/Text': {}}` — README в `docs/` не находит владельца.
+- [x] 3. Минимальный код: `tools/bundling/collect.py` — в импорт из `registry.contracts` после `DEMOS,` добавить строку `    DOCS,`; `_texts` — стало:
   ```python
   def _texts(repo: Repo) -> dict[str, Json]:
       result = {}
@@ -294,9 +294,9 @@
               result[owner.id] = _sections(text)
       return result
   ```
-- [ ] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`.
-- [ ] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — `N files already formatted`, `All checks passed!`, `N passed`, `Ошибок нет`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `pytest tests/test_collect.py --no-cov` — `N passed`.
+- [x] 5. Запустить `ruff format`, затем `ruff format --check`, `ruff check`, `pytest`, `python3 tools/validate.py` — `N files already formatted`, `All checks passed!`, `N passed`, `Ошибок нет`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Задача 4: Генератор Kotlin читает «Поведение» из docs/README.md
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/reading/ContractReader.kt:9,72` — путь README
