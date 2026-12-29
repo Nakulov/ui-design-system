@@ -90,7 +90,7 @@
 - PR 3: Правило раскладки записано и ссылки ведут на новое место
   - [x] Задача 5: Правила CTR-LAYOUT и раскладка в files.md
   - [x] Задача 6: Ссылки на README сущностей в правилах и плагине
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Открыть на GitHub каталог любой сущности, например `contracts/components/text/`, и убедиться, что `docs/README.md` открывается, а ссылки «Примеры» ведут на образцы.
@@ -523,16 +523,16 @@
 - [x] 5. Коммит.
 
 ### Приёмка
-- [ ] Запустить `test -z "$(git grep -nE '[/(](components|core|foundation)/[a-zA-Z]+/README\.md' -- ':!plans')"` — код выхода 0: старых путей нет
-- [ ] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `layout.md` с CTR-LAYOUT-1 и -2, ссылки из `files.md`, `contracts/README.md`, `docs/project/README.md`
-- [ ] Крайние случаи обработаны: ссылки с якорями (`#поведение`, `#поле-id`, `#сетка`) сохранили якорь
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `docs/project/contracts/layout.md`, `files.md`, `contracts/README.md`, `docs/project/README.md` — обновлены задачей 5
+- [x] Запустить `test -z "$(git grep -nE '[/(](components|core|foundation)/[a-zA-Z]+/README\.md' -- ':!plans')"` — код выхода 0: старых путей нет
+- [x] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Что даёт этот PR — проверено: `layout.md` с CTR-LAYOUT-1 и -2, ссылки из `files.md`, `contracts/README.md`, `docs/project/README.md`
+- [x] Крайние случаи обработаны: ссылки с якорями (`#поведение`, `#поле-id`, `#сетка`) сохранили якорь
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `docs/project/contracts/layout.md`, `files.md`, `contracts/README.md`, `docs/project/README.md` — обновлены задачей 5
 
 ## Открыто
 - нет
