@@ -118,7 +118,7 @@
   - [x] Приёмка
 - PR 2: именованные образцы — `<Контракт><Случай>Sample`
   - [x] Задача 4: Переименовать именованные образцы и ссылки на них
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: образец в наборе — по пути от корня
   - [ ] Задача 5: `collect.py` — ключ образца путь, значение `{ owner, model }`
   - [ ] Задача 6: Строки страницы Samples — чистый расчёт `sampleCards.ts`
@@ -463,11 +463,11 @@
 - [x] 8. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git ls-files 'contracts/**/samples/*.json' | grep -vE '/[A-Z][A-Za-z0-9]*Sample(Min|Max)?\.json$'` — вывода нет
-- [ ] Крайние случаи: `productCard` у Container и Pressable, `search` у TextField и ScrollList, `icon` у Badge и Image — теперь разные имена: `git ls-files 'contracts/**/samples/*.json' | xargs -n1 basename | sort | uniq -d` — вывода нет
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git ls-files 'contracts/**/samples/*.json' | grep -vE '/[A-Z][A-Za-z0-9]*Sample(Min|Max)?\.json$'` — вывода нет
+- [x] Крайние случаи: `productCard` у Container и Pressable, `search` у TextField и ScrollList, `icon` у Badge и Image — теперь разные имена: `git ls-files 'contracts/**/samples/*.json' | xargs -n1 basename | sort | uniq -d` — вывода нет
 
 ## PR 3: образец в наборе — по пути от корня
 **Объём:** `tools/bundling/collect.py`, `tests/test_collect.py`, `spec-versions.json` — формат набора; `figma-plugin/src/{sampleCards.ts,sampleCards.test.ts,bundle.ts,defaults.ts,components.ts,documentation.ts,samples.ts}` — плагин; `docs/project/architecture/bundle.md`, `figma-plugin.md`, `docs/project/figma/check.md` — описание; ≈ 13 файлов
