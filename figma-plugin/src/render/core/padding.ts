@@ -1,5 +1,5 @@
 // Отступы корня — поля Auto Layout с привязкой к `Spacing` (docs/project/figma/render.md, «Базовая модель»;
-// contracts/core/padding/README.md).
+// contracts/core/padding/docs/README.md).
 import { SPACING } from "../../ids.ts";
 import { assignScale } from "../foundation/scale.ts";
 import type { Env } from "../foundation/tokens.ts";

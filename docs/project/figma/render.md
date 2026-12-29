@@ -227,7 +227,7 @@ SDUI в Figma на моделях из набора: образцах (`samples/
 
 ## Pressable
 
-[`Pressable`](../../../contracts/components/pressable/README.md#поведение) рисуется фреймом: рамка с полями базовой
+[`Pressable`](../../../contracts/components/pressable/docs/README.md#поведение) рисуется фреймом: рамка с полями базовой
 модели и внутри — дерево активного состояния.
 
 1. **Активное состояние** статичной модели: при `enabled = false` — `disabled`, иначе `default`. `pressed` в модели не
@@ -246,7 +246,7 @@ SDUI в Figma на моделях из набора: образцах (`samples/
 
 ## Поле ввода
 
-[`TextField`](../../../contracts/components/textField/README.md#поведение) — Figma-компонент: Component Set `filled` ×
+[`TextField`](../../../contracts/components/textField/docs/README.md#поведение) — Figma-компонент: Component Set `filled` ×
 `state` ([Состояния оформления](mapping.md#состояния-оформления) и
 [Файл Figma-компонента](figma-json.md#файл-figma-компонента)), 6 variant из образцов `emailEmpty` и `email`.
 
@@ -289,7 +289,7 @@ SDUI в Figma на моделях из набора: образцах (`samples/
 
 ## Список
 
-[`ScrollList`](../../../contracts/components/scrollList/README.md#поведение) рисуется двумя фреймами — окном и
+[`ScrollList`](../../../contracts/components/scrollList/docs/README.md#поведение) рисуется двумя фреймами — окном и
 содержимым; каждый элемент — фрейм ячейки внутри содержимого. Прокрутку в прототипе плагин не ставит.
 
 | Модель | Figma |
@@ -332,14 +332,14 @@ SDUI в Figma на моделях из набора: образцах (`samples/
 5. **Доля окна.** Размер ячейки с `viewportFraction` плагин считает при отрисовке: (окно вдоль оси − `padding` −
    `contentPadding`) × `viewportFraction`. Ячейка не следует за ресайзом окна — нужна повторная отрисовка
    ([Общие правила](#общие-правила)). При `hug` окна вдоль оси поле игнорируется: ячейка обнимает компонент
-   ([`ScrollList`](../../../contracts/components/scrollList/README.md#доля-окна)). Значение вне `0 < значение ≤ 1` плагин
+   ([`ScrollList`](../../../contracts/components/scrollList/docs/README.md#доля-окна)). Значение вне `0 < значение ≤ 1` плагин
    рисует как есть и сообщает о нём.
 6. **Сетка.** Содержимое — Auto Layout `GRID`: колонки (`verticalGrid`) поперёк оси делят ширину содержимого поровну
    (FLEX), строки — по самой высокой ячейке (HUG); у `horizontalGrid` — наоборот. Ячейка — FILL поперёк оси и по
    дорожкам своего `span`, вдоль оси — HUG; компонент внутри меряется своим `layout`. Неполная строка — пустые ячейки
    остаются пустыми, колонки не растягиваются.
 7. **Расстановка.** Плагин расставляет ячейки явно (`MANUAL`, `setGridChildPosition`) по
-   [`ScrollList`](../../../contracts/components/scrollList/README.md#сетка): элементы заполняют строки с начала (у
+   [`ScrollList`](../../../contracts/components/scrollList/docs/README.md#сетка): элементы заполняют строки с начала (у
    `horizontalGrid` — столбцы сверху вниз), не поместившийся в остаток строки переносится в новую, `span` больше числа
    колонок прижимается к нему, `header` — на всю строку (весь столбец). `ROW_AUTO_FLOW` не подходит: Figma не переносит
    ячейку с `span` в следующую строку, а отказывает («Column span exceeds grid column count»). Порядок слоёв — порядок
@@ -348,7 +348,7 @@ SDUI в Figma на моделях из набора: образцах (`samples/
    `contentPadding`: столько, сколько помещается колонок не уже `adaptive` с промежутками `columnGap`, не меньше 1; у
    `horizontalGrid` — строк по высоте. Сетка не следует за ресайзом окна — нужна повторная отрисовка
    ([Общие правила](#общие-правила)).
-9. **Страница пейджера** ([`ScrollList`](../../../contracts/components/scrollList/README.md#страницы)). Размер страницы
+9. **Страница пейджера** ([`ScrollList`](../../../contracts/components/scrollList/docs/README.md#страницы)). Размер страницы
    вдоль оси плагин считает при отрисовке: окно вдоль оси − `padding` − `contentPadding`; поперёк оси страница — на всё
    содержимое (FILL), при `hug` окна — по самой большой странице. Компонент в странице меряется своим `layout`.
    Вдоль оси страницы не следуют за ресайзом окна — нужна повторная отрисовка ([Общие правила](#общие-правила)),
