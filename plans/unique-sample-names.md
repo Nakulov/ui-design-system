@@ -113,7 +113,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сгенерированные образцы и правило имён — по CTR-LAYOUT-3
   - [x] Задача 1: Сгенерированные образцы — `<Контракт>SampleMin/Max`
-  - [ ] Задача 2: Плагин помечает сгенерированный образец по окончанию имени
+  - [x] Задача 2: Плагин помечает сгенерированный образец по окончанию имени
   - [ ] Задача 3: Правило CTR-LAYOUT-3 и ссылки на образцы в документах проекта
   - [ ] Приёмка
 - PR 2: именованные образцы — `<Контракт><Случай>Sample`
@@ -329,8 +329,8 @@
 ### Задача 2: Плагин помечает сгенерированный образец по окончанию имени
 - Изменить: `figma-plugin/src/samples.ts:20-22,204`
 
-- [ ] 1. Тест: не применим — `samples.ts` обращается к Figma API (TS-TEST-2); проверка в Figma после PR 3.
-- [ ] 2. Код: строки 20-22 (с комментарием бейзлайна `unicorn/prefer-set-has` — он уходит вместе с массивом):
+- [x] 1. Тест: не применим — `samples.ts` обращается к Figma API (TS-TEST-2); проверка в Figma после PR 3.
+- [x] 2. Код: строки 20-22 (с комментарием бейзлайна `unicorn/prefer-set-has` — он уходит вместе с массивом):
   ```ts
   /** Образцы, сгенерированные из контракта: проверяют ветки ядра, а не вид
    *  (docs/project/contracts/layout.md, CTR-LAYOUT-3). */
@@ -340,9 +340,9 @@
   ```ts
               this.label(card, GENERATED.test(key) ? `${label} · сгенерирован` : label, tokens);
   ```
-- [ ] 3. После правки: `npm --prefix figma-plugin run format` — код выхода 0.
-- [ ] 4. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
-- [ ] 5. Коммит.
+- [x] 3. После правки: `npm --prefix figma-plugin run format` — код выхода 0.
+- [x] 4. Проверки: `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
+- [x] 5. Коммит.
 
 ### Задача 3: Правило CTR-LAYOUT-3 и ссылки на образцы в документах проекта
 - Изменить: `docs/project/contracts/layout.md`, `docs/project/contracts/samples.md`, `docs/project/contracts/files.md`, `docs/project/figma/check.md:40`, `docs/project/architecture/README.md:34`, `docs/project/figma/manifest.md`, `docs/project/figma/figma-json.md`
