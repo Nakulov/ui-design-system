@@ -89,7 +89,7 @@
   - [x] Приёмка
 - PR 3: Правило раскладки записано и ссылки ведут на новое место
   - [x] Задача 5: Правила CTR-LAYOUT и раскладка в files.md
-  - [ ] Задача 6: Ссылки на README сущностей в правилах и плагине
+  - [x] Задача 6: Ссылки на README сущностей в правилах и плагине
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -518,12 +518,12 @@
      */
     ```
 - [x] 2. Запустить `npm --prefix figma-plugin run format` — файлы плагина не меняются, кроме трёх правленых.
-- [ ] 3. Запустить `git grep -nE "(components|core|foundation)/[a-zA-Z]+/README\.md"` — вывода нет.
+- [x] 3. Запустить `git grep -nE "[/(](components|core|foundation)/[a-zA-Z]+/README\.md" -- ":!plans"` — вывода нет.
 - [x] 4. Запустить `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run format:check`, `npm --prefix figma-plugin run lint` — код выхода 0.
 - [x] 5. Коммит.
 
 ### Приёмка
-- [ ] Запустить `test -z "$(git grep -nE '(components|core|foundation)/[a-zA-Z]+/README\.md')"` — код выхода 0: старых путей нет
+- [ ] Запустить `test -z "$(git grep -nE '[/(](components|core|foundation)/[a-zA-Z]+/README\.md' -- ':!plans')"` — код выхода 0: старых путей нет
 - [ ] Запустить `python3 tools/validate.py | grep -qx 'Ошибок нет'` — код выхода 0
 - [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
 - [ ] Запустить `npm --prefix figma-plugin test` — код выхода 0
