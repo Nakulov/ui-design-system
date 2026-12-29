@@ -37,7 +37,7 @@
 
 - [Кнопка с одним деревом](../samples/PressableDefaultOnlySample.json) — при нажатии меняется только подложка.
 - [Другой цвет подписи](../samples/PressablePressedLabelSample.json) — для нажатия задано своё дерево.
-- [Недостаточно средств](../samples/PressableInsufficientFundsSample.json) — у выключенной кнопки другая подпись, нажатие показывает
-  подсказку.
-- [Карточка с кнопкой](../samples/PressableProductCardSample.json) — карточка открывает товар, выключенная кнопка «Нет в наличии» на
-  нажатие не отвечает.
+- [Недостаточно средств](../samples/PressableInsufficientFundsSample.json) — у выключенной кнопки другая подпись,
+  нажатие показывает подсказку.
+- [Карточка с кнопкой](../samples/PressableProductCardSample.json) — карточка открывает товар, выключенная кнопка
+  «Нет в наличии» на нажатие не отвечает.

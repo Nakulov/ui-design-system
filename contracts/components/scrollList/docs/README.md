@@ -68,8 +68,10 @@
 
 - [Экран настроек](../samples/ScrollListSettingsSample.json) — разделы с прилипающими заголовками.
 - [Чат](../samples/ScrollListChatSample.json) — новые сообщения внизу, история подгружается вверх.
-- [Карусель](../samples/ScrollListCarouselSample.json) — карточки по 0,4 окна, после жеста список останавливается на карточке.
-- [Экран поиска](../samples/ScrollListSearchSample.json) — плитки в четыре колонки и строки на всю ширину в одном списке.
+- [Карусель](../samples/ScrollListCarouselSample.json) — карточки по 0,4 окна,
+  после жеста список останавливается на карточке.
+- [Экран поиска](../samples/ScrollListSearchSample.json) — плитки в четыре колонки и строки на всю ширину
+  в одном списке.
 - [Галерея](../samples/ScrollListGallerySample.json) — число колонок зависит от ширины экрана.
 - [Полка](../samples/ScrollListShelfSample.json) — горизонтальная сетка в три строки.
 - [Онбординг](../samples/ScrollListOnboardingSample.json) — видны края соседних страниц, открывается вторая.

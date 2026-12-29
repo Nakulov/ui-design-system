@@ -435,6 +435,7 @@
 - Изменить: README `contracts/core/event/docs/README.md` и `contracts/components/{badge,container,image,pressable,scrollList,text,textField}/docs/README.md`
 - Изменить: `contracts/components/{badge,container,image,pressable,scrollList,text,textField}/docs.json`
 - Изменить: `contracts/components/{badge,text,image,textField}/figma.json`
+- Изменить: `assets/images/README.md` — пути образцов в таблице источников картинок
 
 Таблица имён — `<сущность>`: `<случай>` → `<новое имя>`:
 
