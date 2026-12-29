@@ -117,8 +117,8 @@
   - [x] Задача 3: Правило CTR-LAYOUT-3 и ссылки на образцы в документах проекта
   - [x] Приёмка
 - PR 2: именованные образцы — `<Контракт><Случай>Sample`
-  - [ ] Задача 4: Переименовать именованные образцы и ссылки на них
-  - [ ] Приёмка
+  - [x] Задача 4: Переименовать именованные образцы и ссылки на них
+  - [x] Приёмка
 - PR 3: образец в наборе — по пути от корня
   - [ ] Задача 5: `collect.py` — ключ образца путь, значение `{ owner, model }`
   - [ ] Задача 6: Строки страницы Samples — чистый расчёт `sampleCards.ts`
@@ -435,6 +435,7 @@
 - Изменить: README `contracts/core/event/docs/README.md` и `contracts/components/{badge,container,image,pressable,scrollList,text,textField}/docs/README.md`
 - Изменить: `contracts/components/{badge,container,image,pressable,scrollList,text,textField}/docs.json`
 - Изменить: `contracts/components/{badge,text,image,textField}/figma.json`
+- Изменить: `assets/images/README.md` — пути образцов в таблице источников картинок
 
 Таблица имён — `<сущность>`: `<случай>` → `<новое имя>`:
 
@@ -449,25 +450,25 @@
 | `components/textField` | `amount` → `TextFieldAmountSample`, `disabledFilled` → `TextFieldDisabledFilledSample`, `email` → `TextFieldEmailSample`, `emailEmpty` → `TextFieldEmailEmptySample`, `message` → `TextFieldMessageSample`, `password` → `TextFieldPasswordSample`, `search` → `TextFieldSearchSample`, `smsCode` → `TextFieldSmsCodeSample` |
 | `core/event` | `change` → `EventChangeSample`, `click` → `EventClickSample`, `focus` → `EventFocusSample`, `longPress` → `EventLongPressSample`, `reachEnd` → `EventReachEndSample`, `submit` → `EventSubmitSample`, `unfocus` → `EventUnfocusSample` |
 
-- [ ] 1. Тест: не применим — данные без логики; проверка формата — `validate.py` (README: ссылка на каждый именованный образец и цели ссылок; манифесты и `figma.json`: образец существует).
-- [ ] 2. Переименовать по таблице — по одной команде на файл: `git mv contracts/<сущность>/samples/<случай>.json contracts/<сущность>/samples/<новое имя>.json`, например `git mv contracts/components/badge/samples/count.json contracts/components/badge/samples/BadgeCountSample.json`.
-- [ ] 3. README сущностей из таблицы: каждую цель `../samples/<случай>.json` → `../samples/<новое имя>.json` своей сущности, например в `contracts/components/badge/docs/README.md` `](../samples/count.json)` → `](../samples/BadgeCountSample.json)`. Текст ссылок не меняется.
-- [ ] 4. `docs.json` семи компонентов: каждое `"sample": "<случай>"` → `"sample": "<новое имя>"` своей сущности, например в `contracts/components/badge/docs.json` `"sample": "count"` → `"sample": "BadgeCountSample"`. Ссылок вида `<Контракт>#<имя>` в данных нет (`grep -rn '"sample": "[A-Za-z]*#' contracts` — пусто).
-- [ ] 5. `figma.json`:
+- [x] 1. Тест: не применим — данные без логики; проверка формата — `validate.py` (README: ссылка на каждый именованный образец и цели ссылок; манифесты и `figma.json`: образец существует).
+- [x] 2. Переименовать по таблице — по одной команде на файл: `git mv contracts/<сущность>/samples/<случай>.json contracts/<сущность>/samples/<новое имя>.json`, например `git mv contracts/components/badge/samples/count.json contracts/components/badge/samples/BadgeCountSample.json`.
+- [x] 3. README сущностей из таблицы: каждую цель `../samples/<случай>.json` → `../samples/<новое имя>.json` своей сущности, например в `contracts/components/badge/docs/README.md` `](../samples/count.json)` → `](../samples/BadgeCountSample.json)`. Текст ссылок не меняется.
+- [x] 4. `docs.json` семи компонентов: каждое `"sample": "<случай>"` → `"sample": "<новое имя>"` своей сущности, например в `contracts/components/badge/docs.json` `"sample": "count"` → `"sample": "BadgeCountSample"`. Ссылок вида `<Контракт>#<имя>` в данных нет (`grep -rn '"sample": "[A-Za-z]*#' contracts` — пусто).
+- [x] 5. `figma.json`:
   - `contracts/components/badge/figma.json`: `"none": "dot"` → `"none": "BadgeDotSample"`, `"text": "count"` → `"text": "BadgeCountSample"`, `"image": "icon"` → `"image": "BadgeIconSample"`
   - `contracts/components/text/figma.json`: `"sample": "label"` → `"sample": "TextLabelSample"`, `"iconSample": "iconLabel"` → `"iconSample": "TextIconLabelSample"`
   - `contracts/components/image/figma.json`: `"resource": "icon"` → `"resource": "ImageIconSample"`, `"remote": "productPhoto"` → `"remote": "ImageProductPhotoSample"`
   - `contracts/components/textField/figma.json`: `"false": "emailEmpty"` → `"false": "TextFieldEmailEmptySample"`, `"true": "email"` → `"true": "TextFieldEmailSample"`
-- [ ] 6. После правки: `python3 tools/sync.py` — вывода `обновлён …samples…` нет; `kotlin/gradlew -p kotlin updateKotlinAbi`, затем `git status --porcelain kotlin` — вывода нет.
-- [ ] 7. Проверки: `python3 tools/validate.py` — код выхода 0; `pytest` — `N passed`.
-- [ ] 8. Коммит.
+- [x] 6. После правки: `python3 tools/sync.py` — вывода `обновлён …samples…` нет; `kotlin/gradlew -p kotlin updateKotlinAbi`, затем `git status --porcelain kotlin` — вывода нет.
+- [x] 7. Проверки: `python3 tools/validate.py` — код выхода 0; `pytest` — `N passed`.
+- [x] 8. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git ls-files 'contracts/**/samples/*.json' | grep -vE '/[A-Z][A-Za-z0-9]*Sample(Min|Max)?\.json$'` — вывода нет
-- [ ] Крайние случаи: `productCard` у Container и Pressable, `search` у TextField и ScrollList, `icon` у Badge и Image — теперь разные имена: `git ls-files 'contracts/**/samples/*.json' | xargs -n1 basename | sort | uniq -d` — вывода нет
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git ls-files 'contracts/**/samples/*.json' | grep -vE '/[A-Z][A-Za-z0-9]*Sample(Min|Max)?\.json$'` — вывода нет
+- [x] Крайние случаи: `productCard` у Container и Pressable, `search` у TextField и ScrollList, `icon` у Badge и Image — теперь разные имена: `git ls-files 'contracts/**/samples/*.json' | xargs -n1 basename | sort | uniq -d` — вывода нет
 
 ## PR 3: образец в наборе — по пути от корня
 **Объём:** `tools/bundling/collect.py`, `tests/test_collect.py`, `spec-versions.json` — формат набора; `figma-plugin/src/{sampleCards.ts,sampleCards.test.ts,bundle.ts,defaults.ts,components.ts,documentation.ts,samples.ts}` — плагин; `docs/project/architecture/bundle.md`, `figma-plugin.md`, `docs/project/figma/check.md` — описание; ≈ 13 файлов

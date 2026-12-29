@@ -7,7 +7,7 @@
       "examples": [
         {
           "id": "main",
-          "sample": "count",
+          "sample": "BadgeCountSample",
           "caption": "Счётчик"
         }
       ]
@@ -24,17 +24,17 @@
       "examples": [
         {
           "id": "dot",
-          "sample": "dot",
+          "sample": "BadgeDotSample",
           "caption": "Точка без содержимого"
         },
         {
           "id": "count",
-          "sample": "count",
+          "sample": "BadgeCountSample",
           "caption": "Счётчик"
         },
         {
           "id": "icon",
-          "sample": "icon",
+          "sample": "BadgeIconSample",
           "caption": "Символ"
         }
       ]

@@ -28,7 +28,7 @@
 
 ## Примеры
 
-- [Символ](../samples/icon.json) — крестик в собственном размере.
-- [Фото товара](../samples/productPhoto.json) — `crop`, заглушка, символ ошибки и фон под ними.
-- [Аватар «в сети»](../samples/avatarOnline.json) — круглое фото с точкой у нижнего угла.
-- [Иконка приложения](../samples/appIcon.json) — символ на цветном фоне со счётчиком у верхнего угла.
+- [Символ](../samples/ImageIconSample.json) — крестик в собственном размере.
+- [Фото товара](../samples/ImageProductPhotoSample.json) — `crop`, заглушка, символ ошибки и фон под ними.
+- [Аватар «в сети»](../samples/ImageAvatarOnlineSample.json) — круглое фото с точкой у нижнего угла.
+- [Иконка приложения](../samples/ImageAppIconSample.json) — символ на цветном фоне со счётчиком у верхнего угла.

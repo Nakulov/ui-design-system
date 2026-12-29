@@ -1,7 +1,7 @@
 {
   "$ref": "Text",
-  "sample": "label",
-  "iconSample": "iconLabel",
+  "sample": "TextLabelSample",
+  "iconSample": "TextIconLabelSample",
   "properties": {
     "content": {
       "as": "text"

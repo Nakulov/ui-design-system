@@ -2,8 +2,8 @@
   "$ref": "TextField",
   "variants": {
     "filled": {
-      "false": "emailEmpty",
-      "true": "email"
+      "false": "TextFieldEmailEmptySample",
+      "true": "TextFieldEmailSample"
     }
   },
   "properties": {
