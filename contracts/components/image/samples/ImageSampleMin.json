@@ -1,0 +1,12 @@
+{
+  "Image": {
+    "source": {
+      "resource": {
+        "icon": {
+          "name": "image",
+          "color": "onSurfaceMuted"
+        }
+      }
+    }
+  }
+}

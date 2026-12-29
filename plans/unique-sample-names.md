@@ -112,7 +112,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сгенерированные образцы и правило имён — по CTR-LAYOUT-3
-  - [ ] Задача 1: Сгенерированные образцы — `<Контракт>SampleMin/Max`
+  - [x] Задача 1: Сгенерированные образцы — `<Контракт>SampleMin/Max`
   - [ ] Задача 2: Плагин помечает сгенерированный образец по окончанию имени
   - [ ] Задача 3: Правило CTR-LAYOUT-3 и ссылки на образцы в документах проекта
   - [ ] Приёмка
@@ -147,7 +147,7 @@
 - Переименовать: 16 файлов `samples/min.json`, `samples/max.json`
 - Одна задача, а не две: после переименования `check_readmes` со старым `GENERATED` требует ссылки на `…SampleMin.json`, а с `is_generated` до переименования — на `min.json`; `validate.py` зелёный только при всём вместе.
 
-- [ ] 1. Падающий тест: имена сгенерированных из `contract.name`; в `tests/test_samples.py` импорт — `from generation.samples import generate, required_samples`, в конец файла:
+- [x] 1. Падающий тест: имена сгенерированных из `contract.name`; в `tests/test_samples.py` импорт — `from generation.samples import generate, required_samples`, в конец файла:
   ```python
   def test_required_samples_named_by_main_contract() -> None:
       size = Contract(FOLDER / "Size.json", SIZE)
@@ -202,8 +202,8 @@
   ```python
       assert report(text, "count", "BadgeSampleMin", "BadgeSampleMax") == []
   ```
-- [ ] 2. Запустить `pytest tests/test_samples.py tests/test_check_samples.py tests/test_check_documentation.py tests/test_check_readmes.py --no-cov` — падает на проверках: в `test_full_readme` — `assert ['…README.md: в разделе «Примеры» нет ссылки на samples/BadgeSampleMax.json …', …] == []`; `assert ('min', 'max') == {'min': 'SizeSampleMin.json', 'max': 'SizeSampleMax.json'}`; в `test_check_samples` — в выводе лишние `contracts/components/image/samples/min.json: нет образца: python3 tools/sync.py` и `…/samples/ImageBigSample.json: имя образца не в lowerCamelCase`; в `test_example_of_component[ImageSampleMin]` — нет второго сообщения. `test_contracts.py` в этот запуск не входит: до переименования (шаг 6) он падает на `FileNotFoundError`, это ожидаемо.
-- [ ] 3. Минимальный код. `tools/generation/samples.py` — заголовок и `required_samples`:
+- [x] 2. Запустить `pytest tests/test_samples.py tests/test_check_samples.py tests/test_check_documentation.py tests/test_check_readmes.py --no-cov` — падает на проверках: в `test_full_readme` — `assert ['…README.md: в разделе «Примеры» нет ссылки на samples/BadgeSampleMax.json …', …] == []`; `assert ('min', 'max') == {'min': 'SizeSampleMin.json', 'max': 'SizeSampleMax.json'}`; в `test_check_samples` — в выводе лишние `contracts/components/image/samples/min.json: нет образца: python3 tools/sync.py` и `…/samples/ImageBigSample.json: имя образца не в lowerCamelCase`; в `test_example_of_component[ImageSampleMin]` — нет второго сообщения. `test_contracts.py` в этот запуск не входит: до переименования (шаг 6) он падает на `FileNotFoundError`, это ожидаемо.
+- [x] 3. Минимальный код. `tools/generation/samples.py` — заголовок и `required_samples`:
   ```python
   """Образцы: генерация min и max, формат файлов (docs/project/contracts/files.md, «Образцы»)."""
 
@@ -279,7 +279,7 @@
       if target is None or f"{name}.json" in required_samples(target).values():
           return False
   ```
-- [ ] 4. Тест `is_generated` (новый код: до функции не компилируется, поэтому пишется здесь, после шага 3, и не входит в «падает» шага 2) — в `tests/test_samples.py` импорт `from generation.samples import generate, is_generated, required_samples`, в конец:
+- [x] 4. Тест `is_generated` (новый код: до функции не компилируется, поэтому пишется здесь, после шага 3, и не входит в «падает» шага 2) — в `tests/test_samples.py` импорт `from generation.samples import generate, is_generated, required_samples`, в конец:
   ```python
   @pytest.mark.parametrize("name", ["SizeSampleMin", "SizeSampleMax"])
   def test_generated_sample(name: str) -> None:
@@ -290,7 +290,7 @@
   def test_named_sample_not_generated(name: str) -> None:
       assert not is_generated(FOLDER / f"samples/{name}.json")
   ```
-- [ ] 5. Минимальный код, сгенерированные в README. `tools/generation/samples.py` — импорты и функция под `required_samples`:
+- [x] 5. Минимальный код, сгенерированные в README. `tools/generation/samples.py` — импорты и функция под `required_samples`:
   ```python
   import json
   from pathlib import Path
@@ -317,14 +317,14 @@
   ```python
           if not is_generated(sample) and sample not in shown:
   ```
-- [ ] 6. Переименовать сгенерированные — по одной команде `git mv` на файл, для `<сущность>/<Контракт>` из списка: `components/badge/Badge`, `components/container/Container`, `components/image/Image`, `components/pressable/Pressable`, `components/scrollList/ScrollList`, `components/text/Text`, `components/textField/TextField`, `core/layout/Layout`:
+- [x] 6. Переименовать сгенерированные — по одной команде `git mv` на файл, для `<сущность>/<Контракт>` из списка: `components/badge/Badge`, `components/container/Container`, `components/image/Image`, `components/pressable/Pressable`, `components/scrollList/ScrollList`, `components/text/Text`, `components/textField/TextField`, `core/layout/Layout`:
   `git mv contracts/<сущность>/samples/min.json contracts/<сущность>/samples/<Контракт>SampleMin.json` и
   `git mv contracts/<сущность>/samples/max.json contracts/<сущность>/samples/<Контракт>SampleMax.json`, например
   `git mv contracts/components/badge/samples/min.json contracts/components/badge/samples/BadgeSampleMin.json`.
-- [ ] 7. После правки: `python3 tools/sync.py` — вывода `обновлён …samples…` нет (переименованные совпадают с генератором); `ruff format` — код выхода 0.
-- [ ] 8. Запустить `pytest tests/test_samples.py tests/test_check_samples.py tests/test_check_documentation.py tests/test_check_readmes.py tests/test_contracts.py --no-cov` — `N passed`.
-- [ ] 9. Проверки: `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
-- [ ] 10. Коммит — тесты, код и переименования вместе.
+- [x] 7. После правки: `python3 tools/sync.py` — вывода `обновлён …samples…` нет (переименованные совпадают с генератором); `ruff format` — код выхода 0.
+- [x] 8. Запустить `pytest tests/test_samples.py tests/test_check_samples.py tests/test_check_documentation.py tests/test_check_readmes.py tests/test_contracts.py --no-cov` — `N passed`.
+- [x] 9. Проверки: `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0.
+- [x] 10. Коммит — тесты, код и переименования вместе.
 
 ### Задача 2: Плагин помечает сгенерированный образец по окончанию имени
 - Изменить: `figma-plugin/src/samples.ts:20-22,204`

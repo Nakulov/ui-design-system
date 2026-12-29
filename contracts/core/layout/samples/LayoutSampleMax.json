@@ -1,0 +1,21 @@
+{
+  "width": {
+    "sizing": "hug",
+    "min": "xs",
+    "max": {
+      "custom": {
+        "value": 240
+      }
+    }
+  },
+  "height": {
+    "sizing": "hug",
+    "min": "xs",
+    "max": {
+      "custom": {
+        "value": 240
+      }
+    }
+  },
+  "position": "flow"
+}

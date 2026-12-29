@@ -205,7 +205,7 @@ def test_not_less_than_compares_defaults() -> None:
 
 def test_text_field_lines() -> None:
     registry = load_registry()
-    model = json.loads((CONTRACTS / "components/textField/samples/min.json").read_text(encoding="utf-8"))
+    model = json.loads((CONTRACTS / "components/textField/samples/TextFieldSampleMin.json").read_text(encoding="utf-8"))
     model["TextField"]["lines"] = {"multi": {"min": 5, "max": {"count": 3}}}
 
     assert list(registry.model_errors(model, registry.by_id[COMPONENT], "model")) == [

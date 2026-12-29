@@ -1,0 +1,22 @@
+{
+  "TextField": {
+    "appearance": {
+      "focusable": {
+        "default": {},
+        "focused": {},
+        "disabled": {}
+      }
+    },
+    "typography": "bodyLarge",
+    "color": {
+      "default": {
+        "solid": "onSurface"
+      },
+      "disabled": {
+        "solid": "onSurfaceMuted"
+      }
+    },
+    "alignment": "start",
+    "cursorColor": "primary"
+  }
+}

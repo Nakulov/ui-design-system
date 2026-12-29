@@ -1,8 +1,12 @@
 """Образцы: генерация min и max, формат файлов (docs/project/contracts/files.md, «Образцы»)."""
 
 import json
+from pathlib import Path
 
-from registry.contracts import NAMED, has_default, takes_no_items
+from registry.contracts import NAMED, Contract, has_default, takes_no_items
+
+# Окончание имени сгенерированного образца по режиму генерации (docs/project/contracts/layout.md, CTR-LAYOUT-3).
+GENERATED = {"min": "SampleMin", "max": "SampleMax"}
 
 # Величины-заглушки примитивных типов без подсказки sample; name — имя ближайшего свойства или варианта
 # (docs/project/contracts/files.md, «Образцы»).
@@ -21,11 +25,37 @@ def dumps(value):  # noqa: ANN001, ANN201
     return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
 
 
-def required_samples(contract):  # noqa: ANN001, ANN201
-    """Образцы, которые генерируются для публичного контракта: min и max у object (у base их нет по типу)."""
+def required_samples(contract: Contract) -> dict[str, str]:
+    """Возвращает сгенерированные образцы публичного контракта.
+
+    У object — min и max, у base их нет по типу. Имя файла — имя главного контракта и окончание режима
+    (docs/project/contracts/layout.md, CTR-LAYOUT-3).
+
+    Args:
+        contract: Контракт реестра.
+
+    Returns:
+        Режим генерации → имя файла в samples/, например {"min": "BadgeSampleMin.json"}; пусто, если образцы
+        не генерируются.
+    """
     if contract.kind == "public" and contract.type == "object":
-        return ("min", "max")
-    return ()
+        return {mode: f"{contract.name}{ending}.json" for mode, ending in GENERATED.items()}
+    return {}
+
+
+def is_generated(path: Path) -> bool:
+    """Проверяет, сгенерирован ли образец: имя кончается на SampleMin или SampleMax.
+
+    Окончание однозначно: имя именованного образца кончается на Sample (docs/project/contracts/layout.md,
+    CTR-LAYOUT-3).
+
+    Args:
+        path: Путь файла образца.
+
+    Returns:
+        True, если образец пишет sync.py.
+    """
+    return path.stem.endswith(tuple(GENERATED.values()))
 
 
 def generate(registry, contract, mode):  # noqa: ANN001, ANN201, C901

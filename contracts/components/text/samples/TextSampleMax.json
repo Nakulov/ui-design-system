@@ -1,0 +1,122 @@
+{
+  "Text": {
+    "id": "checkout.payButton",
+    "testId": "checkout.payButton",
+    "layout": {
+      "width": {
+        "sizing": "hug",
+        "min": "xs",
+        "max": {
+          "custom": {
+            "value": 240
+          }
+        }
+      },
+      "height": {
+        "sizing": "hug",
+        "min": "xs",
+        "max": {
+          "custom": {
+            "value": 240
+          }
+        }
+      },
+      "position": "flow"
+    },
+    "padding": {
+      "symmetric": {
+        "horizontal": "m",
+        "vertical": "m"
+      }
+    },
+    "appearance": {
+      "plain": {
+        "background": {
+          "solid": "surface2"
+        },
+        "shadow": "s",
+        "cornerRadius": "m",
+        "stroke": {
+          "width": "s",
+          "color": "outline"
+        },
+        "overlay": {
+          "solid": "overlayPressed"
+        },
+        "clip": true
+      }
+    },
+    "indicators": [
+      {
+        "anchor": "topEnd",
+        "content": {
+          "Badge": {
+            "layout": {
+              "width": {
+                "sizing": {
+                  "fixed": "xs2"
+                }
+              },
+              "height": {
+                "sizing": {
+                  "fixed": "xs2"
+                }
+              },
+              "position": "flow"
+            },
+            "padding": {
+              "all": "zero"
+            },
+            "appearance": {
+              "plain": {
+                "background": {
+                  "solid": "error"
+                },
+                "cornerRadius": "full"
+              }
+            }
+          }
+        },
+        "gap": "xs2"
+      }
+    ],
+    "events": [
+      {
+        "click": {
+          "payload": {
+            "action": "payload"
+          }
+        }
+      }
+    ],
+    "content": {
+      "rich": {
+        "spans": [
+          {
+            "text": {
+              "value": "Осенняя распродажа",
+              "typography": "bodyMedium",
+              "color": "primary",
+              "decoration": "underline",
+              "click": {
+                "payload": {
+                  "action": "payload"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "typography": "bodyMedium",
+    "color": {
+      "solid": "onSurface"
+    },
+    "decoration": "underline",
+    "alignment": "start",
+    "maxLines": {
+      "count": 2
+    },
+    "truncation": "end"
+  }
+}

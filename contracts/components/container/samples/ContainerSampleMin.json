@@ -1,0 +1,10 @@
+{
+  "Container": {
+    "arrangement": {
+      "horizontal": {
+        "alignment": "center",
+        "distribution": "spaceBetween"
+      }
+    }
+  }
+}
