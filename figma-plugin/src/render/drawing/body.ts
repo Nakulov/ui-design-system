@@ -9,7 +9,7 @@ import { finishRoot, shownOf } from "./root.ts";
 import type { Drawn } from "./run.ts";
 
 /**
- * Фрейм тела: Figma-компонент — корень своего образца (docs/project/figma/figma-json.md, «Образцы»), в том числе
+ * Фрейм тела: Figma-компонент — корень своего образца (docs/project/figma/figma-json.md, «Сэмплы»), в том числе
  * `text/icon` с другим `ref`; прежний фрейм того же контракта; иначе новый.
  */
 function bodyFrame(node: Drawn): FrameNode | ComponentNode {

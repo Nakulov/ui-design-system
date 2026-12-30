@@ -1,6 +1,6 @@
 /* oxlint-disable max-lines -- бейзлайн */
 // Страница Components: Figma-компоненты библиотеки из тел образцов (docs/project/figma/mapping.md, «Компоненты»,
-// «Состояния оформления», «Variant в Component Set»; docs/project/figma/figma-json.md, «Образцы»;
+// «Состояния оформления», «Variant в Component Set»; docs/project/figma/figma-json.md, «Сэмплы»;
 // docs/project/figma/update.md, «Правила»).
 import type { Bundle, Id, Sample } from "./bundle";
 import { mark, ref } from "./ids";
@@ -327,12 +327,12 @@ export class ComponentsBuilder {
     }
 
     /** Свойства Figma на слоях с местами `text`, `icon`, `leadingIcon`, `trailingIcon`
-     * (docs/project/figma/figma-json.md, «Образцы»). */
+     * (docs/project/figma/figma-json.md, «Сэмплы»). */
     private async properties(owner: ComponentNode | ComponentSetNode, nodes: ComponentNode[], target: Target) {
         const isIcon = target.name === "text/icon";
         // Значение свойства Figma одно на весь Component Set: его задаёт первый variant со слоем, variant с другим значением
         // получает своё свойство `<имя> (<значения variant>)`
-        // (docs/project/figma/figma-json.md, «Образцы»).
+        // (docs/project/figma/figma-json.md, «Сэмплы»).
         const first = new Map<string, string | boolean>();
         const property = TEXT_PROPERTY.get(target.contract);
         let unbound = false;

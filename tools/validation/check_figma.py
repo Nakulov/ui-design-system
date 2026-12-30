@@ -200,20 +200,20 @@ def _field_messages(component: _Component) -> Iterator[str]:
 def _sample_messages(component: _Component, reference: str, at: str) -> Iterator[str]:
     """Сэмпл — файл из samples/ этого компонента, его корень — без индикаторов.
 
-    Правило — docs/project/figma/figma-json.md, «Образцы».
+    Правило — docs/project/figma/figma-json.md, «Сэмплы».
     """
     folder = _samples_folder(component)
     if Path(reference).parent != folder:
         yield (
             f"{at}: «{reference}» — не сэмпл {component.contract.name}: "
-            f"ожидается путь {folder.as_posix()}/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
+            f"ожидается путь {folder.as_posix()}/<имя>.json (docs/project/figma/figma-json.md, «Сэмплы»)"
         )
     elif Path(reference) not in component.repo.files:
         yield f"{at}: нет сэмпла {reference}"
     elif "indicators" in _model(component, reference):
         yield (
             f"{at}: сэмпл {reference} с индикаторами: они в Figma-компоненты не входят "
-            "(docs/project/figma/figma-json.md, «Образцы»)"
+            "(docs/project/figma/figma-json.md, «Сэмплы»)"
         )
 
 

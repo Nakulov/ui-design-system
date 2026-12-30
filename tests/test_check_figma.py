@@ -210,7 +210,7 @@ def test_sample_with_indicators() -> None:
     assert component({"sample": path("icon")}, samples={"icon": {"indicators": []}}) == [
         (
             f"{FIGMA}: sample: сэмпл {path('icon')} с индикаторами: они в Figma-компоненты не входят "
-            "(docs/project/figma/figma-json.md, «Образцы»)"
+            "(docs/project/figma/figma-json.md, «Сэмплы»)"
         )
     ]
 
@@ -221,7 +221,7 @@ def test_sample_of_other_component() -> None:
     assert component({"sample": other}) == [
         (
             f"{FIGMA}: sample: «{other}» — не сэмпл Image: "
-            f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
+            f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Сэмплы»)"
         )
     ]
 
@@ -258,7 +258,7 @@ def test_variant_of_other_component() -> None:
     assert [str(problem) for problem in check_figma_components(repo)] == [
         (
             f"{FIGMA}: variants.scale.fit: «{other.as_posix()}» — не сэмпл Image: "
-            f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
+            f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Сэмплы»)"
         )
     ]
 
