@@ -335,6 +335,18 @@ def test_value_type() -> None:
     assert broken.value_type(broken.by_id["foundation/size/SizeScale"]) is None
 
 
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    [
+        ("contracts/foundation/color/ColorRole.json", "public"),
+        ("contracts/foundation/color/definitions/ThemedColor.json", "helper"),
+        ("themes/default/ColorPalette.json", "internal"),
+    ],
+)
+def test_kind(path: str, expected: str) -> None:
+    assert Contract(ROOT / path, {"name": Path(path).stem}).kind == expected
+
+
 COLOR_FOLDER = ROOT / "contracts/foundation/colorRole"
 THEMED = {
     "name": "ThemedColor",

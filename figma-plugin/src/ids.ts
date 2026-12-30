@@ -23,15 +23,6 @@ export function mark(node: WritablePluginData, value: string, key = "ref") {
     node.setSharedPluginData(NAMESPACE, key, value);
 }
 
-/**
- * Главный контракт сущности: `<слой>/<сущность>/<Имя>`, имя — имя каталога сущности с заглавной
- * (docs/project/figma/update.md, «Идентификация объектов»).
- */
-export function isMain(id: string): boolean {
-    const [, entity, name] = id.split("/");
-    return entity !== undefined && name === entity[0].toUpperCase() + entity.slice(1);
-}
-
 /** Префикс имён в Figma: имя контракта в lowerCamelCase без суффикса Role (`spacing/xs2`, `color/primary`). */
 export function prefix(contractName: string): string {
     // oxlint-disable-next-line require-unicode-regexp -- бейзлайн

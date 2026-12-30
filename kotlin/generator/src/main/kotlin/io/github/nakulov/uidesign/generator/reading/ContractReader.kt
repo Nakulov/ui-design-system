@@ -18,9 +18,9 @@ private val SERVICE_FILES = setOf(
     "preview.json",
 )
 
-// Пути — от папки contracts/: <слой>/<сущность>/<Имя>.json и <слой>/<сущность>/definitions/<Имя>.json
-// (docs/project/contracts/files.md); из README сущности — «Поведение» главного контракта. Неизвестное поле, вид, тип
-// или статус — ошибка с местом, а не пропуск.
+// Пути — от папки contracts/: <слой>/<сущность>/<Имя>.json — главный контракт
+// и <слой>/<сущность>/definitions/<Имя>.json (docs/project/contracts/files.md); из README сущности — «Поведение»
+// главного контракта. Неизвестное поле, вид, тип или статус — ошибка с местом, а не пропуск.
 internal class ContractReader {
 
     private val section = BehaviorSection()
@@ -64,8 +64,8 @@ internal class ContractReader {
             file = path,
             place = "",
         )
-        val entityName = parts[1].replaceFirstChar { char -> char.uppercaseChar() }
-        val isPublic = parts.size == ROOT_DEPTH && parts.last() == entityName
+        // Главный контракт — единственный в корне сущности; имя может отличаться от каталога: color/ColorRole.json.
+        val isPublic = parts.size == ROOT_DEPTH
         val source = ContractSource(
             id = "${parts[0]}/${parts[1]}/${parts.last()}",
             root = root,

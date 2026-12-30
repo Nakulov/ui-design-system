@@ -104,12 +104,12 @@ PR 5 — тексты называют новые адреса:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: главный контракт определяется по месту файла
-  - [ ] Задача 1: валидатор раскладки находит главный контракт по месту
-  - [ ] Задача 2: `Contract.kind` по месту файла
-  - [ ] Задача 3: `isPublic` генератора Kotlin по месту файла
-  - [ ] Задача 4: страницы документации foundation без `isMain`
-  - [ ] Задача 5: правила CTR-LAYOUT-1 и «Структура каталогов» п. 2
-  - [ ] Приёмка
+  - [x] Задача 1: валидатор раскладки находит главный контракт по месту
+  - [x] Задача 2: `Contract.kind` по месту файла
+  - [x] Задача 3: `isPublic` генератора Kotlin по месту файла
+  - [x] Задача 4: страницы документации foundation без `isMain`
+  - [x] Задача 5: правила CTR-LAYOUT-1 и «Структура каталогов» п. 2
+  - [x] Приёмка
 - PR 2: синтетические тестовые данные называют папку `color`
   - [ ] Задача 6: тестовые данные Python и генератора Kotlin на `foundation/color`
   - [ ] Приёмка
@@ -135,7 +135,7 @@ PR 5 — тексты называют новые адреса:
 
 Изменение поведения.
 
-- [ ] 1. Падающие тесты: в `tests/test_check_layout.py` заменить `test_foreign_item_of_entity` и `test_entity_name_contract_and_readme` и добавить два теста после `test_entity_name_contract_and_readme`:
+- [x] 1. Падающие тесты: в `tests/test_check_layout.py` заменить `test_foreign_item_of_entity` и `test_entity_name_contract_and_readme` и добавить два теста после `test_entity_name_contract_and_readme`:
   ```python
   @pytest.mark.parametrize("name", ["notes.md", "old/a.json", "README.md", "size.json", "Size.values.json"])
   def test_foreign_item_of_entity(name: str) -> None:
@@ -171,8 +171,8 @@ PR 5 — тексты называют новые адреса:
           f"{ENTITY}: в корне больше одного контракта: Size.json, SizeScale.json {WHERE}"
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает на проверках: `test_foreign_item_of_entity` — `допустимы: Size.json, …` вместо `допустимы: <Имя>.json, …`; `test_entity_name_contract_and_readme` — `нет главного контракта Text_Field.json`; `test_main_contract_named_not_by_folder` — `assert [Problem(...посторонний файл сущности...)] == []`; `test_more_than_one_contract_in_root` — `assert [] == [...]`
-- [ ] 3. Минимальный код в `tools/validation/check_layout.py`:
+- [x] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает на проверках: `test_foreign_item_of_entity` — `допустимы: Size.json, …` вместо `допустимы: <Имя>.json, …`; `test_entity_name_contract_and_readme` — `нет главного контракта Text_Field.json`; `test_main_contract_named_not_by_folder` — `assert [Problem(...посторонний файл сущности...)] == []`; `test_more_than_one_contract_in_root` — `assert [] == [...]`
+- [x] 3. Минимальный код в `tools/validation/check_layout.py`:
   - строка 8 — убрать `pascal` из импорта:
     ```python
     from registry.contracts import DEFINITIONS, DEMOS, ENTITY_README, LOWER_CAMEL, ROOT, SERVICE_DIRS, SERVICE_FILES
@@ -215,9 +215,9 @@ PR 5 — тексты называют новые адреса:
         return sorted(path.name for path in repo.files if path.parent == entity and _is_contract(path))
     ```
   - докстринг `check_entities` — «Проверяет каждую сущность: имя каталога, единственный контракт в корне и README.»
-- [ ] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0
-- [ ] 6. Коммит — тест и код вместе: «Валидатор находит главный контракт по месту файла»
+- [x] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0
+- [x] 6. Коммит — тест и код вместе: «Валидатор находит главный контракт по месту файла»
 
 ### Задача 2: `Contract.kind` по месту файла
 - Изменить: `tools/registry/contracts.py:207-208,326` — `kind`, удалить `pascal`
@@ -225,7 +225,7 @@ PR 5 — тексты называют новые адреса:
 
 Изменение поведения.
 
-- [ ] 1. Падающий тест: в `tests/test_contracts.py` после `test_value_type` добавить:
+- [x] 1. Падающий тест: в `tests/test_contracts.py` после `test_value_type` добавить:
   ```python
   @pytest.mark.parametrize(
       ("path", "expected"),
@@ -238,8 +238,8 @@ PR 5 — тексты называют новые адреса:
   def test_kind(path: str, expected: str) -> None:
       assert Contract(ROOT / path, {"name": Path(path).stem}).kind == expected
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `test_kind[contracts/foundation/color/ColorRole.json-public]` — `AssertionError: assert 'helper' == 'public'`
-- [ ] 3. Минимальный код в `tools/registry/contracts.py`:
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `test_kind[contracts/foundation/color/ColorRole.json-public]` — `AssertionError: assert 'helper' == 'public'`
+- [x] 3. Минимальный код в `tools/registry/contracts.py`:
   - строка 326:
     ```python
             return "public" if self.path.parent == self.entity else "helper"
@@ -253,9 +253,9 @@ PR 5 — тексты называют новые адреса:
             (docs/project/contracts/files.md, «Структура каталогов»).
             """
     ```
-- [ ] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — `All checks passed!`, `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0
-- [ ] 6. Коммит — тест и код вместе: «Реестр узнаёт главный контракт по месту файла»
+- [x] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — `All checks passed!`, `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0
+- [x] 6. Коммит — тест и код вместе: «Реестр узнаёт главный контракт по месту файла»
 
 ### Задача 3: `isPublic` генератора Kotlin по месту файла
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/reading/ContractReader.kt:21-23,67-68`
@@ -263,7 +263,7 @@ PR 5 — тексты называют новые адреса:
 
 Изменение поведения.
 
-- [ ] 1. Падающий тест: в `ContractReaderSpec.kt` в `withGivens` после первого `case` добавить:
+- [x] 1. Падающий тест: в `ContractReaderSpec.kt` в `withGivens` после первого `case` добавить:
   ```kotlin
           case(
               arg1 = "главный контракт не по имени каталога и его определение",
@@ -324,8 +324,8 @@ PR 5 — тексты называют новые адреса:
       return Checked(value = listOf(radius, scale), problems = emptyList())
   }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — падает в случае «главный контракт не по имени каталога…»: ожидалось `isPublic=true, behavior=### Состояния…`, получено `isPublic=false, behavior=null`
-- [ ] 3. Минимальный код в `ContractReader.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — падает в случае «главный контракт не по имени каталога…»: ожидалось `isPublic=true, behavior=### Состояния…`, получено `isPublic=false, behavior=null`
+- [x] 3. Минимальный код в `ContractReader.kt`:
   - строки 67-68 — вместо `entityName` и `isPublic`:
     ```kotlin
             // Главный контракт — единственный в корне сущности; имя может отличаться от каталога: color/ColorRole.json.
@@ -337,10 +337,10 @@ PR 5 — тексты называют новые адреса:
     // и <слой>/<сущность>/definitions/<Имя>.json (docs/project/contracts/files.md); из README сущности — «Поведение»
     // главного контракта. Неизвестное поле, вид, тип или статус — ошибка с местом, а не пропуск.
     ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки; API моделей не меняется — эталоны без изменений)
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе: «Генератор Kotlin узнаёт главный контракт по месту файла»
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки; API моделей не меняется — эталоны без изменений)
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе: «Генератор Kotlin узнаёт главный контракт по месту файла»
 
 ### Задача 4: страницы документации foundation без `isMain`
 - Изменить: `figma-plugin/src/ids.ts:26-33` — удалить `isMain` с JSDoc
@@ -348,8 +348,8 @@ PR 5 — тексты называют новые адреса:
 
 Тест: не применим — `documentation.ts` работает с API Figma, модульных тестов у него нет; `isMain` удаляется, нового расчёта нет. Проверка — `typecheck`, `lint`, `build`, страницы в Figma после завершения.
 
-- [ ] 1. В `figma-plugin/src/ids.ts` удалить строки 26-33 — JSDoc «Главный контракт сущности…» и функцию `isMain` целиком, с пустой строкой после неё.
-- [ ] 2. В `figma-plugin/src/documentation.ts`:
+- [x] 1. В `figma-plugin/src/ids.ts` удалить строки 26-33 — JSDoc «Главный контракт сущности…» и функцию `isMain` целиком, с пустой строкой после неё.
+- [x] 2. В `figma-plugin/src/documentation.ts`:
   - строка 16:
     ```ts
     import { mark, ref } from "./ids";
@@ -362,9 +362,9 @@ PR 5 — тексты называют новые адреса:
             const foundation = Object.entries(this.bundle.contracts)
                 .filter(([id]) => id.startsWith("foundation/") && this.bundle.values[id])
     ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки: форматирует файлы)
-- [ ] 4. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 5. Коммит: «Документация foundation отбирает главные контракты по величинам набора»
+- [x] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки: форматирует файлы)
+- [x] 4. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 5. Коммит: «Документация foundation отбирает главные контракты по величинам набора»
 
 ### Задача 5: правила CTR-LAYOUT-1 и «Структура каталогов» п. 2
 - Изменить: `docs/project/contracts/layout.md:17-20`
@@ -372,35 +372,35 @@ PR 5 — тексты называют новые адреса:
 
 Тест: не применим — текст правил; правило сверяет валидатор из задачи 1.
 
-- [ ] 1. `docs/project/contracts/layout.md`, CTR-LAYOUT-1 — строки «Почему», «Проверка» и первый пункт списка:
+- [x] 1. `docs/project/contracts/layout.md`, CTR-LAYOUT-1 — строки «Почему», «Проверка» и первый пункт списка:
   ```markdown
   Почему: правило `COM-PKG-2` — в корне только точка входа. Корень читают первым, и по нему видно, что это за сущность, без деталей её документации. Каталог называет сущность так, как её ищут в пути, а имя контракта — имя класса без конфликта с платформой (`Color` есть в Compose и SwiftUI).
   Проверка: `validate.py` — посторонний файл сущности, нет главного контракта, больше одного контракта в корне; ревью
   - Главный контракт — единственный контракт в корне, `<Имя>.json` в `PascalCase`; имя может отличаться от имени каталога: `color/ColorRole.json` ([Структура каталогов](files.md#структура-каталогов), п. 2).
   ```
-- [ ] 2. `docs/project/contracts/files.md`, п. 2 (строки 46-48):
+- [x] 2. `docs/project/contracts/files.md`, п. 2 (строки 46-48):
   ```markdown
   2. Главный (публичный) контракт сущности — единственный контракт в корне её каталога, `<Имя>.json`; имя может
      отличаться от имени каталога: `spacing/Spacing.json`, `color/ColorRole.json`. Других контрактов в корне каталога
      нет. Поле `name` контракта совпадает с именем файла. Что ещё лежит в корне каталога — [раскладка каталога сущности](layout.md).
   ```
-- [ ] 3. Запустить `python3 tools/validate.py` — код выхода 0 (проверяет ссылки документов)
-- [ ] 4. Коммит: «Правило раскладки разрешает имя главного контракта не по каталогу»
+- [x] 3. Запустить `python3 tools/validate.py` — код выхода 0 (проверяет ссылки документов)
+- [x] 4. Коммит: «Правило раскладки разрешает имя главного контракта не по каталогу»
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `git grep -n -E 'pascal|isMain|entityName' -- tools figma-plugin/src kotlin/generator/src/main` ничего не находит
-- [ ] Крайние случаи обработаны: нет контракта в корне, два контракта, не `PascalCase`, `*.values.json` в корне — тесты задачи 1
-- [ ] Порог покрытия: итоговый процент `pytest` сверен с `fail_under` в `.coveragerc`; замер выше порога на целое и больше — `fail_under` поднят до замера с округлением вниз в этом же PR (`docs/project/README.md`, «Тесты Python»)
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `git grep -n -E 'pascal|isMain|entityName' -- tools figma-plugin/src kotlin/generator/src/main` ничего не находит
+- [x] Крайние случаи обработаны: нет контракта в корне, два контракта, не `PascalCase`, `*.values.json` в корне — тесты задачи 1
+- [x] Порог покрытия: итоговый процент `pytest` сверен с `fail_under` в `.coveragerc`; замер выше порога на целое и больше — `fail_under` поднят до замера с округлением вниз в этом же PR (`docs/project/README.md`, «Тесты Python»)
 
 ## PR 2: синтетические тестовые данные называют папку `color`
 **Объём:** 4 файла тестов Python, 3 файла данных спек генератора Kotlin; ≈ 7 файлов

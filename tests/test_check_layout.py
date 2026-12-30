@@ -60,11 +60,11 @@ def test_foreign_path(path: str, expected: str) -> None:
     assert folders(path) == [expected]
 
 
-@pytest.mark.parametrize("name", ["notes.md", "old/a.json", "README.md"])
+@pytest.mark.parametrize("name", ["notes.md", "old/a.json", "README.md", "size.json", "Size.values.json"])
 def test_foreign_item_of_entity(name: str) -> None:
     assert folders(f"{ENTITY}/{name}") == [
         (
-            f"{ENTITY}/{Path(name).parts[0]}: посторонний файл сущности, допустимы: Size.json, docs.json, "
+            f"{ENTITY}/{Path(name).parts[0]}: посторонний файл сущности, допустимы: <Имя>.json, docs.json, "
             f"figma.json, preview.json, definitions/, demos/, docs/, samples/ {WHERE}"
         )
     ]
@@ -75,8 +75,23 @@ def test_entity_name_contract_and_readme() -> None:
         str(problem) for problem in check_entities(files("contracts/core/Text_Field/figma.json", "contracts/core/a.md"))
     ] == [
         "contracts/core/Text_Field: имя каталога сущности не в lowerCamelCase",
-        f"contracts/core/Text_Field: нет главного контракта Text_Field.json {WHERE}",
+        f"contracts/core/Text_Field: нет главного контракта: в корне нет <Имя>.json {WHERE}",
         f"contracts/core/Text_Field: нет docs/README.md {README_WHERE}",
+    ]
+
+
+def test_main_contract_named_not_by_folder() -> None:
+    repo = files("contracts/foundation/color/ColorRole.json", "contracts/foundation/color/docs/README.md")
+
+    assert list(check_contract_folders(repo)) == []
+    assert list(check_entities(repo)) == []
+
+
+def test_more_than_one_contract_in_root() -> None:
+    repo = files(f"{ENTITY}/Size.json", f"{ENTITY}/SizeScale.json", f"{ENTITY}/docs/README.md")
+
+    assert [str(problem) for problem in check_entities(repo)] == [
+        f"{ENTITY}: в корне больше одного контракта: Size.json, SizeScale.json {WHERE}"
     ]
 
 

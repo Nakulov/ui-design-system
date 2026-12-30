@@ -13,7 +13,7 @@ import {
     scope,
     stale,
 } from "./checklist";
-import { isMain, mark, ref } from "./ids";
+import { mark, ref } from "./ids";
 import { readImports } from "./imports";
 import { Renderer, Tokens } from "./render";
 import { Report } from "./report";
@@ -122,9 +122,11 @@ export class DocumentationBuilder {
         this.tokens = await Tokens.load(this.bundle);
         await figma.loadAllPagesAsync();
         this.checks = new AutoChecks(this.bundle, readImports());
+        // Величины в наборе есть только у главного контракта foundation
+        // (docs/project/architecture/bundle.md, «Значения»).
         // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
         const foundation = Object.entries(this.bundle.contracts)
-            .filter(([id]) => id.startsWith("foundation/") && isMain(id) && this.bundle.values[id])
+            .filter(([id]) => id.startsWith("foundation/") && this.bundle.values[id])
             // oxlint-disable-next-line unicorn/no-array-sort -- бейзлайн
             .sort(([, a], [, b]) => a.name.localeCompare(b.name));
         // Страницы core и компонентов — у сущностей с манифестом (docs/project/figma/manifest.md, «Структура»).

@@ -204,10 +204,6 @@ def id_path(ident: str, files: Collection[Path]) -> Path | None:
     return next((path for path in candidates if path in files and is_contract(ROOT / path)), None)
 
 
-def pascal(name):  # noqa: ANN001, ANN201, D103
-    return name[:1].upper() + name[1:]
-
-
 def has_default(prop):  # noqa: ANN001, ANN201
     """Обязательное свойство со значением по умолчанию: в данных его можно не передавать.
 
@@ -320,10 +316,14 @@ class Contract:  # noqa: D101
 
     @property
     def kind(self):  # noqa: ANN201
-        """public, helper или internal (docs/project/contracts/files.md, «Структура каталогов»)."""
+        """public, helper или internal — по месту файла.
+
+        public — контракт в корне каталога сущности, helper — в definitions/, internal — вне contracts/
+        (docs/project/contracts/files.md, «Структура каталогов»).
+        """
         if self.entity is None:
             return "internal"
-        return "public" if self.path.parent == self.entity and self.path.stem == pascal(self.entity.name) else "helper"
+        return "public" if self.path.parent == self.entity else "helper"
 
 
 @dataclass(eq=False)
