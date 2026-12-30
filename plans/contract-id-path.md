@@ -112,7 +112,7 @@
 - PR 1: тип в генераторе хранит каталог файла
   - [x] Задача 1: `ContractSource.directory`
   - [x] Задача 2: `Name.directory` — пакет и serial name по каталогу
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: ссылки в Python готовы к контракту на любой глубине сущности
   - [ ] Задача 3: `file_id` вместо `element_id`
   - [ ] Задача 4: `ref_id` с файлами репозитория
@@ -396,9 +396,9 @@
 - [x] 6. Коммит — тесты и код вместе
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `Name` хранит каталог, пакет каталога с подпапкой — `core.mark.definitions`, serial name — `core/mark/definitions/Mark` (случай `KotlinOutputSpec`), эталоны ABI не изменились
-- [ ] Крайние случаи обработаны: набор открытого `oneOf` и взаимодействие — в каталоге главного типа (`LinkerSpec` зелёный); спека образцов группирует только публичные типы (`SamplesSpecOutputSpec` зелёный)
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `Name` хранит каталог, пакет каталога с подпапкой — `core.mark.definitions`, serial name — `core/mark/definitions/Mark` (случай `KotlinOutputSpec`), эталоны ABI не изменились
+- [x] Крайние случаи обработаны: набор открытого `oneOf` и взаимодействие — в каталоге главного типа (`LinkerSpec` зелёный); спека образцов группирует только публичные типы (`SamplesSpecOutputSpec` зелёный)
 
 ## PR 2: ссылки в Python готовы к контракту на любой глубине сущности
 **Объём:** `tools/registry/contracts.py`, `tools/bundling/collect.py`, `tools/validation/check_values.py`, `tools/validation/check_contracts.py`, `schemas/contract.schema.json`, `schemas/values.schema.json`, `tests/test_contracts.py`, `tests/test_load.py`, `tests/test_check_contracts.py`, `.coveragerc` (если замер вырос); ≈ 10 файлов. Поведение для текущих данных не меняется: пока идентификатор — `<сущность>/<Имя>`, найденный файл даёт тот же идентификатор, что и запасной, а новый шаблон ссылки пропускает и старые.
