@@ -107,7 +107,7 @@ PR 5 — тексты называют новые адреса:
   - [x] Задача 1: валидатор раскладки находит главный контракт по месту
   - [x] Задача 2: `Contract.kind` по месту файла
   - [x] Задача 3: `isPublic` генератора Kotlin по месту файла
-  - [ ] Задача 4: страницы документации foundation без `isMain`
+  - [x] Задача 4: страницы документации foundation без `isMain`
   - [ ] Задача 5: правила CTR-LAYOUT-1 и «Структура каталогов» п. 2
   - [ ] Приёмка
 - PR 2: синтетические тестовые данные называют папку `color`
@@ -348,8 +348,8 @@ PR 5 — тексты называют новые адреса:
 
 Тест: не применим — `documentation.ts` работает с API Figma, модульных тестов у него нет; `isMain` удаляется, нового расчёта нет. Проверка — `typecheck`, `lint`, `build`, страницы в Figma после завершения.
 
-- [ ] 1. В `figma-plugin/src/ids.ts` удалить строки 26-33 — JSDoc «Главный контракт сущности…» и функцию `isMain` целиком, с пустой строкой после неё.
-- [ ] 2. В `figma-plugin/src/documentation.ts`:
+- [x] 1. В `figma-plugin/src/ids.ts` удалить строки 26-33 — JSDoc «Главный контракт сущности…» и функцию `isMain` целиком, с пустой строкой после неё.
+- [x] 2. В `figma-plugin/src/documentation.ts`:
   - строка 16:
     ```ts
     import { mark, ref } from "./ids";
@@ -362,9 +362,9 @@ PR 5 — тексты называют новые адреса:
             const foundation = Object.entries(this.bundle.contracts)
                 .filter(([id]) => id.startsWith("foundation/") && this.bundle.values[id])
     ```
-- [ ] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки: форматирует файлы)
-- [ ] 4. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] 5. Коммит: «Документация foundation отбирает главные контракты по величинам набора»
+- [x] 3. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки: форматирует файлы)
+- [x] 4. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0, вывода нет; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0
+- [x] 5. Коммит: «Документация foundation отбирает главные контракты по величинам набора»
 
 ### Задача 5: правила CTR-LAYOUT-1 и «Структура каталогов» п. 2
 - Изменить: `docs/project/contracts/layout.md:17-20`
