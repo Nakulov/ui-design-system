@@ -106,7 +106,7 @@ PR 5 — тексты называют новые адреса:
 - PR 1: главный контракт определяется по месту файла
   - [x] Задача 1: валидатор раскладки находит главный контракт по месту
   - [x] Задача 2: `Contract.kind` по месту файла
-  - [ ] Задача 3: `isPublic` генератора Kotlin по месту файла
+  - [x] Задача 3: `isPublic` генератора Kotlin по месту файла
   - [ ] Задача 4: страницы документации foundation без `isMain`
   - [ ] Задача 5: правила CTR-LAYOUT-1 и «Структура каталогов» п. 2
   - [ ] Приёмка
@@ -263,7 +263,7 @@ PR 5 — тексты называют новые адреса:
 
 Изменение поведения.
 
-- [ ] 1. Падающий тест: в `ContractReaderSpec.kt` в `withGivens` после первого `case` добавить:
+- [x] 1. Падающий тест: в `ContractReaderSpec.kt` в `withGivens` после первого `case` добавить:
   ```kotlin
           case(
               arg1 = "главный контракт не по имени каталога и его определение",
@@ -324,8 +324,8 @@ PR 5 — тексты называют новые адреса:
       return Checked(value = listOf(radius, scale), problems = emptyList())
   }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — падает в случае «главный контракт не по имени каталога…»: ожидалось `isPublic=true, behavior=### Состояния…`, получено `isPublic=false, behavior=null`
-- [ ] 3. Минимальный код в `ContractReader.kt`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — падает в случае «главный контракт не по имени каталога…»: ожидалось `isPublic=true, behavior=### Состояния…`, получено `isPublic=false, behavior=null`
+- [x] 3. Минимальный код в `ContractReader.kt`:
   - строки 67-68 — вместо `entityName` и `isPublic`:
     ```kotlin
             // Главный контракт — единственный в корне сущности; имя может отличаться от каталога: color/ColorRole.json.
@@ -337,10 +337,10 @@ PR 5 — тексты называют новые адреса:
     // и <слой>/<сущность>/definitions/<Имя>.json (docs/project/contracts/files.md); из README сущности — «Поведение»
     // главного контракта. Неизвестное поле, вид, тип или статус — ошибка с местом, а не пропуск.
     ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки; API моделей не меняется — эталоны без изменений)
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе: «Генератор Kotlin узнаёт главный контракт по месту файла»
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки; API моделей не меняется — эталоны без изменений)
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе: «Генератор Kotlin узнаёт главный контракт по месту файла»
 
 ### Задача 4: страницы документации foundation без `isMain`
 - Изменить: `figma-plugin/src/ids.ts:26-33` — удалить `isMain` с JSDoc

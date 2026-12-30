@@ -14,6 +14,11 @@ class ContractReaderSpec : BehaviorSpec({
             arg3 = makeReaderSources(),
         ),
         case(
+            arg1 = "главный контракт не по имени каталога и его определение",
+            arg2 = makeCornersFiles(),
+            arg3 = makeCornersSources(),
+        ),
+        case(
             arg1 = "неизвестные поля, виды и статусы, файл не объект — только ошибки",
             arg2 = makeBadFiles(),
             arg3 = makeBadSources(),
