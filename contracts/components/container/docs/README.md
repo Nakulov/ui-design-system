@@ -12,6 +12,6 @@
 
 ## Примеры
 
-- [Карточка товара](../samples/productCard.json) — фото, название и цена в колонке, крестик в углу.
-- [Промо-баннер](../samples/promoBanner.json) — заголовок поверх картинки, углы скруглены у контейнера.
-- [Метки товара](../samples/tagCloud.json) — `Badge` в строку с переносом.
+- [Карточка товара](../samples/ContainerProductCardSample.json) — фото, название и цена в колонке, крестик в углу.
+- [Промо-баннер](../samples/ContainerPromoBannerSample.json) — заголовок поверх картинки, углы скруглены у контейнера.
+- [Метки товара](../samples/ContainerTagCloudSample.json) — `Badge` в строку с переносом.

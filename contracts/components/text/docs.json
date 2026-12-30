@@ -7,7 +7,7 @@
       "examples": [
         {
           "id": "main",
-          "sample": "label",
+          "sample": "contracts/components/text/samples/TextLabelSample.json",
           "caption": "Подпись"
         }
       ]
@@ -24,22 +24,22 @@
       "examples": [
         {
           "id": "label",
-          "sample": "label",
+          "sample": "contracts/components/text/samples/TextLabelSample.json",
           "caption": "Простой текст"
         },
         {
           "id": "inStock",
-          "sample": "inStock",
+          "sample": "contracts/components/text/samples/TextInStockSample.json",
           "caption": "Наличие товара с символом"
         },
         {
           "id": "priceWithLink",
-          "sample": "priceWithLink",
+          "sample": "contracts/components/text/samples/TextPriceWithLinkSample.json",
           "caption": "Старая и новая цена со ссылкой"
         },
         {
           "id": "iconLabel",
-          "sample": "iconLabel",
+          "sample": "contracts/components/text/samples/TextIconLabelSample.json",
           "caption": "Символы в начале и в конце"
         }
       ]

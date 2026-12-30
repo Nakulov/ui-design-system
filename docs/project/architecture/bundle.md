@@ -15,8 +15,9 @@
    например `components/badge/Badge` и `components/badge/BadgeContent`; у внутреннего контракта темы — путь от
    корня репозитория без `.json`, например `themes/default/ColorPalette` ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)). Он
    совпадает с ключом `ref` в `sharedPluginData` объектов Figma ([Идентификация объектов](../figma/update.md#идентификация-объектов)).
-2. Вариант, образец или символ указывается после `#`: `themes/default/ColorPalette#gold68`,
-   `components/badge/Badge#count`, `foundation/icon/Icon#close`.
+2. Вариант или символ указывается после `#`: `themes/default/ColorPalette#gold68`, `foundation/icon/Icon#close`.
+   Sample — файл из каталога `samples/` сущности — указывается не через `#`, а путём файла от корня репозитория,
+   например `contracts/components/badge/samples/BadgeCountSample.json` ([Образцы](#образцы)).
 
 ## Структура
 
@@ -38,7 +39,7 @@
   },
   "figma": { "foundation/spacing/Spacing": { "scopes": ["GAP"] } },
   "frames": ["components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"],
-  "samples": { "components/badge/Badge#count": { "Badge": { "…": "…" } } },
+  "samples": { "contracts/components/badge/samples/BadgeCountSample.json": { "owner": "components/badge/Badge", "model": { "Badge": { "…": "…" } } } },
   "screens": { "androidMessages": { "Container": { "…": "…" } } },
   "presets": { "figma/presets/ImageIndicator": { "name": "ImageIndicator", "root": "components/image/Image", "…": "…" } },
   "icons": { "foundation/icon/Icon#close": { "svg": "<svg …>", "mirrored": false } },
@@ -91,8 +92,12 @@
 
 ### Образцы
 
-1. Ключ — `<идентификатор публичного контракта сущности>#<имя файла образца без .json>`.
-2. Значение — модель из файла образца без изменений, включая сгенерированные `min` и `max`.
+1. Ключ — путь файла сэмпла от корня репозитория ([CTR-LAYOUT-3](../contracts/layout.md)), например
+   `contracts/components/badge/samples/BadgeCountSample.json`: та же строка, что в ссылках на сэмплы в манифестах и
+   `figma.json`, поэтому плагин берёт sample по ссылке как есть.
+2. Значение — `{ "owner": "<идентификатор публичного контракта сущности>", "model": <модель из файла без изменений> }`,
+   включая сгенерированные `<Контракт>SampleMin` и `<Контракт>SampleMax`. `owner` нужен плагину для строк страницы Samples: из пути
+   его не вывести.
 
 ### Символы
 
@@ -109,6 +114,7 @@
 
 1. Ключ — идентификатор контракта, на который ссылается `$ref` файла `figma.json` ([figma-json.md](../figma/figma-json.md)).
 2. Значение — содержимое файла без `$ref`. Ссылки внутри, если появятся, переписываются так же, как в «[Контрактах](#контракты)».
+   Ссылки на образцы (`sample`, `iconSample`, значения `variants`) — пути от корня, ключи `samples`.
 
 ### Компоненты-фреймы
 
@@ -130,10 +136,8 @@
 1. Ключ — идентификатор контракта, на который ссылается `$ref` манифеста `docs.json`
    ([Поля верхнего уровня](../figma/manifest.md#поля-верхнего-уровня)).
 2. Значение — содержимое манифеста без `$ref`; `demo` примеров заменено идентификатором демонстрации в
-   `documentation` ([Элементы оформления документации](#элементы-оформления-документации)), например `core/layout/demos/widthSizing`, а `sample` — ключом примера в
-   `samples` ([Образцы](#образцы)), например `components/text/Text#label` для `label` в манифесте `Text` и для
-   `Text#label` в манифесте другого компонента.
-3. Каждая демонстрация манифеста есть в `documentation`, каждый образец примеров — в `samples`.
+   `documentation` ([Элементы оформления документации](#элементы-оформления-документации)), например `core/layout/demos/widthSizing`; `sample` — путь образца от корня, он же ключ в `samples` ([Образцы](#образцы)).
+3. Каждая демонстрация манифеста есть в `documentation`, каждый sample из примеров — в `samples`.
 
 ### Демо-экраны
 

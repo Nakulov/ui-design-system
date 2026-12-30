@@ -2,7 +2,7 @@ from collections.abc import Callable
 
 import pytest
 
-from generation.samples import generate
+from generation.samples import generate, is_generated, required_samples
 from registry.contracts import ROOT, Contract, Registry
 
 FOLDER = ROOT / "contracts/foundation/size"
@@ -105,3 +105,27 @@ def test_role_sample(role: dict, expected: str) -> None:
 
     assert generate(registry, card, "min") == {"color": expected}
     assert generate(registry, card, "max") == {"color": expected}
+
+
+def test_required_samples_named_by_main_contract() -> None:
+    size = Contract(FOLDER / "Size.json", SIZE)
+
+    assert required_samples(size) == {"min": "SizeSampleMin.json", "max": "SizeSampleMax.json"}
+
+
+def test_no_required_samples_of_helper_and_enum() -> None:
+    helper = Contract(FOLDER / "definitions/Percent.json", PERCENT)
+    enum = Contract(FOLDER / "Size.json", {"name": "Size", "type": "enum", "values": []})
+
+    assert required_samples(helper) == {}
+    assert required_samples(enum) == {}
+
+
+@pytest.mark.parametrize("name", ["SizeSampleMin", "SizeSampleMax"])
+def test_generated_sample(name: str) -> None:
+    assert is_generated(FOLDER / f"samples/{name}.json")
+
+
+@pytest.mark.parametrize("name", ["SizeLargeSample", "min"])
+def test_named_sample_not_generated(name: str) -> None:
+    assert not is_generated(FOLDER / f"samples/{name}.json")

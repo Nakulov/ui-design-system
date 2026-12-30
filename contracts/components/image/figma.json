@@ -2,8 +2,8 @@
   "$ref": "Image",
   "variants": {
     "source": {
-      "resource": "icon",
-      "remote": "productPhoto"
+      "resource": "contracts/components/image/samples/ImageIconSample.json",
+      "remote": "contracts/components/image/samples/ImageProductPhotoSample.json"
     }
   }
 }

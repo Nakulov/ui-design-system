@@ -21,10 +21,10 @@
 
 ## Примеры
 
-- [Нажатие](../samples/click.json) — в `payload` действие и его данные: чей профиль открыть.
-- [Долгое нажатие](../samples/longPress.json) — скопировать ссылку.
-- [Изменение текста](../samples/change.json) — обновить поисковый запрос.
-- [Отправка](../samples/submit.json) — войти по клавише Return.
-- [Получение фокуса](../samples/focus.json) — записать в аналитику, какое поле выбрано.
-- [Потеря фокуса](../samples/unfocus.json) — проверить адрес почты, когда ввод закончен.
-- [Конец списка](../samples/reachEnd.json) — загрузить следующую порцию заказов.
+- [Нажатие](../samples/EventClickSample.json) — в `payload` действие и его данные: чей профиль открыть.
+- [Долгое нажатие](../samples/EventLongPressSample.json) — скопировать ссылку.
+- [Изменение текста](../samples/EventChangeSample.json) — обновить поисковый запрос.
+- [Отправка](../samples/EventSubmitSample.json) — войти по клавише Return.
+- [Получение фокуса](../samples/EventFocusSample.json) — записать в аналитику, какое поле выбрано.
+- [Потеря фокуса](../samples/EventUnfocusSample.json) — проверить адрес почты, когда ввод закончен.
+- [Конец списка](../samples/EventReachEndSample.json) — загрузить следующую порцию заказов.

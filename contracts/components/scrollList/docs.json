@@ -7,7 +7,7 @@
       "examples": [
         {
           "id": "main",
-          "sample": "settings",
+          "sample": "contracts/components/scrollList/samples/ScrollListSettingsSample.json",
           "caption": "Экран настроек с заголовками разделов"
         }
       ]
@@ -24,42 +24,42 @@
       "examples": [
         {
           "id": "settings",
-          "sample": "settings",
+          "sample": "contracts/components/scrollList/samples/ScrollListSettingsSample.json",
           "caption": "Экран настроек: вертикальный список с заголовками"
         },
         {
           "id": "chat",
-          "sample": "chat",
+          "sample": "contracts/components/scrollList/samples/ScrollListChatSample.json",
           "caption": "Чат: перевёрнутый список, новые сообщения внизу"
         },
         {
           "id": "carousel",
-          "sample": "carousel",
+          "sample": "contracts/components/scrollList/samples/ScrollListCarouselSample.json",
           "caption": "Карусель: элементы по 0,4 окна, докатывание к элементу"
         },
         {
           "id": "search",
-          "sample": "search",
+          "sample": "contracts/components/scrollList/samples/ScrollListSearchSample.json",
           "caption": "Экран поиска: сетка в 4 колонки, заголовки и строки на всю ширину"
         },
         {
           "id": "gallery",
-          "sample": "gallery",
+          "sample": "contracts/components/scrollList/samples/ScrollListGallerySample.json",
           "caption": "Галерея: адаптивные колонки, первый элемент — в две колонки"
         },
         {
           "id": "shelf",
-          "sample": "shelf",
+          "sample": "contracts/components/scrollList/samples/ScrollListShelfSample.json",
           "caption": "Полка: горизонтальная сетка в 3 строки"
         },
         {
           "id": "onboarding",
-          "sample": "onboarding",
+          "sample": "contracts/components/scrollList/samples/ScrollListOnboardingSample.json",
           "caption": "Онбординг: горизонтальный пейджер, видны края соседних страниц"
         },
         {
           "id": "videoFeed",
-          "sample": "videoFeed",
+          "sample": "contracts/components/scrollList/samples/ScrollListVideoFeedSample.json",
           "caption": "Лента видео: вертикальный пейджер на всё окно"
         }
       ]

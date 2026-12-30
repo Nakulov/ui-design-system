@@ -22,7 +22,7 @@ def report(text: str, *samples: str) -> list[str]:
 def test_full_readme() -> None:
     text = f"{INTRO}{WHEN}\n## Поведение\n\n### Нажатие\n\nНет.\n\n## Почему так\n\nПросто.\n{EXAMPLES}"
 
-    assert report(text, "count", "min", "max") == []
+    assert report(text, "count", "BadgeSampleMin", "BadgeSampleMax") == []
 
 
 def test_only_required_parts() -> None:

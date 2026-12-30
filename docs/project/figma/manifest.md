@@ -10,15 +10,15 @@ Documentation Manifest — декларативный, версионируем�
 {
   "$ref": "Badge",
   "sections": [
-    { "id": "overview", "type": "overview", "examples": [ { "id": "main", "sample": "count", "caption": "Счётчик" } ] },
+    { "id": "overview", "type": "overview", "examples": [ { "id": "main", "sample": "contracts/components/badge/samples/BadgeCountSample.json", "caption": "Счётчик" } ] },
     { "id": "properties", "type": "properties", "title": "Properties" },
     {
       "id": "variants",
       "type": "variants",
       "title": "Variants",
       "examples": [
-        { "id": "dot", "sample": "dot", "caption": "Точка без содержимого" },
-        { "id": "count", "sample": "count", "caption": "Счётчик" }
+        { "id": "dot", "sample": "contracts/components/badge/samples/BadgeDotSample.json", "caption": "Точка без содержимого" },
+        { "id": "count", "sample": "contracts/components/badge/samples/BadgeCountSample.json", "caption": "Счётчик" }
       ]
     },
     { "id": "usage", "type": "usage", "title": "Usage" },
@@ -139,19 +139,19 @@ Documentation Manifest — декларативный, версионируем�
 ### Примеры компонентов
 
 ```json
-{ "id": "count", "sample": "count", "caption": "Счётчик" }
+{ "id": "count", "sample": "contracts/components/badge/samples/BadgeCountSample.json", "caption": "Счётчик" }
 ```
 
 | Поле | Назначение |
 |---|---|
 | `id` | Стабильный идентификатор внутри секции. |
-| `sample` | Имя файла образца без `.json` из каталога `samples/` компонента; образец другого компонента — `<Контракт>#<имя>`, например `Text#label`. |
+| `sample` | Путь файла образца от корня репозитория ([CTR-LAYOUT-3](../contracts/layout.md)): образец этого или другого компонента, например `contracts/components/text/samples/TextLabelSample.json`. |
 | `caption` | Необязательная подпись. |
 
 1. Образец уже проверена валидатором ([Образцы](../contracts/files.md#образцы)) и рисуется так же, как на странице
    `Samples`: компоненты — экземплярами Figma-компонентов библиотеки, `Container` — фреймом ([Контейнер, Pressable и ScrollList](mapping.md#контейнер-pressable-и-scrolllist);
    [Отрисовка модели](render.md)). Свойства и значения в манифесте не повторяются.
-2. Ссылка `sample` указывает на существующий образец публичного компонента. Сгенерированные `min` и `max` проверяют
+2. Ссылка `sample` указывает на существующий файл в `samples/` компонента. Сгенерированные `<Контракт>SampleMin` и `<Контракт>SampleMax` проверяют
    ветки ядра отрисовки, а не вид, и в документации не используются. Это проверяет валидатор.
 3. Подпись — текст документации, поэтому она в манифесте, а не в файле образца ([Источники текстов](#источники-текстов)).
 4. Ядро отрисовки рисует экземпляр в состоянии `default` ([Общие правила](render.md#общие-правила)), поэтому

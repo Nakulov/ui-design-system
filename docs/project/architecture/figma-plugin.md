@@ -17,6 +17,7 @@
 | `components.ts` | страница `Components`: Figma-компоненты из тел образцов |
 | `presets.ts` | страница `Presets`: Component Set пресетов и витрина |
 | `samples.ts` | страницы `Samples` и `Screens` |
+| `sampleCards.ts` | строки страницы `Samples`: сэмплы компонентов по владельцам, подписи карточек |
 | `documentation.ts` | страницы документации |
 | `checklist.ts` | Release Checklist: автоматические пункты и ручные отметки |
 | `imports.ts` | метки сборок в файле |

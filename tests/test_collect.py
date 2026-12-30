@@ -102,7 +102,10 @@ def test_sections_sorted_by_path() -> None:
 
     assert list(result["values"]) == ["foundation/count/Count", ICON, "foundation/size/Size"]
     assert list(result["figma"]) == [BADGE, TEXT]
-    assert list(result["samples"]) == [f"{BADGE}#min", f"{TEXT}#min"]
+    assert list(result["samples"]) == [
+        "contracts/components/badge/samples/min.json",
+        "contracts/components/text/samples/min.json",
+    ]
     assert list(result["screens"]) == ["a", "b"]
     assert list(result["presets"]) == ["figma/presets/A", "figma/presets/B"]
     assert list(result["documentation"]) == ["core/layout/demos/a", "core/layout/demos/b"]
@@ -219,7 +222,18 @@ def test_samples_of_known_entities() -> None:
         "contracts/components/lost/samples/min.json": {"Lost": {}},
     }
 
-    assert bundle(files)["samples"] == {f"{BADGE}#min": {"Badge": {}}}
+    assert bundle(files)["samples"] == {
+        "contracts/components/badge/samples/min.json": {"owner": BADGE, "model": {"Badge": {}}}
+    }
+
+
+def test_figma_sample_refs_as_is() -> None:
+    sample = "contracts/components/badge/samples/BadgeDotSample.json"
+    files = {
+        Path("contracts/components/badge/figma.json"): {"$ref": "Badge", "variants": {"content": {"none": sample}}}
+    }
+
+    assert bundle(figma=files)["figma"] == {BADGE: {"variants": {"content": {"none": sample}}}}
 
 
 def test_screens_by_file_name() -> None:
@@ -259,7 +273,11 @@ def test_texts_by_readme_section() -> None:
 
 
 def test_manifest_examples_by_id() -> None:
-    examples = [{"demo": "sizes", "title": "Размеры"}, {"sample": "min"}, {"sample": "Text#label"}]
+    count, label = (
+        "contracts/components/badge/samples/BadgeCountSample.json",
+        "contracts/components/text/samples/TextLabelSample.json",
+    )
+    examples = [{"demo": "sizes", "title": "Размеры"}, {"sample": count}, {"sample": label}]
     sections = [{"id": "overview"}, {"id": "usage", "examples": examples}]
     files = {Path("contracts/components/badge/docs.json"): {"$ref": "Badge", "sections": sections}}
 
@@ -271,8 +289,8 @@ def test_manifest_examples_by_id() -> None:
                     "id": "usage",
                     "examples": [
                         {"demo": "components/badge/demos/sizes", "title": "Размеры"},
-                        {"sample": f"{BADGE}#min"},
-                        {"sample": f"{TEXT}#label"},
+                        {"sample": count},
+                        {"sample": label},
                     ],
                 },
             ]

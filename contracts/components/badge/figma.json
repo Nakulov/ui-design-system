@@ -2,9 +2,9 @@
   "$ref": "Badge",
   "variants": {
     "content": {
-      "none": "dot",
-      "text": "count",
-      "image": "icon"
+      "none": "contracts/components/badge/samples/BadgeDotSample.json",
+      "text": "contracts/components/badge/samples/BadgeCountSample.json",
+      "image": "contracts/components/badge/samples/BadgeIconSample.json"
     }
   }
 }

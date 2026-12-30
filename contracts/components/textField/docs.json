@@ -7,7 +7,7 @@
       "examples": [
         {
           "id": "main",
-          "sample": "email",
+          "sample": "contracts/components/textField/samples/TextFieldEmailSample.json",
           "caption": "Поле e-mail с подсказкой и кнопкой очистки"
         }
       ]
@@ -24,37 +24,37 @@
       "examples": [
         {
           "id": "email",
-          "sample": "email",
+          "sample": "contracts/components/textField/samples/TextFieldEmailSample.json",
           "caption": "E-mail с подсказкой поля и кнопкой очистки"
         },
         {
           "id": "password",
-          "sample": "password",
+          "sample": "contracts/components/textField/samples/TextFieldPasswordSample.json",
           "caption": "Пароль: скрытый ввод и глазок справа"
         },
         {
           "id": "search",
-          "sample": "search",
+          "sample": "contracts/components/textField/samples/TextFieldSearchSample.json",
           "caption": "Поиск: лупа слева и кнопка очистки"
         },
         {
           "id": "message",
-          "sample": "message",
+          "sample": "contracts/components/textField/samples/TextFieldMessageSample.json",
           "caption": "Сообщение: до пяти строк, кнопка отправки внизу справа"
         },
         {
           "id": "amount",
-          "sample": "amount",
+          "sample": "contracts/components/textField/samples/TextFieldAmountSample.json",
           "caption": "Сумма: текст по правому краю и знак валюты"
         },
         {
           "id": "smsCode",
-          "sample": "smsCode",
+          "sample": "contracts/components/textField/samples/TextFieldSmsCodeSample.json",
           "caption": "Код из SMS: по центру, фокус при появлении"
         },
         {
           "id": "disabledFilled",
-          "sample": "disabledFilled",
+          "sample": "contracts/components/textField/samples/TextFieldDisabledFilledSample.json",
           "caption": "Недоступное заполненное поле"
         }
       ]
