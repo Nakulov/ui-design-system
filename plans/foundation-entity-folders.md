@@ -115,8 +115,8 @@ PR 5 — тексты называют новые адреса:
   - [x] Задача 6: тестовые данные Python и генератора Kotlin на `foundation/color`
   - [x] Приёмка
 - PR 3: папка `colorRole/` названа `color/`
-  - [ ] Задача 7: перенос `colorRole/` → `color/`
-  - [ ] Приёмка
+  - [x] Задача 7: перенос `colorRole/` → `color/`
+  - [x] Приёмка
 - PR 4: папки типографики, скруглений и толщин рамок названы по сущности
   - [ ] Задача 8: перенос `typographyRole/`, `cornerRadius/`, `borderWidth/`
   - [ ] Приёмка
@@ -486,9 +486,9 @@ PR 5 — тексты называют новые адреса:
 - [x] 6. Запустить `python3 tools/validate.py` — код выхода 0; `pytest` — `N passed`, порог пройден; `ruff format --check`, `ruff check` — зелёные
 - [x] 7. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `npm --prefix figma-plugin run typecheck`, `lint`, `build` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
 - [x] 8. Коммит — тесты, данные и порождённые файлы вместе: «Папка colorRole названа color»
-- [ ] 9. Комментарий называет новую папку — `figma-plugin/src/render/foundation/token.ts:8`: ` * (contracts/foundation/color/docs/README.md, «Светлый и тёмный режим»).`
-- [ ] 10. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки `token.ts`); `npm --prefix figma-plugin run typecheck`, `lint` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] 11. Коммит: «Комментарий token.ts называет папку color»
+- [x] 9. Комментарий называет новую папку — `figma-plugin/src/render/foundation/token.ts:8`: ` * (contracts/foundation/color/docs/README.md, «Светлый и тёмный режим»).`
+- [x] 10. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки `token.ts`); `npm --prefix figma-plugin run typecheck`, `lint` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] 11. Коммит: «Комментарий token.ts называет папку color»
 
 ### Приёмка
 - [x] Запустить `python3 tools/validate.py` — код выхода 0
@@ -501,7 +501,7 @@ PR 5 — тексты называют новые адреса:
 - [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
 - [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
 - [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `git grep -n -E 'colorRole/|foundation\.colorrole' -- contracts themes tools tests kotlin figma-plugin/src .idea` ничего не находит
+- [x] Что даёт этот PR — проверено: `git grep -n -E 'colorRole/|foundation\.colorrole' -- contracts themes tools tests kotlin figma-plugin/src .idea` ничего не находит
 - [x] Крайние случаи: `ColorRole.json` в `color/` — главный (validate.py без «нет главного контракта»), пакет моделей — `foundation.color` (`models.api`)
 
 ## PR 4: папки типографики, скруглений и толщин рамок названы по сущности
