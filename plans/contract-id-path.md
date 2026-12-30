@@ -110,7 +110,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: тип в генераторе хранит каталог файла
-  - [ ] Задача 1: `ContractSource.directory`
+  - [x] Задача 1: `ContractSource.directory`
   - [ ] Задача 2: `Name.directory` — пакет и serial name по каталогу
   - [ ] Приёмка
 - PR 2: ссылки в Python готовы к контракту на любой глубине сущности
@@ -144,7 +144,7 @@
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/reading/ContractSourceSpecData.kt` — идентификаторы
 
 <!-- Новый код -->
-- [ ] 1. Тест: сущность, каталог и имя главного контракта и определения.
+- [x] 1. Тест: сущность, каталог и имя главного контракта и определения.
   `ContractSourceSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
@@ -209,7 +209,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: свойство `directory` в `ContractSource.kt` — файл целиком:
+- [x] 2. Минимальный код: свойство `directory` в `ContractSource.kt` — файл целиком:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -236,10 +236,10 @@
           get() = id.substringAfterLast(ID_SEPARATOR)
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: `Name.directory` — пакет и serial name по каталогу
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/linking/Name.kt` — `entity` → `directory`

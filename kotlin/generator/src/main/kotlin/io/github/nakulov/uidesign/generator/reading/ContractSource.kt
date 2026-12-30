@@ -11,7 +11,12 @@ internal data class ContractSource(
     val behavior: String? = null,
 ) {
 
+    // Сущность `<слой>/<сущность>`: в ней ищутся короткие ссылки.
     val entity: String
+        get() = id.substringBeforeLast(ID_SEPARATOR)
+
+    // Каталог файла от contracts/: из него пакет Kotlin и serial name.
+    val directory: String
         get() = id.substringBeforeLast(ID_SEPARATOR)
 
     val name: String
