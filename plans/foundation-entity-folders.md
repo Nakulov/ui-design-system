@@ -104,7 +104,7 @@ PR 5 — тексты называют новые адреса:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: главный контракт определяется по месту файла
-  - [ ] Задача 1: валидатор раскладки находит главный контракт по месту
+  - [x] Задача 1: валидатор раскладки находит главный контракт по месту
   - [ ] Задача 2: `Contract.kind` по месту файла
   - [ ] Задача 3: `isPublic` генератора Kotlin по месту файла
   - [ ] Задача 4: страницы документации foundation без `isMain`
@@ -135,7 +135,7 @@ PR 5 — тексты называют новые адреса:
 
 Изменение поведения.
 
-- [ ] 1. Падающие тесты: в `tests/test_check_layout.py` заменить `test_foreign_item_of_entity` и `test_entity_name_contract_and_readme` и добавить два теста после `test_entity_name_contract_and_readme`:
+- [x] 1. Падающие тесты: в `tests/test_check_layout.py` заменить `test_foreign_item_of_entity` и `test_entity_name_contract_and_readme` и добавить два теста после `test_entity_name_contract_and_readme`:
   ```python
   @pytest.mark.parametrize("name", ["notes.md", "old/a.json", "README.md", "size.json", "Size.values.json"])
   def test_foreign_item_of_entity(name: str) -> None:
@@ -171,8 +171,8 @@ PR 5 — тексты называют новые адреса:
           f"{ENTITY}: в корне больше одного контракта: Size.json, SizeScale.json {WHERE}"
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает на проверках: `test_foreign_item_of_entity` — `допустимы: Size.json, …` вместо `допустимы: <Имя>.json, …`; `test_entity_name_contract_and_readme` — `нет главного контракта Text_Field.json`; `test_main_contract_named_not_by_folder` — `assert [Problem(...посторонний файл сущности...)] == []`; `test_more_than_one_contract_in_root` — `assert [] == [...]`
-- [ ] 3. Минимальный код в `tools/validation/check_layout.py`:
+- [x] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает на проверках: `test_foreign_item_of_entity` — `допустимы: Size.json, …` вместо `допустимы: <Имя>.json, …`; `test_entity_name_contract_and_readme` — `нет главного контракта Text_Field.json`; `test_main_contract_named_not_by_folder` — `assert [Problem(...посторонний файл сущности...)] == []`; `test_more_than_one_contract_in_root` — `assert [] == [...]`
+- [x] 3. Минимальный код в `tools/validation/check_layout.py`:
   - строка 8 — убрать `pascal` из импорта:
     ```python
     from registry.contracts import DEFINITIONS, DEMOS, ENTITY_README, LOWER_CAMEL, ROOT, SERVICE_DIRS, SERVICE_FILES
@@ -215,9 +215,9 @@ PR 5 — тексты называют новые адреса:
         return sorted(path.name for path in repo.files if path.parent == entity and _is_contract(path))
     ```
   - докстринг `check_entities` — «Проверяет каждую сущность: имя каталога, единственный контракт в корне и README.»
-- [ ] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0
-- [ ] 6. Коммит — тест и код вместе: «Валидатор находит главный контракт по месту файла»
+- [x] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0
+- [x] 6. Коммит — тест и код вместе: «Валидатор находит главный контракт по месту файла»
 
 ### Задача 2: `Contract.kind` по месту файла
 - Изменить: `tools/registry/contracts.py:207-208,326` — `kind`, удалить `pascal`
