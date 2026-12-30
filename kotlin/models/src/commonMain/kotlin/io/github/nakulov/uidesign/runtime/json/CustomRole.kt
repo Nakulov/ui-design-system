@@ -9,15 +9,15 @@ import kotlinx.serialization.json.JsonElement
  * Величина вне ролей у шкалы с `"custom": true` (docs/project/contracts/format.md, «Открытые шкалы»): в JSON —
  * `{ "custom": <величина> }`. Её передаёт сгенерированная функция регистрации ролей шкалы.
  */
-class CustomRole<R : Role, I>(
+public class CustomRole<R : Role, I>(
     private val serializer: KSerializer<I>,
     private val roleFunction: (I) -> R,
     private val valueFunction: (R) -> I,
 ) {
 
-    companion object {
+    public companion object {
 
-        const val NAME = "custom"
+        public const val NAME: String = "custom"
     }
 
     internal fun read(json: Json, data: JsonElement): R = roleFunction(json.decodeFromJsonElement(serializer, data))

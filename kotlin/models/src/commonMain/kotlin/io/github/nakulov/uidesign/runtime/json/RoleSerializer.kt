@@ -14,7 +14,7 @@ import kotlin.reflect.KClass
  * Ссылка на открытую шкалу (docs/project/contracts/format.md, «Типы в коде»): роли берутся из зарегистрированных в
  * `UiDesignJson`. Генератор выпускает наследника на каждый контракт `role`.
  */
-open class RoleSerializer<R : Role>(
+public open class RoleSerializer<R : Role>(
     serialName: String,
     private val roleClass: KClass<R>,
 ) : KSerializer<R> {

@@ -10,7 +10,7 @@ package io.github.nakulov.uidesign.runtime.documentation
  */
 @Retention(AnnotationRetention.BINARY)
 @Target(AnnotationTarget.CLASS, AnnotationTarget.PROPERTY)
-annotation class Documentation(
-    val description: String,
-    val behavior: String = "",
+public annotation class Documentation(
+    public val description: String,
+    public val behavior: String = "",
 )

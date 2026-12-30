@@ -9,7 +9,7 @@ import kotlinx.serialization.json.JsonDecoder
 import kotlinx.serialization.json.JsonEncoder
 
 /** [JsonPayload] в JSON — его дерево без обёртки. Модели пишутся только в JSON: другой формат — ClassCastException. */
-object JsonPayloadSerializer : KSerializer<JsonPayload> {
+public object JsonPayloadSerializer : KSerializer<JsonPayload> {
 
     override val descriptor: SerialDescriptor = buildClassSerialDescriptor(
         serialName = "io.github.nakulov.uidesign.runtime.JsonPayload",
