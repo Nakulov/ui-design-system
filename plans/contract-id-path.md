@@ -114,7 +114,7 @@
   - [x] Задача 2: `Name.directory` — пакет и serial name по каталогу
   - [x] Приёмка
 - PR 2: ссылки в Python готовы к контракту на любой глубине сущности
-  - [ ] Задача 3: `file_id` вместо `element_id`
+  - [x] Задача 3: `file_id` вместо `element_id`
   - [ ] Задача 4: `ref_id` с файлами репозитория
   - [ ] Задача 5: ссылка с `/` — путь любой глубины в схемах и проверке
   - [ ] Приёмка
@@ -409,7 +409,7 @@
 - Изменить: `tests/test_contracts.py` — тест `file_id`
 
 <!-- Рефакторинг без изменения поведения -->
-- [ ] 1. Тест под новую сигнатуру: в `tests/test_contracts.py` в импорт `from registry.contracts import …` добавить `file_id` (по алфавиту функций: `expand, file_id, load_registry, theme_roles`) и после `test_kind`:
+- [x] 1. Тест под новую сигнатуру: в `tests/test_contracts.py` в импорт `from registry.contracts import …` добавить `file_id` (по алфавиту функций: `expand, file_id, load_registry, theme_roles`) и после `test_kind`:
   ```python
   @pytest.mark.parametrize(
       ("path", "expected"),
@@ -422,7 +422,7 @@
   def test_file_id(path: str, expected: str) -> None:
       assert file_id(ROOT / path) == expected
   ```
-- [ ] 2. Код: в `tools/registry/contracts.py` функцию `element_id` заменить:
+- [x] 2. Код: в `tools/registry/contracts.py` функцию `element_id` заменить:
   ```python
   def file_id(path: Path) -> str:
       """Идентификатор файла: путь без .json от contracts/, вне contracts/ — от корня репозитория.
@@ -439,12 +439,12 @@
       return path.relative_to(base).with_suffix("").as_posix()
   ```
   В `tools/bundling/collect.py`: в импорте `element_id,` → `file_id,`; строка 52 — `"documentation": {file_id(ROOT / path): data for path, data in sorted(repo.elements.items())},`; строка 194 — `return {**example, "demo": file_id(owner.entity / DEMOS / f"{example['demo']}.json")}`.
-- [ ] 3. Запустить `ruff format` — `N files left unchanged` или `N files reformatted`
-- [ ] 4. Запустить `pytest tests/test_contracts.py tests/test_collect.py --no-cov` — `N passed`
-- [ ] 5. Запустить `pytest` — `N passed`, `Required test coverage of 95% reached`
-- [ ] 6. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 7. Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] 8. Коммит — тест и код вместе
+- [x] 3. Запустить `ruff format` — `N files left unchanged` или `N files reformatted`
+- [x] 4. Запустить `pytest tests/test_contracts.py tests/test_collect.py --no-cov` — `N passed`
+- [x] 5. Запустить `pytest` — `N passed`, `Required test coverage of 95% reached`
+- [x] 6. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 7. Запустить `python3 tools/validate.py` — код выхода 0
+- [x] 8. Коммит — тест и код вместе
 
 ### Задача 4: `ref_id` с файлами репозитория
 - Изменить: `tools/registry/contracts.py:162-185` — `ref_id(file, ref, files)`, индекс `_contracts_by_name`, `theme_roles`; `:363-374` — `Registry.files`, `resolve`

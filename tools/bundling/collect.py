@@ -14,7 +14,7 @@ from registry.contracts import (
     SCREENS,
     Contract,
     Registry,
-    element_id,
+    file_id,
     ref_id,
 )
 from validation.repo import Json, Repo
@@ -49,7 +49,7 @@ def collect(repo: Repo, source: dict[str, Json]) -> dict[str, Json]:
         "presets": {path.with_suffix("").as_posix(): data for path, data in sorted(repo.presets.items())},
         "icons": _icons(repo, values),
         "texts": _texts(repo),
-        "documentation": {element_id(ROOT / path): data for path, data in sorted(repo.elements.items())},
+        "documentation": {file_id(ROOT / path): data for path, data in sorted(repo.elements.items())},
         "manifests": _manifests(repo),
         "checklist": repo.checklist,
     }
@@ -191,5 +191,5 @@ def _example(owner: Contract, example: dict[str, Json]) -> dict[str, Json]:
     Формат — bundle.md, «Манифесты документации».
     """
     if "demo" in example:
-        return {**example, "demo": element_id(owner.entity / DEMOS / f"{example['demo']}.json")}
+        return {**example, "demo": file_id(owner.entity / DEMOS / f"{example['demo']}.json")}
     return example

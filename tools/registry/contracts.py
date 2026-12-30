@@ -105,8 +105,17 @@ def is_element(path):  # noqa: ANN001, ANN201
     )
 
 
-def element_id(path):  # noqa: ANN001, ANN201
-    """Ключ шаблона-модели в наборе: путь без .json от contracts/ или от корня репозитория (docs/project/architecture/bundle.md, «Элементы оформления документации»)."""  # noqa: E501
+def file_id(path: Path) -> str:
+    """Идентификатор файла: путь без .json от contracts/, вне contracts/ — от корня репозитория.
+
+    Ключи шаблонов-моделей документации — docs/project/architecture/bundle.md, «Элементы оформления документации».
+
+    Args:
+        path: Абсолютный путь файла.
+
+    Returns:
+        Путь без `.json` в записи через `/`.
+    """
     base = CONTRACTS if path.is_relative_to(CONTRACTS) else ROOT
     return path.relative_to(base).with_suffix("").as_posix()
 

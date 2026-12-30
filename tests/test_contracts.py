@@ -4,7 +4,17 @@ from pathlib import Path
 
 import pytest
 
-from registry.contracts import COMPONENT, CONTRACTS, ROOT, Contract, Registry, expand, load_registry, theme_roles
+from registry.contracts import (
+    COMPONENT,
+    CONTRACTS,
+    ROOT,
+    Contract,
+    Registry,
+    expand,
+    file_id,
+    load_registry,
+    theme_roles,
+)
 
 SIZE = "foundation/size/Size"
 AUTO = {"$ref": "Mode", "inline": True}
@@ -345,6 +355,18 @@ def test_value_type() -> None:
 )
 def test_kind(path: str, expected: str) -> None:
     assert Contract(ROOT / path, {"name": Path(path).stem}).kind == expected
+
+
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    [
+        ("contracts/components/text/definitions/TextColor.json", "components/text/definitions/TextColor"),
+        ("contracts/core/layout/demos/pinned.json", "core/layout/demos/pinned"),
+        ("themes/default/ColorPalette.json", "themes/default/ColorPalette"),
+    ],
+)
+def test_file_id(path: str, expected: str) -> None:
+    assert file_id(ROOT / path) == expected
 
 
 COLOR_FOLDER = ROOT / "contracts/foundation/color"
