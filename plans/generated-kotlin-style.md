@@ -125,7 +125,7 @@
 - PR 2: поля моделей названы и упорядочены по кодстайлу
   - [x] Задача 2: необязательные поля — в конце
   - [x] Задача 3: префикс `is` у булевых полей
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: вложенных типов у открытых интерфейсов нет
   - [ ] Задача 4: типы вариантов — рядом с интерфейсом
   - [ ] Приёмка
@@ -733,10 +733,10 @@
 - [x] 9. Коммит — тест, код, документация и эталоны вместе
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `kotlin/models/build/generated/**/Pressable.kt` `appearance` стоит раньше `id`, поле — `isEnabled` с `@SerialName("enabled")`
-- [ ] Крайние случаи: `defaultsTo` на булево поле и булев вариант `oneOf` дают имя с `is` — случаи `KotlinOutputSpec` зелёные; спека образцов зелёная — JSON не изменился
-- [ ] Документация: `docs/project/contracts/format.md` — порядок и имена полей
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `kotlin/models/build/generated/**/Pressable.kt` `appearance` стоит раньше `id`, поле — `isEnabled` с `@SerialName("enabled")`
+- [x] Крайние случаи: `defaultsTo` на булево поле и булев вариант `oneOf` дают имя с `is` — случаи `KotlinOutputSpec` зелёные; спека образцов зелёная — JSON не изменился
+- [x] Документация: `docs/project/contracts/format.md` — порядок и имена полей
 
 ## PR 3: вложенных типов у открытых интерфейсов нет
 **Объём:** `Name.getVariantName`, эмиттеры открытого `oneOf`, роли и набора, `ValueLinker`; их спеки; рукописные тесты `models`; `format.md`; эталоны ABI; ≈ 17 файлов
