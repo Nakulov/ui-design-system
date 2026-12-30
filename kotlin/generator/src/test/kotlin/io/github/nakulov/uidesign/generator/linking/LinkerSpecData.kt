@@ -160,7 +160,7 @@ internal fun makeSpacingDeclarations(): List<Declaration> {
     )
     return listOf(
         Declaration.UnionType(
-            name = Name(entity = SPACING_ENTITY, simple = SPACING_TYPE),
+            name = Name(directory = SPACING_ENTITY, simple = SPACING_TYPE),
             variants = listOf(
                 Variant.Empty(
                     name = ZERO_ENTRY,
@@ -303,21 +303,21 @@ private fun makeStatesSource(): ContractSource {
 }
 
 private fun makeComponentName(): Name {
-    return Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE)
+    return Name(directory = COMPONENT_ENTITY, simple = COMPONENT_TYPE)
 }
 
 private fun makeAppearanceName(): Name {
-    return Name(entity = APPEARANCE_ENTITY, simple = APPEARANCE_TYPE)
+    return Name(directory = APPEARANCE_ENTITY, simple = APPEARANCE_TYPE)
 }
 
 private fun makeStatesName(): Name {
-    return Name(entity = PRESSABLE_ENTITY, simple = PRESSABLE_STATES_TYPE)
+    return Name(directory = PRESSABLE_ENTITY, simple = PRESSABLE_STATES_TYPE)
 }
 
 private fun makePressableDeclaration(): Declaration {
     val plain = TypeUse.Declared(name = makeAppearanceName(), variant = PLAIN)
     return Declaration.ObjectType(
-        name = Name(entity = PRESSABLE_ENTITY, simple = PRESSABLE_TYPE),
+        name = Name(directory = PRESSABLE_ENTITY, simple = PRESSABLE_TYPE),
         fields = listOf(
             Field(
                 name = APPEARANCE_PROP,
@@ -487,7 +487,7 @@ internal fun makeSkippedDeclarations(): List<Declaration> {
     )
     return listOf(
         Declaration.ObjectType(
-            name = Name(entity = "core/c", simple = "C"),
+            name = Name(directory = "core/c", simple = "C"),
             fields = listOf(
                 integer.copy(
                     name = FIRST_PROP,
@@ -498,7 +498,7 @@ internal fun makeSkippedDeclarations(): List<Declaration> {
             documentation = makePlatformsDocumentation(),
         ),
         Declaration.EnumType(
-            name = Name(entity = "core/e", simple = "E"),
+            name = Name(directory = "core/e", simple = "E"),
             entries = listOf(
                 Variant.Empty(
                     name = KEPT,
@@ -507,7 +507,7 @@ internal fun makeSkippedDeclarations(): List<Declaration> {
             ),
         ),
         Declaration.UnionType(
-            name = Name(entity = "core/f", simple = "F"),
+            name = Name(directory = "core/f", simple = "F"),
             variants = listOf(makeReleasedVariant(integer)),
         ),
     )
@@ -749,7 +749,7 @@ private fun makeSideSource(id: String, contentConsumer: JsonArrayBuilder.() -> U
 }
 
 private fun makeToneName(simple: String): Name {
-    return Name(entity = TONE_ENTITY, simple = simple)
+    return Name(directory = TONE_ENTITY, simple = simple)
 }
 
 private fun makeTitleField(): Field {
@@ -860,7 +860,7 @@ internal fun makeGestureSources(): List<ContractSource> {
 
 // Объект элементов открытого `oneOf` своего класса не получает: на него не ссылается ни одно поле.
 internal fun makeGestureDeclarations(): List<Declaration> {
-    val gesture = Name(entity = GESTURE_ENTITY, simple = GESTURE_TYPE)
+    val gesture = Name(directory = GESTURE_ENTITY, simple = GESTURE_TYPE)
     val payload = Field(
         name = Constructs.PAYLOAD,
         type = TypeUse.Primitive(kind = Constructs.PAYLOAD),
@@ -870,7 +870,7 @@ internal fun makeGestureDeclarations(): List<Declaration> {
     return makeCardDeclarations(gesture, shared) + listOf(
         makeGestureOwnerDeclaration(entity = DOT_ENTITY, simple = DOT_TYPE),
         Declaration.UnionType(
-            name = Name(entity = DOT_ENTITY, simple = "$DOT_TYPE$GESTURE_TYPE"),
+            name = Name(directory = DOT_ENTITY, simple = "$DOT_TYPE$GESTURE_TYPE"),
             variants = emptyList(),
             parent = gesture,
         ),
@@ -895,7 +895,7 @@ internal fun makeGestureDeclarations(): List<Declaration> {
 
 // `Card` без `results`: у вариантов взаимодействия только поле `event`.
 private fun makeCardDeclarations(gesture: Name, shared: Field): List<Declaration> {
-    val subset = Name(entity = CARD_ENTITY, simple = "$CARD_TYPE$GESTURE_TYPE")
+    val subset = Name(directory = CARD_ENTITY, simple = "$CARD_TYPE$GESTURE_TYPE")
     return listOf(
         makeGestureOwnerDeclaration(entity = CARD_ENTITY, simple = CARD_TYPE),
         Declaration.UnionType(
@@ -904,7 +904,7 @@ private fun makeCardDeclarations(gesture: Name, shared: Field): List<Declaration
             parent = gesture,
         ),
         Declaration.InteractionType(
-            name = Name(entity = CARD_ENTITY, simple = "$CARD_TYPE$INTERACTION_TYPE"),
+            name = Name(directory = CARD_ENTITY, simple = "$CARD_TYPE$INTERACTION_TYPE"),
             variants = listOf(
                 Variant.Data(name = TAP, fields = listOf(makeGestureEventField(subset, variant = TAP))),
             ),
@@ -917,7 +917,7 @@ private fun makeTileDeclarations(gesture: Name, shared: Field): List<Declaration
     return listOf(
         makeGestureOwnerDeclaration(entity = TILE_ENTITY, simple = TILE_TYPE),
         Declaration.UnionType(
-            name = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$GESTURE_TYPE"),
+            name = Name(directory = TILE_ENTITY, simple = "$TILE_TYPE$GESTURE_TYPE"),
             variants = listOf(
                 Variant.Data(name = TAP, fields = listOf(shared)),
                 Variant.Data(name = HOLD, fields = listOf(shared)),
@@ -948,11 +948,11 @@ private fun makeTileSources(): List<ContractSource> {
 
 // Взаимодействие `Tile`: `value` по `results` только у `tap`; у пустого набора `Dot` взаимодействия нет.
 private fun makeTileInteractionDeclarations(): List<Declaration> {
-    val offset = Name(entity = TILE_ENTITY, simple = TILE_OFFSET_TYPE)
-    val subset = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$GESTURE_TYPE")
+    val offset = Name(directory = TILE_ENTITY, simple = TILE_OFFSET_TYPE)
+    val subset = Name(directory = TILE_ENTITY, simple = "$TILE_TYPE$GESTURE_TYPE")
     return listOf(
         Declaration.InteractionType(
-            name = Name(entity = TILE_ENTITY, simple = "$TILE_TYPE$INTERACTION_TYPE"),
+            name = Name(directory = TILE_ENTITY, simple = "$TILE_TYPE$INTERACTION_TYPE"),
             variants = listOf(
                 Variant.Data(
                     name = TAP,
@@ -1040,7 +1040,7 @@ internal fun makeDocumentedDeclarations(): List<Declaration> {
     val width = makeWeightField(name = WIDTH).copy(documentation = Documentation(description = WIDTH_DESCRIPTION))
     return listOf(
         Declaration.ObjectType(
-            name = Name(entity = CARD_ENTITY, simple = CARD_TYPE),
+            name = Name(directory = CARD_ENTITY, simple = CARD_TYPE),
             fields = listOf(title.copy(isOverride = true), width),
             parent = makeComponentName(),
             documentation = Documentation(description = CARD_DESCRIPTION, behavior = CARD_BEHAVIOR),
@@ -1054,9 +1054,9 @@ internal fun makeDocumentedDeclarations(): List<Declaration> {
 }
 
 private fun makeGestureOwnerDeclaration(entity: String, simple: String): Declaration {
-    val subset = TypeUse.Declared(name = Name(entity = entity, simple = "$simple$GESTURE_TYPE"))
+    val subset = TypeUse.Declared(name = Name(directory = entity, simple = "$simple$GESTURE_TYPE"))
     return Declaration.ObjectType(
-        name = Name(entity = entity, simple = simple),
+        name = Name(directory = entity, simple = simple),
         fields = listOf(
             Field(
                 name = GESTURES_PROP,

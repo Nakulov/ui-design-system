@@ -16,7 +16,7 @@ internal class ContractSamples(
 
     fun getSamples(): List<Pair<String, Declaration>> {
         val types = declarations.filter { declaration -> isEntityType(declaration) }
-            .associateBy { declaration -> declaration.name.entity }
+            .associateBy { declaration -> declaration.name.directory }
         return contractPaths.map { path -> path.split(PATH_SEPARATOR) }
             .filter { parts -> parts.size == SAMPLE_DEPTH && parts[SAMPLES_INDEX] == SAMPLES }
             .map { parts -> parts.joinToString(separator = PATH_SEPARATOR) to types.getValue(getEntity(parts)) }
@@ -25,11 +25,12 @@ internal class ContractSamples(
     private fun getEntity(parts: List<String>): String = parts.take(n = SAMPLES_INDEX)
         .joinToString(separator = PATH_SEPARATOR)
 
-    // Публичный тип сущности — с именем сущности: `components/textField` → `TextField`, `core/event` → `Event`.
+    // Публичный тип сущности — с именем сущности: `components/textField` → `TextField`, `core/event` → `Event`;
+    // у типа из `definitions/` последняя папка каталога — не имя сущности.
     private fun isEntityType(declaration: Declaration): Boolean {
         val name = declaration.name
-        val entity = name.entity
+        val folder = name.directory
             .substringAfterLast(delimiter = PATH_SEPARATOR)
-        return name.simple == KotlinNames.toPascal(entity)
+        return name.simple == KotlinNames.toPascal(folder)
     }
 }

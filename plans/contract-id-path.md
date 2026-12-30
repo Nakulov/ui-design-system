@@ -111,7 +111,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: тип в генераторе хранит каталог файла
   - [x] Задача 1: `ContractSource.directory`
-  - [ ] Задача 2: `Name.directory` — пакет и serial name по каталогу
+  - [x] Задача 2: `Name.directory` — пакет и serial name по каталогу
   - [ ] Приёмка
 - PR 2: ссылки в Python готовы к контракту на любой глубине сущности
   - [ ] Задача 3: `file_id` вместо `element_id`
@@ -252,7 +252,7 @@
 - Изменить: `kotlin/generator/src/test/.../emitting/KotlinOutputSpecData.kt`, `RenderersOutputSpecData.kt`, `RenderersSpecOutputSpecData.kt`, `SamplesSpecOutputSpecData.kt`, `RequireCodeSpecData.kt`, `ValueCodeSpecData.kt`, `linking/LinkerSpecData.kt`, `linking/ValueLinkerSpecData.kt` — `Name(directory = …)`
 
 <!-- Рефакторинг без изменения поведения: тест под новую сигнатуру с прежними проверками → код → зелёный -->
-- [ ] 1. Тест под новую сигнатуру:
+- [x] 1. Тест под новую сигнатуру:
   - во всех восьми файлах данных выше заменить каждое `Name(entity = ` на `Name(directory = ` (вхождений: `KotlinOutputSpecData.kt` 26, `LinkerSpecData.kt` 20, `SamplesSpecOutputSpecData.kt` 7, `RequireCodeSpecData.kt` 6, `RenderersOutputSpecData.kt` 4, `ValueCodeSpecData.kt` 3, `RenderersSpecOutputSpecData.kt` 1, `ValueLinkerSpecData.kt` 1). Параметры `entity` у приватных `make…` (`makeRenderedImplementation`, `makeGestureOwnerDeclaration`) не переименовываются: в них — сущность главного типа, она же каталог;
   - в `KotlinOutputSpecData.kt` функцию `makeMarkDeclaration` заменить четырьмя функциями и добавить две константы после `MARK_SERIALIZER_TEXT` — `oneOf` из `definitions/`: пакет и serial name (`serialName` сериализатора) — по каталогу:
     ```kotlin
@@ -327,7 +327,7 @@
         ),
     ```
     Точка входа — та же `makeEntryFile()`, что в случае «вариант-объект без полей»: `Mark` в ней не регистрируется.
-- [ ] 2. Код: `Name.kt` — файл целиком:
+- [x] 2. Код: `Name.kt` — файл целиком:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
@@ -352,7 +352,13 @@
   ```kotlin
               name = Name(directory = owner.directory, simple = "${owner.name}$INTERACTION_SUFFIX"),
   ```
-  `KotlinNames.kt` — комментарий класса, первая строка: `// Пакет на каталог файла контракта от contracts/: `<база>.<каталог в нижнем регистре через точку>`, рукописные типы — в `<база>.runtime`, машинерия` (остальные строки комментария прежние); функции:
+  `KotlinNames.kt` — комментарий класса (перенесён под `MaxLineLength`):
+  ```kotlin
+  // Пакет на каталог файла контракта от contracts/: `<база>.<каталог в нижнем регистре через точку>`, рукописные
+  // типы — в `<база>.runtime`, машинерия формата JSON — в `<база>.runtime.json`, аннотации документации —
+  // в `<база>.runtime.documentation`; свой сериализатор типа — объект `<Тип>Serializer` рядом с типом.
+  ```
+  функции:
   ```kotlin
       fun getPackage(name: Name): String {
           val directoryPackage = name.directory
@@ -384,10 +390,10 @@
           return name.simple == KotlinNames.toPascal(folder)
       }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто: поведение не изменилось
-- [ ] 6. Коммит — тесты и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто: поведение не изменилось
+- [x] 6. Коммит — тесты и код вместе
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`

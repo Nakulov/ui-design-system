@@ -37,6 +37,15 @@ class KotlinOutputSpec : BehaviorSpec({
             ),
         ),
         case(
+            arg1 = "oneOf из definitions/ — пакет и serial name по каталогу файла с подпапкой",
+            arg2 = listOf(makeDefinitionMarkDeclaration()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeDefinitionMarkFile(),
+                makeDefinitionMarkSerializerFile(),
+            ),
+        ),
+        case(
             arg1 = "роль с custom",
             arg2 = listOf(makeTintDeclaration()),
             arg3 = listOf(

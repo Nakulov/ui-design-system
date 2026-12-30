@@ -26,9 +26,9 @@ private const val SPEC_SUFFIX = "RenderersSpec"
 private const val KOTEST_STYLE_PACKAGE = "io.kotest.core.spec.style"
 private const val BEHAVIOR_SPEC_CLASS = "BehaviorSpec"
 
-// Пакет на сущность: `<база>.<слой>.<сущность в нижнем регистре>`, рукописные типы — в `<база>.runtime`, машинерия
-// формата JSON — в `<база>.runtime.json`, аннотации документации — в `<база>.runtime.documentation`; свой сериализатор
-// типа — объект `<Тип>Serializer` рядом с типом.
+// Пакет на каталог файла контракта от contracts/: `<база>.<каталог в нижнем регистре через точку>`, рукописные
+// типы — в `<база>.runtime`, машинерия формата JSON — в `<база>.runtime.json`, аннотации документации —
+// в `<база>.runtime.documentation`; свой сериализатор типа — объект `<Тип>Serializer` рядом с типом.
 internal class KotlinNames(
     private val basePackage: String,
 ) {
@@ -62,10 +62,10 @@ internal class KotlinNames(
     private val documentationPackage = "$runtimePackage.$DOCUMENTATION_RUNTIME"
 
     fun getPackage(name: Name): String {
-        val entityPackage = name.entity
+        val directoryPackage = name.directory
             .lowercase()
             .replace(oldChar = '/', newChar = '.')
-        return "$basePackage.$entityPackage"
+        return "$basePackage.$directoryPackage"
     }
 
     fun getClassName(name: Name): ClassName = ClassName(getPackage(name), name.simple)
@@ -85,7 +85,7 @@ internal class KotlinNames(
     }
 
     // Имя типа в ошибках разбора — путь контракта: `core/component/Component`.
-    fun getSerialName(name: Name): String = "${name.entity}/${name.simple}"
+    fun getSerialName(name: Name): String = "${name.directory}/${name.simple}"
 
     fun getRootClass(simple: String): ClassName = ClassName(basePackage, simple)
 
