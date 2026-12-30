@@ -90,7 +90,7 @@ def test_array_variants_in_component_sample(variants: list[str], expected: dict)
 CARD = {
     "name": "Size",
     "type": "object",
-    "properties": [{"name": "color", "$ref": "foundation/colorRole/ColorRole", "required": True}],
+    "properties": [{"name": "color", "$ref": "foundation/color/ColorRole", "required": True}],
 }
 COLOR_ROLE = {"name": "ColorRole", "type": "role", "valueType": "color"}
 
@@ -100,8 +100,8 @@ COLOR_ROLE = {"name": "ColorRole", "type": "role", "valueType": "color"}
 )
 def test_role_sample(role: dict, expected: str) -> None:
     card = Contract(FOLDER / "Size.json", CARD)
-    colors = Contract(ROOT / "contracts/foundation/colorRole/ColorRole.json", role)
-    registry = Registry([card, colors], {"foundation/colorRole/ColorRole": ["primary", "outline"]})
+    colors = Contract(ROOT / "contracts/foundation/color/ColorRole.json", role)
+    registry = Registry([card, colors], {"foundation/color/ColorRole": ["primary", "outline"]})
 
     assert generate(registry, card, "min") == {"color": expected}
     assert generate(registry, card, "max") == {"color": expected}

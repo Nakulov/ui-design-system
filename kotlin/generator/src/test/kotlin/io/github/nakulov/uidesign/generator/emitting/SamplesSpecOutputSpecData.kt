@@ -14,7 +14,7 @@ const val EVENT_ENTITY = "core/event"
 const val SAMPLE_TINT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign
 
-import io.github.nakulov.uidesign.foundation.colorrole.Tint
+import io.github.nakulov.uidesign.foundation.color.Tint
 import io.github.nakulov.uidesign.runtime.ColorValue
 
 public data class SampleTint(
@@ -31,7 +31,7 @@ import io.github.nakulov.kotestkit.serialization.withJson
 import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.core.event.Event
 import io.github.nakulov.uidesign.core.layout.Layout
-import io.github.nakulov.uidesign.foundation.colorrole.tints
+import io.github.nakulov.uidesign.foundation.color.tints
 import io.github.nakulov.uidesign.runtime.JsonPayload
 import io.kotest.core.spec.style.BehaviorSpec
 
@@ -58,7 +58,7 @@ public class SamplesSpec : BehaviorSpec({
 internal fun makeSampleDeclarations(): List<Declaration> {
     return listOf(
         Declaration.RoleType(
-            name = Name(entity = "foundation/colorRole", simple = TINT_ROLE),
+            name = Name(entity = "foundation/color", simple = TINT_ROLE),
             valueType = TypeUse.Primitive(kind = Constructs.COLOR),
             isCustom = false,
         ),
@@ -102,7 +102,7 @@ internal fun makeSampleContractPaths(): List<String> {
         "core/gesture/samples/tap.json",
         "core/layout/Layout.json",
         "core/layout/samples/min.json",
-        "foundation/colorRole/Tint.json",
+        "foundation/color/Tint.json",
     )
 }
 
