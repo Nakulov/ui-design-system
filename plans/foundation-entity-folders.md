@@ -109,7 +109,7 @@ PR 5 — тексты называют новые адреса:
   - [x] Задача 3: `isPublic` генератора Kotlin по месту файла
   - [x] Задача 4: страницы документации foundation без `isMain`
   - [x] Задача 5: правила CTR-LAYOUT-1 и «Структура каталогов» п. 2
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: синтетические тестовые данные называют папку `color`
   - [ ] Задача 6: тестовые данные Python и генератора Kotlin на `foundation/color`
   - [ ] Приёмка
@@ -388,19 +388,19 @@ PR 5 — тексты называют новые адреса:
 - [x] 4. Коммит: «Правило раскладки разрешает имя главного контракта не по каталогу»
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `git grep -n -E 'pascal|isMain|entityName' -- tools figma-plugin/src kotlin/generator/src/main` ничего не находит
-- [ ] Крайние случаи обработаны: нет контракта в корне, два контракта, не `PascalCase`, `*.values.json` в корне — тесты задачи 1
-- [ ] Порог покрытия: итоговый процент `pytest` сверен с `fail_under` в `.coveragerc`; замер выше порога на целое и больше — `fail_under` поднят до замера с округлением вниз в этом же PR (`docs/project/README.md`, «Тесты Python»)
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `git grep -n -E 'pascal|isMain|entityName' -- tools figma-plugin/src kotlin/generator/src/main` ничего не находит
+- [x] Крайние случаи обработаны: нет контракта в корне, два контракта, не `PascalCase`, `*.values.json` в корне — тесты задачи 1
+- [x] Порог покрытия: итоговый процент `pytest` сверен с `fail_under` в `.coveragerc`; замер выше порога на целое и больше — `fail_under` поднят до замера с округлением вниз в этом же PR (`docs/project/README.md`, «Тесты Python»)
 
 ## PR 2: синтетические тестовые данные называют папку `color`
 **Объём:** 4 файла тестов Python, 3 файла данных спек генератора Kotlin; ≈ 7 файлов
