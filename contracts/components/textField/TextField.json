@@ -62,7 +62,7 @@
     },
     {
       "name": "typography",
-      "$ref": "foundation/typographyRole/TypographyRole",
+      "$ref": "foundation/typography/TypographyRole",
       "required": true,
       "sample": "bodyLarge",
       "description": "Роль типографики введённого текста"
@@ -81,7 +81,7 @@
     },
     {
       "name": "cursorColor",
-      "$ref": "foundation/colorRole/ColorRole",
+      "$ref": "foundation/color/ColorRole",
       "required": true,
       "sample": "primary",
       "description": "Цвет курсора, ручек и подсветки выделения; курсор виден только в фокусе"

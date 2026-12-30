@@ -335,7 +335,19 @@ def test_value_type() -> None:
     assert broken.value_type(broken.by_id["foundation/size/SizeScale"]) is None
 
 
-COLOR_FOLDER = ROOT / "contracts/foundation/colorRole"
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    [
+        ("contracts/foundation/color/ColorRole.json", "public"),
+        ("contracts/foundation/color/definitions/ThemedColor.json", "helper"),
+        ("themes/default/ColorPalette.json", "internal"),
+    ],
+)
+def test_kind(path: str, expected: str) -> None:
+    assert Contract(ROOT / path, {"name": Path(path).stem}).kind == expected
+
+
+COLOR_FOLDER = ROOT / "contracts/foundation/color"
 THEMED = {
     "name": "ThemedColor",
     "type": "object",
@@ -353,13 +365,13 @@ def color_roles(*, custom: bool = True) -> Registry:
             Contract(COLOR_FOLDER / "ColorRole.json", role | ({"custom": True} if custom else {})),
             Contract(COLOR_FOLDER / "definitions/ThemedColor.json", THEMED),
         ],
-        {"foundation/colorRole/ColorRole": ["primary", "outline"]},
+        {"foundation/color/ColorRole": ["primary", "outline"]},
     )
 
 
 def role_errors(value: object, *, custom: bool = True) -> list[str]:
     registry = color_roles(custom=custom)
-    return list(registry.value_errors(value, registry.by_id["foundation/colorRole/ColorRole"], "color"))
+    return list(registry.value_errors(value, registry.by_id["foundation/color/ColorRole"], "color"))
 
 
 def test_role_value() -> None:
@@ -383,32 +395,32 @@ def test_role_value_errors(value: object, custom: bool, message: str) -> None:  
 
 def test_role_variants() -> None:
     registry = color_roles()
-    variants = registry.variants(registry.by_id["foundation/colorRole/ColorRole"])
+    variants = registry.variants(registry.by_id["foundation/color/ColorRole"])
 
     assert [(variant.name, variant.has_data) for variant in variants] == [
         ("primary", False),
         ("outline", False),
         ("custom", True),
     ]
-    assert variants[-1].target is registry.by_id["foundation/colorRole/ThemedColor"]
+    assert variants[-1].target is registry.by_id["foundation/color/ThemedColor"]
 
 
 def test_theme_roles_from_default_theme() -> None:
     def colors(*names: str) -> dict:
         light = {"name": "light", "values": dict.fromkeys(names, "#000000")}
-        return {"$ref": "foundation/colorRole/ColorRole", "valueType": "color", "modes": [light]}
+        return {"$ref": "foundation/color/ColorRole", "valueType": "color", "modes": [light]}
 
     files = {
         Path("themes/default/ColorRole.values.json"): colors("primary", "outline"),
         Path("themes/dark/ColorRole.values.json"): colors("other"),
     }
 
-    assert theme_roles(files) == {"foundation/colorRole/ColorRole": ["primary", "outline"]}
+    assert theme_roles(files) == {"foundation/color/ColorRole": ["primary", "outline"]}
 
 
 def test_role_typo_in_real_contracts() -> None:
     registry = load_registry()
-    colors = registry.by_id["foundation/colorRole/ColorRole"]
+    colors = registry.by_id["foundation/color/ColorRole"]
 
     assert list(registry.value_errors("primary", colors, "sample")) == []
     assert list(registry.value_errors("outlne", colors, "sample")) == [

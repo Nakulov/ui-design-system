@@ -13,6 +13,11 @@ const val READER_ZERO_DESCRIPTION = "Ноль"
 const val READER_SPACING_TEXT = """{"name": "Spacing", "type": "integer", "min": 0}"""
 const val READER_KIND_TEXT = """{"name": "SpacingKind", "type": "enum",
     "values": [{"name": "$READER_ZERO", "description": "$READER_ZERO_DESCRIPTION"}]}"""
+const val READER_RADIUS_PATH = "foundation/corners/CornerRadius.json"
+const val READER_RADIUS_SCALE_PATH = "foundation/corners/definitions/CornerRadiusScale.json"
+const val READER_RADIUS_TEXT = """{"name": "CornerRadius", "type": "integer", "min": 0}"""
+const val READER_RADIUS_SCALE_TEXT = """{"name": "CornerRadiusScale", "type": "enum",
+    "values": [{"name": "$READER_ZERO"}]}"""
 const val READER_BAD_FILE = "contracts/core/bad/Bad.json"
 const val READER_BAD_TEXT = """{"name": "Bad", "type": "tuple", "alias": 1,
     "properties": [{"name": "a", "type": "list", "items": {"type": "int", "size": 1}, "hint": 1,
@@ -67,6 +72,49 @@ internal fun makeReaderSources(): Checked<List<ContractSource>> {
         isPublic = false,
     )
     return Checked(value = listOf(spacing, kind), problems = emptyList())
+}
+
+internal fun makeCornersFiles(): List<TextFile> {
+    return listOf(
+        TextFile(path = READER_RADIUS_PATH, text = READER_RADIUS_TEXT),
+        TextFile(path = READER_RADIUS_SCALE_PATH, text = READER_RADIUS_SCALE_TEXT),
+        TextFile(path = "foundation/corners/docs/README.md", text = FULL_README),
+    )
+}
+
+internal fun makeCornersSources(): Checked<List<ContractSource>> {
+    val radius = ContractSource(
+        id = "foundation/corners/CornerRadius",
+        root = Node(
+            json = buildJsonObject {
+                put(key = Constructs.NAME, value = "CornerRadius")
+                put(key = Constructs.TYPE, value = Constructs.INTEGER)
+                put(key = Constructs.MIN, value = 0)
+            },
+            file = "contracts/$READER_RADIUS_PATH",
+            place = "",
+        ),
+        isPublic = true,
+        behavior = BEHAVIOR_TEXT,
+    )
+    val scale = ContractSource(
+        id = "foundation/corners/CornerRadiusScale",
+        root = Node(
+            json = buildJsonObject {
+                put(key = Constructs.NAME, value = "CornerRadiusScale")
+                put(key = Constructs.TYPE, value = Constructs.ENUM)
+                putJsonArray(key = Constructs.VALUES) {
+                    addJsonObject {
+                        put(key = Constructs.NAME, value = READER_ZERO)
+                    }
+                }
+            },
+            file = "contracts/$READER_RADIUS_SCALE_PATH",
+            place = "",
+        ),
+        isPublic = false,
+    )
+    return Checked(value = listOf(radius, scale), problems = emptyList())
 }
 
 internal fun makeBadFiles(): List<TextFile> {

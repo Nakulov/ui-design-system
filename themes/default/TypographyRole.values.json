@@ -1,7 +1,7 @@
 {
-  "$ref": "foundation/typographyRole/TypographyRole",
+  "$ref": "foundation/typography/TypographyRole",
   "valueType": {
-    "$ref": "foundation/typographyRole/TypographyStyle"
+    "$ref": "foundation/typography/TypographyStyle"
   },
   "modes": [
     {

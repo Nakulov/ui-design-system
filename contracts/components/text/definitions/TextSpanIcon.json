@@ -11,13 +11,13 @@
     },
     {
       "name": "typography",
-      "$ref": "foundation/typographyRole/TypographyRole",
+      "$ref": "foundation/typography/TypographyRole",
       "required": false,
       "description": "Роль типографики, кегль которой задаёт размер символа"
     },
     {
       "name": "color",
-      "$ref": "foundation/colorRole/ColorRole",
+      "$ref": "foundation/color/ColorRole",
       "required": false,
       "description": "Цвет символа"
     }

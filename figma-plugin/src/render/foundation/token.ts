@@ -5,7 +5,7 @@ export type Token = string | { custom: { value: number } };
 
 /**
  * Цвет: роль или пара цветов режимов `custom`
- * (contracts/foundation/colorRole/docs/README.md, «Светлый и тёмный режим»).
+ * (contracts/foundation/color/docs/README.md, «Светлый и тёмный режим»).
  */
 export type Color = string | { custom: { light: string; dark: string } };
 

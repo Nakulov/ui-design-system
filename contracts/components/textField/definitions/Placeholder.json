@@ -14,7 +14,7 @@
     },
     {
       "name": "typography",
-      "$ref": "foundation/typographyRole/TypographyRole",
+      "$ref": "foundation/typography/TypographyRole",
       "required": true,
       "sample": "bodyLarge",
       "description": "Роль типографики подсказки"

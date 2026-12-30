@@ -38,7 +38,7 @@ iOS, `px` в Figma.
 
 ```json
 {
-  "$ref": "foundation/colorRole/ColorRole",
+  "$ref": "foundation/color/ColorRole",
   "valueType": "color",
   "modes": [
     {
