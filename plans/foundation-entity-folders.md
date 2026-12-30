@@ -61,6 +61,7 @@ PR 3 — `colorRole/` → `color/`:
 - Перенести: `contracts/foundation/colorRole/` → `contracts/foundation/color/` (без правок)
 - Изменить: `$ref` в `contracts/components/badge/definitions/BadgeText.json:22`, `contracts/components/image/definitions/ImageResourceIcon.json:14`, `contracts/components/text/definitions/TextColor.json:7`, `TextSpanIcon.json:20`, `TextSpanText.json:21`, `contracts/components/textField/TextField.json:84`, `contracts/core/appearance/definitions/AppearanceFill.json:7`, `AppearanceStroke.json:14`, `contracts/foundation/elevation/definitions/ElevationStyle.json:34`
 - Изменить: `themes/default/ColorRole.values.json:2`, `tools/registry/contracts.py:40`, `figma-plugin/src/ids.ts:6`
+- Изменить: `figma-plugin/src/render/foundation/token.ts:8` — комментарий называет `color/`
 - Перенести с правкой `package`: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/foundation/colorrole/ColorRoleSpec.kt`, `ColorRoleSpecData.kt` → `.../foundation/color/`
 - Изменить: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/UiDesignJsonSpec.kt:8-9`, `UiDesignJsonSpecData.kt:10-11,22`
 - Изменить: `tests/test_contracts.py:411`, `tests/test_check_contracts.py:716,724,728`, `tests/test_collect.py:175,177,191,194`
@@ -73,7 +74,7 @@ PR 4 — `typographyRole/`, `cornerRadius/`, `borderWidth/` → `typography/`, `
 - Порождённые: `.idea/jsonSchemas.xml`, `kotlin/models/api/{android,desktop}/models.api`
 
 PR 5 — тексты называют новые адреса:
-- Изменить: `docs/project/contracts/files.md:202`, `docs/project/contracts/values.md:41`, `docs/project/architecture/bundle.md:33`, `docs/project/figma/update.md:107`, `figma-plugin/src/render/foundation/token.ts:8`
+- Изменить: `docs/project/contracts/files.md:202`, `docs/project/contracts/values.md:41`, `docs/project/architecture/bundle.md:33`, `docs/project/figma/update.md:107`
 
 ## Прогресс
 - `[x]` — сразу после завершения; ➕ — новая задача (только с согласия пользователя); ⚠️ — проблема или блокер.
@@ -114,13 +115,13 @@ PR 5 — тексты называют новые адреса:
   - [x] Задача 6: тестовые данные Python и генератора Kotlin на `foundation/color`
   - [x] Приёмка
 - PR 3: папка `colorRole/` названа `color/`
-  - [ ] Задача 7: перенос `colorRole/` → `color/`
-  - [ ] Приёмка
+  - [x] Задача 7: перенос `colorRole/` → `color/`
+  - [x] Приёмка
 - PR 4: папки типографики, скруглений и толщин рамок названы по сущности
   - [ ] Задача 8: перенос `typographyRole/`, `cornerRadius/`, `borderWidth/`
   - [ ] Приёмка
 - PR 5: тексты проекта называют новые адреса
-  - [ ] Задача 9: примеры адресов в документах и комментарии
+  - [ ] Задача 9: примеры адресов в документах
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -441,18 +442,18 @@ PR 5 — тексты называют новые адреса:
 - [x] Крайние случаи: нет — правка данных
 
 ## PR 3: папка `colorRole/` названа `color/`
-**Объём:** перенос папки, 9 контрактов, файл значений, константы Python и плагина, тесты с реальными путями и `COLOR_ROLE`, спеки моделей Kotlin, порождённые `.idea` и `models.api`; ≈ 20 файлов (перенос без правок и перенос `ColorRoleSpec(Data).kt` с правкой только `package` не считаются)
+**Объём:** перенос папки, 9 контрактов, файл значений, константы Python и плагина, тесты с реальными путями и `COLOR_ROLE`, спеки моделей Kotlin, порождённые `.idea` и `models.api`; ≈ 21 файл (перенос без правок и перенос `ColorRoleSpec(Data).kt` с правкой только `package` не считаются)
 
 ### Задача 7: перенос `colorRole/` → `color/`
 - Перенести: `contracts/foundation/colorRole/` → `contracts/foundation/color/`
-- Изменить: 9 контрактов, `themes/default/ColorRole.values.json:2`, `tools/registry/contracts.py:40`, `figma-plugin/src/ids.ts:6`
+- Изменить: 9 контрактов, `themes/default/ColorRole.values.json:2`, `tools/registry/contracts.py:40`, `figma-plugin/src/ids.ts:6`, `figma-plugin/src/render/foundation/token.ts:8`
 - Перенести: `ColorRoleSpec.kt`, `ColorRoleSpecData.kt` в `foundation/color/`
 - Изменить: `UiDesignJsonSpec.kt:8-9`, `UiDesignJsonSpecData.kt:10-11,22`, `tests/test_contracts.py:411`, `tests/test_check_contracts.py:716,724,728`, `tests/test_collect.py:175,177,191,194`
 - Порождённые: `.idea/jsonSchemas.xml`, `kotlin/models/api/android/models.api`, `kotlin/models/api/desktop/models.api`
 
 Миграция без изменения поведения: тесты под новые пути с прежними проверками → перенос → зелёный.
 
-- [ ] 1. Тесты под новые пути:
+- [x] 1. Тесты под новые пути:
   - `tests/test_contracts.py:411`: `colors = registry.by_id["foundation/color/ColorRole"]`
   - `tests/test_check_contracts.py:716`: `folder = "contracts/foundation/color"`; `:724`: `{"type": "object", "properties": [prop("color", **{"$ref": "foundation/color/ColorRole"})]},`; `:728`: `names = {"foundation/color/ColorRole": ["shadow"]}`
   - `tests/test_collect.py:175`: `foundation("color/ColorRole.json", type="role", valueType={"$ref": "ThemedColor"}, custom=True),`; `:177`: `"color/definitions/ThemedColor.json",`; `:191`: `properties=[{"name": "blur", "type": "float"}, {"name": "color", "$ref": "foundation/color/ColorRole"}],`; `:194`: `{"foundation/color/ColorRole": ["shadow"]},`
@@ -473,32 +474,35 @@ PR 5 — тексты называют новые адреса:
     ```kotlin
     package io.github.nakulov.uidesign.foundation.color
     ```
-- [ ] 2. Перенос данных:
+- [x] 2. Перенос данных:
   - `git mv contracts/foundation/colorRole contracts/foundation/color`
   - в 9 контрактах строка `"$ref": "foundation/colorRole/ColorRole",` → `"$ref": "foundation/color/ColorRole",`: `contracts/components/badge/definitions/BadgeText.json:22`, `contracts/components/image/definitions/ImageResourceIcon.json:14`, `contracts/components/text/definitions/TextColor.json:7`, `contracts/components/text/definitions/TextSpanIcon.json:20`, `contracts/components/text/definitions/TextSpanText.json:21`, `contracts/components/textField/TextField.json:84`, `contracts/core/appearance/definitions/AppearanceFill.json:7`, `contracts/core/appearance/definitions/AppearanceStroke.json:14`, `contracts/foundation/elevation/definitions/ElevationStyle.json:34`
   - `themes/default/ColorRole.values.json:2`: `"$ref": "foundation/color/ColorRole",`
   - `tools/registry/contracts.py:40`: `COLOR_ROLE = "foundation/color/ColorRole"`
   - `figma-plugin/src/ids.ts:6`: `export const COLOR = "foundation/color/ColorRole";`
-- [ ] 3. Запустить `python3 tools/sync.py` — код выхода 0 (после правки: перезаписывает `.idea/jsonSchemas.xml`)
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки: перезаписывает `models.api`, пакет `foundation/color`)
-- [ ] 5. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки `ids.ts`)
-- [ ] 6. Запустить `python3 tools/validate.py` — код выхода 0; `pytest` — `N passed`, порог пройден; `ruff format --check`, `ruff check` — зелёные
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `npm --prefix figma-plugin run typecheck`, `lint`, `build` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] 8. Коммит — тесты, данные и порождённые файлы вместе: «Папка colorRole названа color»
+- [x] 3. Запустить `python3 tools/sync.py` — код выхода 0 (после правки: перезаписывает `.idea/jsonSchemas.xml`)
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки: перезаписывает `models.api`, пакет `foundation/color`)
+- [x] 5. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки `ids.ts`)
+- [x] 6. Запустить `python3 tools/validate.py` — код выхода 0; `pytest` — `N passed`, порог пройден; `ruff format --check`, `ruff check` — зелёные
+- [x] 7. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `npm --prefix figma-plugin run typecheck`, `lint`, `build` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] 8. Коммит — тесты, данные и порождённые файлы вместе: «Папка colorRole названа color»
+- [x] 9. Комментарий называет новую папку — `figma-plugin/src/render/foundation/token.ts:8`: ` * (contracts/foundation/color/docs/README.md, «Светлый и тёмный режим»).`
+- [x] 10. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки `token.ts`); `npm --prefix figma-plugin run typecheck`, `lint` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] 11. Коммит: «Комментарий token.ts называет папку color»
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `git grep -n -E 'colorRole/|foundation\.colorrole' -- contracts themes tools tests kotlin figma-plugin/src .idea` ничего не находит
-- [ ] Крайние случаи: `ColorRole.json` в `color/` — главный (validate.py без «нет главного контракта»), пакет моделей — `foundation.color` (`models.api`)
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `git grep -n -E 'colorRole/|foundation\.colorrole' -- contracts themes tools tests kotlin figma-plugin/src .idea` ничего не находит
+- [x] Крайние случаи: `ColorRole.json` в `color/` — главный (validate.py без «нет главного контракта»), пакет моделей — `foundation.color` (`models.api`)
 
 ## PR 4: папки типографики, скруглений и толщин рамок названы по сущности
 **Объём:** перенос трёх папок, 8 контрактов, файл значений, `ids.ts`, порождённые `.idea` и `models.api`; ≈ 13 файлов
@@ -544,10 +548,10 @@ PR 5 — тексты называют новые адреса:
 - [ ] Крайние случаи: поле `cornerRadius` у `AppearancePlain` и в пресетах осталось (`git grep -n '"cornerRadius"' -- contracts/core/appearance` находит поле)
 
 ## PR 5: тексты проекта называют новые адреса
-**Объём:** 4 документа и комментарий плагина; ≈ 5 файлов
+**Объём:** 4 документа; ≈ 4 файла
 
-### Задача 9: примеры адресов в документах и комментарии
-- Изменить: `docs/project/contracts/files.md:202`, `docs/project/contracts/values.md:41`, `docs/project/architecture/bundle.md:33`, `docs/project/figma/update.md:107`, `figma-plugin/src/render/foundation/token.ts:8`
+### Задача 9: примеры адресов в документах
+- Изменить: `docs/project/contracts/files.md:202`, `docs/project/contracts/values.md:41`, `docs/project/architecture/bundle.md:33`, `docs/project/figma/update.md:107`
 
 Тест: не применим — тексты; проверка — `git grep` по старым путям и `validate.py` (ссылки документов).
 
@@ -556,10 +560,8 @@ PR 5 — тексты называют новые адреса:
   - `values.md:41`: `  "$ref": "foundation/color/ColorRole",`
   - `bundle.md:33`: `    "foundation/color/ColorRole": {`
   - `update.md:107`: `   | Переменная параметра стиля               | `foundation/typography/TypographyRole#bodyMedium/fontSize` |` — ширину колонки выровнять по соседним строкам таблицы
-  - `token.ts:8`: ` * (contracts/foundation/color/docs/README.md, «Светлый и тёмный режим»).`
-- [ ] 2. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки `token.ts`)
-- [ ] 3. Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `python3 tools/validate.py` — код выхода 0
-- [ ] 4. Коммит: «Тексты проекта называют новые адреса foundation»
+- [ ] 2. Запустить `python3 tools/validate.py` — код выхода 0
+- [ ] 3. Коммит: «Тексты проекта называют новые адреса foundation»
 
 ### Приёмка
 - [ ] Запустить `! git grep -n -E 'colorRole/|borderWidth/|cornerRadius/|typographyRole/|colorrole' -- ':!plans'` — код выхода 0: старых путей нет (план сам их называет — исключён)

@@ -37,7 +37,7 @@ SERVICE_FILES = {"figma.json", "docs.json", PREVIEW}
 SERVICE_DIRS = {DEFINITIONS, "samples", DEMOS, DOCS}
 COMPONENT = "core/component/Component"
 # Роль цвета: в величине закрытой шкалы — только custom (docs/project/contracts/format.md, «Перечисления»).
-COLOR_ROLE = "foundation/colorRole/ColorRole"
+COLOR_ROLE = "foundation/color/ColorRole"
 # Занятое имя роли открытой шкалы: вариант вне ролей (docs/project/contracts/format.md, «Открытые шкалы»).
 ROLE_CUSTOM = "custom"
 APPEARANCE = "core/appearance/Appearance"

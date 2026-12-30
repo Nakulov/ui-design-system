@@ -5,8 +5,8 @@ import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.core.component.component
-import io.github.nakulov.uidesign.foundation.colorrole.ColorRole
-import io.github.nakulov.uidesign.foundation.colorrole.colorRoles
+import io.github.nakulov.uidesign.foundation.color.ColorRole
+import io.github.nakulov.uidesign.foundation.color.colorRoles
 import io.github.nakulov.uidesign.runtime.JsonPayload
 import io.kotest.core.spec.style.BehaviorSpec
 import kotlinx.serialization.SerializationException

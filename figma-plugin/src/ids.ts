@@ -3,7 +3,7 @@
 
 export const NAMESPACE = "uiContracts";
 
-export const COLOR = "foundation/colorRole/ColorRole";
+export const COLOR = "foundation/color/ColorRole";
 export const SPACING = "foundation/spacing/Spacing";
 export const SIZE = "foundation/size/Size";
 export const CORNER_RADIUS = "foundation/cornerRadius/CornerRadius";
