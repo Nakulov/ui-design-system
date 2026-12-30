@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from generation.samples import dumps
+from registry.contracts import ROOT
 from validation.load import load, structure_problems
 
 CHECKLIST = Path("figma/releaseChecklist.json")
@@ -72,6 +73,22 @@ def test_field_not_allowed_here() -> None:
     assert [str(problem) for problem in structure_problems(SIZE, {"default": 1}, schema)] == [
         f"{SIZE}: корень: поле «default» здесь не допускается"
     ]
+
+
+@pytest.mark.parametrize("schema", ["contract.schema.json", "values.schema.json"])
+@pytest.mark.parametrize(
+    "ref",
+    [
+        "TextColor",
+        "components/text/Text",
+        "components/text/definitions/TextColor",
+        "components/text/definitions/rich/TextRichColor",
+    ],
+)
+def test_ref_pattern_allows_file_path(schema: str, ref: str) -> None:
+    defs = json.loads((ROOT / "schemas" / schema).read_text(encoding="utf-8"))["$defs"]
+
+    assert list(structure_problems(SIZE, ref, {"$ref": "#/$defs/ref", "$defs": defs})) == []
 
 
 def test_layout_names_first_different_line(root: Path) -> None:

@@ -110,11 +110,17 @@ def test_ref_format_and_target() -> None:
 
     assert [str(problem) for problem in check_refs(repo((SIZE, nested)))] == [
         (
-            f"{SIZE}: $ref «size»: имя контракта или идентификатор <слой>/<сущность>/<Имя> "
+            f"{SIZE}: $ref «size»: имя контракта или идентификатор — путь файла от contracts/ без .json "
             "(docs/project/contracts/format.md, «Ссылки на другие контракты»)"
         ),
         f"{SIZE}: $ref «Lost»: контракт не найден",
     ]
+
+
+def test_ref_file_path_format() -> None:
+    refs = {"oneOf": [{"$ref": "foundation/size/definitions/Label"}]}
+
+    assert [str(problem) for problem in check_refs(repo((SIZE, refs), LABEL))] == []
 
 
 def test_refs_of_models_not_checked() -> None:

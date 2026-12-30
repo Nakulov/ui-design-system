@@ -116,7 +116,7 @@
 - PR 2: ссылки в Python готовы к контракту на любой глубине сущности
   - [x] Задача 3: `file_id` вместо `element_id`
   - [x] Задача 4: `ref_id` с файлами репозитория
-  - [ ] Задача 5: ссылка с `/` — путь любой глубины в схемах и проверке
+  - [x] Задача 5: ссылка с `/` — путь любой глубины в схемах и проверке
   - [ ] Приёмка
 - PR 3: генератор берёт идентификатор и пакет из пути файла
   - [ ] Задача 6: `ContractSource.entity` — два сегмента
@@ -592,7 +592,7 @@
 - Изменить: `tests/test_check_contracts.py` — сообщение, ссылка с `definitions/` без ошибки формата
 
 <!-- Изменение поведения -->
-- [ ] 1. Падающий тест. `tests/test_load.py`: в импорт добавить `from registry.contracts import ROOT` (после `from generation.samples import dumps`); после `test_field_not_allowed_here`:
+- [x] 1. Падающий тест. `tests/test_load.py`: в импорт добавить `from registry.contracts import ROOT` (после `from generation.samples import dumps`); после `test_field_not_allowed_here`:
   ```python
   @pytest.mark.parametrize("schema", ["contract.schema.json", "values.schema.json"])
   @pytest.mark.parametrize(
@@ -616,8 +616,8 @@
 
       assert [str(problem) for problem in check_refs(repo((SIZE, refs), LABEL))] == []
   ```
-- [ ] 2. Запустить `pytest tests/test_load.py tests/test_check_contracts.py --no-cov` — падает: `test_ref_pattern_allows_file_path[components/text/definitions/TextColor-…]` — `корень: 'components/text/definitions/TextColor' does not match …`; `test_ref_file_path_format` — ошибка формата `$ref «foundation/size/definitions/Label»: имя контракта или идентификатор <слой>/<сущность>/<Имя>`; `test_ref_format_and_target` — старый текст сообщения
-- [ ] 3. Минимальный код. В обеих схемах `$defs/ref`:
+- [x] 2. Запустить `pytest tests/test_load.py tests/test_check_contracts.py --no-cov` — падает: `test_ref_pattern_allows_file_path[components/text/definitions/TextColor-…]` — `корень: 'components/text/definitions/TextColor' does not match …`; `test_ref_file_path_format` — ошибка формата `$ref «foundation/size/definitions/Label»: имя контракта или идентификатор <слой>/<сущность>/<Имя>`; `test_ref_format_and_target` — старый текст сообщения
+- [x] 3. Минимальный код. В обеих схемах `$defs/ref`:
   ```json
       "ref": {
         "description": "Имя контракта в своей сущности или теме либо идентификатор — путь файла от contracts/ без .json (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
@@ -638,11 +638,11 @@
                   "(docs/project/contracts/format.md, «Ссылки на другие контракты»)",
               )
   ```
-- [ ] 4. Запустить `pytest tests/test_load.py tests/test_check_contracts.py --no-cov` — `N passed`
-- [ ] 5. Запустить `python3 tools/sync.py` — код выхода 0 (сопоставление схем в IDE не меняется); `ruff format` — без изменений
-- [ ] 6. Запустить `pytest` — `Required test coverage of 95% reached`; `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 7. Запустить `python3 tools/validate.py` — код выхода 0 (раскладка схем — JSON-FMT-1)
-- [ ] 8. Коммит — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_load.py tests/test_check_contracts.py --no-cov` — `N passed`
+- [x] 5. Запустить `python3 tools/sync.py` — код выхода 0 (сопоставление схем в IDE не меняется); `ruff format` — без изменений
+- [x] 6. Запустить `pytest` — `Required test coverage of 95% reached`; `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 7. Запустить `python3 tools/validate.py` — код выхода 0 (раскладка схем — JSON-FMT-1)
+- [x] 8. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `pytest` — `Required test coverage of` … `reached`
