@@ -121,7 +121,7 @@ PR 5 — тексты называют новые адреса:
   - [x] Задача 8: перенос `typographyRole/`, `cornerRadius/`, `borderWidth/`
   - [x] Приёмка
 - PR 5: тексты проекта называют новые адреса
-  - [ ] Задача 9: примеры адресов в документах
+  - [x] Задача 9: примеры адресов в документах
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -555,13 +555,13 @@ PR 5 — тексты называют новые адреса:
 
 Тест: не применим — тексты; проверка — `git grep` по старым путям и `validate.py` (ссылки документов).
 
-- [ ] 1. Правки:
+- [x] 1. Правки:
   - `files.md:202`: `"color": { "$ref": "foundation/color/ColorRole" }`
   - `values.md:41`: `  "$ref": "foundation/color/ColorRole",`
   - `bundle.md:33`: `    "foundation/color/ColorRole": {`
   - `update.md:107`: `   | Переменная параметра стиля               | `foundation/typography/TypographyRole#bodyMedium/fontSize` |` — ширину колонки выровнять по соседним строкам таблицы
-- [ ] 2. Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] 3. Коммит: «Тексты проекта называют новые адреса foundation»
+- [x] 2. Запустить `python3 tools/validate.py` — код выхода 0
+- [x] 3. Коммит: «Тексты проекта называют новые адреса foundation»
 
 ### Приёмка
 - [ ] Запустить `! git grep -n -E 'colorRole/|borderWidth/|cornerRadius/|typographyRole/|colorrole' -- ':!plans'` — код выхода 0: старых путей нет (план сам их называет — исключён)

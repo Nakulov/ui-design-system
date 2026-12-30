@@ -199,7 +199,7 @@ README сущности лежит в `docs/README.md` её каталога ([C
 "color": { "type": "string", "enum": ["primary", "onSurface"] }
 
 // Разрешено
-"color": { "$ref": "foundation/colorRole/ColorRole" }
+"color": { "$ref": "foundation/color/ColorRole" }
 ```
 
 ### CTR-FILE-2. Новая сущность, свойство или вариант — `notReleased`; выпуск решает пользователь

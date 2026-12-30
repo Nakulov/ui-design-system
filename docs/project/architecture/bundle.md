@@ -30,7 +30,7 @@
     "components/badge/Badge": { "name": "Badge", "extends": "core/component/Component", "…": "…" }
   },
   "values": {
-    "foundation/colorRole/ColorRole": {
+    "foundation/color/ColorRole": {
       "valueType": "color",
       "modes": [
         { "name": "light", "values": { "primary": { "alias": "themes/default/ColorPalette#gold68" } } }
