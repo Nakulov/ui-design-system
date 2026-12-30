@@ -119,7 +119,7 @@ PR 5 — тексты называют новые адреса:
   - [x] Приёмка
 - PR 4: папки типографики, скруглений и толщин рамок названы по сущности
   - [x] Задача 8: перенос `typographyRole/`, `cornerRadius/`, `borderWidth/`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: тексты проекта называют новые адреса
   - [ ] Задача 9: примеры адресов в документах
   - [ ] Приёмка
@@ -535,17 +535,17 @@ PR 5 — тексты называют новые адреса:
 - [x] 7. Коммит — данные и порождённые файлы вместе: «Папки типографики, скруглений и толщин рамок названы по сущности»
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `git grep -n -E 'typographyRole/|cornerRadius/|borderWidth/' -- contracts themes figma-plugin/src .idea kotlin` ничего не находит
-- [ ] Крайние случаи: поле `cornerRadius` у `AppearancePlain` и в пресетах осталось (`git grep -n '"cornerRadius"' -- contracts/core/appearance` находит поле)
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Что даёт этот PR — проверено: `git grep -n -E 'typographyRole/|cornerRadius/|borderWidth/' -- contracts themes figma-plugin/src .idea kotlin` ничего не находит
+- [x] Крайние случаи: поле `cornerRadius` у `AppearancePlain` и в пресетах осталось (`git grep -n '"cornerRadius"' -- contracts/core/appearance` находит поле)
 
 ## PR 5: тексты проекта называют новые адреса
 **Объём:** 4 документа; ≈ 4 файла
