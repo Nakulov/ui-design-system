@@ -69,7 +69,11 @@ internal class KotlinOutput(
         types,
         annotations,
     )
-    private val serializers = SerializerEmitter(names, types)
+    private val serializers = SerializerEmitter(
+        names,
+        types,
+        fields,
+    )
     private val registration = RegistrationEmitter(names, types)
     private val named = NamedEmitter(
         fields,

@@ -908,7 +908,6 @@ public final class io/github/nakulov/uidesign/components/pressable/Pressable : i
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;
 	public synthetic fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance;
-	public final fun getEnabled ()Z
 	public fun getEvents ()Ljava/util/Set;
 	public fun getId-X8_4VgA ()Ljava/lang/String;
 	public fun getIndicators ()Ljava/util/List;
@@ -917,6 +916,7 @@ public final class io/github/nakulov/uidesign/components/pressable/Pressable : i
 	public final fun getStates ()Lio/github/nakulov/uidesign/components/pressable/PressableStates;
 	public fun getTestId-LfcNSDo ()Ljava/lang/String;
 	public fun hashCode ()I
+	public final fun isEnabled ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -1131,9 +1131,9 @@ public final class io/github/nakulov/uidesign/components/scrolllist/ScrollListCo
 	public final fun getChildren ()Ljava/util/List;
 	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/ContainerHorizontalAlignment;
-	public final fun getReversed ()Z
-	public final fun getSnapToItem ()Z
 	public fun hashCode ()I
+	public final fun isReversed ()Z
+	public final fun isSnapToItem ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -1168,8 +1168,8 @@ public final class io/github/nakulov/uidesign/components/scrolllist/ScrollListCo
 	public final fun getColumnGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public final fun getRowGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public final fun getRows ()Lio/github/nakulov/uidesign/components/scrolllist/ScrollListGridTracks;
-	public final fun getSnapToItem ()Z
 	public fun hashCode ()I
+	public final fun isSnapToItem ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -1239,9 +1239,9 @@ public final class io/github/nakulov/uidesign/components/scrolllist/ScrollListCo
 	public final fun getChildren ()Ljava/util/List;
 	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/ContainerVerticalAlignment;
-	public final fun getReversed ()Z
-	public final fun getSnapToItem ()Z
 	public fun hashCode ()I
+	public final fun isReversed ()Z
+	public final fun isSnapToItem ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -2252,11 +2252,9 @@ public final class io/github/nakulov/uidesign/components/textfield/TextField : i
 	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/text/TextAlignment;
 	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;
 	public synthetic fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance;
-	public final fun getAutofocus ()Z
 	public final fun getClearButton ()Lio/github/nakulov/uidesign/components/textfield/ClearButton;
 	public final fun getColor ()Lio/github/nakulov/uidesign/components/textfield/TextFieldColor;
 	public final fun getCursorColor ()Lio/github/nakulov/uidesign/foundation/color/ColorRole;
-	public final fun getEnabled ()Z
 	public fun getEvents ()Ljava/util/Set;
 	public fun getId-X8_4VgA ()Ljava/lang/String;
 	public fun getIndicators ()Ljava/util/List;
@@ -2266,12 +2264,14 @@ public final class io/github/nakulov/uidesign/components/textfield/TextField : i
 	public final fun getLines ()Lio/github/nakulov/uidesign/components/textfield/TextFieldLines;
 	public fun getPadding ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public final fun getPlaceholder ()Lio/github/nakulov/uidesign/components/textfield/Placeholder;
-	public final fun getSecure ()Z
 	public fun getTestId-LfcNSDo ()Ljava/lang/String;
 	public final fun getTrailing ()Lio/github/nakulov/uidesign/components/textfield/TextFieldEdge;
 	public final fun getTypography ()Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;
 	public final fun getValue ()Lio/github/nakulov/uidesign/components/textfield/TextFieldValue;
 	public fun hashCode ()I
+	public final fun isAutofocus ()Z
+	public final fun isEnabled ()Z
+	public final fun isSecure ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -2723,12 +2723,12 @@ public final class io/github/nakulov/uidesign/core/appearance/Appearance$Plain :
 	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;ZLio/github/nakulov/uidesign/core/appearance/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/AppearanceFill;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBackground ()Lio/github/nakulov/uidesign/core/appearance/AppearanceFill;
-	public final fun getClip ()Z
 	public final fun getCornerRadius ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
 	public final fun getOverlay ()Lio/github/nakulov/uidesign/core/appearance/AppearanceFill;
 	public final fun getShadow ()Lio/github/nakulov/uidesign/foundation/elevation/Elevation;
 	public final fun getStroke ()Lio/github/nakulov/uidesign/core/appearance/AppearanceStroke;
 	public fun hashCode ()I
+	public final fun isClip ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -3883,9 +3883,9 @@ public final class io/github/nakulov/uidesign/foundation/icon/IconValue {
 	public final fun copy (Ljava/lang/String;Z)Lio/github/nakulov/uidesign/foundation/icon/IconValue;
 	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/foundation/icon/IconValue;Ljava/lang/String;ZILjava/lang/Object;)Lio/github/nakulov/uidesign/foundation/icon/IconValue;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getMirrored ()Z
 	public final fun getSource ()Ljava/lang/String;
 	public fun hashCode ()I
+	public final fun isMirrored ()Z
 	public fun toString ()Ljava/lang/String;
 }
 

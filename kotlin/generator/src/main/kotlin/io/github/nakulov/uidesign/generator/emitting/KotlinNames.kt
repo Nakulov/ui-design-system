@@ -3,6 +3,7 @@ package io.github.nakulov.uidesign.generator.emitting
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.MemberName
 import io.github.nakulov.uidesign.generator.linking.Name
+import io.github.nakulov.uidesign.generator.reading.Constructs
 
 private const val RUNTIME = "runtime"
 private const val JSON_RUNTIME = "json"
@@ -25,6 +26,7 @@ private const val BRIDGE_SUFFIX = "RenderersBridge"
 private const val SPEC_SUFFIX = "RenderersSpec"
 private const val KOTEST_STYLE_PACKAGE = "io.kotest.core.spec.style"
 private const val BEHAVIOR_SPEC_CLASS = "BehaviorSpec"
+private const val BOOLEAN_PREFIX = "is"
 
 // Пакет на сущность: `<база>.<слой>.<сущность в нижнем регистре>`, рукописные типы — в `<база>.runtime`, машинерия
 // формата JSON — в `<база>.runtime.json`, аннотации документации — в `<база>.runtime.documentation`; свой сериализатор
@@ -55,6 +57,13 @@ internal class KotlinNames(
         fun toPascal(name: String): String = name.replaceFirstChar { char -> char.uppercaseChar() }
 
         fun toCamel(name: String): String = name.replaceFirstChar { char -> char.lowercaseChar() }
+
+        // Булево поле — с `is` (KT-NAME-7): `enabled` → `isEnabled`; ключ JSON — имя из контракта.
+        fun toFieldName(name: String, kind: String?): String = if (kind == Constructs.BOOLEAN) {
+            "$BOOLEAN_PREFIX${toPascal(name)}"
+        } else {
+            name
+        }
     }
 
     private val runtimePackage = "$basePackage.$RUNTIME"

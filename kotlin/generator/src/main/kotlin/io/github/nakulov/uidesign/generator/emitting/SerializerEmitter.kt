@@ -22,7 +22,7 @@ private const val ITEM_FORMAT = "%L,\n"
 private const val EMPTY_FORMAT = "%T.Empty(name·=·%S,·value·=·%T)"
 private const val DATA_FORMAT = "%T.Data(\n⇥name·=·%S,\ntype·=·%T::class,\nserializer·=·%M<%T>(),\n⇤)"
 private const val VALUE_FORMAT = "%T.Value(\n⇥name·=·%S,\ntype·=·%T::class,\nserializer·=·%M<%T>(),\n" +
-    "variantFunction·=·{·value·->·%T(value·=·value)·},\nvalueFunction·=·{·variant·->·variant.value·},\n⇤)"
+    "variantFunction·=·{·value·->·%T(%L·=·value)·},\nvalueFunction·=·{·variant·->·variant.%L·},\n⇤)"
 
 // Свои сериализаторы формата (docs/project/contracts/format.md, «Запись значений») — наследники рукописных
 // `OneOfSerializer`, `BaseSerializer`, `RoleSerializer` из `runtime.json`: объект на тип и на сужение поля до варианта.
@@ -30,6 +30,7 @@ private const val VALUE_FORMAT = "%T.Value(\n⇥name·=·%S,\ntype·=·%T::class
 internal class SerializerEmitter(
     private val names: KotlinNames,
     private val types: TypeNames,
+    private val fields: FieldCode,
 ) {
 
     fun getUnion(declaration: Declaration.UnionType): TypeSpec = getOneOf(
@@ -118,17 +119,10 @@ internal class SerializerEmitter(
             )
 
             is Variant.Data -> if (variant.isValue) {
-                CodeBlock.of(
-                    VALUE_FORMAT,
+                getValue(
                     oneOfVariant,
-                    variant.name,
                     type,
-                    KotlinNames.SERIALIZER,
-                    types.getTypeName(
-                        variant.fields.single()
-                            .type,
-                    ),
-                    type,
+                    variant,
                 )
             } else {
                 CodeBlock.of(
@@ -141,5 +135,27 @@ internal class SerializerEmitter(
                 )
             }
         }
+    }
+
+    // Имя поля — то же, что в классе варианта: у `boolean` это `isValue`.
+    private fun getValue(
+        oneOfVariant: ClassName,
+        type: ClassName,
+        variant: Variant.Data,
+    ): CodeBlock {
+        val field = variant.fields
+            .single()
+        val name = fields.getName(field)
+        return CodeBlock.of(
+            VALUE_FORMAT,
+            oneOfVariant,
+            variant.name,
+            type,
+            KotlinNames.SERIALIZER,
+            types.getTypeName(field.type),
+            type,
+            name,
+            name,
+        )
     }
 }

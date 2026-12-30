@@ -69,7 +69,7 @@ fun makePressable(leaf: Component): Pressable {
         appearance = makeControl(),
         indicators = null,
         events = null,
-        enabled = true,
+        isEnabled = true,
         states = makeStates(leaf),
     )
 }

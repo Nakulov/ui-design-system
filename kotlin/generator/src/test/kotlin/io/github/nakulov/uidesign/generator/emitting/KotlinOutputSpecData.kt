@@ -257,7 +257,7 @@ public data class Box(
     @SerialName("width")
     public val width: Int,
     @SerialName("enabled")
-    public val enabled: Boolean = true,
+    public val isEnabled: Boolean = true,
     @SerialName("id")
     override val id: ComponentId? = null,
 ) : Component {
@@ -284,6 +284,54 @@ import io.github.nakulov.uidesign.runtime.json.BaseSerializer
 public object ComponentSerializer : BaseSerializer<Component>(
     serialName = "core/component/Component",
     baseClass = Component::class,
+)
+"""
+const val SLOT_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.slot
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+public data class Slot(
+    @SerialName("enabled")
+    public val isEnabled: Boolean,
+    @SerialName("focused")
+    public val isFocused: Boolean = isEnabled,
+)
+"""
+const val TOGGLE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.toggle
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable(with = ToggleSerializer::class)
+public sealed interface Toggle {
+    public data class Fixed(
+        @SerialName("value")
+        public val isValue: Boolean,
+    ) : Toggle
+}
+"""
+const val TOGGLE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.toggle
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+import kotlinx.serialization.serializer
+
+public object ToggleSerializer : OneOfSerializer<Toggle>(
+    serialName = "core/toggle/Toggle",
+    variants = listOf(
+        OneOfVariant.Value(
+            name = "fixed",
+            type = Toggle.Fixed::class,
+            serializer = serializer<Boolean>(),
+            variantFunction = { value -> Toggle.Fixed(isValue = value) },
+            valueFunction = { variant -> variant.isValue },
+        ),
+    ),
 )
 """
 const val SIZE_TEXT = """// Сгенерировано из contracts/: не править.
@@ -875,6 +923,45 @@ internal fun makeComponentSerializerFile(): TextFile {
         path = "io/github/nakulov/uidesign/core/component/ComponentSerializer.kt",
         text = COMPONENT_SERIALIZER_TEXT,
     )
+}
+
+internal fun makeSlotDeclaration(): Declaration {
+    val boolean = TypeUse.Primitive(kind = Constructs.BOOLEAN)
+    val enabled = Field(
+        name = "enabled",
+        type = boolean,
+        isRequired = true,
+    )
+    return Declaration.ObjectType(
+        name = Name(entity = "core/slot", simple = "Slot"),
+        fields = listOf(enabled, enabled.copy(name = "focused", defaultsTo = enabled.name)),
+    )
+}
+
+internal fun makeSlotFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/slot/Slot.kt", text = SLOT_TEXT)
+}
+
+internal fun makeToggleDeclaration(): Declaration {
+    val value = Field(
+        name = Constructs.VALUE,
+        type = TypeUse.Primitive(kind = Constructs.BOOLEAN),
+        isRequired = true,
+    )
+    val fixed = Variant.Data(
+        name = SIZE_FIXED_VARIANT,
+        fields = listOf(value),
+        isValue = true,
+    )
+    return Declaration.UnionType(name = Name(entity = "core/toggle", simple = "Toggle"), variants = listOf(fixed))
+}
+
+internal fun makeToggleFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/toggle/Toggle.kt", text = TOGGLE_TEXT)
+}
+
+internal fun makeToggleSerializerFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/toggle/ToggleSerializer.kt", text = TOGGLE_SERIALIZER_TEXT)
 }
 
 internal fun makeSizeDeclaration(): Declaration {

@@ -67,6 +67,20 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile(), makeWeightFile()),
         ),
         case(
+            arg1 = "булево поле по умолчанию равно соседнему — имя соседнего с is",
+            arg2 = listOf(makeSlotDeclaration()),
+            arg3 = listOf(makeEntryFile(), makeSlotFile()),
+        ),
+        case(
+            arg1 = "булев вариант-значение — isValue в классе и в сериализаторе",
+            arg2 = listOf(makeToggleDeclaration()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeToggleFile(),
+                makeToggleSerializerFile(),
+            ),
+        ),
+        case(
             arg1 = "объект без полей",
             arg2 = listOf(makeDividerDeclaration()),
             arg3 = listOf(makeEntryFile(), makeDividerFile()),

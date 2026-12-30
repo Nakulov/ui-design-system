@@ -124,7 +124,7 @@
   - [x] Приёмка
 - PR 2: поля моделей названы и упорядочены по кодстайлу
   - [x] Задача 2: необязательные поля — в конце
-  - [ ] Задача 3: префикс `is` у булевых полей
+  - [x] Задача 3: префикс `is` у булевых полей
   - [ ] Приёмка
 - PR 3: вложенных типов у открытых интерфейсов нет
   - [ ] Задача 4: типы вариантов — рядом с интерфейсом
@@ -418,7 +418,7 @@
 - Изменить: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/components/pressable/PressableSpecData.kt:72` — `isEnabled`
 - Изменить: `docs/project/contracts/format.md:257`, `:314`; эталоны `kotlin/models/api/{android,desktop}/models.api` — командой
 
-- [ ] 1. Падающий тест: булево поле класса, соседнее поле по умолчанию, булев вариант и булев аргумент значения — с `is`
+- [x] 1. Падающий тест: булево поле класса, соседнее поле по умолчанию, булев вариант и булев аргумент значения — с `is`
 
   `KotlinOutputSpecData.kt`, `BOX_TEXT`
   ```diff
@@ -571,8 +571,8 @@
        )
    }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueCodeSpec*'` — падают четыре случая: «вывод: реализация базовой модели», «вывод: булево поле по умолчанию равно соседнему…», «вывод: булев вариант-значение…» и «вариант с булевым полем — имя с is», `AssertionFailedError`: имя без `is`
-- [ ] 3. Минимальный код: имя поля в коде
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueCodeSpec*'` — падают четыре случая: «вывод: реализация базовой модели», «вывод: булево поле по умолчанию равно соседнему…», «вывод: булев вариант-значение…» и «вариант с булевым полем — имя с is», `AssertionFailedError`: имя без `is`
+- [x] 3. Минимальный код: имя поля в коде
 
   `KotlinNames.kt`
   ```diff
@@ -706,14 +706,14 @@
   +        fields,
   +    )
   ```
-- [ ] 4. Использование: `PressableSpecData.kt:72`
+- [x] 4. Использование: `PressableSpecData.kt:72`
   ```diff
            events = null,
   -        enabled = true,
   +        isEnabled = true,
            states = makeStates(leaf),
   ```
-- [ ] 5. Документация: `docs/project/contracts/format.md`
+- [x] 5. Документация: `docs/project/contracts/format.md`
 
   «Свойства», после абзаца о порядке
   ```diff
@@ -727,10 +727,10 @@
   -7. В коде платформ свойство со значением по умолчанию не nullable: `val enabled: Boolean = true`,
   +7. В коде платформ свойство со значением по умолчанию не nullable: `val isEnabled: Boolean = true`,
   ```
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueCodeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` геттеры `getEnabled` стали `isEnabled`, `kotlin/renderers/api/` не изменился
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — тест, код, документация и эталоны вместе
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueCodeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` геттеры `getEnabled` стали `isEnabled`, `kotlin/renderers/api/` не изменился
+- [x] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — тест, код, документация и эталоны вместе
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
