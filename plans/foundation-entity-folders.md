@@ -105,7 +105,7 @@ PR 5 — тексты называют новые адреса:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: главный контракт определяется по месту файла
   - [x] Задача 1: валидатор раскладки находит главный контракт по месту
-  - [ ] Задача 2: `Contract.kind` по месту файла
+  - [x] Задача 2: `Contract.kind` по месту файла
   - [ ] Задача 3: `isPublic` генератора Kotlin по месту файла
   - [ ] Задача 4: страницы документации foundation без `isMain`
   - [ ] Задача 5: правила CTR-LAYOUT-1 и «Структура каталогов» п. 2
@@ -225,7 +225,7 @@ PR 5 — тексты называют новые адреса:
 
 Изменение поведения.
 
-- [ ] 1. Падающий тест: в `tests/test_contracts.py` после `test_value_type` добавить:
+- [x] 1. Падающий тест: в `tests/test_contracts.py` после `test_value_type` добавить:
   ```python
   @pytest.mark.parametrize(
       ("path", "expected"),
@@ -238,8 +238,8 @@ PR 5 — тексты называют новые адреса:
   def test_kind(path: str, expected: str) -> None:
       assert Contract(ROOT / path, {"name": Path(path).stem}).kind == expected
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `test_kind[contracts/foundation/color/ColorRole.json-public]` — `AssertionError: assert 'helper' == 'public'`
-- [ ] 3. Минимальный код в `tools/registry/contracts.py`:
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov` — падает: `test_kind[contracts/foundation/color/ColorRole.json-public]` — `AssertionError: assert 'helper' == 'public'`
+- [x] 3. Минимальный код в `tools/registry/contracts.py`:
   - строка 326:
     ```python
             return "public" if self.path.parent == self.entity else "helper"
@@ -253,9 +253,9 @@ PR 5 — тексты называют новые адреса:
             (docs/project/contracts/files.md, «Структура каталогов»).
             """
     ```
-- [ ] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
-- [ ] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — `All checks passed!`, `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0
-- [ ] 6. Коммит — тест и код вместе: «Реестр узнаёт главный контракт по месту файла»
+- [x] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`
+- [x] 5. Запустить `ruff format --check`, `ruff check`, `pytest` — `All checks passed!`, `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0
+- [x] 6. Коммит — тест и код вместе: «Реестр узнаёт главный контракт по месту файла»
 
 ### Задача 3: `isPublic` генератора Kotlin по месту файла
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/reading/ContractReader.kt:21-23,67-68`
