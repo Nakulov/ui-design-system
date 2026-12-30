@@ -713,7 +713,7 @@ def test_scale_value_type_not_object() -> None:
 
 
 def test_scale_color_only_custom() -> None:
-    folder = "contracts/foundation/colorRole"
+    folder = "contracts/foundation/color"
     role = (f"{folder}/ColorRole.json", {"type": "role", "valueType": {"$ref": "ThemedColor"}, "custom": True})
     pair = (
         f"{folder}/definitions/ThemedColor.json",
@@ -721,11 +721,11 @@ def test_scale_color_only_custom() -> None:
     )
     shadow = (
         "contracts/foundation/size/definitions/SizeStyle.json",
-        {"type": "object", "properties": [prop("color", **{"$ref": "foundation/colorRole/ColorRole"})]},
+        {"type": "object", "properties": [prop("color", **{"$ref": "foundation/color/ColorRole"})]},
     )
     custom = {"color": {"custom": {"light": "#000000", "dark": "#FFFFFF"}}}
 
-    names = {"foundation/colorRole/ColorRole": ["shadow"]}
+    names = {"foundation/color/ColorRole": ["shadow"]}
 
     assert scale({"$ref": "SizeStyle"}, [custom, {"color": "shadow"}], shadow, role, pair, roles=names) == [
         f"«v1».value.color: роль цвета в величине закрытой шкалы не допускается — только custom {SCALES}"

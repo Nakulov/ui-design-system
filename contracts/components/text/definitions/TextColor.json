@@ -4,7 +4,7 @@
   "description": "Заливка текста",
   "oneOf": [
     {
-      "$ref": "foundation/colorRole/ColorRole",
+      "$ref": "foundation/color/ColorRole",
       "name": "solid",
       "description": "Сплошная заливка одним цветом"
     }

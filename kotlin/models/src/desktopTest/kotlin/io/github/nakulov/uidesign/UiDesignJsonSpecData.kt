@@ -7,8 +7,8 @@ import io.github.nakulov.uidesign.components.container.ContainerHorizontalDistri
 import io.github.nakulov.uidesign.components.container.ContainerRowAlignment
 import io.github.nakulov.uidesign.core.component.component
 import io.github.nakulov.uidesign.core.event.Event
-import io.github.nakulov.uidesign.foundation.colorrole.ColorRole
-import io.github.nakulov.uidesign.foundation.colorrole.ThemedColor
+import io.github.nakulov.uidesign.foundation.color.ColorRole
+import io.github.nakulov.uidesign.foundation.color.ThemedColor
 import io.github.nakulov.uidesign.runtime.ColorValue
 import io.github.nakulov.uidesign.runtime.JsonPayload
 import kotlinx.serialization.json.Json
@@ -19,7 +19,7 @@ const val BANNER_JSON = """{"ProductBanner":{"title":"Скидка"}}"""
 const val CUSTOM_COLOR_JSON = """{"custom":{"light":"#000000","dark":"#FFFFFF"}}"""
 const val BANNER_NOT_REGISTERED_MESSAGE = "core/component/Component: «ProductBanner» не зарегистрирован"
 const val REPEATED_BANNER_MESSAGE = "реализация «ProductBanner» уже зарегистрирована"
-const val CUSTOM_ROLE_NAME_MESSAGE = "foundation/colorRole/ColorRole: имя роли «custom» занято"
+const val CUSTOM_ROLE_NAME_MESSAGE = "foundation/color/ColorRole: имя роли «custom» занято"
 const val REPEATED_EVENT_JSON = """{"Container":{"arrangement":{"horizontal":{"alignment":"center",""" +
     """"distribution":"spaceBetween"}},"events":[{"click":{"payload":1}},{"click":{"payload":2}}]}}"""
 const val REPEATED_EVENT_MESSAGE = "components/container/ContainerEvent: варианты повторяются — Click"

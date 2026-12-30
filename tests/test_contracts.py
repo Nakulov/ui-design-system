@@ -420,7 +420,7 @@ def test_theme_roles_from_default_theme() -> None:
 
 def test_role_typo_in_real_contracts() -> None:
     registry = load_registry()
-    colors = registry.by_id["foundation/colorRole/ColorRole"]
+    colors = registry.by_id["foundation/color/ColorRole"]
 
     assert list(registry.value_errors("primary", colors, "sample")) == []
     assert list(registry.value_errors("outlne", colors, "sample")) == [

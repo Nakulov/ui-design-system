@@ -114,7 +114,7 @@ PR 5 — тексты называют новые адреса:
   - [x] Задача 6: тестовые данные Python и генератора Kotlin на `foundation/color`
   - [x] Приёмка
 - PR 3: папка `colorRole/` названа `color/`
-  - [ ] Задача 7: перенос `colorRole/` → `color/`
+  - [x] Задача 7: перенос `colorRole/` → `color/`
   - [ ] Приёмка
 - PR 4: папки типографики, скруглений и толщин рамок названы по сущности
   - [ ] Задача 8: перенос `typographyRole/`, `cornerRadius/`, `borderWidth/`
@@ -452,7 +452,7 @@ PR 5 — тексты называют новые адреса:
 
 Миграция без изменения поведения: тесты под новые пути с прежними проверками → перенос → зелёный.
 
-- [ ] 1. Тесты под новые пути:
+- [x] 1. Тесты под новые пути:
   - `tests/test_contracts.py:411`: `colors = registry.by_id["foundation/color/ColorRole"]`
   - `tests/test_check_contracts.py:716`: `folder = "contracts/foundation/color"`; `:724`: `{"type": "object", "properties": [prop("color", **{"$ref": "foundation/color/ColorRole"})]},`; `:728`: `names = {"foundation/color/ColorRole": ["shadow"]}`
   - `tests/test_collect.py:175`: `foundation("color/ColorRole.json", type="role", valueType={"$ref": "ThemedColor"}, custom=True),`; `:177`: `"color/definitions/ThemedColor.json",`; `:191`: `properties=[{"name": "blur", "type": "float"}, {"name": "color", "$ref": "foundation/color/ColorRole"}],`; `:194`: `{"foundation/color/ColorRole": ["shadow"]},`
@@ -473,32 +473,32 @@ PR 5 — тексты называют новые адреса:
     ```kotlin
     package io.github.nakulov.uidesign.foundation.color
     ```
-- [ ] 2. Перенос данных:
+- [x] 2. Перенос данных:
   - `git mv contracts/foundation/colorRole contracts/foundation/color`
   - в 9 контрактах строка `"$ref": "foundation/colorRole/ColorRole",` → `"$ref": "foundation/color/ColorRole",`: `contracts/components/badge/definitions/BadgeText.json:22`, `contracts/components/image/definitions/ImageResourceIcon.json:14`, `contracts/components/text/definitions/TextColor.json:7`, `contracts/components/text/definitions/TextSpanIcon.json:20`, `contracts/components/text/definitions/TextSpanText.json:21`, `contracts/components/textField/TextField.json:84`, `contracts/core/appearance/definitions/AppearanceFill.json:7`, `contracts/core/appearance/definitions/AppearanceStroke.json:14`, `contracts/foundation/elevation/definitions/ElevationStyle.json:34`
   - `themes/default/ColorRole.values.json:2`: `"$ref": "foundation/color/ColorRole",`
   - `tools/registry/contracts.py:40`: `COLOR_ROLE = "foundation/color/ColorRole"`
   - `figma-plugin/src/ids.ts:6`: `export const COLOR = "foundation/color/ColorRole";`
-- [ ] 3. Запустить `python3 tools/sync.py` — код выхода 0 (после правки: перезаписывает `.idea/jsonSchemas.xml`)
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки: перезаписывает `models.api`, пакет `foundation/color`)
-- [ ] 5. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки `ids.ts`)
-- [ ] 6. Запустить `python3 tools/validate.py` — код выхода 0; `pytest` — `N passed`, порог пройден; `ruff format --check`, `ruff check` — зелёные
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `npm --prefix figma-plugin run typecheck`, `lint`, `build` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] 8. Коммит — тесты, данные и порождённые файлы вместе: «Папка colorRole названа color»
+- [x] 3. Запустить `python3 tools/sync.py` — код выхода 0 (после правки: перезаписывает `.idea/jsonSchemas.xml`)
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки: перезаписывает `models.api`, пакет `foundation/color`)
+- [x] 5. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки `ids.ts`)
+- [x] 6. Запустить `python3 tools/validate.py` — код выхода 0; `pytest` — `N passed`, порог пройден; `ruff format --check`, `ruff check` — зелёные
+- [x] 7. Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `npm --prefix figma-plugin run typecheck`, `lint`, `build` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] 8. Коммит — тесты, данные и порождённые файлы вместе: «Папка colorRole названа color»
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
 - [ ] Что даёт этот PR — проверено: `git grep -n -E 'colorRole/|foundation\.colorrole' -- contracts themes tools tests kotlin figma-plugin/src .idea` ничего не находит
-- [ ] Крайние случаи: `ColorRole.json` в `color/` — главный (validate.py без «нет главного контракта»), пакет моделей — `foundation.color` (`models.api`)
+- [x] Крайние случаи: `ColorRole.json` в `color/` — главный (validate.py без «нет главного контракта»), пакет моделей — `foundation.color` (`models.api`)
 
 ## PR 4: папки типографики, скруглений и толщин рамок названы по сущности
 **Объём:** перенос трёх папок, 8 контрактов, файл значений, `ids.ts`, порождённые `.idea` и `models.api`; ≈ 13 файлов

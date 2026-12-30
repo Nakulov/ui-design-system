@@ -172,9 +172,9 @@ def foundation(path: str, **data: Json) -> Contract:
 SHADOW = {"blur": 3, "color": {"custom": {"light": "#0000001F", "dark": "#00000052"}}}
 SHADOWS = Registry(
     [
-        foundation("colorRole/ColorRole.json", type="role", valueType={"$ref": "ThemedColor"}, custom=True),
+        foundation("color/ColorRole.json", type="role", valueType={"$ref": "ThemedColor"}, custom=True),
         foundation(
-            "colorRole/definitions/ThemedColor.json",
+            "color/definitions/ThemedColor.json",
             type="object",
             properties=[{"name": "light", "type": "color"}, {"name": "dark", "type": "color"}],
         ),
@@ -188,10 +188,10 @@ SHADOWS = Registry(
         foundation(
             "elevation/definitions/ElevationStyle.json",
             type="object",
-            properties=[{"name": "blur", "type": "float"}, {"name": "color", "$ref": "foundation/colorRole/ColorRole"}],
+            properties=[{"name": "blur", "type": "float"}, {"name": "color", "$ref": "foundation/color/ColorRole"}],
         ),
     ],
-    {"foundation/colorRole/ColorRole": ["shadow"]},
+    {"foundation/color/ColorRole": ["shadow"]},
 )
 
 

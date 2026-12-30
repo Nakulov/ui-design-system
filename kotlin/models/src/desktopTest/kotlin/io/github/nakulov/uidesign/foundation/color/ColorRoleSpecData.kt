@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.foundation.colorrole
+package io.github.nakulov.uidesign.foundation.color
 
 import io.github.nakulov.uidesign.runtime.ColorValue
 

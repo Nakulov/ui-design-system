@@ -447,11 +447,11 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/foundation/colorRole/ColorRole.json" />
+                    <option name="path" value="contracts/foundation/color/ColorRole.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/foundation/colorRole/definitions/ThemedColor.json" />
+                    <option name="path" value="contracts/foundation/color/definitions/ThemedColor.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>

@@ -31,7 +31,7 @@
     },
     {
       "name": "color",
-      "$ref": "foundation/colorRole/ColorRole",
+      "$ref": "foundation/color/ColorRole",
       "required": true,
       "description": "Цвет тени: роль или пара цветов для светлого и тёмного режима"
     }

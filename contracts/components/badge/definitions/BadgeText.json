@@ -19,7 +19,7 @@
     },
     {
       "name": "color",
-      "$ref": "foundation/colorRole/ColorRole",
+      "$ref": "foundation/color/ColorRole",
       "required": true,
       "sample": "onError",
       "description": "Цвет текста: пара к фону, например onError на error"
