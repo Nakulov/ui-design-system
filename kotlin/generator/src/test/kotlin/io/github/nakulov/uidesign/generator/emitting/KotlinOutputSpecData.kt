@@ -19,6 +19,7 @@ import io.github.nakulov.uidesign.generator.reading.Constructs
 import kotlinx.serialization.json.JsonPrimitive
 
 const val SIZE_FIXED_VARIANT = "fixed"
+const val ENABLED_FIELD = "enabled"
 const val ENTRY_PATH = "io/github/nakulov/uidesign/UiDesignJson.kt"
 const val COUNT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.text
@@ -890,7 +891,7 @@ internal fun makeBoxDeclaration(): Declaration {
                 bounds = Bounds(min = 0.0),
             ),
             Field(
-                name = "enabled",
+                name = ENABLED_FIELD,
                 type = TypeUse.Primitive(kind = Constructs.BOOLEAN),
                 isRequired = true,
                 default = Value.Literal(kind = Constructs.BOOLEAN, json = JsonPrimitive(value = true)),
@@ -928,7 +929,7 @@ internal fun makeComponentSerializerFile(): TextFile {
 internal fun makeSlotDeclaration(): Declaration {
     val boolean = TypeUse.Primitive(kind = Constructs.BOOLEAN)
     val enabled = Field(
-        name = "enabled",
+        name = ENABLED_FIELD,
         type = boolean,
         isRequired = true,
     )
