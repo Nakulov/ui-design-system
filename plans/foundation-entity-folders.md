@@ -122,7 +122,7 @@ PR 5 — тексты называют новые адреса:
   - [x] Приёмка
 - PR 5: тексты проекта называют новые адреса
   - [x] Задача 9: примеры адресов в документах
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - `python3 tools/bundle.py`, `npm --prefix figma-plugin run build`, импорт PluginTest в пустой файл Figma — без ошибок; в `sharedPluginData` переменных и стилей — адреса `foundation/color/ColorRole#…`, `foundation/typography/TypographyRole#…`, `foundation/corners/CornerRadius#…`, `foundation/border/BorderWidth#…`; на страницах документации есть ColorRole, TypographyRole, CornerRadius, BorderWidth.
@@ -564,18 +564,18 @@ PR 5 — тексты называют новые адреса:
 - [x] 3. Коммит: «Тексты проекта называют новые адреса foundation»
 
 ### Приёмка
-- [ ] Запустить `! git grep -n -E 'colorRole/|borderWidth/|cornerRadius/|typographyRole/|colorrole' -- ':!plans'` — код выхода 0: старых путей нет (план сам их называет — исключён)
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам (ручной импорт в Figma — «После завершения»)
+- [x] Запустить `! git grep -n -E 'colorRole/|borderWidth/|cornerRadius/|typographyRole/|colorrole' -- ':!plans'` — код выхода 0: старых путей нет (план сам их называет — исключён)
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам (ручной импорт в Figma — «После завершения»)
 
 ## Открыто
 - нет
