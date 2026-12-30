@@ -104,7 +104,7 @@
    | Коллекция режимов компонента             | `components/button/Button#size`                                |
    | Коллекция внутреннего контракта темы     | `themes/default/ColorPalette`                                  |
    | Переменная, стиль, компонент символа     | `foundation/spacing/Spacing#xs2`                               |
-   | Переменная параметра стиля               | `foundation/typographyRole/TypographyRole#bodyMedium/fontSize` |
+   | Переменная параметра стиля               | `foundation/typography/TypographyRole#bodyMedium/fontSize`     |
    | Страница сущности                        | `foundation/icon/Icon`                                         |
    | Component Set пресета ([Описание пресета](presets.md#описание-пресета)) | `figma/presets/ImageIndicator` |
 

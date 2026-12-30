@@ -110,25 +110,25 @@ def _folders(repo: Repo, top: str, depth: int) -> list[Path]:
 def _is_entity_item(repo: Repo, path: Path) -> bool:
     """Проверяет, что файл или каталог в корне сущности допустим: контракт, служебный файл или каталог."""
     if path in repo.files:
-        return _is_contract(path) or path.name in SERVICE_FILES
+        return _is_contract_name(path) or path.name in SERVICE_FILES
     return path.name in SERVICE_DIRS
 
 
-def _is_contract(path: Path) -> bool:
+def _is_contract_name(path: Path) -> bool:
     """Проверяет, что имя файла — имя контракта: <Имя>.json в PascalCase."""
     return path.suffix == ".json" and PASCAL.fullmatch(path.stem) is not None
 
 
 def _root_contracts(repo: Repo, entity: Path) -> list[str]:
     """Возвращает имена контрактов в корне каталога сущности по алфавиту."""
-    return sorted(path.name for path in repo.files if path.parent == entity and _is_contract(path))
+    return sorted(path.name for path in repo.files if path.parent == entity and _is_contract_name(path))
 
 
 def _service_folder_problems(repo: Repo, path: Path) -> Iterator[Problem]:
     folder = path.parent.name
     is_json = path in repo.files and path.suffix == ".json"
     if folder == DEFINITIONS:
-        if not is_json or not PASCAL.fullmatch(path.stem):
+        if path not in repo.files or not _is_contract_name(path):
             yield Problem(path, f"в {DEFINITIONS}/ только файлы <Имя>.json, без вложенных каталогов {WHERE}")
     elif folder in ("samples", DEMOS) and not is_json:
         yield Problem(path, f"в {folder}/ только файлы <имя>.json {WHERE}")
