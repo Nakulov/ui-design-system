@@ -46,7 +46,7 @@
     },
     {
       "name": "typography",
-      "$ref": "foundation/typographyRole/TypographyRole",
+      "$ref": "foundation/typography/TypographyRole",
       "required": true,
       "description": "Роль типографики всего текста: шрифт, размер, межстрочный интервал"
     },

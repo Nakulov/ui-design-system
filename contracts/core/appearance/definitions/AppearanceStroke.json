@@ -5,7 +5,7 @@
   "properties": [
     {
       "name": "width",
-      "$ref": "foundation/borderWidth/BorderWidth",
+      "$ref": "foundation/border/BorderWidth",
       "required": true,
       "description": "Толщина обводки"
     },

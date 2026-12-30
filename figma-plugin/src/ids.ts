@@ -6,10 +6,10 @@ export const NAMESPACE = "uiContracts";
 export const COLOR = "foundation/color/ColorRole";
 export const SPACING = "foundation/spacing/Spacing";
 export const SIZE = "foundation/size/Size";
-export const CORNER_RADIUS = "foundation/cornerRadius/CornerRadius";
-export const BORDER_WIDTH = "foundation/borderWidth/BorderWidth";
+export const CORNER_RADIUS = "foundation/corners/CornerRadius";
+export const BORDER_WIDTH = "foundation/border/BorderWidth";
 export const ELEVATION = "foundation/elevation/Elevation";
-export const TYPOGRAPHY = "foundation/typographyRole/TypographyRole";
+export const TYPOGRAPHY = "foundation/typography/TypographyRole";
 export const ICON = "foundation/icon/Icon";
 
 type PluginData = { getSharedPluginData(namespace: string, key: string): string };
