@@ -49,7 +49,7 @@ def check_refs(repo: Repo) -> Iterator[Problem]:
                 f"{key} «{ref}»: имя контракта или идентификатор <слой>/<сущность>/<Имя> "
                 "(docs/project/contracts/format.md, «Ссылки на другие контракты»)",
             )
-        elif id_path(ref_id(ROOT / path, ref), repo.files) is None:
+        elif id_path(ref_id(ROOT / path, ref, repo.files), repo.files) is None:
             yield Problem(path, f"{key} «{ref}»: контракт не найден")
 
 
@@ -86,7 +86,7 @@ def check_contracts(repo: Repo) -> Iterator[Problem]:
     Yields:
         Ошибки контрактов.
     """
-    referenced = {ref_id(ROOT / path, ref) for path, _, ref in _refs(repo) if REF.fullmatch(ref)}
+    referenced = {ref_id(ROOT / path, ref, repo.files) for path, _, ref in _refs(repo) if REF.fullmatch(ref)}
     for contract in repo.registry:
         if contract.name != contract.path.stem:
             yield Problem(contract_path(contract), f"name «{contract.name}» не совпадает с именем файла")

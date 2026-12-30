@@ -115,7 +115,7 @@
   - [x] Приёмка
 - PR 2: ссылки в Python готовы к контракту на любой глубине сущности
   - [x] Задача 3: `file_id` вместо `element_id`
-  - [ ] Задача 4: `ref_id` с файлами репозитория
+  - [x] Задача 4: `ref_id` с файлами репозитория
   - [ ] Задача 5: ссылка с `/` — путь любой глубины в схемах и проверке
   - [ ] Приёмка
 - PR 3: генератор берёт идентификатор и пакет из пути файла
@@ -454,7 +454,7 @@
 - Изменить: `tests/test_contracts.py` — тест `ref_id`
 
 <!-- Рефакторинг без изменения поведения -->
-- [ ] 1. Тест под новую сигнатуру: в `tests/test_contracts.py` в импорт добавить `ref_id` (`… load_registry, ref_id, theme_roles`) и после `test_file_id`:
+- [x] 1. Тест под новую сигнатуру: в `tests/test_contracts.py` в импорт добавить `ref_id` (`… load_registry, ref_id, theme_roles`) и после `test_file_id`:
   ```python
   REF_FILES = frozenset(
       {
@@ -483,7 +483,7 @@
   def test_ref_id(file: Path, ref: str, expected: str) -> None:
       assert ref_id(file, ref, REF_FILES) == expected
   ```
-- [ ] 2. Код. `tools/registry/contracts.py`: импорт `from functools import cache` (после `from dataclasses import dataclass`); `ref_id` заменить:
+- [x] 2. Код. `tools/registry/contracts.py`: импорт `from functools import cache` (после `from dataclasses import dataclass`); `ref_id` заменить:
   ```python
   def ref_id(file: Path, ref: str, files: frozenset[Path]) -> str:
       """Идентификатор по ссылке: с `/` — сама ссылка, имя без `/` — контракт своей сущности на любой глубине.
@@ -520,7 +520,8 @@
   `theme_roles`:
   ```python
       return {
-          ref_id(ROOT / path, data["$ref"], frozenset()): list(data["modes"][0]["values"])  # тема: поиск по contracts/ не нужен
+          # тема: поиск по contracts/ не нужен
+          ref_id(ROOT / path, data["$ref"], frozenset()): list(data["modes"][0]["values"])
           for path, data in values.items()
           if path.parent == DEFAULT_THEME
       }
@@ -537,8 +538,7 @@
   `tools/bundling/collect.py`:
   ```python
           "contracts": {
-              c.id: _rewrite_refs(c.data, c.path, repo.registry.files)
-              for c in sorted(repo.registry, key=lambda c: c.id)
+              c.id: _rewrite_refs(c.data, c.path, repo.registry.files) for c in sorted(repo.registry, key=lambda c: c.id)
           },
   ```
   ```python
@@ -578,11 +578,11 @@
   В `_manifests`: `owner = repo.registry.by_id[ref_id(ROOT / path, data["$ref"], repo.registry.files)]`.
   `tools/validation/check_values.py`: строки 42, 176, 241 — третьим аргументом `ref_id` добавить `repo.registry.files`: `ref_id(ROOT / path, data["$ref"], repo.registry.files)`, `ref_id(ROOT / path, alias["$ref"], repo.registry.files)`, `ref_id(ROOT / path, kind["$ref"], repo.registry.files)`.
   `tools/validation/check_contracts.py`: строка 52 — `elif id_path(ref_id(ROOT / path, ref, repo.files), repo.files) is None:`; строка 89 — `referenced = {ref_id(ROOT / path, ref, repo.files) for path, _, ref in _refs(repo) if REF.fullmatch(ref)}`.
-- [ ] 3. Запустить `ruff format` — `N files left unchanged` или `N files reformatted`
-- [ ] 4. Запустить `pytest` — `N passed`, `Required test coverage of 95% reached`. Если в отчёте `TOTAL` ≥ 96% — `fail_under` в `.coveragerc` поднять до замера с округлением вниз
-- [ ] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] 7. Коммит — тест и код вместе
+- [x] 3. Запустить `ruff format` — `N files left unchanged` или `N files reformatted`
+- [x] 4. Запустить `pytest` — `N passed`, `Required test coverage of 95% reached`. Если в отчёте `TOTAL` ≥ 96% — `fail_under` в `.coveragerc` поднять до замера с округлением вниз
+- [x] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Запустить `python3 tools/validate.py` — код выхода 0
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 5: ссылка с `/` — путь любой глубины в схемах и проверке
 Правка совместима со старыми ссылками: шаблон пропускает и `<слой>/<сущность>/<Имя>`, поэтому идёт до смены данных в PR 4.
