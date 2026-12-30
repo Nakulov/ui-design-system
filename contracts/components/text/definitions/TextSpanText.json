@@ -12,7 +12,7 @@
     },
     {
       "name": "typography",
-      "$ref": "foundation/typographyRole/TypographyRole",
+      "$ref": "foundation/typography/TypographyRole",
       "required": false,
       "description": "Роль типографики фрагмента"
     },

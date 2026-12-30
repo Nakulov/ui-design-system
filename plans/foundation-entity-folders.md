@@ -118,7 +118,7 @@ PR 5 — тексты называют новые адреса:
   - [x] Задача 7: перенос `colorRole/` → `color/`
   - [x] Приёмка
 - PR 4: папки типографики, скруглений и толщин рамок названы по сущности
-  - [ ] Задача 8: перенос `typographyRole/`, `cornerRadius/`, `borderWidth/`
+  - [x] Задача 8: перенос `typographyRole/`, `cornerRadius/`, `borderWidth/`
   - [ ] Приёмка
 - PR 5: тексты проекта называют новые адреса
   - [ ] Задача 9: примеры адресов в документах
@@ -514,8 +514,8 @@ PR 5 — тексты называют новые адреса:
 
 Тест: не применим — перенос данных; ссылки проверяет `validate.py`, разбор моделей — спека образцов в `kotlin build`.
 
-- [ ] 1. `git mv contracts/foundation/typographyRole contracts/foundation/typography`; `git mv contracts/foundation/cornerRadius contracts/foundation/corners`; `git mv contracts/foundation/borderWidth contracts/foundation/border` — по одной команде.
-- [ ] 2. Ссылки:
+- [x] 1. `git mv contracts/foundation/typographyRole contracts/foundation/typography`; `git mv contracts/foundation/cornerRadius contracts/foundation/corners`; `git mv contracts/foundation/borderWidth contracts/foundation/border` — по одной команде.
+- [x] 2. Ссылки:
   - `"$ref": "foundation/typographyRole/TypographyRole",` → `"$ref": "foundation/typography/TypographyRole",`: `contracts/components/badge/definitions/BadgeText.json:15`, `contracts/components/text/Text.json:49`, `contracts/components/text/definitions/TextSpanIcon.json:14`, `contracts/components/text/definitions/TextSpanText.json:15`, `contracts/components/textField/TextField.json:65`, `contracts/components/textField/definitions/Placeholder.json:17`
   - `contracts/core/appearance/definitions/AppearancePlain.json:23`: `"$ref": "foundation/corners/CornerRadius",` (имя поля `cornerRadius` не трогать)
   - `contracts/core/appearance/definitions/AppearanceStroke.json:8`: `"$ref": "foundation/border/BorderWidth",`
@@ -528,11 +528,11 @@ PR 5 — тексты называют новые адреса:
     ```ts
     export const TYPOGRAPHY = "foundation/typography/TypographyRole";
     ```
-- [ ] 3. Запустить `python3 tools/sync.py` — код выхода 0 (после правки)
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки)
-- [ ] 5. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки `ids.ts`)
-- [ ] 6. Запустить `python3 tools/validate.py` — код выхода 0; `pytest` — `N passed`; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `npm --prefix figma-plugin run typecheck`, `lint`, `build` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] 7. Коммит — данные и порождённые файлы вместе: «Папки типографики, скруглений и толщин рамок названы по сущности»
+- [x] 3. Запустить `python3 tools/sync.py` — код выхода 0 (после правки)
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки)
+- [x] 5. Запустить `npm --prefix figma-plugin run format` — код выхода 0 (после правки `ids.ts`)
+- [x] 6. Запустить `python3 tools/validate.py` — код выхода 0; `pytest` — `N passed`; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`; `npm --prefix figma-plugin run typecheck`, `lint`, `build` — код выхода 0; `npm --prefix figma-plugin test` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] 7. Коммит — данные и порождённые файлы вместе: «Папки типографики, скруглений и толщин рамок названы по сущности»
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — код выхода 0

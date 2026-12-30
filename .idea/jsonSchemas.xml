@@ -435,15 +435,15 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/foundation/borderWidth/BorderWidth.json" />
+                    <option name="path" value="contracts/foundation/border/BorderWidth.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/foundation/borderWidth/definitions/BorderWidthCustom.json" />
+                    <option name="path" value="contracts/foundation/border/definitions/BorderWidthCustom.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/foundation/borderWidth/definitions/BorderWidthScale.json" />
+                    <option name="path" value="contracts/foundation/border/definitions/BorderWidthScale.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
@@ -455,15 +455,15 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/foundation/cornerRadius/CornerRadius.json" />
+                    <option name="path" value="contracts/foundation/corners/CornerRadius.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/foundation/cornerRadius/definitions/CornerRadiusCustom.json" />
+                    <option name="path" value="contracts/foundation/corners/definitions/CornerRadiusCustom.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/foundation/cornerRadius/definitions/CornerRadiusScale.json" />
+                    <option name="path" value="contracts/foundation/corners/definitions/CornerRadiusScale.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
@@ -515,11 +515,11 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/foundation/typographyRole/TypographyRole.json" />
+                    <option name="path" value="contracts/foundation/typography/TypographyRole.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/foundation/typographyRole/definitions/TypographyStyle.json" />
+                    <option name="path" value="contracts/foundation/typography/definitions/TypographyStyle.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
