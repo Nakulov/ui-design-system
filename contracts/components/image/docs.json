@@ -7,7 +7,7 @@
       "examples": [
         {
           "id": "main",
-          "sample": "ImageProductPhotoSample",
+          "sample": "contracts/components/image/samples/ImageProductPhotoSample.json",
           "caption": "remote"
         }
       ]
@@ -24,12 +24,12 @@
       "examples": [
         {
           "id": "icon",
-          "sample": "ImageIconSample",
+          "sample": "contracts/components/image/samples/ImageIconSample.json",
           "caption": "resource"
         },
         {
           "id": "productPhoto",
-          "sample": "ImageProductPhotoSample",
+          "sample": "contracts/components/image/samples/ImageProductPhotoSample.json",
           "caption": "remote"
         }
       ]

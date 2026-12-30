@@ -227,17 +227,13 @@ def test_samples_of_known_entities() -> None:
     }
 
 
-def test_figma_sample_refs_as_paths() -> None:
-    folder = "contracts/components/badge/samples"
-    project = {"$ref": "Badge", "iconSample": "a", "variants": {"content": {"none": "dot"}}}
-    files = {Path("contracts/components/badge/figma.json"): project}
-
-    assert bundle(figma=files)["figma"] == {
-        BADGE: {"iconSample": f"{folder}/a.json", "variants": {"content": {"none": f"{folder}/dot.json"}}}
+def test_figma_sample_refs_as_is() -> None:
+    sample = "contracts/components/badge/samples/BadgeDotSample.json"
+    files = {
+        Path("contracts/components/badge/figma.json"): {"$ref": "Badge", "variants": {"content": {"none": sample}}}
     }
-    assert bundle(figma={**files, Path("contracts/components/badge/figma.json"): {"$ref": "Badge", "sample": "b"}})[
-        "figma"
-    ] == {BADGE: {"sample": f"{folder}/b.json"}}
+
+    assert bundle(figma=files)["figma"] == {BADGE: {"variants": {"content": {"none": sample}}}}
 
 
 def test_screens_by_file_name() -> None:
@@ -277,7 +273,11 @@ def test_texts_by_readme_section() -> None:
 
 
 def test_manifest_examples_by_id() -> None:
-    examples = [{"demo": "sizes", "title": "Размеры"}, {"sample": "min"}, {"sample": "Text#label"}]
+    count, label = (
+        "contracts/components/badge/samples/BadgeCountSample.json",
+        "contracts/components/text/samples/TextLabelSample.json",
+    )
+    examples = [{"demo": "sizes", "title": "Размеры"}, {"sample": count}, {"sample": label}]
     sections = [{"id": "overview"}, {"id": "usage", "examples": examples}]
     files = {Path("contracts/components/badge/docs.json"): {"$ref": "Badge", "sections": sections}}
 
@@ -289,8 +289,8 @@ def test_manifest_examples_by_id() -> None:
                     "id": "usage",
                     "examples": [
                         {"demo": "components/badge/demos/sizes", "title": "Размеры"},
-                        {"sample": "contracts/components/badge/samples/min.json"},
-                        {"sample": "contracts/components/text/samples/label.json"},
+                        {"sample": count},
+                        {"sample": label},
                     ],
                 },
             ]

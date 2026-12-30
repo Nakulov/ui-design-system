@@ -7,7 +7,7 @@
       "examples": [
         {
           "id": "main",
-          "sample": "ContainerProductCardSample",
+          "sample": "contracts/components/container/samples/ContainerProductCardSample.json",
           "caption": "Карточка товара"
         }
       ]
@@ -24,17 +24,17 @@
       "examples": [
         {
           "id": "productCard",
-          "sample": "ContainerProductCardSample",
+          "sample": "contracts/components/container/samples/ContainerProductCardSample.json",
           "caption": "Карточка товара: закреплённая кнопка закрытия"
         },
         {
           "id": "promoBanner",
-          "sample": "ContainerPromoBannerSample",
+          "sample": "contracts/components/container/samples/ContainerPromoBannerSample.json",
           "caption": "Промо-баннер с картинкой на фоне"
         },
         {
           "id": "tagCloud",
-          "sample": "ContainerTagCloudSample",
+          "sample": "contracts/components/container/samples/ContainerTagCloudSample.json",
           "caption": "Облако меток с переносом строк"
         }
       ]

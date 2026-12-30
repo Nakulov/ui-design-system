@@ -197,23 +197,32 @@ def _field_messages(component: _Component) -> Iterator[str]:
             yield from _sample_messages(component, project[key], key)
 
 
-def _sample_messages(component: _Component, name: str, at: str) -> Iterator[str]:
-    """Образец существует, а его корень — без индикаторов (docs/project/figma/figma-json.md, «Образцы»)."""
-    if _sample_path(component, name) not in component.repo.files:
-        yield f"{at}: нет образца samples/{name}.json"
-    elif "indicators" in _model(component, name):
+def _sample_messages(component: _Component, reference: str, at: str) -> Iterator[str]:
+    """Сэмпл — файл из samples/ этого компонента, его корень — без индикаторов.
+
+    Правило — docs/project/figma/figma-json.md, «Сэмплы».
+    """
+    folder = _samples_folder(component)
+    if Path(reference).parent != folder:
         yield (
-            f"{at}: образец {name} с индикаторами: они в Figma-компоненты не входят "
-            "(docs/project/figma/figma-json.md, «Образцы»)"
+            f"{at}: «{reference}» — не сэмпл {component.contract.name}: "
+            f"ожидается путь {folder.as_posix()}/<имя>.json (docs/project/figma/figma-json.md, «Сэмплы»)"
+        )
+    elif Path(reference) not in component.repo.files:
+        yield f"{at}: нет сэмпла {reference}"
+    elif "indicators" in _model(component, reference):
+        yield (
+            f"{at}: сэмпл {reference} с индикаторами: они в Figma-компоненты не входят "
+            "(docs/project/figma/figma-json.md, «Сэмплы»)"
         )
 
 
-def _sample_path(component: _Component, name: str) -> Path:
-    return contract_path(component.contract).parent / "samples" / f"{name}.json"
+def _samples_folder(component: _Component) -> Path:
+    return contract_path(component.contract).parent / "samples"
 
 
-def _model(component: _Component, name: str) -> dict[str, Json]:
-    sample = component.repo.json.get(_sample_path(component, name))
+def _model(component: _Component, reference: str) -> dict[str, Json]:
+    sample = component.repo.json.get(Path(reference))
     model = sample.get(component.contract.name) if isinstance(sample, dict) else None
     return model if isinstance(model, dict) else {}
 
@@ -233,10 +242,10 @@ def _variant_messages(component: _Component) -> Iterator[str]:
                 yield f"variants.{name}: «{value}» — не значение свойства ({', '.join(allowed)})"
                 continue
             yield from _sample_messages(component, sample, at)
-            if _sample_path(component, sample) in component.repo.json:
+            if Path(sample).parent == _samples_folder(component) and Path(sample) in component.repo.json:
                 actual = _filled(component, sample) if name == FILLED else _variant_value(component, name, sample)
                 if actual != value:
-                    yield f"{at}: у образца {sample} значение «{actual}»"
+                    yield f"{at}: у сэмпла {sample} значение «{actual}»"
 
 
 def _has_text_value(component: _Component) -> bool:

@@ -3,16 +3,13 @@
 import json
 import re
 from collections.abc import Iterator
-from typing import TYPE_CHECKING
+from pathlib import Path
 
-from generation.samples import required_samples
-from registry.contracts import COMPONENT, DEFAULT_THEME, DEMOS, LOWER_CAMEL, PREVIEW, Contract, fill
+from generation.samples import is_generated
+from registry.contracts import COMPONENT, DEFAULT_THEME, DEMOS, LOWER_CAMEL, PREVIEW, ROOT, Contract, fill
 from validation.problem import Problem
 from validation.repeats import duplicates
 from validation.repo import Json, Repo, contract_path
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 HOLE = re.compile(r'"\$([A-Za-z0-9]+)"')
 WHERE_LIBRARY = "(docs/project/figma/documentation.md, «Библиотека оформления»)"
@@ -188,21 +185,28 @@ def _example_messages(repo: Repo, owner: Contract, example: dict[str, str], at: 
             "(docs/project/figma/manifest.md, «Примеры»)"
         )
     name = example.get(source, "")
-    if is_component and not _sample_exists(repo, owner, name):
-        yield (
-            f"{at}: sample «{name}» — нет образца компонента; сгенерированные не используются "
-            "(docs/project/figma/manifest.md, «Примеры компонентов»)"
-        )
+    if is_component and (problem := _sample_problem(repo, name)):
+        yield f"{at}: sample «{name}» — {problem} (docs/project/figma/manifest.md, «Примеры компонентов»)"
     if not is_component and contract_path(owner).parent / DEMOS / f"{name}.json" not in repo.files:
         yield (f"{at}: demo «{name}» — нет файла в {DEMOS}/ сущности (docs/project/figma/manifest.md, «Демонстрации»)")
 
 
-def _sample_exists(repo: Repo, owner: Contract, reference: str) -> bool:
-    """Ищет образец по ссылке: `<имя>` своего компонента или `<Контракт>#<имя>`."""
-    component, _, name = reference.rpartition("#")
-    owners = [c for c in repo.registry if c.kind == "public" and c.layer == "components" and c.name == component]
-    target: Contract | None = next(iter(owners), None) if component else owner
-    if target is None or f"{name}.json" in required_samples(target).values():
-        return False
-    path: Path = contract_path(target).parent / "samples" / f"{name}.json"
-    return path in repo.files
+def _sample_problem(repo: Repo, reference: str) -> str | None:
+    """Проверяет ссылку на сэмпл: путь от корня к сэмплу компонента, не сгенерированному.
+
+    Args:
+        repo: Содержимое репозитория.
+        reference: Значение sample примера.
+
+    Returns:
+        Текст ошибки или None, если ссылка верна.
+    """
+    path = Path(reference)
+    owner = repo.registry.by_entity.get(ROOT / path.parent.parent)
+    if path.parent.name != "samples" or owner is None or owner.layer != "components":
+        return "не сэмпл компонента: ожидается путь contracts/components/<сущность>/samples/<имя>.json"
+    if path not in repo.files:
+        return "нет файла"
+    if is_generated(path):
+        return "сгенерированный сэмпл в документации не используется"
+    return None

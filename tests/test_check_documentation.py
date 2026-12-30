@@ -8,6 +8,7 @@ from validation.repo import Repo
 
 IMAGE = Path("contracts/components/image/Image.json")
 LAYOUT = Path("contracts/core/layout/Layout.json")
+TEXT = Path("contracts/components/text/Text.json")
 SIZE = Path("contracts/foundation/size/Size.json")
 PREVIEW = SIZE.with_name("preview.json")
 DEMO = LAYOUT.parent / "demos/sizing.json"
@@ -114,11 +115,22 @@ def test_preview_of_values_in_contract() -> None:
 
 
 def test_valid_manifests() -> None:
-    sample, demo = {"id": "icon", "sample": "icon"}, {"id": "sizing", "demo": "sizing"}
-    other = {"id": "other", "sample": "Image#icon"}
+    sample, demo = {"id": "icon", "sample": SAMPLE.as_posix()}, {"id": "sizing", "demo": "sizing"}
 
-    assert manifest(IMAGE, section("overview", sample), section("variants", sample, other), PLATFORMS) == []
+    assert manifest(IMAGE, section("overview", sample), section("variants", sample), PLATFORMS) == []
     assert manifest(LAYOUT, section("overview"), section("states", demo), PLATFORMS) == []
+
+
+def test_example_of_other_component() -> None:
+    label = TEXT.parent / "samples/TextLabelSample.json"
+    own, other = {"id": "icon", "sample": SAMPLE.as_posix()}, {"id": "other", "sample": label.as_posix()}
+    text = contract(TEXT, type="object", extends="core/component/Component", properties=[HEADING])
+    docs = IMAGE.with_name("docs.json")
+    files = {SAMPLE, label, DEMO, docs, LAYOUT.with_name("docs.json"), TEXT.with_name("docs.json")}
+    manifests = {docs: {"$ref": "Image", "sections": [section("overview", own), section("variants", other), PLATFORMS]}}
+    repo = Repo(files=frozenset(files), registry=Registry([*REGISTRY, text]), manifests=manifests)
+
+    assert [str(problem) for problem in check_manifests(repo)] == []
 
 
 def test_manifest_missing() -> None:
@@ -165,12 +177,12 @@ def test_manifest_owner_and_platforms() -> None:
         (IMAGE, section("variants"), "нет примеров examples"),
         (
             IMAGE,
-            section("overview", {"id": "a", "sample": "icon"}, {"id": "b", "sample": "icon"}),
+            section("overview", {"id": "a", "sample": SAMPLE.as_posix()}, {"id": "b", "sample": SAMPLE.as_posix()}),
             f"в Overview компонента ровно один основной пример {SECTIONS}",
         ),
         (
             IMAGE,
-            section("variants", {"id": "a", "sample": "icon"}, {"id": "a", "sample": "icon"}),
+            section("variants", {"id": "a", "sample": SAMPLE.as_posix()}, {"id": "a", "sample": SAMPLE.as_posix()}),
             "id примера «a» повторяется",
         ),
     ],
@@ -179,15 +191,27 @@ def test_section(path: Path, wrong: dict, message: str) -> None:
     assert manifest(path, wrong, PLATFORMS) == [f"sections[0]: {message}"]
 
 
-@pytest.mark.parametrize("name", ["ImageSampleMin", "lost", "Lost#icon"])
-def test_example_of_component(name: str) -> None:
-    assert manifest(IMAGE, section("variants", {"id": "a", "sample": name, "demo": "sizing"}), PLATFORMS) == [
+NOT_SAMPLE = "не сэмпл компонента: ожидается путь contracts/components/<сущность>/samples/<имя>.json"
+
+
+@pytest.mark.parametrize(
+    ("reference", "problem"),
+    [
+        ("icon", NOT_SAMPLE),
+        ("contracts/core/layout/samples/LayoutSampleMin.json", NOT_SAMPLE),
+        ("contracts/components/lost/samples/LostSample.json", NOT_SAMPLE),
+        ("contracts/components/image/samples/ImageLostSample.json", "нет файла"),
+        (GENERATED_SAMPLE.as_posix(), "сгенерированный сэмпл в документации не используется"),
+    ],
+)
+def test_example_of_component(reference: str, problem: str) -> None:
+    assert manifest(IMAGE, section("variants", {"id": "a", "sample": reference, "demo": "sizing"}), PLATFORMS) == [
         (
             "sections[0].examples[0]: demo не допускается у компонента, пример — sample "
             "(docs/project/figma/manifest.md, «Примеры»)"
         ),
         (
-            f"sections[0].examples[0]: sample «{name}» — нет образца компонента; сгенерированные не используются "
+            f"sections[0].examples[0]: sample «{reference}» — {problem} "
             "(docs/project/figma/manifest.md, «Примеры компонентов»)"
         ),
     ]

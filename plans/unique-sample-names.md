@@ -126,9 +126,9 @@
   - [x] Задача 8: Формат набора и плагина в документах проекта
   - [x] Приёмка
 - PR 4: ссылки на образцы в данных — путь от корня
-  - [ ] Задача 9: Ссылки `sample` в `docs.json` — путь от корня
-  - [ ] Задача 10: Ссылки на образцы в `figma.json` — путь от корня
-  - [ ] Приёмка
+  - [x] Задача 9: Ссылки `sample` в `docs.json` — путь от корня
+  - [x] Задача 10: Ссылки на образцы в `figma.json` — путь от корня
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка в Figma по `docs/project/figma/check.md` — сценарий в «После завершения» ниже.
@@ -774,7 +774,7 @@
 - Изменить: `tests/test_collect.py` — `test_manifest_examples_by_id`
 - Изменить: 7 `contracts/components/*/docs.json`, `schemas/docs.schema.json:68`
 
-- [ ] 1. Падающий тест. `tests/test_check_documentation.py`:
+- [x] 1. Падающий тест. `tests/test_check_documentation.py`:
   ```python
   def test_valid_manifests() -> None:
       sample, demo = {"id": "icon", "sample": SAMPLE.as_posix()}, {"id": "sizing", "demo": "sizing"}
@@ -826,12 +826,15 @@
   ```
   `tests/test_collect.py`, `test_manifest_examples_by_id`:
   ```python
-      count, label = "contracts/components/badge/samples/BadgeCountSample.json", "contracts/components/text/samples/TextLabelSample.json"
+      count, label = (
+          "contracts/components/badge/samples/BadgeCountSample.json",
+          "contracts/components/text/samples/TextLabelSample.json",
+      )
       examples = [{"demo": "sizes", "title": "Размеры"}, {"sample": count}, {"sample": label}]
   ```
   и ожидаемые `{"sample": count}`, `{"sample": label}`.
-- [ ] 2. Запустить `pytest tests/test_check_documentation.py tests/test_collect.py --no-cov` — падает на проверках: в `test_valid_manifests` — `sample «contracts/components/image/samples/icon.json» — нет образца компонента…`; в `test_example_of_component` — тексты сообщений; в `test_manifest_examples_by_id` — `'contracts/components/badge/samples/contracts/components/badge/samples/BadgeCountSample.json.json'`.
-- [ ] 3. Минимальный код `tools/validation/check_documentation.py` — импорты (блок `TYPE_CHECKING` уходит: `Path` нужен во время выполнения):
+- [x] 2. Запустить `pytest tests/test_check_documentation.py tests/test_collect.py --no-cov` — падает на проверках: в `test_valid_manifests` — `sample «contracts/components/image/samples/icon.json» — нет образца компонента…`; в `test_example_of_component` — тексты сообщений; в `test_manifest_examples_by_id` — `'contracts/components/badge/samples/contracts/components/badge/samples/BadgeCountSample.json.json'`.
+- [x] 3. Минимальный код `tools/validation/check_documentation.py` — импорты (блок `TYPE_CHECKING` уходит: `Path` нужен во время выполнения):
   ```python
   import json
   import re
@@ -897,9 +900,9 @@
   Импорт `Registry` в `collect.py` — убрать, если `ruff check` покажет `F401`.
   Данные — в каждом из 7 `contracts/components/<сущность>/docs.json`: `"sample": "<имя>"` → `"sample": "contracts/components/<сущность>/samples/<имя>.json"`, например в `contracts/components/badge/docs.json` `"sample": "BadgeCountSample"` → `"sample": "contracts/components/badge/samples/BadgeCountSample.json"`.
   `schemas/docs.schema.json:68`: `"description": "У компонента: имя образца или «Контракт#имя»."` → `"description": "У компонента: путь образца от корня репозитория, например contracts/components/badge/samples/BadgeCountSample.json."`
-- [ ] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_check_documentation.py tests/test_collect.py --no-cov` — `N passed`.
-- [ ] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
-- [ ] 6. Коммит — тест, код и данные вместе.
+- [x] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_check_documentation.py tests/test_collect.py --no-cov` — `N passed`.
+- [x] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
+- [x] 6. Коммит — тест, код и данные вместе.
 
 ### Задача 10: Ссылки на образцы в `figma.json` — путь от корня
 - Изменить: `tools/validation/check_figma.py:195-245`
@@ -908,7 +911,7 @@
 - Изменить: `tests/test_collect.py` — `test_figma_sample_refs_as_paths` → как есть
 - Изменить: 4 `contracts/components/{badge,text,image,textField}/figma.json`, `schemas/figma.schema.json:52,65,69`
 
-- [ ] 1. Падающий тест. `tests/test_check_figma.py` — после функции `component`:
+- [x] 1. Падающий тест. `tests/test_check_figma.py` — после функции `component`:
   ```python
   def path(name: str) -> str:
       return (FOLDER / f"samples/{name}.json").as_posix()
@@ -937,20 +940,24 @@
       other = "contracts/components/text/samples/TextLabelSample.json"
 
       assert component({"sample": other}) == [
-          f"{FIGMA}: sample: «{other}» — не образец Image: "
-          f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
+          (
+              f"{FIGMA}: sample: «{other}» — не образец Image: "
+              f"ожидается путь {FOLDER.as_posix()}/samples/<имя>.json (docs/project/figma/figma-json.md, «Образцы»)"
+          )
       ]
   ```
   `tests/test_collect.py` — `test_figma_sample_refs_as_paths` заменить:
   ```python
   def test_figma_sample_refs_as_is() -> None:
       sample = "contracts/components/badge/samples/BadgeDotSample.json"
-      files = {Path("contracts/components/badge/figma.json"): {"$ref": "Badge", "variants": {"content": {"none": sample}}}}
+      files = {
+          Path("contracts/components/badge/figma.json"): {"$ref": "Badge", "variants": {"content": {"none": sample}}}
+      }
 
       assert bundle(figma=files)["figma"] == {BADGE: {"variants": {"content": {"none": sample}}}}
   ```
-- [ ] 2. Запустить `pytest tests/test_check_figma.py tests/test_collect.py --no-cov` — падает на проверках: `нет образца samples/contracts/components/image/samples/icon.json.json` (функция `path` в тесте — новая, но вызывается только в данных, компилируется на старом коде); нет сообщения «не образец Image»; `'contracts/components/badge/samples/contracts/components/badge/samples/BadgeDotSample.json.json'`.
-- [ ] 3. Минимальный код `tools/validation/check_figma.py`:
+- [x] 2. Запустить `pytest tests/test_check_figma.py tests/test_collect.py --no-cov` — падает на проверках: `нет образца samples/contracts/components/image/samples/icon.json.json` (функция `path` в тесте — новая, но вызывается только в данных, компилируется на старом коде); нет сообщения «не образец Image»; `'contracts/components/badge/samples/contracts/components/badge/samples/BadgeDotSample.json.json'`.
+- [x] 3. Минимальный код `tools/validation/check_figma.py`:
   ```python
   def _sample_messages(component: _Component, reference: str, at: str) -> Iterator[str]:
       """Образец — файл из samples/ этого компонента, его корень — без индикаторов.
@@ -1005,21 +1012,21 @@
   - строка 52: `"description": "Образец Figma-компонента без variant с образцами; задаётся либо sample, либо variants."` → `"description": "Путь образца от корня репозитория — образец Figma-компонента без variant с образцами; задаётся либо sample, либо variants."`
   - строка 65: `"description": "Имя свойства или filled → значение variant → образец."` → `"description": "Имя свойства или filled → значение variant → путь образца от корня репозитория."`
   - строка 69: `"description": "Только у Text: образец компонента text/icon."` → `"description": "Только у Text: путь образца компонента text/icon от корня репозитория."`
-- [ ] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_check_figma.py tests/test_collect.py --no-cov` — `N passed`.
-- [ ] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
-- [ ] 6. Коммит — тест, код и данные вместе.
+- [x] 4. После правки: `ruff format` — код выхода 0. Запустить `pytest tests/test_check_figma.py tests/test_collect.py --no-cov` — `N passed`.
+- [x] 5. Проверки: `ruff format --check`, `ruff check` — `All checks passed!`, `pytest` — порог пройден, `python3 tools/validate.py` — код выхода 0.
+- [x] 6. Коммит — тест, код и данные вместе.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -nE '"(sample|iconSample|none|text|image|resource|remote|false|true)": "' -- 'contracts/*/*/docs.json' 'contracts/*/*/figma.json' | grep -v '": "contracts/'` — вывода нет; `git grep -n '#' -- tools/bundling/collect.py tools/validation/check_documentation.py | grep -i sample` — вывода нет
-- [ ] Крайние случаи: ссылка на образец другого компонента в `docs.json` проходит (тест `test_example_of_other_component`), в `figma.json` — ошибка (тест `test_sample_of_other_component`)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам; `git ls-files 'contracts/**/samples/min.json' 'contracts/**/samples/max.json'` — вывода нет; `updateKotlinAbi` не меняет эталоны
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -nE '"(sample|iconSample|none|text|image|resource|remote|false|true)": "' -- 'contracts/*/*/docs.json' 'contracts/*/*/figma.json' | grep -v '": "contracts/'` — вывода нет; `git grep -n '#' -- tools/bundling/collect.py tools/validation/check_documentation.py | grep -i sample` — вывода нет
+- [x] Крайние случаи: ссылка на образец другого компонента в `docs.json` проходит (тест `test_example_of_other_component`), в `figma.json` — ошибка (тест `test_sample_of_other_component`)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам; `git ls-files 'contracts/**/samples/min.json' 'contracts/**/samples/max.json'` — вывода нет; `updateKotlinAbi` не меняет эталоны
 
 ## Открыто
 - нет
