@@ -46,6 +46,7 @@ internal class FieldCode(
         return builder.build()
     }
 
+    // Необязательные поля — в конце (KT-CLASS-7), внутри групп — порядок контракта: `sortedBy` его сохраняет.
     // Границы — в теле первичного конструктора (`init`): объект с нарушением не создаётся.
     fun makeWithFields(
         builder: TypeSpec.Builder,
@@ -54,10 +55,11 @@ internal class FieldCode(
     ): TypeSpec.Builder {
         val constructor = FunSpec.constructorBuilder()
             .addCode(requires)
-        fields.forEach { field ->
-            constructor.addParameter(getParameter(field))
-            builder.addProperty(getProperty(field))
-        }
+        fields.sortedBy { field -> !field.isRequired }
+            .forEach { field ->
+                constructor.addParameter(getParameter(field))
+                builder.addProperty(getProperty(field))
+            }
         return builder.primaryConstructor(constructor.build())
     }
 

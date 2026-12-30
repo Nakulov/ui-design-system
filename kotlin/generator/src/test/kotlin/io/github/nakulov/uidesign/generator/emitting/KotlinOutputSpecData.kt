@@ -254,12 +254,12 @@ import kotlinx.serialization.Serializable
 @Serializable
 @SerialName("Box")
 public data class Box(
-    @SerialName("id")
-    override val id: ComponentId? = null,
     @SerialName("width")
     public val width: Int,
     @SerialName("enabled")
     public val enabled: Boolean = true,
+    @SerialName("id")
+    override val id: ComponentId? = null,
 ) : Component {
     init {
         require(width >= 0) { "width: меньше 0" }

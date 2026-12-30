@@ -123,7 +123,7 @@
   - [x] Задача 1: явный `public` в `models`
   - [x] Приёмка
 - PR 2: поля моделей названы и упорядочены по кодстайлу
-  - [ ] Задача 2: необязательные поля — в конце
+  - [x] Задача 2: необязательные поля — в конце
   - [ ] Задача 3: префикс `is` у булевых полей
   - [ ] Приёмка
 - PR 3: вложенных типов у открытых интерфейсов нет
@@ -366,7 +366,7 @@
 - Изменить: `docs/project/contracts/format.md:254` — правило порядка
 - Изменить: `kotlin/models/api/android/models.api`, `kotlin/models/api/desktop/models.api` — командой `updateKotlinAbi`
 
-- [ ] 1. Падающий тест: `id` реализации базовой модели стоит после обязательных полей — `KotlinOutputSpecData.kt`, `BOX_TEXT`
+- [x] 1. Падающий тест: `id` реализации базовой модели стоит после обязательных полей — `KotlinOutputSpecData.kt`, `BOX_TEXT`
   ```diff
    public data class Box(
   -    @SerialName("id")
@@ -379,8 +379,8 @@
   +    override val id: ComponentId? = null,
    ) : Component {
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает «вывод: реализация базовой модели», `AssertionFailedError`: `id` стоит первым
-- [ ] 3. Минимальный код: сортировка в `FieldCode.makeWithFields`
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает «вывод: реализация базовой модели», `AssertionFailedError`: `id` стоит первым
+- [x] 3. Минимальный код: сортировка в `FieldCode.makeWithFields`
   ```diff
   +    // Необязательные поля — в конце (KT-CLASS-7), внутри групп — порядок контракта: `sortedBy` его сохраняет.
        // Границы — в теле первичного конструктора (`init`): объект с нарушением не создаётся.
@@ -400,17 +400,17 @@
   +            }
            return builder.primaryConstructor(constructor.build())
   ```
-- [ ] 4. Документация: `docs/project/contracts/format.md`, «Свойства»
+- [x] 4. Документация: `docs/project/contracts/format.md`, «Свойства»
   ```diff
    Свойства задаются полем `properties` — упорядоченным массивом объектов. Порядок свойств значим: он может использоваться
   -генераторами, например, для порядка параметров конструктора.
   +генераторами, например, для порядка параметров конструктора. В Kotlin необязательные свойства идут после обязательных
   +(KT-CLASS-7 стандарта), внутри групп — порядок контракта.
   ```
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` поменялся порядок параметров конструкторов, `copy` и `componentN`, `kotlin/renderers/api/` не изменился
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — тест, код, документация и эталоны вместе
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` поменялся порядок параметров конструкторов, `copy` и `componentN`, `kotlin/renderers/api/` не изменился
+- [x] 7. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — тест, код, документация и эталоны вместе
 
 ### Задача 3: префикс `is` у булевых полей
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `KotlinNames.kt:27`, `:58` — `toFieldName`; `FieldCode.kt:21` — `getName`; `InteractionEmitter.kt:33`, `ValueCode.kt:52`, `SerializerEmitter.kt:24` — имя поля в коде; `KotlinOutput.kt` — `FieldCode` для сериализаторов
