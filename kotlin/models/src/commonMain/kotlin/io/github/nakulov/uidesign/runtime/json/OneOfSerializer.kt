@@ -13,7 +13,7 @@ import kotlinx.serialization.json.JsonEncoder
  * Запись `oneOf` (docs/project/contracts/format.md, «Запись значений»): вариант без данных — строкой, с данными —
  * объектом с одним ключом. Генератор выпускает наследника на каждый `oneOf` и на каждое сужение поля до варианта.
  */
-open class OneOfSerializer<T : Any>(
+public open class OneOfSerializer<T : Any>(
     serialName: String,
     private val variants: List<OneOfVariant<T>>,
 ) : KSerializer<T> {

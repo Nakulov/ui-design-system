@@ -10,8 +10,8 @@ import kotlinx.serialization.json.JsonNull
  * не указывается.
  */
 @Serializable(with = JsonPayloadSerializer::class)
-data class JsonPayload(
-    val json: JsonElement,
+public data class JsonPayload(
+    public val json: JsonElement,
 ) : Payload {
 
     init {

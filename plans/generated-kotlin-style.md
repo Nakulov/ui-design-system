@@ -120,8 +120,8 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: видимость API моделей объявлена явно
-  - [ ] Задача 1: явный `public` в `models`
-  - [ ] Приёмка
+  - [x] Задача 1: явный `public` в `models`
+  - [x] Приёмка
 - PR 2: поля моделей названы и упорядочены по кодстайлу
   - [ ] Задача 2: необязательные поля — в конце
   - [ ] Задача 3: префикс `is` у булевых полей
@@ -160,15 +160,15 @@
 
 Тест: не применим — поведение не меняется, модификаторы проверяет компилятор.
 
-- [ ] 1. Включить режим в `kotlin/models/build.gradle.kts`
+- [x] 1. Включить режим в `kotlin/models/build.gradle.kts`
   ```diff
    kotlin {
   +    // Видимость API библиотеки — явная: объявление без `public` не компилируется и не попадает в API случайно.
   +    explicitApi()
        // Эталон публичного API — api/<цель>/models.api в git: изменение API видно в диффе PR, а checkKotlinAbi в check
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :models:compileKotlinDesktop` — падает: `Visibility must be specified in explicit API mode`
-- [ ] 3. Дописать `public` в `runtime/`
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :models:compileKotlinDesktop` — падает: `Visibility must be specified in explicit API mode`
+- [x] 3. Дописать `public` в `runtime/`
 
   `ColorValue.kt`
   ```diff
@@ -234,7 +234,7 @@
   +    public val name: String
    }
   ```
-- [ ] 4. Дописать `public` в `runtime/documentation/`
+- [x] 4. Дописать `public` в `runtime/documentation/`
 
   `Documentation.kt`
   ```diff
@@ -268,7 +268,7 @@
   -enum class ReleaseStatus {
   +public enum class ReleaseStatus {
   ```
-- [ ] 5. Дописать `public` в `runtime/json/`
+- [x] 5. Дописать `public` в `runtime/json/`
 
   `BaseSerializer.kt`
   ```diff
@@ -348,14 +348,14 @@
   -class UniqueVariantsSerializer<T : Any>(
   +public class UniqueVariantsSerializer<T : Any>(
   ```
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит: API не изменился
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит
+- [x] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит: API не изменился
+- [x] 7. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `kotlin/models` объявление без модификатора видимости не компилируется (шаг 2)
-- [ ] Крайние случаи: эталоны ABI в диффе PR отсутствуют
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `kotlin/models` объявление без модификатора видимости не компилируется (шаг 2)
+- [x] Крайние случаи: эталоны ABI в диффе PR отсутствуют
 
 ## PR 2: поля моделей названы и упорядочены по кодстайлу
 **Объём:** `FieldCode`, `KotlinNames`, `InteractionEmitter`, `ValueCode`, `SerializerEmitter`, `KotlinOutput` — порядок и имена; их спеки; `format.md` — правило; `PressableSpecData.kt` — новое имя поля; эталоны ABI; ≈ 14 файлов

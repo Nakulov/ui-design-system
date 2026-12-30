@@ -7,4 +7,4 @@ import kotlinx.serialization.Serializable
  * сериализатором типа, зарегистрированного в `UiDesignJson { payload<…>() }`.
  */
 @Serializable(with = PayloadSerializer::class)
-interface Payload
+public interface Payload

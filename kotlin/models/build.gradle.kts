@@ -77,6 +77,8 @@ val generateModels = tasks.register<JavaExec>(name = "generateModels") {
 }
 
 kotlin {
+    // Видимость API библиотеки — явная: объявление без `public` не компилируется и не попадает в API случайно.
+    explicitApi()
     // Эталон публичного API — api/<цель>/models.api в git: изменение API видно в диффе PR, а checkKotlinAbi в check
     // валит сборку с необновлённым эталоном. DSL экспериментальный, без opt-in не компилируется.
     @OptIn(ExperimentalAbiValidation::class)

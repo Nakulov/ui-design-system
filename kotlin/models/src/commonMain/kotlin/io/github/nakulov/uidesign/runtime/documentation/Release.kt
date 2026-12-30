@@ -11,8 +11,8 @@ package io.github.nakulov.uidesign.runtime.documentation
 @Repeatable
 @Retention(AnnotationRetention.BINARY)
 @Target(AnnotationTarget.CLASS, AnnotationTarget.PROPERTY)
-annotation class Release(
-    val platform: Platform,
-    val status: ReleaseStatus,
-    val version: String = "",
+public annotation class Release(
+    public val platform: Platform,
+    public val status: ReleaseStatus,
+    public val version: String = "",
 )

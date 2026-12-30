@@ -7,6 +7,7 @@ import io.github.nakulov.uidesign.core.event.Event
  * компонента и результат по `results`. Генератор выпускает `sealed`-наследника на компонент с событиями; реализация
  * компонента отправляет его приложению.
  */
-interface Interaction {
-    val event: Event
+public interface Interaction {
+
+    public val event: Event
 }

@@ -17,9 +17,9 @@ private val HEX = Regex(pattern = "#[0-9A-F]{6}([0-9A-F]{2})?")
  */
 @JvmInline
 @Serializable(with = ColorValueSerializer::class)
-value class ColorValue(
+public value class ColorValue(
     @get:ValueClassGetter
-    val argb: Long,
+    public val argb: Long,
 ) {
 
     init {
@@ -27,10 +27,10 @@ value class ColorValue(
     }
 
     /** Разбирает `#RRGGBB` (прозрачность `FF`) или `#RRGGBBAA` в верхнем регистре; другая запись — ошибка. */
-    constructor(hex: String) : this(argb = parseArgb(hex))
+    public constructor(hex: String) : this(argb = parseArgb(hex))
 
     /** Кратчайшая запись: `#RRGGBB` у непрозрачного цвета, иначе `#RRGGBBAA`. */
-    fun toHex(): String {
+    public fun toHex(): String {
         val digits = argb.toString(radix = HEX_RADIX)
             .uppercase()
             .padStart(length = ARGB_DIGITS, padChar = '0')

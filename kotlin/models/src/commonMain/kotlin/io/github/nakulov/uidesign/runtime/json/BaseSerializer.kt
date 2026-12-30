@@ -15,7 +15,7 @@ import kotlin.reflect.KClass
  * Ссылка на базовую модель (docs/project/contracts/format.md, «Запись значений»): объект с одним ключом — именем
  * реализации. Реализации берутся из зарегистрированных в `UiDesignJson`; генератор выпускает наследника на `base`.
  */
-open class BaseSerializer<B : Any>(
+public open class BaseSerializer<B : Any>(
     serialName: String,
     private val baseClass: KClass<B>,
 ) : KSerializer<B> {
