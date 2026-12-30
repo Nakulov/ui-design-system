@@ -197,7 +197,7 @@ public sealed interface TileInteraction : Interaction {
 }
 """
 const val TINT_TEXT = """// Сгенерировано из contracts/: не править.
-package io.github.nakulov.uidesign.foundation.colorrole
+package io.github.nakulov.uidesign.foundation.color
 
 import io.github.nakulov.uidesign.runtime.ColorValue
 import io.github.nakulov.uidesign.runtime.Role
@@ -234,12 +234,12 @@ public object SpacingSerializer : OneOfSerializer<Spacing>(
 )
 """
 const val TINT_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
-package io.github.nakulov.uidesign.foundation.colorrole
+package io.github.nakulov.uidesign.foundation.color
 
 import io.github.nakulov.uidesign.runtime.json.RoleSerializer
 
 public object TintSerializer : RoleSerializer<Tint>(
-    serialName = "foundation/colorRole/Tint",
+    serialName = "foundation/color/Tint",
     roleClass = Tint::class,
 )
 """
@@ -548,7 +548,7 @@ public inline fun <reified T : Component> UiDesignJsonBuilder.component() {
 }
 """
 const val TINT_REGISTRATION_TEXT = """// Сгенерировано из contracts/: не править.
-package io.github.nakulov.uidesign.foundation.colorrole
+package io.github.nakulov.uidesign.foundation.color
 
 import io.github.nakulov.uidesign.runtime.ColorValue
 import io.github.nakulov.uidesign.runtime.json.CustomRole
@@ -558,7 +558,7 @@ import kotlinx.serialization.serializer
 public fun UiDesignJsonBuilder.tints(vararg roles: Tint) {
     roles(
         type = Tint::class,
-        scale = "foundation/colorRole/Tint",
+        scale = "foundation/color/Tint",
         roles = roles.toList(),
         custom = CustomRole(
             serializer = serializer<ColorValue>(),
@@ -814,14 +814,14 @@ private fun makePayloadField(isOverride: Boolean): Field {
 
 internal fun makeTintDeclaration(): Declaration {
     return Declaration.RoleType(
-        name = Name(entity = "foundation/colorRole", simple = "Tint"),
+        name = Name(entity = "foundation/color", simple = "Tint"),
         valueType = TypeUse.Primitive(kind = Constructs.COLOR),
         isCustom = true,
     )
 }
 
 internal fun makeTintFile(): TextFile {
-    return TextFile(path = "io/github/nakulov/uidesign/foundation/colorrole/Tint.kt", text = TINT_TEXT)
+    return TextFile(path = "io/github/nakulov/uidesign/foundation/color/Tint.kt", text = TINT_TEXT)
 }
 
 internal fun makeBoxDeclaration(): Declaration {
@@ -865,7 +865,7 @@ internal fun makeSpacingSerializerFile(): TextFile {
 
 internal fun makeTintSerializerFile(): TextFile {
     return TextFile(
-        path = "io/github/nakulov/uidesign/foundation/colorrole/TintSerializer.kt",
+        path = "io/github/nakulov/uidesign/foundation/color/TintSerializer.kt",
         text = TINT_SERIALIZER_TEXT,
     )
 }
@@ -1011,7 +1011,7 @@ internal fun makeComponentRegistrationFile(): TextFile {
 
 internal fun makeTintRegistrationFile(): TextFile {
     return TextFile(
-        path = "io/github/nakulov/uidesign/foundation/colorrole/TintRegistration.kt",
+        path = "io/github/nakulov/uidesign/foundation/color/TintRegistration.kt",
         text = TINT_REGISTRATION_TEXT,
     )
 }

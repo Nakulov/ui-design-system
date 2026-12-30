@@ -111,8 +111,8 @@ PR 5 — тексты называют новые адреса:
   - [x] Задача 5: правила CTR-LAYOUT-1 и «Структура каталогов» п. 2
   - [x] Приёмка
 - PR 2: синтетические тестовые данные называют папку `color`
-  - [ ] Задача 6: тестовые данные Python и генератора Kotlin на `foundation/color`
-  - [ ] Приёмка
+  - [x] Задача 6: тестовые данные Python и генератора Kotlin на `foundation/color`
+  - [x] Приёмка
 - PR 3: папка `colorRole/` названа `color/`
   - [ ] Задача 7: перенос `colorRole/` → `color/`
   - [ ] Приёмка
@@ -411,7 +411,7 @@ PR 5 — тексты называют новые адреса:
 
 Рефакторинг тестовых данных без изменения поведения: данные синтетические, от реальных папок и константы `COLOR_ROLE` не зависят (их тесты с `COLOR_ROLE` — в задаче 7). После задачи 2 `color/ColorRole.json` — главный контракт.
 
-- [ ] 1. Python — в перечисленных строках заменить `foundation/colorRole` на `foundation/color` (в путях `contracts/foundation/colorRole…` и идентификаторах `foundation/colorRole/…`); строки `tests/test_check_contracts.py:716,724,728` и `tests/test_contracts.py:411` не трогать. Пример, `tests/test_contracts.py:338`:
+- [x] 1. Python — в перечисленных строках заменить `foundation/colorRole` на `foundation/color` (в путях `contracts/foundation/colorRole…` и идентификаторах `foundation/colorRole/…`); строки `tests/test_check_contracts.py:716,724,728` и `tests/test_contracts.py:411` не трогать. Пример, `tests/test_contracts.py:338`:
   ```python
   COLOR_FOLDER = ROOT / "contracts/foundation/color"
   ```
@@ -419,7 +419,7 @@ PR 5 — тексты называют новые адреса:
   ```python
           f"contracts/foundation/color/ColorRole.json: нет файла значений в теме default ({VALUES_DOC}, «Темы»)",
   ```
-- [ ] 2. Kotlin — в перечисленных строках: `io.github.nakulov.uidesign.foundation.colorrole` → `io.github.nakulov.uidesign.foundation.color`, `foundation/colorRole` → `foundation/color`, `io/github/nakulov/uidesign/foundation/colorrole/` → `io/github/nakulov/uidesign/foundation/color/`. Пример, `KotlinOutputSpecData.kt:817`:
+- [x] 2. Kotlin — в перечисленных строках: `io.github.nakulov.uidesign.foundation.colorrole` → `io.github.nakulov.uidesign.foundation.color`, `foundation/colorRole` → `foundation/color`, `io/github/nakulov/uidesign/foundation/colorrole/` → `io/github/nakulov/uidesign/foundation/color/`. Пример, `KotlinOutputSpecData.kt:817`:
   ```kotlin
           name = Name(entity = "foundation/color", simple = "Tint"),
   ```
@@ -427,18 +427,18 @@ PR 5 — тексты называют новые адреса:
   ```kotlin
   import io.github.nakulov.uidesign.foundation.color.tints
   ```
-- [ ] 3. Запустить `pytest tests/test_check_values.py tests/test_samples.py tests/test_contracts.py tests/test_check_contracts.py --no-cov` — `N passed`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*RenderersSpecOutputSpec*' --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки; меняются только тестовые данные — эталоны без изменений)
-- [ ] 6. Запустить `ruff format --check`, `ruff check`, `pytest`, `kotlin/gradlew -p kotlin :generator:check` — `N files already formatted`, `All checks passed!`, `N passed` с порогом покрытия, `BUILD SUCCESSFUL`
-- [ ] 7. Коммит: «Синтетические тестовые данные называют папку color»
+- [x] 3. Запустить `pytest tests/test_check_values.py tests/test_samples.py tests/test_contracts.py tests/test_check_contracts.py --no-cov` — `N passed`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*RenderersSpecOutputSpec*' --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL` (после правки; меняются только тестовые данные — эталоны без изменений)
+- [x] 6. Запустить `ruff format --check`, `ruff check`, `pytest`, `kotlin/gradlew -p kotlin :generator:check` — `N files already formatted`, `All checks passed!`, `N passed` с порогом покрытия, `BUILD SUCCESSFUL`
+- [x] 7. Коммит: «Синтетические тестовые данные называют папку color»
 
 ### Приёмка
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -n colorRole -- kotlin/generator/src/test tests/test_check_values.py tests/test_samples.py` ничего не находит
-- [ ] Крайние случаи: нет — правка данных
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -n colorRole -- kotlin/generator/src/test tests/test_check_values.py tests/test_samples.py` ничего не находит
+- [x] Крайние случаи: нет — правка данных
 
 ## PR 3: папка `colorRole/` названа `color/`
 **Объём:** перенос папки, 9 контрактов, файл значений, константы Python и плагина, тесты с реальными путями и `COLOR_ROLE`, спеки моделей Kotlin, порождённые `.idea` и `models.api`; ≈ 20 файлов (перенос без правок и перенос `ColorRoleSpec(Data).kt` с правкой только `package` не считаются)

@@ -248,7 +248,7 @@ LIGHT_DARK = {"light": {"primary": "#000000"}, "dark": {"primary": "#FFFFFF"}}
 
 
 def role_registry(colors: tuple[str, ...] = ("primary",)) -> Registry:
-    folder = ROOT / "contracts/foundation/colorRole"
+    folder = ROOT / "contracts/foundation/color"
     themed = {
         "name": "ThemedColor",
         "type": "object",
@@ -267,12 +267,12 @@ def role_registry(colors: tuple[str, ...] = ("primary",)) -> Registry:
                 ROOT / "contracts/foundation/type/Type.json", {"name": "Type", "type": "role", "valueType": "integer"}
             ),
         ],
-        {"foundation/colorRole/ColorRole": list(colors), "foundation/type/Type": ["body"]},
+        {"foundation/color/ColorRole": list(colors), "foundation/type/Type": ["body"]},
     )
 
 
 def colors(modes: dict[str, dict], kind: object = "color") -> dict:
-    return values("foundation/colorRole/ColorRole", modes, kind)
+    return values("foundation/color/ColorRole", modes, kind)
 
 
 def types(modes: dict[str, dict], kind: object = "integer") -> dict:
@@ -297,7 +297,7 @@ def test_role_custom_name_taken() -> None:
 def test_role_set_differs_from_first_mode_of_default_theme() -> None:
     modes = {"light": {"primary": "#000000", "outline": "#000000"}, "dark": {"primary": "#FFFFFF", "accent": "#FFFFFF"}}
     files = {COLORS: colors(modes)}
-    roles = theme_roles(files)["foundation/colorRole/ColorRole"]
+    roles = theme_roles(files)["foundation/color/ColorRole"]
 
     assert report(files, registry=role_registry(tuple(roles))) == [
         f"{COLORS}: режим «dark»: нет величин вариантов outline",
@@ -338,6 +338,6 @@ def test_role_needs_default_theme_file() -> None:
     problems = [str(problem) for problem in check_themes(Repo(registry=role_registry()))]
 
     assert problems == [
-        f"contracts/foundation/colorRole/ColorRole.json: нет файла значений в теме default ({VALUES_DOC}, «Темы»)",
+        f"contracts/foundation/color/ColorRole.json: нет файла значений в теме default ({VALUES_DOC}, «Темы»)",
         f"contracts/foundation/type/Type.json: нет файла значений в теме default ({VALUES_DOC}, «Темы»)",
     ]

@@ -122,7 +122,7 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.uidesign.SampleTint
 import io.github.nakulov.uidesign.UiDesignJson
 import io.github.nakulov.uidesign.composeOnce
-import io.github.nakulov.uidesign.foundation.colorrole.tints
+import io.github.nakulov.uidesign.foundation.color.tints
 import io.github.nakulov.uidesign.readSample
 import io.github.nakulov.uidesign.runtime.Interaction
 import io.github.nakulov.uidesign.runtime.JsonPayload
@@ -255,7 +255,7 @@ public class ComponentRenderersSpec : BehaviorSpec({
 internal fun makeSpecDeclarations(): List<Declaration> {
     return listOf(
         Declaration.RoleType(
-            name = Name(entity = "foundation/colorRole", simple = TINT_ROLE),
+            name = Name(entity = "foundation/color", simple = TINT_ROLE),
             valueType = TypeUse.Primitive(kind = Constructs.COLOR),
             isCustom = false,
         ),
@@ -278,7 +278,7 @@ internal fun makeSpecContractPaths(): List<String> {
         COMPONENT_CONTRACT_PATH,
         LAYOUT_CONTRACT_PATH,
         LAYOUT_SAMPLE_PATH,
-        "foundation/colorRole/Tint.json",
+        "foundation/color/Tint.json",
     )
 }
 
