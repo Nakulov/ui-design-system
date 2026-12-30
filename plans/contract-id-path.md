@@ -110,9 +110,9 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: тип в генераторе хранит каталог файла
-  - [ ] Задача 1: `ContractSource.directory`
-  - [ ] Задача 2: `Name.directory` — пакет и serial name по каталогу
-  - [ ] Приёмка
+  - [x] Задача 1: `ContractSource.directory`
+  - [x] Задача 2: `Name.directory` — пакет и serial name по каталогу
+  - [x] Приёмка
 - PR 2: ссылки в Python готовы к контракту на любой глубине сущности
   - [ ] Задача 3: `file_id` вместо `element_id`
   - [ ] Задача 4: `ref_id` с файлами репозитория
@@ -144,7 +144,7 @@
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/reading/ContractSourceSpecData.kt` — идентификаторы
 
 <!-- Новый код -->
-- [ ] 1. Тест: сущность, каталог и имя главного контракта и определения.
+- [x] 1. Тест: сущность, каталог и имя главного контракта и определения.
   `ContractSourceSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
@@ -209,7 +209,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: свойство `directory` в `ContractSource.kt` — файл целиком:
+- [x] 2. Минимальный код: свойство `directory` в `ContractSource.kt` — файл целиком:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -236,10 +236,10 @@
           get() = id.substringAfterLast(ID_SEPARATOR)
   }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: `Name.directory` — пакет и serial name по каталогу
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/linking/Name.kt` — `entity` → `directory`
@@ -252,7 +252,7 @@
 - Изменить: `kotlin/generator/src/test/.../emitting/KotlinOutputSpecData.kt`, `RenderersOutputSpecData.kt`, `RenderersSpecOutputSpecData.kt`, `SamplesSpecOutputSpecData.kt`, `RequireCodeSpecData.kt`, `ValueCodeSpecData.kt`, `linking/LinkerSpecData.kt`, `linking/ValueLinkerSpecData.kt` — `Name(directory = …)`
 
 <!-- Рефакторинг без изменения поведения: тест под новую сигнатуру с прежними проверками → код → зелёный -->
-- [ ] 1. Тест под новую сигнатуру:
+- [x] 1. Тест под новую сигнатуру:
   - во всех восьми файлах данных выше заменить каждое `Name(entity = ` на `Name(directory = ` (вхождений: `KotlinOutputSpecData.kt` 26, `LinkerSpecData.kt` 20, `SamplesSpecOutputSpecData.kt` 7, `RequireCodeSpecData.kt` 6, `RenderersOutputSpecData.kt` 4, `ValueCodeSpecData.kt` 3, `RenderersSpecOutputSpecData.kt` 1, `ValueLinkerSpecData.kt` 1). Параметры `entity` у приватных `make…` (`makeRenderedImplementation`, `makeGestureOwnerDeclaration`) не переименовываются: в них — сущность главного типа, она же каталог;
   - в `KotlinOutputSpecData.kt` функцию `makeMarkDeclaration` заменить четырьмя функциями и добавить две константы после `MARK_SERIALIZER_TEXT` — `oneOf` из `definitions/`: пакет и serial name (`serialName` сериализатора) — по каталогу:
     ```kotlin
@@ -327,7 +327,7 @@
         ),
     ```
     Точка входа — та же `makeEntryFile()`, что в случае «вариант-объект без полей»: `Mark` в ней не регистрируется.
-- [ ] 2. Код: `Name.kt` — файл целиком:
+- [x] 2. Код: `Name.kt` — файл целиком:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
@@ -352,7 +352,13 @@
   ```kotlin
               name = Name(directory = owner.directory, simple = "${owner.name}$INTERACTION_SUFFIX"),
   ```
-  `KotlinNames.kt` — комментарий класса, первая строка: `// Пакет на каталог файла контракта от contracts/: `<база>.<каталог в нижнем регистре через точку>`, рукописные типы — в `<база>.runtime`, машинерия` (остальные строки комментария прежние); функции:
+  `KotlinNames.kt` — комментарий класса (перенесён под `MaxLineLength`):
+  ```kotlin
+  // Пакет на каталог файла контракта от contracts/: `<база>.<каталог в нижнем регистре через точку>`, рукописные
+  // типы — в `<база>.runtime`, машинерия формата JSON — в `<база>.runtime.json`, аннотации документации —
+  // в `<база>.runtime.documentation`; свой сериализатор типа — объект `<Тип>Serializer` рядом с типом.
+  ```
+  функции:
   ```kotlin
       fun getPackage(name: Name): String {
           val directoryPackage = name.directory
@@ -384,15 +390,15 @@
           return name.simple == KotlinNames.toPascal(folder)
       }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто: поведение не изменилось
-- [ ] 6. Коммит — тесты и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто: поведение не изменилось
+- [x] 6. Коммит — тесты и код вместе
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `Name` хранит каталог, пакет каталога с подпапкой — `core.mark.definitions`, serial name — `core/mark/definitions/Mark` (случай `KotlinOutputSpec`), эталоны ABI не изменились
-- [ ] Крайние случаи обработаны: набор открытого `oneOf` и взаимодействие — в каталоге главного типа (`LinkerSpec` зелёный); спека образцов группирует только публичные типы (`SamplesSpecOutputSpec` зелёный)
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `Name` хранит каталог, пакет каталога с подпапкой — `core.mark.definitions`, serial name — `core/mark/definitions/Mark` (случай `KotlinOutputSpec`), эталоны ABI не изменились
+- [x] Крайние случаи обработаны: набор открытого `oneOf` и взаимодействие — в каталоге главного типа (`LinkerSpec` зелёный); спека образцов группирует только публичные типы (`SamplesSpecOutputSpec` зелёный)
 
 ## PR 2: ссылки в Python готовы к контракту на любой глубине сущности
 **Объём:** `tools/registry/contracts.py`, `tools/bundling/collect.py`, `tools/validation/check_values.py`, `tools/validation/check_contracts.py`, `schemas/contract.schema.json`, `schemas/values.schema.json`, `tests/test_contracts.py`, `tests/test_load.py`, `tests/test_check_contracts.py`, `.coveragerc` (если замер вырос); ≈ 10 файлов. Поведение для текущих данных не меняется: пока идентификатор — `<сущность>/<Имя>`, найденный файл даёт тот же идентификатор, что и запасной, а новый шаблон ссылки пропускает и старые.

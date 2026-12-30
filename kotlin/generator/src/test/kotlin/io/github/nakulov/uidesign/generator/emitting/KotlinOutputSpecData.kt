@@ -106,6 +106,35 @@ public object MarkSerializer : OneOfSerializer<Mark>(
     ),
 )
 """
+const val DEFINITION_MARK_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.mark.definitions
+
+import kotlinx.serialization.Serializable
+
+@Serializable(with = MarkSerializer::class)
+public sealed interface Mark {
+    @Serializable
+    public data object Blank : Mark
+}
+"""
+const val DEFINITION_MARK_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.mark.definitions
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+import kotlinx.serialization.serializer
+
+public object MarkSerializer : OneOfSerializer<Mark>(
+    serialName = "core/mark/definitions/Mark",
+    variants = listOf(
+        OneOfVariant.Data(
+            name = "blank",
+            type = Mark.Blank::class,
+            serializer = serializer<Mark.Blank>(),
+        ),
+    ),
+)
+"""
 const val GESTURE_ENTITY = "core/gesture"
 const val GESTURE_TYPE = "Gesture"
 const val TILE_ENTITY = "components/tile"
@@ -571,11 +600,11 @@ public fun UiDesignJsonBuilder.tints(vararg roles: Tint) {
 
 internal fun makeComponentDeclaration(): Declaration {
     return Declaration.BaseType(
-        name = Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE),
+        name = Name(directory = COMPONENT_ENTITY, simple = COMPONENT_TYPE),
         fields = listOf(
             Field(
                 name = "id",
-                type = TypeUse.Declared(name = Name(entity = COMPONENT_ENTITY, simple = "ComponentId")),
+                type = TypeUse.Declared(name = Name(directory = COMPONENT_ENTITY, simple = "ComponentId")),
                 isRequired = false,
             ),
         ),
@@ -588,7 +617,7 @@ internal fun makeComponentFile(): TextFile {
 
 internal fun makeWeightDeclaration(): Declaration {
     return Declaration.EnumType(
-        name = Name(entity = "core/text", simple = "Weight"),
+        name = Name(directory = "core/text", simple = "Weight"),
         entries = listOf(
             Variant.Empty(
                 name = "regular",
@@ -609,7 +638,7 @@ internal fun makeWeightFile(): TextFile {
 
 internal fun makeDividerDeclaration(): Declaration {
     return Declaration.ObjectType(
-        name = Name(entity = "components/divider", simple = "Divider"),
+        name = Name(directory = "components/divider", simple = "Divider"),
         fields = emptyList(),
     )
 }
@@ -619,10 +648,10 @@ internal fun makeDividerFile(): TextFile {
 }
 
 internal fun makeFeedDeclaration(): Declaration {
-    val component = Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE)
-    val banner = Name(entity = "components/banner", simple = "Banner")
+    val component = Name(directory = COMPONENT_ENTITY, simple = COMPONENT_TYPE)
+    val banner = Name(directory = "components/banner", simple = "Banner")
     return Declaration.ObjectType(
-        name = Name(entity = "components/feed", simple = "Feed"),
+        name = Name(directory = "components/feed", simple = "Feed"),
         fields = listOf(
             Field(
                 name = "items",
@@ -655,7 +684,7 @@ internal fun makeFeedFile(): TextFile {
 
 internal fun makeCountDeclaration(): Declaration {
     return Declaration.NamedType(
-        name = Name(entity = "core/text", simple = "Count"),
+        name = Name(directory = "core/text", simple = "Count"),
         kind = Constructs.INTEGER,
         bounds = Bounds(min = 1.0),
     )
@@ -667,7 +696,7 @@ internal fun makeCountFile(): TextFile {
 
 internal fun makeSizingDeclaration(): Declaration {
     return Declaration.EnumType(
-        name = Name(entity = "core/layout", simple = "LayoutSizing"),
+        name = Name(directory = "core/layout", simple = "LayoutSizing"),
         entries = listOf(Variant.Empty(name = "hug"), Variant.Empty(name = "fill")),
     )
 }
@@ -686,7 +715,7 @@ internal fun makeSpacingDeclaration(): Declaration {
         isOverride = true,
     )
     return Declaration.UnionType(
-        name = Name(entity = "foundation/spacing", simple = "Spacing"),
+        name = Name(directory = "foundation/spacing", simple = "Spacing"),
         variants = listOf(
             Variant.Empty(
                 name = "zero",
@@ -703,9 +732,21 @@ internal fun makeSpacingFile(): TextFile {
 }
 
 internal fun makeMarkDeclaration(): Declaration {
-    return Declaration.UnionType(
-        name = Name(entity = "core/mark", simple = "Mark"),
-        variants = listOf(Variant.Data(name = "blank", fields = emptyList())),
+    return makeMarkUnion(directory = "core/mark")
+}
+
+internal fun makeDefinitionMarkDeclaration(): Declaration {
+    return makeMarkUnion(directory = "core/mark/definitions")
+}
+
+internal fun makeDefinitionMarkFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/mark/definitions/Mark.kt", text = DEFINITION_MARK_TEXT)
+}
+
+internal fun makeDefinitionMarkSerializerFile(): TextFile {
+    return TextFile(
+        path = "io/github/nakulov/uidesign/core/mark/definitions/MarkSerializer.kt",
+        text = DEFINITION_MARK_SERIALIZER_TEXT,
     )
 }
 
@@ -727,7 +768,7 @@ internal fun makeGestureDeclaration(): Declaration {
 
 internal fun makeTileGestureDeclaration(): Declaration {
     return Declaration.UnionType(
-        name = Name(entity = TILE_ENTITY, simple = TILE_GESTURE_TYPE),
+        name = Name(directory = TILE_ENTITY, simple = TILE_GESTURE_TYPE),
         variants = listOf(Variant.Data(name = TAP, fields = listOf(makePayloadField(isOverride = true)))),
         parent = makeGestureName(),
     )
@@ -735,7 +776,7 @@ internal fun makeTileGestureDeclaration(): Declaration {
 
 internal fun makeDotGestureDeclaration(): Declaration {
     return Declaration.UnionType(
-        name = Name(entity = "components/dot", simple = "DotGesture"),
+        name = Name(directory = "components/dot", simple = "DotGesture"),
         variants = emptyList(),
         parent = makeGestureName(),
     )
@@ -768,14 +809,14 @@ internal fun makeDotGestureSerializerFile(): TextFile {
 }
 
 internal fun makeTileInteractionDeclaration(): Declaration {
-    val gesture = Name(entity = TILE_ENTITY, simple = TILE_GESTURE_TYPE)
+    val gesture = Name(directory = TILE_ENTITY, simple = TILE_GESTURE_TYPE)
     val value = Field(
         name = Constructs.VALUE,
         type = TypeUse.Primitive(kind = Constructs.STRING),
         isRequired = true,
     )
     return Declaration.InteractionType(
-        name = Name(entity = TILE_ENTITY, simple = "TileInteraction"),
+        name = Name(directory = TILE_ENTITY, simple = "TileInteraction"),
         variants = listOf(
             Variant.Data(name = TAP, fields = listOf(makeEventField(gesture, TAP), value)),
             Variant.Data(name = HOLD, fields = listOf(makeEventField(gesture, HOLD))),
@@ -800,7 +841,7 @@ private fun makeEventField(gesture: Name, variant: String): Field {
 }
 
 private fun makeGestureName(): Name {
-    return Name(entity = GESTURE_ENTITY, simple = GESTURE_TYPE)
+    return Name(directory = GESTURE_ENTITY, simple = GESTURE_TYPE)
 }
 
 private fun makePayloadField(isOverride: Boolean): Field {
@@ -814,7 +855,7 @@ private fun makePayloadField(isOverride: Boolean): Field {
 
 internal fun makeTintDeclaration(): Declaration {
     return Declaration.RoleType(
-        name = Name(entity = "foundation/color", simple = "Tint"),
+        name = Name(directory = "foundation/color", simple = "Tint"),
         valueType = TypeUse.Primitive(kind = Constructs.COLOR),
         isCustom = true,
     )
@@ -825,13 +866,13 @@ internal fun makeTintFile(): TextFile {
 }
 
 internal fun makeBoxDeclaration(): Declaration {
-    val component = Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE)
+    val component = Name(directory = COMPONENT_ENTITY, simple = COMPONENT_TYPE)
     return Declaration.ObjectType(
-        name = Name(entity = "components/box", simple = "Box"),
+        name = Name(directory = "components/box", simple = "Box"),
         fields = listOf(
             Field(
                 name = "id",
-                type = TypeUse.Declared(name = Name(entity = COMPONENT_ENTITY, simple = "ComponentId")),
+                type = TypeUse.Declared(name = Name(directory = COMPONENT_ENTITY, simple = "ComponentId")),
                 isRequired = false,
                 isOverride = true,
             ),
@@ -899,7 +940,7 @@ internal fun makeSizeDeclaration(): Declaration {
 
 internal fun makeFrameDeclaration(): Declaration {
     return Declaration.ObjectType(
-        name = Name(entity = "core/frame", simple = "Frame"),
+        name = Name(directory = "core/frame", simple = "Frame"),
         fields = listOf(
             Field(
                 name = "size",
@@ -925,7 +966,7 @@ internal fun makeFrameFiles(): List<TextFile> {
 
 internal fun makeNoteDeclaration(): Declaration {
     return Declaration.ObjectType(
-        name = Name(entity = "components/note", simple = "Note"),
+        name = Name(directory = "components/note", simple = "Note"),
         fields = listOf(
             Field(
                 name = "title",
@@ -954,21 +995,21 @@ internal fun makeNoteFile(): TextFile {
 
 internal fun makeShapeDeclaration(): Declaration {
     return Declaration.UnionType(
-        name = Name(entity = SHAPE_ENTITY, simple = "Shape"),
+        name = Name(directory = SHAPE_ENTITY, simple = "Shape"),
         variants = listOf(makeRoundEntry()),
     )
 }
 
 internal fun makeSideDeclaration(): Declaration {
     return Declaration.EnumType(
-        name = Name(entity = SHAPE_ENTITY, simple = "Side"),
+        name = Name(directory = SHAPE_ENTITY, simple = "Side"),
         entries = listOf(makeRoundEntry()),
     )
 }
 
 internal fun makeSignalDeclaration(): Declaration {
     return Declaration.OpenType(
-        name = Name(entity = SHAPE_ENTITY, simple = "Signal"),
+        name = Name(directory = SHAPE_ENTITY, simple = "Signal"),
         variants = listOf(makeRoundEntry()),
         fields = emptyList(),
     )
@@ -1017,5 +1058,12 @@ internal fun makeTintRegistrationFile(): TextFile {
 }
 
 private fun makeSizeTypeName(): Name {
-    return Name(entity = "core/size", simple = "Size")
+    return Name(directory = "core/size", simple = "Size")
+}
+
+private fun makeMarkUnion(directory: String): Declaration {
+    return Declaration.UnionType(
+        name = Name(directory = directory, simple = "Mark"),
+        variants = listOf(Variant.Data(name = "blank", fields = emptyList())),
+    )
 }
