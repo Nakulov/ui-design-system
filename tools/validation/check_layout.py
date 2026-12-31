@@ -12,6 +12,7 @@ from validation.stale import stale
 
 WHERE = "(docs/project/contracts/files.md, «Структура каталогов»)"
 README_WHERE = "(docs/project/contracts/files.md, «README сущности»)"
+LAYOUT_WHERE = "(docs/project/contracts/layout.md, CTR-LAYOUT-4)"
 PASCAL = re.compile(r"[A-Z][A-Za-z0-9]*")
 CONTRACT = "<Имя>.json"  # контракт в корне сущности: имя в PascalCase, не обязательно по каталогу
 LAYER_DEPTH, ENTITY_DEPTH, ITEM_DEPTH = 2, 3, 4  # частей в пути contracts/<слой>/<сущность>/<файл>
@@ -42,6 +43,7 @@ def check_contract_folders(repo: Repo) -> Iterator[Problem]:
             yield Problem(path, f"посторонний файл сущности, допустимы: {allowed} {WHERE}")
     for path in _folders(repo, "contracts", ITEM_DEPTH + 1):
         yield from _service_folder_problems(repo, path)
+    yield from _definitions_problems(repo)
 
 
 def check_entities(repo: Repo) -> Iterator[Problem]:
@@ -127,8 +129,21 @@ def _root_contracts(repo: Repo, entity: Path) -> list[str]:
 def _service_folder_problems(repo: Repo, path: Path) -> Iterator[Problem]:
     folder = path.parent.name
     is_json = path in repo.files and path.suffix == ".json"
-    if folder == DEFINITIONS:
-        if path not in repo.files or not _is_contract_name(path):
-            yield Problem(path, f"в {DEFINITIONS}/ только файлы <Имя>.json, без вложенных каталогов {WHERE}")
-    elif folder in ("samples", DEMOS) and not is_json:
+    if folder in ("samples", DEMOS) and not is_json:
         yield Problem(path, f"в {folder}/ только файлы <имя>.json {WHERE}")
+
+
+def _definitions_problems(repo: Repo) -> Iterator[Problem]:
+    """Проверяет definitions/ на любой глубине: файлы — <Имя>.json, каталоги — в lowerCamelCase."""
+    inside = sorted(
+        path
+        for path in repo.files
+        if path.parts[0] == "contracts" and len(path.parts) > ITEM_DEPTH and path.parts[ITEM_DEPTH - 1] == DEFINITIONS
+    )
+    folders = sorted({parent for path in inside for parent in path.parents if len(parent.parts) > ITEM_DEPTH})
+    for folder in folders:
+        if LOWER_CAMEL.fullmatch(folder.name) is None:
+            yield Problem(folder, f"имя каталога в {DEFINITIONS}/ не в lowerCamelCase {LAYOUT_WHERE}")
+    for path in inside:
+        if not _is_contract_name(path):
+            yield Problem(path, f"в {DEFINITIONS}/ только файлы <Имя>.json {WHERE}")

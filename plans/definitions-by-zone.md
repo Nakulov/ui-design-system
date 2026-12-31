@@ -98,10 +98,10 @@ PR 2:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: вложенные `definitions/` разрешены правилом и валидатором
-  - [ ] Задача 1: Правило CTR-LAYOUT-4
-  - [ ] Задача 2: Валидатор проверяет `definitions/` на любой глубине
-  - [ ] Задача 3: Зашитые идентификаторы проверяются тестом
-  - [ ] Приёмка
+  - [x] Задача 1: Правило CTR-LAYOUT-4
+  - [x] Задача 2: Валидатор проверяет `definitions/` на любой глубине
+  - [x] Задача 3: Зашитые идентификаторы проверяются тестом
+  - [x] Приёмка
 - PR 2: определения восьми сущностей разложены по зонам
   - [ ] Задача 4: Container
   - [ ] Задача 5: ScrollList
@@ -126,7 +126,7 @@ PR 2:
 
 Тест: не применим — текст правил без логики; проверки языка не применимы.
 
-- [ ] 1. `docs/project/contracts/layout.md`, вступление — заменить
+- [x] 1. `docs/project/contracts/layout.md`, вступление — заменить
   ```
   Дополняет COM-PKG банка [engineering-standards](https://github.com/Nakulov/engineering-standards) (`docs/code-style/common/packages.md`): что лежит в корне каталога сущности `contracts/<слой>/<сущность>/` и где её документация. Список служебных имён — [Структура каталогов](files.md#структура-каталогов), п. 5.
   ```
@@ -135,7 +135,7 @@ PR 2:
   Дополняет COM-PKG банка [engineering-standards](https://github.com/Nakulov/engineering-standards) (`docs/code-style/common/packages.md`): что лежит в корне каталога сущности `contracts/<слой>/<сущность>/`, где её документация и как разложены определения. Список служебных имён — [Структура каталогов](files.md#структура-каталогов), п. 5.
   ```
   В дереве под вступлением и в блоке «Разрешено» CTR-LAYOUT-1 (второй `definitions/`) строку `    TextSpan.json` заменить на `    TextColor.json` (блок «Запрещено» с `TextSpan.json` в корне не трогать): `TextSpan` после PR 2 лежит в `content/span/`, `TextColor` остаётся в корне `definitions/`.
-- [ ] 2. `docs/project/contracts/layout.md` — в конец файла добавить:
+- [x] 2. `docs/project/contracts/layout.md` — в конец файла добавить:
   ````
   ### CTR-LAYOUT-4. Каталог в `definitions/` — одна зона ответственности
   Сужает `COM-PKG-1` для определений сущности. Пакет Kotlin — путь каталога в нижнем регистре ([Типы в коде](format.md#типы-в-коде)): `distribution/horizontal/` — `…container.definitions.distribution.horizontal`.
@@ -175,7 +175,7 @@ PR 2:
       …
   ```
   ````
-- [ ] 3. `docs/project/contracts/files.md:49-51` — заменить
+- [x] 3. `docs/project/contracts/files.md:49-51` — заменить
   ```
   3. Вспомогательные определения сущности — файлы `<Имя>.json` в каталоге `definitions/`, плоско, без вложенных
      каталогов. На каждое вспомогательное определение есть ссылка. Имена контрактов, главных и вспомогательных,
@@ -187,10 +187,10 @@ PR 2:
      по зонам — CTR-LAYOUT-4 в [layout.md](layout.md). На каждое вспомогательное определение есть ссылка. Имена
      контрактов, главных и вспомогательных, уникальны во всём `contracts/`: имя контракта — имя класса ([Типы в коде](format.md#типы-в-коде)).
   ```
-- [ ] 4. `docs/project/contracts/files.md:61` — в строке таблицы `definitions/` ячейку `Правило 3 этого списка.` заменить на `Правило 3 этого списка, CTR-LAYOUT-4 в [layout.md](layout.md).`; ширину столбцов таблицы выровнять пробелами, как у соседних строк.
-- [ ] 5. `docs/project/contracts/README.md:11` — `раскладка каталога сущности: корень, документация` → `раскладка каталога сущности: корень, документация, определения`.
-- [ ] 6. Запустить `python3 tools/validate.py` — `Ошибок нет` (ссылки и якоря документации целы).
-- [ ] 7. Коммит — «Правило CTR-LAYOUT-4: определения по зонам ответственности».
+- [x] 4. `docs/project/contracts/files.md:61` — в строке таблицы `definitions/` ячейку `Правило 3 этого списка.` заменить на `Правило 3 этого списка, CTR-LAYOUT-4 в [layout.md](layout.md).`; ширину столбцов таблицы выровнять пробелами, как у соседних строк.
+- [x] 5. `docs/project/contracts/README.md:11` — `раскладка каталога сущности: корень, документация` → `раскладка каталога сущности: корень, документация, определения`.
+- [x] 6. Запустить `python3 tools/validate.py` — `Ошибок нет` (ссылки и якоря документации целы).
+- [x] 7. Коммит — «Правило CTR-LAYOUT-4: определения по зонам ответственности».
 
 ### Задача 2: Валидатор проверяет `definitions/` на любой глубине
 - Изменить: `tools/validation/check_layout.py:14,43-44,127-134` — снять запрет вложенных каталогов, добавить `_definitions_problems`
@@ -198,7 +198,7 @@ PR 2:
 
 Изменение поведения.
 
-- [ ] 1. Падающий тест. `tests/test_check_layout.py` — после `README_WHERE = …` (строка 12) добавить:
+- [x] 1. Падающий тест. `tests/test_check_layout.py` — после `README_WHERE = …` (строка 12) добавить:
   ```python
   LAYOUT_WHERE = "(docs/project/contracts/layout.md, CTR-LAYOUT-4)"
   ```
@@ -232,8 +232,8 @@ PR 2:
             f"{ENTITY}/definitions/Old: имя каталога в definitions/ не в lowerCamelCase {LAYOUT_WHERE}",
         ),
   ```
-- [ ] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает: `test_valid_folders` — `assert [Problem(...definitions/scale: в definitions/ только файлы <Имя>.json, без вложенных каталогов ...)] == []`; три случая `test_foreign_path` — сообщение со старым текстом «без вложенных каталогов» или пустой список не равен ожидаемому.
-- [ ] 3. Минимальный код. `tools/validation/check_layout.py` — после `README_WHERE = …` (строка 14) добавить:
+- [x] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает: `test_valid_folders` — `assert [Problem(...definitions/scale: в definitions/ только файлы <Имя>.json, без вложенных каталогов ...)] == []`; три случая `test_foreign_path` — сообщение со старым текстом «без вложенных каталогов» или пустой список не равен ожидаемому.
+- [x] 3. Минимальный код. `tools/validation/check_layout.py` — после `README_WHERE = …` (строка 14) добавить:
   ```python
   LAYOUT_WHERE = "(docs/project/contracts/layout.md, CTR-LAYOUT-4)"
   ```
@@ -260,9 +260,7 @@ PR 2:
       inside = sorted(
           path
           for path in repo.files
-          if path.parts[0] == "contracts"
-          and len(path.parts) > ITEM_DEPTH
-          and path.parts[ITEM_DEPTH - 1] == DEFINITIONS
+          if path.parts[0] == "contracts" and len(path.parts) > ITEM_DEPTH and path.parts[ITEM_DEPTH - 1] == DEFINITIONS
       )
       folders = sorted({parent for path in inside for parent in path.parents if len(parent.parts) > ITEM_DEPTH})
       for folder in folders:
@@ -272,9 +270,9 @@ PR 2:
           if not _is_contract_name(path):
               yield Problem(path, f"в {DEFINITIONS}/ только файлы <Имя>.json {WHERE}")
   ```
-- [ ] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`.
-- [ ] 5. Запустить проверки языка: `ruff format` (после правки), `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
-- [ ] 6. Коммит — тест и код вместе: «Валидатор допускает вложенные каталоги в definitions/».
+- [x] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`.
+- [x] 5. Запустить проверки языка: `ruff format` (после правки), `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
+- [x] 6. Коммит — тест и код вместе: «Валидатор допускает вложенные каталоги в definitions/».
 
 ### Задача 3: Зашитые идентификаторы проверяются тестом
 - Изменить: `tests/test_contracts.py:7-19` и конец файла — `STATE_TREES`
@@ -282,7 +280,7 @@ PR 2:
 
 Тест на существующие данные: код не меняется, тест зелёный сразу и падает, когда идентификатор устарел (задача 7 переносит `TextFieldStates`).
 
-- [ ] 1. Тест. `tests/test_contracts.py` — в импорт `from registry.contracts import (…)` после `ROOT,` добавить строку `    STATE_TREES,`; в конец файла добавить:
+- [x] 1. Тест. `tests/test_contracts.py` — в импорт `from registry.contracts import (…)` после `ROOT,` добавить строку `    STATE_TREES,`; в конец файла добавить:
   ```python
 
 
@@ -308,18 +306,18 @@ PR 2:
   def test_unrepresentable_exists(ident: str) -> None:
       assert ident in load_registry().by_id
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py tests/test_check_figma.py --no-cov` — `N passed`.
-- [ ] 3. Запустить проверки языка: `ruff format` (после правки), `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден.
-- [ ] 4. Порог покрытия: в выводе `pytest` строка `TOTAL … <процент>%`; процент, округлённый вниз, больше `fail_under = 95` в `.coveragerc` — поднять `fail_under` до него (PY-TEST-2); не больше — `.coveragerc` не трогать.
-- [ ] 5. Коммит — «Тест: зашитые идентификаторы контрактов существуют».
+- [x] 2. Запустить `pytest tests/test_contracts.py tests/test_check_figma.py --no-cov` — `N passed`.
+- [x] 3. Запустить проверки языка: `ruff format` (после правки), `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден.
+- [x] 4. Порог покрытия: в выводе `pytest` строка `TOTAL … <процент>%`; процент, округлённый вниз, больше `fail_under = 95` в `.coveragerc` — поднять `fail_under` до него (PY-TEST-2); не больше — `.coveragerc` не трогать.
+- [x] 5. Коммит — «Тест: зашитые идентификаторы контрактов существуют».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Что даёт этот PR — проверено: вложенный `definitions/scale/step/SizeScaleStep.json` допустим, `definitions/Old/` и `definitions/scale/notes.md` — ошибки
-- [ ] Крайние случаи обработаны: файл в корне `definitions/` — как раньше; каталог на любой глубине проверяется по имени
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Что даёт этот PR — проверено: вложенный `definitions/scale/step/SizeScaleStep.json` допустим, `definitions/Old/` и `definitions/scale/notes.md` — ошибки
+- [x] Крайние случаи обработаны: файл в корне `definitions/` — как раньше; каталог на любой глубине проверяется по имени
 
 ## PR 2: определения восьми сущностей разложены по зонам
 **Объём:** 75 `git mv` в `contracts/**/definitions/` (4 с правкой `$ref`); `tools/registry/contracts.py`; `.idea/jsonSchemas.xml`, `kotlin/models/api/*/models.api` — порождённые; 4 теста Kotlin с правкой импортов (+ 4 спеки, перенесённые с правкой `package`/`import`); 7 файлов плагина; `docs/project/contracts/files.md`; ≈ 20 файлов
