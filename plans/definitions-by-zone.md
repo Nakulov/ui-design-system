@@ -101,7 +101,7 @@ PR 2:
   - [x] Задача 1: Правило CTR-LAYOUT-4
   - [x] Задача 2: Валидатор проверяет `definitions/` на любой глубине
   - [x] Задача 3: Зашитые идентификаторы проверяются тестом
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: определения восьми сущностей разложены по зонам
   - [ ] Задача 4: Container
   - [ ] Задача 5: ScrollList
@@ -312,12 +312,12 @@ PR 2:
 - [x] 5. Коммит — «Тест: зашитые идентификаторы контрактов существуют».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Что даёт этот PR — проверено: вложенный `definitions/scale/step/SizeScaleStep.json` допустим, `definitions/Old/` и `definitions/scale/notes.md` — ошибки
-- [ ] Крайние случаи обработаны: файл в корне `definitions/` — как раньше; каталог на любой глубине проверяется по имени
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Что даёт этот PR — проверено: вложенный `definitions/scale/step/SizeScaleStep.json` допустим, `definitions/Old/` и `definitions/scale/notes.md` — ошибки
+- [x] Крайние случаи обработаны: файл в корне `definitions/` — как раньше; каталог на любой глубине проверяется по имени
 
 ## PR 2: определения восьми сущностей разложены по зонам
 **Объём:** 75 `git mv` в `contracts/**/definitions/` (4 с правкой `$ref`); `tools/registry/contracts.py`; `.idea/jsonSchemas.xml`, `kotlin/models/api/*/models.api` — порождённые; 4 теста Kotlin с правкой импортов (+ 4 спеки, перенесённые с правкой `package`/`import`); 7 файлов плагина; `docs/project/contracts/files.md`; ≈ 20 файлов
