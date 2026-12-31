@@ -16,9 +16,7 @@ internal class ContractIndex(
     private val byEntityName = sources.associateBy { source -> "${source.entity}/${source.name}" }
 
     fun findSource(from: ContractSource, ref: String): ContractSource? = if ('/' in ref) {
-        // Данные ещё ссылаются на определения без каталога внутри сущности (`components/text/TextColor`): их переводит
-        // PR 4 задачи #488, до него старая форма ищется по сущности и имени.
-        byId[ref] ?: byEntityName[ref]
+        byId[ref]
     } else {
         byEntityName["${from.entity}/$ref"]
     }

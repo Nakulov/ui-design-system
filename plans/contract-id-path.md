@@ -127,7 +127,7 @@
   - [x] Задача 9: идентификатор — точный путь в коде и данных
   - [x] Приёмка
 - PR 5: правило «ссылка с `/` — только точный путь» действует везде
-  - [ ] Задача 10: `ContractIndex` — без старой формы
+  - [x] Задача 10: `ContractIndex` — без старой формы
   - [ ] Задача 11: документы — идентификатор — путь файла
   - [ ] Приёмка
 
@@ -1100,12 +1100,12 @@
 - Изменить: `kotlin/generator/src/test/.../linking/ContractIndexSpec.kt` — старая форма не находится
 
 <!-- Изменение поведения -->
-- [ ] 1. Падающий тест: в `ContractIndexSpec.kt` заменить случай `INDEX_OLD_HELPER_REF` из задачи 7 (`arg3 = makeTextColorSource()`) на:
+- [x] 1. Падающий тест: в `ContractIndexSpec.kt` заменить случай `INDEX_OLD_HELPER_REF` из задачи 7 (`arg3 = makeTextColorSource()`) на:
   ```kotlin
           case(arg1 = makeTextSource(), arg2 = INDEX_OLD_HELPER_REF, arg3 = null),
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — падает: `ссылка: components/text/TextColor` — `expected:<null> but was:<ContractSource(id=components/text/definitions/TextColor, …)>`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — падает: `ссылка: components/text/TextColor` — `expected:<null> but was:<ContractSource(id=components/text/definitions/TextColor, …)>`
+- [x] 3. Минимальный код:
   ```kotlin
       fun findSource(from: ContractSource, ref: String): ContractSource? = if ('/' in ref) {
           byId[ref]
@@ -1113,9 +1113,9 @@
           byEntityName["${from.entity}/$ref"]
       }
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `git status --short kotlin/models/api kotlin/renderers/api` пусто
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `git status --short kotlin/models/api kotlin/renderers/api` пусто
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 11: документы — идентификатор — путь файла
 - Изменить: `docs/project/contracts/format.md:506-524` — правила 1–2, пример; `:618-621` — пакет Kotlin
