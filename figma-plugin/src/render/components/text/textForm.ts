@@ -3,13 +3,13 @@
 
 /** Подчёркивание или зачёркивание (contracts/components/text/definitions/TextDecoration.json). */
 export type Decoration = "underline" | "strikethrough";
-/** Текстовый фрагмент (contracts/components/text/definitions/TextSpanText.json). */
+/** Текстовый фрагмент (contracts/components/text/definitions/content/span/TextSpanText.json). */
 export type SpanText = { value: string; typography?: string; color?: string; decoration?: Decoration };
-/** Фрагмент-символ (contracts/components/text/definitions/TextSpanIcon.json). */
+/** Фрагмент-символ (contracts/components/text/definitions/content/span/TextSpanIcon.json). */
 export type SpanIcon = { name: string; typography?: string; color?: string };
-/** Фрагмент: текст или символ (contracts/components/text/definitions/TextSpan.json). */
+/** Фрагмент: текст или символ (contracts/components/text/definitions/content/span/TextSpan.json). */
 export type TextSpan = { text: SpanText } | { icon: SpanIcon };
-/** Содержимое `Text` (contracts/components/text/definitions/TextContent.json). */
+/** Содержимое `Text` (contracts/components/text/definitions/content/TextContent.json). */
 export type TextContent = { plain: string } | { rich: { spans: TextSpan[] } };
 
 /** Кусок текстового слоя: текст и стиль фрагмента; символ в середине — пробел без стиля. */

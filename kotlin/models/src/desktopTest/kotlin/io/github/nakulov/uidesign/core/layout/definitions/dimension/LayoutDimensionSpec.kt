@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.core.layout.definitions
+package io.github.nakulov.uidesign.core.layout.definitions.dimension
 
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.shouldReturnTest

@@ -8,6 +8,7 @@ from registry.contracts import (
     COMPONENT,
     CONTRACTS,
     ROOT,
+    STATE_TREES,
     Contract,
     Registry,
     expand,
@@ -500,3 +501,8 @@ def test_role_typo_in_real_contracts() -> None:
     assert list(registry.value_errors("outlne", colors, "sample")) == [
         "sample: роли «outlne» нет в themes/default/ColorRole.values.json"
     ]
+
+
+@pytest.mark.parametrize("ident", sorted(STATE_TREES))
+def test_state_tree_exists(ident: str) -> None:
+    assert ident in load_registry().by_id

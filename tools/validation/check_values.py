@@ -93,7 +93,7 @@ def check_themes(repo: Repo) -> Iterator[Problem]:
 
 def _location_messages(path: Path, target: Contract) -> Iterator[str]:
     if target.kind == "helper":
-        yield f"$ref на вспомогательное определение {target.name}, а не на публичный или внутренний контракт"
+        yield f"$ref на внутренний тип {target.name} из definitions/, а не на публичный или внутренний контракт"
     internal = target.kind == "internal"
     folder = contract_path(target).parent if internal else path.parent
     outside = target.kind == "public" and path.parent.parent != THEMES_DIR

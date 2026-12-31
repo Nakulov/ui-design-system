@@ -10,6 +10,7 @@ from validation.repo import Repo
 ENTITY = "contracts/foundation/size"
 WHERE = "(docs/project/contracts/files.md, «Структура каталогов»)"
 README_WHERE = "(docs/project/contracts/files.md, «README сущности»)"
+LAYOUT_WHERE = "(docs/project/contracts/layout.md, CTR-LAYOUT-4)"
 
 
 def files(*paths: str) -> Repo:
@@ -26,6 +27,7 @@ def test_valid_folders() -> None:
         "docs/README.md",
         "figma.json",
         "definitions/SizeScale.json",
+        "definitions/scale/step/SizeScaleStep.json",
         "samples/min.json",
         "demos/all.json",
     )
@@ -46,11 +48,19 @@ def test_valid_folders() -> None:
         ),
         (
             f"{ENTITY}/definitions/size.json",
-            f"{ENTITY}/definitions/size.json: в definitions/ только файлы <Имя>.json, без вложенных каталогов {WHERE}",
+            f"{ENTITY}/definitions/size.json: в definitions/ только файлы <Имя>.json {WHERE}",
         ),
         (
-            f"{ENTITY}/definitions/old/A.json",
-            f"{ENTITY}/definitions/old: в definitions/ только файлы <Имя>.json, без вложенных каталогов {WHERE}",
+            f"{ENTITY}/definitions/scale/notes.md",
+            f"{ENTITY}/definitions/scale/notes.md: в definitions/ только файлы <Имя>.json {WHERE}",
+        ),
+        (
+            f"{ENTITY}/definitions/Old/A.json",
+            f"{ENTITY}/definitions/Old: имя каталога в definitions/ не в lowerCamelCase {LAYOUT_WHERE}",
+        ),
+        (
+            f"{ENTITY}/definitions/scale/Step/A.json",
+            f"{ENTITY}/definitions/scale/Step: имя каталога в definitions/ не в lowerCamelCase {LAYOUT_WHERE}",
         ),
         (f"{ENTITY}/samples/a.txt", f"{ENTITY}/samples/a.txt: в samples/ только файлы <имя>.json {WHERE}"),
         (f"{ENTITY}/demos/old/a.json", f"{ENTITY}/demos/old: в demos/ только файлы <имя>.json {WHERE}"),

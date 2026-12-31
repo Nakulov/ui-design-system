@@ -13,7 +13,7 @@
     },
     {
       "name": "max",
-      "$ref": "components/text/definitions/MaxLines",
+      "$ref": "components/text/definitions/maxLines/MaxLines",
       "notLessThan": "min",
       "required": true,
       "default": "unlimited",

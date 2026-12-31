@@ -76,7 +76,7 @@ def _placement_problems(contract: Contract) -> Iterator[Problem]:
     if contract.kind == "public" and set(own or {}) != PLATFORMS:
         yield Problem(path, "публичный контракт указывает releaseVersions для android, ios и figma")
     elif contract.kind == "helper" and own:
-        yield Problem(path, "вспомогательное определение не указывает releaseVersions на уровне контракта")
+        yield Problem(path, "внутренний тип не указывает releaseVersions на уровне контракта")
     elif contract.kind == "internal" and _mentions_versions(contract.data):
         yield Problem(
             path,

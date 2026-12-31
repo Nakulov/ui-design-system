@@ -7,9 +7,12 @@ import type { SpanText, TextContent, TextPart } from "../text/textForm.ts";
 
 /** Состояние поля в статичном макете: нажатия у поля нет. */
 export type FieldState = "default" | "focused" | "disabled";
-/** Когда видна кнопка очистки (contracts/components/textField/definitions/ClearButtonVisibility.json). */
+/** Когда видна кнопка очистки (contracts/components/textField/definitions/clearButton/ClearButtonVisibility.json). */
 export type ClearVisibility = "always" | "whileEditing" | "whileNotEmpty";
-/** Символ кнопки очистки: имя и цвет `resource.icon` (contracts/components/image/definitions/ImageResource.json). */
+/**
+ * Символ кнопки очистки: имя и цвет `resource.icon`
+ * (contracts/components/image/definitions/resource/ImageResource.json).
+ */
 export type ClearIcon = { name: string; color: Color };
 /** Куски текстового слоя подсказки и имена символов, заменённых пробелом. */
 export type PlaceholderForm = { parts: TextPart[]; replaced: string[] };

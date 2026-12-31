@@ -36,7 +36,7 @@ def test_public_contract_names_all_platforms() -> None:
 
 def test_helper_without_own_statuses() -> None:
     assert versions((SOURCE, {"type": "enum", "releaseVersions": ALL})) == [
-        f"{SOURCE}: вспомогательное определение не указывает releaseVersions на уровне контракта"
+        f"{SOURCE}: внутренний тип не указывает releaseVersions на уровне контракта"
     ]
 
 

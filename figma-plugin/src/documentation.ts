@@ -305,7 +305,7 @@ export class DocumentationBuilder {
                 return row(String(prop.name), type, stringOr(prop.description, ""), prop.releaseVersions);
             });
         }
-        // Описание варианта — `description` элемента, а без него — вспомогательного определения сущности (format.md,
+        // Описание варианта — `description` элемента, а без него — внутреннего типа сущности (format.md,
         // «Композиция типов», правило 9). Описание общего типа (`Spacing`) говорит о типе, а не о варианте, и не выводится.
         const directory = id.slice(0, id.lastIndexOf("/") + 1);
         // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн

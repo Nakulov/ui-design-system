@@ -85,7 +85,7 @@ def test_valid_contracts() -> None:
 def test_name_and_unused_helper() -> None:
     assert report((SOURCE, {"name": "Source", "type": "enum", "values": []})) == [
         "name «Source» не совпадает с именем файла",
-        "вспомогательное определение, на которое никто не ссылается",
+        "внутренний тип, на который никто не ссылается",
     ]
 
 

@@ -2,9 +2,9 @@ package io.github.nakulov.uidesign
 
 import io.github.nakulov.uidesign.components.container.Container
 import io.github.nakulov.uidesign.components.container.ContainerEvent
-import io.github.nakulov.uidesign.components.container.definitions.ContainerArrangement
-import io.github.nakulov.uidesign.components.container.definitions.ContainerHorizontalDistribution
-import io.github.nakulov.uidesign.components.container.definitions.ContainerRowAlignment
+import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
+import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
+import io.github.nakulov.uidesign.components.container.definitions.distribution.horizontal.ContainerHorizontalDistribution
 import io.github.nakulov.uidesign.core.component.component
 import io.github.nakulov.uidesign.core.event.EventClick
 import io.github.nakulov.uidesign.foundation.color.ColorRole
