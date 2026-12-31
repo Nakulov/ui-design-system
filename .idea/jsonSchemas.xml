@@ -243,75 +243,75 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/textField/definitions/Autocorrect.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/Capitalization.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/ClearButton.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/ClearButtonVisibility.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/ContentType.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/EdgeAlignment.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/Keyboard.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/KeyboardType.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/Placeholder.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/PlaceholderColor.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/ReturnKey.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
                     <option name="path" value="contracts/components/textField/definitions/TextFieldColor.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/textField/definitions/TextFieldEdge.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/TextFieldLines.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/TextFieldLinesMode.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/TextFieldMultiLines.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/textField/definitions/TextFieldStates.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
                     <option name="path" value="contracts/components/textField/definitions/TextFieldValue.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/clearButton/ClearButton.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/clearButton/ClearButtonVisibility.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/edge/EdgeAlignment.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/edge/TextFieldEdge.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/edge/TextFieldStates.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/keyboard/Autocorrect.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/keyboard/Capitalization.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/keyboard/ContentType.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/keyboard/Keyboard.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/keyboard/KeyboardType.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/keyboard/ReturnKey.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/lines/TextFieldLines.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/lines/TextFieldLinesMode.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/lines/TextFieldMultiLines.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/placeholder/Placeholder.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/textField/definitions/placeholder/PlaceholderColor.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>

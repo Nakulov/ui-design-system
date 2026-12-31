@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.components.textfield.definitions
+package io.github.nakulov.uidesign.components.textfield.definitions.lines
 
 import io.github.nakulov.uidesign.components.text.definitions.maxlines.MaxLines
 

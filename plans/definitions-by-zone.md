@@ -106,7 +106,7 @@ PR 2:
   - [x] Задача 4: Container
   - [x] Задача 5: ScrollList
   - [x] Задача 6: Text
-  - [ ] Задача 7: TextField
+  - [x] Задача 7: TextField
   - [ ] Задача 8: Layout, Appearance, Component
   - [ ] Задача 9: Image
   - [ ] Задача 10: Пример дерева в `files.md`
@@ -424,9 +424,9 @@ PR 2:
 
 Изменение поведения для `STATE_TREES`: тест задачи 3 ловит устаревший идентификатор.
 
-- [ ] 1. `mkdir -p` пяти каталогов; `git mv` по таблице.
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov -k test_state_tree_exists` — падает: `assert 'components/textField/definitions/TextFieldStates' in {...}`.
-- [ ] 3. `tools/registry/contracts.py:53-56` заменить на
+- [x] 1. `mkdir -p` пяти каталогов; `git mv` по таблице.
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov -k test_state_tree_exists` — падает: `assert 'components/textField/definitions/TextFieldStates' in {...}`.
+- [x] 3. `tools/registry/contracts.py:53-56` заменить на
   ```python
   # Объекты деревьев состояний: деревья одного объекта — состояния одного элемента
   # (contracts/components/pressable/definitions/PressableStates.json,
@@ -437,12 +437,12 @@ PR 2:
   }
   ```
   в строке 763 (докстринг `tree_errors`) путь `contracts/components/textField/definitions/TextFieldStates.json` заменить на `contracts/components/textField/definitions/edge/TextFieldStates.json`.
-- [ ] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`.
-- [ ] 5. `mkdir -p kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/components/textfield/definitions/lines`; `git mv` `TextFieldLinesSpec.kt` и `TextFieldLinesSpecData.kt` туда; в обоих первую строку заменить на
+- [x] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`.
+- [x] 5. `mkdir -p kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/components/textfield/definitions/lines`; `git mv` `TextFieldLinesSpec.kt` и `TextFieldLinesSpecData.kt` туда; в обоих первую строку заменить на
   ```kotlin
   package io.github.nakulov.uidesign.components.textfield.definitions.lines
   ```
-- [ ] 6. `textField.ts:33,35,37,39` и `textFieldForm.ts:10` заменить на
+- [x] 6. `textField.ts:33,35,37,39` и `textFieldForm.ts:10` заменить на
   ```ts
   /** Подсказка поля (contracts/components/textField/definitions/placeholder/Placeholder.json). */
   ```
@@ -458,9 +458,9 @@ PR 2:
   ```ts
   /** Когда видна кнопка очистки (contracts/components/textField/definitions/clearButton/ClearButtonVisibility.json). */
   ```
-- [ ] 7. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
-- [ ] 8. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог пройден; проверки плагина — как в задаче 4, шаг 7.
-- [ ] 9. Коммит — «Определения TextField разложены по зонам».
+- [x] 7. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
+- [x] 8. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог пройден; проверки плагина — как в задаче 4, шаг 7.
+- [x] 9. Коммит — «Определения TextField разложены по зонам».
 
 ### Задача 8: Layout, Appearance, Component
 - Перенести: 12 файлов `contracts/core/layout/definitions/`, 3 — `contracts/core/appearance/definitions/`, 2 — `contracts/core/component/definitions/`

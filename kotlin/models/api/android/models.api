@@ -1961,22 +1961,22 @@ public final class io/github/nakulov/uidesign/components/text/definitions/maxlin
 
 public final class io/github/nakulov/uidesign/components/textfield/TextField : io/github/nakulov/uidesign/core/component/Component {
 	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/TextField$Companion;
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public final fun component10 ()Z
 	public final fun component11 ()Z
-	public final fun component12 ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines;
-	public final fun component13 ()Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard;
+	public final fun component12 ()Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;
+	public final fun component13 ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;
 	public final fun component14-PX93sns ()Ljava/lang/String;
 	public final fun component15-BlyI_eU ()Ljava/lang/String;
 	public final fun component16 ()Ljava/util/List;
 	public final fun component17 ()Ljava/util/Set;
-	public final fun component18 ()Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder;
-	public final fun component19 ()Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton;
+	public final fun component18 ()Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;
+	public final fun component19 ()Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;
 	public final fun component2 ()Lio/github/nakulov/uidesign/core/padding/Padding;
-	public final fun component20 ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;
-	public final fun component21 ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;
+	public final fun component20 ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;
+	public final fun component21 ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;
 	public final fun component3 ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;
 	public final fun component4 ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;
 	public final fun component5 ()Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;
@@ -1984,26 +1984,26 @@ public final class io/github/nakulov/uidesign/components/textfield/TextField : i
 	public final fun component7 ()Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;
 	public final fun component8 ()Lio/github/nakulov/uidesign/foundation/color/ColorRole;
 	public final fun component9 ()Z
-	public final fun copy-lhnMwuk (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;)Lio/github/nakulov/uidesign/components/textfield/TextField;
-	public static synthetic fun copy-lhnMwuk$default (Lio/github/nakulov/uidesign/components/textfield/TextField;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/TextField;
+	public final fun copy-lhnMwuk (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;)Lio/github/nakulov/uidesign/components/textfield/TextField;
+	public static synthetic fun copy-lhnMwuk$default (Lio/github/nakulov/uidesign/components/textfield/TextField;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/TextField;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;
 	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;
 	public synthetic fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance;
-	public final fun getClearButton ()Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton;
+	public final fun getClearButton ()Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;
 	public final fun getColor ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;
 	public final fun getCursorColor ()Lio/github/nakulov/uidesign/foundation/color/ColorRole;
 	public fun getEvents ()Ljava/util/Set;
 	public fun getId-PX93sns ()Ljava/lang/String;
 	public fun getIndicators ()Ljava/util/List;
-	public final fun getKeyboard ()Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard;
+	public final fun getKeyboard ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;
 	public fun getLayout ()Lio/github/nakulov/uidesign/core/layout/Layout;
-	public final fun getLeading ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;
-	public final fun getLines ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines;
+	public final fun getLeading ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;
+	public final fun getLines ()Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;
 	public fun getPadding ()Lio/github/nakulov/uidesign/core/padding/Padding;
-	public final fun getPlaceholder ()Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder;
+	public final fun getPlaceholder ()Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;
 	public fun getTestId-BlyI_eU ()Ljava/lang/String;
-	public final fun getTrailing ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;
+	public final fun getTrailing ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;
 	public final fun getTypography ()Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;
 	public final fun getValue ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;
 	public fun hashCode ()I
@@ -2207,268 +2207,6 @@ public final class io/github/nakulov/uidesign/components/textfield/TextFieldInte
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/uidesign/components/textfield/definitions/Autocorrect : java/lang/Enum {
-	public static final field Auto Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect;
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect$Companion;
-	public static final field Disabled Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect;
-	public static final field Enabled Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect;
-	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/Autocorrect$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/Capitalization : java/lang/Enum {
-	public static final field Auto Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;
-	public static final field Characters Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization$Companion;
-	public static final field None Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;
-	public static final field Sentences Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;
-	public static final field Words Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;
-	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/Capitalization$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/ClearButton {
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/pressable/Pressable;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility;
-	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component3 ()Lio/github/nakulov/uidesign/components/pressable/Pressable;
-	public final fun copy (Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/pressable/Pressable;)Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/pressable/Pressable;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getButton ()Lio/github/nakulov/uidesign/components/pressable/Pressable;
-	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getVisibility ()Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/ClearButton$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButton;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/ClearButton$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility : java/lang/Enum {
-	public static final field Always Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility;
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility$Companion;
-	public static final field WhileEditing Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility;
-	public static final field WhileNotEmpty Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility;
-	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/ClearButtonVisibility$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/ContentType : java/lang/Enum {
-	public static final field BirthDate Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field BirthDay Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field BirthMonth Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field BirthYear Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field CardExpiration Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field CardExpirationMonth Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field CardExpirationYear Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field CardNumber Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field CardSecurityCode Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field City Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType$Companion;
-	public static final field Country Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field Email Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field FamilyName Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field FullName Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field GivenName Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field MiddleName Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field NamePrefix Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field NameSuffix Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field NewPassword Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field None Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field OneTimeCode Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field Password Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field Phone Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field PostalCode Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field Region Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field Street Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field StreetDetails Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static final field Username Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/ContentType$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment : java/lang/Enum {
-	public static final field Bottom Lio/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment;
-	public static final field Center Lio/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment;
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment$Companion;
-	public static final field Top Lio/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment;
-	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/Keyboard {
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard$Companion;
-	public fun <init> ()V
-	public fun <init> (Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;
-	public final fun component2 ()Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;
-	public final fun component3 ()Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public final fun component4 ()Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;
-	public final fun component5 ()Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect;
-	public final fun copy (Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect;)Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard;Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAutocorrect ()Lio/github/nakulov/uidesign/components/textfield/definitions/Autocorrect;
-	public final fun getCapitalization ()Lio/github/nakulov/uidesign/components/textfield/definitions/Capitalization;
-	public final fun getContentType ()Lio/github/nakulov/uidesign/components/textfield/definitions/ContentType;
-	public final fun getReturnKey ()Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;
-	public final fun getType ()Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/Keyboard$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/Keyboard;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/Keyboard$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/KeyboardType : java/lang/Enum {
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType$Companion;
-	public static final field Decimal Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;
-	public static final field Email Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;
-	public static final field Number Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;
-	public static final field Phone Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;
-	public static final field Text Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;
-	public static final field Url Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;
-	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/KeyboardType;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/KeyboardType$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/Placeholder {
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;
-	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;
-	public final fun component3 ()Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor;
-	public final fun copy (Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor;)Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder;Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getColor ()Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor;
-	public final fun getContent ()Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;
-	public final fun getTypography ()Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/Placeholder$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/Placeholder;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/Placeholder$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor {
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
-	public final fun component2 ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
-	public final fun component3 ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
-	public final fun copy (Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;)Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getDefault ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
-	public final fun getDisabled ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
-	public final fun getFocused ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/PlaceholderColor$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/ReturnKey : java/lang/Enum {
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey$Companion;
-	public static final field Default Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;
-	public static final field Done Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;
-	public static final field Go Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;
-	public static final field Next Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;
-	public static final field Search Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;
-	public static final field Send Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;
-	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/ReturnKey;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/ReturnKey$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
 public final class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor {
 	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;)V
@@ -2503,118 +2241,6 @@ public final class io/github/nakulov/uidesign/components/textfield/definitions/T
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge {
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates;
-	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component3 ()Lio/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment;
-	public final fun copy (Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment;)Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getContent ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates;
-	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getVerticalAlignment ()Lio/github/nakulov/uidesign/components/textfield/definitions/EdgeAlignment;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldEdge$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public abstract interface class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines {
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Companion;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Multi : io/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines {
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Multi$Companion;
-	public fun <init> (ILio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;)V
-	public synthetic fun <init> (ILio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()I
-	public final fun component2 ()Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;
-	public final fun copy (ILio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;)Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Multi;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Multi;ILio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Multi;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getMax ()Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;
-	public final fun getMin ()I
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Multi$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Multi$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Multi;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Multi;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Multi$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Single : io/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLines$Single;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldLinesSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldLinesSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates {
-	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun component2 ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun component3 ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun copy (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;)Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getDefault ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun getDisabled ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun getFocused ()Lio/github/nakulov/uidesign/core/component/Component;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public fun <init> (Lkotlinx/serialization/KSerializer;)V
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public final fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldStates$Companion {
-	public final fun serializer (Lkotlinx/serialization/KSerializer;)Lkotlinx/serialization/KSerializer;
-}
-
 public abstract interface class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue {
 	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue$Companion;
 }
@@ -2636,6 +2262,380 @@ public final class io/github/nakulov/uidesign/components/textfield/definitions/T
 
 public final class io/github/nakulov/uidesign/components/textfield/definitions/TextFieldValueSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
 	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValueSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton {
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/pressable/Pressable;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility;
+	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun component3 ()Lio/github/nakulov/uidesign/components/pressable/Pressable;
+	public final fun copy (Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/pressable/Pressable;)Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/pressable/Pressable;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getButton ()Lio/github/nakulov/uidesign/components/pressable/Pressable;
+	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun getVisibility ()Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility : java/lang/Enum {
+	public static final field Always Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility;
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility$Companion;
+	public static final field WhileEditing Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility;
+	public static final field WhileNotEmpty Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility;
+	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButtonVisibility$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment : java/lang/Enum {
+	public static final field Bottom Lio/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment;
+	public static final field Center Lio/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment;
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment$Companion;
+	public static final field Top Lio/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment;
+	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge {
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates;
+	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun component3 ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment;
+	public final fun copy (Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment;)Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates;
+	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun getVerticalAlignment ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/EdgeAlignment;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates {
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun component2 ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun component3 ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun copy (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;)Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/component/Component;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefault ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun getDisabled ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun getFocused ()Lio/github/nakulov/uidesign/core/component/Component;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public fun <init> (Lkotlinx/serialization/KSerializer;)V
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldStates$Companion {
+	public final fun serializer (Lkotlinx/serialization/KSerializer;)Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect : java/lang/Enum {
+	public static final field Auto Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect;
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect$Companion;
+	public static final field Disabled Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect;
+	public static final field Enabled Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect;
+	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization : java/lang/Enum {
+	public static final field Auto Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;
+	public static final field Characters Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization$Companion;
+	public static final field None Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;
+	public static final field Sentences Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;
+	public static final field Words Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;
+	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType : java/lang/Enum {
+	public static final field BirthDate Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field BirthDay Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field BirthMonth Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field BirthYear Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field CardExpiration Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field CardExpirationMonth Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field CardExpirationYear Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field CardNumber Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field CardSecurityCode Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field City Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType$Companion;
+	public static final field Country Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field Email Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field FamilyName Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field FullName Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field GivenName Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field MiddleName Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field NamePrefix Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field NameSuffix Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field NewPassword Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field None Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field OneTimeCode Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field Password Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field Phone Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field PostalCode Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field Region Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field Street Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field StreetDetails Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static final field Username Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard {
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;
+	public final fun component2 ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;
+	public final fun component3 ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public final fun component4 ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;
+	public final fun component5 ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect;
+	public final fun copy (Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect;)Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAutocorrect ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Autocorrect;
+	public final fun getCapitalization ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Capitalization;
+	public final fun getContentType ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ContentType;
+	public final fun getReturnKey ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;
+	public final fun getType ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType : java/lang/Enum {
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType$Companion;
+	public static final field Decimal Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;
+	public static final field Email Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;
+	public static final field Number Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;
+	public static final field Phone Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;
+	public static final field Text Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;
+	public static final field Url Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;
+	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/KeyboardType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey : java/lang/Enum {
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey$Companion;
+	public static final field Default Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;
+	public static final field Done Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;
+	public static final field Go Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;
+	public static final field Next Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;
+	public static final field Search Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;
+	public static final field Send Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;
+	public static fun values ()[Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/keyboard/ReturnKey$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class io/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines {
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Companion;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Multi : io/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines {
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Multi$Companion;
+	public fun <init> (ILio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;)V
+	public synthetic fun <init> (ILio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;
+	public final fun copy (ILio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;)Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Multi;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Multi;ILio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Multi;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMax ()Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;
+	public final fun getMin ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Multi$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Multi$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Multi;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Multi;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Multi$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Single : io/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines$Single;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLinesSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLinesSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder {
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;
+	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;
+	public final fun component3 ()Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor;
+	public final fun copy (Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor;)Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor ()Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor;
+	public final fun getContent ()Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;
+	public final fun getTypography ()Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor {
+	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
+	public final fun component2 ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
+	public final fun component3 ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
+	public final fun copy (Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;)Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefault ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
+	public final fun getDisabled ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
+	public final fun getFocused ()Lio/github/nakulov/uidesign/components/text/definitions/TextColor;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/textfield/definitions/placeholder/PlaceholderColor$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
 public abstract interface class io/github/nakulov/uidesign/core/appearance/Appearance {

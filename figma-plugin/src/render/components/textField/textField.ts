@@ -30,13 +30,13 @@ import {
 
 /** Цвет текста по состояниям (TextFieldColor.json, PlaceholderColor.json); `focused` дополнен `defaults.ts`. */
 type FieldColor = Record<FieldState, { solid: string }>;
-/** Подсказка поля (contracts/components/textField/definitions/Placeholder.json). */
+/** Подсказка поля (contracts/components/textField/definitions/placeholder/Placeholder.json). */
 type Placeholder = { content: TextContent; typography: string; color: FieldColor };
-/** Край поля (contracts/components/textField/definitions/TextFieldEdge.json). */
+/** Край поля (contracts/components/textField/definitions/edge/TextFieldEdge.json). */
 type Edge = { content: Record<FieldState, unknown>; gap: Token; verticalAlignment: "top" | "center" | "bottom" };
-/** Кнопка очистки (contracts/components/textField/definitions/ClearButton.json). */
+/** Кнопка очистки (contracts/components/textField/definitions/clearButton/ClearButton.json). */
 type ClearButton = { visibility: ClearVisibility; gap: Token; button: Base & { states: Record<string, unknown> } };
-/** Строки поля (contracts/components/textField/definitions/TextFieldLines.json). */
+/** Строки поля (contracts/components/textField/definitions/lines/TextFieldLines.json). */
 type Lines = "single" | { multi: { min: number; max: { count: number } | "unlimited" } };
 type Alignment = "start" | "center" | "end";
 /** Модель `TextField` (contracts/components/textField/TextField.json). */
