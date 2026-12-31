@@ -107,7 +107,7 @@ PR 2:
   - [x] Задача 5: ScrollList
   - [x] Задача 6: Text
   - [x] Задача 7: TextField
-  - [ ] Задача 8: Layout, Appearance, Component
+  - [x] Задача 8: Layout, Appearance, Component
   - [ ] Задача 9: Image
   - [ ] Задача 10: Пример дерева в `files.md`
   - [ ] Приёмка
@@ -478,12 +478,12 @@ PR 2:
 | `core/appearance/definitions/plain/` | `AppearancePlain`, `AppearanceFill`, `AppearanceStroke` |
 | `core/component/definitions/indicator/` | `ComponentIndicator`, `ComponentIndicatorAnchor` |
 
-- [ ] 1. `mkdir -p` семи каталогов (от `contracts/`); `git mv` по таблице.
-- [ ] 2. `mkdir -p kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/core/layout/definitions/dimension`; `git mv` `LayoutDimensionSpec.kt` и `LayoutDimensionSpecData.kt` туда; в обоих первую строку заменить на
+- [x] 1. `mkdir -p` семи каталогов (от `contracts/`); `git mv` по таблице.
+- [x] 2. `mkdir -p kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/core/layout/definitions/dimension`; `git mv` `LayoutDimensionSpec.kt` и `LayoutDimensionSpecData.kt` туда; в обоих первую строку заменить на
   ```kotlin
   package io.github.nakulov.uidesign.core.layout.definitions.dimension
   ```
-- [ ] 3. В `ProductBanner.kt`, `PressableSpecData.kt`, `PressableStatesSpecData.kt` строки
+- [x] 3. В `ProductBanner.kt`, `PressableSpecData.kt`, `PressableStatesSpecData.kt` строки
   ```kotlin
   import io.github.nakulov.uidesign.core.component.definitions.ComponentId
   import io.github.nakulov.uidesign.core.component.definitions.ComponentIndicator
@@ -505,7 +505,7 @@ PR 2:
   import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
   import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutSizing
   ```
-- [ ] 4. `model.ts` — строки 6, 16, 22, 31, 33, 50 заменить на
+- [x] 4. `model.ts` — строки 6, 16, 22, 31, 33, 50 заменить на
   ```ts
   /** Размер по оси с пределами `Size` (contracts/core/layout/definitions/dimension/LayoutDimension.json). */
   ```
@@ -543,9 +543,9 @@ PR 2:
    * (contracts/core/component/definitions/indicator/ComponentIndicator.json).
    */
   ```
-- [ ] 5. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Проверки плагина — как в задаче 4, шаг 7.
-- [ ] 7. Коммит — «Определения Layout, Appearance и Component разложены по зонам».
+- [x] 5. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Проверки плагина — как в задаче 4, шаг 7.
+- [x] 7. Коммит — «Определения Layout, Appearance и Component разложены по зонам».
 
 ### Задача 9: Image
 - Перенести: 6 файлов `contracts/components/image/definitions/` (`ImageSource.json` остаётся в корне; ссылка Badge на него не меняется)

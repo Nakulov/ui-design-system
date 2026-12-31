@@ -2711,22 +2711,22 @@ public final class io/github/nakulov/uidesign/core/appearance/Appearance$Focusab
 public final class io/github/nakulov/uidesign/core/appearance/Appearance$Plain : io/github/nakulov/uidesign/core/appearance/Appearance {
 	public static final field Companion Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain$Companion;
 	public fun <init> ()V
-	public fun <init> (ZLio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;)V
-	public synthetic fun <init> (ZLio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;)V
+	public synthetic fun <init> (ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Z
-	public final fun component2 ()Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;
+	public final fun component2 ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;
 	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/elevation/Elevation;
 	public final fun component4 ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
-	public final fun component5 ()Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke;
-	public final fun component6 ()Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;
-	public final fun copy (ZLio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;ZLio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
+	public final fun component5 ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;
+	public final fun component6 ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;
+	public final fun copy (ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getBackground ()Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;
+	public final fun getBackground ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;
 	public final fun getCornerRadius ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
-	public final fun getOverlay ()Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill;
+	public final fun getOverlay ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;
 	public final fun getShadow ()Lio/github/nakulov/uidesign/foundation/elevation/Elevation;
-	public final fun getStroke ()Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke;
+	public final fun getStroke ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;
 	public fun hashCode ()I
 	public final fun isClip ()Z
 	public fun toString ()Ljava/lang/String;
@@ -2792,36 +2792,36 @@ public final class io/github/nakulov/uidesign/core/appearance/AppearanceSerializ
 	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/AppearanceSerializer;
 }
 
-public abstract interface class io/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill {
-	public static final field Companion Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill$Companion;
+public abstract interface class io/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill {
+	public static final field Companion Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill$Companion;
 }
 
-public final class io/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill$Companion {
+public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill$Solid : io/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill {
+public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill$Solid : io/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill {
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/color/ColorRole;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/color/ColorRole;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/color/ColorRole;)Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill$Solid;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill$Solid;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFill$Solid;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/color/ColorRole;)Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill$Solid;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill$Solid;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill$Solid;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getValue ()Lio/github/nakulov/uidesign/foundation/color/ColorRole;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/uidesign/core/appearance/definitions/AppearanceFillSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceFillSerializer;
+public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFillSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFillSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke {
-	public static final field Companion Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke$Companion;
+public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke {
+	public static final field Companion Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/border/BorderWidth;Lio/github/nakulov/uidesign/foundation/color/ColorRole;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/border/BorderWidth;
 	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/color/ColorRole;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/border/BorderWidth;Lio/github/nakulov/uidesign/foundation/color/ColorRole;)Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke;Lio/github/nakulov/uidesign/foundation/border/BorderWidth;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/border/BorderWidth;Lio/github/nakulov/uidesign/foundation/color/ColorRole;)Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/foundation/border/BorderWidth;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getColor ()Lio/github/nakulov/uidesign/foundation/color/ColorRole;
 	public final fun getWidth ()Lio/github/nakulov/uidesign/foundation/border/BorderWidth;
@@ -2829,18 +2829,18 @@ public final class io/github/nakulov/uidesign/core/appearance/definitions/Appear
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke$$serializer;
+public final synthetic class io/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/appearance/definitions/AppearanceStroke$Companion {
+public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -2893,53 +2893,6 @@ public final class io/github/nakulov/uidesign/core/component/definitions/Compone
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/component/definitions/ComponentIndicator {
-	public static final field Companion Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicator$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;
-	public final fun component2 ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun copy (Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicator;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicator;Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicator;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAnchor ()Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;
-	public final fun getContent ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/core/component/definitions/ComponentIndicator$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicator$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicator;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicator;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/core/component/definitions/ComponentIndicator$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor : java/lang/Enum {
-	public static final field BottomEnd Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;
-	public static final field BottomStart Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;
-	public static final field Companion Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor$Companion;
-	public static final field TopEnd Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;
-	public static final field TopStart Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;
-	public static fun values ()[Lio/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor;
-}
-
-public final class io/github/nakulov/uidesign/core/component/definitions/ComponentIndicatorAnchor$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
 public final class io/github/nakulov/uidesign/core/component/definitions/ComponentTestId {
 	public static final field Companion Lio/github/nakulov/uidesign/core/component/definitions/ComponentTestId$Companion;
 	public static final synthetic fun box-impl (Ljava/lang/String;)Lio/github/nakulov/uidesign/core/component/definitions/ComponentTestId;
@@ -2967,6 +2920,53 @@ public final synthetic class io/github/nakulov/uidesign/core/component/definitio
 }
 
 public final class io/github/nakulov/uidesign/core/component/definitions/ComponentTestId$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator {
+	public static final field Companion Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
+	public final fun component2 ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun copy (Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator;Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnchor ()Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
+	public final fun getContent ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor : java/lang/Enum {
+	public static final field BottomEnd Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
+	public static final field BottomStart Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
+	public static final field Companion Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor$Companion;
+	public static final field TopEnd Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
+	public static final field TopStart Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
+	public static fun values ()[Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
+}
+
+public final class io/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -3024,17 +3024,17 @@ public final class io/github/nakulov/uidesign/core/event/definitions/EventData$C
 
 public final class io/github/nakulov/uidesign/core/layout/Layout {
 	public static final field Companion Lio/github/nakulov/uidesign/core/layout/Layout$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;
-	public final fun component2 ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;
-	public final fun component3 ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition;
-	public final fun copy (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition;)Lio/github/nakulov/uidesign/core/layout/Layout;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/Layout;
+	public fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;
+	public final fun component2 ()Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;
+	public final fun component3 ()Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition;
+	public final fun copy (Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition;)Lio/github/nakulov/uidesign/core/layout/Layout;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/Layout;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getHeight ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;
-	public final fun getPosition ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition;
-	public final fun getWidth ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;
+	public final fun getHeight ()Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;
+	public final fun getPosition ()Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition;
+	public final fun getWidth ()Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -3054,134 +3054,235 @@ public final class io/github/nakulov/uidesign/core/layout/Layout$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutDimension {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing;Lio/github/nakulov/uidesign/foundation/size/Size;Lio/github/nakulov/uidesign/foundation/size/Size;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing;Lio/github/nakulov/uidesign/foundation/size/Size;Lio/github/nakulov/uidesign/foundation/size/Size;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing;
+public final class io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing;Lio/github/nakulov/uidesign/foundation/size/Size;Lio/github/nakulov/uidesign/foundation/size/Size;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing;Lio/github/nakulov/uidesign/foundation/size/Size;Lio/github/nakulov/uidesign/foundation/size/Size;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing;
 	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/size/Size;
 	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/size/Size;
-	public final fun copy (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing;Lio/github/nakulov/uidesign/foundation/size/Size;Lio/github/nakulov/uidesign/foundation/size/Size;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing;Lio/github/nakulov/uidesign/foundation/size/Size;Lio/github/nakulov/uidesign/foundation/size/Size;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;
+	public final fun copy (Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing;Lio/github/nakulov/uidesign/foundation/size/Size;Lio/github/nakulov/uidesign/foundation/size/Size;)Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing;Lio/github/nakulov/uidesign/foundation/size/Size;Lio/github/nakulov/uidesign/foundation/size/Size;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getMax ()Lio/github/nakulov/uidesign/foundation/size/Size;
 	public final fun getMin ()Lio/github/nakulov/uidesign/foundation/size/Size;
-	public final fun getSizing ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing;
+	public final fun getSizing ()Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/LayoutDimension$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension$$serializer;
+public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutDimension;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutDimension$Companion {
+public final class io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutDimension$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public abstract interface class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Companion;
+public abstract interface class io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing$Companion;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Center : io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Center$Companion;
+public final class io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing$Fill : io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing$Fill;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing$Fixed : io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing {
+	public fun <init> (Lio/github/nakulov/uidesign/foundation/size/Size;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/size/Size;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/size/Size;)Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing$Fixed;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing$Fixed;Lio/github/nakulov/uidesign/foundation/size/Size;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing$Fixed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Lio/github/nakulov/uidesign/foundation/size/Size;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing$Hug : io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizing$Hug;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizingSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/dimension/LayoutSizingSerializer;
+}
+
+public abstract interface class io/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Companion;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Flow : io/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Flow;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Pinned : io/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Pinned$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal;
+	public final fun component2 ()Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical;
+	public final fun component3 ()Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference;
+	public final fun copy (Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference;)Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Pinned;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Pinned;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Pinned;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHorizontal ()Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal;
+	public final fun getRelativeTo ()Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference;
+	public final fun getVertical ()Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Pinned$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Pinned$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Pinned;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Pinned;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/LayoutPosition$Pinned$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/LayoutPositionSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/LayoutPositionSerializer;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference : java/lang/Enum {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference$Companion;
+	public static final field Content Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference;
+	public static final field Edge Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference;
+	public static fun values ()[Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/LayoutPinReference$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Companion;
+}
+
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Center : io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Center$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Center;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Center;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Center;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Center;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Center;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Center;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getOffset ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Center$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Center$$serializer;
+public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Center$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Center$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Center;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Center;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Center;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Center;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Center$Companion {
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Center$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Companion {
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$End : io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$End$Companion;
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$End : io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$End$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$End;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$End;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$End;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$End;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$End;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$End;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getOffset ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$End$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$End$$serializer;
+public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$End$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$End$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$End;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$End;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$End;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$End;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$End$Companion {
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$End$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Start : io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Start$Companion;
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Start : io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Start$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Start;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Start;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Start;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Start;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Start;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Start;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getOffset ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Start$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Start$$serializer;
+public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Start$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Start$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Start;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Start;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Start;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Start;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Start$Companion {
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Start$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Stretch : io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Stretch$Companion;
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Stretch : io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Stretch$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Stretch;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Stretch;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Stretch;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Stretch;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Stretch;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Stretch;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getEnd ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public final fun getStart ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
@@ -3189,107 +3290,94 @@ public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinH
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Stretch$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Stretch$$serializer;
+public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Stretch$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Stretch$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Stretch;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Stretch;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Stretch;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Stretch;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal$Stretch$Companion {
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal$Stretch$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontalSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontalSerializer;
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontalSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontalSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference : java/lang/Enum {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference$Companion;
-	public static final field Content Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference;
-	public static final field Edge Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference;
-	public static fun values ()[Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference;
+public abstract interface class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Companion;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public abstract interface class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Companion;
-}
-
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Bottom : io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Bottom$Companion;
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Bottom : io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Bottom$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Bottom;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Bottom;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Bottom;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Bottom;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Bottom;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Bottom;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getOffset ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Bottom$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Bottom$$serializer;
+public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Bottom$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Bottom$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Bottom;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Bottom;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Bottom;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Bottom;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Bottom$Companion {
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Bottom$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Center : io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Center$Companion;
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Center : io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Center$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Center;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Center;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Center;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Center;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Center;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Center;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getOffset ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Center$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Center$$serializer;
+public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Center$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Center$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Center;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Center;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Center;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Center;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Center$Companion {
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Center$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Companion {
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Stretch : io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Stretch$Companion;
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Stretch : io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Stretch$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Stretch;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Stretch;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Stretch;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Stretch;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Stretch;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Stretch;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBottom ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public final fun getTop ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
@@ -3297,138 +3385,50 @@ public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinV
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Stretch$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Stretch$$serializer;
+public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Stretch$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Stretch$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Stretch;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Stretch;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Stretch;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Stretch;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Stretch$Companion {
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Stretch$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Top : io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Top$Companion;
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Top : io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical {
+	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Top$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Top;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Top;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Top;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Top;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Top;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Top;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getOffset ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Top$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Top$$serializer;
+public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Top$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Top$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Top;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Top;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Top;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Top;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical$Top$Companion {
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVertical$Top$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPinVerticalSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVerticalSerializer;
-}
-
-public abstract interface class io/github/nakulov/uidesign/core/layout/definitions/LayoutPosition {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Companion;
-}
-
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Flow : io/github/nakulov/uidesign/core/layout/definitions/LayoutPosition {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Flow;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Pinned : io/github/nakulov/uidesign/core/layout/definitions/LayoutPosition {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Pinned$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal;
-	public final fun component2 ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical;
-	public final fun component3 ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference;
-	public final fun copy (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Pinned;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Pinned;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Pinned;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getHorizontal ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinHorizontal;
-	public final fun getRelativeTo ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinReference;
-	public final fun getVertical ()Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPinVertical;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Pinned$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Pinned$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Pinned;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Pinned;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPosition$Pinned$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutPositionSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutPositionSerializer;
-}
-
-public abstract interface class io/github/nakulov/uidesign/core/layout/definitions/LayoutSizing {
-	public static final field Companion Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing$Companion;
-}
-
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutSizing$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutSizing$Fill : io/github/nakulov/uidesign/core/layout/definitions/LayoutSizing {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing$Fill;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutSizing$Fixed : io/github/nakulov/uidesign/core/layout/definitions/LayoutSizing {
-	public fun <init> (Lio/github/nakulov/uidesign/foundation/size/Size;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/size/Size;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/size/Size;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing$Fixed;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing$Fixed;Lio/github/nakulov/uidesign/foundation/size/Size;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing$Fixed;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getValue ()Lio/github/nakulov/uidesign/foundation/size/Size;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutSizing$Hug : io/github/nakulov/uidesign/core/layout/definitions/LayoutSizing {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizing$Hug;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/core/layout/definitions/LayoutSizingSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/LayoutSizingSerializer;
+public final class io/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVerticalSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/layout/definitions/position/pinned/vertical/LayoutPinVerticalSerializer;
 }
 
 public abstract interface class io/github/nakulov/uidesign/core/padding/Padding {

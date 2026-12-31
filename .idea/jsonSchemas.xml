@@ -323,15 +323,7 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/appearance/definitions/AppearanceFill.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
                     <option name="path" value="contracts/core/appearance/definitions/AppearanceFocusable.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/core/appearance/definitions/AppearancePlain.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
@@ -339,7 +331,15 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/appearance/definitions/AppearanceStroke.json" />
+                    <option name="path" value="contracts/core/appearance/definitions/plain/AppearanceFill.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/core/appearance/definitions/plain/AppearancePlain.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/core/appearance/definitions/plain/AppearanceStroke.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
@@ -351,15 +351,15 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/component/definitions/ComponentIndicator.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/core/component/definitions/ComponentIndicatorAnchor.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
                     <option name="path" value="contracts/core/component/definitions/ComponentTestId.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/core/component/definitions/indicator/ComponentIndicator.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/core/component/definitions/indicator/ComponentIndicatorAnchor.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
@@ -375,51 +375,51 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutDimension.json" />
+                    <option name="path" value="contracts/core/layout/definitions/dimension/LayoutDimension.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutPinHorizontal.json" />
+                    <option name="path" value="contracts/core/layout/definitions/dimension/LayoutSizing.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutPinOffset.json" />
+                    <option name="path" value="contracts/core/layout/definitions/dimension/LayoutSizingMode.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutPinReference.json" />
+                    <option name="path" value="contracts/core/layout/definitions/position/LayoutPosition.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutPinStretchHorizontal.json" />
+                    <option name="path" value="contracts/core/layout/definitions/position/LayoutPositionMode.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutPinStretchVertical.json" />
+                    <option name="path" value="contracts/core/layout/definitions/position/pinned/LayoutPinOffset.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutPinVertical.json" />
+                    <option name="path" value="contracts/core/layout/definitions/position/pinned/LayoutPinReference.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutPinned.json" />
+                    <option name="path" value="contracts/core/layout/definitions/position/pinned/LayoutPinned.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutPosition.json" />
+                    <option name="path" value="contracts/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutPositionMode.json" />
+                    <option name="path" value="contracts/core/layout/definitions/position/pinned/horizontal/LayoutPinStretchHorizontal.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutSizing.json" />
+                    <option name="path" value="contracts/core/layout/definitions/position/pinned/vertical/LayoutPinStretchVertical.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/layout/definitions/LayoutSizingMode.json" />
+                    <option name="path" value="contracts/core/layout/definitions/position/pinned/vertical/LayoutPinVertical.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
