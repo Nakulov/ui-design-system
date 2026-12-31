@@ -9,7 +9,7 @@ export const CONSTRAINT = { start: "MIN", top: "MIN", center: "CENTER", end: "MA
 /** Положение у края или центра (ContainerHorizontalAlignment.json, ContainerVerticalAlignment.json). */
 export type Align = keyof typeof CONSTRAINT;
 
-/** Положение детей наложения (contracts/components/container/definitions/ContainerOverlay.json). */
+/** Положение детей наложения (contracts/components/container/definitions/arrangement/ContainerOverlay.json). */
 export type OverlayAlignment = {
     readonly horizontal: "start" | "center" | "end";
     readonly vertical: "top" | "center" | "bottom";

@@ -99,7 +99,7 @@ def test_helper_has_no_values() -> None:
     path = Path("themes/default/SizeScale.values.json")
 
     assert report({path: size() | {"$ref": "foundation/size/definitions/SizeScale"}}) == [
-        f"{path}: $ref на вспомогательное определение SizeScale, а не на публичный или внутренний контракт"
+        f"{path}: $ref на внутренний тип SizeScale из definitions/, а не на публичный или внутренний контракт"
     ]
 
 

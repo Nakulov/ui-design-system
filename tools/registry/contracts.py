@@ -28,7 +28,7 @@ PRESETS = ROOT / "figma" / "presets"  # описания: figma/presets/<Имя>
 SCREENS = (
     ROOT / "screens"
 )  # демо-экраны: screens/<имя>.json в формате образцов (docs/project/architecture/bundle.md, «Демо-экраны»)
-DEFINITIONS = "definitions"  # вспомогательные определения (docs/project/contracts/files.md, «Структура каталогов»)
+DEFINITIONS = "definitions"  # внутренние типы сущности (docs/project/contracts/files.md, «Структура каталогов»)
 PREVIEW = "preview.json"  # превью величин foundation (docs/project/figma/documentation.md, «Библиотека оформления»)
 DEMOS = "demos"  # демонстрации core: demos/<имя>.json (docs/project/figma/documentation.md, «Библиотека оформления»)
 DOCS = "docs"  # документация сущности (docs/project/contracts/files.md, «README сущности»)
@@ -52,8 +52,11 @@ TEXT_FIELD = "components/textField/TextField"
 FRAMES = {CONTAINER, PRESSABLE, "components/scrollList/ScrollList"}
 # Объекты деревьев состояний: деревья одного объекта — состояния одного элемента
 # (contracts/components/pressable/definitions/PressableStates.json,
-# contracts/components/textField/definitions/TextFieldStates.json).
-STATE_TREES = {"components/pressable/definitions/PressableStates", "components/textField/definitions/TextFieldStates"}
+# contracts/components/textField/definitions/edge/TextFieldStates.json).
+STATE_TREES = {
+    "components/pressable/definitions/PressableStates",
+    "components/textField/definitions/edge/TextFieldStates",
+}
 SKIPPED = {"build", "figma-plugin", "kotlin"}  # верхние каталоги без контрактов
 LOWER_CAMEL = re.compile(r"[a-z][A-Za-z0-9]*")
 
@@ -760,7 +763,7 @@ class Registry:  # noqa: D101
     def tree_errors(self, value, kind, at):  # noqa: ANN001, ANN201, C901
         """Правила дерева модели, заданные словами (contracts/core/component/docs/README.md, «Поле `id`»;
         contracts/components/pressable/definitions/PressableStates.json,
-        contracts/components/textField/definitions/TextFieldStates.json): `id` уникален в
+        contracts/components/textField/definitions/edge/TextFieldStates.json): `id` уникален в
         дереве, где деревья одного объекта состояний (`PressableStates`, `TextFieldStates`) учитываются по максимуму;
         корень дерева состояния `Pressable` — только `plain`; правила `TextField`.
         """  # noqa: D205

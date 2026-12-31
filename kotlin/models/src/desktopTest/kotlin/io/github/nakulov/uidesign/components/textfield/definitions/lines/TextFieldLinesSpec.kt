@@ -1,9 +1,9 @@
-package io.github.nakulov.uidesign.components.textfield.definitions
+package io.github.nakulov.uidesign.components.textfield.definitions.lines
 
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
-import io.github.nakulov.uidesign.components.text.definitions.MaxLines
+import io.github.nakulov.uidesign.components.text.definitions.maxlines.MaxLines
 import io.kotest.core.spec.style.BehaviorSpec
 
 class TextFieldLinesSpec : BehaviorSpec({

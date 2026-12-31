@@ -3,23 +3,29 @@ import type { Color, Shadow, Token } from "../foundation/token.ts";
 
 /** Размер по оси: по содержимому, растянут или величина `Size`. */
 export type Sizing = "hug" | "fill" | { fixed: Token };
-/** Размер по оси с пределами `Size` (contracts/core/layout/definitions/LayoutDimension.json). */
+/** Размер по оси с пределами `Size` (contracts/core/layout/definitions/dimension/LayoutDimension.json). */
 export type Dimension = { sizing: Sizing; min?: Token; max?: Token };
-/** Смещение от края или центра величиной `Spacing` (contracts/core/layout/definitions/LayoutPinOffset.json). */
+/**
+ * Смещение от края или центра величиной `Spacing`
+ * (contracts/core/layout/definitions/position/pinned/LayoutPinOffset.json).
+ */
 export type PinOffset = { offset: Token };
-/** Закрепление по горизонтали (contracts/core/layout/definitions/LayoutPinHorizontal.json). */
+/**
+ * Закрепление по горизонтали
+ * (contracts/core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal.json).
+ */
 export type PinHorizontal =
     | { start: PinOffset }
     | { end: PinOffset }
     | { center: PinOffset }
     | { stretch: { start: Token; end: Token } };
-/** Закрепление по вертикали (contracts/core/layout/definitions/LayoutPinVertical.json). */
+/** Закрепление по вертикали (contracts/core/layout/definitions/position/pinned/vertical/LayoutPinVertical.json). */
 export type PinVertical =
     | { top: PinOffset }
     | { bottom: PinOffset }
     | { center: PinOffset }
     | { stretch: { top: Token; bottom: Token } };
-/** Закреплённое положение по краям родителя (contracts/core/layout/definitions/LayoutPinned.json). */
+/** Закреплённое положение по краям родителя (contracts/core/layout/definitions/position/pinned/LayoutPinned.json). */
 export type Pinned = { horizontal: PinHorizontal; vertical: PinVertical; relativeTo: "edge" | "content" };
 /** Размеры и положение (contracts/core/layout/Layout.json). */
 export type Layout = { width: Dimension; height: Dimension; position: "flow" | { pinned: Pinned } };
@@ -28,9 +34,9 @@ export type Padding =
     | { all: Token }
     | { symmetric: { horizontal: Token; vertical: Token } }
     | { sides: { start: Token; top: Token; end: Token; bottom: Token } };
-/** Заливка цветом (contracts/core/appearance/definitions/AppearanceFill.json). */
+/** Заливка цветом (contracts/core/appearance/definitions/plain/AppearanceFill.json). */
 export type Fill = { solid: Color };
-/** Оформление одного состояния (contracts/core/appearance/definitions/AppearancePlain.json). */
+/** Оформление одного состояния (contracts/core/appearance/definitions/plain/AppearancePlain.json). */
 export type Plain = {
     background?: Fill;
     shadow?: Shadow;
@@ -47,9 +53,12 @@ export type Appearance =
     | { control: Control }
     | { selectable: { unselected: Control; selected: Control } }
     | { focusable: { default: Plain; focused: Plain; disabled: Plain } };
-/** Угол носителя у индикатора (contracts/core/component/definitions/ComponentIndicatorAnchor.json). */
+/** Угол носителя у индикатора (contracts/core/component/definitions/indicator/ComponentIndicatorAnchor.json). */
 export type Anchor = "topStart" | "topEnd" | "bottomStart" | "bottomEnd";
-/** Индикатор: запись компонента у угла носителя (contracts/core/component/definitions/ComponentIndicator.json). */
+/**
+ * Индикатор: запись компонента у угла носителя
+ * (contracts/core/component/definitions/indicator/ComponentIndicator.json).
+ */
 export type Indicator = { anchor: Anchor; content: unknown; gap?: Token };
 /** Поля базовой модели и поля компонента. */
 export type Base = {

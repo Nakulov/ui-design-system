@@ -103,14 +103,14 @@ PR 2:
   - [x] Задача 3: Зашитые идентификаторы проверяются тестом
   - [x] Приёмка
 - PR 2: определения восьми сущностей разложены по зонам
-  - [ ] Задача 4: Container
-  - [ ] Задача 5: ScrollList
-  - [ ] Задача 6: Text
-  - [ ] Задача 7: TextField
-  - [ ] Задача 8: Layout, Appearance, Component
-  - [ ] Задача 9: Image
-  - [ ] Задача 10: Пример дерева в `files.md`
-  - [ ] Приёмка
+  - [x] Задача 4: Container
+  - [x] Задача 5: ScrollList
+  - [x] Задача 6: Text
+  - [x] Задача 7: TextField
+  - [x] Задача 8: Layout, Appearance, Component
+  - [x] Задача 9: Image
+  - [x] Задача 10: Пример дерева в `files.md`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Импорт набора в пустой файл Figma: PluginTest пересобирается без ошибок, в `sharedPluginData` объектов — новые идентификаторы (например, `components/textField/definitions/edge/TextFieldStates`).
@@ -341,22 +341,22 @@ PR 2:
 | `distribution/vertical/` | `ContainerVerticalDistribution`, `ContainerVerticalPacked` |
 | `distribution/line/` | `ContainerLineDistribution`, `ContainerLinePacked` |
 
-- [ ] 1. `mkdir -p` шести каталогов таблицы; `git mv` файлов `<Имя>.json` по таблице.
-- [ ] 2. `ScrollListHorizontal.json:8` и `ScrollListVertical.json:22`: `"components/container/definitions/ContainerVerticalAlignment"` → `"components/container/definitions/alignment/ContainerVerticalAlignment"`; `ScrollListHorizontal.json:22` и `ScrollListVertical.json:8`: `"components/container/definitions/ContainerHorizontalAlignment"` → `"components/container/definitions/alignment/ContainerHorizontalAlignment"`.
-- [ ] 3. `UiDesignJsonSpecData.kt:5-7` заменить на
+- [x] 1. `mkdir -p` шести каталогов таблицы; `git mv` файлов `<Имя>.json` по таблице.
+- [x] 2. `ScrollListHorizontal.json:8` и `ScrollListVertical.json:22`: `"components/container/definitions/ContainerVerticalAlignment"` → `"components/container/definitions/alignment/ContainerVerticalAlignment"`; `ScrollListHorizontal.json:22` и `ScrollListVertical.json:8`: `"components/container/definitions/ContainerHorizontalAlignment"` → `"components/container/definitions/alignment/ContainerHorizontalAlignment"`.
+- [x] 3. `UiDesignJsonSpecData.kt:5-7` заменить на
   ```kotlin
   import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
   import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
   import io.github.nakulov.uidesign.components.container.definitions.distribution.horizontal.ContainerHorizontalDistribution
   ```
-- [ ] 4. `containerForm.ts:12` заменить на
+- [x] 4. `containerForm.ts:12` заменить на
   ```ts
   /** Положение детей наложения (contracts/components/container/definitions/arrangement/ContainerOverlay.json). */
   ```
-- [ ] 5. Запустить `python3 tools/sync.py` — `обновлён .idea/jsonSchemas.xml`; `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL` (тесты, detekt, порог покрытия).
-- [ ] 7. Запустить `npm --prefix figma-plugin run format` (после правки), затем `npm --prefix figma-plugin run typecheck` — код выхода 0; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
-- [ ] 8. Коммит — переносы, правки, `.idea/jsonSchemas.xml`, `models.api`: «Определения Container разложены по зонам».
+- [x] 5. Запустить `python3 tools/sync.py` — `обновлён .idea/jsonSchemas.xml`; `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL` (тесты, detekt, порог покрытия).
+- [x] 7. Запустить `npm --prefix figma-plugin run format` (после правки), затем `npm --prefix figma-plugin run typecheck` — код выхода 0; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
+- [x] 8. Коммит — переносы, правки, `.idea/jsonSchemas.xml`, `models.api`: «Определения Container разложены по зонам».
 
 ### Задача 5: ScrollList
 - Перенести: 13 файлов `contracts/components/scrollList/definitions/` (`ScrollListGridTracks.json` остаётся в корне)
@@ -368,9 +368,9 @@ PR 2:
 | `gridElement/` | `ScrollListGridElement`, `ScrollListGridItem` |
 | `gridElement/span/` | `ScrollListGridSpan`, `ScrollListGridSpanMode` |
 
-- [ ] 1. `mkdir -p` четырёх каталогов; `git mv` по таблице.
-- [ ] 2. Запустить `python3 tools/sync.py` — `обновлён .idea/jsonSchemas.xml`; `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
-- [ ] 3. Коммит — «Определения ScrollList разложены по зонам».
+- [x] 1. `mkdir -p` четырёх каталогов; `git mv` по таблице.
+- [x] 2. Запустить `python3 tools/sync.py` — `обновлён .idea/jsonSchemas.xml`; `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
+- [x] 3. Коммит — «Определения ScrollList разложены по зонам».
 
 ### Задача 6: Text
 - Перенести: 7 файлов `contracts/components/text/definitions/`
@@ -384,13 +384,13 @@ PR 2:
 | `content/` | `TextContent`, `TextRich` |
 | `content/span/` | `TextSpan`, `TextSpanIcon`, `TextSpanText` |
 
-- [ ] 1. `mkdir -p` трёх каталогов; `git mv` по таблице.
-- [ ] 2. `Placeholder.json:8`: `"components/text/definitions/TextContent"` → `"components/text/definitions/content/TextContent"`; `TextFieldMultiLines.json:16`: `"components/text/definitions/MaxLines"` → `"components/text/definitions/maxLines/MaxLines"`.
-- [ ] 3. В `TextFieldLinesSpec.kt:6` и `TextFieldLinesSpecData.kt:3` строку импорта заменить на
+- [x] 1. `mkdir -p` трёх каталогов; `git mv` по таблице.
+- [x] 2. `Placeholder.json:8`: `"components/text/definitions/TextContent"` → `"components/text/definitions/content/TextContent"`; `TextFieldMultiLines.json:16`: `"components/text/definitions/MaxLines"` → `"components/text/definitions/maxLines/MaxLines"`.
+- [x] 3. В `TextFieldLinesSpec.kt:6` и `TextFieldLinesSpecData.kt:3` строку импорта заменить на
   ```kotlin
   import io.github.nakulov.uidesign.components.text.definitions.maxlines.MaxLines
   ```
-- [ ] 4. `textForm.ts:6,8,10,12` заменить на
+- [x] 4. `textForm.ts:6,8,10,12` заменить на
   ```ts
   /** Текстовый фрагмент (contracts/components/text/definitions/content/span/TextSpanText.json). */
   ```
@@ -403,10 +403,10 @@ PR 2:
   ```ts
   /** Содержимое `Text` (contracts/components/text/definitions/content/TextContent.json). */
   ```
-- [ ] 5. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
-- [ ] 7. Проверки плагина — как в задаче 4, шаг 7.
-- [ ] 8. Коммит — «Определения Text разложены по зонам».
+- [x] 5. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
+- [x] 7. Проверки плагина — как в задаче 4, шаг 7.
+- [x] 8. Коммит — «Определения Text разложены по зонам».
 
 ### Задача 7: TextField
 - Перенести: 16 файлов `contracts/components/textField/definitions/` (`TextFieldColor.json`, `TextFieldValue.json` остаются в корне)
@@ -424,9 +424,9 @@ PR 2:
 
 Изменение поведения для `STATE_TREES`: тест задачи 3 ловит устаревший идентификатор.
 
-- [ ] 1. `mkdir -p` пяти каталогов; `git mv` по таблице.
-- [ ] 2. Запустить `pytest tests/test_contracts.py --no-cov -k test_state_tree_exists` — падает: `assert 'components/textField/definitions/TextFieldStates' in {...}`.
-- [ ] 3. `tools/registry/contracts.py:53-56` заменить на
+- [x] 1. `mkdir -p` пяти каталогов; `git mv` по таблице.
+- [x] 2. Запустить `pytest tests/test_contracts.py --no-cov -k test_state_tree_exists` — падает: `assert 'components/textField/definitions/TextFieldStates' in {...}`.
+- [x] 3. `tools/registry/contracts.py:53-56` заменить на
   ```python
   # Объекты деревьев состояний: деревья одного объекта — состояния одного элемента
   # (contracts/components/pressable/definitions/PressableStates.json,
@@ -437,12 +437,12 @@ PR 2:
   }
   ```
   в строке 763 (докстринг `tree_errors`) путь `contracts/components/textField/definitions/TextFieldStates.json` заменить на `contracts/components/textField/definitions/edge/TextFieldStates.json`.
-- [ ] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`.
-- [ ] 5. `mkdir -p kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/components/textfield/definitions/lines`; `git mv` `TextFieldLinesSpec.kt` и `TextFieldLinesSpecData.kt` туда; в обоих первую строку заменить на
+- [x] 4. Запустить `pytest tests/test_contracts.py --no-cov` — `N passed`.
+- [x] 5. `mkdir -p kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/components/textfield/definitions/lines`; `git mv` `TextFieldLinesSpec.kt` и `TextFieldLinesSpecData.kt` туда; в обоих первую строку заменить на
   ```kotlin
   package io.github.nakulov.uidesign.components.textfield.definitions.lines
   ```
-- [ ] 6. `textField.ts:33,35,37,39` и `textFieldForm.ts:10` заменить на
+- [x] 6. `textField.ts:33,35,37,39` и `textFieldForm.ts:10` заменить на
   ```ts
   /** Подсказка поля (contracts/components/textField/definitions/placeholder/Placeholder.json). */
   ```
@@ -458,9 +458,9 @@ PR 2:
   ```ts
   /** Когда видна кнопка очистки (contracts/components/textField/definitions/clearButton/ClearButtonVisibility.json). */
   ```
-- [ ] 7. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
-- [ ] 8. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог пройден; проверки плагина — как в задаче 4, шаг 7.
-- [ ] 9. Коммит — «Определения TextField разложены по зонам».
+- [x] 7. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
+- [x] 8. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог пройден; проверки плагина — как в задаче 4, шаг 7.
+- [x] 9. Коммит — «Определения TextField разложены по зонам».
 
 ### Задача 8: Layout, Appearance, Component
 - Перенести: 12 файлов `contracts/core/layout/definitions/`, 3 — `contracts/core/appearance/definitions/`, 2 — `contracts/core/component/definitions/`
@@ -478,12 +478,12 @@ PR 2:
 | `core/appearance/definitions/plain/` | `AppearancePlain`, `AppearanceFill`, `AppearanceStroke` |
 | `core/component/definitions/indicator/` | `ComponentIndicator`, `ComponentIndicatorAnchor` |
 
-- [ ] 1. `mkdir -p` семи каталогов (от `contracts/`); `git mv` по таблице.
-- [ ] 2. `mkdir -p kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/core/layout/definitions/dimension`; `git mv` `LayoutDimensionSpec.kt` и `LayoutDimensionSpecData.kt` туда; в обоих первую строку заменить на
+- [x] 1. `mkdir -p` семи каталогов (от `contracts/`); `git mv` по таблице.
+- [x] 2. `mkdir -p kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/core/layout/definitions/dimension`; `git mv` `LayoutDimensionSpec.kt` и `LayoutDimensionSpecData.kt` туда; в обоих первую строку заменить на
   ```kotlin
   package io.github.nakulov.uidesign.core.layout.definitions.dimension
   ```
-- [ ] 3. В `ProductBanner.kt`, `PressableSpecData.kt`, `PressableStatesSpecData.kt` строки
+- [x] 3. В `ProductBanner.kt`, `PressableSpecData.kt`, `PressableStatesSpecData.kt` строки
   ```kotlin
   import io.github.nakulov.uidesign.core.component.definitions.ComponentId
   import io.github.nakulov.uidesign.core.component.definitions.ComponentIndicator
@@ -505,7 +505,7 @@ PR 2:
   import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
   import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutSizing
   ```
-- [ ] 4. `model.ts` — строки 6, 16, 22, 31, 33, 50 заменить на
+- [x] 4. `model.ts` — строки 6, 16, 22, 31, 33, 50 заменить на
   ```ts
   /** Размер по оси с пределами `Size` (contracts/core/layout/definitions/dimension/LayoutDimension.json). */
   ```
@@ -543,9 +543,9 @@ PR 2:
    * (contracts/core/component/definitions/indicator/ComponentIndicator.json).
    */
   ```
-- [ ] 5. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Проверки плагина — как в задаче 4, шаг 7.
-- [ ] 7. Коммит — «Определения Layout, Appearance и Component разложены по зонам».
+- [x] 5. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Проверки плагина — как в задаче 4, шаг 7.
+- [x] 7. Коммит — «Определения Layout, Appearance и Component разложены по зонам».
 
 ### Задача 9: Image
 - Перенести: 6 файлов `contracts/components/image/definitions/` (`ImageSource.json` остаётся в корне; ссылка Badge на него не меняется)
@@ -556,8 +556,8 @@ PR 2:
 | `remote/` | `ImageRemote`, `ImageOrigin`, `ImageScale`, `ImageAlignment` |
 | `resource/` | `ImageResource`, `ImageResourceIcon` |
 
-- [ ] 1. `mkdir -p` двух каталогов; `git mv` по таблице.
-- [ ] 2. `image.ts:21,23`, `imageForm.ts:7,9` заменить на
+- [x] 1. `mkdir -p` двух каталогов; `git mv` по таблице.
+- [x] 2. `image.ts:21,23`, `imageForm.ts:7,9` заменить на
   ```ts
   /** Ресурс темы (contracts/components/image/definitions/resource/ImageResource.json). */
   ```
@@ -577,16 +577,16 @@ PR 2:
    * (contracts/components/image/definitions/resource/ImageResource.json).
    */
   ```
-- [ ] 3. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
-- [ ] 4. Проверки плагина — как в задаче 4, шаг 7.
-- [ ] 5. Коммит — «Определения Image разложены по зонам».
+- [x] 3. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
+- [x] 4. Проверки плагина — как в задаче 4, шаг 7.
+- [x] 5. Коммит — «Определения Image разложены по зонам».
 
 ### Задача 10: Пример дерева в `files.md`
 - Изменить: `docs/project/contracts/files.md:25-27` — дерево `layout/definitions/`
 
 Тест: не применим — текст без логики.
 
-- [ ] 1. В дереве «Структура каталогов» строки
+- [x] 1. В дереве «Структура каталогов» строки
   ```
         definitions/
           LayoutDimension.json
@@ -600,26 +600,26 @@ PR 2:
           position/
             ...
   ```
-- [ ] 2. Запустить `python3 tools/validate.py` — `Ошибок нет`.
-- [ ] 3. Коммит — «Пример дерева Layout по CTR-LAYOUT-4».
+- [x] 2. Запустить `python3 tools/validate.py` — `Ошибок нет`.
+- [x] 3. Коммит — «Пример дерева Layout по CTR-LAYOUT-4».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/bundle.py` — `Набор собран: …`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `! grep -rqE 'definitions/(ContainerHorizontalAlignment|ContainerVerticalAlignment|TextContent|MaxLines)"' contracts themes` — код выхода 0 (совпадений нет)
-- [ ] Что даёт этот PR — проверено: раскладка восьми сущностей совпадает с «Техническими деталями»
-- [ ] Крайние случаи обработаны: `ScrollListGridTracks`, `ImageSource`, `TextFieldColor`, `TextFieldValue`, `ComponentId`, `ComponentTestId`, `AppearanceControl` и др. остались в корне `definitions/`; плоские сущности не тронуты
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: CTR-LAYOUT-4 и `files.md` — обновлены в задачах 1 и 10
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/bundle.py` — `Набор собран: …`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `! grep -rqE 'definitions/(ContainerHorizontalAlignment|ContainerVerticalAlignment|TextContent|MaxLines)"' contracts themes` — код выхода 0 (совпадений нет)
+- [x] Что даёт этот PR — проверено: раскладка восьми сущностей совпадает с «Техническими деталями»
+- [x] Крайние случаи обработаны: `ScrollListGridTracks`, `ImageSource`, `TextFieldColor`, `TextFieldValue`, `ComponentId`, `ComponentTestId`, `AppearanceControl` и др. остались в корне `definitions/`; плоские сущности не тронуты
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: CTR-LAYOUT-4 и `files.md` — обновлены в задачах 1 и 10
 
 ## Открыто
 - нет

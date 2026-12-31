@@ -5,7 +5,7 @@
   "properties": [
     {
       "name": "content",
-      "$ref": "components/text/definitions/TextContent",
+      "$ref": "components/text/definitions/content/TextContent",
       "required": true,
       "sample": {
         "plain": "E-mail"

@@ -23,8 +23,10 @@ contracts/
       Layout.json
       docs.json
       definitions/
-        LayoutDimension.json
-        ...
+        dimension/
+          LayoutDimension.json
+        position/
+          ...
       demos/
         widthSizing.json
       docs/

@@ -4,9 +4,9 @@ import type { Size } from "../../drawing/corners.ts";
 
 /** Оси с размером `hug`: по ним символ не вписывается. */
 export type Axes = { width: boolean; height: boolean };
-/** Как картинка заполняет слой (contracts/components/image/definitions/ImageScale.json). */
+/** Как картинка заполняет слой (contracts/components/image/definitions/remote/ImageScale.json). */
 export type ImageScale = "fit" | "crop";
-/** Положение картинки в слое (contracts/components/image/definitions/ImageAlignment.json). */
+/** Положение картинки в слое (contracts/components/image/definitions/remote/ImageAlignment.json). */
 export type ImageAlignment =
     | "topStart"
     | "topCenter"
