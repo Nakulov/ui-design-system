@@ -1,6 +1,6 @@
 package io.github.nakulov.uidesign.components.textfield.definitions
 
-import io.github.nakulov.uidesign.components.text.definitions.MaxLines
+import io.github.nakulov.uidesign.components.text.definitions.maxlines.MaxLines
 
 const val LINES_MIN = 3
 

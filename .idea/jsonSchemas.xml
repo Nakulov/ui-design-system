@@ -195,14 +195,6 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/text/definitions/MaxLines.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/text/definitions/MaxLinesMode.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
                     <option name="path" value="contracts/components/text/definitions/TextAlignment.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
@@ -211,31 +203,39 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/text/definitions/TextContent.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
                     <option name="path" value="contracts/components/text/definitions/TextDecoration.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/text/definitions/TextRich.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/text/definitions/TextSpan.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/text/definitions/TextSpanIcon.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/text/definitions/TextSpanText.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
                     <option name="path" value="contracts/components/text/definitions/TextTruncation.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/text/definitions/content/TextContent.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/text/definitions/content/TextRich.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/text/definitions/content/span/TextSpan.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/text/definitions/content/span/TextSpanIcon.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/text/definitions/content/span/TextSpanText.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/text/definitions/maxLines/MaxLines.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/text/definitions/maxLines/MaxLinesMode.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>

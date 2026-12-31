@@ -105,7 +105,7 @@ PR 2:
 - PR 2: определения восьми сущностей разложены по зонам
   - [x] Задача 4: Container
   - [x] Задача 5: ScrollList
-  - [ ] Задача 6: Text
+  - [x] Задача 6: Text
   - [ ] Задача 7: TextField
   - [ ] Задача 8: Layout, Appearance, Component
   - [ ] Задача 9: Image
@@ -384,13 +384,13 @@ PR 2:
 | `content/` | `TextContent`, `TextRich` |
 | `content/span/` | `TextSpan`, `TextSpanIcon`, `TextSpanText` |
 
-- [ ] 1. `mkdir -p` трёх каталогов; `git mv` по таблице.
-- [ ] 2. `Placeholder.json:8`: `"components/text/definitions/TextContent"` → `"components/text/definitions/content/TextContent"`; `TextFieldMultiLines.json:16`: `"components/text/definitions/MaxLines"` → `"components/text/definitions/maxLines/MaxLines"`.
-- [ ] 3. В `TextFieldLinesSpec.kt:6` и `TextFieldLinesSpecData.kt:3` строку импорта заменить на
+- [x] 1. `mkdir -p` трёх каталогов; `git mv` по таблице.
+- [x] 2. `Placeholder.json:8`: `"components/text/definitions/TextContent"` → `"components/text/definitions/content/TextContent"`; `TextFieldMultiLines.json:16`: `"components/text/definitions/MaxLines"` → `"components/text/definitions/maxLines/MaxLines"`.
+- [x] 3. В `TextFieldLinesSpec.kt:6` и `TextFieldLinesSpecData.kt:3` строку импорта заменить на
   ```kotlin
   import io.github.nakulov.uidesign.components.text.definitions.maxlines.MaxLines
   ```
-- [ ] 4. `textForm.ts:6,8,10,12` заменить на
+- [x] 4. `textForm.ts:6,8,10,12` заменить на
   ```ts
   /** Текстовый фрагмент (contracts/components/text/definitions/content/span/TextSpanText.json). */
   ```
@@ -403,10 +403,10 @@ PR 2:
   ```ts
   /** Содержимое `Text` (contracts/components/text/definitions/content/TextContent.json). */
   ```
-- [ ] 5. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
-- [ ] 7. Проверки плагина — как в задаче 4, шаг 7.
-- [ ] 8. Коммит — «Определения Text разложены по зонам».
+- [x] 5. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`.
+- [x] 7. Проверки плагина — как в задаче 4, шаг 7.
+- [x] 8. Коммит — «Определения Text разложены по зонам».
 
 ### Задача 7: TextField
 - Перенести: 16 файлов `contracts/components/textField/definitions/` (`TextFieldColor.json`, `TextFieldValue.json` остаются в корне)
