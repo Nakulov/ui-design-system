@@ -95,31 +95,31 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/image/definitions/ImageAlignment.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/image/definitions/ImageOrigin.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/image/definitions/ImageRemote.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/image/definitions/ImageResource.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/image/definitions/ImageResourceIcon.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/image/definitions/ImageScale.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
                     <option name="path" value="contracts/components/image/definitions/ImageSource.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/image/definitions/remote/ImageAlignment.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/image/definitions/remote/ImageOrigin.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/image/definitions/remote/ImageRemote.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/image/definitions/remote/ImageScale.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/image/definitions/resource/ImageResource.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/image/definitions/resource/ImageResourceIcon.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>

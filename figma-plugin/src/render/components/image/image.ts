@@ -18,9 +18,9 @@ import {
     type ImageScale,
 } from "./imageForm.ts";
 
-/** Ресурс темы (contracts/components/image/definitions/ImageResource.json). */
+/** Ресурс темы (contracts/components/image/definitions/resource/ImageResource.json). */
 export type ImageResource = { icon: { name: string; color: Color } };
-/** Картинка по адресу (contracts/components/image/definitions/ImageRemote.json). */
+/** Картинка по адресу (contracts/components/image/definitions/remote/ImageRemote.json). */
 export type ImageRemote = {
     origin: { url: string };
     scale: ImageScale;

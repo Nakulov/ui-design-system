@@ -108,7 +108,7 @@ PR 2:
   - [x] Задача 6: Text
   - [x] Задача 7: TextField
   - [x] Задача 8: Layout, Appearance, Component
-  - [ ] Задача 9: Image
+  - [x] Задача 9: Image
   - [ ] Задача 10: Пример дерева в `files.md`
   - [ ] Приёмка
 
@@ -556,8 +556,8 @@ PR 2:
 | `remote/` | `ImageRemote`, `ImageOrigin`, `ImageScale`, `ImageAlignment` |
 | `resource/` | `ImageResource`, `ImageResourceIcon` |
 
-- [ ] 1. `mkdir -p` двух каталогов; `git mv` по таблице.
-- [ ] 2. `image.ts:21,23`, `imageForm.ts:7,9` заменить на
+- [x] 1. `mkdir -p` двух каталогов; `git mv` по таблице.
+- [x] 2. `image.ts:21,23`, `imageForm.ts:7,9` заменить на
   ```ts
   /** Ресурс темы (contracts/components/image/definitions/resource/ImageResource.json). */
   ```
@@ -577,9 +577,9 @@ PR 2:
    * (contracts/components/image/definitions/resource/ImageResource.json).
    */
   ```
-- [ ] 3. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
-- [ ] 4. Проверки плагина — как в задаче 4, шаг 7.
-- [ ] 5. Коммит — «Определения Image разложены по зонам».
+- [x] 3. Запустить `python3 tools/sync.py`, `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
+- [x] 4. Проверки плагина — как в задаче 4, шаг 7.
+- [x] 5. Коммит — «Определения Image разложены по зонам».
 
 ### Задача 10: Пример дерева в `files.md`
 - Изменить: `docs/project/contracts/files.md:25-27` — дерево `layout/definitions/`
