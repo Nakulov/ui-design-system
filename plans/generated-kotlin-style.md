@@ -130,7 +130,7 @@
   - [x] Задача 4: типы вариантов — рядом с интерфейсом
   - [x] Приёмка
 - PR 4: вывод генератора отформатирован по `.editorconfig`
-  - [ ] Задача 5: шаг форматирования ktlint
+  - [x] Задача 5: шаг форматирования ktlint
   - [ ] Задача 6: аргументы значений — столбиком
   - [ ] Приёмка
 - PR 5: сгенерированные модели проверяет detekt
@@ -1143,7 +1143,7 @@
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/`: `GeneratorSpec.kt`, `GeneratorSpecData.kt`, `launch/ArgumentReaderSpecData.kt`
 - Изменить: `docs/project/architecture/README.md:67` — правило
 
-- [ ] 1. Зависимости и путь к `.editorconfig` для тестов
+- [x] 1. Зависимости и путь к `.editorconfig` для тестов
 
   `kotlin/gradle/libs.versions.toml`
   ```diff
@@ -1186,7 +1186,7 @@
        systemProperty(
            /* name = */ "generator.fixtures",
   ```
-- [ ] 2. Тест форматтера
+- [x] 2. Тест форматтера
 
   `KtlintFormatterSpec.kt`
   ```kotlin
@@ -1347,7 +1347,7 @@
   }
   ```
   Отступ в два пробела у блоков — от списка плана: в файле строки сырых литералов начинаются с первой колонки, у строки `value = Colors(…)` в `SHIFTED_CODE` — 40 пробелов.
-- [ ] 3. Тест шага в `Generator` и аргумента
+- [x] 3. Тест шага в `Generator` и аргумента
 
   `GeneratorSpec.kt`
   ```diff
@@ -1439,7 +1439,7 @@
   +        editorConfig = EDITOR_CONFIG_FILE,
            output = OUTPUT_DIR,
   ```
-- [ ] 4. Код: пакет `formatting`
+- [x] 4. Код: пакет `formatting`
 
   `KotlinFormatter.kt`
   ```kotlin
@@ -1572,7 +1572,7 @@
       }
   }
   ```
-- [ ] 5. Код: шаг в `Generator` и аргумент `--editorconfig`
+- [x] 5. Код: шаг в `Generator` и аргумент `--editorconfig`
 
   `Generator.kt`
   ```diff
@@ -1652,7 +1652,7 @@
   +    val editorConfig: String,
        val output: String,
   ```
-- [ ] 6. Код: запуск генератора — одинаково в `kotlin/models/build.gradle.kts:36` (`generateModels`) и `kotlin/renderers/build.gradle.kts:37` (`generateRenderers`)
+- [x] 6. Код: запуск генератора — одинаково в `kotlin/models/build.gradle.kts:36` (`generateModels`) и `kotlin/renderers/build.gradle.kts:37` (`generateRenderers`)
   ```diff
        .dir(/* path = */ "../themes/default")
   +// Стиль вывода: генератор форматирует код по настройкам репозитория.
@@ -1674,15 +1674,15 @@
   +                    .path,
                    "--output",
   ```
-- [ ] 7. Документация: `docs/project/architecture/README.md`, «Правила», после пункта о `kotlin/`
+- [x] 7. Документация: `docs/project/architecture/README.md`, «Правила», после пункта о `kotlin/`
   ```diff
   +- Сгенерированный код Kotlin перед записью форматирует ktlint по `.editorconfig` репозитория — пакет `formatting` генератора. Порога KT-FMT-10 в `.editorconfig` нет, его задаёт `KtlintFormatter`; правила KT-FMT-3 нет в наборе ktlint, его добавляет `BlankFirstLineRule`. Эмиттеры отвечают за содержание вывода и за перенос, который ktlint сам не делает.
    - `Json` моделей — `UiDesignJson`: строгий разбор до #354 (`ignoreUnknownKeys = false`, `coerceInputValues = false`).
   ```
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KtlintFormatterSpec*' --tests '*GeneratorSpec*' --tests '*ArgumentReaderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 9. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
-- [ ] 10. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check :renderers:check` — `BUILD SUCCESSFUL`
-- [ ] 11. Коммит — тест, код и документация вместе
+- [x] 8. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KtlintFormatterSpec*' --tests '*GeneratorSpec*' --tests '*ArgumentReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 9. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
+- [x] 10. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check :renderers:check` — `BUILD SUCCESSFUL`
+- [x] 11. Коммит — тест, код и документация вместе
 
 ### Задача 6: аргументы значений — столбиком
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/ValueCode.kt:8`, `:23` — перенос аргументов

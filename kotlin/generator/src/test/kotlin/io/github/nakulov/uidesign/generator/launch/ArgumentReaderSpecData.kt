@@ -5,12 +5,14 @@ import io.github.nakulov.uidesign.generator.emitting.OUTPUT_PACKAGE
 const val CONTRACTS_DIR = "repo/contracts"
 const val SCHEMA_FILE = "repo/schemas/contract.schema.json"
 const val THEMES_DIR = "repo/themes/default"
+const val EDITOR_CONFIG_FILE = "repo/.editorconfig"
 const val OUTPUT_DIR = "build/generated/main"
 const val TEST_OUTPUT_DIR = "build/generated/test"
 const val TARGET_ARG = "--target"
 const val CONTRACTS_ARG = "--contracts"
 const val SCHEMA_ARG = "--schema"
 const val THEMES_ARG = "--themes"
+const val EDITOR_CONFIG_ARG = "--editorconfig"
 const val OUTPUT_ARG = "--output"
 const val TEST_OUTPUT_ARG = "--test-output"
 const val PACKAGE_ARG = "--package"
@@ -42,6 +44,8 @@ internal fun makeReorderedArgs(): List<String> {
         SCHEMA_FILE,
         THEMES_ARG,
         THEMES_DIR,
+        EDITOR_CONFIG_ARG,
+        EDITOR_CONFIG_FILE,
         CONTRACTS_ARG,
         CONTRACTS_DIR,
     )
@@ -57,6 +61,8 @@ internal fun makeNoPrefixArgs(): List<String> {
         SCHEMA_FILE,
         THEMES_ARG,
         THEMES_DIR,
+        EDITOR_CONFIG_ARG,
+        EDITOR_CONFIG_FILE,
         OUTPUT_ARG,
         OUTPUT_DIR,
         TEST_OUTPUT_ARG,
@@ -76,6 +82,8 @@ internal fun makeNoValueArgs(): List<String> {
         SCHEMA_FILE,
         THEMES_ARG,
         THEMES_DIR,
+        EDITOR_CONFIG_ARG,
+        EDITOR_CONFIG_FILE,
         OUTPUT_ARG,
         OUTPUT_DIR,
         TEST_OUTPUT_ARG,
@@ -94,6 +102,8 @@ internal fun makeRepeatedArgs(): List<String> {
         SCHEMA_FILE,
         THEMES_ARG,
         THEMES_DIR,
+        EDITOR_CONFIG_ARG,
+        EDITOR_CONFIG_FILE,
         OUTPUT_ARG,
         OUTPUT_DIR,
         TEST_OUTPUT_ARG,
@@ -115,6 +125,8 @@ internal fun makeUnknownNameArgs(): List<String> {
         SCHEMA_FILE,
         "--theme",
         THEMES_DIR,
+        EDITOR_CONFIG_ARG,
+        EDITOR_CONFIG_FILE,
         OUTPUT_ARG,
         OUTPUT_DIR,
         TEST_OUTPUT_ARG,
@@ -134,6 +146,8 @@ internal fun makeNoPackageArgs(): List<String> {
         SCHEMA_FILE,
         THEMES_ARG,
         THEMES_DIR,
+        EDITOR_CONFIG_ARG,
+        EDITOR_CONFIG_FILE,
         OUTPUT_ARG,
         OUTPUT_DIR,
         TEST_OUTPUT_ARG,
@@ -159,6 +173,8 @@ private fun makeArgs(target: String): List<String> {
         SCHEMA_FILE,
         THEMES_ARG,
         THEMES_DIR,
+        EDITOR_CONFIG_ARG,
+        EDITOR_CONFIG_FILE,
         OUTPUT_ARG,
         OUTPUT_DIR,
         TEST_OUTPUT_ARG,
@@ -174,6 +190,7 @@ private fun makeArguments(target: GeneratorTarget): GeneratorArguments {
         contracts = CONTRACTS_DIR,
         schema = SCHEMA_FILE,
         themes = THEMES_DIR,
+        editorConfig = EDITOR_CONFIG_FILE,
         output = OUTPUT_DIR,
         testOutput = TEST_OUTPUT_DIR,
         basePackage = OUTPUT_PACKAGE,

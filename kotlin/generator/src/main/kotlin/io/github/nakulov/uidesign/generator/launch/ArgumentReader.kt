@@ -6,6 +6,7 @@ private const val TARGET = "target"
 private const val CONTRACTS = "contracts"
 private const val SCHEMA = "schema"
 private const val THEMES = "themes"
+private const val EDITOR_CONFIG = "editorconfig"
 private const val OUTPUT = "output"
 private const val TEST_OUTPUT = "test-output"
 private const val PACKAGE = "package"
@@ -14,6 +15,7 @@ private val NAMES = setOf(
     CONTRACTS,
     SCHEMA,
     THEMES,
+    EDITOR_CONFIG,
     OUTPUT,
     TEST_OUTPUT,
     PACKAGE,
@@ -32,6 +34,7 @@ internal class ArgumentReader {
             contracts = values.getValue(CONTRACTS),
             schema = values.getValue(SCHEMA),
             themes = values.getValue(THEMES),
+            editorConfig = values.getValue(EDITOR_CONFIG),
             output = values.getValue(OUTPUT),
             testOutput = values.getValue(TEST_OUTPUT),
             basePackage = values.getValue(PACKAGE),
