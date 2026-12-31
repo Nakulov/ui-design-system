@@ -135,17 +135,13 @@ tasks.named<Test>(name = "desktopTest") {
     useJUnitPlatform()
 }
 
-// Сгенерированный код detekt не проверяет: его вид задаёт KotlinPoet, правила вывода — генератор и его тесты.
-tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
-    exclude { element ->
-        listOf(generatedDir, generatedTestDir).any { dir ->
-            element.file
-                .startsWith(
-                    dir.get()
-                        .asFile,
-                )
-        }
-    }
+// Сгенерированный код detekt проверяет наравне с рукописным: находка в build/ правится в генераторе.
+detekt {
+    config.from(
+        rootProject.layout
+            .projectDirectory
+            .file(/* path = */ "detekt-project.yml"),
+    )
 }
 
 // Покрытие — только рукописного runtime: сгенерированные модели — данные, их поведение проверяют спеки desktopTest.

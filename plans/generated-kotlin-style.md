@@ -137,7 +137,7 @@
   - [x] Задача 7: границы чисел — константами
   - [x] Задача 8: описания и `@Release` помещаются в строку
   - [x] Задача 9: перенос звеньев и аргументов
-  - [ ] Задача 10: detekt по коду `models`
+  - [x] Задача 10: detekt по коду `models`
   - [ ] Приёмка
 - PR 6: сгенерированную отрисовку проверяет detekt
   - [ ] Задача 11: `Render` — ветка в одну строку
@@ -2548,7 +2548,7 @@
 
 Тест: не применим — настройка сборки; проверка — сам detekt.
 
-- [ ] 1. Создать `kotlin/detekt-project.yml`
+- [x] 1. Создать `kotlin/detekt-project.yml`
   ```yaml
   # Настройки detekt проекта — поверх стандарта (standards.kotlin): подключены в :models, где detekt проверяет и
   # сгенерированный код.
@@ -2570,7 +2570,7 @@
     StubsInMockBlock:
       includes: *testFiles
   ```
-- [ ] 2. Снять исключение в `kotlin/models/build.gradle.kts`
+- [x] 2. Снять исключение в `kotlin/models/build.gradle.kts`
   ```diff
   -// Сгенерированный код detekt не проверяет: его вид задаёт KotlinPoet, правила вывода — генератор и его тесты.
   -tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
@@ -2592,8 +2592,8 @@
   +    )
    }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`, находок detekt нет; падение назовёт правило и файл в `kotlin/models/build/generated/` — правится эмиттер
-- [ ] 4. Коммит
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`, находок detekt нет; падение назовёт правило и файл в `kotlin/models/build/generated/` — правится эмиттер
+- [x] 4. Коммит
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
