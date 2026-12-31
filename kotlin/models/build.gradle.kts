@@ -33,6 +33,10 @@ val schema = rootProject.layout
 val themes = rootProject.layout
     .projectDirectory
     .dir(/* path = */ "../themes/default")
+// Стиль вывода: генератор форматирует код по настройкам репозитория.
+val editorConfig = rootProject.layout
+    .projectDirectory
+    .file(/* path = */ "../.editorconfig")
 val basePackage = "io.github.nakulov.uidesign"
 // Имя артефакта — с префиксом uidesign: по имени модуля (io.github.nakulov:models) не видно, чьи это модели.
 val artifactName = "uidesign-models"
@@ -45,6 +49,7 @@ val generateModels = tasks.register<JavaExec>(name = "generateModels") {
     inputs.dir(contracts)
     inputs.file(schema)
     inputs.dir(themes)
+    inputs.file(editorConfig)
     outputs.dir(generatedDir)
     outputs.dir(generatedTestDir)
     argumentProviders.add(
@@ -60,6 +65,9 @@ val generateModels = tasks.register<JavaExec>(name = "generateModels") {
                     .path,
                 "--themes",
                 themes.asFile
+                    .path,
+                "--editorconfig",
+                editorConfig.asFile
                     .path,
                 "--output",
                 generatedDir.get()

@@ -270,6 +270,14 @@ internal fun makeSampleTestOutput(): List<TextFile> {
     return listOf(TextFile(path = "io/github/nakulov/uidesign/SamplesSpec.kt", text = SAMPLE_SPEC_KOTLIN))
 }
 
+internal fun makeFormattedOutput(): List<TextFile> {
+    return listOf(TextFile(path = "io/example/Formatted.kt", text = "interface Formatted\n"))
+}
+
+internal fun makeFormattedTestOutput(): List<TextFile> {
+    return listOf(TextFile(path = "io/example/FormattedSpec.kt", text = "class FormattedSpec\n"))
+}
+
 internal fun makeRoleContracts(): List<TextFile> {
     return listOf(TextFile(path = ROLE_PATH, text = ROLE_CONTRACT))
 }

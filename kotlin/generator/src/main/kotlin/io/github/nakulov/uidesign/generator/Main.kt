@@ -1,14 +1,15 @@
 package io.github.nakulov.uidesign.generator
 
 import io.github.nakulov.uidesign.generator.files.DiskFiles
+import io.github.nakulov.uidesign.generator.formatting.KtlintFormatter
 import io.github.nakulov.uidesign.generator.launch.ArgumentReader
 import io.github.nakulov.uidesign.generator.reading.Constructs
 import kotlin.io.path.Path
 import kotlin.system.exitProcess
 
 private const val USAGE = "Запуск: generator --target <models | renderers> --contracts <папка contracts> " +
-    "--schema <contract.schema.json> --themes <папка темы> --output <папка вывода> " +
-    "--test-output <папка тестового вывода> --package <пакет>"
+    "--schema <contract.schema.json> --themes <папка темы> --editorconfig <файл .editorconfig> " +
+    "--output <папка вывода> --test-output <папка тестового вывода> --package <пакет>"
 
 /**
  * Генератор кода Kotlin по контрактам: `--target models` — модели в папке вывода и спека образцов в папке тестового
@@ -29,6 +30,7 @@ fun main(args: Array<String>) {
     )
     val generator = Generator(
         files = files,
+        formatter = KtlintFormatter(Path(arguments.editorConfig)),
         basePackage = arguments.basePackage,
         target = arguments.target,
         sections = Constructs.schema,
