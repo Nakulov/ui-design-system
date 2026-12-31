@@ -39,7 +39,7 @@ def check_values(repo: Repo) -> Iterator[Problem]:
         Ошибки файлов значений.
     """
     for path, data in repo.values.items():
-        target = repo.registry.by_id.get(ref_id(ROOT / path, data["$ref"]))
+        target = repo.registry.by_id.get(ref_id(ROOT / path, data["$ref"], repo.registry.files))
         if target is None:
             continue
         if repo.registry.scale(target) is not None:
@@ -173,7 +173,7 @@ def _alias_messages(repo: Repo, place: _Place, alias: dict[str, str]) -> Iterato
     """Идёт по алиасам до величины: цель есть, тип тот же, цикла нет (docs/project/contracts/values.md, «Алиасы»)."""
     path, kind, seen = place.path, _value_type(repo, place.path), set()
     while isinstance(alias, dict) and "$ref" in alias:
-        target = repo.registry.by_id.get(ref_id(ROOT / path, alias["$ref"]))
+        target = repo.registry.by_id.get(ref_id(ROOT / path, alias["$ref"], repo.registry.files))
         if target is None:
             return
         path = _values_file(repo, path, target)
@@ -238,7 +238,11 @@ def _colors(node: ET.Element) -> Iterator[str]:
 def _value_type(repo: Repo, path: Path) -> str | Contract | None:
     """Возвращает тип величин файла: примитивный тип или контракт; None — ссылка не разрешилась."""
     kind = repo.values[path]["valueType"]
-    return kind if isinstance(kind, str) else repo.registry.by_id.get(ref_id(ROOT / path, kind["$ref"]))
+    return (
+        kind
+        if isinstance(kind, str)
+        else repo.registry.by_id.get(ref_id(ROOT / path, kind["$ref"], repo.registry.files))
+    )
 
 
 def _values_file(repo: Repo, theme_file: Path, target: Contract) -> Path:

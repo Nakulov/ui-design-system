@@ -89,6 +89,12 @@ def test_name_and_unused_helper() -> None:
     ]
 
 
+def test_nested_helper_referenced_by_name() -> None:
+    step = ("contracts/foundation/size/definitions/steps/Step.json", {"type": "string"})
+
+    assert report(size(prop("step", **{"$ref": "Step"})), step) == []
+
+
 @pytest.mark.parametrize(
     "other", ["contracts/components/text/definitions/Size.json", "contracts/foundation/size/definitions/Size.json"]
 )
@@ -110,10 +116,50 @@ def test_ref_format_and_target() -> None:
 
     assert [str(problem) for problem in check_refs(repo((SIZE, nested)))] == [
         (
-            f"{SIZE}: $ref «size»: имя контракта или идентификатор <слой>/<сущность>/<Имя> "
+            f"{SIZE}: $ref «size»: имя контракта или идентификатор — путь файла от contracts/ без .json "
             "(docs/project/contracts/format.md, «Ссылки на другие контракты»)"
         ),
         f"{SIZE}: $ref «Lost»: контракт не найден",
+    ]
+
+
+@pytest.mark.parametrize(
+    "ref",
+    [
+        "components/Text",
+        "/components/text/Text",
+        "components/text/Text.json",
+        "../text/Text",
+        "components/text/Definitions/TextColor",
+    ],
+)
+def test_ref_format_rejected(ref: str) -> None:
+    assert [str(problem) for problem in check_refs(repo((SIZE, {"oneOf": [{"$ref": ref}]})))] == [
+        (
+            f"{SIZE}: $ref «{ref}»: имя контракта или идентификатор — путь файла от contracts/ без .json "
+            "(docs/project/contracts/format.md, «Ссылки на другие контракты»)"
+        )
+    ]
+
+
+def test_ref_file_path_format() -> None:
+    refs = {"oneOf": [{"$ref": "foundation/size/definitions/Label"}]}
+
+    assert [str(problem) for problem in check_refs(repo((SIZE, refs), LABEL))] == []
+
+
+def test_ref_exact_path() -> None:
+    step = ("contracts/foundation/size/definitions/steps/Step.json", {"type": "string"})
+    refs = {
+        "oneOf": [
+            {"$ref": "Step"},
+            {"$ref": "foundation/size/definitions/Label"},
+            {"$ref": "foundation/size/Label"},
+        ]
+    }
+
+    assert [str(problem) for problem in check_refs(repo((SIZE, refs), step, LABEL))] == [
+        f"{SIZE}: $ref «foundation/size/Label»: контракт не найден",
     ]
 
 
@@ -191,11 +237,11 @@ def test_property_repeated() -> None:
 
 def test_inline_only_for_enum() -> None:
     source = (SOURCE, {"type": "object", "properties": []})
-    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "components/image/ImageSource", "inline": True}]})
+    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "components/image/definitions/ImageSource", "inline": True}]})
 
     assert report(source, one_of) == [
         (
-            "«components/image/ImageSource»: inline ссылается только на enum "
+            "«components/image/definitions/ImageSource»: inline ссылается только на enum "
             "(docs/project/contracts/format.md, «Композиция типов»)"
         )
     ]

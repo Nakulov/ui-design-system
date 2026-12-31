@@ -294,7 +294,7 @@ public class ComponentRenderersSpec : BehaviorSpec({
 internal fun makeSpecDeclarations(): List<Declaration> {
     return listOf(
         Declaration.RoleType(
-            name = Name(entity = "foundation/color", simple = TINT_ROLE),
+            name = Name(directory = "foundation/color", simple = TINT_ROLE),
             valueType = TypeUse.Primitive(kind = Constructs.COLOR),
             isCustom = false,
         ),

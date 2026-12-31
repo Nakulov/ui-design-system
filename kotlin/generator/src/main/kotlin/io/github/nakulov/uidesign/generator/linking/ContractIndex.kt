@@ -11,14 +11,22 @@ internal class ContractIndex(
 
     private val byId = sources.associateBy { source -> source.id }
 
-    fun findSource(from: ContractSource, ref: String): ContractSource? = byId[getId(from, ref)]
+    // Имена контрактов уникальны во всём contracts/ (files.md, «Структура каталогов»):
+    // пара «сущность + имя» однозначна.
+    private val byEntityName = sources.associateBy { source -> "${source.entity}/${source.name}" }
+
+    fun findSource(from: ContractSource, ref: String): ContractSource? = if ('/' in ref) {
+        byId[ref]
+    } else {
+        byEntityName["${from.entity}/$ref"]
+    }
 
     fun getSource(from: ContractSource, ref: String): ContractSource =
         findSource(from, ref) ?: error(message = "${from.root.file}: контракт «$ref» не найден")
 
-    fun getSourceByName(name: Name): ContractSource = byId.getValue(key = "${name.entity}/${name.simple}")
+    fun getSourceByName(name: Name): ContractSource = byId.getValue(key = "${name.directory}/${name.simple}")
 
-    fun getName(source: ContractSource): Name = Name(entity = source.entity, simple = source.name)
+    fun getName(source: ContractSource): Name = Name(directory = source.directory, simple = source.name)
 
     // Имя варианта: `name` элемента или имя контракта с маленькой буквы («Композиция типов», правило 2).
     fun getVariantName(union: ContractSource, element: Node): String = element.findString(Constructs.NAME)
@@ -34,13 +42,7 @@ internal class ContractIndex(
         ?.name
         ?.takeIf { name -> getSourceByName(name).root.isFlag(Constructs.OPEN) }
 
-    // Набор открытого `oneOf` у реализации — тип в её сущности: `Event` у `Text` — `components/text/TextEvent`.
+    // Набор открытого `oneOf` у реализации — тип в её каталоге: `Event` у `Text` — `components/text/TextEvent`.
     fun getSubsetName(owner: ContractSource, open: Name): Name =
-        Name(entity = owner.entity, simple = "${owner.name}${open.simple}")
-
-    private fun getId(from: ContractSource, ref: String): String = if ('/' in ref) {
-        ref
-    } else {
-        "${from.entity}/$ref"
-    }
+        Name(directory = owner.directory, simple = "${owner.name}${open.simple}")
 }

@@ -11,9 +11,9 @@
 
 ## Идентификаторы
 
-1. Идентификатор контракта — логический `<слой>/<сущность>/<Имя>` без корня `contracts/` и без `definitions/`,
-   например `components/badge/Badge` и `components/badge/BadgeContent`; у внутреннего контракта темы — путь от
-   корня репозитория без `.json`, например `themes/default/ColorPalette` ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)). Он
+1. Идентификатор контракта — путь его файла от `contracts/` без `.json`, например `components/badge/Badge` и
+   `components/badge/definitions/BadgeContent`; у внутреннего контракта темы — путь от корня репозитория без
+   `.json`, например `themes/default/ColorPalette` ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)). Он
    совпадает с ключом `ref` в `sharedPluginData` объектов Figma ([Идентификация объектов](../figma/update.md#идентификация-объектов)).
 2. Вариант или символ указывается после `#`: `themes/default/ColorPalette#gold68`, `foundation/icon/Icon#close`.
    Sample — файл из каталога `samples/` сущности — указывается не через `#`, а путём файла от корня репозитория,

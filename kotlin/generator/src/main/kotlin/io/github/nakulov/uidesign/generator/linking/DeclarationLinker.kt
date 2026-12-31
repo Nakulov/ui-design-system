@@ -117,7 +117,7 @@ internal class DeclarationLinker(
     ): Declaration.InteractionType {
         val results = override.findChild(Constructs.RESULTS)
         return Declaration.InteractionType(
-            name = Name(entity = owner.entity, simple = "${owner.name}$INTERACTION_SUFFIX"),
+            name = Name(directory = owner.directory, simple = "${owner.name}$INTERACTION_SUFFIX"),
             variants = variants.map { variant ->
                 val event = Field(
                     name = EVENT_FIELD,

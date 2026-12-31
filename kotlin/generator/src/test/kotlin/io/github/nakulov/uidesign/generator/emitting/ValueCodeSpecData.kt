@@ -33,13 +33,13 @@ internal fun makeLiteral(kind: String, json: JsonPrimitive): Value {
 
 internal fun makeSpacingZero(): Value {
     return Value.Single(
-        type = TypeUse.Declared(name = Name(entity = "foundation/spacing", simple = "Spacing"), variant = "zero"),
+        type = TypeUse.Declared(name = Name(directory = "foundation/spacing", simple = "Spacing"), variant = "zero"),
     )
 }
 
 internal fun makePaddingValue(): Value {
     return Value.Construct(
-        type = TypeUse.Declared(name = Name(entity = "core/padding", simple = "Padding"), variant = "all"),
+        type = TypeUse.Declared(name = Name(directory = "core/padding", simple = "Padding"), variant = "all"),
         arguments = listOf(Constructs.VALUE to makeSpacingZero()),
     )
 }
@@ -67,18 +67,18 @@ internal fun makeOutlinedValue(): Value {
 internal fun makeShadowValue(): Value {
     val color = makeLiteral(Constructs.COLOR, JsonPrimitive(value = TRANSLUCENT_COLOR))
     val themed = Value.Construct(
-        type = TypeUse.Declared(name = Name(entity = COLOR_ROLE_ENTITY, simple = "ThemedColor")),
+        type = TypeUse.Declared(name = Name(directory = COLOR_ROLE_ENTITY, simple = "ThemedColor")),
         arguments = listOf("light" to color, "dark" to color),
     )
     return Value.Construct(
-        type = TypeUse.Declared(name = Name(entity = COLOR_ROLE_ENTITY, simple = "ColorRoleCustom")),
+        type = TypeUse.Declared(name = Name(directory = COLOR_ROLE_ENTITY, simple = "ColorRoleCustom")),
         arguments = listOf(Constructs.VALUE to themed),
     )
 }
 
 private fun makeAppearanceValue(arguments: List<Pair<String, Value>>): Value {
     return Value.Construct(
-        type = TypeUse.Declared(name = Name(entity = "core/appearance", simple = "Appearance"), variant = "plain"),
+        type = TypeUse.Declared(name = Name(directory = "core/appearance", simple = "Appearance"), variant = "plain"),
         arguments = arguments,
     )
 }

@@ -1,5 +1,6 @@
 package io.github.nakulov.uidesign.foundation.color
 
+import io.github.nakulov.uidesign.foundation.color.definitions.ThemedColor
 import io.github.nakulov.uidesign.runtime.ColorValue
 
 const val CUSTOM_ROLE = "custom"

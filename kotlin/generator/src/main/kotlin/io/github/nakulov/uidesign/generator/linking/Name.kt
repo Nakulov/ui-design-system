@@ -1,8 +1,8 @@
 package io.github.nakulov.uidesign.generator.linking
 
-// Сущность `<слой>/<сущность>` хранится отдельно от имени: из неё — пакет Kotlin.
+// Каталог файла контракта от contracts/ хранится отдельно от имени: из него — пакет Kotlin и serial name.
 internal data class Name(
-    val entity: String,
+    val directory: String,
     val simple: String,
 ) {
 
@@ -13,5 +13,5 @@ internal data class Name(
 
     // Тип варианта открытого интерфейса — рядом с ним, а не внутри (KT-CLASS-9): `Event` и `click` — `EventClick`,
     // `ColorRole` и `custom` — `ColorRoleCustom`.
-    fun getVariantTypeName(variant: String): Name = Name(entity = entity, simple = "$simple${toPascal(variant)}")
+    fun getVariantTypeName(variant: String): Name = copy(simple = "$simple${toPascal(variant)}")
 }

@@ -127,7 +127,7 @@ internal class RequireCode(
             .filterIsInstance<Variant.Data>()
             .mapNotNull { data -> findVariantAccess(name, union, data) }
         if (accesses.isEmpty()) {
-            val path = "${union.name.entity}/${union.name.simple}"
+            val path = "${union.name.directory}/${union.name.simple}"
             error(message = "$name: notLessThan у oneOf «$path» без числового варианта")
         }
         return accesses.joinToCode(separator = ELVIS_SEPARATOR)

@@ -58,30 +58,30 @@ public class SamplesSpec : BehaviorSpec({
 internal fun makeSampleDeclarations(): List<Declaration> {
     return listOf(
         Declaration.RoleType(
-            name = Name(entity = "foundation/color", simple = TINT_ROLE),
+            name = Name(directory = "foundation/color", simple = TINT_ROLE),
             valueType = TypeUse.Primitive(kind = Constructs.COLOR),
             isCustom = false,
         ),
         Declaration.ObjectType(
-            name = Name(entity = "components/box", simple = "Box"),
+            name = Name(directory = "components/box", simple = "Box"),
             fields = emptyList(),
-            parent = Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE),
+            parent = Name(directory = COMPONENT_ENTITY, simple = COMPONENT_TYPE),
         ),
         Declaration.ObjectType(
-            name = Name(entity = EVENT_ENTITY, simple = "Helper"),
+            name = Name(directory = EVENT_ENTITY, simple = "Helper"),
             fields = emptyList(),
         ),
         Declaration.UnionType(
-            name = Name(entity = EVENT_ENTITY, simple = "Event"),
+            name = Name(directory = EVENT_ENTITY, simple = "Event"),
             variants = listOf(Variant.Empty(name = "click")),
         ),
         Declaration.OpenType(
-            name = Name(entity = GESTURE_ENTITY, simple = GESTURE_TYPE),
+            name = Name(directory = GESTURE_ENTITY, simple = GESTURE_TYPE),
             variants = listOf(Variant.Empty(name = TAP)),
             fields = emptyList(),
         ),
         Declaration.ObjectType(
-            name = Name(entity = "core/layout", simple = "Layout"),
+            name = Name(directory = "core/layout", simple = "Layout"),
             fields = emptyList(),
         ),
     )

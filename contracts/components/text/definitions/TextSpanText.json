@@ -30,7 +30,7 @@
     },
     {
       "name": "click",
-      "$ref": "core/event/EventData",
+      "$ref": "core/event/definitions/EventData",
       "required": false,
       "description": "Нажатие на фрагмент (ссылка): данные о том, что нужно сделать",
       "releaseVersions": {

@@ -162,7 +162,7 @@ def test_values_from_contract() -> None:
         "valueType": "integer",
         "modes": [{"name": "default", "values": {"s": 8, "m": 12}}],
     }
-    assert "foundation/spacing/SpacingScale" not in values
+    assert "foundation/spacing/definitions/SpacingScale" not in values
 
 
 def foundation(path: str, **data: Json) -> Contract:
@@ -197,7 +197,7 @@ SHADOWS = Registry(
 
 def test_scale_colors_by_mode() -> None:
     assert bundle(registry=SHADOWS)["values"]["foundation/elevation/Elevation"] == {
-        "valueType": {"$ref": "foundation/elevation/ElevationStyle"},
+        "valueType": {"$ref": "foundation/elevation/definitions/ElevationStyle"},
         "modes": [
             {"name": "light", "values": {"s": {"blur": 3, "color": "#0000001F"}}},
             {"name": "dark", "values": {"s": {"blur": 3, "color": "#00000052"}}},
