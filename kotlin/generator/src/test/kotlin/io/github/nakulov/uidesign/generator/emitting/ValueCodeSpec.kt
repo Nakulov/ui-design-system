@@ -64,6 +64,16 @@ class ValueCodeSpec : BehaviorSpec({
             arg3 = CLIPPED_CODE,
         ),
         case(
+            arg1 = "вариант с тремя полями — столбиком",
+            arg2 = makeOutlinedValue(),
+            arg3 = OUTLINED_CODE,
+        ),
+        case(
+            arg1 = "вызов длиннее строки — столбиком, вложенный помещается",
+            arg2 = makeShadowValue(),
+            arg3 = SHADOW_CODE,
+        ),
+        case(
             arg1 = "вариант без переданных полей",
             arg2 = makePlainValue(),
             arg3 = PLAIN_CODE,

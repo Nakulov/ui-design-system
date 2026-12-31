@@ -131,7 +131,7 @@
   - [x] Приёмка
 - PR 4: вывод генератора отформатирован по `.editorconfig`
   - [x] Задача 5: шаг форматирования ktlint
-  - [ ] Задача 6: аргументы значений — столбиком
+  - [x] Задача 6: аргументы значений — столбиком
   - [ ] Приёмка
 - PR 5: сгенерированные модели проверяет detekt
   - [ ] Задача 7: границы чисел — константами
@@ -1688,7 +1688,7 @@
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/ValueCode.kt:8`, `:23` — перенос аргументов
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `ValueCodeSpec.kt:64`, `ValueCodeSpecData.kt` — три аргумента и длинный вызов
 
-- [ ] 1. Падающий тест: три аргумента и длинный вызов — столбиком
+- [x] 1. Падающий тест: три аргумента и длинный вызов — столбиком
 
   `ValueCodeSpec.kt`, после случая «вариант с булевым полем — имя с is»
   ```diff
@@ -1744,8 +1744,8 @@
   +
    private fun makeAppearanceValue(arguments: List<Pair<String, Value>>): Value {
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ValueCodeSpec*'` — падают два новых случая, `AssertionFailedError`: аргументы в одну строку
-- [ ] 3. Минимальный код: `ValueCode.kt`
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ValueCodeSpec*'` — падают два новых случая, `AssertionFailedError`: аргументы в одну строку
+- [x] 3. Минимальный код: `ValueCode.kt`
   ```diff
    private const val CALL_FORMAT = "%T(%L)"
   +private const val COLUMN_FORMAT = "%T(\n⇥%L,\n⇤)"
@@ -1801,10 +1801,10 @@
   +
        private fun getArgument(name: String, argument: Value): CodeBlock = CodeBlock.of(
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ValueCodeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ValueCodeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`

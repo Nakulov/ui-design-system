@@ -7,9 +7,16 @@ import io.github.nakulov.uidesign.generator.reading.Constructs
 
 private const val TYPE_FORMAT = "%T"
 private const val CALL_FORMAT = "%T(%L)"
+private const val COLUMN_FORMAT = "%T(\n⇥%L,\n⇤)"
 private const val COLOR_FORMAT = "%T(argb·=·%L)"
 private const val LITERAL_FORMAT = "%L"
 private const val SEPARATOR = ",·"
+private const val COLUMN_SEPARATOR = ",\n"
+private const val COLUMN_SIZE = 3
+
+// 120 символов строки без отступа и имени поля перед вызовом.
+private const val LINE_LENGTH = 90
+private val PACKAGE = Regex(pattern = "(?:[a-z0-9]+\\.)+(?=[A-Z])")
 private const val RGB_END = 7
 private const val ALPHA_END = 9
 private const val OPAQUE = "FF"
@@ -22,15 +29,8 @@ internal class ValueCode(
 
     fun getCode(value: Value): CodeBlock = when (value) {
         is Value.Literal -> getLiteral(value)
-
         is Value.Single -> CodeBlock.of(TYPE_FORMAT, types.getClassName(value.type))
-
-        is Value.Construct -> CodeBlock.of(
-            CALL_FORMAT,
-            types.getClassName(value.type),
-            value.arguments.map { (name, argument) -> getArgument(name, argument) }
-                .joinToCode(separator = SEPARATOR),
-        )
+        is Value.Construct -> getCall(value)
     }
 
     // `float` — с суффиксом `f`: иначе литерал Kotlin — Double.
@@ -47,6 +47,30 @@ internal class ValueCode(
             .toString()
     } else {
         number.toString()
+    }
+
+    // Столбиком — три аргумента и больше или вызов, который не поместится в строку (KT-FMT-11): ktlint перенёс бы и
+    // вложенные вызовы, которым места хватает. Длина — без имён пакетов: в файле вместо них импорт.
+    private fun getCall(value: Value.Construct): CodeBlock {
+        val type = types.getClassName(value.type)
+        val arguments = value.arguments
+            .map { (name, argument) -> getArgument(name, argument) }
+        val line = CodeBlock.of(
+            CALL_FORMAT,
+            type,
+            arguments.joinToCode(separator = SEPARATOR),
+        )
+        val length = PACKAGE.replace(line.toString(), replacement = "")
+            .length
+        return if (arguments.size < COLUMN_SIZE && length <= LINE_LENGTH) {
+            line
+        } else {
+            CodeBlock.of(
+                COLUMN_FORMAT,
+                type,
+                arguments.joinToCode(separator = COLUMN_SEPARATOR),
+            )
+        }
     }
 
     private fun getArgument(name: String, argument: Value): CodeBlock = CodeBlock.of(
