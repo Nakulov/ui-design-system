@@ -2,8 +2,13 @@ from pathlib import Path
 
 import pytest
 
-from registry.contracts import ROOT, Contract, Registry
-from validation.check_figma import check_figma_components, check_figma_foundation, check_unrepresentable
+from registry.contracts import ROOT, Contract, Registry, load_registry
+from validation.check_figma import (
+    UNREPRESENTABLE,
+    check_figma_components,
+    check_figma_foundation,
+    check_unrepresentable,
+)
 from validation.repo import Repo
 
 FOLDER = Path("contracts/components/image")
@@ -335,3 +340,8 @@ def test_property_without_mapping() -> None:
             "или figma: willNotBeReleased (docs/project/figma/mapping.md, «Правила отображения»)"
         )
     ]
+
+
+@pytest.mark.parametrize("ident", sorted(UNREPRESENTABLE))
+def test_unrepresentable_exists(ident: str) -> None:
+    assert ident in load_registry().by_id

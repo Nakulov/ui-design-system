@@ -100,7 +100,7 @@ PR 2:
 - PR 1: вложенные `definitions/` разрешены правилом и валидатором
   - [x] Задача 1: Правило CTR-LAYOUT-4
   - [x] Задача 2: Валидатор проверяет `definitions/` на любой глубине
-  - [ ] Задача 3: Зашитые идентификаторы проверяются тестом
+  - [x] Задача 3: Зашитые идентификаторы проверяются тестом
   - [ ] Приёмка
 - PR 2: определения восьми сущностей разложены по зонам
   - [ ] Задача 4: Container
@@ -280,7 +280,7 @@ PR 2:
 
 Тест на существующие данные: код не меняется, тест зелёный сразу и падает, когда идентификатор устарел (задача 7 переносит `TextFieldStates`).
 
-- [ ] 1. Тест. `tests/test_contracts.py` — в импорт `from registry.contracts import (…)` после `ROOT,` добавить строку `    STATE_TREES,`; в конец файла добавить:
+- [x] 1. Тест. `tests/test_contracts.py` — в импорт `from registry.contracts import (…)` после `ROOT,` добавить строку `    STATE_TREES,`; в конец файла добавить:
   ```python
 
 
@@ -306,10 +306,10 @@ PR 2:
   def test_unrepresentable_exists(ident: str) -> None:
       assert ident in load_registry().by_id
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py tests/test_check_figma.py --no-cov` — `N passed`.
-- [ ] 3. Запустить проверки языка: `ruff format` (после правки), `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден.
-- [ ] 4. Порог покрытия: в выводе `pytest` строка `TOTAL … <процент>%`; процент, округлённый вниз, больше `fail_under = 95` в `.coveragerc` — поднять `fail_under` до него (PY-TEST-2); не больше — `.coveragerc` не трогать.
-- [ ] 5. Коммит — «Тест: зашитые идентификаторы контрактов существуют».
+- [x] 2. Запустить `pytest tests/test_contracts.py tests/test_check_figma.py --no-cov` — `N passed`.
+- [x] 3. Запустить проверки языка: `ruff format` (после правки), `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден.
+- [x] 4. Порог покрытия: в выводе `pytest` строка `TOTAL … <процент>%`; процент, округлённый вниз, больше `fail_under = 95` в `.coveragerc` — поднять `fail_under` до него (PY-TEST-2); не больше — `.coveragerc` не трогать.
+- [x] 5. Коммит — «Тест: зашитые идентификаторы контрактов существуют».
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
