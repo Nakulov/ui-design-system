@@ -91,7 +91,7 @@ def check_contracts(repo: Repo) -> Iterator[Problem]:
         if contract.name != contract.path.stem:
             yield Problem(contract_path(contract), f"name «{contract.name}» не совпадает с именем файла")
         if contract.kind == "helper" and contract.id not in referenced:
-            yield Problem(contract_path(contract), "вспомогательное определение, на которое никто не ссылается")
+            yield Problem(contract_path(contract), "внутренний тип, на который никто не ссылается")
         for message in (
             *_bound_messages(contract.data),
             *_scale_messages(repo.registry, contract),

@@ -58,6 +58,10 @@ def test_valid_folders() -> None:
             f"{ENTITY}/definitions/Old/A.json",
             f"{ENTITY}/definitions/Old: имя каталога в definitions/ не в lowerCamelCase {LAYOUT_WHERE}",
         ),
+        (
+            f"{ENTITY}/definitions/scale/Step/A.json",
+            f"{ENTITY}/definitions/scale/Step: имя каталога в definitions/ не в lowerCamelCase {LAYOUT_WHERE}",
+        ),
         (f"{ENTITY}/samples/a.txt", f"{ENTITY}/samples/a.txt: в samples/ только файлы <имя>.json {WHERE}"),
         (f"{ENTITY}/demos/old/a.json", f"{ENTITY}/demos/old: в demos/ только файлы <имя>.json {WHERE}"),
     ],

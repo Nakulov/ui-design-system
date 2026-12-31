@@ -31,7 +31,7 @@ SHAPE = {
 
 @pytest.fixture
 def component_registry() -> Callable[[dict], Registry]:
-    """Сборка реестра с базой Component, её определениями и компонентом Badge."""
+    """Сборка реестра с базой Component, её внутренними типами и компонентом Badge."""
 
     def build(badge: dict) -> Registry:
         folder = ROOT / "contracts/core/component"
