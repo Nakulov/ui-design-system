@@ -142,7 +142,7 @@
 - PR 6: сгенерированную отрисовку проверяет detekt
   - [x] Задача 11: `Render` — ветка в одну строку
   - [x] Задача 12: спека отрисовки — один `withGivens`
-  - [ ] Задача 13: detekt и явный `public` в `renderers`
+  - [x] Задача 13: detekt и явный `public` в `renderers`
   - [ ] Задача 14: CI собирает Kotlin при правке `.editorconfig`
   - [ ] Приёмка
 
@@ -3483,7 +3483,7 @@
 
 Тест: не применим — настройка сборки; проверка — компилятор и detekt.
 
-- [ ] 1. `kotlin/detekt-project.yml`
+- [x] 1. `kotlin/detekt-project.yml`
   ```diff
   -# Настройки detekt проекта — поверх стандарта (standards.kotlin): подключены в :models, где detekt проверяет и
   -# сгенерированный код.
@@ -3500,7 +3500,7 @@
   +
    ktlint:
   ```
-- [ ] 2. `kotlin/renderers/build.gradle.kts`
+- [x] 2. `kotlin/renderers/build.gradle.kts`
   ```diff
    kotlin {
   +    // Видимость API библиотеки — явная: объявление без `public` не компилируется и не попадает в API случайно.
@@ -3528,7 +3528,7 @@
   +    )
    }
   ```
-- [ ] 3. Документация: `docs/project/architecture/README.md`, «Правила», перед пунктом о спеке `Render`
+- [x] 3. Документация: `docs/project/architecture/README.md`, «Правила», перед пунктом о спеке `Render`
   ```markdown
   - Сгенерированный код Kotlin detekt проверяет наравне с рукописным, без исключения `build/`. Поверх стандарта — `kotlin/detekt-project.yml`: маска тестов узнаёт сгенерированные спеки, `@Composable`-функции пишутся в `PascalCase`. Последнее — отступление от KT-NAME-6 банка: так называют функции интерфейса правила API Compose.
   ```
@@ -3536,9 +3536,9 @@
   ```markdown
   Тестовые роли спеки — `val json` сгенерированного объекта `SampleJson`. Это отступление от KT-TEST-2, KT-TEST-3 и KT-TEST-5 банка, только для этого файла: функция `make…` со всеми ролями цвета длиннее 40 строк (KT-FUN-7), вторая регистрация той же шкалы — ошибка, а список через spread запрещает `SpreadOperator`.
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :models:check :renderers:check` — `BUILD SUCCESSFUL`, находок detekt нет; падение назовёт правило и файл в `build/generated/` — правится эмиттер
-- [ ] 6. Коммит — настройка и документация вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :models:check :renderers:check` — `BUILD SUCCESSFUL`, находок detekt нет; падение назовёт правило и файл в `build/generated/` — правится эмиттер
+- [x] 6. Коммит — настройка и документация вместе
 
 ### Задача 14: CI собирает Kotlin при правке `.editorconfig`
 - Изменить: `.github/workflows/check.yml:38` — фильтр путей

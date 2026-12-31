@@ -1,10 +1,14 @@
-# Настройки detekt проекта — поверх стандарта (standards.kotlin): подключены в :models, где detekt проверяет и
-# сгенерированный код.
+# Настройки detekt проекта — поверх стандарта (standards.kotlin): подключены в :models и :renderers, где detekt
+# проверяет и сгенерированный код. Причины — docs/project/architecture/README.md, «Правила».
 # Список масок заменяет список стандарта, поэтому первые две маски — его testFiles, третья — сгенерированные спеки.
 
 complexity:
   TooManyFunctions:
     excludes: &testFiles ['**/src/test/**', '**/src/*Test/**', '**/build/generated/**/*Test/**']
+
+naming:
+  FunctionNaming: # Отступление KT-NAME-6: @Composable-функция без результата — PascalCase, как в правилах API Compose
+    ignoreAnnotated: ['Composable']
 
 ktlint:
   ClassSignature:
