@@ -546,6 +546,8 @@ public data class Feed<T : Component>(
 """
 const val NOTE_DESCRIPTION = "Заметка · за ${'$'}5 в \"\"\"кавычках\"\"\""
 const val NOTE_BEHAVIOR = "### Цена\n\nПоказывает ${'$'}5 · 100 % в \"\"\"кавычках\"\"\"."
+const val TITLE_DESCRIPTION = "Текст заметки: одна строка без переносов и разметки. Длинный текст обрезается " +
+    "многоточием в конце строки"
 const val NOTE_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.components.note
 
@@ -566,16 +568,14 @@ import kotlinx.serialization.Serializable
 )
 @Serializable
 public data class Note(
-    @Documentation(description = "Текст заметки")
+    @Documentation(description = "Текст заметки: одна строка без переносов и разметки. Длинный текст обрезается " +
+    "многоточием в конце строки")
     @Release(
         platform = Platform.ANDROID,
         status = ReleaseStatus.RELEASED,
         version = "1.5",
     )
-    @Release(
-        platform = Platform.FIGMA,
-        status = ReleaseStatus.WILL_NOT_BE_RELEASED,
-    )
+    @Release(platform = Platform.FIGMA, status = ReleaseStatus.WILL_NOT_BE_RELEASED)
     @SerialName("title")
     public val title: String,
 )
@@ -1168,7 +1168,7 @@ internal fun makeNoteDeclaration(): Declaration {
                 type = TypeUse.Primitive(kind = Constructs.STRING),
                 isRequired = true,
                 documentation = Documentation(
-                    description = "Текст заметки",
+                    description = TITLE_DESCRIPTION,
                     releases = listOf(
                         Release(
                             platform = Constructs.ANDROID,

@@ -1,11 +1,13 @@
 package io.github.nakulov.uidesign.generator.emitting
 
 import com.squareup.kotlinpoet.AnnotationSpec
+import com.squareup.kotlinpoet.CodeBlock
+import com.squareup.kotlinpoet.joinToCode
 import io.github.nakulov.uidesign.generator.linking.Documentation
 import io.github.nakulov.uidesign.generator.linking.Release
 
 private const val DOCUMENTATION_CLASS = "Documentation"
-private const val DESCRIPTION_FORMAT = "description·=·%S"
+private const val DESCRIPTION_FORMAT = "description·=·%L"
 private const val BEHAVIOR_FORMAT = "behavior·=·%L"
 private const val RELEASE_CLASS = "Release"
 private const val PLATFORM_CLASS = "Platform"
@@ -13,12 +15,18 @@ private const val STATUS_CLASS = "ReleaseStatus"
 private const val PLATFORM_FORMAT = "platform·=·%T.%N"
 private const val STATUS_FORMAT = "status·=·%T.%N"
 private const val VERSION_FORMAT = "version·=·%S"
+private const val MEMBER_SEPARATOR = ",·"
+private const val PART_SEPARATOR = "·+\n"
 private const val DOLLAR = "$"
 private const val DOLLAR_CODE = "\${'$'}"
 private const val MIDDLE_DOT = "·"
 private const val MIDDLE_DOT_CODE = "\${'\\u00B7'}"
 private const val RAW_QUOTES = "\"\"\""
 private const val RAW_QUOTES_CODE = "\${\"\\\"\\\"\\\"\"}"
+
+// Часть описания вместе с отступом, `description = `, кавычками и ` +` помещается в 120 символов (KT-FMT-12). Разрыв —
+// после пробела; слово длиннее части остаётся целым.
+private val DESCRIPTION_PART = Regex(pattern = "[\\s\\S]{1,88}(?:\\s|$)|\\s*\\S+\\s?")
 
 // Документация контракта в выводе — аннотации пакета `runtime.documentation` (format.md, «Типы в коде»). `$` в описании
 // экранирует `%S`; поведение — сырая строка: абзацы README читаются в исходнике модели.
@@ -36,11 +44,16 @@ internal class DocumentationAnnotations(
 
     private fun getDocumentation(description: String, documentation: Documentation): AnnotationSpec {
         val builder = AnnotationSpec.builder(names.getDocumentationClass(DOCUMENTATION_CLASS))
-            .addMember(DESCRIPTION_FORMAT, description)
+            .addMember(DESCRIPTION_FORMAT, getDescription(description))
         documentation.behavior
             ?.let { behavior -> builder.addMember(BEHAVIOR_FORMAT, getRawString(behavior)) }
         return builder.build()
     }
+
+    private fun getDescription(text: String): CodeBlock = DESCRIPTION_PART.findAll(text)
+        .map { part -> CodeBlock.of(KotlinNames.STRING_FORMAT, part.value) }
+        .toList()
+        .joinToCode(separator = PART_SEPARATOR)
 
     // В сырой строке `\` не экранирует: `$` и `"""` — вставкой константы; `·` KotlinPoet заменил бы пробелом.
     private fun getRawString(text: String): String {
@@ -51,19 +64,27 @@ internal class DocumentationAnnotations(
     }
 
     private fun getRelease(release: Release): AnnotationSpec {
+        val platform = CodeBlock.of(
+            PLATFORM_FORMAT,
+            names.getDocumentationClass(PLATFORM_CLASS),
+            KotlinNames.toConstant(release.platform),
+        )
+        val status = CodeBlock.of(
+            STATUS_FORMAT,
+            names.getDocumentationClass(STATUS_CLASS),
+            KotlinNames.toConstant(release.status),
+        )
         val builder = AnnotationSpec.builder(names.getDocumentationClass(RELEASE_CLASS))
-            .addMember(
-                PLATFORM_FORMAT,
-                names.getDocumentationClass(PLATFORM_CLASS),
-                KotlinNames.toConstant(release.platform),
-            )
-            .addMember(
-                STATUS_FORMAT,
-                names.getDocumentationClass(STATUS_CLASS),
-                KotlinNames.toConstant(release.status),
-            )
-        release.version
-            ?.let { version -> builder.addMember(VERSION_FORMAT, version) }
+        val version = release.version
+        // Каждый член аннотации KotlinPoet пишет с новой строки; два аргумента — одной строкой (KT-FMT-11), поэтому
+        // без версии член один.
+        if (version == null) {
+            builder.addMember(listOf(platform, status).joinToCode(separator = MEMBER_SEPARATOR))
+        } else {
+            builder.addMember(platform)
+                .addMember(status)
+                .addMember(VERSION_FORMAT, version)
+        }
         return builder.build()
     }
 }

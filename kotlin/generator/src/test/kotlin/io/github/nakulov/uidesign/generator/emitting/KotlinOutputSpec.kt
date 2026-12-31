@@ -137,7 +137,7 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile(), makeTileInteractionFile()),
         ),
         case(
-            arg1 = "документация — аннотация типа и поля, текст в ней совпадает с исходным",
+            arg1 = "документация — аннотация типа и поля, текст в ней совпадает с исходным, длинный — по частям",
             arg2 = listOf(makeNoteDeclaration()),
             arg3 = listOf(makeEntryFile(), makeNoteFile()),
         ),

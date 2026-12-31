@@ -135,7 +135,7 @@
   - [x] Приёмка
 - PR 5: сгенерированные модели проверяет detekt
   - [x] Задача 7: границы чисел — константами
-  - [ ] Задача 8: описания и `@Release` помещаются в строку
+  - [x] Задача 8: описания и `@Release` помещаются в строку
   - [ ] Задача 9: перенос звеньев и аргументов
   - [ ] Задача 10: detekt по коду `models`
   - [ ] Приёмка
@@ -2314,7 +2314,7 @@
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/DocumentationAnnotations.kt` — разбивка описания, `@Release` без версии
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt` — длинное описание, `@Release` одной строкой
 
-- [ ] 1. Падающий тест: описание длиннее строки — по частям, два аргумента `@Release` — одной строкой
+- [x] 1. Падающий тест: описание длиннее строки — по частям, два аргумента `@Release` — одной строкой
 
   `KotlinOutputSpec.kt`
   ```diff
@@ -2351,8 +2351,8 @@
   +                    description = TITLE_DESCRIPTION,
                        releases = listOf(
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает «вывод: документация — …», `AssertionFailedError`: описание одной строкой
-- [ ] 3. Минимальный код: `DocumentationAnnotations.kt`
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает «вывод: документация — …», `AssertionFailedError`: описание одной строкой
+- [x] 3. Минимальный код: `DocumentationAnnotations.kt`
   ```diff
    import com.squareup.kotlinpoet.AnnotationSpec
   +import com.squareup.kotlinpoet.CodeBlock
@@ -2415,10 +2415,10 @@
           return builder.build()
       }
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 9: перенос звеньев и аргументов
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `RequireCode.kt` — звено с новой строки; `RegistrationEmitter.kt:21`, `SerializerEmitter.kt:19` — аргументы; `SampleRoles.kt:19`, `:90` — тестовая роль
