@@ -99,7 +99,7 @@ PR 2:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: вложенные `definitions/` разрешены правилом и валидатором
   - [x] Задача 1: Правило CTR-LAYOUT-4
-  - [ ] Задача 2: Валидатор проверяет `definitions/` на любой глубине
+  - [x] Задача 2: Валидатор проверяет `definitions/` на любой глубине
   - [ ] Задача 3: Зашитые идентификаторы проверяются тестом
   - [ ] Приёмка
 - PR 2: определения восьми сущностей разложены по зонам
@@ -198,7 +198,7 @@ PR 2:
 
 Изменение поведения.
 
-- [ ] 1. Падающий тест. `tests/test_check_layout.py` — после `README_WHERE = …` (строка 12) добавить:
+- [x] 1. Падающий тест. `tests/test_check_layout.py` — после `README_WHERE = …` (строка 12) добавить:
   ```python
   LAYOUT_WHERE = "(docs/project/contracts/layout.md, CTR-LAYOUT-4)"
   ```
@@ -232,8 +232,8 @@ PR 2:
             f"{ENTITY}/definitions/Old: имя каталога в definitions/ не в lowerCamelCase {LAYOUT_WHERE}",
         ),
   ```
-- [ ] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает: `test_valid_folders` — `assert [Problem(...definitions/scale: в definitions/ только файлы <Имя>.json, без вложенных каталогов ...)] == []`; три случая `test_foreign_path` — сообщение со старым текстом «без вложенных каталогов» или пустой список не равен ожидаемому.
-- [ ] 3. Минимальный код. `tools/validation/check_layout.py` — после `README_WHERE = …` (строка 14) добавить:
+- [x] 2. Запустить `pytest tests/test_check_layout.py --no-cov` — падает: `test_valid_folders` — `assert [Problem(...definitions/scale: в definitions/ только файлы <Имя>.json, без вложенных каталогов ...)] == []`; три случая `test_foreign_path` — сообщение со старым текстом «без вложенных каталогов» или пустой список не равен ожидаемому.
+- [x] 3. Минимальный код. `tools/validation/check_layout.py` — после `README_WHERE = …` (строка 14) добавить:
   ```python
   LAYOUT_WHERE = "(docs/project/contracts/layout.md, CTR-LAYOUT-4)"
   ```
@@ -260,9 +260,7 @@ PR 2:
       inside = sorted(
           path
           for path in repo.files
-          if path.parts[0] == "contracts"
-          and len(path.parts) > ITEM_DEPTH
-          and path.parts[ITEM_DEPTH - 1] == DEFINITIONS
+          if path.parts[0] == "contracts" and len(path.parts) > ITEM_DEPTH and path.parts[ITEM_DEPTH - 1] == DEFINITIONS
       )
       folders = sorted({parent for path in inside for parent in path.parents if len(parent.parts) > ITEM_DEPTH})
       for folder in folders:
@@ -272,9 +270,9 @@ PR 2:
           if not _is_contract_name(path):
               yield Problem(path, f"в {DEFINITIONS}/ только файлы <Имя>.json {WHERE}")
   ```
-- [ ] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`.
-- [ ] 5. Запустить проверки языка: `ruff format` (после правки), `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
-- [ ] 6. Коммит — тест и код вместе: «Валидатор допускает вложенные каталоги в definitions/».
+- [x] 4. Запустить `pytest tests/test_check_layout.py --no-cov` — `N passed`.
+- [x] 5. Запустить проверки языка: `ruff format` (после правки), `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
+- [x] 6. Коммит — тест и код вместе: «Валидатор допускает вложенные каталоги в definitions/».
 
 ### Задача 3: Зашитые идентификаторы проверяются тестом
 - Изменить: `tests/test_contracts.py:7-19` и конец файла — `STATE_TREES`
