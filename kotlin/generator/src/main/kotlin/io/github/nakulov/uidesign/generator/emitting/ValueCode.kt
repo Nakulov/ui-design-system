@@ -9,8 +9,6 @@ private const val TYPE_FORMAT = "%T"
 private const val CALL_FORMAT = "%T(%L)"
 private const val COLUMN_FORMAT = "%T(\n⇥%L,\n⇤)"
 private const val COLOR_FORMAT = "%T(argb·=·%L)"
-private const val LITERAL_FORMAT = "%L"
-private const val SEPARATOR = ",·"
 private const val COLUMN_SEPARATOR = ",\n"
 private const val COLUMN_SIZE = 3
 
@@ -58,7 +56,7 @@ internal class ValueCode(
         val line = CodeBlock.of(
             CALL_FORMAT,
             type,
-            arguments.joinToCode(separator = SEPARATOR),
+            arguments.joinToCode(separator = KotlinNames.ARGUMENT_SEPARATOR),
         )
         val length = PACKAGE.replace(line.toString(), replacement = "")
             .length
@@ -84,7 +82,10 @@ internal class ValueCode(
         return when (literal.kind) {
             Constructs.STRING -> CodeBlock.of(KotlinNames.STRING_FORMAT, content)
 
-            Constructs.FLOAT -> CodeBlock.of(LITERAL_FORMAT, getNumber(content.toDouble(), Constructs.FLOAT))
+            Constructs.FLOAT -> CodeBlock.of(
+                KotlinNames.LITERAL_FORMAT,
+                getNumber(content.toDouble(), Constructs.FLOAT),
+            )
 
             Constructs.COLOR -> CodeBlock.of(
                 COLOR_FORMAT,
@@ -92,7 +93,7 @@ internal class ValueCode(
                 getArgb(content),
             )
 
-            else -> CodeBlock.of(LITERAL_FORMAT, content)
+            else -> CodeBlock.of(KotlinNames.LITERAL_FORMAT, content)
         }
     }
 

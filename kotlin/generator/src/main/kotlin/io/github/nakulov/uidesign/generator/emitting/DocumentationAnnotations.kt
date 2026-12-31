@@ -15,7 +15,6 @@ private const val STATUS_CLASS = "ReleaseStatus"
 private const val PLATFORM_FORMAT = "platform·=·%T.%N"
 private const val STATUS_FORMAT = "status·=·%T.%N"
 private const val VERSION_FORMAT = "version·=·%S"
-private const val MEMBER_SEPARATOR = ",·"
 private const val PART_SEPARATOR = "·+\n"
 private const val DOLLAR = "$"
 private const val DOLLAR_CODE = "\${'$'}"
@@ -79,7 +78,7 @@ internal class DocumentationAnnotations(
         // Каждый член аннотации KotlinPoet пишет с новой строки; два аргумента — одной строкой (KT-FMT-11), поэтому
         // без версии член один.
         if (version == null) {
-            builder.addMember(listOf(platform, status).joinToCode(separator = MEMBER_SEPARATOR))
+            builder.addMember(listOf(platform, status).joinToCode(separator = KotlinNames.ARGUMENT_SEPARATOR))
         } else {
             builder.addMember(platform)
                 .addMember(status)

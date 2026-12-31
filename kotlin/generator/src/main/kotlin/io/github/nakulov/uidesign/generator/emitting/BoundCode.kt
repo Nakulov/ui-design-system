@@ -8,7 +8,6 @@ import io.github.nakulov.uidesign.generator.linking.TypeUse
 
 private const val COMPARISON_FORMAT = "%N·%L·%L"
 private const val OPTIONAL_FORMAT = "%N·==·null·||·%L"
-private const val LITERAL_FORMAT = "%L"
 private const val NAME_SEPARATOR = "_"
 
 // Числа, понятные без имени: их пропускает и `MagicNumber` (KT-CLASS-3).
@@ -46,7 +45,7 @@ internal class BoundCode(
                 )
                 PropertySpec.builder(name, types.getTypeName(field.type))
                     .addModifiers(KModifier.PRIVATE, KModifier.CONST)
-                    .initializer(LITERAL_FORMAT, limit.code)
+                    .initializer(KotlinNames.LITERAL_FORMAT, limit.code)
                     .build()
             }
     }

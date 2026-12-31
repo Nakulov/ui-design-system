@@ -43,7 +43,9 @@ internal class KotlinNames(
         const val PARAMETER = "T"
         const val NAME_FORMAT = "%N"
         const val STRING_FORMAT = "%S"
+        const val LITERAL_FORMAT = "%L"
         const val ARGUMENT_FORMAT = "%N·=·%L"
+        const val ARGUMENT_SEPARATOR = ",·"
         const val ENTRY = "UiDesignJson"
         const val INTERACTION = "Interaction"
 
