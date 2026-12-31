@@ -138,7 +138,7 @@
   - [x] Задача 8: описания и `@Release` помещаются в строку
   - [x] Задача 9: перенос звеньев и аргументов
   - [x] Задача 10: detekt по коду `models`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 6: сгенерированную отрисовку проверяет detekt
   - [ ] Задача 11: `Render` — ветка в одну строку
   - [ ] Задача 12: спека отрисовки — один `withGivens`
@@ -2596,10 +2596,10 @@
 - [x] 4. Коммит
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: временно заменить в `DESCRIPTION_PART` `{1,88}` на `{1,200}` — `kotlin/gradlew -p kotlin :models:check` падает на detekt: строка длиннее 120 символов в файле из `kotlin/models/build/generated/`; правку отменить
-- [ ] Крайние случаи: границы 0 и 1 остаются числом в условии; у одноимённых полей вариантов разные константы; описание короче строки не разбивается
-- [ ] Документация: `docs/project/contracts/format.md` — «Границы чисел»
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: временно заменить в `DESCRIPTION_PART` `{1,88}` на `{1,200}` — `kotlin/gradlew -p kotlin :models:check` падает на detekt: строка длиннее 120 символов в файле из `kotlin/models/build/generated/`; правку отменить
+- [x] Крайние случаи: границы 0 и 1 остаются числом в условии; у одноимённых полей вариантов разные константы; описание короче строки не разбивается
+- [x] Документация: `docs/project/contracts/format.md` — «Границы чисел»
 
 ## PR 6: сгенерированную отрисовку проверяет detekt
 **Объём:** `RenderEmitter` — функция `Render`; шесть файлов `emitting/` — интерфейс, спека, тестовые роли; их спеки; `kotlin/detekt-project.yml` и `kotlin/renderers/build.gradle.kts` — detekt без исключения; `architecture/README.md`, `format.md`; `check.yml`, `docs/project/README.md` — вход сборки в CI; ≈ 16 файлов
