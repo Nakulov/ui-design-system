@@ -9,7 +9,7 @@ private const val JSON = ".json"
 private const val DEFINITIONS = "definitions"
 private const val DOCS = "docs"
 private const val ROOT_DEPTH = 3
-private const val DEFINITION_DEPTH = 4
+private const val ZONE_INDEX = 2
 private const val NOT_OBJECT = "не JSON-объект"
 private const val PATH_SEPARATOR = '/'
 private val SERVICE_FILES = setOf(
@@ -19,8 +19,9 @@ private val SERVICE_FILES = setOf(
 )
 
 // Пути — от папки contracts/: <слой>/<сущность>/<Имя>.json — главный контракт
-// и <слой>/<сущность>/definitions/<Имя>.json (docs/project/contracts/files.md); из README сущности — «Поведение»
-// главного контракта. Неизвестное поле, вид, тип или статус — ошибка с местом, а не пропуск.
+// и <слой>/<сущность>/definitions/[<папки>/]<Имя>.json (docs/project/contracts/files.md); идентификатор — путь без
+// `.json`. Из README сущности — «Поведение» главного контракта. Неизвестное поле, вид, тип или статус — ошибка
+// с местом, а не пропуск.
 internal class ContractReader {
 
     private val section = BehaviorSection()
@@ -44,9 +45,9 @@ internal class ContractReader {
         val parts = path.split(PATH_SEPARATOR)
         val isJson = parts.last()
             .endsWith(JSON)
-        return when (parts.size) {
-            ROOT_DEPTH -> isJson && parts.last() !in SERVICE_FILES
-            DEFINITION_DEPTH -> isJson && parts[2] == DEFINITIONS
+        return when {
+            parts.size == ROOT_DEPTH -> isJson && parts.last() !in SERVICE_FILES
+            parts.size > ROOT_DEPTH -> isJson && parts[ZONE_INDEX] == DEFINITIONS
             else -> false
         }
     }
@@ -56,9 +57,8 @@ internal class ContractReader {
         val json = runCatching { Json.parseToJsonElement(file.text) }
             .getOrNull() as? JsonObject
             ?: return Checked(value = null, problems = listOf(makeNotObjectProblem(path)))
-        val parts = file.path
-            .removeSuffix(JSON)
-            .split(PATH_SEPARATOR)
+        val id = file.path.removeSuffix(JSON)
+        val parts = id.split(PATH_SEPARATOR)
         val root = Node(
             json = json,
             file = path,
@@ -67,7 +67,7 @@ internal class ContractReader {
         // Главный контракт — единственный в корне сущности; имя может отличаться от каталога: color/ColorRole.json.
         val isPublic = parts.size == ROOT_DEPTH
         val source = ContractSource(
-            id = "${parts[0]}/${parts[1]}/${parts.last()}",
+            id = id,
             root = root,
             isPublic = isPublic,
             behavior = textsByPath["${parts[0]}/${parts[1]}/$DOCS/${GeneratorFiles.README}"]

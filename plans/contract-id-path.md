@@ -121,7 +121,7 @@
 - PR 3: генератор берёт идентификатор и пакет из пути файла
   - [x] Задача 6: `ContractSource.entity` — два сегмента
   - [x] Задача 7: `ContractIndex` — поиск по сущности и имени
-  - [ ] Задача 8: `ContractReader` — идентификатор — путь файла
+  - [x] Задача 8: `ContractReader` — идентификатор — путь файла
   - [ ] Приёмка
 - PR 4: идентификатор контракта в Python и данных — точный путь
   - [ ] Задача 9: идентификатор — точный путь в коде и данных
@@ -848,7 +848,7 @@
 - Изменить: `kotlin/models/api/*/models.api`, `kotlin/renderers/api/*/renderers.api` — `updateKotlinAbi`
 
 <!-- Изменение поведения -->
-- [ ] 1. Падающий тест. `ContractReaderSpecData.kt`: в `makeReaderSources` — `id = "foundation/spacing/definitions/SpacingKind"`, в `makeCornersSources` — `id = "foundation/corners/definitions/CornerRadiusScale"`; новые данные:
+- [x] 1. Падающий тест. `ContractReaderSpecData.kt`: в `makeReaderSources` — `id = "foundation/spacing/definitions/SpacingKind"`, в `makeCornersSources` — `id = "foundation/corners/definitions/CornerRadiusScale"`; новые данные:
   ```kotlin
   const val READER_STEP_PATH = "foundation/spacing/definitions/steps/SpacingStep.json"
   const val READER_STEP_TEXT = """{"name": "SpacingStep", "type": "integer", "min": 0}"""
@@ -911,13 +911,13 @@
           ),
   ```
   `Spacing` без README — `behavior` у него `null`: файла `docs/README.md` в `makeNestedFiles` нет.
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — падает: у определений `id=foundation/spacing/SpacingKind` вместо `foundation/spacing/definitions/SpacingKind`, во вложенном случае нет `SpacingStep`
-- [ ] 3. Минимальный код. `ContractReader.kt`: константу `DEFINITION_DEPTH = 4` заменить на `private const val ZONE_INDEX = 2`; комментарий класса:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — падает: у определений `id=foundation/spacing/SpacingKind` вместо `foundation/spacing/definitions/SpacingKind`, во вложенном случае нет `SpacingStep`
+- [x] 3. Минимальный код. `ContractReader.kt`: константу `DEFINITION_DEPTH = 4` заменить на `private const val ZONE_INDEX = 2`; комментарий класса:
   ```kotlin
   // Пути — от папки contracts/: <слой>/<сущность>/<Имя>.json — главный контракт
   // и <слой>/<сущность>/definitions/[<папки>/]<Имя>.json (docs/project/contracts/files.md); идентификатор — путь без
-  // `.json`. Из README сущности — «Поведение» главного контракта. Неизвестное поле, вид, тип или статус — ошибка с местом,
-  // а не пропуск.
+  // `.json`. Из README сущности — «Поведение» главного контракта. Неизвестное поле, вид, тип или статус — ошибка
+  // с местом, а не пропуск.
   ```
   ```kotlin
       private fun isContract(path: String): Boolean {
@@ -937,8 +937,8 @@
           val parts = id.split(PATH_SEPARATOR)
   ```
   вместо прежнего `val parts = file.path.removeSuffix(JSON).split(PATH_SEPARATOR)`, и `id = id,` вместо `id = "${parts[0]}/${parts[1]}/${parts.last()}",` в `ContractSource(…)`.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Рукописные спеки моделей — типы определений теперь в пакетах `…definitions`:
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Рукописные спеки моделей — типы определений теперь в пакетах `…definitions`:
   - `ProductBanner.kt` и `components/pressable/PressableSpecData.kt` — импорты `core.component.ComponentId`, `core.component.ComponentIndicator`, `core.component.ComponentTestId`, `core.layout.LayoutDimension`, `core.layout.LayoutSizing` → `core.component.definitions.ComponentId`, `core.component.definitions.ComponentIndicator`, `core.component.definitions.ComponentTestId`, `core.layout.definitions.LayoutDimension`, `core.layout.definitions.LayoutSizing` (порядок импортов сохраняется: `…core.component.Component` < `…core.component.definitions…`, `…core.layout.Layout` < `…core.layout.definitions…`); в `PressableSpecData.kt` ещё первым импортом `import io.github.nakulov.uidesign.components.pressable.definitions.PressableStates`;
   - `components/pressable/PressableSpec.kt` — импорт `import io.github.nakulov.uidesign.components.pressable.definitions.PressableStates` после `import io.github.nakulov.kotestkit.shouldThrowWithMessageTest`;
   - `UiDesignJsonSpecData.kt` — импорты `components.container.ContainerArrangement`, `components.container.ContainerHorizontalDistribution`, `components.container.ContainerRowAlignment`, `foundation.color.ThemedColor` → `components.container.definitions.ContainerArrangement`, `components.container.definitions.ContainerHorizontalDistribution`, `components.container.definitions.ContainerRowAlignment`, `foundation.color.definitions.ThemedColor`; блок импортов после правки:
@@ -956,10 +956,10 @@
   - `foundation/color/ColorRoleSpecData.kt` — импорт `import io.github.nakulov.uidesign.foundation.color.definitions.ThemedColor` перед `import io.github.nakulov.uidesign.runtime.ColorValue`;
   - `core/layout/LayoutDimensionSpec.kt`, `LayoutDimensionSpecData.kt` — `git mv` в `core/layout/definitions/`, `package io.github.nakulov.uidesign.core.layout.definitions`;
   - `components/textfield/TextFieldLinesSpec.kt`, `TextFieldLinesSpecData.kt` — `git mv` в `components/textfield/definitions/`, `package io.github.nakulov.uidesign.components.textfield.definitions`, импорт `components.text.MaxLines` → `components.text.definitions.MaxLines`.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `git diff --stat kotlin/models/api kotlin/renderers/api` — классы определений в пакетах `…definitions`
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`: перенесённые и исправленные спеки моделей компилируются и проходят
-- [ ] 9. Коммит — тесты, код, спеки моделей и эталоны ABI вместе
+- [x] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `git diff --stat kotlin/models/api kotlin/renderers/api` — классы определений в пакетах `…definitions`
+- [x] 7. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 8. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`: перенесённые и исправленные спеки моделей компилируются и проходят
+- [x] 9. Коммит — тесты, код, спеки моделей и эталоны ABI вместе
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`

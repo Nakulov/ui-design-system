@@ -3,6 +3,7 @@ package io.github.nakulov.uidesign.components.pressable
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+import io.github.nakulov.uidesign.components.pressable.definitions.PressableStates
 import io.kotest.core.spec.style.BehaviorSpec
 
 class PressableSpec : BehaviorSpec({
