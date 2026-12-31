@@ -140,7 +140,7 @@
   - [x] Задача 10: detekt по коду `models`
   - [x] Приёмка
 - PR 6: сгенерированную отрисовку проверяет detekt
-  - [ ] Задача 11: `Render` — ветка в одну строку
+  - [x] Задача 11: `Render` — ветка в одну строку
   - [ ] Задача 12: спека отрисовки — один `withGivens`
   - [ ] Задача 13: detekt и явный `public` в `renderers`
   - [ ] Задача 14: CI собирает Kotlin при правке `.editorconfig`
@@ -2610,7 +2610,7 @@
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/`: `GeneratorSpecData.kt`, `emitting/RenderersOutputSpecData.kt` — ожидаемый `Render` и файл контекста
 - Изменить: `docs/project/contracts/format.md:699` — пример `Render`
 
-- [ ] 1. Падающий тест: `Render` вызывает функцию реализации, общие аргументы — в контексте
+- [x] 1. Падающий тест: `Render` вызывает функцию реализации, общие аргументы — в контексте
 
   `RenderersOutputSpecData.kt`
   ```diff
@@ -2783,8 +2783,8 @@
            TextFile(
                path = "io/github/nakulov/uidesign/core/component/ComponentRenderers.kt",
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*' --tests '*GeneratorSpec*'` — падают случаи с базовой моделью в `RenderersOutputSpec` (`AssertionFailedError`: нет файла контекста) и случай отрисовки в `GeneratorSpec` (`MockKException`: форматтер вызван с другим выводом)
-- [ ] 3. Код: `RenderEmitter.kt`
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*' --tests '*GeneratorSpec*'` — падают случаи с базовой моделью в `RenderersOutputSpec` (`AssertionFailedError`: нет файла контекста) и случай отрисовки в `GeneratorSpec` (`MockKException`: форматтер вызван с другим выводом)
+- [x] 3. Код: `RenderEmitter.kt`
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -2921,7 +2921,7 @@
       private fun getBranchName(simple: String): String = "$RENDER$simple"
   }
   ```
-- [ ] 4. Код: интерфейс отдельно от `Render`
+- [x] 4. Код: интерфейс отдельно от `Render`
 
   `KotlinNames.kt`
   ```diff
@@ -3001,7 +3001,7 @@
   -        MemberName(names.getPackage(base.name), RenderersEmitter.RENDER),
   +        MemberName(names.getPackage(base.name), RenderEmitter.RENDER),
   ```
-- [ ] 5. Документация: `docs/project/contracts/format.md`, «Типы в коде», пример `Render`
+- [x] 5. Документация: `docs/project/contracts/format.md`, «Типы в коде», пример `Render`
   ```diff
    fun ComponentRenderers.Render(component: Component, modifier: Modifier, interactionConsumer: (Interaction) -> Unit) {
   +    val context = ComponentRenderContext(modifier = modifier, interactionConsumer = interactionConsumer)
@@ -3017,10 +3017,10 @@
   ```markdown
   `RenderText` и `RenderOther` — закрытые функции того же файла: вызывают `Text` и `Other` с аргументами из `context`.
   ```
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит: новые типы и функции закрытые
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :renderers:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — тест, код и документация вместе
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит: новые типы и функции закрытые
+- [x] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :renderers:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — тест, код и документация вместе
 
 ### Задача 12: спека отрисовки — один `withGivens`
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `RenderersSpecOutput.kt` — случай в одну строку; `SampleRoles.kt` — объект `SampleJson`; `RenderCallsEmitter.kt` — `internal`

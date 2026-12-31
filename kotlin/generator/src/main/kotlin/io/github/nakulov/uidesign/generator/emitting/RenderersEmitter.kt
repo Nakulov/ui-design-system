@@ -1,7 +1,6 @@
 package io.github.nakulov.uidesign.generator.emitting
 
 import com.squareup.kotlinpoet.ClassName
-import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.LambdaTypeName
@@ -10,15 +9,9 @@ import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.UNIT
 import io.github.nakulov.uidesign.generator.linking.Declaration
 
-private const val WHEN_FORMAT = "when·(%N)·{\n⇥"
-private const val BRANCH_FORMAT = "is·%T·->·%N(\n⇥%N,\n%N,\n%N,\n⇤)\n"
-private const val ELSE_FORMAT = "else·->·%N(\n⇥%N,\n%N,\n%N,\n⇤)\n"
-private const val END_FORMAT = "⇤}\n"
-
 // Интерфейс отрисовки базовой модели (docs/project/contracts/format.md, «Типы в коде»): `@Composable`-функция на
 // реализацию и `Other` для реализаций продукта. Значений по умолчанию у параметров нет: забытый `modifier` или
-// обработчик не компилируется. `Render` — расширение, а не метод интерфейса: выбор нельзя переопределить и потерять
-// компонент.
+// обработчик не компилируется.
 internal class RenderersEmitter(
     private val names: KotlinNames,
 ) {
@@ -26,7 +19,6 @@ internal class RenderersEmitter(
     companion object {
 
         const val OTHER = "Other"
-        const val RENDER = "Render"
         const val MODIFIER_PARAMETER = "modifier"
         const val CONSUMER_PARAMETER = "interactionConsumer"
     }
@@ -57,41 +49,15 @@ internal class RenderersEmitter(
             .build()
     }
 
-    fun getRender(base: Declaration.BaseType, implementations: List<Declaration.ObjectType>): FunSpec {
-        val component = getComponentParameter(base)
-        val code = CodeBlock.builder()
-            .add(WHEN_FORMAT, component)
-        implementations.forEach { implementation ->
-            code.add(
-                BRANCH_FORMAT,
-                names.getClassName(implementation.name),
-                implementation.name
-                    .simple,
-                component,
-                MODIFIER_PARAMETER,
-                CONSUMER_PARAMETER,
-            )
-        }
-        code.add(
-            ELSE_FORMAT,
-            OTHER,
-            component,
-            MODIFIER_PARAMETER,
-            CONSUMER_PARAMETER,
-        )
-            .add(END_FORMAT)
-        return FunSpec.builder(RENDER)
-            .addAnnotation(KotlinNames.COMPOSABLE)
-            .receiver(names.getRenderersClass(base.name))
-            .addParameters(getParameters(base, names.getClassName(base.name)))
-            .addCode(code.build())
+    // Модель, `modifier` от родителя (`weight` из `RowScope`) и обработчик взаимодействий — в этом порядке.
+    fun getParameters(base: Declaration.BaseType, type: ClassName): List<ParameterSpec> {
+        val component = ParameterSpec.builder(getComponentParameter(base), type)
             .build()
+        return listOf(component) + getContextParameters()
     }
 
-    // Модель, `modifier` от родителя (`weight` из `RowScope`) и обработчик взаимодействий — в этом порядке.
-    fun getParameters(base: Declaration.BaseType, type: ClassName): List<ParameterSpec> = listOf(
-        ParameterSpec.builder(getComponentParameter(base), type)
-            .build(),
+    // Параметры, одинаковые у функций всех реализаций.
+    fun getContextParameters(): List<ParameterSpec> = listOf(
         ParameterSpec.builder(MODIFIER_PARAMETER, KotlinNames.MODIFIER)
             .build(),
         ParameterSpec.builder(CONSUMER_PARAMETER, consumerType)

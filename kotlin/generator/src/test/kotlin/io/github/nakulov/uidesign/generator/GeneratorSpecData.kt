@@ -110,19 +110,41 @@ public fun ComponentRenderers.Render(
     modifier: Modifier,
     interactionConsumer: (Interaction) -> Unit,
 ) {
+    val context = ComponentRenderContext(modifier = modifier, interactionConsumer = interactionConsumer)
     when (component) {
-        is Box -> Box(
-            component,
-            modifier,
-            interactionConsumer,
-        )
-        else -> Other(
-            component,
-            modifier,
-            interactionConsumer,
-        )
+        is Box -> RenderBox(component, context)
+        else -> RenderOther(component, context)
     }
 }
+
+@Composable
+private fun ComponentRenderers.RenderBox(component: Box, context: ComponentRenderContext) {
+    Box(
+        component,
+        context.modifier,
+        context.interactionConsumer,
+    )
+}
+
+@Composable
+private fun ComponentRenderers.RenderOther(component: Component, context: ComponentRenderContext) {
+    Other(
+        component,
+        context.modifier,
+        context.interactionConsumer,
+    )
+}
+"""
+const val BOX_RENDER_CONTEXT_KOTLIN = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.component
+
+import androidx.compose.ui.Modifier
+import io.github.nakulov.uidesign.runtime.Interaction
+
+internal data class ComponentRenderContext(
+    public val modifier: Modifier,
+    public val interactionConsumer: (Interaction) -> Unit,
+)
 """
 const val BOX_RENDER_CALLS_KOTLIN = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.component
@@ -242,6 +264,10 @@ internal fun makeRenderedContracts(): List<TextFile> {
 
 internal fun makeRenderersOutput(): List<TextFile> {
     return listOf(
+        TextFile(
+            path = "io/github/nakulov/uidesign/core/component/ComponentRenderContext.kt",
+            text = BOX_RENDER_CONTEXT_KOTLIN,
+        ),
         TextFile(
             path = "io/github/nakulov/uidesign/core/component/ComponentRenderers.kt",
             text = BOX_RENDERERS_KOTLIN,

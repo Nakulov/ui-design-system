@@ -141,7 +141,7 @@ internal class RenderersSpecOutput(
         RENDER_FORMAT,
         WHEN,
         composeOnce,
-        MemberName(names.getPackage(base.name), RenderersEmitter.RENDER),
+        MemberName(names.getPackage(base.name), RenderEmitter.RENDER),
         THEN,
         VERIFY_SEQUENCE,
         call,
