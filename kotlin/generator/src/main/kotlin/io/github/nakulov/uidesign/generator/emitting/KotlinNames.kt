@@ -43,7 +43,6 @@ internal class KotlinNames(
         const val STRING_FORMAT = "%S"
         const val ARGUMENT_FORMAT = "%N·=·%L"
         const val ENTRY = "UiDesignJson"
-        const val CUSTOM_CLASS = "Custom"
         const val INTERACTION = "Interaction"
 
         val SERIALIZABLE = ClassName(SERIALIZATION, SERIALIZABLE_CLASS)
@@ -54,7 +53,7 @@ internal class KotlinNames(
         val MODIFIER = ClassName(COMPOSE_UI_PACKAGE, MODIFIER_CLASS)
         val BEHAVIOR_SPEC = ClassName(KOTEST_STYLE_PACKAGE, BEHAVIOR_SPEC_CLASS)
 
-        fun toPascal(name: String): String = name.replaceFirstChar { char -> char.uppercaseChar() }
+        fun toPascal(name: String): String = Name.toPascal(name)
 
         fun toCamel(name: String): String = name.replaceFirstChar { char -> char.lowercaseChar() }
 

@@ -120,16 +120,23 @@ import io.github.nakulov.uidesign.runtime.Payload
 
 public interface Gesture {
     public val payload: Payload
-
-    public interface Tap : Gesture
-
-    public interface Hold : Gesture
 }
+"""
+const val GESTURE_TAP_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.gesture
+
+public interface GestureTap : Gesture
+"""
+const val GESTURE_HOLD_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.gesture
+
+public interface GestureHold : Gesture
 """
 const val TILE_GESTURE_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.components.tile
 
 import io.github.nakulov.uidesign.core.gesture.Gesture
+import io.github.nakulov.uidesign.core.gesture.GestureTap
 import io.github.nakulov.uidesign.runtime.Payload
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -141,7 +148,7 @@ public sealed interface TileGesture : Gesture {
         @SerialName("payload")
         override val payload: Payload,
     ) : TileGesture,
-        Gesture.Tap
+        GestureTap
 }
 """
 const val TILE_GESTURE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
@@ -207,12 +214,17 @@ import kotlinx.serialization.Serializable
 @Serializable(with = TintSerializer::class)
 public interface Tint : Role {
     public val `value`: ColorValue
+}
+"""
+const val TINT_CUSTOM_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.foundation.color
 
-    public data class Custom(
-        override val `value`: ColorValue,
-    ) : Tint {
-        override val name: String = "custom"
-    }
+import io.github.nakulov.uidesign.runtime.ColorValue
+
+public data class TintCustom(
+    override val `value`: ColorValue,
+) : Tint {
+    override val name: String = "custom"
 }
 """
 const val SPACING_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
@@ -536,12 +548,15 @@ public enum class Side {
 const val SIGNAL_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.shape
 
+public interface Signal
+"""
+const val SIGNAL_ROUND_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.shape
+
 import io.github.nakulov.uidesign.runtime.documentation.Documentation
 
-public interface Signal {
-    @Documentation(description = "Без углов")
-    public interface Round : Signal
-}
+@Documentation(description = "Без углов")
+public interface SignalRound : Signal
 """
 const val ENTRY_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign
@@ -611,7 +626,7 @@ public fun UiDesignJsonBuilder.tints(vararg roles: Tint) {
         roles = roles.toList(),
         custom = CustomRole(
             serializer = serializer<ColorValue>(),
-            roleFunction = { value -> Tint.Custom(value = value) },
+            roleFunction = { value -> TintCustom(value = value) },
             valueFunction = { role -> role.value },
         ),
     )
@@ -794,6 +809,14 @@ internal fun makeGestureFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/core/gesture/Gesture.kt", text = GESTURE_TEXT)
 }
 
+internal fun makeGestureTapFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/gesture/GestureTap.kt", text = GESTURE_TAP_TEXT)
+}
+
+internal fun makeGestureHoldFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/gesture/GestureHold.kt", text = GESTURE_HOLD_TEXT)
+}
+
 internal fun makeTileGestureFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/components/tile/TileGesture.kt", text = TILE_GESTURE_TEXT)
 }
@@ -871,6 +894,10 @@ internal fun makeTintDeclaration(): Declaration {
 
 internal fun makeTintFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/foundation/color/Tint.kt", text = TINT_TEXT)
+}
+
+internal fun makeTintCustomFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/foundation/color/TintCustom.kt", text = TINT_CUSTOM_TEXT)
 }
 
 internal fun makeBoxDeclaration(): Declaration {
@@ -1080,6 +1107,10 @@ internal fun makeSideFile(): TextFile {
 
 internal fun makeSignalFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/core/shape/Signal.kt", text = SIGNAL_TEXT)
+}
+
+internal fun makeSignalRoundFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/shape/SignalRound.kt", text = SIGNAL_ROUND_TEXT)
 }
 
 internal fun makeEntryFile(): TextFile {

@@ -53,7 +53,7 @@
 - Изменить: `docs/project/contracts/format.md:253`, `:314`; эталоны `kotlin/models/api/{android,desktop}/models.api`
 
 Типы рядом с интерфейсом (PR 3):
-- Изменить: `generator/linking/Name.kt` — `getVariantName(variant: String): Name`; `generator/linking/ValueLinker.kt:208`
+- Изменить: `generator/linking/Name.kt` — `getVariantTypeName(variant: String): Name`; `generator/linking/ValueLinker.kt:208`
 - Изменить: `generator/emitting/`: `KotlinNames.kt`, `KotlinOutput.kt`, `OpenEmitter.kt`, `RegistrationEmitter.kt`, `RoleEmitter.kt`, `UnionEmitter.kt`
 - Изменить: `generator-test/emitting/KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt`, `generator-test/linking/ValueLinkerSpecData.kt`
 - Изменить: `models-test/`: `BannerEvent.kt`, `UiDesignJsonSpecData.kt`, `foundation/color/ColorRoleSpec.kt`
@@ -127,8 +127,8 @@
   - [x] Задача 3: префикс `is` у булевых полей
   - [x] Приёмка
 - PR 3: вложенных типов у открытых интерфейсов нет
-  - [ ] Задача 4: типы вариантов — рядом с интерфейсом
-  - [ ] Приёмка
+  - [x] Задача 4: типы вариантов — рядом с интерфейсом
+  - [x] Приёмка
 - PR 4: вывод генератора отформатирован по `.editorconfig`
   - [ ] Задача 5: шаг форматирования ktlint
   - [ ] Задача 6: аргументы значений — столбиком
@@ -739,16 +739,16 @@
 - [x] Документация: `docs/project/contracts/format.md` — порядок и имена полей
 
 ## PR 3: вложенных типов у открытых интерфейсов нет
-**Объём:** `Name.getVariantName`, эмиттеры открытого `oneOf`, роли и набора, `ValueLinker`; их спеки; рукописные тесты `models`; `format.md`; эталоны ABI; ≈ 17 файлов
+**Объём:** `Name.getVariantTypeName`, эмиттеры открытого `oneOf`, роли и набора, `ValueLinker`; их спеки; рукописные тесты `models`; `format.md`; эталоны ABI; ≈ 17 файлов
 
 ### Задача 4: типы вариантов — рядом с интерфейсом
-- Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/linking/`: `Name.kt:5` — `getVariantName`; `ValueLinker.kt:208` — тип значения `custom`
+- Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/linking/`: `Name.kt:5` — `getVariantTypeName`; `ValueLinker.kt:208` — тип значения `custom`
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `KotlinNames.kt:46` — без `CUSTOM_CLASS`; `KotlinOutput.kt:112` — `getOuterTypes`; `OpenEmitter.kt`, `RoleEmitter.kt` — тип варианта отдельно; `RegistrationEmitter.kt:70`, `UnionEmitter.kt:26` — новые имена
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/`: `emitting/KotlinOutputSpec.kt`, `emitting/KotlinOutputSpecData.kt`, `linking/ValueLinkerSpecData.kt:193`
 - Изменить: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/`: `BannerEvent.kt`, `UiDesignJsonSpecData.kt`, `foundation/color/ColorRoleSpec.kt`
 - Изменить: `docs/project/contracts/format.md:650`, `:722`; эталоны `kotlin/models/api/{android,desktop}/models.api` — командой
 
-- [ ] 1. Падающий тест: файл на вариант открытого интерфейса и на `custom` роли
+- [x] 1. Падающий тест: файл на вариант открытого интерфейса и на `custom` роли
 
   `KotlinOutputSpec.kt`
   ```diff
@@ -878,8 +878,8 @@
   -        type = makeChoiceType(simple = TINT_TYPE, variant = Constructs.CUSTOM),
   +        type = makeChoiceType(simple = "TintCustom"),
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueLinkerSpec*'` — падают 4 случая `KotlinOutputSpec` и 1 случай `ValueLinkerSpec`, `AssertionFailedError`: тип варианта вложен
-- [ ] 3. Минимальный код: имя варианта и типы рядом
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueLinkerSpec*'` — падают 4 случая `KotlinOutputSpec` и 1 случай `ValueLinkerSpec`, `AssertionFailedError`: тип варианта вложен
+- [x] 3. Минимальный код: имя варианта и типы рядом
 
   `Name.kt`
   ```diff
@@ -887,25 +887,31 @@
   -)
   +) {
   +
+  +    companion object {
+  +
+  +        fun toPascal(name: String): String = name.replaceFirstChar { char -> char.uppercaseChar() }
+  +    }
+  +
   +    // Тип варианта открытого интерфейса — рядом с ним, а не внутри (KT-CLASS-9): `Event` и `click` — `EventClick`,
   +    // `ColorRole` и `custom` — `ColorRoleCustom`.
-  +    fun getVariantName(variant: String): Name {
-  +        val suffix = variant.replaceFirstChar { char -> char.uppercaseChar() }
-  +        return Name(entity = entity, simple = "$simple$suffix")
-  +    }
+  +    fun getVariantTypeName(variant: String): Name = Name(entity = entity, simple = "$simple${toPascal(variant)}")
   +}
   ```
   `ValueLinker.kt`
   ```diff
   -        val type = TypeUse.Declared(name = index.getName(role), variant = Constructs.CUSTOM)
   +        val name = index.getName(role)
-  +        val type = TypeUse.Declared(name = name.getVariantName(Constructs.CUSTOM))
+  +        val type = TypeUse.Declared(name = name.getVariantTypeName(Constructs.CUSTOM))
   ```
   `KotlinNames.kt`
   ```diff
            const val ENTRY = "UiDesignJson"
   -        const val CUSTOM_CLASS = "Custom"
            const val INTERACTION = "Interaction"
+  ```
+  ```diff
+  -        fun toPascal(name: String): String = name.replaceFirstChar { char -> char.uppercaseChar() }
+  +        fun toPascal(name: String): String = Name.toPascal(name)
   ```
   `KotlinOutput.kt`
   ```diff
@@ -952,7 +958,7 @@
   +        val open = declaration.name
   +        return declaration.variants
   +            .map { variant ->
-  +                TypeSpec.interfaceBuilder(names.getClassName(open.getVariantName(variant.name)))
+  +                TypeSpec.interfaceBuilder(names.getClassName(open.getVariantTypeName(variant.name)))
   +                    .addAnnotations(documentation.getAnnotations(variant.documentation))
   +                    .addSuperinterface(names.getClassName(open))
   +                    .build()
@@ -968,7 +974,7 @@
   ```diff
            val role = names.getClassName(declaration.name)
   +        val customName = declaration.name
-  +            .getVariantName(Constructs.CUSTOM)
+  +            .getVariantTypeName(Constructs.CUSTOM)
            val custom = if (declaration.isCustom) {
   ```
   ```diff
@@ -1015,7 +1021,7 @@
   ```diff
   -        return TypeSpec.classBuilder(KotlinNames.CUSTOM_CLASS)
   +        val customName = declaration.name
-  +            .getVariantName(Constructs.CUSTOM)
+  +            .getVariantTypeName(Constructs.CUSTOM)
   +        return TypeSpec.classBuilder(names.getClassName(customName))
                .addModifiers(KModifier.DATA)
                .primaryConstructor(constructor)
@@ -1049,9 +1055,9 @@
   ```
   ```diff
   -        parent?.let { type -> builder.addSuperinterface(type.nestedClass(KotlinNames.toPascal(variant.name))) }
-  +        parent?.let { name -> builder.addSuperinterface(names.getClassName(name.getVariantName(variant.name))) }
+  +        parent?.let { name -> builder.addSuperinterface(names.getClassName(name.getVariantTypeName(variant.name))) }
   ```
-- [ ] 4. Использование: рукописные тесты `models`
+- [x] 4. Использование: рукописные тесты `models`
 
   `BannerEvent.kt`
   ```diff
@@ -1087,7 +1093,7 @@
   -        ColorRole.Custom(value = makeThemedColor()).name
   +        ColorRoleCustom(value = makeThemedColor()).name
   ```
-- [ ] 5. Документация: `docs/project/contracts/format.md`, «Типы в коде»
+- [x] 5. Документация: `docs/project/contracts/format.md`, «Типы в коде»
   ```diff
    Открытый `oneOf` ([Композиция типов](#композиция-типов), правило 8) становится интерфейсом с общими полями, вариант —
   -вложенным интерфейсом. Набор реализации — `sealed`-тип `<Реализация><Открытый oneOf>` в её пакете, его варианты
@@ -1115,16 +1121,16 @@
   +«Любое нажатие» — `event is EventClick`. Набор без вариантов (`Badge`) — пустой `sealed interface BadgeEvent : Event`.
   ```
   В строке `Kotlin` таблицы открытой шкалы заменить «вложенный `data class Custom(override val value: ThemedColor) : ColorRole`» на «рядом `data class ColorRoleCustom(override val value: ThemedColor) : ColorRole`».
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueLinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` `Event$Click` и `ColorRole$Custom` стали `EventClick` и `ColorRoleCustom`, `kotlin/renderers/api/` не изменился
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — тест, код, документация и эталоны вместе
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueLinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` `Event$Click` и `ColorRole$Custom` стали `EventClick` и `ColorRoleCustom`, `kotlin/renderers/api/` не изменился
+- [x] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — тест, код, документация и эталоны вместе
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `kotlin/models/build/generated/` вложенные типы есть только у `sealed interface`
-- [ ] Крайние случаи: роль без `custom` файла `<Роль>Custom.kt` не даёт; описание варианта остаётся аннотацией его интерфейса
-- [ ] Документация: `docs/project/contracts/format.md` — «Типы в коде»
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `kotlin/models/build/generated/` вложенные типы есть только у `sealed interface`
+- [x] Крайние случаи: роль без `custom` файла `<Роль>Custom.kt` не даёт; описание варианта остаётся аннотацией его интерфейса
+- [x] Документация: `docs/project/contracts/format.md` — «Типы в коде»
 
 ## PR 4: вывод генератора отформатирован по `.editorconfig`
 **Объём:** пакет `formatting` — форматтер и правило; `Generator`, `Main`, `launch/` — шаг и аргумент; `ValueCode` — аргументы столбиком; спеки; сборка трёх модулей и каталог версий; `architecture/README.md` — правило; ≈ 20 файлов

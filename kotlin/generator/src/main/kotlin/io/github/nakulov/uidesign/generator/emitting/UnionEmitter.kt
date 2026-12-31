@@ -5,6 +5,7 @@ import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeSpec
 import io.github.nakulov.uidesign.generator.linking.Declaration
+import io.github.nakulov.uidesign.generator.linking.Name
 import io.github.nakulov.uidesign.generator.linking.TypeUse
 import io.github.nakulov.uidesign.generator.linking.Variant
 import io.github.nakulov.uidesign.generator.reading.Constructs
@@ -23,12 +24,12 @@ internal class UnionEmitter(
 
     fun getType(declaration: Declaration.UnionType): TypeSpec {
         val union = names.getClassName(declaration.name)
-        val parent = declaration.parent?.let { name -> names.getClassName(name) }
+        val parent = declaration.parent
         val shared = declaration.shared
         val builder = TypeSpec.interfaceBuilder(union)
             .addModifiers(KModifier.SEALED)
             .addAnnotation(annotations.getSerializableWith(declaration.name))
-        parent?.let { type -> builder.addSuperinterface(type) }
+        parent?.let { name -> builder.addSuperinterface(names.getClassName(name)) }
         shared?.let { type ->
             val property = PropertySpec.builder(Constructs.VALUE, types.getTypeName(type))
                 .build()
@@ -47,10 +48,10 @@ internal class UnionEmitter(
         return builder.build()
     }
 
-    // Вариант набора открытого `oneOf` реализует и интерфейс варианта (`TextEvent.Click : TextEvent, Event.Click`).
+    // Вариант набора открытого `oneOf` реализует и интерфейс варианта (`TextEvent.Click : TextEvent, EventClick`).
     private fun getVariant(
         union: ClassName,
-        parent: ClassName?,
+        parent: Name?,
         variant: Variant,
         shared: TypeUse?,
     ): TypeSpec {
@@ -84,7 +85,7 @@ internal class UnionEmitter(
         }
         builder.addModifiers(KModifier.DATA)
             .addSuperinterface(union)
-        parent?.let { type -> builder.addSuperinterface(type.nestedClass(KotlinNames.toPascal(variant.name))) }
+        parent?.let { name -> builder.addSuperinterface(names.getClassName(name.getVariantTypeName(variant.name))) }
         return builder.build()
     }
 }

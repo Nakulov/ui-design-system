@@ -648,24 +648,25 @@ sealed interface Spacing {
 ([Наследование статусов](release.md#наследование-статусов)).
 
 Открытый `oneOf` ([Композиция типов](#композиция-типов), правило 8) становится интерфейсом с общими полями, вариант —
-вложенным интерфейсом. Набор реализации — `sealed`-тип `<Реализация><Открытый oneOf>` в её пакете, его варианты
-реализуют интерфейсы вариантов; поле — набор:
+интерфейсом рядом, `<Открытый oneOf><Вариант>`: вложенные типы — только у `sealed` (KT-CLASS-9 стандарта). Набор
+реализации — `sealed`-тип `<Реализация><Открытый oneOf>` в её пакете, его варианты реализуют интерфейсы вариантов;
+поле — набор:
 
 ```kotlin
 interface Event {
     val payload: Payload
-
-    interface Click : Event
 }
 
+interface EventClick : Event
+
 sealed interface TextEvent : Event {
-    data class Click(override val payload: Payload) : TextEvent, Event.Click
+    data class Click(override val payload: Payload) : TextEvent, EventClick
 }
 
 data class Text(…, override val events: Set<TextEvent>? = null) : Component
 ```
 
-«Любое нажатие» — `event is Event.Click`. Набор без вариантов (`Badge`) — пустой `sealed interface BadgeEvent : Event`.
+«Любое нажатие» — `event is EventClick`. Набор без вариантов (`Badge`) — пустой `sealed interface BadgeEvent : Event`.
 Продукт пишет набор своего компонента так же; сериализатор набора — наследник `OneOfSerializer` из `runtime.json`,
 как у сгенерированных.
 
@@ -719,7 +720,7 @@ fun ComponentRenderers.Render(component: Component, modifier: Modifier, interact
 
 | Платформа | В коде                                                                                                                   |
 |-----------|--------------------------------------------------------------------------------------------------------------------------|
-| Kotlin    | `interface ColorRole : Role { val value: ThemedColor }` (`name` — из `Role`); при `custom` — вложенный `data class Custom(override val value: ThemedColor) : ColorRole` с `name = "custom"` |
+| Kotlin    | `interface ColorRole : Role { val value: ThemedColor }` (`name` — из `Role`); при `custom` — рядом `data class ColorRoleCustom(override val value: ThemedColor) : ColorRole` с `name = "custom"` |
 | Swift     | `protocol ColorRole { var name: String { get }; var value: ThemedColor { get } }`; представление `custom` пока не определено |
 
 Роли продукт реализует как удобно — `enum`, `object`, класс: интерфейс вид реализации не задаёт. В JSON роль
