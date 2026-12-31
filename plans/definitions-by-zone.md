@@ -110,7 +110,7 @@ PR 2:
   - [x] Задача 8: Layout, Appearance, Component
   - [x] Задача 9: Image
   - [x] Задача 10: Пример дерева в `files.md`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Импорт набора в пустой файл Figma: PluginTest пересобирается без ошибок, в `sharedPluginData` объектов — новые идентификаторы (например, `components/textField/definitions/edge/TextFieldStates`).
@@ -604,22 +604,22 @@ PR 2:
 - [x] 3. Коммит — «Пример дерева Layout по CTR-LAYOUT-4».
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `python3 tools/bundle.py` — `Набор собран: …`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `! grep -rqE 'definitions/(ContainerHorizontalAlignment|ContainerVerticalAlignment|TextContent|MaxLines)"' contracts themes` — код выхода 0 (совпадений нет)
-- [ ] Что даёт этот PR — проверено: раскладка восьми сущностей совпадает с «Техническими деталями»
-- [ ] Крайние случаи обработаны: `ScrollListGridTracks`, `ImageSource`, `TextFieldColor`, `TextFieldValue`, `ComponentId`, `ComponentTestId`, `AppearanceControl` и др. остались в корне `definitions/`; плоские сущности не тронуты
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: CTR-LAYOUT-4 и `files.md` — обновлены в задачах 1 и 10
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `python3 tools/bundle.py` — `Набор собран: …`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `! grep -rqE 'definitions/(ContainerHorizontalAlignment|ContainerVerticalAlignment|TextContent|MaxLines)"' contracts themes` — код выхода 0 (совпадений нет)
+- [x] Что даёт этот PR — проверено: раскладка восьми сущностей совпадает с «Техническими деталями»
+- [x] Крайние случаи обработаны: `ScrollListGridTracks`, `ImageSource`, `TextFieldColor`, `TextFieldValue`, `ComponentId`, `ComponentTestId`, `AppearanceControl` и др. остались в корне `definitions/`; плоские сущности не тронуты
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: CTR-LAYOUT-4 и `files.md` — обновлены в задачах 1 и 10
 
 ## Открыто
 - нет
