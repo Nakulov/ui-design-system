@@ -127,9 +127,9 @@
   - [x] Задача 9: идентификатор — точный путь в коде и данных
   - [x] Приёмка
 - PR 5: правило «ссылка с `/` — только точный путь» действует везде
-  - [ ] Задача 10: `ContractIndex` — без старой формы
-  - [ ] Задача 11: документы — идентификатор — путь файла
-  - [ ] Приёмка
+  - [x] Задача 10: `ContractIndex` — без старой формы
+  - [x] Задача 11: документы — идентификатор — путь файла
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Импорт набора в пустой файл Figma: без ошибок, в `sharedPluginData` (`uiContracts`, `ref`) объектов определений — идентификаторы с `definitions/`.
@@ -1100,12 +1100,12 @@
 - Изменить: `kotlin/generator/src/test/.../linking/ContractIndexSpec.kt` — старая форма не находится
 
 <!-- Изменение поведения -->
-- [ ] 1. Падающий тест: в `ContractIndexSpec.kt` заменить случай `INDEX_OLD_HELPER_REF` из задачи 7 (`arg3 = makeTextColorSource()`) на:
+- [x] 1. Падающий тест: в `ContractIndexSpec.kt` заменить случай `INDEX_OLD_HELPER_REF` из задачи 7 (`arg3 = makeTextColorSource()`) на:
   ```kotlin
           case(arg1 = makeTextSource(), arg2 = INDEX_OLD_HELPER_REF, arg3 = null),
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — падает: `ссылка: components/text/TextColor` — `expected:<null> but was:<ContractSource(id=components/text/definitions/TextColor, …)>`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — падает: `ссылка: components/text/TextColor` — `expected:<null> but was:<ContractSource(id=components/text/definitions/TextColor, …)>`
+- [x] 3. Минимальный код:
   ```kotlin
       fun findSource(from: ContractSource, ref: String): ContractSource? = if ('/' in ref) {
           byId[ref]
@@ -1113,9 +1113,9 @@
           byEntityName["${from.entity}/$ref"]
       }
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `git status --short kotlin/models/api kotlin/renderers/api` пусто
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `git status --short kotlin/models/api kotlin/renderers/api` пусто
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 11: документы — идентификатор — путь файла
 - Изменить: `docs/project/contracts/format.md:506-524` — правила 1–2, пример; `:618-621` — пакет Kotlin
@@ -1123,7 +1123,7 @@
 - Изменить: `docs/project/architecture/bundle.md:14-17` — правило 1
 
 Тест: не применим — текст документов без логики; проверки языка не применимы.
-- [ ] 1. `format.md`, правила ссылок:
+- [x] 1. `format.md`, правила ссылок:
   ```markdown
   1. **Имя** без `/` — контракт своей сущности (`<слой>/<сущность>`) на любой глубине её каталога: главный или
      вспомогательное определение из `definitions/` ([Структура каталогов](files.md#структура-каталогов)). Имена
@@ -1139,31 +1139,31 @@
   Пакет Kotlin — каталог файла контракта от `contracts/` в нижнем регистре: `components/text/definitions/TextColor.json` —
   `io.github.nakulov.uidesign.components.text.definitions.TextColor`. Перенос файла меняет пакет.
   ```
-- [ ] 2. `update.md`, правило 2 — вместо «логический `<слой>/<сущность>/<Имя>` без корня `contracts/` и без `definitions/`»: «путь файла от `contracts/` без `.json`»; таблица примеров не меняется — в ней идентификаторы главных контрактов; правило 4 целиком:
+- [x] 2. `update.md`, правило 2 — вместо «логический `<слой>/<сущность>/<Имя>` без корня `contracts/` и без `definitions/`»: «путь файла от `contracts/` без `.json`»; таблица примеров не меняется — в ней идентификаторы главных контрактов; правило 4 целиком:
   ```markdown
   4. Идентификатор меняется при любом переносе или переименовании файла контракта, в том числе внутри сущности
      (например, перенос в `definitions/`), и при переименовании слоя или сущности; имя корня `contracts/` его не
      меняет. Объекты со старым идентификатором плагин удаляет как исчезнувшие из контрактов ([Правила](#правила)) и
      создаёт новые: перепривязки нет (#94), связь макетов с прежними объектами рвётся.
   ```
-- [ ] 3. `bundle.md`, правило 1:
+- [x] 3. `bundle.md`, правило 1:
   ```markdown
   1. Идентификатор контракта — путь его файла от `contracts/` без `.json`, например `components/badge/Badge` и
      `components/badge/definitions/BadgeContent`; у внутреннего контракта темы — путь от корня репозитория без
      `.json`, например `themes/default/ColorPalette` ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)). Он
      совпадает с ключом `ref` в `sharedPluginData` объектов Figma ([Идентификация объектов](../figma/update.md#идентификация-объектов)).
   ```
-- [ ] 4. Запустить `python3 tools/validate.py` — код выхода 0 (проверка ссылок документации)
-- [ ] 5. Коммит
+- [x] 4. Запустить `python3 tools/validate.py` — код выхода 0 (проверка ссылок документации)
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `pytest` — `Required test coverage of` … `reached`
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Что даёт этот PR — проверено: генератор не находит ссылку с `/` в старой форме, документы описывают идентификатор — путь
-- [ ] Крайние случаи обработаны: старая форма — `null` и ошибка «контракт не найден» генератора (`ContractIndexSpec`)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `format.md`, `update.md`, `bundle.md` — обновлены в задаче 11
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `pytest` — `Required test coverage of` … `reached`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Что даёт этот PR — проверено: генератор не находит ссылку с `/` в старой форме, документы описывают идентификатор — путь
+- [x] Крайние случаи обработаны: старая форма — `null` и ошибка «контракт не найден» генератора (`ContractIndexSpec`)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `format.md`, `update.md`, `bundle.md` — обновлены в задаче 11
 
 ## Открыто
 - нет

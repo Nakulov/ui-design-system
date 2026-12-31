@@ -13,7 +13,7 @@ class ContractIndexSpec : BehaviorSpec({
         case(arg1 = makeTextSource(), arg2 = "TextRichColor", arg3 = makeTextRichColorSource()),
         case(arg1 = makeTextSource(), arg2 = INDEX_HELPER_REF, arg3 = makeTextColorSource()),
         case(arg1 = makeTextSource(), arg2 = INDEX_EVENT_REF, arg3 = makeEventSource()),
-        case(arg1 = makeTextSource(), arg2 = INDEX_OLD_HELPER_REF, arg3 = makeTextColorSource()),
+        case(arg1 = makeTextSource(), arg2 = INDEX_OLD_HELPER_REF, arg3 = null),
         case(arg1 = makeTextSource(), arg2 = "Lost", arg3 = null),
     ) { from, ref, expected ->
         shouldReturnTest(expected) {

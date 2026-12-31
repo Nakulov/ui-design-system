@@ -91,6 +91,26 @@ def test_ref_pattern_allows_file_path(schema: str, ref: str) -> None:
     assert list(structure_problems(SIZE, ref, {"$ref": "#/$defs/ref", "$defs": defs})) == []
 
 
+@pytest.mark.parametrize("schema", ["contract.schema.json", "values.schema.json"])
+@pytest.mark.parametrize(
+    "ref",
+    [
+        "components/Text",
+        "/components/text/Text",
+        "components/text/Text.json",
+        "../text/Text",
+        "components/text/Definitions/TextColor",
+    ],
+)
+def test_ref_pattern_rejects_malformed(schema: str, ref: str) -> None:
+    defs = json.loads((ROOT / "schemas" / schema).read_text(encoding="utf-8"))["$defs"]
+    pattern = defs["ref"]["pattern"]
+
+    assert [str(problem) for problem in structure_problems(SIZE, ref, {"$ref": "#/$defs/ref", "$defs": defs})] == [
+        f"{SIZE}: корень: {ref!r} does not match {pattern!r}"
+    ]
+
+
 def test_layout_names_first_different_line(root: Path) -> None:
     write(root, CHECKLIST, json.dumps({"items": [ITEM]}, ensure_ascii=False, indent=4) + "\n")
 

@@ -89,6 +89,12 @@ def test_name_and_unused_helper() -> None:
     ]
 
 
+def test_nested_helper_referenced_by_name() -> None:
+    step = ("contracts/foundation/size/definitions/steps/Step.json", {"type": "string"})
+
+    assert report(size(prop("step", **{"$ref": "Step"})), step) == []
+
+
 @pytest.mark.parametrize(
     "other", ["contracts/components/text/definitions/Size.json", "contracts/foundation/size/definitions/Size.json"]
 )
@@ -114,6 +120,25 @@ def test_ref_format_and_target() -> None:
             "(docs/project/contracts/format.md, «Ссылки на другие контракты»)"
         ),
         f"{SIZE}: $ref «Lost»: контракт не найден",
+    ]
+
+
+@pytest.mark.parametrize(
+    "ref",
+    [
+        "components/Text",
+        "/components/text/Text",
+        "components/text/Text.json",
+        "../text/Text",
+        "components/text/Definitions/TextColor",
+    ],
+)
+def test_ref_format_rejected(ref: str) -> None:
+    assert [str(problem) for problem in check_refs(repo((SIZE, {"oneOf": [{"$ref": ref}]})))] == [
+        (
+            f"{SIZE}: $ref «{ref}»: имя контракта или идентификатор — путь файла от contracts/ без .json "
+            "(docs/project/contracts/format.md, «Ссылки на другие контракты»)"
+        )
     ]
 
 
