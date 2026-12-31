@@ -141,7 +141,7 @@
   - [x] Приёмка
 - PR 6: сгенерированную отрисовку проверяет detekt
   - [x] Задача 11: `Render` — ветка в одну строку
-  - [ ] Задача 12: спека отрисовки — один `withGivens`
+  - [x] Задача 12: спека отрисовки — один `withGivens`
   - [ ] Задача 13: detekt и явный `public` в `renderers`
   - [ ] Задача 14: CI собирает Kotlin при правке `.editorconfig`
   - [ ] Приёмка
@@ -3026,7 +3026,7 @@
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `RenderersSpecOutput.kt` — случай в одну строку; `SampleRoles.kt` — объект `SampleJson`; `RenderCallsEmitter.kt` — `internal`
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/`: `GeneratorSpecData.kt`, `emitting/RenderersSpecOutputSpecData.kt` — новый вид спеки
 
-- [ ] 1. Падающий тест: случай образца — одна строка, роли — в `SampleJson`
+- [x] 1. Падающий тест: случай образца — одна строка, роли — в `SampleJson`
 
   `RenderersSpecOutputSpecData.kt`
   ```diff
@@ -3299,8 +3299,8 @@
            TextFile(
                path = "io/github/nakulov/uidesign/core/component/ComponentRenderCalls.kt",
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersSpecOutputSpec*' --tests '*GeneratorSpec*'` — падают случаи с базовой моделью в `RenderersSpecOutputSpec` (`AssertionFailedError`: нет `SampleJson.kt`) и случай отрисовки в `GeneratorSpec` (`MockKException`)
-- [ ] 3. Код: тестовые роли и видимость
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersSpecOutputSpec*' --tests '*GeneratorSpec*'` — падают случаи с базовой моделью в `RenderersSpecOutputSpec` (`AssertionFailedError`: нет `SampleJson.kt`) и случай отрисовки в `GeneratorSpec` (`MockKException`)
+- [x] 3. Код: тестовые роли и видимость
 
   `RenderCallsEmitter.kt`
   ```diff
@@ -3337,7 +3337,7 @@
   +
        fun getTypes(): List<TypeSpec> = roles.map { role -> getSampleRole(role) }
   ```
-- [ ] 4. Код: `RenderersSpecOutput.kt`
+- [x] 4. Код: `RenderersSpecOutput.kt`
 
   Константы формата
   ```diff
@@ -3471,10 +3471,10 @@
   +    private fun getRenderCheck(base: Declaration.BaseType, call: CodeBlock): CodeBlock = CodeBlock.of(
            RENDER_FORMAT,
   ```
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersSpecOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin :generator:check :renderers:check` — `BUILD SUCCESSFUL`: сгенерированная спека проверяет каждый образец
-- [ ] 8. Коммит — тест и код вместе
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersSpecOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
+- [x] 7. Запустить `kotlin/gradlew -p kotlin :generator:check :renderers:check` — `BUILD SUCCESSFUL`: сгенерированная спека проверяет каждый образец
+- [x] 8. Коммит — тест и код вместе
 
 ### Задача 13: detekt и явный `public` в `renderers`
 - Изменить: `kotlin/renderers/build.gradle.kts:91`, `:140` — `explicitApi()`, конфиг вместо исключения

@@ -146,13 +146,25 @@ internal data class ComponentRenderContext(
     public val interactionConsumer: (Interaction) -> Unit,
 )
 """
+const val BOX_SAMPLE_JSON_KOTLIN = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign
+
+import io.github.nakulov.uidesign.runtime.JsonPayload
+import kotlinx.serialization.json.Json
+
+internal object SampleJson {
+    public val json: Json = UiDesignJson {
+                payload<JsonPayload>()
+            }
+}
+"""
 const val BOX_RENDER_CALLS_KOTLIN = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.component
 
 import androidx.compose.ui.Modifier
 import io.github.nakulov.uidesign.runtime.Interaction
 
-public interface ComponentRenderCalls {
+internal interface ComponentRenderCalls {
     public fun box(
         component: Component,
         modifier: Modifier,
@@ -174,7 +186,7 @@ import androidx.compose.ui.Modifier
 import io.github.nakulov.uidesign.components.box.Box
 import io.github.nakulov.uidesign.runtime.Interaction
 
-public class ComponentRenderersBridge(
+internal class ComponentRenderersBridge(
     private val calls: ComponentRenderCalls,
 ) : ComponentRenderers {
     @Composable
@@ -209,12 +221,13 @@ package io.github.nakulov.uidesign.core.component
 
 import androidx.compose.ui.Modifier
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.then
-import io.github.nakulov.uidesign.UiDesignJson
+import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.uidesign.SampleJson
 import io.github.nakulov.uidesign.composeOnce
 import io.github.nakulov.uidesign.readSample
 import io.github.nakulov.uidesign.runtime.Interaction
-import io.github.nakulov.uidesign.runtime.JsonPayload
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
@@ -223,20 +236,36 @@ import io.mockk.verifySequence
 public class ComponentRenderersSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
-    val json = UiDesignJson {
-        payload<JsonPayload>()
-    }
+    val json = SampleJson.json
     val modifier: Modifier = object : Modifier.Element {}
     val interactionConsumer = mockk<(Interaction) -> Unit>()
     val calls = mockk<ComponentRenderCalls>(relaxUnitFun = true)
     val renderers = ComponentRenderersBridge(calls)
+    val boxConsumer = { component: Component ->
+        calls.box(
+            component,
+            modifier,
+            interactionConsumer,
+        )
+    }
 
-    given(name = "components/box/samples/min.json") {
-        val component = json.readSample<Component>(resource = "components/box/samples/min.json")
+    withGivens(
+        nameFn = { case -> "Render: ${'$'}{case.arg1}" },
+        case(arg1 = "components/box/samples/min.json", arg2 = boxConsumer),
+    ) { resource, callConsumer ->
+        val component = json.readSample<Component>(resource)
         `when` {
-            composeOnce { renderers.Render(component, modifier, interactionConsumer) }
+            composeOnce {
+                renderers.Render(
+                    component,
+                    modifier,
+                    interactionConsumer,
+                )
+            }
             then {
-                verifySequence { calls.box(component, modifier, interactionConsumer) }
+                verifySequence {
+                    callConsumer(component)
+                }
             }
         }
     }
@@ -245,9 +274,21 @@ public class ComponentRenderersSpec : BehaviorSpec({
         val sample = json.readSample<Component>(resource = "components/box/samples/min.json")
         val component = object : Component by sample {}
         `when` {
-            composeOnce { renderers.Render(component, modifier, interactionConsumer) }
+            composeOnce {
+                renderers.Render(
+                    component,
+                    modifier,
+                    interactionConsumer,
+                )
+            }
             then {
-                verifySequence { calls.other(component, modifier, interactionConsumer) }
+                verifySequence {
+                    calls.other(
+                        component,
+                        modifier,
+                        interactionConsumer,
+                    )
+                }
             }
         }
     }
@@ -277,6 +318,7 @@ internal fun makeRenderersOutput(): List<TextFile> {
 
 internal fun makeRenderersTestOutput(): List<TextFile> {
     return listOf(
+        TextFile(path = "io/github/nakulov/uidesign/SampleJson.kt", text = BOX_SAMPLE_JSON_KOTLIN),
         TextFile(
             path = "io/github/nakulov/uidesign/core/component/ComponentRenderCalls.kt",
             text = BOX_RENDER_CALLS_KOTLIN,

@@ -7,6 +7,7 @@ import io.github.nakulov.uidesign.generator.linking.TypeUse
 import io.github.nakulov.uidesign.generator.reading.Constructs
 
 const val SAMPLE_TINT_PATH = "io/github/nakulov/uidesign/SampleTint.kt"
+const val SAMPLE_JSON_PATH = "io/github/nakulov/uidesign/SampleJson.kt"
 const val RENDER_CALLS_PATH = "io/github/nakulov/uidesign/core/component/ComponentRenderCalls.kt"
 const val RENDERERS_BRIDGE_PATH = "io/github/nakulov/uidesign/core/component/ComponentRenderersBridge.kt"
 const val RENDERERS_SPEC_PATH = "io/github/nakulov/uidesign/core/component/ComponentRenderersSpec.kt"
@@ -15,13 +16,42 @@ const val LAYOUT_CONTRACT_PATH = "core/layout/Layout.json"
 const val LAYOUT_SAMPLE_PATH = "core/layout/samples/min.json"
 const val RENDERED_DIVIDER_ENTITY = "components/divider"
 const val RENDERED_DIVIDER_TYPE = "Divider"
+const val SAMPLE_JSON_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign
+
+import io.github.nakulov.uidesign.foundation.color.tints
+import io.github.nakulov.uidesign.runtime.JsonPayload
+import kotlinx.serialization.json.Json
+
+internal object SampleJson {
+    public val json: Json = UiDesignJson {
+                tints(
+                    SampleTint(name = "warm"),
+                    SampleTint(name = "cold"),
+                )
+                payload<JsonPayload>()
+            }
+}
+"""
+const val OTHER_SAMPLE_JSON_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign
+
+import io.github.nakulov.uidesign.runtime.JsonPayload
+import kotlinx.serialization.json.Json
+
+internal object SampleJson {
+    public val json: Json = UiDesignJson {
+                payload<JsonPayload>()
+            }
+}
+"""
 const val RENDER_CALLS_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.component
 
 import androidx.compose.ui.Modifier
 import io.github.nakulov.uidesign.runtime.Interaction
 
-public interface ComponentRenderCalls {
+internal interface ComponentRenderCalls {
     public fun box(
         component: Component,
         modifier: Modifier,
@@ -57,7 +87,7 @@ import io.github.nakulov.uidesign.components.card.Card
 import io.github.nakulov.uidesign.components.divider.Divider
 import io.github.nakulov.uidesign.runtime.Interaction
 
-public class ComponentRenderersBridge(
+internal class ComponentRenderersBridge(
     private val calls: ComponentRenderCalls,
 ) : ComponentRenderers {
     @Composable
@@ -118,14 +148,13 @@ package io.github.nakulov.uidesign.core.component
 
 import androidx.compose.ui.Modifier
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.then
-import io.github.nakulov.uidesign.SampleTint
-import io.github.nakulov.uidesign.UiDesignJson
+import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.uidesign.SampleJson
 import io.github.nakulov.uidesign.composeOnce
-import io.github.nakulov.uidesign.foundation.color.tints
 import io.github.nakulov.uidesign.readSample
 import io.github.nakulov.uidesign.runtime.Interaction
-import io.github.nakulov.uidesign.runtime.JsonPayload
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
@@ -134,44 +163,45 @@ import io.mockk.verifySequence
 public class ComponentRenderersSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
-    val json = UiDesignJson {
-        tints(
-            SampleTint(name = "warm"),
-            SampleTint(name = "cold"),
-        )
-        payload<JsonPayload>()
-    }
+    val json = SampleJson.json
     val modifier: Modifier = object : Modifier.Element {}
     val interactionConsumer = mockk<(Interaction) -> Unit>()
     val calls = mockk<ComponentRenderCalls>(relaxUnitFun = true)
     val renderers = ComponentRenderersBridge(calls)
-
-    given(name = "components/box/samples/max.json") {
-        val component = json.readSample<Component>(resource = "components/box/samples/max.json")
-        `when` {
-            composeOnce { renderers.Render(component, modifier, interactionConsumer) }
-            then {
-                verifySequence { calls.box(component, modifier, interactionConsumer) }
-            }
-        }
+    val boxConsumer = { component: Component ->
+        calls.box(
+            component,
+            modifier,
+            interactionConsumer,
+        )
+    }
+    val cardConsumer = { component: Component ->
+        calls.card(
+            component,
+            modifier,
+            interactionConsumer,
+        )
     }
 
-    given(name = "components/card/samples/min.json") {
-        val component = json.readSample<Component>(resource = "components/card/samples/min.json")
+    withGivens(
+        nameFn = { case -> "Render: ${'$'}{case.arg1}" },
+        case(arg1 = "components/box/samples/max.json", arg2 = boxConsumer),
+        case(arg1 = "components/card/samples/min.json", arg2 = cardConsumer),
+        case(arg1 = "components/card/samples/wide.json", arg2 = cardConsumer),
+    ) { resource, callConsumer ->
+        val component = json.readSample<Component>(resource)
         `when` {
-            composeOnce { renderers.Render(component, modifier, interactionConsumer) }
-            then {
-                verifySequence { calls.card(component, modifier, interactionConsumer) }
+            composeOnce {
+                renderers.Render(
+                    component,
+                    modifier,
+                    interactionConsumer,
+                )
             }
-        }
-    }
-
-    given(name = "components/card/samples/wide.json") {
-        val component = json.readSample<Component>(resource = "components/card/samples/wide.json")
-        `when` {
-            composeOnce { renderers.Render(component, modifier, interactionConsumer) }
             then {
-                verifySequence { calls.card(component, modifier, interactionConsumer) }
+                verifySequence {
+                    callConsumer(component)
+                }
             }
         }
     }
@@ -180,9 +210,21 @@ public class ComponentRenderersSpec : BehaviorSpec({
         val sample = json.readSample<Component>(resource = "components/box/samples/max.json")
         val component = object : Component by sample {}
         `when` {
-            composeOnce { renderers.Render(component, modifier, interactionConsumer) }
+            composeOnce {
+                renderers.Render(
+                    component,
+                    modifier,
+                    interactionConsumer,
+                )
+            }
             then {
-                verifySequence { calls.other(component, modifier, interactionConsumer) }
+                verifySequence {
+                    calls.other(
+                        component,
+                        modifier,
+                        interactionConsumer,
+                    )
+                }
             }
         }
     }
@@ -194,7 +236,7 @@ package io.github.nakulov.uidesign.core.component
 import androidx.compose.ui.Modifier
 import io.github.nakulov.uidesign.runtime.Interaction
 
-public interface ComponentRenderCalls {
+internal interface ComponentRenderCalls {
     public fun other(
         component: Component,
         modifier: Modifier,
@@ -209,7 +251,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import io.github.nakulov.uidesign.runtime.Interaction
 
-public class ComponentRenderersBridge(
+internal class ComponentRenderersBridge(
     private val calls: ComponentRenderCalls,
 ) : ComponentRenderers {
     @Composable
@@ -230,9 +272,8 @@ const val OTHER_RENDERERS_SPEC_TEXT = """// Сгенерировано из cont
 package io.github.nakulov.uidesign.core.component
 
 import androidx.compose.ui.Modifier
-import io.github.nakulov.uidesign.UiDesignJson
+import io.github.nakulov.uidesign.SampleJson
 import io.github.nakulov.uidesign.runtime.Interaction
-import io.github.nakulov.uidesign.runtime.JsonPayload
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
@@ -240,9 +281,7 @@ import io.mockk.mockk
 public class ComponentRenderersSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
-    val json = UiDesignJson {
-        payload<JsonPayload>()
-    }
+    val json = SampleJson.json
     val modifier: Modifier = object : Modifier.Element {}
     val interactionConsumer = mockk<(Interaction) -> Unit>()
     val calls = mockk<ComponentRenderCalls>(relaxUnitFun = true)
@@ -292,6 +331,7 @@ internal fun makeBaseContractPaths(): List<String> {
 
 internal fun makeRenderSpecFiles(): List<TextFile> {
     return listOf(
+        TextFile(path = SAMPLE_JSON_PATH, text = SAMPLE_JSON_TEXT),
         TextFile(path = SAMPLE_TINT_PATH, text = SAMPLE_TINT_TEXT),
         TextFile(path = RENDER_CALLS_PATH, text = RENDER_CALLS_TEXT),
         TextFile(path = RENDERERS_BRIDGE_PATH, text = RENDERERS_BRIDGE_TEXT),
@@ -301,6 +341,7 @@ internal fun makeRenderSpecFiles(): List<TextFile> {
 
 internal fun makeOtherSpecFiles(): List<TextFile> {
     return listOf(
+        TextFile(path = SAMPLE_JSON_PATH, text = OTHER_SAMPLE_JSON_TEXT),
         TextFile(path = RENDER_CALLS_PATH, text = OTHER_RENDER_CALLS_TEXT),
         TextFile(path = RENDERERS_BRIDGE_PATH, text = OTHER_RENDERERS_BRIDGE_TEXT),
         TextFile(path = RENDERERS_SPEC_PATH, text = OTHER_RENDERERS_SPEC_TEXT),
