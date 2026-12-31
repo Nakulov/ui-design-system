@@ -1,10 +1,15 @@
 package io.github.nakulov.uidesign.generator
 
+import io.github.nakulov.uidesign.generator.emitting.OTHER_SAMPLE_JSON_TEXT
+import io.github.nakulov.uidesign.generator.emitting.RENDER_CONTEXT_PATH
+import io.github.nakulov.uidesign.generator.emitting.RENDER_CONTEXT_TEXT
 import io.github.nakulov.uidesign.generator.files.SCHEMA_FILE_NAME
 import io.github.nakulov.uidesign.generator.files.TextFile
 import io.github.nakulov.uidesign.generator.reading.Constructs
 import io.github.nakulov.uidesign.generator.reading.Problem
+import io.github.nakulov.uidesign.generator.emitting.SAMPLE_JSON_PATH as SAMPLE_JSON_KOTLIN_PATH
 
+const val FORMATTING_MESSAGE = "io/example/Formatted.kt: вывод генератора не разобран"
 const val SAMPLE_PATH = "core/sample/Sample.json"
 const val SAMPLE_JSON_PATH = "core/sample/samples/min.json"
 const val SAMPLE_JSON = """{"value": 0}"""
@@ -133,29 +138,6 @@ private fun ComponentRenderers.RenderOther(component: Component, context: Compon
         context.modifier,
         context.interactionConsumer,
     )
-}
-"""
-const val BOX_RENDER_CONTEXT_KOTLIN = """// Сгенерировано из contracts/: не править.
-package io.github.nakulov.uidesign.core.component
-
-import androidx.compose.ui.Modifier
-import io.github.nakulov.uidesign.runtime.Interaction
-
-internal data class ComponentRenderContext(
-    public val modifier: Modifier,
-    public val interactionConsumer: (Interaction) -> Unit,
-)
-"""
-const val BOX_SAMPLE_JSON_KOTLIN = """// Сгенерировано из contracts/: не править.
-package io.github.nakulov.uidesign
-
-import io.github.nakulov.uidesign.runtime.JsonPayload
-import kotlinx.serialization.json.Json
-
-internal object SampleJson {
-    public val json: Json = UiDesignJson {
-                payload<JsonPayload>()
-            }
 }
 """
 const val BOX_RENDER_CALLS_KOTLIN = """// Сгенерировано из contracts/: не править.
@@ -305,10 +287,7 @@ internal fun makeRenderedContracts(): List<TextFile> {
 
 internal fun makeRenderersOutput(): List<TextFile> {
     return listOf(
-        TextFile(
-            path = "io/github/nakulov/uidesign/core/component/ComponentRenderContext.kt",
-            text = BOX_RENDER_CONTEXT_KOTLIN,
-        ),
+        TextFile(path = RENDER_CONTEXT_PATH, text = RENDER_CONTEXT_TEXT),
         TextFile(
             path = "io/github/nakulov/uidesign/core/component/ComponentRenderers.kt",
             text = BOX_RENDERERS_KOTLIN,
@@ -318,7 +297,7 @@ internal fun makeRenderersOutput(): List<TextFile> {
 
 internal fun makeRenderersTestOutput(): List<TextFile> {
     return listOf(
-        TextFile(path = "io/github/nakulov/uidesign/SampleJson.kt", text = BOX_SAMPLE_JSON_KOTLIN),
+        TextFile(path = SAMPLE_JSON_KOTLIN_PATH, text = OTHER_SAMPLE_JSON_TEXT),
         TextFile(
             path = "io/github/nakulov/uidesign/core/component/ComponentRenderCalls.kt",
             text = BOX_RENDER_CALLS_KOTLIN,

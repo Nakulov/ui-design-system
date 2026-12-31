@@ -8,6 +8,7 @@ import io.github.nakulov.uidesign.generator.linking.Release
 
 private const val DOCUMENTATION_CLASS = "Documentation"
 private const val DESCRIPTION_FORMAT = "description·=·%L"
+private const val WRAPPED_DESCRIPTION_FORMAT = "\n⇥description·=·%L,\n⇤"
 private const val BEHAVIOR_FORMAT = "behavior·=·%L"
 private const val RELEASE_CLASS = "Release"
 private const val PLATFORM_CLASS = "Platform"
@@ -42,17 +43,24 @@ internal class DocumentationAnnotations(
     }
 
     private fun getDocumentation(description: String, documentation: Documentation): AnnotationSpec {
+        val parts = getDescriptionParts(description)
+        val behavior = documentation.behavior
+        // Единственный член аннотации KotlinPoet пишет в одной строке с её именем, и ktlint перенёс бы описание из
+        // частей после `=`.
+        val format = if (parts.size > 1 && behavior == null) {
+            WRAPPED_DESCRIPTION_FORMAT
+        } else {
+            DESCRIPTION_FORMAT
+        }
         val builder = AnnotationSpec.builder(names.getDocumentationClass(DOCUMENTATION_CLASS))
-            .addMember(DESCRIPTION_FORMAT, getDescription(description))
-        documentation.behavior
-            ?.let { behavior -> builder.addMember(BEHAVIOR_FORMAT, getRawString(behavior)) }
+            .addMember(format, parts.joinToCode(separator = PART_SEPARATOR))
+        behavior?.let { text -> builder.addMember(BEHAVIOR_FORMAT, getRawString(text)) }
         return builder.build()
     }
 
-    private fun getDescription(text: String): CodeBlock = DESCRIPTION_PART.findAll(text)
+    private fun getDescriptionParts(text: String): List<CodeBlock> = DESCRIPTION_PART.findAll(text)
         .map { part -> CodeBlock.of(KotlinNames.STRING_FORMAT, part.value) }
         .toList()
-        .joinToCode(separator = PART_SEPARATOR)
 
     // В сырой строке `\` не экранирует: `$` и `"""` — вставкой константы; `·` KotlinPoet заменил бы пробелом.
     private fun getRawString(text: String): String {

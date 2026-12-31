@@ -1,5 +1,6 @@
 package io.github.nakulov.uidesign.generator
 
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.uidesign.generator.emitting.OUTPUT_PACKAGE
@@ -49,6 +50,26 @@ class GeneratorSpec : BehaviorSpec({
                     formatter.format(makeSampleTestOutput())
                     files.replaceOutput(makeFormattedOutput())
                     files.replaceTestOutput(makeFormattedTestOutput())
+                }
+            }
+        }
+    }
+
+    given(name = "сбой форматирования тестового вывода: исключение вышло наружу, вывод не тронут") {
+        every { files.readContracts() } returns makeSampleContracts()
+        every { formatter.format(makeSampleOutput()) } returns makeFormattedOutput()
+        every { formatter.format(makeSampleTestOutput()) } throws IllegalStateException(FORMATTING_MESSAGE)
+        `when` {
+            shouldThrowWithMessageTest<IllegalStateException>(message = FORMATTING_MESSAGE) {
+                generator.generate()
+            }
+            then {
+                verifySequence {
+                    files.readSchema()
+                    files.readContracts()
+                    files.readThemes()
+                    formatter.format(makeSampleOutput())
+                    formatter.format(makeSampleTestOutput())
                 }
             }
         }

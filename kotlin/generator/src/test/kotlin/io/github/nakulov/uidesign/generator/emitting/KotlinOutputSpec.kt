@@ -19,6 +19,11 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile(), makePercentFile()),
         ),
         case(
+            arg1 = "границы −1 и 2 — в условии, 3 и дробная у необязательного поля — константы",
+            arg2 = listOf(makeGridDeclaration()),
+            arg3 = listOf(makeEntryFile(), makeGridFile()),
+        ),
+        case(
             arg1 = "границы одноимённых полей вариантов — константы с именем варианта",
             arg2 = listOf(makePeriodDeclaration()),
             arg3 = listOf(
@@ -60,6 +65,11 @@ class KotlinOutputSpec : BehaviorSpec({
                 makeTintRegistrationFile(),
                 makeTintSerializerFile(),
             ),
+        ),
+        case(
+            arg1 = "роль без custom — без файла custom и без CustomRole в регистрации",
+            arg2 = listOf(makeShadeDeclaration()),
+            arg3 = listOf(makeEntryFile()) + makeShadeFiles(),
         ),
         case(
             arg1 = "реализация базовой модели",
@@ -137,9 +147,19 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile(), makeTileInteractionFile()),
         ),
         case(
+            arg1 = "взаимодействие с булевым результатом — isValue",
+            arg2 = listOf(makeSwitchInteractionDeclaration()),
+            arg3 = listOf(makeEntryFile(), makeSwitchInteractionFile()),
+        ),
+        case(
             arg1 = "документация — аннотация типа и поля, текст в ней совпадает с исходным, длинный — по частям",
             arg2 = listOf(makeNoteDeclaration()),
             arg3 = listOf(makeEntryFile(), makeNoteFile()),
+        ),
+        case(
+            arg1 = "описание на пороге длины части и слово длиннее части — текст не теряется",
+            arg2 = listOf(makeCaptionDeclaration()),
+            arg3 = listOf(makeEntryFile(), makeCaptionFile()),
         ),
         case(
             arg1 = "описание — аннотация варианта oneOf, варианта открытого oneOf и значения перечисления",
