@@ -143,7 +143,7 @@
   - [x] Задача 11: `Render` — ветка в одну строку
   - [x] Задача 12: спека отрисовки — один `withGivens`
   - [x] Задача 13: detekt и явный `public` в `renderers`
-  - [ ] Задача 14: CI собирает Kotlin при правке `.editorconfig`
+  - [x] Задача 14: CI собирает Kotlin при правке `.editorconfig`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -3546,14 +3546,14 @@
 
 Тест: не применим — настройка CI и текст.
 
-- [ ] 1. `.github/workflows/check.yml`, шаг «Нужны ли модели Kotlin»: в списке путей `git diff --name-only` заменить `contracts schemas themes kotlin .github/workflows/check.yml` на `contracts schemas themes kotlin .editorconfig .github/workflows/check.yml`
-- [ ] 2. `docs/project/README.md`, «Команды»: «`contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`» заменить на «`contracts/`, `schemas/`, `themes/`, `kotlin/`, `.editorconfig` или `check.yml`»
-- [ ] 3. `docs/project/architecture/README.md`
+- [x] 1. `.github/workflows/check.yml`, шаг «Нужны ли модели Kotlin»: в списке путей `git diff --name-only` заменить `contracts schemas themes kotlin .github/workflows/check.yml` на `contracts schemas themes kotlin .editorconfig .github/workflows/check.yml`
+- [x] 2. `docs/project/README.md`, «Команды»: «`contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`» заменить на «`contracts/`, `schemas/`, `themes/`, `kotlin/`, `.editorconfig` или `check.yml`»
+- [x] 3. `docs/project/architecture/README.md`
   - Схема, обе строки с `kotlin/generator`: `contracts/ + schemas/ + themes/default →` заменить на `contracts/ + schemas/ + themes/default + .editorconfig →`
   - «Каталоги», строка `kotlin/`, последняя колонка: «`contracts/`, `schemas/`, имена ролей `themes/default/*.values.json`» дополнить «, `.editorconfig`»
   - «Правила», пункт о `kotlin/`: «читает `contracts/`, `schemas/` и имена ролей `themes/default/*.values.json` и ничего в них не пишет» заменить на «читает `contracts/`, `schemas/`, имена ролей `themes/default/*.values.json` и `.editorconfig` и ничего в них не пишет»
-- [ ] 4. Запустить `grep -q "themes kotlin .editorconfig" .github/workflows/check.yml` — код выхода 0
-- [ ] 5. Коммит
+- [x] 4. Запустить `grep -q "themes kotlin .editorconfig" .github/workflows/check.yml` — код выхода 0
+- [x] 5. Коммит
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
