@@ -119,7 +119,7 @@
   - [x] Задача 5: ссылка с `/` — путь любой глубины в схемах и проверке
   - [x] Приёмка
 - PR 3: генератор берёт идентификатор и пакет из пути файла
-  - [ ] Задача 6: `ContractSource.entity` — два сегмента
+  - [x] Задача 6: `ContractSource.entity` — два сегмента
   - [ ] Задача 7: `ContractIndex` — поиск по сущности и имени
   - [ ] Задача 8: `ContractReader` — идентификатор — путь файла
   - [ ] Приёмка
@@ -659,7 +659,7 @@
 - Изменить: `kotlin/generator/src/test/.../reading/ContractSourceSpec.kt`, `ContractSourceSpecData.kt` — идентификаторы с `definitions/`
 
 <!-- Изменение поведения -->
-- [ ] 1. Падающий тест. `ContractSourceSpecData.kt`: `SOURCE_HELPER_ID = "components/text/definitions/TextColor"`, новые константы:
+- [x] 1. Падающий тест. `ContractSourceSpecData.kt`: `SOURCE_HELPER_ID = "components/text/definitions/TextColor"`, новые константы:
   ```kotlin
   const val SOURCE_NESTED_ID = "components/text/definitions/rich/TextRichColor"
   const val SOURCE_DEFINITIONS = "components/text/definitions"
@@ -700,8 +700,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractSourceSpec*'` — падает: `сущность: components/text/definitions/TextColor` — `expected:<"components/text"> but was:<"components/text/definitions">`
-- [ ] 3. Минимальный код: `ContractSource.kt` — файл целиком:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractSourceSpec*'` — падает: `сущность: components/text/definitions/TextColor` — `expected:<"components/text"> but was:<"components/text/definitions">`
+- [x] 3. Минимальный код: `ContractSource.kt` — файл целиком:
   ```kotlin
   package io.github.nakulov.uidesign.generator.reading
 
@@ -709,7 +709,8 @@
   private const val ENTITY_SEGMENTS = 2
 
   // Прочитанный контракт: идентификатор — путь файла от contracts/ без `.json`, как у ссылок формата
-  // (`components/text/definitions/TextColor`); `behavior` — раздел «Поведение» README сущности, только у главного контракта.
+  // (`components/text/definitions/TextColor`); `behavior` — раздел «Поведение» README сущности,
+  // только у главного контракта.
   internal data class ContractSource(
       val id: String,
       val root: Node,
@@ -731,10 +732,10 @@
           get() = id.substringAfterLast(ID_SEPARATOR)
   }
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто: у идентификаторов из трёх сегментов сущность прежняя
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто: у идентификаторов из трёх сегментов сущность прежняя
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 7: `ContractIndex` — поиск по сущности и имени
 - Изменить: `kotlin/generator/.../linking/ContractIndex.kt:12-17,41-45` — `byEntityName`, `findSource`, без `getId`
