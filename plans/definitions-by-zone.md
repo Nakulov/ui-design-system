@@ -104,7 +104,7 @@ PR 2:
   - [x] Приёмка
 - PR 2: определения восьми сущностей разложены по зонам
   - [x] Задача 4: Container
-  - [ ] Задача 5: ScrollList
+  - [x] Задача 5: ScrollList
   - [ ] Задача 6: Text
   - [ ] Задача 7: TextField
   - [ ] Задача 8: Layout, Appearance, Component
@@ -368,9 +368,9 @@ PR 2:
 | `gridElement/` | `ScrollListGridElement`, `ScrollListGridItem` |
 | `gridElement/span/` | `ScrollListGridSpan`, `ScrollListGridSpanMode` |
 
-- [ ] 1. `mkdir -p` четырёх каталогов; `git mv` по таблице.
-- [ ] 2. Запустить `python3 tools/sync.py` — `обновлён .idea/jsonSchemas.xml`; `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
-- [ ] 3. Коммит — «Определения ScrollList разложены по зонам».
+- [x] 1. `mkdir -p` четырёх каталогов; `git mv` по таблице.
+- [x] 2. Запустить `python3 tools/sync.py` — `обновлён .idea/jsonSchemas.xml`; `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
+- [x] 3. Коммит — «Определения ScrollList разложены по зонам».
 
 ### Задача 6: Text
 - Перенести: 7 файлов `contracts/components/text/definitions/`

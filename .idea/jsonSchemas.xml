@@ -135,59 +135,59 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListContent.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListElement.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListGridElement.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListGridItem.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListGridSpan.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListGridSpanMode.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
                     <option name="path" value="contracts/components/scrollList/definitions/ScrollListGridTracks.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListHeader.json" />
+                    <option name="path" value="contracts/components/scrollList/definitions/content/ScrollListContent.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListHorizontal.json" />
+                    <option name="path" value="contracts/components/scrollList/definitions/content/ScrollListHorizontal.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListHorizontalGrid.json" />
+                    <option name="path" value="contracts/components/scrollList/definitions/content/ScrollListHorizontalGrid.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListItem.json" />
+                    <option name="path" value="contracts/components/scrollList/definitions/content/ScrollListPager.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListPager.json" />
+                    <option name="path" value="contracts/components/scrollList/definitions/content/ScrollListVertical.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListVertical.json" />
+                    <option name="path" value="contracts/components/scrollList/definitions/content/ScrollListVerticalGrid.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/scrollList/definitions/ScrollListVerticalGrid.json" />
+                    <option name="path" value="contracts/components/scrollList/definitions/element/ScrollListElement.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/scrollList/definitions/element/ScrollListHeader.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/scrollList/definitions/element/ScrollListItem.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/scrollList/definitions/gridElement/ScrollListGridElement.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/scrollList/definitions/gridElement/ScrollListGridItem.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/scrollList/definitions/gridElement/span/ScrollListGridSpan.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/components/scrollList/definitions/gridElement/span/ScrollListGridSpanMode.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>

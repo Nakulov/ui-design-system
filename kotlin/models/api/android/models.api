@@ -1062,23 +1062,23 @@ public final class io/github/nakulov/uidesign/components/pressable/definitions/P
 
 public final class io/github/nakulov/uidesign/components/scrolllist/ScrollList : io/github/nakulov/uidesign/core/component/Component {
 	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/ScrollList$Companion;
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public final fun component2 ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public final fun component3 ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public final fun component4 ()Lio/github/nakulov/uidesign/core/padding/Padding;
-	public final fun component5 ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent;
+	public final fun component5 ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;
 	public final fun component6-PX93sns ()Ljava/lang/String;
 	public final fun component7-BlyI_eU ()Ljava/lang/String;
 	public final fun component8 ()Ljava/util/List;
 	public final fun component9 ()Ljava/util/Set;
-	public final fun copy-lHlasaw (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;)Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;
-	public static synthetic fun copy-lHlasaw$default (Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;
+	public final fun copy-lHlasaw (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;)Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;
+	public static synthetic fun copy-lHlasaw$default (Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public synthetic fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance;
-	public final fun getContent ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent;
+	public final fun getContent ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;
 	public final fun getContentPadding ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public fun getEvents ()Ljava/util/Set;
 	public fun getId-PX93sns ()Ljava/lang/String;
@@ -1159,400 +1159,6 @@ public final class io/github/nakulov/uidesign/components/scrolllist/ScrollListIn
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Companion;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal$Companion;
-	public fun <init> ()V
-	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
-	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
-	public final fun component4 ()Z
-	public final fun component5 ()Z
-	public final fun component6 ()Ljava/util/List;
-	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
-	public final fun getChildren ()Ljava/util/List;
-	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
-	public fun hashCode ()I
-	public final fun isReversed ()Z
-	public final fun isSnapToItem ()Z
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalGrid : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalGrid$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ZLjava/util/List;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;
-	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component4 ()Z
-	public final fun component5 ()Ljava/util/List;
-	public final fun copy (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ZLjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalGrid;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalGrid;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ZLjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalGrid;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getChildren ()Ljava/util/List;
-	public final fun getColumnGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getRowGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getRows ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;
-	public fun hashCode ()I
-	public final fun isSnapToItem ()Z
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalGrid$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalGrid$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalGrid;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalGrid;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalGrid$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalPager : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalPager$Companion;
-	public fun <init> ()V
-	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component2 ()I
-	public final fun component3 ()Ljava/util/List;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalPager;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalPager;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalPager;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getChildren ()Ljava/util/List;
-	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getInitialPage ()I
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalPager$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalPager$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalPager;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalPager;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$HorizontalPager$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical$Companion;
-	public fun <init> ()V
-	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
-	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
-	public final fun component4 ()Z
-	public final fun component5 ()Z
-	public final fun component6 ()Ljava/util/List;
-	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
-	public final fun getChildren ()Ljava/util/List;
-	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
-	public fun hashCode ()I
-	public final fun isReversed ()Z
-	public final fun isSnapToItem ()Z
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalGrid : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalGrid$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Ljava/util/List;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;
-	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component4 ()Ljava/util/List;
-	public final fun copy (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Ljava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalGrid;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalGrid;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Ljava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalGrid;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getChildren ()Ljava/util/List;
-	public final fun getColumnGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getColumns ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;
-	public final fun getRowGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalGrid$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalGrid$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalGrid;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalGrid;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalGrid$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalPager : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalPager$Companion;
-	public fun <init> ()V
-	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component2 ()I
-	public final fun component3 ()Ljava/util/List;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalPager;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalPager;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalPager;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getChildren ()Ljava/util/List;
-	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getInitialPage ()I
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalPager$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalPager$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalPager;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalPager;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$VerticalPager$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContentSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContentSerializer;
-}
-
-public abstract interface class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Companion;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Header : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Header$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/core/component/Component;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun copy (Lio/github/nakulov/uidesign/core/component/Component;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Header;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Header;Lio/github/nakulov/uidesign/core/component/Component;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Header;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getComponent ()Lio/github/nakulov/uidesign/core/component/Component;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Header$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Header$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Header;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Header;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Header$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Item : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Item$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Ljava/lang/Float;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun component2 ()Ljava/lang/Float;
-	public final fun copy (Lio/github/nakulov/uidesign/core/component/Component;Ljava/lang/Float;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Item;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Item;Lio/github/nakulov/uidesign/core/component/Component;Ljava/lang/Float;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Item;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getComponent ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun getViewportFraction ()Ljava/lang/Float;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Item$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Item$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Item;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Item;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElement$Item$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElementSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListElementSerializer;
-}
-
-public abstract interface class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Companion;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Header : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Header$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/core/component/Component;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun copy (Lio/github/nakulov/uidesign/core/component/Component;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Header;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Header;Lio/github/nakulov/uidesign/core/component/Component;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Header;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getComponent ()Lio/github/nakulov/uidesign/core/component/Component;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Header$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Header$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Header;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Header;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Header$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Item : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Item$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun component2 ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan;
-	public final fun copy (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Item;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Item;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Item;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getComponent ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun getSpan ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Item$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Item$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Item;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Item;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElement$Item$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElementSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridElementSerializer;
-}
-
-public abstract interface class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan {
-	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan$Companion;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan$Count : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan {
-	public fun <init> (I)V
-	public final fun component1 ()I
-	public final fun copy (I)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan$Count;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan$Count;IILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan$Count;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getValue ()I
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan$Full : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpan$Full;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpanSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridSpanSerializer;
-}
-
 public abstract interface class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks {
 	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks$Companion;
 }
@@ -1585,6 +1191,400 @@ public final class io/github/nakulov/uidesign/components/scrolllist/definitions/
 
 public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracksSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
 	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracksSerializer;
+}
+
+public abstract interface class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Companion;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Horizontal : io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Horizontal$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Horizontal;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Horizontal;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Horizontal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public fun hashCode ()I
+	public final fun isReversed ()Z
+	public final fun isSnapToItem ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Horizontal$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Horizontal$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Horizontal;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Horizontal;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Horizontal$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalGrid : io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalGrid$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ZLjava/util/List;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;
+	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ZLjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalGrid;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalGrid;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ZLjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalGrid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getColumnGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun getRowGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun getRows ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;
+	public fun hashCode ()I
+	public final fun isSnapToItem ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalGrid$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalGrid$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalGrid;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalGrid;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalGrid$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalPager : io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalPager$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalPager;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalPager;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalPager;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun getInitialPage ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalPager$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalPager$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalPager;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalPager;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$HorizontalPager$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Vertical : io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Vertical$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Vertical;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Vertical;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Vertical;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+	public fun hashCode ()I
+	public final fun isReversed ()Z
+	public final fun isSnapToItem ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Vertical$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Vertical$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Vertical;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Vertical;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$Vertical$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalGrid : io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalGrid$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Ljava/util/List;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;
+	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Ljava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalGrid;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalGrid;Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Ljava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalGrid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getColumnGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun getColumns ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListGridTracks;
+	public final fun getRowGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalGrid$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalGrid$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalGrid;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalGrid;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalGrid$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalPager : io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalPager$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalPager;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalPager;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalPager;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
+	public final fun getInitialPage ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalPager$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalPager$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalPager;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalPager;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent$VerticalPager$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContentSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContentSerializer;
+}
+
+public abstract interface class io/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Companion;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Header : io/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Header$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/core/component/Component;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun copy (Lio/github/nakulov/uidesign/core/component/Component;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Header;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Header;Lio/github/nakulov/uidesign/core/component/Component;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Header;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getComponent ()Lio/github/nakulov/uidesign/core/component/Component;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Header$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Header$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Header;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Header;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Header$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Item : io/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Item$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Ljava/lang/Float;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun copy (Lio/github/nakulov/uidesign/core/component/Component;Ljava/lang/Float;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Item;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Item;Lio/github/nakulov/uidesign/core/component/Component;Ljava/lang/Float;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Item;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getComponent ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun getViewportFraction ()Ljava/lang/Float;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Item$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Item$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Item;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Item;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElement$Item$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElementSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/element/ScrollListElementSerializer;
+}
+
+public abstract interface class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Companion;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Header : io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Header$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/core/component/Component;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun copy (Lio/github/nakulov/uidesign/core/component/Component;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Header;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Header;Lio/github/nakulov/uidesign/core/component/Component;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Header;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getComponent ()Lio/github/nakulov/uidesign/core/component/Component;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Header$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Header$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Header;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Header;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Header$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Item : io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Item$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun component2 ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan;
+	public final fun copy (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Item;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Item;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Item;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getComponent ()Lio/github/nakulov/uidesign/core/component/Component;
+	public final fun getSpan ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Item$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Item$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Item;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Item;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElement$Item$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElementSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/ScrollListGridElementSerializer;
+}
+
+public abstract interface class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan {
+	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan$Companion;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan$Count : io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan$Count;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan$Count;IILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan$Count;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan$Full : io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpan$Full;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpanSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/scrolllist/definitions/gridelement/span/ScrollListGridSpanSerializer;
 }
 
 public final class io/github/nakulov/uidesign/components/text/Text : io/github/nakulov/uidesign/core/component/Component {
