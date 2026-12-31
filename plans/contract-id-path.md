@@ -120,7 +120,7 @@
   - [x] Приёмка
 - PR 3: генератор берёт идентификатор и пакет из пути файла
   - [x] Задача 6: `ContractSource.entity` — два сегмента
-  - [ ] Задача 7: `ContractIndex` — поиск по сущности и имени
+  - [x] Задача 7: `ContractIndex` — поиск по сущности и имени
   - [ ] Задача 8: `ContractReader` — идентификатор — путь файла
   - [ ] Приёмка
 - PR 4: идентификатор контракта в Python и данных — точный путь
@@ -743,7 +743,7 @@
 - Создать: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/linking/ContractIndexSpecData.kt` — контракты с идентификаторами-путями
 
 <!-- Изменение поведения: findSource есть, тест компилируется на старом коде -->
-- [ ] 1. Падающий тест. `ContractIndexSpecData.kt`:
+- [x] 1. Падающий тест. `ContractIndexSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
@@ -819,10 +819,11 @@
       }
   })
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — падает на случаях `ссылка: TextColor`, `ссылка: TextRichColor`, `ссылка: components/text/TextColor`: `expected:<ContractSource(id=components/text/definitions/…)> but was:<null>`
-- [ ] 3. Минимальный код: в `ContractIndex.kt` после `byId`:
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — падает на случаях `ссылка: TextColor`, `ссылка: TextRichColor`, `ссылка: components/text/TextColor`: `expected:<ContractSource(id=components/text/definitions/…)> but was:<null>`
+- [x] 3. Минимальный код: в `ContractIndex.kt` после `byId`:
   ```kotlin
-      // Имена контрактов уникальны во всём contracts/ (files.md, «Структура каталогов»): пара «сущность + имя» однозначна.
+      // Имена контрактов уникальны во всём contracts/ (files.md, «Структура каталогов»):
+      // пара «сущность + имя» однозначна.
       private val byEntityName = sources.associateBy { source -> "${source.entity}/${source.name}" }
 
       fun findSource(from: ContractSource, ref: String): ContractSource? = if ('/' in ref) {
@@ -834,10 +835,10 @@
       }
   ```
   Прежний `findSource` и приватную `getId` удалить.
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто: идентификаторы генератора ещё из трёх сегментов
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто: идентификаторы генератора ещё из трёх сегментов
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 8: `ContractReader` — идентификатор — путь файла
 - Изменить: `kotlin/generator/.../reading/ContractReader.kt:7-12,20-22,48-56,58-82` — вложенные `definitions/`, идентификатор — путь
