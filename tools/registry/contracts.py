@@ -53,7 +53,7 @@ FRAMES = {CONTAINER, PRESSABLE, "components/scrollList/ScrollList"}
 # Объекты деревьев состояний: деревья одного объекта — состояния одного элемента
 # (contracts/components/pressable/definitions/PressableStates.json,
 # contracts/components/textField/definitions/TextFieldStates.json).
-STATE_TREES = {"components/pressable/PressableStates", "components/textField/TextFieldStates"}
+STATE_TREES = {"components/pressable/definitions/PressableStates", "components/textField/definitions/TextFieldStates"}
 SKIPPED = {"build", "figma-plugin", "kotlin"}  # верхние каталоги без контрактов
 LOWER_CAMEL = re.compile(r"[a-z][A-Za-z0-9]*")
 
@@ -186,7 +186,7 @@ def ref_id(file: Path, ref: str, files: frozenset[Path]) -> str:
         return ref
     area = scope(file)
     found = _contracts_by_name(files).get((area, ref)) if file.is_relative_to(CONTRACTS) else None
-    return f"{area}/{ref}" if found is None else f"{scope(ROOT / found)}/{found.stem}"
+    return f"{area}/{ref}" if found is None else file_id(ROOT / found)
 
 
 @cache
@@ -222,21 +222,16 @@ def theme_roles(values: Mapping[Path, Any]) -> dict[str, list[str]]:
 
 
 def id_path(ident: str, files: Collection[Path]) -> Path | None:
-    """Находит файл контракта: в корне сущности, в её definitions/ или вне contracts/.
+    """Находит файл контракта по идентификатору — пути файла от contracts/ или от корня без .json.
 
     Args:
-        ident: Идентификатор `<слой>/<сущность>/<Имя>`.
+        ident: Идентификатор контракта.
         files: Файлы репозитория, пути от его корня.
 
     Returns:
         Путь от корня репозитория или None, если файла нет.
     """
-    folder, _, name = ident.rpartition("/")
-    candidates = (
-        Path("contracts", folder, f"{name}.json"),
-        Path("contracts", folder, DEFINITIONS, f"{name}.json"),
-        Path(folder, f"{name}.json"),
-    )
+    candidates = (Path("contracts", f"{ident}.json"), Path(f"{ident}.json"))
     return next((path for path in candidates if path in files and is_contract(ROOT / path)), None)
 
 
@@ -326,12 +321,12 @@ class Contract:  # noqa: D101
     data: dict
 
     @property
-    def id(self):  # noqa: ANN201
-        """`<слой>/<сущность>/<Имя>` без корня и definitions/; вне contracts/ — путь от корня.
+    def id(self) -> str:
+        """Путь файла без .json от contracts/, вне contracts/ — от корня репозитория.
 
         Идентификация объектов: docs/project/figma/update.md, «Идентификация объектов».
         """
-        return f"{scope(self.path)}/{self.path.stem}"
+        return file_id(self.path)
 
     @property
     def name(self):  # noqa: ANN201, D102

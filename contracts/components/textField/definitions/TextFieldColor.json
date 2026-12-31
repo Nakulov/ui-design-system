@@ -5,7 +5,7 @@
   "properties": [
     {
       "name": "default",
-      "$ref": "components/text/TextColor",
+      "$ref": "components/text/definitions/TextColor",
       "required": true,
       "sample": {
         "solid": "onSurface"
@@ -14,7 +14,7 @@
     },
     {
       "name": "focused",
-      "$ref": "components/text/TextColor",
+      "$ref": "components/text/definitions/TextColor",
       "required": true,
       "defaultsTo": "default",
       "sample": {
@@ -24,7 +24,7 @@
     },
     {
       "name": "highlighted",
-      "$ref": "components/text/TextColor",
+      "$ref": "components/text/definitions/TextColor",
       "required": true,
       "defaultsTo": "default",
       "sample": {
@@ -37,7 +37,7 @@
     },
     {
       "name": "disabled",
-      "$ref": "components/text/TextColor",
+      "$ref": "components/text/definitions/TextColor",
       "required": true,
       "sample": {
         "solid": "onSurfaceMuted"

@@ -75,7 +75,7 @@
     },
     {
       "name": "alignment",
-      "$ref": "components/text/TextAlignment",
+      "$ref": "components/text/definitions/TextAlignment",
       "required": true,
       "description": "Выравнивание текста и подсказки поля по горизонтали"
     },
