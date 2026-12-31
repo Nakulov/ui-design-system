@@ -116,23 +116,23 @@ public final class io/github/nakulov/uidesign/components/badge/definitions/Badge
 
 public final class io/github/nakulov/uidesign/components/container/Container : io/github/nakulov/uidesign/core/component/Component {
 	public static final field Companion Lio/github/nakulov/uidesign/components/container/Container$Companion;
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public final fun component2 ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public final fun component3 ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
-	public final fun component4 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement;
+	public final fun component4 ()Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;
 	public final fun component5-PX93sns ()Ljava/lang/String;
 	public final fun component6-BlyI_eU ()Ljava/lang/String;
 	public final fun component7 ()Ljava/util/List;
 	public final fun component8 ()Ljava/util/Set;
 	public final fun component9 ()Ljava/util/List;
-	public final fun copy-r1n8kUE (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;)Lio/github/nakulov/uidesign/components/container/Container;
-	public static synthetic fun copy-r1n8kUE$default (Lio/github/nakulov/uidesign/components/container/Container;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/Container;
+	public final fun copy-r1n8kUE (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;)Lio/github/nakulov/uidesign/components/container/Container;
+	public static synthetic fun copy-r1n8kUE$default (Lio/github/nakulov/uidesign/components/container/Container;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/Container;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public synthetic fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance;
-	public final fun getArrangement ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement;
+	public final fun getArrangement ()Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;
 	public final fun getChildren ()Ljava/util/List;
 	public fun getEvents ()Ljava/util/Set;
 	public fun getId-PX93sns ()Ljava/lang/String;
@@ -252,350 +252,350 @@ public final class io/github/nakulov/uidesign/components/container/ContainerInte
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Companion;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Horizontal : io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Horizontal$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;
-	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution;
-	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Horizontal;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Horizontal;Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Horizontal;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;
-	public final fun getDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Horizontal$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Horizontal$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Horizontal;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Horizontal;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Horizontal$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$HorizontalWrap : io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$HorizontalWrap$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;
-	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution;
-	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution;
-	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$HorizontalWrap;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$HorizontalWrap;Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$HorizontalWrap;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;
-	public final fun getDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution;
-	public final fun getLineDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$HorizontalWrap$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$HorizontalWrap$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$HorizontalWrap;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$HorizontalWrap;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$HorizontalWrap$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Overlay : io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Overlay$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
-	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
-	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Overlay;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Overlay;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Overlay;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getHorizontal ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
-	public final fun getVertical ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Overlay$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Overlay$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Overlay;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Overlay;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Overlay$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Vertical : io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Vertical$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
-	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution;
-	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Vertical;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Vertical;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Vertical;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
-	public final fun getDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Vertical$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Vertical$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Vertical;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Vertical;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$Vertical$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$VerticalWrap : io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$VerticalWrap$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
-	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution;
-	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution;
-	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$VerticalWrap;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$VerticalWrap;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$VerticalWrap;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
-	public final fun getDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution;
-	public final fun getLineDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$VerticalWrap$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$VerticalWrap$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$VerticalWrap;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$VerticalWrap;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangement$VerticalWrap$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerArrangementSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerArrangementSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment : java/lang/Enum {
-	public static final field Center Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment$Companion;
-	public static final field End Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
-	public static final field Start Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
+public final class io/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment : java/lang/Enum {
+	public static final field Center Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment$Companion;
+	public static final field End Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public static final field Start Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
-	public static fun values ()[Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public static fun values ()[Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment$Companion {
+public final class io/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public abstract interface class io/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Companion;
+public final class io/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment : java/lang/Enum {
+	public static final field Baseline Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;
+	public static final field Bottom Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;
+	public static final field Center Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment$Companion;
+	public static final field Top Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;
+	public static fun values ()[Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Companion {
+public final class io/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Packed : io/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Packed$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;)V
+public final class io/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment : java/lang/Enum {
+	public static final field Bottom Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+	public static final field Center Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment$Companion;
+	public static final field Top Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+	public static fun values ()[Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Companion;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Horizontal : io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Horizontal$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;
+	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution;
+	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Horizontal;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Horizontal;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Horizontal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;
+	public final fun getDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Horizontal$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Horizontal$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Horizontal;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Horizontal;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Horizontal$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$HorizontalWrap : io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$HorizontalWrap$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;
+	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution;
+	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution;
+	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$HorizontalWrap;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$HorizontalWrap;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$HorizontalWrap;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerRowAlignment;
+	public final fun getDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution;
+	public final fun getLineDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$HorizontalWrap$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$HorizontalWrap$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$HorizontalWrap;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$HorizontalWrap;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$HorizontalWrap$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Overlay : io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Overlay$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Overlay;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Overlay;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Overlay;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHorizontal ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public final fun getVertical ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Overlay$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Overlay$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Overlay;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Overlay;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Overlay$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Vertical : io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Vertical$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution;
+	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Vertical;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Vertical;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Vertical;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public final fun getDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Vertical$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Vertical$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Vertical;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Vertical;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$Vertical$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$VerticalWrap : io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$VerticalWrap$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution;
+	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution;
+	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$VerticalWrap;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$VerticalWrap;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution;Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$VerticalWrap;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public final fun getDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution;
+	public final fun getLineDistribution ()Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$VerticalWrap$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$VerticalWrap$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$VerticalWrap;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$VerticalWrap;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement$VerticalWrap$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangementSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangementSerializer;
+}
+
+public abstract interface class io/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Companion;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Packed : io/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Packed$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Packed;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Packed;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Packed;
+	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;)Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Packed;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Packed;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Packed;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
+	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Packed$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Packed$$serializer;
+public final synthetic class io/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Packed$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Packed$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Packed;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Packed;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Packed;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Packed;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$Packed$Companion {
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$Packed$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$SpaceBetween : io/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistribution$SpaceBetween;
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$SpaceBetween : io/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution$SpaceBetween;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistributionSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalDistributionSerializer;
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistributionSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/distribution/horizontal/ContainerHorizontalDistributionSerializer;
 }
 
-public abstract interface class io/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Companion;
+public abstract interface class io/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Companion;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Companion {
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Packed : io/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Packed$Companion;
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Packed : io/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Packed$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Packed;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Packed;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Packed;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Packed;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Packed;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Packed;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Packed$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Packed$$serializer;
+public final synthetic class io/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Packed$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Packed$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Packed;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Packed;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Packed;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Packed;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$Packed$Companion {
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$Packed$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$SpaceBetween : io/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistribution$SpaceBetween;
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$SpaceBetween : io/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistribution$SpaceBetween;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerLineDistributionSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerLineDistributionSerializer;
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistributionSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/distribution/line/ContainerLineDistributionSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment : java/lang/Enum {
-	public static final field Baseline Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;
-	public static final field Bottom Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;
-	public static final field Center Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment$Companion;
-	public static final field Top Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;
-	public static fun values ()[Lio/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment;
+public abstract interface class io/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Companion;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerRowAlignment$Companion {
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment : java/lang/Enum {
-	public static final field Bottom Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
-	public static final field Center Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment$Companion;
-	public static final field Top Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
-	public static fun values ()[Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public abstract interface class io/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Companion;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Packed : io/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution {
-	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Packed$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;)V
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Packed : io/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution {
+	public static final field Companion Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Packed$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Packed;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Packed;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Packed;
+	public final fun component2 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;)Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Packed;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Packed;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Packed;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
+	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Packed$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Packed$$serializer;
+public final synthetic class io/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Packed$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Packed$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Packed;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Packed;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Packed;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Packed;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$Packed$Companion {
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$Packed$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$SpaceBetween : io/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistribution$SpaceBetween;
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$SpaceBetween : io/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistribution$SpaceBetween;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistributionSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalDistributionSerializer;
+public final class io/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistributionSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/components/container/definitions/distribution/vertical/ContainerVerticalDistributionSerializer;
 }
 
 public final class io/github/nakulov/uidesign/components/image/Image : io/github/nakulov/uidesign/core/component/Component {
@@ -1170,21 +1170,21 @@ public final class io/github/nakulov/uidesign/components/scrolllist/definitions/
 public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent {
 	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal$Companion;
 	public fun <init> ()V
-	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;ZZLjava/util/List;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;ZZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
+	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
 	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
+	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
 	public final fun component4 ()Z
 	public final fun component5 ()Z
 	public final fun component6 ()Ljava/util/List;
-	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;ZZLjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;ZZLjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal;
+	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;ZZLjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Horizontal;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
+	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
 	public final fun getChildren ()Ljava/util/List;
 	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
+	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
 	public fun hashCode ()I
 	public final fun isReversed ()Z
 	public final fun isSnapToItem ()Z
@@ -1278,21 +1278,21 @@ public final class io/github/nakulov/uidesign/components/scrolllist/definitions/
 public final class io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical : io/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent {
 	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical$Companion;
 	public fun <init> ()V
-	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;ZZLjava/util/List;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;ZZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
+	public fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
 	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
+	public final fun component3 ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
 	public final fun component4 ()Z
 	public final fun component5 ()Z
 	public final fun component6 ()Ljava/util/List;
-	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;ZZLjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical;Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;ZZLjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical;
+	public final fun copy (Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;ZZLjava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/definitions/ScrollListContent$Vertical;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerHorizontalAlignment;
+	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerHorizontalAlignment;
 	public final fun getChildren ()Ljava/util/List;
 	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/ContainerVerticalAlignment;
+	public final fun getPosition ()Lio/github/nakulov/uidesign/components/container/definitions/alignment/ContainerVerticalAlignment;
 	public fun hashCode ()I
 	public final fun isReversed ()Z
 	public final fun isSnapToItem ()Z

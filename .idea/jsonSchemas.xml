@@ -27,67 +27,67 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerArrangement.json" />
+                    <option name="path" value="contracts/components/container/definitions/alignment/ContainerHorizontalAlignment.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerDistributionMode.json" />
+                    <option name="path" value="contracts/components/container/definitions/alignment/ContainerRowAlignment.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerHorizontal.json" />
+                    <option name="path" value="contracts/components/container/definitions/alignment/ContainerVerticalAlignment.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerHorizontalAlignment.json" />
+                    <option name="path" value="contracts/components/container/definitions/arrangement/ContainerArrangement.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerHorizontalDistribution.json" />
+                    <option name="path" value="contracts/components/container/definitions/arrangement/ContainerHorizontal.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerHorizontalPacked.json" />
+                    <option name="path" value="contracts/components/container/definitions/arrangement/ContainerHorizontalWrap.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerHorizontalWrap.json" />
+                    <option name="path" value="contracts/components/container/definitions/arrangement/ContainerOverlay.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerLineDistribution.json" />
+                    <option name="path" value="contracts/components/container/definitions/arrangement/ContainerVertical.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerLinePacked.json" />
+                    <option name="path" value="contracts/components/container/definitions/arrangement/ContainerVerticalWrap.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerOverlay.json" />
+                    <option name="path" value="contracts/components/container/definitions/distribution/ContainerDistributionMode.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerRowAlignment.json" />
+                    <option name="path" value="contracts/components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerVertical.json" />
+                    <option name="path" value="contracts/components/container/definitions/distribution/horizontal/ContainerHorizontalPacked.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerVerticalAlignment.json" />
+                    <option name="path" value="contracts/components/container/definitions/distribution/line/ContainerLineDistribution.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerVerticalDistribution.json" />
+                    <option name="path" value="contracts/components/container/definitions/distribution/line/ContainerLinePacked.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerVerticalPacked.json" />
+                    <option name="path" value="contracts/components/container/definitions/distribution/vertical/ContainerVerticalDistribution.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/components/container/definitions/ContainerVerticalWrap.json" />
+                    <option name="path" value="contracts/components/container/definitions/distribution/vertical/ContainerVerticalPacked.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>

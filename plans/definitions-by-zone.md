@@ -103,7 +103,7 @@ PR 2:
   - [x] Задача 3: Зашитые идентификаторы проверяются тестом
   - [x] Приёмка
 - PR 2: определения восьми сущностей разложены по зонам
-  - [ ] Задача 4: Container
+  - [x] Задача 4: Container
   - [ ] Задача 5: ScrollList
   - [ ] Задача 6: Text
   - [ ] Задача 7: TextField
@@ -341,22 +341,22 @@ PR 2:
 | `distribution/vertical/` | `ContainerVerticalDistribution`, `ContainerVerticalPacked` |
 | `distribution/line/` | `ContainerLineDistribution`, `ContainerLinePacked` |
 
-- [ ] 1. `mkdir -p` шести каталогов таблицы; `git mv` файлов `<Имя>.json` по таблице.
-- [ ] 2. `ScrollListHorizontal.json:8` и `ScrollListVertical.json:22`: `"components/container/definitions/ContainerVerticalAlignment"` → `"components/container/definitions/alignment/ContainerVerticalAlignment"`; `ScrollListHorizontal.json:22` и `ScrollListVertical.json:8`: `"components/container/definitions/ContainerHorizontalAlignment"` → `"components/container/definitions/alignment/ContainerHorizontalAlignment"`.
-- [ ] 3. `UiDesignJsonSpecData.kt:5-7` заменить на
+- [x] 1. `mkdir -p` шести каталогов таблицы; `git mv` файлов `<Имя>.json` по таблице.
+- [x] 2. `ScrollListHorizontal.json:8` и `ScrollListVertical.json:22`: `"components/container/definitions/ContainerVerticalAlignment"` → `"components/container/definitions/alignment/ContainerVerticalAlignment"`; `ScrollListHorizontal.json:22` и `ScrollListVertical.json:8`: `"components/container/definitions/ContainerHorizontalAlignment"` → `"components/container/definitions/alignment/ContainerHorizontalAlignment"`.
+- [x] 3. `UiDesignJsonSpecData.kt:5-7` заменить на
   ```kotlin
   import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
   import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
   import io.github.nakulov.uidesign.components.container.definitions.distribution.horizontal.ContainerHorizontalDistribution
   ```
-- [ ] 4. `containerForm.ts:12` заменить на
+- [x] 4. `containerForm.ts:12` заменить на
   ```ts
   /** Положение детей наложения (contracts/components/container/definitions/arrangement/ContainerOverlay.json). */
   ```
-- [ ] 5. Запустить `python3 tools/sync.py` — `обновлён .idea/jsonSchemas.xml`; `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL` (тесты, detekt, порог покрытия).
-- [ ] 7. Запустить `npm --prefix figma-plugin run format` (после правки), затем `npm --prefix figma-plugin run typecheck` — код выхода 0; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
-- [ ] 8. Коммит — переносы, правки, `.idea/jsonSchemas.xml`, `models.api`: «Определения Container разложены по зонам».
+- [x] 5. Запустить `python3 tools/sync.py` — `обновлён .idea/jsonSchemas.xml`; `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`.
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL` (тесты, detekt, порог покрытия).
+- [x] 7. Запустить `npm --prefix figma-plugin run format` (после правки), затем `npm --prefix figma-plugin run typecheck` — код выхода 0; `node --test 'figma-plugin/src/**/*.test.ts'` — `ℹ fail 0`; `npm --prefix figma-plugin run format:check` — `All matched files use the correct format.`; `npm --prefix figma-plugin run lint` — код выхода 0; `npm --prefix figma-plugin run build` — код выхода 0.
+- [x] 8. Коммит — переносы, правки, `.idea/jsonSchemas.xml`, `models.api`: «Определения Container разложены по зонам».
 
 ### Задача 5: ScrollList
 - Перенести: 13 файлов `contracts/components/scrollList/definitions/` (`ScrollListGridTracks.json` остаётся в корне)
