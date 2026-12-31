@@ -18,7 +18,7 @@ const val VARIANT_ORDER_CODE = "require(((max as? io.github.nakulov.uidesign.com
     "?.value?.toDouble() ?: Double.POSITIVE_INFINITY) >= ((min as? " +
     "io.github.nakulov.uidesign.components.text.MaxLines.Count)?.value?.toDouble() ?: Double.NEGATIVE_INFINITY))" +
     " { \"max: меньше min\" }\n"
-const val FRACTION_MIN_CODE = "require(ratio >= 0.5f) { \"ratio: меньше 0.5\" }\n"
+const val FRACTION_MIN_CODE = "require(ratio >= RATIO_MIN) { \"ratio: меньше 0.5\" }\n"
 const val NAMED_ORDER_CODE = "require(high.value.toDouble() >= low.value.toDouble()) { \"high: меньше low\" }\n"
 const val OPTIONAL_ORDER_CODE =
     "require((high?.toDouble() ?: Double.POSITIVE_INFINITY) >= low.toDouble()) { \"high: меньше low\" }\n"

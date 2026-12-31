@@ -13,14 +13,12 @@ private const val STATUS_CLASS = "ReleaseStatus"
 private const val PLATFORM_FORMAT = "platform·=·%T.%N"
 private const val STATUS_FORMAT = "status·=·%T.%N"
 private const val VERSION_FORMAT = "version·=·%S"
-private const val WORD_FORMAT = "_$0"
 private const val DOLLAR = "$"
 private const val DOLLAR_CODE = "\${'$'}"
 private const val MIDDLE_DOT = "·"
 private const val MIDDLE_DOT_CODE = "\${'\\u00B7'}"
 private const val RAW_QUOTES = "\"\"\""
 private const val RAW_QUOTES_CODE = "\${\"\\\"\\\"\\\"\"}"
-private val WORD_START = Regex(pattern = "[A-Z]")
 
 // Документация контракта в выводе — аннотации пакета `runtime.documentation` (format.md, «Типы в коде»). `$` в описании
 // экранирует `%S`; поведение — сырая строка: абзацы README читаются в исходнике модели.
@@ -57,19 +55,15 @@ internal class DocumentationAnnotations(
             .addMember(
                 PLATFORM_FORMAT,
                 names.getDocumentationClass(PLATFORM_CLASS),
-                getConstant(release.platform),
+                KotlinNames.toConstant(release.platform),
             )
             .addMember(
                 STATUS_FORMAT,
                 names.getDocumentationClass(STATUS_CLASS),
-                getConstant(release.status),
+                KotlinNames.toConstant(release.status),
             )
         release.version
             ?.let { version -> builder.addMember(VERSION_FORMAT, version) }
         return builder.build()
     }
-
-    // Имя формата — константа перечисления: `notReleased` → `NOT_RELEASED`.
-    private fun getConstant(name: String): String = name.replace(WORD_START, WORD_FORMAT)
-        .uppercase()
 }

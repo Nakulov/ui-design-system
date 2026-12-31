@@ -14,6 +14,20 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile(), makeCountFile()),
         ),
         case(
+            arg1 = "граница больше двух — константа над классом, ноль — в условии",
+            arg2 = listOf(makePercentDeclaration()),
+            arg3 = listOf(makeEntryFile(), makePercentFile()),
+        ),
+        case(
+            arg1 = "границы одноимённых полей вариантов — константы с именем варианта",
+            arg2 = listOf(makePeriodDeclaration()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makePeriodFile(),
+                makePeriodSerializerFile(),
+            ),
+        ),
+        case(
             arg1 = "перечисление",
             arg2 = listOf(makeSizingDeclaration()),
             arg3 = listOf(makeEntryFile(), makeSizingFile()),

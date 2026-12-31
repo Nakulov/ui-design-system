@@ -1,11 +1,13 @@
 package io.github.nakulov.uidesign.generator.emitting
 
 import com.squareup.kotlinpoet.FileSpec
+import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeSpec
 import io.github.nakulov.uidesign.generator.files.TextFile
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Name
 import io.github.nakulov.uidesign.generator.linking.TypeUse
+import io.github.nakulov.uidesign.generator.linking.Variant
 
 private const val REGISTRATION = "Registration"
 
@@ -20,10 +22,11 @@ internal class KotlinOutput(
     private val types = TypeNames(names)
     private val values = ValueCode(names, types)
     private val annotations = SerialAnnotations(names)
+    private val bounds = BoundCode(types, values)
     private val requires = RequireCode(
         declarations = declarations.associateBy { declaration -> declaration.name },
         types,
-        values,
+        bounds,
     )
     private val documentation = DocumentationAnnotations(names)
     private val fields = FieldCode(
@@ -82,12 +85,13 @@ internal class KotlinOutput(
     )
 
     fun makeFiles(): List<TextFile> {
-        val own = declarations.flatMap { declaration ->
-            getTypes(declaration).map { type -> makeTypeFile(declaration.name, type) }
+        val own = declarations.map { declaration -> makeDeclarationFile(declaration) }
+        val outer = declarations.flatMap { declaration ->
+            getOuterTypes(declaration).map { type -> makeTypeFile(declaration.name, type) }
         }
         val narrowed = getNarrowedTypes().map { (union, type) -> makeTypeFile(union, type) }
         val registrations = declarations.mapNotNull { declaration -> findRegistrationFile(declaration) }
-        return (own + narrowed + registrations + makeEntryFile()).map { spec -> files.toTextFile(spec) }
+        return (own + outer + narrowed + registrations + makeEntryFile()).map { spec -> files.toTextFile(spec) }
             .sortedBy { file -> file.path }
     }
 
@@ -114,19 +118,39 @@ internal class KotlinOutput(
             .build()
     }
 
-    // Рядом с типом — его сериализатор формата и типы открытого интерфейса; документация контракта — только у типа,
-    // первой из аннотаций.
-    private fun getTypes(declaration: Declaration): List<TypeSpec> {
+    // Константы границ — над типом; документация контракта — первой из его аннотаций.
+    private fun makeDeclarationFile(declaration: Declaration): FileSpec {
         val builder = getType(declaration).toBuilder()
         builder.annotations
             .addAll(index = 0, elements = documentation.getAnnotations(declaration.documentation))
-        return listOfNotNull(builder.build(), findSerializer(declaration)) + getOuterTypes(declaration)
+        val type = builder.build()
+        return files.makeSpec(names.getPackage(declaration.name), requireNotNull(type.name))
+            .addProperties(getConstants(declaration))
+            .addType(type)
+            .build()
     }
 
-    private fun getOuterTypes(declaration: Declaration): List<TypeSpec> = when (declaration) {
-        is Declaration.OpenType -> opens.getVariants(declaration)
-        is Declaration.RoleType -> listOfNotNull(roles.findCustom(declaration))
+    private fun getConstants(declaration: Declaration): List<PropertySpec> = when (declaration) {
+        is Declaration.ObjectType -> bounds.getConstants(declaration.fields, owner = null)
+
+        is Declaration.NamedType -> bounds.getConstants(named.getFields(declaration), owner = null)
+
+        is Declaration.UnionType ->
+            declaration.variants
+                .filterIsInstance<Variant.Data>()
+                .flatMap { variant -> bounds.getConstants(variant.fields, variant.name) }
+
         else -> emptyList()
+    }
+
+    // Рядом с типом — его сериализатор формата и типы открытого интерфейса или роли.
+    private fun getOuterTypes(declaration: Declaration): List<TypeSpec> {
+        val variants = when (declaration) {
+            is Declaration.OpenType -> opens.getVariants(declaration)
+            is Declaration.RoleType -> listOfNotNull(roles.findCustom(declaration))
+            else -> emptyList()
+        }
+        return listOfNotNull(findSerializer(declaration)) + variants
     }
 
     private fun getType(declaration: Declaration): TypeSpec = when (declaration) {

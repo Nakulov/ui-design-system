@@ -27,6 +27,8 @@ private const val SPEC_SUFFIX = "RenderersSpec"
 private const val KOTEST_STYLE_PACKAGE = "io.kotest.core.spec.style"
 private const val BEHAVIOR_SPEC_CLASS = "BehaviorSpec"
 private const val BOOLEAN_PREFIX = "is"
+private const val WORD_FORMAT = "_$0"
+private val WORD_START = Regex(pattern = "[A-Z]")
 
 // Пакет на сущность: `<база>.<слой>.<сущность в нижнем регистре>`, рукописные типы — в `<база>.runtime`, машинерия
 // формата JSON — в `<база>.runtime.json`, аннотации документации — в `<база>.runtime.documentation`; свой сериализатор
@@ -56,6 +58,10 @@ internal class KotlinNames(
         fun toPascal(name: String): String = Name.toPascal(name)
 
         fun toCamel(name: String): String = name.replaceFirstChar { char -> char.lowercaseChar() }
+
+        // Имя формата — константа перечисления или часть имени константы: `notReleased` → `NOT_RELEASED`.
+        fun toConstant(name: String): String = name.replace(WORD_START, WORD_FORMAT)
+            .uppercase()
 
         // Булево поле — с `is` (KT-NAME-7): `enabled` → `isEnabled`; ключ JSON — имя из контракта.
         fun toFieldName(name: String, kind: String?): String = if (kind == Constructs.BOOLEAN) {

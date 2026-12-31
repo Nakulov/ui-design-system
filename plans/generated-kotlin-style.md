@@ -134,7 +134,7 @@
   - [x] Задача 6: аргументы значений — столбиком
   - [x] Приёмка
 - PR 5: сгенерированные модели проверяет detekt
-  - [ ] Задача 7: границы чисел — константами
+  - [x] Задача 7: границы чисел — константами
   - [ ] Задача 8: описания и `@Release` помещаются в строку
   - [ ] Задача 9: перенос звеньев и аргументов
   - [ ] Задача 10: detekt по коду `models`
@@ -1821,7 +1821,7 @@
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt`, `RequireCodeSpec.kt`, `RequireCodeSpecData.kt` — константы границ
 - Изменить: `docs/project/contracts/format.md:372` — правило
 
-- [ ] 1. Тест: граница больше двух — константа, у вариантов имена не совпадают
+- [x] 1. Тест: граница больше двух — константа, у вариантов имена не совпадают
 
   `KotlinOutputSpec.kt`, перед случаем «перечисление»
   ```diff
@@ -1984,7 +1984,7 @@
   -const val FRACTION_MIN_CODE = "require(ratio >= 0.5f) { \"ratio: меньше 0.5\" }\n"
   +const val FRACTION_MIN_CODE = "require(ratio >= RATIO_MIN) { \"ratio: меньше 0.5\" }\n"
   ```
-- [ ] 2. Код: граница и её вид
+- [x] 2. Код: граница и её вид
 
   `BoundKind.kt`
   ```kotlin
@@ -2134,7 +2134,7 @@
       ).joinToString(NAME_SEPARATOR)
   }
   ```
-- [ ] 3. Код: имя константы
+- [x] 3. Код: имя константы
 
   `KotlinNames.kt`
   ```diff
@@ -2160,7 +2160,7 @@
   -                getConstant(release.status),
   +                KotlinNames.toConstant(release.status),
   ```
-- [ ] 4. Код: `RequireCode.kt` берёт условия границ у `BoundCode`
+- [x] 4. Код: `RequireCode.kt` берёт условия границ у `BoundCode`
 
   Удалить константы `COMPARISON_FORMAT`, `OPTIONAL_FORMAT`, `AT_LEAST`, `ABOVE`, `AT_MOST` и функции `getBoundChecks`, `getBoundCheck`, `getBound`.
   ```diff
@@ -2189,7 +2189,7 @@
   +        )
        }
   ```
-- [ ] 5. Код: константы в файле типа
+- [x] 5. Код: константы в файле типа
 
   `NamedEmitter.kt`
   ```diff
@@ -2297,7 +2297,7 @@
           return listOfNotNull(findSerializer(declaration)) + variants
       }
   ```
-- [ ] 6. Документация: `docs/project/contracts/format.md`, «Границы чисел», пункт 6
+- [x] 6. Документация: `docs/project/contracts/format.md`, «Границы чисел», пункт 6
   ```diff
    6. В Kotlin границы становятся `require` в конструкторе модели. У `notLessThan` между шкалами сравниваются их поля
   -   `value`: `require(max.value >= min.value)`.
@@ -2305,10 +2305,10 @@
   +   стандарта): `private const val VALUE_MAX: Int = 100`; у варианта `oneOf` имя начинается с варианта —
   +   `DAY_VALUE_MAX`.
   ```
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*RequireCodeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит: константы закрытые
-- [ ] 9. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 10. Коммит — тест, код и документация вместе
+- [x] 7. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*RequireCodeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 8. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит: константы закрытые
+- [x] 9. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 10. Коммит — тест, код и документация вместе
 
 ### Задача 8: описания и `@Release` помещаются в строку
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/DocumentationAnnotations.kt` — разбивка описания, `@Release` без версии

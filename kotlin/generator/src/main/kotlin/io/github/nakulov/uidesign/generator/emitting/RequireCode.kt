@@ -12,8 +12,6 @@ import io.github.nakulov.uidesign.generator.reading.Constructs
 private const val REQUIRE_FORMAT = "require(%L)·{·%S·}"
 private const val SAME_CLASS_FORMAT = "%N::class·==·%N::class"
 private const val NOT_EMPTY_FORMAT = "%N·==·null·||·%N.isNotEmpty()"
-private const val COMPARISON_FORMAT = "%N·%L·%L"
-private const val OPTIONAL_FORMAT = "%N·==·null·||·%L"
 private const val ORDER_FORMAT = "%L·>=·%L"
 private const val ELVIS_FORMAT = "(%L·?:·%L)"
 private const val NUMBER_FORMAT = "%N%LtoDouble()"
@@ -23,26 +21,24 @@ private const val VALUE_STEP = "?.value"
 private const val ELVIS_SEPARATOR = "·?:·"
 private const val UPPER = "Double.POSITIVE_INFINITY"
 private const val LOWER = "Double.NEGATIVE_INFINITY"
-private const val AT_LEAST = ">="
-private const val ABOVE = ">"
-private const val AT_MOST = "<="
 private const val CALL = "."
 private const val SAFE_CALL = "?."
 private val NUMBERS = setOf(TypeUse.Primitive(kind = Constructs.INTEGER), TypeUse.Primitive(kind = Constructs.FLOAT))
 
-// Границы чисел — `require` в конструкторе (docs/project/contracts/format.md, «Границы чисел», правило 6). У
+// Проверки полей — `require` в конструкторе (docs/project/contracts/format.md, «Границы чисел», правило 6). У
 // `notLessThan` сравниваются числа: вариант без числа даёт бесконечность и подходит всегда (правило 3).
 // `defaultsTo` у параметра — та же реализация, что у поля по умолчанию («Компоненты и базовая модель»);
 // необязательный массив — не пустой (правило 5 «Записи значений»).
 internal class RequireCode(
     private val declarations: Map<Name, Declaration>,
     private val types: TypeNames,
-    private val values: ValueCode,
+    private val bounds: BoundCode,
 ) {
 
-    fun getCode(fields: List<Field>): CodeBlock {
+    // `owner` — вариант `oneOf`, поля которого проверяются: его имя входит в имя константы границы.
+    fun getCode(fields: List<Field>, owner: String? = null): CodeBlock {
         val builder = CodeBlock.builder()
-        fields.flatMap { field -> getChecks(field, fields) }
+        fields.flatMap { field -> bounds.getChecks(field, owner) + getChecks(field, fields) }
             .forEach { (condition, message) ->
                 builder.addStatement(
                     REQUIRE_FORMAT,
@@ -68,81 +64,11 @@ internal class RequireCode(
         } else {
             null
         }
-        return getBoundChecks(field) + listOfNotNull(order, sameImplementation, notEmpty)
-    }
-
-    private fun getBoundChecks(field: Field): List<Pair<CodeBlock, String>> {
-        val kind = (field.type as? TypeUse.Primitive)?.kind ?: return emptyList()
-        val bounds = field.bounds
-        val min = bounds.min?.let { limit ->
-            getBoundCheck(
-                field = field,
-                kind = kind,
-                operator = AT_LEAST,
-                limit = limit,
-                problem = "меньше",
-            )
-        }
-        val above = bounds.exclusiveMin?.let { limit ->
-            getBoundCheck(
-                field = field,
-                kind = kind,
-                operator = ABOVE,
-                limit = limit,
-                problem = "должно быть больше",
-            )
-        }
-        val max = bounds.max?.let { limit ->
-            getBoundCheck(
-                field = field,
-                kind = kind,
-                operator = AT_MOST,
-                limit = limit,
-                problem = "больше",
-            )
-        }
         return listOfNotNull(
-            min,
-            above,
-            max,
+            order,
+            sameImplementation,
+            notEmpty,
         )
-    }
-
-    private fun getBoundCheck(
-        field: Field,
-        kind: String,
-        operator: String,
-        limit: Double,
-        problem: String,
-    ): Pair<CodeBlock, String> {
-        val bound = getBound(
-            field,
-            operator,
-            values.getNumber(limit, kind),
-        )
-        return bound to "${field.name}: $problem ${values.getShortNumber(limit)}"
-    }
-
-    private fun getBound(
-        field: Field,
-        operator: String,
-        limit: String,
-    ): CodeBlock {
-        val comparison = CodeBlock.of(
-            COMPARISON_FORMAT,
-            field.name,
-            operator,
-            limit,
-        )
-        return if (field.isRequired) {
-            comparison
-        } else {
-            CodeBlock.of(
-                OPTIONAL_FORMAT,
-                field.name,
-                comparison,
-            )
-        }
     }
 
     private fun getOrder(upper: Field, lower: Field): CodeBlock = CodeBlock.of(
