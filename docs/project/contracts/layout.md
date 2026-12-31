@@ -1,12 +1,12 @@
 # Раскладка каталога сущности — CTR-LAYOUT
 
-Формат правил — [README.md](README.md#формат-правила). Дополняет COM-PKG банка [engineering-standards](https://github.com/Nakulov/engineering-standards) (`docs/code-style/common/packages.md`): что лежит в корне каталога сущности `contracts/<слой>/<сущность>/` и где её документация. Список служебных имён — [Структура каталогов](files.md#структура-каталогов), п. 5.
+Формат правил — [README.md](README.md#формат-правила). Дополняет COM-PKG банка [engineering-standards](https://github.com/Nakulov/engineering-standards) (`docs/code-style/common/packages.md`): что лежит в корне каталога сущности `contracts/<слой>/<сущность>/`, где её документация и как разложены определения. Список служебных имён — [Структура каталогов](files.md#структура-каталогов), п. 5.
 
 ```text
 contracts/components/text/
   Text.json          главный контракт
   definitions/
-    TextSpan.json
+    TextColor.json
   docs/
     README.md
   samples/
@@ -30,7 +30,7 @@ text/
 text/
   Text.json
   definitions/
-    TextSpan.json
+    TextColor.json
   docs/
     README.md
 ```
@@ -74,4 +74,42 @@ badge/samples/
   BadgeCountSample.json
   BadgeSampleMin.json
   BadgeSampleMax.json
+```
+
+### CTR-LAYOUT-4. Каталог в `definitions/` — одна зона ответственности
+Сужает `COM-PKG-1` для определений сущности. Пакет Kotlin — путь каталога в нижнем регистре ([Типы в коде](format.md#типы-в-коде)): `distribution/horizontal/` — `…container.definitions.distribution.horizontal`.
+Почему: по каталогу видно, где искать определение и что заденет правка; в плоском `definitions/` Container шестнадцать файлов трёх зон, и зону приходится выяснять по имени каждого.
+Проверка: `validate.py` — в `definitions/` только `<Имя>.json` и каталоги в `lowerCamelCase`; ревью — зоны, имена по зоне, число файлов
+- Каталог заводится, только если делит определения своего уровня хотя бы на две зоны и в нём два файла или больше. Зона одна — уровень плоский при любом числе файлов: `badge/definitions/`, `spacing/definitions/`.
+- `oneOf` лежит вместе со своими видами: `arrangement/` — `ContainerArrangement` и пять видов раскладки.
+- Определение, которым пользуется один контракт, лежит с ним; общее — уровнем выше, где сходятся его пользователи: `ScrollListGridTracks` — в корне `definitions/`, им пользуются обе сетки.
+- Общие определения одного назначения — каталог по назначению: `alignment/` — три выравнивания Container.
+- Имя каталога — по зоне, в `lowerCamelCase`, не по виду файла (`COM-PKG-4`): не `variants/`, не `enums/`.
+
+```text
+// Запрещено — три зоны вперемешку
+container/definitions/
+  ContainerArrangement.json
+  ContainerHorizontal.json
+  ContainerHorizontalAlignment.json
+  ContainerHorizontalDistribution.json
+  ContainerHorizontalPacked.json
+  ContainerDistributionMode.json
+  …
+
+// Разрешено
+container/definitions/
+  arrangement/
+    ContainerArrangement.json
+    ContainerHorizontal.json
+    …
+  alignment/
+    ContainerHorizontalAlignment.json
+    …
+  distribution/
+    ContainerDistributionMode.json
+    horizontal/
+      ContainerHorizontalDistribution.json
+      ContainerHorizontalPacked.json
+    …
 ```
