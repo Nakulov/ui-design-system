@@ -9,7 +9,7 @@ private const val JSON = ".json"
 private const val DEFINITIONS = "definitions"
 private const val DOCS = "docs"
 private const val ROOT_DEPTH = 3
-private const val ZONE_INDEX = 2
+private const val ENTITY_SUBFOLDER_INDEX = 2
 private const val NOT_OBJECT = "не JSON-объект"
 private const val PATH_SEPARATOR = '/'
 private val SERVICE_FILES = setOf(
@@ -47,7 +47,7 @@ internal class ContractReader {
             .endsWith(JSON)
         return when {
             parts.size == ROOT_DEPTH -> isJson && parts.last() !in SERVICE_FILES
-            parts.size > ROOT_DEPTH -> isJson && parts[ZONE_INDEX] == DEFINITIONS
+            parts.size > ROOT_DEPTH -> isJson && parts[ENTITY_SUBFOLDER_INDEX] == DEFINITIONS
             else -> false
         }
     }
@@ -57,7 +57,8 @@ internal class ContractReader {
         val json = runCatching { Json.parseToJsonElement(file.text) }
             .getOrNull() as? JsonObject
             ?: return Checked(value = null, problems = listOf(makeNotObjectProblem(path)))
-        val id = file.path.removeSuffix(JSON)
+        val id = file.path
+            .removeSuffix(JSON)
         val parts = id.split(PATH_SEPARATOR)
         val root = Node(
             json = json,
