@@ -4,7 +4,18 @@ from pathlib import Path
 
 import pytest
 
-from registry.contracts import COMPONENT, CONTRACTS, ROOT, Contract, Registry, expand, load_registry, theme_roles
+from registry.contracts import (
+    COMPONENT,
+    CONTRACTS,
+    ROOT,
+    Contract,
+    Registry,
+    expand,
+    file_id,
+    load_registry,
+    ref_id,
+    theme_roles,
+)
 
 SIZE = "foundation/size/Size"
 AUTO = {"$ref": "Mode", "inline": True}
@@ -345,6 +356,46 @@ def test_value_type() -> None:
 )
 def test_kind(path: str, expected: str) -> None:
     assert Contract(ROOT / path, {"name": Path(path).stem}).kind == expected
+
+
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    [
+        ("contracts/components/text/definitions/TextColor.json", "components/text/definitions/TextColor"),
+        ("contracts/core/layout/demos/pinned.json", "core/layout/demos/pinned"),
+        ("themes/default/ColorPalette.json", "themes/default/ColorPalette"),
+    ],
+)
+def test_file_id(path: str, expected: str) -> None:
+    assert file_id(ROOT / path) == expected
+
+
+REF_FILES = frozenset(
+    {
+        Path("contracts/components/text/Text.json"),
+        Path("contracts/components/text/definitions/TextColor.json"),
+        Path("contracts/components/text/definitions/rich/TextRichColor.json"),
+        Path("contracts/components/text/samples/TextSampleMax.json"),
+        Path("contracts/components/text/docs/README.md"),
+    }
+)
+TEXT_FILE = ROOT / "contracts/components/text/Text.json"
+
+
+@pytest.mark.parametrize(
+    ("file", "ref", "expected"),
+    [
+        (ROOT / "contracts/components/text/definitions/TextColor.json", "Text", "components/text/Text"),
+        (TEXT_FILE, "TextColor", "components/text/TextColor"),
+        (TEXT_FILE, "TextRichColor", "components/text/TextRichColor"),
+        (TEXT_FILE, "TextSampleMax", "components/text/TextSampleMax"),
+        (TEXT_FILE, "Lost", "components/text/Lost"),
+        (TEXT_FILE, "core/event/Event", "core/event/Event"),
+        (ROOT / "themes/default/Icon.values.json", "IconValue", "themes/default/IconValue"),
+    ],
+)
+def test_ref_id(file: Path, ref: str, expected: str) -> None:
+    assert ref_id(file, ref, REF_FILES) == expected
 
 
 COLOR_FOLDER = ROOT / "contracts/foundation/color"

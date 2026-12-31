@@ -114,10 +114,10 @@
   - [x] Задача 2: `Name.directory` — пакет и serial name по каталогу
   - [x] Приёмка
 - PR 2: ссылки в Python готовы к контракту на любой глубине сущности
-  - [ ] Задача 3: `file_id` вместо `element_id`
-  - [ ] Задача 4: `ref_id` с файлами репозитория
-  - [ ] Задача 5: ссылка с `/` — путь любой глубины в схемах и проверке
-  - [ ] Приёмка
+  - [x] Задача 3: `file_id` вместо `element_id`
+  - [x] Задача 4: `ref_id` с файлами репозитория
+  - [x] Задача 5: ссылка с `/` — путь любой глубины в схемах и проверке
+  - [x] Приёмка
 - PR 3: генератор берёт идентификатор и пакет из пути файла
   - [ ] Задача 6: `ContractSource.entity` — два сегмента
   - [ ] Задача 7: `ContractIndex` — поиск по сущности и имени
@@ -409,7 +409,7 @@
 - Изменить: `tests/test_contracts.py` — тест `file_id`
 
 <!-- Рефакторинг без изменения поведения -->
-- [ ] 1. Тест под новую сигнатуру: в `tests/test_contracts.py` в импорт `from registry.contracts import …` добавить `file_id` (по алфавиту функций: `expand, file_id, load_registry, theme_roles`) и после `test_kind`:
+- [x] 1. Тест под новую сигнатуру: в `tests/test_contracts.py` в импорт `from registry.contracts import …` добавить `file_id` (по алфавиту функций: `expand, file_id, load_registry, theme_roles`) и после `test_kind`:
   ```python
   @pytest.mark.parametrize(
       ("path", "expected"),
@@ -422,7 +422,7 @@
   def test_file_id(path: str, expected: str) -> None:
       assert file_id(ROOT / path) == expected
   ```
-- [ ] 2. Код: в `tools/registry/contracts.py` функцию `element_id` заменить:
+- [x] 2. Код: в `tools/registry/contracts.py` функцию `element_id` заменить:
   ```python
   def file_id(path: Path) -> str:
       """Идентификатор файла: путь без .json от contracts/, вне contracts/ — от корня репозитория.
@@ -439,12 +439,12 @@
       return path.relative_to(base).with_suffix("").as_posix()
   ```
   В `tools/bundling/collect.py`: в импорте `element_id,` → `file_id,`; строка 52 — `"documentation": {file_id(ROOT / path): data for path, data in sorted(repo.elements.items())},`; строка 194 — `return {**example, "demo": file_id(owner.entity / DEMOS / f"{example['demo']}.json")}`.
-- [ ] 3. Запустить `ruff format` — `N files left unchanged` или `N files reformatted`
-- [ ] 4. Запустить `pytest tests/test_contracts.py tests/test_collect.py --no-cov` — `N passed`
-- [ ] 5. Запустить `pytest` — `N passed`, `Required test coverage of 95% reached`
-- [ ] 6. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 7. Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] 8. Коммит — тест и код вместе
+- [x] 3. Запустить `ruff format` — `N files left unchanged` или `N files reformatted`
+- [x] 4. Запустить `pytest tests/test_contracts.py tests/test_collect.py --no-cov` — `N passed`
+- [x] 5. Запустить `pytest` — `N passed`, `Required test coverage of 95% reached`
+- [x] 6. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 7. Запустить `python3 tools/validate.py` — код выхода 0
+- [x] 8. Коммит — тест и код вместе
 
 ### Задача 4: `ref_id` с файлами репозитория
 - Изменить: `tools/registry/contracts.py:162-185` — `ref_id(file, ref, files)`, индекс `_contracts_by_name`, `theme_roles`; `:363-374` — `Registry.files`, `resolve`
@@ -454,7 +454,7 @@
 - Изменить: `tests/test_contracts.py` — тест `ref_id`
 
 <!-- Рефакторинг без изменения поведения -->
-- [ ] 1. Тест под новую сигнатуру: в `tests/test_contracts.py` в импорт добавить `ref_id` (`… load_registry, ref_id, theme_roles`) и после `test_file_id`:
+- [x] 1. Тест под новую сигнатуру: в `tests/test_contracts.py` в импорт добавить `ref_id` (`… load_registry, ref_id, theme_roles`) и после `test_file_id`:
   ```python
   REF_FILES = frozenset(
       {
@@ -483,7 +483,7 @@
   def test_ref_id(file: Path, ref: str, expected: str) -> None:
       assert ref_id(file, ref, REF_FILES) == expected
   ```
-- [ ] 2. Код. `tools/registry/contracts.py`: импорт `from functools import cache` (после `from dataclasses import dataclass`); `ref_id` заменить:
+- [x] 2. Код. `tools/registry/contracts.py`: импорт `from functools import cache` (после `from dataclasses import dataclass`); `ref_id` заменить:
   ```python
   def ref_id(file: Path, ref: str, files: frozenset[Path]) -> str:
       """Идентификатор по ссылке: с `/` — сама ссылка, имя без `/` — контракт своей сущности на любой глубине.
@@ -520,7 +520,8 @@
   `theme_roles`:
   ```python
       return {
-          ref_id(ROOT / path, data["$ref"], frozenset()): list(data["modes"][0]["values"])  # тема: поиск по contracts/ не нужен
+          # тема: поиск по contracts/ не нужен
+          ref_id(ROOT / path, data["$ref"], frozenset()): list(data["modes"][0]["values"])
           for path, data in values.items()
           if path.parent == DEFAULT_THEME
       }
@@ -537,8 +538,7 @@
   `tools/bundling/collect.py`:
   ```python
           "contracts": {
-              c.id: _rewrite_refs(c.data, c.path, repo.registry.files)
-              for c in sorted(repo.registry, key=lambda c: c.id)
+              c.id: _rewrite_refs(c.data, c.path, repo.registry.files) for c in sorted(repo.registry, key=lambda c: c.id)
           },
   ```
   ```python
@@ -578,11 +578,11 @@
   В `_manifests`: `owner = repo.registry.by_id[ref_id(ROOT / path, data["$ref"], repo.registry.files)]`.
   `tools/validation/check_values.py`: строки 42, 176, 241 — третьим аргументом `ref_id` добавить `repo.registry.files`: `ref_id(ROOT / path, data["$ref"], repo.registry.files)`, `ref_id(ROOT / path, alias["$ref"], repo.registry.files)`, `ref_id(ROOT / path, kind["$ref"], repo.registry.files)`.
   `tools/validation/check_contracts.py`: строка 52 — `elif id_path(ref_id(ROOT / path, ref, repo.files), repo.files) is None:`; строка 89 — `referenced = {ref_id(ROOT / path, ref, repo.files) for path, _, ref in _refs(repo) if REF.fullmatch(ref)}`.
-- [ ] 3. Запустить `ruff format` — `N files left unchanged` или `N files reformatted`
-- [ ] 4. Запустить `pytest` — `N passed`, `Required test coverage of 95% reached`. Если в отчёте `TOTAL` ≥ 96% — `fail_under` в `.coveragerc` поднять до замера с округлением вниз
-- [ ] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 6. Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] 7. Коммит — тест и код вместе
+- [x] 3. Запустить `ruff format` — `N files left unchanged` или `N files reformatted`
+- [x] 4. Запустить `pytest` — `N passed`, `Required test coverage of 95% reached`. Если в отчёте `TOTAL` ≥ 96% — `fail_under` в `.coveragerc` поднять до замера с округлением вниз
+- [x] 5. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 6. Запустить `python3 tools/validate.py` — код выхода 0
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 5: ссылка с `/` — путь любой глубины в схемах и проверке
 Правка совместима со старыми ссылками: шаблон пропускает и `<слой>/<сущность>/<Имя>`, поэтому идёт до смены данных в PR 4.
@@ -592,7 +592,7 @@
 - Изменить: `tests/test_check_contracts.py` — сообщение, ссылка с `definitions/` без ошибки формата
 
 <!-- Изменение поведения -->
-- [ ] 1. Падающий тест. `tests/test_load.py`: в импорт добавить `from registry.contracts import ROOT` (после `from generation.samples import dumps`); после `test_field_not_allowed_here`:
+- [x] 1. Падающий тест. `tests/test_load.py`: в импорт добавить `from registry.contracts import ROOT` (после `from generation.samples import dumps`); после `test_field_not_allowed_here`:
   ```python
   @pytest.mark.parametrize("schema", ["contract.schema.json", "values.schema.json"])
   @pytest.mark.parametrize(
@@ -616,8 +616,8 @@
 
       assert [str(problem) for problem in check_refs(repo((SIZE, refs), LABEL))] == []
   ```
-- [ ] 2. Запустить `pytest tests/test_load.py tests/test_check_contracts.py --no-cov` — падает: `test_ref_pattern_allows_file_path[components/text/definitions/TextColor-…]` — `корень: 'components/text/definitions/TextColor' does not match …`; `test_ref_file_path_format` — ошибка формата `$ref «foundation/size/definitions/Label»: имя контракта или идентификатор <слой>/<сущность>/<Имя>`; `test_ref_format_and_target` — старый текст сообщения
-- [ ] 3. Минимальный код. В обеих схемах `$defs/ref`:
+- [x] 2. Запустить `pytest tests/test_load.py tests/test_check_contracts.py --no-cov` — падает: `test_ref_pattern_allows_file_path[components/text/definitions/TextColor-…]` — `корень: 'components/text/definitions/TextColor' does not match …`; `test_ref_file_path_format` — ошибка формата `$ref «foundation/size/definitions/Label»: имя контракта или идентификатор <слой>/<сущность>/<Имя>`; `test_ref_format_and_target` — старый текст сообщения
+- [x] 3. Минимальный код. В обеих схемах `$defs/ref`:
   ```json
       "ref": {
         "description": "Имя контракта в своей сущности или теме либо идентификатор — путь файла от contracts/ без .json (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
@@ -638,18 +638,18 @@
                   "(docs/project/contracts/format.md, «Ссылки на другие контракты»)",
               )
   ```
-- [ ] 4. Запустить `pytest tests/test_load.py tests/test_check_contracts.py --no-cov` — `N passed`
-- [ ] 5. Запустить `python3 tools/sync.py` — код выхода 0 (сопоставление схем в IDE не меняется); `ruff format` — без изменений
-- [ ] 6. Запустить `pytest` — `Required test coverage of 95% reached`; `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 7. Запустить `python3 tools/validate.py` — код выхода 0 (раскладка схем — JSON-FMT-1)
-- [ ] 8. Коммит — тест и код вместе
+- [x] 4. Запустить `pytest tests/test_load.py tests/test_check_contracts.py --no-cov` — `N passed`
+- [x] 5. Запустить `python3 tools/sync.py` — код выхода 0 (сопоставление схем в IDE не меняется); `ruff format` — без изменений
+- [x] 6. Запустить `pytest` — `Required test coverage of 95% reached`; `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 7. Запустить `python3 tools/validate.py` — код выхода 0 (раскладка схем — JSON-FMT-1)
+- [x] 8. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `pytest` — `Required test coverage of` … `reached`
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `ref_id` ищет короткое имя по файлам сущности, все вызовы передают файлы; схемы и `REF` пропускают ссылку — путь любой глубины
-- [ ] Крайние случаи обработаны: образец и README не контракты (`TextSampleMax` — запасной идентификатор), ссылка из темы — в папке темы, ссылка с `/` — как есть; старые ссылки из трёх сегментов по-прежнему проходят схемы
+- [x] Запустить `pytest` — `Required test coverage of` … `reached`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Что даёт этот PR — проверено: `ref_id` ищет короткое имя по файлам сущности, все вызовы передают файлы; схемы и `REF` пропускают ссылку — путь любой глубины
+- [x] Крайние случаи обработаны: образец и README не контракты (`TextSampleMax` — запасной идентификатор), ссылка из темы — в папке темы, ссылка с `/` — как есть; старые ссылки из трёх сегментов по-прежнему проходят схемы
 
 ## PR 3: генератор берёт идентификатор и пакет из пути файла
 **Объём:** `kotlin/generator` — `ContractSource`, `ContractIndex`, `ContractReader`, их спеки; `kotlin/models/src/desktopTest` — импорты и перенос двух спек; эталоны ABI; ≈ 17 файлов и 4 переноса без правок, кроме `package` и `import`.
