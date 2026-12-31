@@ -140,11 +140,11 @@
   - [x] Задача 10: detekt по коду `models`
   - [x] Приёмка
 - PR 6: сгенерированную отрисовку проверяет detekt
-  - [ ] Задача 11: `Render` — ветка в одну строку
-  - [ ] Задача 12: спека отрисовки — один `withGivens`
-  - [ ] Задача 13: detekt и явный `public` в `renderers`
-  - [ ] Задача 14: CI собирает Kotlin при правке `.editorconfig`
-  - [ ] Приёмка
+  - [x] Задача 11: `Render` — ветка в одну строку
+  - [x] Задача 12: спека отрисовки — один `withGivens`
+  - [x] Задача 13: detekt и явный `public` в `renderers`
+  - [x] Задача 14: CI собирает Kotlin при правке `.editorconfig`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Выпуск `0.3.0` — «Публикация» в `docs/project/architecture/README.md`.
@@ -2610,7 +2610,7 @@
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/`: `GeneratorSpecData.kt`, `emitting/RenderersOutputSpecData.kt` — ожидаемый `Render` и файл контекста
 - Изменить: `docs/project/contracts/format.md:699` — пример `Render`
 
-- [ ] 1. Падающий тест: `Render` вызывает функцию реализации, общие аргументы — в контексте
+- [x] 1. Падающий тест: `Render` вызывает функцию реализации, общие аргументы — в контексте
 
   `RenderersOutputSpecData.kt`
   ```diff
@@ -2783,8 +2783,8 @@
            TextFile(
                path = "io/github/nakulov/uidesign/core/component/ComponentRenderers.kt",
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*' --tests '*GeneratorSpec*'` — падают случаи с базовой моделью в `RenderersOutputSpec` (`AssertionFailedError`: нет файла контекста) и случай отрисовки в `GeneratorSpec` (`MockKException`: форматтер вызван с другим выводом)
-- [ ] 3. Код: `RenderEmitter.kt`
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*' --tests '*GeneratorSpec*'` — падают случаи с базовой моделью в `RenderersOutputSpec` (`AssertionFailedError`: нет файла контекста) и случай отрисовки в `GeneratorSpec` (`MockKException`: форматтер вызван с другим выводом)
+- [x] 3. Код: `RenderEmitter.kt`
   ```kotlin
   package io.github.nakulov.uidesign.generator.emitting
 
@@ -2921,7 +2921,7 @@
       private fun getBranchName(simple: String): String = "$RENDER$simple"
   }
   ```
-- [ ] 4. Код: интерфейс отдельно от `Render`
+- [x] 4. Код: интерфейс отдельно от `Render`
 
   `KotlinNames.kt`
   ```diff
@@ -3001,7 +3001,7 @@
   -        MemberName(names.getPackage(base.name), RenderersEmitter.RENDER),
   +        MemberName(names.getPackage(base.name), RenderEmitter.RENDER),
   ```
-- [ ] 5. Документация: `docs/project/contracts/format.md`, «Типы в коде», пример `Render`
+- [x] 5. Документация: `docs/project/contracts/format.md`, «Типы в коде», пример `Render`
   ```diff
    fun ComponentRenderers.Render(component: Component, modifier: Modifier, interactionConsumer: (Interaction) -> Unit) {
   +    val context = ComponentRenderContext(modifier = modifier, interactionConsumer = interactionConsumer)
@@ -3017,16 +3017,16 @@
   ```markdown
   `RenderText` и `RenderOther` — закрытые функции того же файла: вызывают `Text` и `Other` с аргументами из `context`.
   ```
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит: новые типы и функции закрытые
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :renderers:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — тест, код и документация вместе
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит: новые типы и функции закрытые
+- [x] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :renderers:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — тест, код и документация вместе
 
 ### Задача 12: спека отрисовки — один `withGivens`
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `RenderersSpecOutput.kt` — случай в одну строку; `SampleRoles.kt` — объект `SampleJson`; `RenderCallsEmitter.kt` — `internal`
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/`: `GeneratorSpecData.kt`, `emitting/RenderersSpecOutputSpecData.kt` — новый вид спеки
 
-- [ ] 1. Падающий тест: случай образца — одна строка, роли — в `SampleJson`
+- [x] 1. Падающий тест: случай образца — одна строка, роли — в `SampleJson`
 
   `RenderersSpecOutputSpecData.kt`
   ```diff
@@ -3299,8 +3299,8 @@
            TextFile(
                path = "io/github/nakulov/uidesign/core/component/ComponentRenderCalls.kt",
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersSpecOutputSpec*' --tests '*GeneratorSpec*'` — падают случаи с базовой моделью в `RenderersSpecOutputSpec` (`AssertionFailedError`: нет `SampleJson.kt`) и случай отрисовки в `GeneratorSpec` (`MockKException`)
-- [ ] 3. Код: тестовые роли и видимость
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersSpecOutputSpec*' --tests '*GeneratorSpec*'` — падают случаи с базовой моделью в `RenderersSpecOutputSpec` (`AssertionFailedError`: нет `SampleJson.kt`) и случай отрисовки в `GeneratorSpec` (`MockKException`)
+- [x] 3. Код: тестовые роли и видимость
 
   `RenderCallsEmitter.kt`
   ```diff
@@ -3337,7 +3337,7 @@
   +
        fun getTypes(): List<TypeSpec> = roles.map { role -> getSampleRole(role) }
   ```
-- [ ] 4. Код: `RenderersSpecOutput.kt`
+- [x] 4. Код: `RenderersSpecOutput.kt`
 
   Константы формата
   ```diff
@@ -3471,10 +3471,10 @@
   +    private fun getRenderCheck(base: Declaration.BaseType, call: CodeBlock): CodeBlock = CodeBlock.of(
            RENDER_FORMAT,
   ```
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersSpecOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin :generator:check :renderers:check` — `BUILD SUCCESSFUL`: сгенерированная спека проверяет каждый образец
-- [ ] 8. Коммит — тест и код вместе
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RenderersSpecOutputSpec*' --tests '*GeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
+- [x] 7. Запустить `kotlin/gradlew -p kotlin :generator:check :renderers:check` — `BUILD SUCCESSFUL`: сгенерированная спека проверяет каждый образец
+- [x] 8. Коммит — тест и код вместе
 
 ### Задача 13: detekt и явный `public` в `renderers`
 - Изменить: `kotlin/renderers/build.gradle.kts:91`, `:140` — `explicitApi()`, конфиг вместо исключения
@@ -3483,7 +3483,7 @@
 
 Тест: не применим — настройка сборки; проверка — компилятор и detekt.
 
-- [ ] 1. `kotlin/detekt-project.yml`
+- [x] 1. `kotlin/detekt-project.yml`
   ```diff
   -# Настройки detekt проекта — поверх стандарта (standards.kotlin): подключены в :models, где detekt проверяет и
   -# сгенерированный код.
@@ -3500,7 +3500,7 @@
   +
    ktlint:
   ```
-- [ ] 2. `kotlin/renderers/build.gradle.kts`
+- [x] 2. `kotlin/renderers/build.gradle.kts`
   ```diff
    kotlin {
   +    // Видимость API библиотеки — явная: объявление без `public` не компилируется и не попадает в API случайно.
@@ -3528,7 +3528,7 @@
   +    )
    }
   ```
-- [ ] 3. Документация: `docs/project/architecture/README.md`, «Правила», перед пунктом о спеке `Render`
+- [x] 3. Документация: `docs/project/architecture/README.md`, «Правила», перед пунктом о спеке `Render`
   ```markdown
   - Сгенерированный код Kotlin detekt проверяет наравне с рукописным, без исключения `build/`. Поверх стандарта — `kotlin/detekt-project.yml`: маска тестов узнаёт сгенерированные спеки, `@Composable`-функции пишутся в `PascalCase`. Последнее — отступление от KT-NAME-6 банка: так называют функции интерфейса правила API Compose.
   ```
@@ -3536,9 +3536,9 @@
   ```markdown
   Тестовые роли спеки — `val json` сгенерированного объекта `SampleJson`. Это отступление от KT-TEST-2, KT-TEST-3 и KT-TEST-5 банка, только для этого файла: функция `make…` со всеми ролями цвета длиннее 40 строк (KT-FUN-7), вторая регистрация той же шкалы — ошибка, а список через spread запрещает `SpreadOperator`.
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :models:check :renderers:check` — `BUILD SUCCESSFUL`, находок detekt нет; падение назовёт правило и файл в `build/generated/` — правится эмиттер
-- [ ] 6. Коммит — настройка и документация вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :models:check :renderers:check` — `BUILD SUCCESSFUL`, находок detekt нет; падение назовёт правило и файл в `build/generated/` — правится эмиттер
+- [x] 6. Коммит — настройка и документация вместе
 
 ### Задача 14: CI собирает Kotlin при правке `.editorconfig`
 - Изменить: `.github/workflows/check.yml:38` — фильтр путей
@@ -3546,26 +3546,26 @@
 
 Тест: не применим — настройка CI и текст.
 
-- [ ] 1. `.github/workflows/check.yml`, шаг «Нужны ли модели Kotlin»: в списке путей `git diff --name-only` заменить `contracts schemas themes kotlin .github/workflows/check.yml` на `contracts schemas themes kotlin .editorconfig .github/workflows/check.yml`
-- [ ] 2. `docs/project/README.md`, «Команды»: «`contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`» заменить на «`contracts/`, `schemas/`, `themes/`, `kotlin/`, `.editorconfig` или `check.yml`»
-- [ ] 3. `docs/project/architecture/README.md`
+- [x] 1. `.github/workflows/check.yml`, шаг «Нужны ли модели Kotlin»: в списке путей `git diff --name-only` заменить `contracts schemas themes kotlin .github/workflows/check.yml` на `contracts schemas themes kotlin .editorconfig .github/workflows/check.yml`
+- [x] 2. `docs/project/README.md`, «Команды»: «`contracts/`, `schemas/`, `themes/`, `kotlin/` или `check.yml`» заменить на «`contracts/`, `schemas/`, `themes/`, `kotlin/`, `.editorconfig` или `check.yml`»
+- [x] 3. `docs/project/architecture/README.md`
   - Схема, обе строки с `kotlin/generator`: `contracts/ + schemas/ + themes/default →` заменить на `contracts/ + schemas/ + themes/default + .editorconfig →`
   - «Каталоги», строка `kotlin/`, последняя колонка: «`contracts/`, `schemas/`, имена ролей `themes/default/*.values.json`» дополнить «, `.editorconfig`»
   - «Правила», пункт о `kotlin/`: «читает `contracts/`, `schemas/` и имена ролей `themes/default/*.values.json` и ничего в них не пишет» заменить на «читает `contracts/`, `schemas/`, имена ролей `themes/default/*.values.json` и `.editorconfig` и ничего в них не пишет»
-- [ ] 4. Запустить `grep -q "themes kotlin .editorconfig" .github/workflows/check.yml` — код выхода 0
-- [ ] 5. Коммит
+- [x] 4. Запустить `grep -q "themes kotlin .editorconfig" .github/workflows/check.yml` — код выхода 0
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `kotlin/renderers/build/generated/` ветка `Render` — одна строка, `ComponentRenderersSpec.kt` короче 250 строк
-- [ ] Крайние случаи: компонент продукта уходит в `Other`; базовая модель без реализаций даёт `Render` с одной веткой `else`
-- [ ] Критерии цели — по пунктам:
-  - [ ] detekt без исключений: в `kotlin/models/build.gradle.kts` и `kotlin/renderers/build.gradle.kts` нет `exclude` для задач detekt, `build` зелёный
-  - [ ] сверка вывода: в `kotlin/{models,renderers}/build/generated/` прочитать по файлу каждого вида — модель (`Pressable.kt`), открытый интерфейс и вариант (`Event.kt`, `EventClick.kt`), роль (`ColorRole.kt`, `ColorRoleCustom.kt`), сериализатор, регистрация, `ComponentRenderers.kt`, обе спеки; нарушений KT-FMT-2, KT-FMT-3, KT-FMT-10, KT-FMT-11, KT-NAME-7, KT-CLASS-7, KT-CLASS-9 нет
-  - [ ] `explicitApi()` стоит в `models` и `renderers`
-  - [ ] JSON прежний: `git diff --stat origin/dev -- contracts schemas` ничего не выводит, спека образцов зелёная
-- [ ] Запустить `grep -q "themes kotlin .editorconfig" .github/workflows/check.yml` — код выхода 0
-- [ ] Документация: `docs/project/architecture/README.md` — схема, «Каталоги», «Правила»; `docs/project/README.md` — когда CI собирает Kotlin; `docs/project/contracts/format.md` — пример `Render`
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `kotlin/renderers/build/generated/` ветка `Render` — одна строка, `ComponentRenderersSpec.kt` короче 250 строк
+- [x] Крайние случаи: компонент продукта уходит в `Other`; базовая модель без реализаций даёт `Render` с одной веткой `else`
+- [x] Критерии цели — по пунктам:
+  - [x] detekt без исключений: в `kotlin/models/build.gradle.kts` и `kotlin/renderers/build.gradle.kts` нет `exclude` для задач detekt, `build` зелёный
+  - [x] сверка вывода: в `kotlin/{models,renderers}/build/generated/` прочитать по файлу каждого вида — модель (`Pressable.kt`), открытый интерфейс и вариант (`Event.kt`, `EventClick.kt`), роль (`ColorRole.kt`, `ColorRoleCustom.kt`), сериализатор, регистрация, `ComponentRenderers.kt`, обе спеки; нарушений KT-FMT-2, KT-FMT-3, KT-FMT-10, KT-FMT-11, KT-NAME-7, KT-CLASS-7, KT-CLASS-9 нет
+  - [x] `explicitApi()` стоит в `models` и `renderers`
+  - [x] JSON прежний: `git diff --stat origin/dev -- contracts schemas` ничего не выводит, спека образцов зелёная
+- [x] Запустить `grep -q "themes kotlin .editorconfig" .github/workflows/check.yml` — код выхода 0
+- [x] Документация: `docs/project/architecture/README.md` — схема, «Каталоги», «Правила»; `docs/project/README.md` — когда CI собирает Kotlin; `docs/project/contracts/format.md` — пример `Render`
 
 ## Открыто
 - Нет.

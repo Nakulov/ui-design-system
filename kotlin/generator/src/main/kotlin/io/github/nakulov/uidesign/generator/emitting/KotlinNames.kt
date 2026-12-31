@@ -21,6 +21,7 @@ private const val COMPOSE_UI_PACKAGE = "androidx.compose.ui"
 private const val COMPOSABLE_CLASS = "Composable"
 private const val MODIFIER_CLASS = "Modifier"
 private const val RENDERERS_SUFFIX = "Renderers"
+private const val CONTEXT_SUFFIX = "RenderContext"
 private const val CALLS_SUFFIX = "RenderCalls"
 private const val BRIDGE_SUFFIX = "RenderersBridge"
 private const val SPEC_SUFFIX = "RenderersSpec"
@@ -107,6 +108,9 @@ internal class KotlinNames(
 
     // Интерфейс отрисовки базовой модели: `Component` → `ComponentRenderers` в пакете `Component`.
     fun getRenderersClass(name: Name): ClassName = ClassName(getPackage(name), "${name.simple}$RENDERERS_SUFFIX")
+
+    // Общие аргументы функций отрисовки: `Component` → `ComponentRenderContext` в пакете `Component`.
+    fun getRenderContextClass(name: Name): ClassName = ClassName(getPackage(name), "${name.simple}$CONTEXT_SUFFIX")
 
     // Мост спеки `Render` к моку: `Component` → `ComponentRenderCalls` в пакете `Component`.
     fun getCallsClass(name: Name): ClassName = ClassName(getPackage(name), "${name.simple}$CALLS_SUFFIX")

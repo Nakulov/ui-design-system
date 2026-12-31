@@ -20,6 +20,7 @@ internal class RenderCallsEmitter(
 
     fun getCalls(base: Declaration.BaseType, implementations: List<Declaration.ObjectType>): TypeSpec {
         val builder = TypeSpec.interfaceBuilder(names.getCallsClass(base.name))
+            .addModifiers(KModifier.INTERNAL)
         val simples = implementations.map { implementation ->
             implementation.name
                 .simple
@@ -47,6 +48,7 @@ internal class RenderCallsEmitter(
             .initializer(KotlinNames.NAME_FORMAT, CALLS)
             .build()
         val builder = TypeSpec.classBuilder(names.getBridgeClass(base.name))
+            .addModifiers(KModifier.INTERNAL)
             .primaryConstructor(constructor)
             .addProperty(property)
             .addSuperinterface(names.getRenderersClass(base.name))

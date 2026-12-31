@@ -702,12 +702,15 @@ interface ComponentRenderers {
 
 @Composable
 fun ComponentRenderers.Render(component: Component, modifier: Modifier, interactionConsumer: (Interaction) -> Unit) {
+    val context = ComponentRenderContext(modifier = modifier, interactionConsumer = interactionConsumer)
     when (component) {
-        is Text -> Text(component, modifier, interactionConsumer)
-        else -> Other(component, modifier, interactionConsumer)
+        is Text -> RenderText(component, context)
+        else -> RenderOther(component, context)
     }
 }
 ```
+
+`RenderText` и `RenderOther` — закрытые функции того же файла: вызывают `Text` и `Other` с аргументами из `context`.
 
 Именованный тип становится обёрткой над значением примитива с полем `value`:
 
