@@ -10,6 +10,7 @@ import com.squareup.kotlinpoet.TypeVariableName
 import com.squareup.kotlinpoet.UNIT
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Name
+import io.github.nakulov.uidesign.generator.reading.Constructs
 
 private const val BUILDER = "UiDesignJsonBuilder"
 private const val CUSTOM_ROLE = "CustomRole"
@@ -61,13 +62,15 @@ internal class RegistrationEmitter(
     // `colorRoles(primary, onPrimary)`: роли продукта списком; `custom` шкалы — `CustomRole` с типом величины.
     fun getRole(declaration: Declaration.RoleType): FunSpec {
         val role = names.getClassName(declaration.name)
+        val customName = declaration.name
+            .getVariantName(Constructs.CUSTOM)
         val custom = if (declaration.isCustom) {
             CodeBlock.of(
                 CUSTOM_FORMAT,
                 names.getJsonClass(CUSTOM_ROLE),
                 KotlinNames.SERIALIZER,
                 types.getTypeName(declaration.valueType),
-                role.nestedClass(KotlinNames.CUSTOM_CLASS),
+                names.getClassName(customName),
             )
         } else {
             CodeBlock.builder()

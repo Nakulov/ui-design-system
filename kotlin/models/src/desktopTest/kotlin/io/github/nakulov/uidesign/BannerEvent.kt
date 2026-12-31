@@ -1,6 +1,7 @@
 package io.github.nakulov.uidesign
 
 import io.github.nakulov.uidesign.core.event.Event
+import io.github.nakulov.uidesign.core.event.EventClick
 import io.github.nakulov.uidesign.runtime.Payload
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -15,7 +16,7 @@ sealed interface BannerEvent : Event {
         @SerialName("payload")
         override val payload: Payload,
     ) : BannerEvent,
-        Event.Click
+        EventClick
 
     @Serializable
     data class Swipe(

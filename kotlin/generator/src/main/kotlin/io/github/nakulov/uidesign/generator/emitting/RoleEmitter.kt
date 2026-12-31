@@ -1,19 +1,17 @@
 package io.github.nakulov.uidesign.generator.emitting
 
-import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.STRING
-import com.squareup.kotlinpoet.TypeName
 import com.squareup.kotlinpoet.TypeSpec
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.reading.Constructs
 
 private const val ROLE = "Role"
 
-// `role` → `interface : Role` с `value` (format.md, «Типы в коде»), `custom` — `data class Custom`; в JSON роль —
-// её имя, разбор — по ролям продукта из `UiDesignJson`.
+// `role` → `interface : Role` с `value` (format.md, «Типы в коде»), `custom` — рядом `data class <Роль>Custom`; в JSON
+// роль — её имя, разбор — по ролям продукта из `UiDesignJson`.
 internal class RoleEmitter(
     private val names: KotlinNames,
     private val types: TypeNames,
@@ -21,22 +19,18 @@ internal class RoleEmitter(
 ) {
 
     fun getType(declaration: Declaration.RoleType): TypeSpec {
-        val role = names.getClassName(declaration.name)
-        val valueType = types.getTypeName(declaration.valueType)
-        val builder = TypeSpec.interfaceBuilder(role)
+        val value = PropertySpec.builder(Constructs.VALUE, types.getTypeName(declaration.valueType))
+            .build()
+        return TypeSpec.interfaceBuilder(names.getClassName(declaration.name))
             .addAnnotation(annotations.getSerializableWith(declaration.name))
             .addSuperinterface(names.getRuntimeClass(ROLE))
-            .addProperty(
-                PropertySpec.builder(Constructs.VALUE, valueType)
-                    .build(),
-            )
-        if (declaration.isCustom) {
-            builder.addType(makeCustom(role, valueType))
-        }
-        return builder.build()
+            .addProperty(value)
+            .build()
     }
 
-    private fun makeCustom(role: ClassName, valueType: TypeName): TypeSpec {
+    fun findCustom(declaration: Declaration.RoleType): TypeSpec? {
+        if (!declaration.isCustom) return null
+        val valueType = types.getTypeName(declaration.valueType)
         val constructor = FunSpec.constructorBuilder()
             .addParameter(Constructs.VALUE, valueType)
             .build()
@@ -56,12 +50,14 @@ internal class RoleEmitter(
             )
             .initializer(KotlinNames.STRING_FORMAT, Constructs.CUSTOM)
             .build()
-        return TypeSpec.classBuilder(KotlinNames.CUSTOM_CLASS)
+        val customName = declaration.name
+            .getVariantName(Constructs.CUSTOM)
+        return TypeSpec.classBuilder(names.getClassName(customName))
             .addModifiers(KModifier.DATA)
             .primaryConstructor(constructor)
             .addProperty(value)
             .addProperty(name)
-            .addSuperinterface(role)
+            .addSuperinterface(names.getClassName(declaration.name))
             .build()
     }
 }

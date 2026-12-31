@@ -205,7 +205,8 @@ internal class ValueLinker(
         val custom = (json as? JsonObject)?.get(Constructs.CUSTOM)
             ?: fail(at, message = "роль «$json» в значении: роли задаёт продукт")
         val valueType = resolver.findValueType(role) ?: fail(at, message = "у роли нет valueType")
-        val type = TypeUse.Declared(name = index.getName(role), variant = Constructs.CUSTOM)
+        val name = index.getName(role)
+        val type = TypeUse.Declared(name = name.getVariantName(Constructs.CUSTOM))
         val value = makeValue(
             custom,
             valueType,

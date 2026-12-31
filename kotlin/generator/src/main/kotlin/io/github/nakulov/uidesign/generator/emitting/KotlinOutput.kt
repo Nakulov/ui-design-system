@@ -114,12 +114,19 @@ internal class KotlinOutput(
             .build()
     }
 
-    // Рядом с типом — его сериализатор формата; документация — только у типа, первой из аннотаций.
+    // Рядом с типом — его сериализатор формата и типы открытого интерфейса; документация контракта — только у типа,
+    // первой из аннотаций.
     private fun getTypes(declaration: Declaration): List<TypeSpec> {
         val builder = getType(declaration).toBuilder()
         builder.annotations
             .addAll(index = 0, elements = documentation.getAnnotations(declaration.documentation))
-        return listOfNotNull(builder.build(), findSerializer(declaration))
+        return listOfNotNull(builder.build(), findSerializer(declaration)) + getOuterTypes(declaration)
+    }
+
+    private fun getOuterTypes(declaration: Declaration): List<TypeSpec> = when (declaration) {
+        is Declaration.OpenType -> opens.getVariants(declaration)
+        is Declaration.RoleType -> listOfNotNull(roles.findCustom(declaration))
+        else -> emptyList()
     }
 
     private fun getType(declaration: Declaration): TypeSpec = when (declaration) {

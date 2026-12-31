@@ -42,6 +42,7 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(
                 makeEntryFile(),
                 makeTintFile(),
+                makeTintCustomFile(),
                 makeTintRegistrationFile(),
                 makeTintSerializerFile(),
             ),
@@ -96,9 +97,14 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile()) + makeFrameFiles(),
         ),
         case(
-            arg1 = "открытый oneOf — интерфейс с общими полями и интерфейсами вариантов, без сериализатора",
+            arg1 = "открытый oneOf — интерфейс с общими полями и файл на интерфейс варианта, без сериализатора",
             arg2 = listOf(makeGestureDeclaration()),
-            arg3 = listOf(makeEntryFile(), makeGestureFile()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeGestureFile(),
+                makeGestureHoldFile(),
+                makeGestureTapFile(),
+            ),
         ),
         case(
             arg1 = "набор открытого oneOf — sealed-наследник с вариантами-наследниками, пустой набор — без вариантов",
@@ -130,6 +136,7 @@ class KotlinOutputSpec : BehaviorSpec({
                 makeShapeSerializerFile(),
                 makeSideFile(),
                 makeSignalFile(),
+                makeSignalRoundFile(),
             ),
         ),
         case(

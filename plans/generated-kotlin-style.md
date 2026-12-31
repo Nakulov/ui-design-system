@@ -127,7 +127,7 @@
   - [x] Задача 3: префикс `is` у булевых полей
   - [x] Приёмка
 - PR 3: вложенных типов у открытых интерфейсов нет
-  - [ ] Задача 4: типы вариантов — рядом с интерфейсом
+  - [x] Задача 4: типы вариантов — рядом с интерфейсом
   - [ ] Приёмка
 - PR 4: вывод генератора отформатирован по `.editorconfig`
   - [ ] Задача 5: шаг форматирования ktlint
@@ -748,7 +748,7 @@
 - Изменить: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/`: `BannerEvent.kt`, `UiDesignJsonSpecData.kt`, `foundation/color/ColorRoleSpec.kt`
 - Изменить: `docs/project/contracts/format.md:650`, `:722`; эталоны `kotlin/models/api/{android,desktop}/models.api` — командой
 
-- [ ] 1. Падающий тест: файл на вариант открытого интерфейса и на `custom` роли
+- [x] 1. Падающий тест: файл на вариант открытого интерфейса и на `custom` роли
 
   `KotlinOutputSpec.kt`
   ```diff
@@ -878,8 +878,8 @@
   -        type = makeChoiceType(simple = TINT_TYPE, variant = Constructs.CUSTOM),
   +        type = makeChoiceType(simple = "TintCustom"),
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueLinkerSpec*'` — падают 4 случая `KotlinOutputSpec` и 1 случай `ValueLinkerSpec`, `AssertionFailedError`: тип варианта вложен
-- [ ] 3. Минимальный код: имя варианта и типы рядом
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueLinkerSpec*'` — падают 4 случая `KotlinOutputSpec` и 1 случай `ValueLinkerSpec`, `AssertionFailedError`: тип варианта вложен
+- [x] 3. Минимальный код: имя варианта и типы рядом
 
   `Name.kt`
   ```diff
@@ -1051,7 +1051,7 @@
   -        parent?.let { type -> builder.addSuperinterface(type.nestedClass(KotlinNames.toPascal(variant.name))) }
   +        parent?.let { name -> builder.addSuperinterface(names.getClassName(name.getVariantName(variant.name))) }
   ```
-- [ ] 4. Использование: рукописные тесты `models`
+- [x] 4. Использование: рукописные тесты `models`
 
   `BannerEvent.kt`
   ```diff
@@ -1087,7 +1087,7 @@
   -        ColorRole.Custom(value = makeThemedColor()).name
   +        ColorRoleCustom(value = makeThemedColor()).name
   ```
-- [ ] 5. Документация: `docs/project/contracts/format.md`, «Типы в коде»
+- [x] 5. Документация: `docs/project/contracts/format.md`, «Типы в коде»
   ```diff
    Открытый `oneOf` ([Композиция типов](#композиция-типов), правило 8) становится интерфейсом с общими полями, вариант —
   -вложенным интерфейсом. Набор реализации — `sealed`-тип `<Реализация><Открытый oneOf>` в её пакете, его варианты
@@ -1115,10 +1115,10 @@
   +«Любое нажатие» — `event is EventClick`. Набор без вариантов (`Badge`) — пустой `sealed interface BadgeEvent : Event`.
   ```
   В строке `Kotlin` таблицы открытой шкалы заменить «вложенный `data class Custom(override val value: ThemedColor) : ColorRole`» на «рядом `data class ColorRoleCustom(override val value: ThemedColor) : ColorRole`».
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueLinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` `Event$Click` и `ColorRole$Custom` стали `EventClick` и `ColorRoleCustom`, `kotlin/renderers/api/` не изменился
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — тест, код, документация и эталоны вместе
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueLinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` `Event$Click` и `ColorRole$Custom` стали `EventClick` и `ColorRoleCustom`, `kotlin/renderers/api/` не изменился
+- [x] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — тест, код, документация и эталоны вместе
 
 ### Приёмка
 - [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`

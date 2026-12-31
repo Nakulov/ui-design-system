@@ -324,7 +324,7 @@ public abstract interface class io/github/nakulov/uidesign/components/container/
 	public static final field Companion Lio/github/nakulov/uidesign/components/container/ContainerEvent$Companion;
 }
 
-public final class io/github/nakulov/uidesign/components/container/ContainerEvent$Click : io/github/nakulov/uidesign/components/container/ContainerEvent, io/github/nakulov/uidesign/core/event/Event$Click {
+public final class io/github/nakulov/uidesign/components/container/ContainerEvent$Click : io/github/nakulov/uidesign/components/container/ContainerEvent, io/github/nakulov/uidesign/core/event/EventClick {
 	public static final field Companion Lio/github/nakulov/uidesign/components/container/ContainerEvent$Click$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -355,7 +355,7 @@ public final class io/github/nakulov/uidesign/components/container/ContainerEven
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/container/ContainerEvent$LongPress : io/github/nakulov/uidesign/components/container/ContainerEvent, io/github/nakulov/uidesign/core/event/Event$LongPress {
+public final class io/github/nakulov/uidesign/components/container/ContainerEvent$LongPress : io/github/nakulov/uidesign/components/container/ContainerEvent, io/github/nakulov/uidesign/core/event/EventLongPress {
 	public static final field Companion Lio/github/nakulov/uidesign/components/container/ContainerEvent$LongPress$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -665,7 +665,7 @@ public abstract interface class io/github/nakulov/uidesign/components/image/Imag
 	public static final field Companion Lio/github/nakulov/uidesign/components/image/ImageEvent$Companion;
 }
 
-public final class io/github/nakulov/uidesign/components/image/ImageEvent$Click : io/github/nakulov/uidesign/components/image/ImageEvent, io/github/nakulov/uidesign/core/event/Event$Click {
+public final class io/github/nakulov/uidesign/components/image/ImageEvent$Click : io/github/nakulov/uidesign/components/image/ImageEvent, io/github/nakulov/uidesign/core/event/EventClick {
 	public static final field Companion Lio/github/nakulov/uidesign/components/image/ImageEvent$Click$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -696,7 +696,7 @@ public final class io/github/nakulov/uidesign/components/image/ImageEvent$Compan
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/image/ImageEvent$LongPress : io/github/nakulov/uidesign/components/image/ImageEvent, io/github/nakulov/uidesign/core/event/Event$LongPress {
+public final class io/github/nakulov/uidesign/components/image/ImageEvent$LongPress : io/github/nakulov/uidesign/components/image/ImageEvent, io/github/nakulov/uidesign/core/event/EventLongPress {
 	public static final field Companion Lio/github/nakulov/uidesign/components/image/ImageEvent$LongPress$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -939,7 +939,7 @@ public abstract interface class io/github/nakulov/uidesign/components/pressable/
 	public static final field Companion Lio/github/nakulov/uidesign/components/pressable/PressableEvent$Companion;
 }
 
-public final class io/github/nakulov/uidesign/components/pressable/PressableEvent$Click : io/github/nakulov/uidesign/components/pressable/PressableEvent, io/github/nakulov/uidesign/core/event/Event$Click {
+public final class io/github/nakulov/uidesign/components/pressable/PressableEvent$Click : io/github/nakulov/uidesign/components/pressable/PressableEvent, io/github/nakulov/uidesign/core/event/EventClick {
 	public static final field Companion Lio/github/nakulov/uidesign/components/pressable/PressableEvent$Click$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -970,7 +970,7 @@ public final class io/github/nakulov/uidesign/components/pressable/PressableEven
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/pressable/PressableEvent$LongPress : io/github/nakulov/uidesign/components/pressable/PressableEvent, io/github/nakulov/uidesign/core/event/Event$LongPress {
+public final class io/github/nakulov/uidesign/components/pressable/PressableEvent$LongPress : io/github/nakulov/uidesign/components/pressable/PressableEvent, io/github/nakulov/uidesign/core/event/EventLongPress {
 	public static final field Companion Lio/github/nakulov/uidesign/components/pressable/PressableEvent$LongPress$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -1408,7 +1408,7 @@ public final class io/github/nakulov/uidesign/components/scrolllist/ScrollListEv
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/scrolllist/ScrollListEvent$ReachEnd : io/github/nakulov/uidesign/components/scrolllist/ScrollListEvent, io/github/nakulov/uidesign/core/event/Event$ReachEnd {
+public final class io/github/nakulov/uidesign/components/scrolllist/ScrollListEvent$ReachEnd : io/github/nakulov/uidesign/components/scrolllist/ScrollListEvent, io/github/nakulov/uidesign/core/event/EventReachEnd {
 	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/ScrollListEvent$ReachEnd$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -1776,7 +1776,7 @@ public abstract interface class io/github/nakulov/uidesign/components/text/TextE
 	public static final field Companion Lio/github/nakulov/uidesign/components/text/TextEvent$Companion;
 }
 
-public final class io/github/nakulov/uidesign/components/text/TextEvent$Click : io/github/nakulov/uidesign/components/text/TextEvent, io/github/nakulov/uidesign/core/event/Event$Click {
+public final class io/github/nakulov/uidesign/components/text/TextEvent$Click : io/github/nakulov/uidesign/components/text/TextEvent, io/github/nakulov/uidesign/core/event/EventClick {
 	public static final field Companion Lio/github/nakulov/uidesign/components/text/TextEvent$Click$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -1807,7 +1807,7 @@ public final class io/github/nakulov/uidesign/components/text/TextEvent$Companio
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/text/TextEvent$LongPress : io/github/nakulov/uidesign/components/text/TextEvent, io/github/nakulov/uidesign/core/event/Event$LongPress {
+public final class io/github/nakulov/uidesign/components/text/TextEvent$LongPress : io/github/nakulov/uidesign/components/text/TextEvent, io/github/nakulov/uidesign/core/event/EventLongPress {
 	public static final field Companion Lio/github/nakulov/uidesign/components/text/TextEvent$LongPress$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -2359,7 +2359,7 @@ public abstract interface class io/github/nakulov/uidesign/components/textfield/
 	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/TextFieldEvent$Companion;
 }
 
-public final class io/github/nakulov/uidesign/components/textfield/TextFieldEvent$Change : io/github/nakulov/uidesign/components/textfield/TextFieldEvent, io/github/nakulov/uidesign/core/event/Event$Change {
+public final class io/github/nakulov/uidesign/components/textfield/TextFieldEvent$Change : io/github/nakulov/uidesign/components/textfield/TextFieldEvent, io/github/nakulov/uidesign/core/event/EventChange {
 	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/TextFieldEvent$Change$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -2390,7 +2390,7 @@ public final class io/github/nakulov/uidesign/components/textfield/TextFieldEven
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/textfield/TextFieldEvent$Focus : io/github/nakulov/uidesign/components/textfield/TextFieldEvent, io/github/nakulov/uidesign/core/event/Event$Focus {
+public final class io/github/nakulov/uidesign/components/textfield/TextFieldEvent$Focus : io/github/nakulov/uidesign/components/textfield/TextFieldEvent, io/github/nakulov/uidesign/core/event/EventFocus {
 	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/TextFieldEvent$Focus$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -2417,7 +2417,7 @@ public final class io/github/nakulov/uidesign/components/textfield/TextFieldEven
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/textfield/TextFieldEvent$Submit : io/github/nakulov/uidesign/components/textfield/TextFieldEvent, io/github/nakulov/uidesign/core/event/Event$Submit {
+public final class io/github/nakulov/uidesign/components/textfield/TextFieldEvent$Submit : io/github/nakulov/uidesign/components/textfield/TextFieldEvent, io/github/nakulov/uidesign/core/event/EventSubmit {
 	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/TextFieldEvent$Submit$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -2444,7 +2444,7 @@ public final class io/github/nakulov/uidesign/components/textfield/TextFieldEven
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/components/textfield/TextFieldEvent$Unfocus : io/github/nakulov/uidesign/components/textfield/TextFieldEvent, io/github/nakulov/uidesign/core/event/Event$Unfocus {
+public final class io/github/nakulov/uidesign/components/textfield/TextFieldEvent$Unfocus : io/github/nakulov/uidesign/components/textfield/TextFieldEvent, io/github/nakulov/uidesign/core/event/EventUnfocus {
 	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/TextFieldEvent$Unfocus$Companion;
 	public fun <init> (Lio/github/nakulov/uidesign/runtime/Payload;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/runtime/Payload;
@@ -2974,25 +2974,10 @@ public abstract interface class io/github/nakulov/uidesign/core/event/Event {
 	public abstract fun getPayload ()Lio/github/nakulov/uidesign/runtime/Payload;
 }
 
-public abstract interface class io/github/nakulov/uidesign/core/event/Event$Change : io/github/nakulov/uidesign/core/event/Event {
+public abstract interface class io/github/nakulov/uidesign/core/event/EventChange : io/github/nakulov/uidesign/core/event/Event {
 }
 
-public abstract interface class io/github/nakulov/uidesign/core/event/Event$Click : io/github/nakulov/uidesign/core/event/Event {
-}
-
-public abstract interface class io/github/nakulov/uidesign/core/event/Event$Focus : io/github/nakulov/uidesign/core/event/Event {
-}
-
-public abstract interface class io/github/nakulov/uidesign/core/event/Event$LongPress : io/github/nakulov/uidesign/core/event/Event {
-}
-
-public abstract interface class io/github/nakulov/uidesign/core/event/Event$ReachEnd : io/github/nakulov/uidesign/core/event/Event {
-}
-
-public abstract interface class io/github/nakulov/uidesign/core/event/Event$Submit : io/github/nakulov/uidesign/core/event/Event {
-}
-
-public abstract interface class io/github/nakulov/uidesign/core/event/Event$Unfocus : io/github/nakulov/uidesign/core/event/Event {
+public abstract interface class io/github/nakulov/uidesign/core/event/EventClick : io/github/nakulov/uidesign/core/event/Event {
 }
 
 public final class io/github/nakulov/uidesign/core/event/EventData {
@@ -3020,6 +3005,21 @@ public final synthetic class io/github/nakulov/uidesign/core/event/EventData$$se
 
 public final class io/github/nakulov/uidesign/core/event/EventData$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class io/github/nakulov/uidesign/core/event/EventFocus : io/github/nakulov/uidesign/core/event/Event {
+}
+
+public abstract interface class io/github/nakulov/uidesign/core/event/EventLongPress : io/github/nakulov/uidesign/core/event/Event {
+}
+
+public abstract interface class io/github/nakulov/uidesign/core/event/EventReachEnd : io/github/nakulov/uidesign/core/event/Event {
+}
+
+public abstract interface class io/github/nakulov/uidesign/core/event/EventSubmit : io/github/nakulov/uidesign/core/event/Event {
+}
+
+public abstract interface class io/github/nakulov/uidesign/core/event/EventUnfocus : io/github/nakulov/uidesign/core/event/Event {
 }
 
 public final class io/github/nakulov/uidesign/core/layout/Layout {
@@ -3597,11 +3597,11 @@ public final class io/github/nakulov/uidesign/foundation/color/ColorRole$Compani
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/nakulov/uidesign/foundation/color/ColorRole$Custom : io/github/nakulov/uidesign/foundation/color/ColorRole {
+public final class io/github/nakulov/uidesign/foundation/color/ColorRoleCustom : io/github/nakulov/uidesign/foundation/color/ColorRole {
 	public fun <init> (Lio/github/nakulov/uidesign/foundation/color/ThemedColor;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/color/ThemedColor;
-	public final fun copy (Lio/github/nakulov/uidesign/foundation/color/ThemedColor;)Lio/github/nakulov/uidesign/foundation/color/ColorRole$Custom;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/foundation/color/ColorRole$Custom;Lio/github/nakulov/uidesign/foundation/color/ThemedColor;ILjava/lang/Object;)Lio/github/nakulov/uidesign/foundation/color/ColorRole$Custom;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/color/ThemedColor;)Lio/github/nakulov/uidesign/foundation/color/ColorRoleCustom;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/foundation/color/ColorRoleCustom;Lio/github/nakulov/uidesign/foundation/color/ThemedColor;ILjava/lang/Object;)Lio/github/nakulov/uidesign/foundation/color/ColorRoleCustom;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()Lio/github/nakulov/uidesign/foundation/color/ThemedColor;

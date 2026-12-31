@@ -43,7 +43,6 @@ internal class KotlinNames(
         const val STRING_FORMAT = "%S"
         const val ARGUMENT_FORMAT = "%N·=·%L"
         const val ENTRY = "UiDesignJson"
-        const val CUSTOM_CLASS = "Custom"
         const val INTERACTION = "Interaction"
 
         val SERIALIZABLE = ClassName(SERIALIZATION, SERIALIZABLE_CLASS)
