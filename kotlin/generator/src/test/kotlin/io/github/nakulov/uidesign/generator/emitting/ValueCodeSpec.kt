@@ -40,7 +40,7 @@ class ValueCodeSpec : BehaviorSpec({
         ),
         case(
             arg1 = "цвет с прозрачностью",
-            arg2 = makeLiteral(Constructs.COLOR, JsonPrimitive(value = "#1E2B4414")),
+            arg2 = makeLiteral(Constructs.COLOR, JsonPrimitive(value = TRANSLUCENT_COLOR)),
             arg3 = TRANSLUCENT_CODE,
         ),
         case(

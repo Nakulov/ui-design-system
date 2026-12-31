@@ -57,10 +57,7 @@ internal class KtlintFormatter(
         val threshold = FunctionSignatureRule.FORCE_MULTILINE_WHEN_PARAMETER_COUNT_GREATER_OR_EQUAL_THAN_PROPERTY
         return KtLintRuleEngine(
             ruleProviders = providers,
-            editorConfigDefaults = EditorConfigDefaults.load(
-                path = editorConfig,
-                propertyTypes = providers.propertyTypes(),
-            ),
+            editorConfigDefaults = EditorConfigDefaults.load(editorConfig, providers.propertyTypes()),
             editorConfigOverride = EditorConfigOverride.from(threshold to MULTILINE_PARAMETERS),
         )
     }

@@ -11,6 +11,7 @@ const val OUTPUT_PACKAGE = "io.github.nakulov.uidesign"
 const val COLOR_ROLE_ENTITY = "foundation/color"
 const val PADDING_CODE = "io.github.nakulov.uidesign.core.padding.Padding.All(`value` = " +
     "io.github.nakulov.uidesign.foundation.spacing.Spacing.Zero)"
+const val TRANSLUCENT_COLOR = "#1E2B4414"
 const val TRANSLUCENT_CODE = "io.github.nakulov.uidesign.runtime.ColorValue(argb = 0x141E2B44L)"
 const val OPAQUE_CODE = "io.github.nakulov.uidesign.runtime.ColorValue(argb = 0xFFC9A227L)"
 const val PLAIN_CODE = "io.github.nakulov.uidesign.core.appearance.Appearance.Plain()"
@@ -19,8 +20,7 @@ const val OUTLINED_CODE = "io.github.nakulov.uidesign.core.appearance.Appearance
     "  side = 2,\n  bottom = 3,\n)"
 const val SHADOW_CODE = "io.github.nakulov.uidesign.foundation.color.ColorRoleCustom(\n  `value` = " +
     "io.github.nakulov.uidesign.foundation.color.ThemedColor(" +
-    "light = io.github.nakulov.uidesign.runtime.ColorValue(argb = 0x141E2B44L), " +
-    "dark = io.github.nakulov.uidesign.runtime.ColorValue(argb = 0x141E2B44L)),\n)"
+    "light = $TRANSLUCENT_CODE, dark = $TRANSLUCENT_CODE),\n)"
 
 // `CodeBlock` равен другому по тексту: `equals` KotlinPoet сравнивает `toString`.
 fun makeCode(text: String): CodeBlock {
@@ -65,7 +65,7 @@ internal fun makeOutlinedValue(): Value {
 }
 
 internal fun makeShadowValue(): Value {
-    val color = makeLiteral(Constructs.COLOR, JsonPrimitive(value = "#1E2B4414"))
+    val color = makeLiteral(Constructs.COLOR, JsonPrimitive(value = TRANSLUCENT_COLOR))
     val themed = Value.Construct(
         type = TypeUse.Declared(name = Name(entity = COLOR_ROLE_ENTITY, simple = "ThemedColor")),
         arguments = listOf("light" to color, "dark" to color),
