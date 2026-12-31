@@ -394,7 +394,7 @@ def expand(
 class Registry:  # noqa: D101
     def __init__(self, contracts, roles: Mapping[str, list[str]] | None = None):  # noqa: ANN001, ANN204, D107
         self.by_path = {c.path: c for c in contracts}
-        self.by_id = {c.id: c for c in sorted(contracts, key=lambda c: c.kind == "public")}  # при совпадении — главный
+        self.by_id = {c.id: c for c in contracts}
         self.by_entity = {c.entity: c for c in contracts if c.kind == "public"}
         self.files = frozenset(c.path.relative_to(ROOT) for c in contracts)  # пути контрактов для ref_id
         self.roles = dict(roles or {})  # роли открытых шкал по идентификатору контракта (theme_roles)
