@@ -27,6 +27,8 @@ const val READER_BAD_TEXT = """{"name": "Bad", "type": "tuple", "alias": 1,
     "oneOf": [{"name": "b", "type": "integer", "tag": 1, "releaseVersions": {"ios": "never"}}],
     "valueType": {"kind": 1},
     "releaseVersions": {"android": "soon", "web": "released"}}"""
+const val READER_STEP_PATH = "foundation/spacing/definitions/steps/SpacingStep.json"
+const val READER_STEP_TEXT = """{"name": "SpacingStep", "type": "integer", "min": 0}"""
 
 internal fun makeReaderFiles(): List<TextFile> {
     return listOf(
@@ -54,7 +56,7 @@ internal fun makeReaderSources(): Checked<List<ContractSource>> {
         behavior = BEHAVIOR_TEXT,
     )
     val kind = ContractSource(
-        id = "foundation/spacing/SpacingKind",
+        id = "foundation/spacing/definitions/SpacingKind",
         root = Node(
             json = buildJsonObject {
                 put(key = Constructs.NAME, value = "SpacingKind")
@@ -98,7 +100,7 @@ internal fun makeCornersSources(): Checked<List<ContractSource>> {
         behavior = BEHAVIOR_TEXT,
     )
     val scale = ContractSource(
-        id = "foundation/corners/CornerRadiusScale",
+        id = "foundation/corners/definitions/CornerRadiusScale",
         root = Node(
             json = buildJsonObject {
                 put(key = Constructs.NAME, value = "CornerRadiusScale")
@@ -115,6 +117,30 @@ internal fun makeCornersSources(): Checked<List<ContractSource>> {
         isPublic = false,
     )
     return Checked(value = listOf(radius, scale), problems = emptyList())
+}
+
+internal fun makeNestedFiles(): List<TextFile> {
+    return listOf(
+        TextFile(path = READER_SPACING_PATH, text = READER_SPACING_TEXT),
+        TextFile(path = READER_STEP_PATH, text = READER_STEP_TEXT),
+        TextFile(path = "foundation/spacing/samples/steps/max.json", text = "[]"),
+    )
+}
+
+internal fun makeNestedSources(): Checked<List<ContractSource>> {
+    val spacing = makeIntegerSource(
+        id = "foundation/spacing/Spacing",
+        name = "Spacing",
+        file = "contracts/$READER_SPACING_PATH",
+        isPublic = true,
+    )
+    val step = makeIntegerSource(
+        id = "foundation/spacing/definitions/steps/SpacingStep",
+        name = "SpacingStep",
+        file = "contracts/$READER_STEP_PATH",
+        isPublic = false,
+    )
+    return Checked(value = listOf(spacing, step), problems = emptyList())
 }
 
 internal fun makeBadFiles(): List<TextFile> {
@@ -162,5 +188,26 @@ private fun makeBadProblem(place: String, message: String): Problem {
         file = READER_BAD_FILE,
         place = place,
         message = message,
+    )
+}
+
+private fun makeIntegerSource(
+    id: String,
+    name: String,
+    file: String,
+    isPublic: Boolean,
+): ContractSource {
+    return ContractSource(
+        id = id,
+        root = Node(
+            json = buildJsonObject {
+                put(key = Constructs.NAME, value = name)
+                put(key = Constructs.TYPE, value = Constructs.INTEGER)
+                put(key = Constructs.MIN, value = 0)
+            },
+            file = file,
+            place = "",
+        ),
+        isPublic = isPublic,
     )
 }

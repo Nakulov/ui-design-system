@@ -2,12 +2,12 @@ package io.github.nakulov.uidesign
 
 import io.github.nakulov.uidesign.core.appearance.Appearance
 import io.github.nakulov.uidesign.core.component.Component
-import io.github.nakulov.uidesign.core.component.ComponentId
-import io.github.nakulov.uidesign.core.component.ComponentIndicator
-import io.github.nakulov.uidesign.core.component.ComponentTestId
+import io.github.nakulov.uidesign.core.component.definitions.ComponentId
+import io.github.nakulov.uidesign.core.component.definitions.ComponentIndicator
+import io.github.nakulov.uidesign.core.component.definitions.ComponentTestId
 import io.github.nakulov.uidesign.core.layout.Layout
-import io.github.nakulov.uidesign.core.layout.LayoutDimension
-import io.github.nakulov.uidesign.core.layout.LayoutSizing
+import io.github.nakulov.uidesign.core.layout.definitions.LayoutDimension
+import io.github.nakulov.uidesign.core.layout.definitions.LayoutSizing
 import io.github.nakulov.uidesign.core.padding.Padding
 import io.github.nakulov.uidesign.foundation.spacing.Spacing
 import io.github.nakulov.uidesign.runtime.json.UniqueVariantsSerializer

@@ -11,7 +11,17 @@ internal class ContractIndex(
 
     private val byId = sources.associateBy { source -> source.id }
 
-    fun findSource(from: ContractSource, ref: String): ContractSource? = byId[getId(from, ref)]
+    // Имена контрактов уникальны во всём contracts/ (files.md, «Структура каталогов»):
+    // пара «сущность + имя» однозначна.
+    private val byEntityName = sources.associateBy { source -> "${source.entity}/${source.name}" }
+
+    fun findSource(from: ContractSource, ref: String): ContractSource? = if ('/' in ref) {
+        // Данные ещё ссылаются на определения без каталога внутри сущности (`components/text/TextColor`): их переводит
+        // PR 4 задачи #488, до него старая форма ищется по сущности и имени.
+        byId[ref] ?: byEntityName[ref]
+    } else {
+        byEntityName["${from.entity}/$ref"]
+    }
 
     fun getSource(from: ContractSource, ref: String): ContractSource =
         findSource(from, ref) ?: error(message = "${from.root.file}: контракт «$ref» не найден")
@@ -37,10 +47,4 @@ internal class ContractIndex(
     // Набор открытого `oneOf` у реализации — тип в её каталоге: `Event` у `Text` — `components/text/TextEvent`.
     fun getSubsetName(owner: ContractSource, open: Name): Name =
         Name(directory = owner.directory, simple = "${owner.name}${open.simple}")
-
-    private fun getId(from: ContractSource, ref: String): String = if ('/' in ref) {
-        ref
-    } else {
-        "${from.entity}/$ref"
-    }
 }
