@@ -134,11 +134,11 @@
   - [x] Задача 6: аргументы значений — столбиком
   - [x] Приёмка
 - PR 5: сгенерированные модели проверяет detekt
-  - [ ] Задача 7: границы чисел — константами
-  - [ ] Задача 8: описания и `@Release` помещаются в строку
-  - [ ] Задача 9: перенос звеньев и аргументов
-  - [ ] Задача 10: detekt по коду `models`
-  - [ ] Приёмка
+  - [x] Задача 7: границы чисел — константами
+  - [x] Задача 8: описания и `@Release` помещаются в строку
+  - [x] Задача 9: перенос звеньев и аргументов
+  - [x] Задача 10: detekt по коду `models`
+  - [x] Приёмка
 - PR 6: сгенерированную отрисовку проверяет detekt
   - [ ] Задача 11: `Render` — ветка в одну строку
   - [ ] Задача 12: спека отрисовки — один `withGivens`
@@ -1821,7 +1821,7 @@
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt`, `RequireCodeSpec.kt`, `RequireCodeSpecData.kt` — константы границ
 - Изменить: `docs/project/contracts/format.md:372` — правило
 
-- [ ] 1. Тест: граница больше двух — константа, у вариантов имена не совпадают
+- [x] 1. Тест: граница больше двух — константа, у вариантов имена не совпадают
 
   `KotlinOutputSpec.kt`, перед случаем «перечисление»
   ```diff
@@ -1984,7 +1984,7 @@
   -const val FRACTION_MIN_CODE = "require(ratio >= 0.5f) { \"ratio: меньше 0.5\" }\n"
   +const val FRACTION_MIN_CODE = "require(ratio >= RATIO_MIN) { \"ratio: меньше 0.5\" }\n"
   ```
-- [ ] 2. Код: граница и её вид
+- [x] 2. Код: граница и её вид
 
   `BoundKind.kt`
   ```kotlin
@@ -2134,7 +2134,7 @@
       ).joinToString(NAME_SEPARATOR)
   }
   ```
-- [ ] 3. Код: имя константы
+- [x] 3. Код: имя константы
 
   `KotlinNames.kt`
   ```diff
@@ -2160,7 +2160,7 @@
   -                getConstant(release.status),
   +                KotlinNames.toConstant(release.status),
   ```
-- [ ] 4. Код: `RequireCode.kt` берёт условия границ у `BoundCode`
+- [x] 4. Код: `RequireCode.kt` берёт условия границ у `BoundCode`
 
   Удалить константы `COMPARISON_FORMAT`, `OPTIONAL_FORMAT`, `AT_LEAST`, `ABOVE`, `AT_MOST` и функции `getBoundChecks`, `getBoundCheck`, `getBound`.
   ```diff
@@ -2189,7 +2189,7 @@
   +        )
        }
   ```
-- [ ] 5. Код: константы в файле типа
+- [x] 5. Код: константы в файле типа
 
   `NamedEmitter.kt`
   ```diff
@@ -2297,7 +2297,7 @@
           return listOfNotNull(findSerializer(declaration)) + variants
       }
   ```
-- [ ] 6. Документация: `docs/project/contracts/format.md`, «Границы чисел», пункт 6
+- [x] 6. Документация: `docs/project/contracts/format.md`, «Границы чисел», пункт 6
   ```diff
    6. В Kotlin границы становятся `require` в конструкторе модели. У `notLessThan` между шкалами сравниваются их поля
   -   `value`: `require(max.value >= min.value)`.
@@ -2305,16 +2305,16 @@
   +   стандарта): `private const val VALUE_MAX: Int = 100`; у варианта `oneOf` имя начинается с варианта —
   +   `DAY_VALUE_MAX`.
   ```
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*RequireCodeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит: константы закрытые
-- [ ] 9. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 10. Коммит — тест, код и документация вместе
+- [x] 7. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*RequireCodeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 8. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит: константы закрытые
+- [x] 9. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 10. Коммит — тест, код и документация вместе
 
 ### Задача 8: описания и `@Release` помещаются в строку
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/DocumentationAnnotations.kt` — разбивка описания, `@Release` без версии
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt` — длинное описание, `@Release` одной строкой
 
-- [ ] 1. Падающий тест: описание длиннее строки — по частям, два аргумента `@Release` — одной строкой
+- [x] 1. Падающий тест: описание длиннее строки — по частям, два аргумента `@Release` — одной строкой
 
   `KotlinOutputSpec.kt`
   ```diff
@@ -2351,8 +2351,8 @@
   +                    description = TITLE_DESCRIPTION,
                        releases = listOf(
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает «вывод: документация — …», `AssertionFailedError`: описание одной строкой
-- [ ] 3. Минимальный код: `DocumentationAnnotations.kt`
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает «вывод: документация — …», `AssertionFailedError`: описание одной строкой
+- [x] 3. Минимальный код: `DocumentationAnnotations.kt`
   ```diff
    import com.squareup.kotlinpoet.AnnotationSpec
   +import com.squareup.kotlinpoet.CodeBlock
@@ -2415,16 +2415,16 @@
           return builder.build()
       }
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 9: перенос звеньев и аргументов
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `RequireCode.kt` — звено с новой строки; `RegistrationEmitter.kt:21`, `SerializerEmitter.kt:19` — аргументы; `SampleRoles.kt:19`, `:90` — тестовая роль
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `RequireCodeSpecData.kt`, `KotlinOutputSpecData.kt`, `SamplesSpecOutputSpecData.kt` — новый вид вывода
 
-- [ ] 1. Падающий тест: одно звено в строке, три аргумента — столбиком, два — одной строкой
+- [x] 1. Падающий тест: одно звено в строке, три аргумента — столбиком, два — одной строкой
 
   `RequireCodeSpecData.kt`
   ```diff
@@ -2492,8 +2492,8 @@
   +        get() = throw UnsupportedOperationException(/* message = */ "образцы проверяют только имена ролей")
    }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*' --tests '*KotlinOutputSpec*' --tests '*SamplesSpecOutputSpec*'` — падают случаи с этими текстами в трёх спеках, `AssertionFailedError`: прежний перенос
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*' --tests '*KotlinOutputSpec*' --tests '*SamplesSpecOutputSpec*'` — падают случаи с этими текстами в трёх спеках, `AssertionFailedError`: прежний перенос
+- [x] 3. Минимальный код
 
   `RequireCode.kt`
   ```diff
@@ -2537,10 +2537,10 @@
   -            .addModifiers(KModifier.DATA)
   +            .addModifiers(KModifier.INTERNAL, KModifier.DATA)
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*' --tests '*KotlinOutputSpec*' --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*' --tests '*KotlinOutputSpec*' --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 10: detekt по коду `models`
 - Создать: `kotlin/detekt-project.yml` — настройки detekt проекта поверх стандарта
@@ -2548,7 +2548,7 @@
 
 Тест: не применим — настройка сборки; проверка — сам detekt.
 
-- [ ] 1. Создать `kotlin/detekt-project.yml`
+- [x] 1. Создать `kotlin/detekt-project.yml`
   ```yaml
   # Настройки detekt проекта — поверх стандарта (standards.kotlin): подключены в :models, где detekt проверяет и
   # сгенерированный код.
@@ -2570,7 +2570,7 @@
     StubsInMockBlock:
       includes: *testFiles
   ```
-- [ ] 2. Снять исключение в `kotlin/models/build.gradle.kts`
+- [x] 2. Снять исключение в `kotlin/models/build.gradle.kts`
   ```diff
   -// Сгенерированный код detekt не проверяет: его вид задаёт KotlinPoet, правила вывода — генератор и его тесты.
   -tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
@@ -2592,14 +2592,14 @@
   +    )
    }
   ```
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`, находок detekt нет; падение назовёт правило и файл в `kotlin/models/build/generated/` — правится эмиттер
-- [ ] 4. Коммит
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`, находок detekt нет; падение назовёт правило и файл в `kotlin/models/build/generated/` — правится эмиттер
+- [x] 4. Коммит
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: временно заменить в `DESCRIPTION_PART` `{1,88}` на `{1,200}` — `kotlin/gradlew -p kotlin :models:check` падает на detekt: строка длиннее 120 символов в файле из `kotlin/models/build/generated/`; правку отменить
-- [ ] Крайние случаи: границы 0 и 1 остаются числом в условии; у одноимённых полей вариантов разные константы; описание короче строки не разбивается
-- [ ] Документация: `docs/project/contracts/format.md` — «Границы чисел»
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: временно заменить в `DESCRIPTION_PART` `{1,88}` на `{1,200}` — `kotlin/gradlew -p kotlin :models:check` падает на detekt: строка длиннее 120 символов в файле из `kotlin/models/build/generated/`; правку отменить
+- [x] Крайние случаи: границы 0 и 1 остаются числом в условии; у одноимённых полей вариантов разные константы; описание короче строки не разбивается
+- [x] Документация: `docs/project/contracts/format.md` — «Границы чисел»
 
 ## PR 6: сгенерированную отрисовку проверяет detekt
 **Объём:** `RenderEmitter` — функция `Render`; шесть файлов `emitting/` — интерфейс, спека, тестовые роли; их спеки; `kotlin/detekt-project.yml` и `kotlin/renderers/build.gradle.kts` — detekt без исключения; `architecture/README.md`, `format.md`; `check.yml`, `docs/project/README.md` — вход сборки в CI; ≈ 16 файлов

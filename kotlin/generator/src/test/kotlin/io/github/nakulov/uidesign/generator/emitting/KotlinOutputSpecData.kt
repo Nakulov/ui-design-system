@@ -39,6 +39,83 @@ public value class Count(
     }
 }
 """
+const val PERCENT_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.text
+
+import kotlin.jvm.JvmInline
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+private const val VALUE_MAX: Int = 100
+
+@JvmInline
+@Serializable
+public value class Percent(
+    @SerialName("value")
+    public val `value`: Int,
+) {
+    init {
+        require(`value` >= 0) { "value: меньше 0" }
+        require(`value` <= VALUE_MAX) { "value: больше 100" }
+    }
+}
+"""
+const val PERIOD_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.period
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+private const val DAY_VALUE_MAX: Int = 31
+
+private const val WORK_HOUR_VALUE_MAX: Int = 24
+
+@Serializable(with = PeriodSerializer::class)
+public sealed interface Period {
+    @Serializable
+    public data class Day(
+        @SerialName("value")
+        public val `value`: Int,
+    ) : Period {
+        init {
+            require(`value` <= DAY_VALUE_MAX) { "value: больше 31" }
+        }
+    }
+
+    @Serializable
+    public data class WorkHour(
+        @SerialName("value")
+        public val `value`: Int,
+    ) : Period {
+        init {
+            require(`value` <= WORK_HOUR_VALUE_MAX) { "value: больше 24" }
+        }
+    }
+}
+"""
+const val PERIOD_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.period
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+import kotlinx.serialization.serializer
+
+public object PeriodSerializer : OneOfSerializer<Period>(
+    serialName = "core/period/Period",
+    variants = listOf(
+        OneOfVariant.Data(
+            name = "day",
+            type = Period.Day::class,
+            serializer = serializer<Period.Day>(),
+        ),
+        OneOfVariant.Data(
+            name = "workHour",
+            type = Period.WorkHour::class,
+            serializer = serializer<Period.WorkHour>(),
+        ),
+    ),
+)
+"""
 const val SIZING_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.layout
 
@@ -251,10 +328,7 @@ package io.github.nakulov.uidesign.foundation.color
 
 import io.github.nakulov.uidesign.runtime.json.RoleSerializer
 
-public object TintSerializer : RoleSerializer<Tint>(
-    serialName = "foundation/color/Tint",
-    roleClass = Tint::class,
-)
+public object TintSerializer : RoleSerializer<Tint>(serialName = "foundation/color/Tint", roleClass = Tint::class)
 """
 const val BOX_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.components.box
@@ -294,10 +368,7 @@ package io.github.nakulov.uidesign.core.component
 
 import io.github.nakulov.uidesign.runtime.json.BaseSerializer
 
-public object ComponentSerializer : BaseSerializer<Component>(
-    serialName = "core/component/Component",
-    baseClass = Component::class,
-)
+public object ComponentSerializer : BaseSerializer<Component>(serialName = "core/component/Component", baseClass = Component::class)
 """
 const val SLOT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.slot
@@ -469,6 +540,8 @@ public data class Feed<T : Component>(
 """
 const val NOTE_DESCRIPTION = "Заметка · за ${'$'}5 в \"\"\"кавычках\"\"\""
 const val NOTE_BEHAVIOR = "### Цена\n\nПоказывает ${'$'}5 · 100 % в \"\"\"кавычках\"\"\"."
+const val TITLE_DESCRIPTION = "Текст заметки: одна строка без переносов и разметки. Длинный текст обрезается " +
+    "многоточием в конце строки"
 const val NOTE_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.components.note
 
@@ -489,16 +562,14 @@ import kotlinx.serialization.Serializable
 )
 @Serializable
 public data class Note(
-    @Documentation(description = "Текст заметки")
+    @Documentation(description = "Текст заметки: одна строка без переносов и разметки. Длинный текст обрезается " +
+    "многоточием в конце строки")
     @Release(
         platform = Platform.ANDROID,
         status = ReleaseStatus.RELEASED,
         version = "1.5",
     )
-    @Release(
-        platform = Platform.FIGMA,
-        status = ReleaseStatus.WILL_NOT_BE_RELEASED,
-    )
+    @Release(platform = Platform.FIGMA, status = ReleaseStatus.WILL_NOT_BE_RELEASED)
     @SerialName("title")
     public val title: String,
 )
@@ -608,7 +679,11 @@ import io.github.nakulov.uidesign.runtime.json.UiDesignJsonBuilder
 import kotlinx.serialization.serializer
 
 public inline fun <reified T : Component> UiDesignJsonBuilder.component() {
-    implementation(base = Component::class, type = T::class, serializer = serializer<T>())
+    implementation(
+        base = Component::class,
+        type = T::class,
+        serializer = serializer<T>(),
+    )
 }
 """
 const val TINT_REGISTRATION_TEXT = """// Сгенерировано из contracts/: не править.
@@ -727,6 +802,50 @@ internal fun makeCountDeclaration(): Declaration {
 
 internal fun makeCountFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/core/text/Count.kt", text = COUNT_TEXT)
+}
+
+internal fun makePercentDeclaration(): Declaration {
+    return Declaration.NamedType(
+        name = Name(entity = "core/text", simple = "Percent"),
+        kind = Constructs.INTEGER,
+        bounds = Bounds(min = 0.0, max = 100.0),
+    )
+}
+
+internal fun makePercentFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/text/Percent.kt", text = PERCENT_TEXT)
+}
+
+internal fun makePeriodDeclaration(): Declaration {
+    return Declaration.UnionType(
+        name = Name(entity = "core/period", simple = "Period"),
+        variants = listOf(
+            makePeriodVariant(name = "day", max = 31.0),
+            makePeriodVariant(name = "workHour", max = 24.0),
+        ),
+    )
+}
+
+internal fun makePeriodFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/period/Period.kt", text = PERIOD_TEXT)
+}
+
+internal fun makePeriodSerializerFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/period/PeriodSerializer.kt", text = PERIOD_SERIALIZER_TEXT)
+}
+
+private fun makePeriodVariant(name: String, max: Double): Variant {
+    return Variant.Data(
+        name = name,
+        fields = listOf(
+            Field(
+                name = Constructs.VALUE,
+                type = TypeUse.Primitive(kind = Constructs.INTEGER),
+                isRequired = true,
+                bounds = Bounds(max = max),
+            ),
+        ),
+    )
 }
 
 internal fun makeSizingDeclaration(): Declaration {
@@ -1047,7 +1166,7 @@ internal fun makeNoteDeclaration(): Declaration {
                 type = TypeUse.Primitive(kind = Constructs.STRING),
                 isRequired = true,
                 documentation = Documentation(
-                    description = "Текст заметки",
+                    description = TITLE_DESCRIPTION,
                     releases = listOf(
                         Release(
                             platform = Constructs.ANDROID,

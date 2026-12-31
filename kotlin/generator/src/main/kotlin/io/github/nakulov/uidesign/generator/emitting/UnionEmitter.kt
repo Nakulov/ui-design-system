@@ -63,7 +63,7 @@ internal class UnionEmitter(
             fields.makeWithFields(
                 builder = TypeSpec.classBuilder(simple),
                 fields = data,
-                requires = requires.getCode(data),
+                requires = requires.getCode(data, variant.name),
             )
         }
         builder.addAnnotations(documentation.getAnnotations(variant.documentation))

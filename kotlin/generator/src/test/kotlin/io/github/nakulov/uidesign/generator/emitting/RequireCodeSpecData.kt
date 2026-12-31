@@ -12,20 +12,21 @@ const val MIN_CODE = "require(`value` >= 0) { \"value: меньше 0\" }\n"
 const val FRACTION_CODE = "require(fraction == null || fraction > 0f) { \"fraction: должно быть больше 0\" }\n" +
     "require(fraction == null || fraction <= 1f) { \"fraction: больше 1\" }\n"
 const val PRIMITIVE_ORDER_CODE = "require(high.toDouble() >= low.toDouble()) { \"high: меньше low\" }\n"
-const val SHARED_ORDER_CODE =
-    "require((max?.value?.toDouble() ?: Double.POSITIVE_INFINITY) >= min.value.toDouble()) { \"max: меньше min\" }\n"
+const val SHARED_ORDER_CODE = "require((max?.value\n    ?.toDouble() ?: Double.POSITIVE_INFINITY) >= min.value\n" +
+    "    .toDouble()) { \"max: меньше min\" }\n"
 const val VARIANT_ORDER_CODE = "require(((max as? io.github.nakulov.uidesign.components.text.MaxLines.Count)" +
-    "?.value?.toDouble() ?: Double.POSITIVE_INFINITY) >= ((min as? " +
-    "io.github.nakulov.uidesign.components.text.MaxLines.Count)?.value?.toDouble() ?: Double.NEGATIVE_INFINITY))" +
-    " { \"max: меньше min\" }\n"
-const val FRACTION_MIN_CODE = "require(ratio >= 0.5f) { \"ratio: меньше 0.5\" }\n"
-const val NAMED_ORDER_CODE = "require(high.value.toDouble() >= low.value.toDouble()) { \"high: меньше low\" }\n"
+    "?.value\n    ?.toDouble() ?: Double.POSITIVE_INFINITY) >= ((min as? " +
+    "io.github.nakulov.uidesign.components.text.MaxLines.Count)?.value\n    ?.toDouble() ?: " +
+    "Double.NEGATIVE_INFINITY)) { \"max: меньше min\" }\n"
+const val FRACTION_MIN_CODE = "require(ratio >= RATIO_MIN) { \"ratio: меньше 0.5\" }\n"
+const val NAMED_ORDER_CODE =
+    "require(high.value\n    .toDouble() >= low.value\n    .toDouble()) { \"high: меньше low\" }\n"
 const val OPTIONAL_ORDER_CODE =
     "require((high?.toDouble() ?: Double.POSITIVE_INFINITY) >= low.toDouble()) { \"high: меньше low\" }\n"
 const val SEVERAL_VARIANTS_ORDER_CODE = "require(((max as? io.github.nakulov.uidesign.components.text.Length.Count)" +
-    "?.value?.toDouble() ?: (max as? io.github.nakulov.uidesign.components.text.Length.Share)?.value?.value?" +
-    ".toDouble() ?: (max as? io.github.nakulov.uidesign.components.text.Length.Box)?.value?.toDouble() ?: " +
-    "Double.POSITIVE_INFINITY) >= min.toDouble()) { \"max: меньше min\" }\n"
+    "?.value\n    ?.toDouble() ?: (max as? io.github.nakulov.uidesign.components.text.Length.Share)?.value\n" +
+    "    ?.value\n    ?.toDouble() ?: (max as? io.github.nakulov.uidesign.components.text.Length.Box)?.value\n" +
+    "    ?.toDouble() ?: Double.POSITIVE_INFINITY) >= min.toDouble()) { \"max: меньше min\" }\n"
 const val NO_NUMBER_MESSAGE = "max: notLessThan у oneOf «components/text/Label» без числового варианта"
 const val SAME_IMPLEMENTATION_CODE =
     "require(pressed::class == default::class) { \"pressed: другая реализация, чем default\" }\n"

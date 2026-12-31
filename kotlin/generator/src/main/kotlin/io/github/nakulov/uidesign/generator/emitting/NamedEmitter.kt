@@ -15,14 +15,7 @@ internal class NamedEmitter(
 ) {
 
     fun getType(declaration: Declaration.NamedType): TypeSpec {
-        val value = listOf(
-            Field(
-                name = Constructs.VALUE,
-                type = TypeUse.Primitive(kind = declaration.kind),
-                isRequired = true,
-                bounds = declaration.bounds,
-            ),
-        )
+        val value = getFields(declaration)
         return fields.makeWithFields(
             builder = TypeSpec.classBuilder(declaration.name.simple),
             fields = value,
@@ -33,4 +26,14 @@ internal class NamedEmitter(
             .addAnnotation(annotations.getSerializable())
             .build()
     }
+
+    // Поле одно — `value`; границы типа — его границы.
+    fun getFields(declaration: Declaration.NamedType): List<Field> = listOf(
+        Field(
+            name = Constructs.VALUE,
+            type = TypeUse.Primitive(kind = declaration.kind),
+            isRequired = true,
+            bounds = declaration.bounds,
+        ),
+    )
 }
