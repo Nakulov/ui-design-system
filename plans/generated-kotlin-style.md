@@ -144,7 +144,7 @@
   - [x] Задача 12: спека отрисовки — один `withGivens`
   - [x] Задача 13: detekt и явный `public` в `renderers`
   - [x] Задача 14: CI собирает Kotlin при правке `.editorconfig`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Выпуск `0.3.0` — «Публикация» в `docs/project/architecture/README.md`.
@@ -3556,16 +3556,16 @@
 - [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `kotlin/renderers/build/generated/` ветка `Render` — одна строка, `ComponentRenderersSpec.kt` короче 250 строк
-- [ ] Крайние случаи: компонент продукта уходит в `Other`; базовая модель без реализаций даёт `Render` с одной веткой `else`
-- [ ] Критерии цели — по пунктам:
-  - [ ] detekt без исключений: в `kotlin/models/build.gradle.kts` и `kotlin/renderers/build.gradle.kts` нет `exclude` для задач detekt, `build` зелёный
-  - [ ] сверка вывода: в `kotlin/{models,renderers}/build/generated/` прочитать по файлу каждого вида — модель (`Pressable.kt`), открытый интерфейс и вариант (`Event.kt`, `EventClick.kt`), роль (`ColorRole.kt`, `ColorRoleCustom.kt`), сериализатор, регистрация, `ComponentRenderers.kt`, обе спеки; нарушений KT-FMT-2, KT-FMT-3, KT-FMT-10, KT-FMT-11, KT-NAME-7, KT-CLASS-7, KT-CLASS-9 нет
-  - [ ] `explicitApi()` стоит в `models` и `renderers`
-  - [ ] JSON прежний: `git diff --stat origin/dev -- contracts schemas` ничего не выводит, спека образцов зелёная
-- [ ] Запустить `grep -q "themes kotlin .editorconfig" .github/workflows/check.yml` — код выхода 0
-- [ ] Документация: `docs/project/architecture/README.md` — схема, «Каталоги», «Правила»; `docs/project/README.md` — когда CI собирает Kotlin; `docs/project/contracts/format.md` — пример `Render`
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `kotlin/renderers/build/generated/` ветка `Render` — одна строка, `ComponentRenderersSpec.kt` короче 250 строк
+- [x] Крайние случаи: компонент продукта уходит в `Other`; базовая модель без реализаций даёт `Render` с одной веткой `else`
+- [x] Критерии цели — по пунктам:
+  - [x] detekt без исключений: в `kotlin/models/build.gradle.kts` и `kotlin/renderers/build.gradle.kts` нет `exclude` для задач detekt, `build` зелёный
+  - [x] сверка вывода: в `kotlin/{models,renderers}/build/generated/` прочитать по файлу каждого вида — модель (`Pressable.kt`), открытый интерфейс и вариант (`Event.kt`, `EventClick.kt`), роль (`ColorRole.kt`, `ColorRoleCustom.kt`), сериализатор, регистрация, `ComponentRenderers.kt`, обе спеки; нарушений KT-FMT-2, KT-FMT-3, KT-FMT-10, KT-FMT-11, KT-NAME-7, KT-CLASS-7, KT-CLASS-9 нет
+  - [x] `explicitApi()` стоит в `models` и `renderers`
+  - [x] JSON прежний: `git diff --stat origin/dev -- contracts schemas` ничего не выводит, спека образцов зелёная
+- [x] Запустить `grep -q "themes kotlin .editorconfig" .github/workflows/check.yml` — код выхода 0
+- [x] Документация: `docs/project/architecture/README.md` — схема, «Каталоги», «Правила»; `docs/project/README.md` — когда CI собирает Kotlin; `docs/project/contracts/format.md` — пример `Render`
 
 ## Открыто
 - Нет.
