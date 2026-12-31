@@ -63,7 +63,7 @@ def icon_report(svg: str | None) -> list[str]:
     data = values(
         "foundation/icon/Icon",
         {"light": {"check": {"source": "icons/check.svg"}}},
-        {"$ref": "foundation/icon/IconValue"},
+        {"$ref": "foundation/icon/definitions/IconValue"},
     )
     return [line.removeprefix(f"{ICON}: режим «light»: «check»: ") for line in report({ICON: data}, svg)]
 
@@ -98,7 +98,7 @@ def test_internal_values_next_to_contract() -> None:
 def test_helper_has_no_values() -> None:
     path = Path("themes/default/SizeScale.values.json")
 
-    assert report({path: size() | {"$ref": "foundation/size/SizeScale"}}) == [
+    assert report({path: size() | {"$ref": "foundation/size/definitions/SizeScale"}}) == [
         f"{path}: $ref на вспомогательное определение SizeScale, а не на публичный или внутренний контракт"
     ]
 

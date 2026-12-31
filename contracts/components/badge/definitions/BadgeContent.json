@@ -8,7 +8,7 @@
       "name": "text"
     },
     {
-      "$ref": "components/image/ImageSource",
+      "$ref": "components/image/definitions/ImageSource",
       "name": "image",
       "description": "Символ или картинка вместо текста"
     }

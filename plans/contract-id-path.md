@@ -124,8 +124,8 @@
   - [x] Задача 8: `ContractReader` — идентификатор — путь файла
   - [x] Приёмка
 - PR 4: идентификатор контракта в Python и данных — точный путь
-  - [ ] Задача 9: идентификатор — точный путь в коде и данных
-  - [ ] Приёмка
+  - [x] Задача 9: идентификатор — точный путь в коде и данных
+  - [x] Приёмка
 - PR 5: правило «ссылка с `/` — только точный путь» действует везде
   - [ ] Задача 10: `ContractIndex` — без старой формы
   - [ ] Задача 11: документы — идентификатор — путь файла
@@ -979,7 +979,7 @@
 - Изменить: `contracts/components/scrollList/definitions/ScrollListHorizontal.json:8,22`, `ScrollListVertical.json:8,22`, `contracts/components/textField/TextField.json:78`, `contracts/components/textField/definitions/TextFieldColor.json:8,17,27,40`, `PlaceholderColor.json:8,17,27`, `Placeholder.json:8`, `TextFieldMultiLines.json:16`, `contracts/components/text/definitions/TextSpanText.json:33`, `contracts/components/badge/definitions/BadgeContent.json:11`, `themes/default/TypographyRole.values.json:4`, `themes/default/Icon.values.json:4` — `$ref`
 
 <!-- Изменение поведения -->
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `tests/test_contracts.py`: в импорт добавить `id_path` (`… expand, file_id, id_path, load_registry, ref_id, theme_roles`); в `test_ref_id` ожидания `(TEXT_FILE, "TextColor", "components/text/definitions/TextColor")` и `(TEXT_FILE, "TextRichColor", "components/text/definitions/rich/TextRichColor")`; ключи `by_id`: строки 305, 328, 333, 335 — `"foundation/size/definitions/SizeScale"`, строка 334 — `"foundation/size/definitions/SizeStyle"`, строка 405 — `"foundation/color/definitions/ThemedColor"`; после `test_ref_id`:
   ```python
   ID_FILES = frozenset(
@@ -1021,13 +1021,13 @@
           f"{SIZE}: $ref «foundation/size/Label»: контракт не найден",
       ]
   ```
-- [ ] 2. Запустить `pytest tests/test_contracts.py tests/test_collect.py tests/test_check_values.py tests/test_check_contracts.py --no-cov` — падает:
+- [x] 2. Запустить `pytest tests/test_contracts.py tests/test_collect.py tests/test_check_values.py tests/test_check_contracts.py --no-cov` — падает:
   - `test_contracts.py`: `KeyError: 'foundation/size/definitions/SizeScale'` (`test_scale_of_one_of_and_enum`, `test_value_type`), `KeyError: 'foundation/color/definitions/ThemedColor'` (`test_role_variants`), `assert 'components/text/TextColor' == 'components/text/definitions/TextColor'` (`test_ref_id`), `test_id_path[components/text/TextColor-None]` — вернулся путь в `definitions/`;
   - `test_collect.py`: `test_values_from_contract` (строка 165) и `test_scale_colors_by_mode` (строка 200) — ключ и ссылка с `definitions/` не совпадают с идентификатором `foundation/<сущность>/<Имя>`;
   - `test_check_values.py`: `test_icon_drawing`, `test_broken_svg`, `test_resource_missing` (через `icon_report`, строка 66) и `test_helper_has_no_values` (строка 101) — ссылка с `definitions/` не находит контракт, сообщения другие;
   - `test_check_contracts.py`: `test_ref_exact_path` — ошибки `[«Step»: контракт не найден]` вместо `[«foundation/size/Label»: контракт не найден]` (прежний `id_path` не смотрит во вложенную `steps/` и находит старую форму в `definitions/`); `test_inline_only_for_enum` — нет сообщения про `components/image/definitions/ImageSource`.
   Другое падение (в том числе на реальных контрактах) — разобраться до кода
-- [ ] 3. Минимальный код. `tools/registry/contracts.py`:
+- [x] 3. Минимальный код. `tools/registry/contracts.py`:
   ```python
   STATE_TREES = {"components/pressable/definitions/PressableStates", "components/textField/definitions/TextFieldStates"}
   ```
@@ -1066,7 +1066,7 @@
   ```python
   Идентификатор контракта — путь файла от contracts/ без .json, например core/layout/Layout.
   ```
-- [ ] 4. Данные — в каждом `$ref` вставить `definitions/` перед именем:
+- [x] 4. Данные — в каждом `$ref` вставить `definitions/` перед именем:
   - `components/container/ContainerVerticalAlignment` → `components/container/definitions/ContainerVerticalAlignment`, `components/container/ContainerHorizontalAlignment` → `components/container/definitions/ContainerHorizontalAlignment` (`ScrollListHorizontal.json`, `ScrollListVertical.json`);
   - `components/text/TextAlignment` → `components/text/definitions/TextAlignment` (`TextField.json`);
   - `components/text/TextColor` → `components/text/definitions/TextColor` (`TextFieldColor.json` ×4, `PlaceholderColor.json` ×3);
@@ -1076,21 +1076,21 @@
   - `components/image/ImageSource` → `components/image/definitions/ImageSource` (`BadgeContent.json`);
   - `foundation/typography/TypographyStyle` → `foundation/typography/definitions/TypographyStyle` (`TypographyRole.values.json`);
   - `foundation/icon/IconValue` → `foundation/icon/definitions/IconValue` (`Icon.values.json`).
-- [ ] 5. Запустить `python3 tools/sync.py` — код выхода 0, `git status --short contracts` — только 9 файлов с правкой `$ref`
-- [ ] 6. Запустить `ruff format` — `N files left unchanged` или `N files reformatted`
-- [ ] 7. Запустить `pytest` — `N passed`, `Required test coverage of 95% reached`. Если в отчёте `TOTAL` ≥ 96% — `fail_under` в `.coveragerc` поднять до замера с округлением вниз
-- [ ] 8. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
-- [ ] 9. Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] 10. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто: генератор уже читает ссылки с `/` в новой форме
-- [ ] 11. Коммит — тесты, код и данные вместе: идентификатор без данных роняет тесты на реальных контрактах (`load_registry`), данные без идентификатора — `validate.py`
+- [x] 5. Запустить `python3 tools/sync.py` — код выхода 0, `git status --short contracts` — только 9 файлов с правкой `$ref`
+- [x] 6. Запустить `ruff format` — `N files left unchanged` или `N files reformatted`
+- [x] 7. Запустить `pytest` — `N passed`, `Required test coverage of 95% reached`. Если в отчёте `TOTAL` ≥ 96% — `fail_under` в `.coveragerc` поднять до замера с округлением вниз
+- [x] 8. Запустить `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`
+- [x] 9. Запустить `python3 tools/validate.py` — код выхода 0
+- [x] 10. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` — пусто: генератор уже читает ссылки с `/` в новой форме
+- [x] 11. Коммит — тесты, код и данные вместе: идентификатор без данных роняет тесты на реальных контрактах (`load_registry`), данные без идентификатора — `validate.py`
 
 ### Приёмка
-- [ ] Запустить `pytest` — `Required test coverage of` … `reached`
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `build/bundle.json` ключ `components/text/definitions/TextColor`, ключа `components/text/TextColor` нет
-- [ ] Крайние случаи обработаны: старая ссылка с `/` — «контракт не найден», короткая во вложенную папку найдена (`test_ref_exact_path`), ненайденная ссылка набора — запасной идентификатор (`test_figma_without_own_ref`)
+- [x] Запустить `pytest` — `Required test coverage of` … `reached`
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `build/bundle.json` ключ `components/text/definitions/TextColor`, ключа `components/text/TextColor` нет
+- [x] Крайние случаи обработаны: старая ссылка с `/` — «контракт не найден», короткая во вложенную папку найдена (`test_ref_exact_path`), ненайденная ссылка набора — запасной идентификатор (`test_figma_without_own_ref`)
 
 ## PR 5: правило «ссылка с `/` — только точный путь» действует везде
 **Объём:** `kotlin/generator/.../linking/ContractIndex.kt`, `ContractIndexSpec.kt`, `docs/project/contracts/format.md`, `docs/project/figma/update.md`, `docs/project/architecture/bundle.md`; ≈ 5 файлов. Документы здесь, а не в PR 4: там уже ≈ 19 файлов, с тремя документами — 22, больше лимита блока; промежуточные PR вливаются в long-ветку, в `dev` код и документы приходят вместе.

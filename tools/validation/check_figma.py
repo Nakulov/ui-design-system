@@ -9,7 +9,7 @@ from validation.problem import Problem
 from validation.repo import Json, Repo, contract_path
 
 # Типы, которые Figma не отображает (docs/project/figma/mapping.md, «Правила отображения»).
-UNREPRESENTABLE = {"core/event/Event", "core/event/EventData"}
+UNREPRESENTABLE = {"core/event/Event", "core/event/definitions/EventData"}
 # Variant пустоты value (docs/project/figma/mapping.md, «Состояния оформления»).
 FILLED = "filled"
 RESERVED = {"state", FILLED}  # имена variant Figma, не свойств компонента (там же)

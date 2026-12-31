@@ -5,7 +5,7 @@
   "properties": [
     {
       "name": "alignment",
-      "$ref": "components/container/ContainerVerticalAlignment",
+      "$ref": "components/container/definitions/ContainerVerticalAlignment",
       "required": true,
       "default": "top",
       "description": "Выравнивание элементов поперёк оси, по вертикали"
@@ -19,7 +19,7 @@
     },
     {
       "name": "position",
-      "$ref": "components/container/ContainerHorizontalAlignment",
+      "$ref": "components/container/definitions/ContainerHorizontalAlignment",
       "required": true,
       "default": "start",
       "description": "Положение элементов вдоль оси, пока содержимое короче окна; reversed его не меняет"

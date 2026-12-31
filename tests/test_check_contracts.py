@@ -123,6 +123,21 @@ def test_ref_file_path_format() -> None:
     assert [str(problem) for problem in check_refs(repo((SIZE, refs), LABEL))] == []
 
 
+def test_ref_exact_path() -> None:
+    step = ("contracts/foundation/size/definitions/steps/Step.json", {"type": "string"})
+    refs = {
+        "oneOf": [
+            {"$ref": "Step"},
+            {"$ref": "foundation/size/definitions/Label"},
+            {"$ref": "foundation/size/Label"},
+        ]
+    }
+
+    assert [str(problem) for problem in check_refs(repo((SIZE, refs), step, LABEL))] == [
+        f"{SIZE}: $ref «foundation/size/Label»: контракт не найден",
+    ]
+
+
 def test_refs_of_models_not_checked() -> None:
     model = {Path("screens/home.json"): {"$ref": "Lost"}, Path("schemas/a.schema.json"): {"$ref": "#/$defs/a"}}
 
@@ -197,11 +212,11 @@ def test_property_repeated() -> None:
 
 def test_inline_only_for_enum() -> None:
     source = (SOURCE, {"type": "object", "properties": []})
-    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "components/image/ImageSource", "inline": True}]})
+    one_of = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "components/image/definitions/ImageSource", "inline": True}]})
 
     assert report(source, one_of) == [
         (
-            "«components/image/ImageSource»: inline ссылается только на enum "
+            "«components/image/definitions/ImageSource»: inline ссылается только на enum "
             "(docs/project/contracts/format.md, «Композиция типов»)"
         )
     ]
