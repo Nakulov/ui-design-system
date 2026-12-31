@@ -6,10 +6,12 @@ internal data class Name(
     val simple: String,
 ) {
 
+    companion object {
+
+        fun toPascal(name: String): String = name.replaceFirstChar { char -> char.uppercaseChar() }
+    }
+
     // Тип варианта открытого интерфейса — рядом с ним, а не внутри (KT-CLASS-9): `Event` и `click` — `EventClick`,
     // `ColorRole` и `custom` — `ColorRoleCustom`.
-    fun getVariantName(variant: String): Name {
-        val suffix = variant.replaceFirstChar { char -> char.uppercaseChar() }
-        return Name(entity = entity, simple = "$simple$suffix")
-    }
+    fun getVariantTypeName(variant: String): Name = Name(entity = entity, simple = "$simple${toPascal(variant)}")
 }

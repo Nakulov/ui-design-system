@@ -21,7 +21,7 @@ internal class OpenEmitter(
         val open = declaration.name
         return declaration.variants
             .map { variant ->
-                TypeSpec.interfaceBuilder(names.getClassName(open.getVariantName(variant.name)))
+                TypeSpec.interfaceBuilder(names.getClassName(open.getVariantTypeName(variant.name)))
                     .addAnnotations(documentation.getAnnotations(variant.documentation))
                     .addSuperinterface(names.getClassName(open))
                     .build()

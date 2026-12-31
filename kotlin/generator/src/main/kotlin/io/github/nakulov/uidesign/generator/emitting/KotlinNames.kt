@@ -53,7 +53,7 @@ internal class KotlinNames(
         val MODIFIER = ClassName(COMPOSE_UI_PACKAGE, MODIFIER_CLASS)
         val BEHAVIOR_SPEC = ClassName(KOTEST_STYLE_PACKAGE, BEHAVIOR_SPEC_CLASS)
 
-        fun toPascal(name: String): String = name.replaceFirstChar { char -> char.uppercaseChar() }
+        fun toPascal(name: String): String = Name.toPascal(name)
 
         fun toCamel(name: String): String = name.replaceFirstChar { char -> char.lowercaseChar() }
 

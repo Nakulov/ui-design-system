@@ -53,7 +53,7 @@
 - Изменить: `docs/project/contracts/format.md:253`, `:314`; эталоны `kotlin/models/api/{android,desktop}/models.api`
 
 Типы рядом с интерфейсом (PR 3):
-- Изменить: `generator/linking/Name.kt` — `getVariantName(variant: String): Name`; `generator/linking/ValueLinker.kt:208`
+- Изменить: `generator/linking/Name.kt` — `getVariantTypeName(variant: String): Name`; `generator/linking/ValueLinker.kt:208`
 - Изменить: `generator/emitting/`: `KotlinNames.kt`, `KotlinOutput.kt`, `OpenEmitter.kt`, `RegistrationEmitter.kt`, `RoleEmitter.kt`, `UnionEmitter.kt`
 - Изменить: `generator-test/emitting/KotlinOutputSpec.kt`, `KotlinOutputSpecData.kt`, `generator-test/linking/ValueLinkerSpecData.kt`
 - Изменить: `models-test/`: `BannerEvent.kt`, `UiDesignJsonSpecData.kt`, `foundation/color/ColorRoleSpec.kt`
@@ -739,10 +739,10 @@
 - [x] Документация: `docs/project/contracts/format.md` — порядок и имена полей
 
 ## PR 3: вложенных типов у открытых интерфейсов нет
-**Объём:** `Name.getVariantName`, эмиттеры открытого `oneOf`, роли и набора, `ValueLinker`; их спеки; рукописные тесты `models`; `format.md`; эталоны ABI; ≈ 17 файлов
+**Объём:** `Name.getVariantTypeName`, эмиттеры открытого `oneOf`, роли и набора, `ValueLinker`; их спеки; рукописные тесты `models`; `format.md`; эталоны ABI; ≈ 17 файлов
 
 ### Задача 4: типы вариантов — рядом с интерфейсом
-- Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/linking/`: `Name.kt:5` — `getVariantName`; `ValueLinker.kt:208` — тип значения `custom`
+- Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/linking/`: `Name.kt:5` — `getVariantTypeName`; `ValueLinker.kt:208` — тип значения `custom`
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `KotlinNames.kt:46` — без `CUSTOM_CLASS`; `KotlinOutput.kt:112` — `getOuterTypes`; `OpenEmitter.kt`, `RoleEmitter.kt` — тип варианта отдельно; `RegistrationEmitter.kt:70`, `UnionEmitter.kt:26` — новые имена
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/`: `emitting/KotlinOutputSpec.kt`, `emitting/KotlinOutputSpecData.kt`, `linking/ValueLinkerSpecData.kt:193`
 - Изменить: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/`: `BannerEvent.kt`, `UiDesignJsonSpecData.kt`, `foundation/color/ColorRoleSpec.kt`
@@ -887,25 +887,31 @@
   -)
   +) {
   +
+  +    companion object {
+  +
+  +        fun toPascal(name: String): String = name.replaceFirstChar { char -> char.uppercaseChar() }
+  +    }
+  +
   +    // Тип варианта открытого интерфейса — рядом с ним, а не внутри (KT-CLASS-9): `Event` и `click` — `EventClick`,
   +    // `ColorRole` и `custom` — `ColorRoleCustom`.
-  +    fun getVariantName(variant: String): Name {
-  +        val suffix = variant.replaceFirstChar { char -> char.uppercaseChar() }
-  +        return Name(entity = entity, simple = "$simple$suffix")
-  +    }
+  +    fun getVariantTypeName(variant: String): Name = Name(entity = entity, simple = "$simple${toPascal(variant)}")
   +}
   ```
   `ValueLinker.kt`
   ```diff
   -        val type = TypeUse.Declared(name = index.getName(role), variant = Constructs.CUSTOM)
   +        val name = index.getName(role)
-  +        val type = TypeUse.Declared(name = name.getVariantName(Constructs.CUSTOM))
+  +        val type = TypeUse.Declared(name = name.getVariantTypeName(Constructs.CUSTOM))
   ```
   `KotlinNames.kt`
   ```diff
            const val ENTRY = "UiDesignJson"
   -        const val CUSTOM_CLASS = "Custom"
            const val INTERACTION = "Interaction"
+  ```
+  ```diff
+  -        fun toPascal(name: String): String = name.replaceFirstChar { char -> char.uppercaseChar() }
+  +        fun toPascal(name: String): String = Name.toPascal(name)
   ```
   `KotlinOutput.kt`
   ```diff
@@ -952,7 +958,7 @@
   +        val open = declaration.name
   +        return declaration.variants
   +            .map { variant ->
-  +                TypeSpec.interfaceBuilder(names.getClassName(open.getVariantName(variant.name)))
+  +                TypeSpec.interfaceBuilder(names.getClassName(open.getVariantTypeName(variant.name)))
   +                    .addAnnotations(documentation.getAnnotations(variant.documentation))
   +                    .addSuperinterface(names.getClassName(open))
   +                    .build()
@@ -968,7 +974,7 @@
   ```diff
            val role = names.getClassName(declaration.name)
   +        val customName = declaration.name
-  +            .getVariantName(Constructs.CUSTOM)
+  +            .getVariantTypeName(Constructs.CUSTOM)
            val custom = if (declaration.isCustom) {
   ```
   ```diff
@@ -1015,7 +1021,7 @@
   ```diff
   -        return TypeSpec.classBuilder(KotlinNames.CUSTOM_CLASS)
   +        val customName = declaration.name
-  +            .getVariantName(Constructs.CUSTOM)
+  +            .getVariantTypeName(Constructs.CUSTOM)
   +        return TypeSpec.classBuilder(names.getClassName(customName))
                .addModifiers(KModifier.DATA)
                .primaryConstructor(constructor)
@@ -1049,7 +1055,7 @@
   ```
   ```diff
   -        parent?.let { type -> builder.addSuperinterface(type.nestedClass(KotlinNames.toPascal(variant.name))) }
-  +        parent?.let { name -> builder.addSuperinterface(names.getClassName(name.getVariantName(variant.name))) }
+  +        parent?.let { name -> builder.addSuperinterface(names.getClassName(name.getVariantTypeName(variant.name))) }
   ```
 - [x] 4. Использование: рукописные тесты `models`
 

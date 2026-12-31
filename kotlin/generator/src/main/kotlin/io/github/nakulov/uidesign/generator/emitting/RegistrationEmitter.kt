@@ -63,7 +63,7 @@ internal class RegistrationEmitter(
     fun getRole(declaration: Declaration.RoleType): FunSpec {
         val role = names.getClassName(declaration.name)
         val customName = declaration.name
-            .getVariantName(Constructs.CUSTOM)
+            .getVariantTypeName(Constructs.CUSTOM)
         val custom = if (declaration.isCustom) {
             CodeBlock.of(
                 CUSTOM_FORMAT,

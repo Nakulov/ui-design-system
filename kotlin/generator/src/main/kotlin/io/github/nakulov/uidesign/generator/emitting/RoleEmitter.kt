@@ -51,7 +51,7 @@ internal class RoleEmitter(
             .initializer(KotlinNames.STRING_FORMAT, Constructs.CUSTOM)
             .build()
         val customName = declaration.name
-            .getVariantName(Constructs.CUSTOM)
+            .getVariantTypeName(Constructs.CUSTOM)
         return TypeSpec.classBuilder(names.getClassName(customName))
             .addModifiers(KModifier.DATA)
             .primaryConstructor(constructor)

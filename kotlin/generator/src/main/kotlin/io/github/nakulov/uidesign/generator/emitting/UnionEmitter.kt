@@ -85,7 +85,7 @@ internal class UnionEmitter(
         }
         builder.addModifiers(KModifier.DATA)
             .addSuperinterface(union)
-        parent?.let { name -> builder.addSuperinterface(names.getClassName(name.getVariantName(variant.name))) }
+        parent?.let { name -> builder.addSuperinterface(names.getClassName(name.getVariantTypeName(variant.name))) }
         return builder.build()
     }
 }
