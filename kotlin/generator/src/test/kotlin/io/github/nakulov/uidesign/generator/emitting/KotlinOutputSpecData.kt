@@ -328,10 +328,7 @@ package io.github.nakulov.uidesign.foundation.color
 
 import io.github.nakulov.uidesign.runtime.json.RoleSerializer
 
-public object TintSerializer : RoleSerializer<Tint>(
-    serialName = "foundation/color/Tint",
-    roleClass = Tint::class,
-)
+public object TintSerializer : RoleSerializer<Tint>(serialName = "foundation/color/Tint", roleClass = Tint::class)
 """
 const val BOX_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.components.box
@@ -371,10 +368,7 @@ package io.github.nakulov.uidesign.core.component
 
 import io.github.nakulov.uidesign.runtime.json.BaseSerializer
 
-public object ComponentSerializer : BaseSerializer<Component>(
-    serialName = "core/component/Component",
-    baseClass = Component::class,
-)
+public object ComponentSerializer : BaseSerializer<Component>(serialName = "core/component/Component", baseClass = Component::class)
 """
 const val SLOT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.slot
@@ -685,7 +679,11 @@ import io.github.nakulov.uidesign.runtime.json.UiDesignJsonBuilder
 import kotlinx.serialization.serializer
 
 public inline fun <reified T : Component> UiDesignJsonBuilder.component() {
-    implementation(base = Component::class, type = T::class, serializer = serializer<T>())
+    implementation(
+        base = Component::class,
+        type = T::class,
+        serializer = serializer<T>(),
+    )
 }
 """
 const val TINT_REGISTRATION_TEXT = """// Сгенерировано из contracts/: не править.

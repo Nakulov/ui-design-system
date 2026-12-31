@@ -17,11 +17,11 @@ package io.github.nakulov.uidesign
 import io.github.nakulov.uidesign.foundation.color.Tint
 import io.github.nakulov.uidesign.runtime.ColorValue
 
-public data class SampleTint(
+internal data class SampleTint(
     override val name: String,
 ) : Tint {
     override val `value`: ColorValue
-        get() = throw UnsupportedOperationException("образцы проверяют только имена ролей")
+        get() = throw UnsupportedOperationException(/* message = */ "образцы проверяют только имена ролей")
 }
 """
 const val SAMPLES_SPEC_TEXT = """// Сгенерировано из contracts/: не править.

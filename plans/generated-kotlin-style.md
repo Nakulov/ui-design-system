@@ -136,7 +136,7 @@
 - PR 5: сгенерированные модели проверяет detekt
   - [x] Задача 7: границы чисел — константами
   - [x] Задача 8: описания и `@Release` помещаются в строку
-  - [ ] Задача 9: перенос звеньев и аргументов
+  - [x] Задача 9: перенос звеньев и аргументов
   - [ ] Задача 10: detekt по коду `models`
   - [ ] Приёмка
 - PR 6: сгенерированную отрисовку проверяет detekt
@@ -2424,7 +2424,7 @@
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `RequireCode.kt` — звено с новой строки; `RegistrationEmitter.kt:21`, `SerializerEmitter.kt:19` — аргументы; `SampleRoles.kt:19`, `:90` — тестовая роль
 - Изменить: `kotlin/generator/src/test/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `RequireCodeSpecData.kt`, `KotlinOutputSpecData.kt`, `SamplesSpecOutputSpecData.kt` — новый вид вывода
 
-- [ ] 1. Падающий тест: одно звено в строке, три аргумента — столбиком, два — одной строкой
+- [x] 1. Падающий тест: одно звено в строке, три аргумента — столбиком, два — одной строкой
 
   `RequireCodeSpecData.kt`
   ```diff
@@ -2492,8 +2492,8 @@
   +        get() = throw UnsupportedOperationException(/* message = */ "образцы проверяют только имена ролей")
    }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*' --tests '*KotlinOutputSpec*' --tests '*SamplesSpecOutputSpec*'` — падают случаи с этими текстами в трёх спеках, `AssertionFailedError`: прежний перенос
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*' --tests '*KotlinOutputSpec*' --tests '*SamplesSpecOutputSpec*'` — падают случаи с этими текстами в трёх спеках, `AssertionFailedError`: прежний перенос
+- [x] 3. Минимальный код
 
   `RequireCode.kt`
   ```diff
@@ -2537,10 +2537,10 @@
   -            .addModifiers(KModifier.DATA)
   +            .addModifiers(KModifier.INTERNAL, KModifier.DATA)
   ```
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*' --tests '*KotlinOutputSpec*' --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*RequireCodeSpec*' --tests '*KotlinOutputSpec*' --tests '*SamplesSpecOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin/models/api kotlin/renderers/api` ничего не выводит
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 10: detekt по коду `models`
 - Создать: `kotlin/detekt-project.yml` — настройки detekt проекта поверх стандарта

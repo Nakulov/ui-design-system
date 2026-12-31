@@ -16,7 +16,7 @@ private const val VALUE_MESSAGE = "образцы проверяют тольк�
 private const val JSON_FORMAT = "%T·{\n⇥%Lpayload<%T>()\n⇤}"
 private const val ROLES_FORMAT = "%M(\n⇥%L⇤)\n"
 private const val ROLE_FORMAT = "%T(name·=·%S),\n"
-private const val THROW_FORMAT = "throw·%T(%S)"
+private const val THROW_FORMAT = "throw·%T(/*·message·=·*/·%S)"
 private const val KOTLIN_PACKAGE = "kotlin"
 private const val UNSUPPORTED_CLASS = "UnsupportedOperationException"
 private val UNSUPPORTED = ClassName(KOTLIN_PACKAGE, UNSUPPORTED_CLASS)
@@ -89,7 +89,7 @@ internal class SampleRoles(
             .getter(getter)
             .build()
         return TypeSpec.classBuilder(getSampleRoleClass(role))
-            .addModifiers(KModifier.DATA)
+            .addModifiers(KModifier.INTERNAL, KModifier.DATA)
             .primaryConstructor(constructor)
             .addProperty(name)
             .addProperty(value)

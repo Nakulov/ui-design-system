@@ -15,9 +15,10 @@ private const val NOT_EMPTY_FORMAT = "%N·==·null·||·%N.isNotEmpty()"
 private const val ORDER_FORMAT = "%L·>=·%L"
 private const val ELVIS_FORMAT = "(%L·?:·%L)"
 private const val NUMBER_FORMAT = "%N%LtoDouble()"
-private const val VALUE_FORMAT = "%N%Lvalue%LtoDouble()"
-private const val VARIANT_FORMAT = "(%N·as?·%T)%L?.toDouble()"
+private const val VALUE_FORMAT = "%N%Lvalue\n%LtoDouble()"
+private const val VARIANT_FORMAT = "(%N·as?·%T)%L\n?.toDouble()"
 private const val VALUE_STEP = "?.value"
+private const val WRAPPED_VALUE_STEP = "?.value\n?.value"
 private const val ELVIS_SEPARATOR = "·?:·"
 private const val UPPER = "Double.POSITIVE_INFINITY"
 private const val LOWER = "Double.NEGATIVE_INFINITY"
@@ -142,7 +143,7 @@ internal class RequireCode(
             ?.type
         val path = when {
             type in NUMBERS -> VALUE_STEP
-            type is TypeUse.Declared && isNumberWrapper(type) -> VALUE_STEP + VALUE_STEP
+            type is TypeUse.Declared && isNumberWrapper(type) -> WRAPPED_VALUE_STEP
             else -> return null
         }
         return CodeBlock.of(
