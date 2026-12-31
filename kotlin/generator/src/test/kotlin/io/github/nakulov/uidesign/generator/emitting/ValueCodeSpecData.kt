@@ -13,6 +13,7 @@ const val PADDING_CODE = "io.github.nakulov.uidesign.core.padding.Padding.All(`v
 const val TRANSLUCENT_CODE = "io.github.nakulov.uidesign.runtime.ColorValue(argb = 0x141E2B44L)"
 const val OPAQUE_CODE = "io.github.nakulov.uidesign.runtime.ColorValue(argb = 0xFFC9A227L)"
 const val PLAIN_CODE = "io.github.nakulov.uidesign.core.appearance.Appearance.Plain()"
+const val CLIPPED_CODE = "io.github.nakulov.uidesign.core.appearance.Appearance.Plain(isClip = true)"
 
 // `CodeBlock` равен другому по тексту: `equals` KotlinPoet сравнивает `toString`.
 fun makeCode(text: String): CodeBlock {
@@ -37,8 +38,18 @@ internal fun makePaddingValue(): Value {
 }
 
 internal fun makePlainValue(): Value {
+    return makeAppearanceValue(arguments = emptyList())
+}
+
+internal fun makeClippedValue(): Value {
+    return makeAppearanceValue(
+        arguments = listOf("clip" to makeLiteral(Constructs.BOOLEAN, JsonPrimitive(value = true))),
+    )
+}
+
+private fun makeAppearanceValue(arguments: List<Pair<String, Value>>): Value {
     return Value.Construct(
         type = TypeUse.Declared(name = Name(entity = "core/appearance", simple = "Appearance"), variant = "plain"),
-        arguments = emptyList(),
+        arguments = arguments,
     )
 }

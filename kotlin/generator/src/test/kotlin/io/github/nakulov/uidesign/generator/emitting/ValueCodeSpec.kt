@@ -59,6 +59,11 @@ class ValueCodeSpec : BehaviorSpec({
             arg3 = PADDING_CODE,
         ),
         case(
+            arg1 = "вариант с булевым полем — имя с is",
+            arg2 = makeClippedValue(),
+            arg3 = CLIPPED_CODE,
+        ),
+        case(
             arg1 = "вариант без переданных полей",
             arg2 = makePlainValue(),
             arg3 = PLAIN_CODE,

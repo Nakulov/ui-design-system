@@ -123,9 +123,9 @@
   - [x] Задача 1: явный `public` в `models`
   - [x] Приёмка
 - PR 2: поля моделей названы и упорядочены по кодстайлу
-  - [ ] Задача 2: необязательные поля — в конце
-  - [ ] Задача 3: префикс `is` у булевых полей
-  - [ ] Приёмка
+  - [x] Задача 2: необязательные поля — в конце
+  - [x] Задача 3: префикс `is` у булевых полей
+  - [x] Приёмка
 - PR 3: вложенных типов у открытых интерфейсов нет
   - [ ] Задача 4: типы вариантов — рядом с интерфейсом
   - [ ] Приёмка
@@ -366,7 +366,7 @@
 - Изменить: `docs/project/contracts/format.md:254` — правило порядка
 - Изменить: `kotlin/models/api/android/models.api`, `kotlin/models/api/desktop/models.api` — командой `updateKotlinAbi`
 
-- [ ] 1. Падающий тест: `id` реализации базовой модели стоит после обязательных полей — `KotlinOutputSpecData.kt`, `BOX_TEXT`
+- [x] 1. Падающий тест: `id` реализации базовой модели стоит после обязательных полей — `KotlinOutputSpecData.kt`, `BOX_TEXT`
   ```diff
    public data class Box(
   -    @SerialName("id")
@@ -379,8 +379,8 @@
   +    override val id: ComponentId? = null,
    ) : Component {
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает «вывод: реализация базовой модели», `AssertionFailedError`: `id` стоит первым
-- [ ] 3. Минимальный код: сортировка в `FieldCode.makeWithFields`
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — падает «вывод: реализация базовой модели», `AssertionFailedError`: `id` стоит первым
+- [x] 3. Минимальный код: сортировка в `FieldCode.makeWithFields`
   ```diff
   +    // Необязательные поля — в конце (KT-CLASS-7), внутри групп — порядок контракта: `sortedBy` его сохраняет.
        // Границы — в теле первичного конструктора (`init`): объект с нарушением не создаётся.
@@ -400,17 +400,17 @@
   +            }
            return builder.primaryConstructor(constructor.build())
   ```
-- [ ] 4. Документация: `docs/project/contracts/format.md`, «Свойства»
+- [x] 4. Документация: `docs/project/contracts/format.md`, «Свойства»
   ```diff
    Свойства задаются полем `properties` — упорядоченным массивом объектов. Порядок свойств значим: он может использоваться
   -генераторами, например, для порядка параметров конструктора.
   +генераторами, например, для порядка параметров конструктора. В Kotlin необязательные свойства идут после обязательных
   +(KT-CLASS-7 стандарта), внутри групп — порядок контракта.
   ```
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` поменялся порядок параметров конструкторов, `copy` и `componentN`, `kotlin/renderers/api/` не изменился
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — тест, код, документация и эталоны вместе
+- [x] 5. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` поменялся порядок параметров конструкторов, `copy` и `componentN`, `kotlin/renderers/api/` не изменился
+- [x] 7. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — тест, код, документация и эталоны вместе
 
 ### Задача 3: префикс `is` у булевых полей
 - Изменить: `kotlin/generator/src/main/kotlin/io/github/nakulov/uidesign/generator/emitting/`: `KotlinNames.kt:27`, `:58` — `toFieldName`; `FieldCode.kt:21` — `getName`; `InteractionEmitter.kt:33`, `ValueCode.kt:52`, `SerializerEmitter.kt:24` — имя поля в коде; `KotlinOutput.kt` — `FieldCode` для сериализаторов
@@ -418,7 +418,7 @@
 - Изменить: `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/components/pressable/PressableSpecData.kt:72` — `isEnabled`
 - Изменить: `docs/project/contracts/format.md:257`, `:314`; эталоны `kotlin/models/api/{android,desktop}/models.api` — командой
 
-- [ ] 1. Падающий тест: булево поле класса, соседнее поле по умолчанию, булев вариант и булев аргумент значения — с `is`
+- [x] 1. Падающий тест: булево поле класса, соседнее поле по умолчанию, булев вариант и булев аргумент значения — с `is`
 
   `KotlinOutputSpecData.kt`, `BOX_TEXT`
   ```diff
@@ -571,8 +571,8 @@
        )
    }
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueCodeSpec*'` — падают четыре случая: «вывод: реализация базовой модели», «вывод: булево поле по умолчанию равно соседнему…», «вывод: булев вариант-значение…» и «вариант с булевым полем — имя с is», `AssertionFailedError`: имя без `is`
-- [ ] 3. Минимальный код: имя поля в коде
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueCodeSpec*'` — падают четыре случая: «вывод: реализация базовой модели», «вывод: булево поле по умолчанию равно соседнему…», «вывод: булев вариант-значение…» и «вариант с булевым полем — имя с is», `AssertionFailedError`: имя без `is`
+- [x] 3. Минимальный код: имя поля в коде
 
   `KotlinNames.kt`
   ```diff
@@ -706,14 +706,14 @@
   +        fields,
   +    )
   ```
-- [ ] 4. Использование: `PressableSpecData.kt:72`
+- [x] 4. Использование: `PressableSpecData.kt:72`
   ```diff
            events = null,
   -        enabled = true,
   +        isEnabled = true,
            states = makeStates(leaf),
   ```
-- [ ] 5. Документация: `docs/project/contracts/format.md`
+- [x] 5. Документация: `docs/project/contracts/format.md`
 
   «Свойства», после абзаца о порядке
   ```diff
@@ -727,16 +727,16 @@
   -7. В коде платформ свойство со значением по умолчанию не nullable: `val enabled: Boolean = true`,
   +7. В коде платформ свойство со значением по умолчанию не nullable: `val isEnabled: Boolean = true`,
   ```
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueCodeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` геттеры `getEnabled` стали `isEnabled`, `kotlin/renderers/api/` не изменился
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — тест, код, документация и эталоны вместе
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*KotlinOutputSpec*' --tests '*ValueCodeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; в `kotlin/models/api/` геттеры `getEnabled` стали `isEnabled`, `kotlin/renderers/api/` не изменился
+- [x] 8. Запустить `kotlin/gradlew -p kotlin :generator:check :models:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — тест, код, документация и эталоны вместе
 
 ### Приёмка
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `kotlin/models/build/generated/**/Pressable.kt` `appearance` стоит раньше `id`, поле — `isEnabled` с `@SerialName("enabled")`
-- [ ] Крайние случаи: `defaultsTo` на булево поле и булев вариант `oneOf` дают имя с `is` — случаи `KotlinOutputSpec` зелёные; спека образцов зелёная — JSON не изменился
-- [ ] Документация: `docs/project/contracts/format.md` — порядок и имена полей
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `kotlin/models/build/generated/**/Pressable.kt` `appearance` стоит раньше `id`, поле — `isEnabled` с `@SerialName("enabled")`
+- [x] Крайние случаи: `defaultsTo` на булево поле и булев вариант `oneOf` дают имя с `is` — случаи `KotlinOutputSpec` зелёные; спека образцов зелёная — JSON не изменился
+- [x] Документация: `docs/project/contracts/format.md` — порядок и имена полей
 
 ## PR 3: вложенных типов у открытых интерфейсов нет
 **Объём:** `Name.getVariantName`, эмиттеры открытого `oneOf`, роли и набора, `ValueLinker`; их спеки; рукописные тесты `models`; `format.md`; эталоны ABI; ≈ 17 файлов

@@ -51,7 +51,7 @@ internal class ValueCode(
 
     private fun getArgument(name: String, argument: Value): CodeBlock = CodeBlock.of(
         KotlinNames.ARGUMENT_FORMAT,
-        name,
+        KotlinNames.toFieldName(name, (argument as? Value.Literal)?.kind),
         getCode(argument),
     )
 
