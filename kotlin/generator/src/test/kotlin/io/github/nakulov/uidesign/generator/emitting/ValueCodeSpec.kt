@@ -40,7 +40,7 @@ class ValueCodeSpec : BehaviorSpec({
         ),
         case(
             arg1 = "цвет с прозрачностью",
-            arg2 = makeLiteral(Constructs.COLOR, JsonPrimitive(value = "#1E2B4414")),
+            arg2 = makeLiteral(Constructs.COLOR, JsonPrimitive(value = TRANSLUCENT_COLOR)),
             arg3 = TRANSLUCENT_CODE,
         ),
         case(
@@ -57,6 +57,21 @@ class ValueCodeSpec : BehaviorSpec({
             arg1 = "вариант с полем",
             arg2 = makePaddingValue(),
             arg3 = PADDING_CODE,
+        ),
+        case(
+            arg1 = "вариант с булевым полем — имя с is",
+            arg2 = makeClippedValue(),
+            arg3 = CLIPPED_CODE,
+        ),
+        case(
+            arg1 = "вариант с тремя полями — столбиком",
+            arg2 = makeOutlinedValue(),
+            arg3 = OUTLINED_CODE,
+        ),
+        case(
+            arg1 = "вызов длиннее строки — столбиком, вложенный помещается",
+            arg2 = makeShadowValue(),
+            arg3 = SHADOW_CODE,
         ),
         case(
             arg1 = "вариант без переданных полей",

@@ -6,6 +6,7 @@ import io.github.nakulov.uidesign.generator.emitting.RenderersSpecOutput
 import io.github.nakulov.uidesign.generator.emitting.SamplesSpecOutput
 import io.github.nakulov.uidesign.generator.files.GeneratorFiles
 import io.github.nakulov.uidesign.generator.files.TextFile
+import io.github.nakulov.uidesign.generator.formatting.KotlinFormatter
 import io.github.nakulov.uidesign.generator.launch.GeneratorTarget
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Linker
@@ -16,9 +17,10 @@ import io.github.nakulov.uidesign.generator.reading.SchemaCheck
 import io.github.nakulov.uidesign.generator.reading.ThemeReader
 
 // Чтение → связывание → имена ролей темы → вывод по цели запуска: модели и спека образцов или интерфейс отрисовки
-// и спека `Render`; при ошибках вывод не трогается.
+// и спека `Render`; при ошибках вывод не трогается. Стиль — перед записью: сбой форматирования вывод не портит.
 internal class Generator(
     private val files: GeneratorFiles,
+    private val formatter: KotlinFormatter,
     private val basePackage: String,
     private val target: GeneratorTarget,
     private val sections: Map<String, Set<String>>,
@@ -80,14 +82,13 @@ internal class Generator(
         contracts: List<TextFile>,
         roleNames: Map<String, List<String>>,
     ) {
-        files.replaceOutput(KotlinOutput(basePackage, declarations).makeFiles())
         val samples = SamplesSpecOutput(
             basePackage = basePackage,
             declarations = declarations,
             roleNames = roleNames,
             contractPaths = contracts.map { file -> file.path },
         )
-        files.replaceTestOutput(samples.makeFiles())
+        replaceOutputs(KotlinOutput(basePackage, declarations).makeFiles(), samples.makeFiles())
     }
 
     private fun writeRenderers(
@@ -95,13 +96,19 @@ internal class Generator(
         contracts: List<TextFile>,
         roleNames: Map<String, List<String>>,
     ) {
-        files.replaceOutput(RenderersOutput(basePackage, declarations).makeFiles())
         val spec = RenderersSpecOutput(
             basePackage = basePackage,
             declarations = declarations,
             roleNames = roleNames,
             contractPaths = contracts.map { file -> file.path },
         )
-        files.replaceTestOutput(spec.makeFiles())
+        replaceOutputs(RenderersOutput(basePackage, declarations).makeFiles(), spec.makeFiles())
+    }
+
+    private fun replaceOutputs(output: List<TextFile>, testOutput: List<TextFile>) {
+        val formatted = formatter.format(output)
+        val formattedTest = formatter.format(testOutput)
+        files.replaceOutput(formatted)
+        files.replaceTestOutput(formattedTest)
     }
 }

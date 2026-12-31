@@ -1,9 +1,11 @@
 package io.github.nakulov.uidesign.generator
 
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.uidesign.generator.emitting.OUTPUT_PACKAGE
 import io.github.nakulov.uidesign.generator.files.GeneratorFiles
+import io.github.nakulov.uidesign.generator.formatting.KotlinFormatter
 import io.github.nakulov.uidesign.generator.launch.GeneratorTarget
 import io.github.nakulov.uidesign.generator.reading.Problem
 import io.kotest.core.spec.IsolationMode
@@ -23,15 +25,19 @@ class GeneratorSpec : BehaviorSpec({
         justRun { replaceOutput(any()) }
         justRun { replaceTestOutput(any()) }
     }
+    val formatter = mockk<KotlinFormatter>()
     val generator = Generator(
         files = files,
+        formatter = formatter,
         basePackage = OUTPUT_PACKAGE,
         target = GeneratorTarget.MODELS,
         sections = emptyMap(),
     )
 
-    given(name = "контракты верны: вывод заменён файлами Kotlin") {
+    given(name = "контракты верны: вывод заменён отформатированными файлами Kotlin") {
         every { files.readContracts() } returns makeSampleContracts()
+        every { formatter.format(makeSampleOutput()) } returns makeFormattedOutput()
+        every { formatter.format(makeSampleTestOutput()) } returns makeFormattedTestOutput()
         `when` {
             val problems = generator.generate()
             then {
@@ -40,8 +46,30 @@ class GeneratorSpec : BehaviorSpec({
                     files.readSchema()
                     files.readContracts()
                     files.readThemes()
-                    files.replaceOutput(makeSampleOutput())
-                    files.replaceTestOutput(makeSampleTestOutput())
+                    formatter.format(makeSampleOutput())
+                    formatter.format(makeSampleTestOutput())
+                    files.replaceOutput(makeFormattedOutput())
+                    files.replaceTestOutput(makeFormattedTestOutput())
+                }
+            }
+        }
+    }
+
+    given(name = "сбой форматирования тестового вывода: исключение вышло наружу, вывод не тронут") {
+        every { files.readContracts() } returns makeSampleContracts()
+        every { formatter.format(makeSampleOutput()) } returns makeFormattedOutput()
+        every { formatter.format(makeSampleTestOutput()) } throws IllegalStateException(FORMATTING_MESSAGE)
+        `when` {
+            shouldThrowWithMessageTest<IllegalStateException>(message = FORMATTING_MESSAGE) {
+                generator.generate()
+            }
+            then {
+                verifySequence {
+                    files.readSchema()
+                    files.readContracts()
+                    files.readThemes()
+                    formatter.format(makeSampleOutput())
+                    formatter.format(makeSampleTestOutput())
                 }
             }
         }
@@ -52,8 +80,11 @@ class GeneratorSpec : BehaviorSpec({
             "по образцу реализации",
     ) {
         every { files.readContracts() } returns makeRenderedContracts()
+        every { formatter.format(makeRenderersOutput()) } returns makeFormattedOutput()
+        every { formatter.format(makeRenderersTestOutput()) } returns makeFormattedTestOutput()
         val rendering = Generator(
             files = files,
+            formatter = formatter,
             basePackage = OUTPUT_PACKAGE,
             target = GeneratorTarget.RENDERERS,
             sections = emptyMap(),
@@ -66,8 +97,10 @@ class GeneratorSpec : BehaviorSpec({
                     files.readSchema()
                     files.readContracts()
                     files.readThemes()
-                    files.replaceOutput(makeRenderersOutput())
-                    files.replaceTestOutput(makeRenderersTestOutput())
+                    formatter.format(makeRenderersOutput())
+                    formatter.format(makeRenderersTestOutput())
+                    files.replaceOutput(makeFormattedOutput())
+                    files.replaceTestOutput(makeFormattedTestOutput())
                 }
             }
         }
@@ -92,6 +125,7 @@ class GeneratorSpec : BehaviorSpec({
         every { files.readContracts() } returns makeSampleContracts()
         val checking = Generator(
             files = files,
+            formatter = formatter,
             basePackage = OUTPUT_PACKAGE,
             target = GeneratorTarget.MODELS,
             sections = makeGeneratorSections(),
@@ -113,6 +147,7 @@ class GeneratorSpec : BehaviorSpec({
         every { files.readContracts() } returns makeUnknownContracts()
         val checking = Generator(
             files = files,
+            formatter = formatter,
             basePackage = OUTPUT_PACKAGE,
             target = GeneratorTarget.MODELS,
             sections = makeGeneratorSections(),

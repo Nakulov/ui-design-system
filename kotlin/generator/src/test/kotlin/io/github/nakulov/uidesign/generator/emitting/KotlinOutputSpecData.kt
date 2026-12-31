@@ -19,6 +19,7 @@ import io.github.nakulov.uidesign.generator.reading.Constructs
 import kotlinx.serialization.json.JsonPrimitive
 
 const val SIZE_FIXED_VARIANT = "fixed"
+const val ENABLED_FIELD = "enabled"
 const val ENTRY_PATH = "io/github/nakulov/uidesign/UiDesignJson.kt"
 const val COUNT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.text
@@ -37,6 +38,110 @@ public value class Count(
         require(`value` >= 1) { "value: меньше 1" }
     }
 }
+"""
+const val PERCENT_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.text
+
+import kotlin.jvm.JvmInline
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+private const val VALUE_MAX: Int = 100
+
+@JvmInline
+@Serializable
+public value class Percent(
+    @SerialName("value")
+    public val `value`: Int,
+) {
+    init {
+        require(`value` >= 0) { "value: меньше 0" }
+        require(`value` <= VALUE_MAX) { "value: больше 100" }
+    }
+}
+"""
+const val GRID_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.grid
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+private const val COLUMNS_MAX: Int = 3
+
+private const val RATIO_EXCLUSIVE_MIN: Float = 0.5f
+
+@Serializable
+public data class Grid(
+    @SerialName("offset")
+    public val offset: Int,
+    @SerialName("columns")
+    public val columns: Int,
+    @SerialName("ratio")
+    public val ratio: Float? = null,
+) {
+    init {
+        require(offset >= -1) { "offset: меньше -1" }
+        require(columns >= 2) { "columns: меньше 2" }
+        require(columns <= COLUMNS_MAX) { "columns: больше 3" }
+        require(ratio == null || ratio > RATIO_EXCLUSIVE_MIN) { "ratio: должно быть больше 0.5" }
+    }
+}
+"""
+const val PERIOD_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.period
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+private const val DAY_VALUE_MAX: Int = 31
+
+private const val WORK_HOUR_VALUE_MAX: Int = 24
+
+@Serializable(with = PeriodSerializer::class)
+public sealed interface Period {
+    @Serializable
+    public data class Day(
+        @SerialName("value")
+        public val `value`: Int,
+    ) : Period {
+        init {
+            require(`value` <= DAY_VALUE_MAX) { "value: больше 31" }
+        }
+    }
+
+    @Serializable
+    public data class WorkHour(
+        @SerialName("value")
+        public val `value`: Int,
+    ) : Period {
+        init {
+            require(`value` <= WORK_HOUR_VALUE_MAX) { "value: больше 24" }
+        }
+    }
+}
+"""
+const val PERIOD_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.period
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+import kotlinx.serialization.serializer
+
+public object PeriodSerializer : OneOfSerializer<Period>(
+    serialName = "core/period/Period",
+    variants = listOf(
+        OneOfVariant.Data(
+            name = "day",
+            type = Period.Day::class,
+            serializer = serializer<Period.Day>(),
+        ),
+        OneOfVariant.Data(
+            name = "workHour",
+            type = Period.WorkHour::class,
+            serializer = serializer<Period.WorkHour>(),
+        ),
+    ),
+)
 """
 const val SIZING_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.layout
@@ -148,16 +253,23 @@ import io.github.nakulov.uidesign.runtime.Payload
 
 public interface Gesture {
     public val payload: Payload
-
-    public interface Tap : Gesture
-
-    public interface Hold : Gesture
 }
+"""
+const val GESTURE_TAP_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.gesture
+
+public interface GestureTap : Gesture
+"""
+const val GESTURE_HOLD_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.gesture
+
+public interface GestureHold : Gesture
 """
 const val TILE_GESTURE_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.components.tile
 
 import io.github.nakulov.uidesign.core.gesture.Gesture
+import io.github.nakulov.uidesign.core.gesture.GestureTap
 import io.github.nakulov.uidesign.runtime.Payload
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -169,7 +281,7 @@ public sealed interface TileGesture : Gesture {
         @SerialName("payload")
         override val payload: Payload,
     ) : TileGesture,
-        Gesture.Tap
+        GestureTap
 }
 """
 const val TILE_GESTURE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
@@ -225,6 +337,51 @@ public sealed interface TileInteraction : Interaction {
     ) : TileInteraction
 }
 """
+const val SWITCH_ENTITY = "components/switch"
+const val SWITCH_INTERACTION_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.components.switch
+
+import io.github.nakulov.uidesign.runtime.Interaction
+
+public sealed interface SwitchInteraction : Interaction {
+    public data class Tap(
+        override val event: SwitchGesture.Tap,
+        public val isValue: Boolean,
+    ) : SwitchInteraction
+}
+"""
+const val SHADE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.foundation.color
+
+import io.github.nakulov.uidesign.runtime.ColorValue
+import io.github.nakulov.uidesign.runtime.Role
+import kotlinx.serialization.Serializable
+
+@Serializable(with = ShadeSerializer::class)
+public interface Shade : Role {
+    public val `value`: ColorValue
+}
+"""
+const val SHADE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.foundation.color
+
+import io.github.nakulov.uidesign.runtime.json.RoleSerializer
+
+public object ShadeSerializer : RoleSerializer<Shade>(serialName = "foundation/color/Shade", roleClass = Shade::class)
+"""
+const val SHADE_REGISTRATION_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.foundation.color
+
+import io.github.nakulov.uidesign.runtime.json.UiDesignJsonBuilder
+
+public fun UiDesignJsonBuilder.shades(vararg roles: Shade) {
+    roles(
+        type = Shade::class,
+        scale = "foundation/color/Shade",
+        roles = roles.toList(),
+    )
+}
+"""
 const val TINT_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.foundation.color
 
@@ -235,12 +392,17 @@ import kotlinx.serialization.Serializable
 @Serializable(with = TintSerializer::class)
 public interface Tint : Role {
     public val `value`: ColorValue
+}
+"""
+const val TINT_CUSTOM_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.foundation.color
 
-    public data class Custom(
-        override val `value`: ColorValue,
-    ) : Tint {
-        override val name: String = "custom"
-    }
+import io.github.nakulov.uidesign.runtime.ColorValue
+
+public data class TintCustom(
+    override val `value`: ColorValue,
+) : Tint {
+    override val name: String = "custom"
 }
 """
 const val SPACING_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
@@ -267,10 +429,7 @@ package io.github.nakulov.uidesign.foundation.color
 
 import io.github.nakulov.uidesign.runtime.json.RoleSerializer
 
-public object TintSerializer : RoleSerializer<Tint>(
-    serialName = "foundation/color/Tint",
-    roleClass = Tint::class,
-)
+public object TintSerializer : RoleSerializer<Tint>(serialName = "foundation/color/Tint", roleClass = Tint::class)
 """
 const val BOX_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.components.box
@@ -283,12 +442,12 @@ import kotlinx.serialization.Serializable
 @Serializable
 @SerialName("Box")
 public data class Box(
-    @SerialName("id")
-    override val id: ComponentId? = null,
     @SerialName("width")
     public val width: Int,
     @SerialName("enabled")
-    public val enabled: Boolean = true,
+    public val isEnabled: Boolean = true,
+    @SerialName("id")
+    override val id: ComponentId? = null,
 ) : Component {
     init {
         require(width >= 0) { "width: меньше 0" }
@@ -310,9 +469,54 @@ package io.github.nakulov.uidesign.core.component
 
 import io.github.nakulov.uidesign.runtime.json.BaseSerializer
 
-public object ComponentSerializer : BaseSerializer<Component>(
-    serialName = "core/component/Component",
-    baseClass = Component::class,
+public object ComponentSerializer : BaseSerializer<Component>(serialName = "core/component/Component", baseClass = Component::class)
+"""
+const val SLOT_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.slot
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+public data class Slot(
+    @SerialName("enabled")
+    public val isEnabled: Boolean,
+    @SerialName("focused")
+    public val isFocused: Boolean = isEnabled,
+)
+"""
+const val TOGGLE_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.toggle
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable(with = ToggleSerializer::class)
+public sealed interface Toggle {
+    public data class Fixed(
+        @SerialName("value")
+        public val isValue: Boolean,
+    ) : Toggle
+}
+"""
+const val TOGGLE_SERIALIZER_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.toggle
+
+import io.github.nakulov.uidesign.runtime.json.OneOfSerializer
+import io.github.nakulov.uidesign.runtime.json.OneOfVariant
+import kotlinx.serialization.serializer
+
+public object ToggleSerializer : OneOfSerializer<Toggle>(
+    serialName = "core/toggle/Toggle",
+    variants = listOf(
+        OneOfVariant.Value(
+            name = "fixed",
+            type = Toggle.Fixed::class,
+            serializer = serializer<Boolean>(),
+            variantFunction = { value -> Toggle.Fixed(isValue = value) },
+            valueFunction = { variant -> variant.isValue },
+        ),
+    ),
 )
 """
 const val SIZE_TEXT = """// Сгенерировано из contracts/: не править.
@@ -437,6 +641,8 @@ public data class Feed<T : Component>(
 """
 const val NOTE_DESCRIPTION = "Заметка · за ${'$'}5 в \"\"\"кавычках\"\"\""
 const val NOTE_BEHAVIOR = "### Цена\n\nПоказывает ${'$'}5 · 100 % в \"\"\"кавычках\"\"\"."
+const val TITLE_DESCRIPTION = "Текст заметки: одна строка без переносов и разметки. Длинный текст обрезается " +
+    "многоточием в конце строки"
 const val NOTE_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.components.note
 
@@ -457,19 +663,61 @@ import kotlinx.serialization.Serializable
 )
 @Serializable
 public data class Note(
-    @Documentation(description = "Текст заметки")
+    @Documentation(
+        description = "Текст заметки: одна строка без переносов и разметки. Длинный текст обрезается " +
+        "многоточием в конце строки",
+    )
     @Release(
         platform = Platform.ANDROID,
         status = ReleaseStatus.RELEASED,
         version = "1.5",
     )
-    @Release(
-        platform = Platform.FIGMA,
-        status = ReleaseStatus.WILL_NOT_BE_RELEASED,
-    )
+    @Release(platform = Platform.FIGMA, status = ReleaseStatus.WILL_NOT_BE_RELEASED)
     @SerialName("title")
     public val title: String,
 )
+"""
+const val EXACT_DESCRIPTION =
+    "Подпись ровно на пороге: восемьдесят восемь знаков, поэтому остаётся одной частью строки"
+const val EXCEEDED_DESCRIPTION =
+    "Подпись длиннее порога на один символ: последнее слово переходит в следующую часть текста"
+const val FULL_PART_DESCRIPTION =
+    "Первая часть занимает весь порог, а пробел после неё остаётся в конце этой же части слов и не теряется"
+const val LONG_WORD_DESCRIPTION = "Адрес: " +
+    "https://example.com/ui-design-system/components/caption/definitions/CaptionPlacementAndAlignment.html " +
+    "открывает описание"
+const val CAPTION_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.caption
+
+import io.github.nakulov.uidesign.runtime.documentation.Documentation
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+public enum class Caption {
+    @Documentation(description = "Подпись ровно на пороге: восемьдесят восемь знаков, поэтому остаётся одной частью строки")
+    @SerialName("exact")
+    Exact,
+    @Documentation(
+        description = "Подпись длиннее порога на один символ: последнее слово переходит в следующую часть " +
+        "текста",
+    )
+    @SerialName("exceeded")
+    Exceeded,
+    @Documentation(
+        description = "Первая часть занимает весь порог, а пробел после неё остаётся в конце этой же части слов " +
+        "и не теряется",
+    )
+    @SerialName("fullPart")
+    FullPart,
+    @Documentation(
+        description = "Адрес: " +
+        "https://example.com/ui-design-system/components/caption/definitions/CaptionPlacementAndAlignment.html " +
+        "открывает описание",
+    )
+    @SerialName("longWord")
+    LongWord,
+}
 """
 const val SHAPE_ENTITY = "core/shape"
 const val ROUND_VARIANT = "round"
@@ -516,12 +764,15 @@ public enum class Side {
 const val SIGNAL_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign.core.shape
 
+public interface Signal
+"""
+const val SIGNAL_ROUND_TEXT = """// Сгенерировано из contracts/: не править.
+package io.github.nakulov.uidesign.core.shape
+
 import io.github.nakulov.uidesign.runtime.documentation.Documentation
 
-public interface Signal {
-    @Documentation(description = "Без углов")
-    public interface Round : Signal
-}
+@Documentation(description = "Без углов")
+public interface SignalRound : Signal
 """
 const val ENTRY_TEXT = """// Сгенерировано из contracts/: не править.
 package io.github.nakulov.uidesign
@@ -573,7 +824,11 @@ import io.github.nakulov.uidesign.runtime.json.UiDesignJsonBuilder
 import kotlinx.serialization.serializer
 
 public inline fun <reified T : Component> UiDesignJsonBuilder.component() {
-    implementation(base = Component::class, type = T::class, serializer = serializer<T>())
+    implementation(
+        base = Component::class,
+        type = T::class,
+        serializer = serializer<T>(),
+    )
 }
 """
 const val TINT_REGISTRATION_TEXT = """// Сгенерировано из contracts/: не править.
@@ -591,7 +846,7 @@ public fun UiDesignJsonBuilder.tints(vararg roles: Tint) {
         roles = roles.toList(),
         custom = CustomRole(
             serializer = serializer<ColorValue>(),
-            roleFunction = { value -> Tint.Custom(value = value) },
+            roleFunction = { value -> TintCustom(value = value) },
             valueFunction = { role -> role.value },
         ),
     )
@@ -694,6 +949,81 @@ internal fun makeCountFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/core/text/Count.kt", text = COUNT_TEXT)
 }
 
+internal fun makePercentDeclaration(): Declaration {
+    return Declaration.NamedType(
+        name = Name(directory = "core/text", simple = "Percent"),
+        kind = Constructs.INTEGER,
+        bounds = Bounds(min = 0.0, max = 100.0),
+    )
+}
+
+internal fun makePercentFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/text/Percent.kt", text = PERCENT_TEXT)
+}
+
+internal fun makeGridDeclaration(): Declaration {
+    val integer = TypeUse.Primitive(kind = Constructs.INTEGER)
+    return Declaration.ObjectType(
+        name = Name(directory = "core/grid", simple = "Grid"),
+        fields = listOf(
+            Field(
+                name = "offset",
+                type = integer,
+                isRequired = true,
+                bounds = Bounds(min = -1.0),
+            ),
+            Field(
+                name = "columns",
+                type = integer,
+                isRequired = true,
+                bounds = Bounds(min = 2.0, max = 3.0),
+            ),
+            Field(
+                name = "ratio",
+                type = TypeUse.Primitive(kind = Constructs.FLOAT),
+                isRequired = false,
+                bounds = Bounds(exclusiveMin = 0.5),
+            ),
+        ),
+    )
+}
+
+internal fun makeGridFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/grid/Grid.kt", text = GRID_TEXT)
+}
+
+internal fun makePeriodDeclaration(): Declaration {
+    return Declaration.UnionType(
+        name = Name(directory = "core/period", simple = "Period"),
+        variants = listOf(
+            makePeriodVariant(name = "day", max = 31.0),
+            makePeriodVariant(name = "workHour", max = 24.0),
+        ),
+    )
+}
+
+internal fun makePeriodFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/period/Period.kt", text = PERIOD_TEXT)
+}
+
+internal fun makePeriodSerializerFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/period/PeriodSerializer.kt", text = PERIOD_SERIALIZER_TEXT)
+}
+
+private fun makePeriodVariant(name: String, max: Double): Variant {
+    return Variant.Data(
+        name = name,
+        fields = listOf(
+            Field(
+                name = Constructs.VALUE,
+                type = TypeUse.Primitive(kind = Constructs.INTEGER),
+                isRequired = true,
+                bounds = Bounds(max = max),
+            ),
+        ),
+    )
+}
+
 internal fun makeSizingDeclaration(): Declaration {
     return Declaration.EnumType(
         name = Name(directory = "core/layout", simple = "LayoutSizing"),
@@ -786,6 +1116,14 @@ internal fun makeGestureFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/core/gesture/Gesture.kt", text = GESTURE_TEXT)
 }
 
+internal fun makeGestureTapFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/gesture/GestureTap.kt", text = GESTURE_TAP_TEXT)
+}
+
+internal fun makeGestureHoldFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/gesture/GestureHold.kt", text = GESTURE_HOLD_TEXT)
+}
+
 internal fun makeTileGestureFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/components/tile/TileGesture.kt", text = TILE_GESTURE_TEXT)
 }
@@ -831,6 +1169,26 @@ internal fun makeTileInteractionFile(): TextFile {
     )
 }
 
+internal fun makeSwitchInteractionDeclaration(): Declaration {
+    val gesture = Name(directory = SWITCH_ENTITY, simple = "SwitchGesture")
+    val value = Field(
+        name = Constructs.VALUE,
+        type = TypeUse.Primitive(kind = Constructs.BOOLEAN),
+        isRequired = true,
+    )
+    return Declaration.InteractionType(
+        name = Name(directory = SWITCH_ENTITY, simple = "SwitchInteraction"),
+        variants = listOf(Variant.Data(name = TAP, fields = listOf(makeEventField(gesture, TAP), value))),
+    )
+}
+
+internal fun makeSwitchInteractionFile(): TextFile {
+    return TextFile(
+        path = "io/github/nakulov/uidesign/components/switch/SwitchInteraction.kt",
+        text = SWITCH_INTERACTION_TEXT,
+    )
+}
+
 private fun makeEventField(gesture: Name, variant: String): Field {
     return Field(
         name = "event",
@@ -865,6 +1223,32 @@ internal fun makeTintFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/foundation/color/Tint.kt", text = TINT_TEXT)
 }
 
+internal fun makeTintCustomFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/foundation/color/TintCustom.kt", text = TINT_CUSTOM_TEXT)
+}
+
+internal fun makeShadeDeclaration(): Declaration {
+    return Declaration.RoleType(
+        name = Name(directory = "foundation/color", simple = "Shade"),
+        valueType = TypeUse.Primitive(kind = Constructs.COLOR),
+        isCustom = false,
+    )
+}
+
+internal fun makeShadeFiles(): List<TextFile> {
+    return listOf(
+        TextFile(path = "io/github/nakulov/uidesign/foundation/color/Shade.kt", text = SHADE_TEXT),
+        TextFile(
+            path = "io/github/nakulov/uidesign/foundation/color/ShadeRegistration.kt",
+            text = SHADE_REGISTRATION_TEXT,
+        ),
+        TextFile(
+            path = "io/github/nakulov/uidesign/foundation/color/ShadeSerializer.kt",
+            text = SHADE_SERIALIZER_TEXT,
+        ),
+    )
+}
+
 internal fun makeBoxDeclaration(): Declaration {
     val component = Name(directory = COMPONENT_ENTITY, simple = COMPONENT_TYPE)
     return Declaration.ObjectType(
@@ -883,7 +1267,7 @@ internal fun makeBoxDeclaration(): Declaration {
                 bounds = Bounds(min = 0.0),
             ),
             Field(
-                name = "enabled",
+                name = ENABLED_FIELD,
                 type = TypeUse.Primitive(kind = Constructs.BOOLEAN),
                 isRequired = true,
                 default = Value.Literal(kind = Constructs.BOOLEAN, json = JsonPrimitive(value = true)),
@@ -916,6 +1300,45 @@ internal fun makeComponentSerializerFile(): TextFile {
         path = "io/github/nakulov/uidesign/core/component/ComponentSerializer.kt",
         text = COMPONENT_SERIALIZER_TEXT,
     )
+}
+
+internal fun makeSlotDeclaration(): Declaration {
+    val boolean = TypeUse.Primitive(kind = Constructs.BOOLEAN)
+    val enabled = Field(
+        name = ENABLED_FIELD,
+        type = boolean,
+        isRequired = true,
+    )
+    return Declaration.ObjectType(
+        name = Name(directory = "core/slot", simple = "Slot"),
+        fields = listOf(enabled, enabled.copy(name = "focused", defaultsTo = enabled.name)),
+    )
+}
+
+internal fun makeSlotFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/slot/Slot.kt", text = SLOT_TEXT)
+}
+
+internal fun makeToggleDeclaration(): Declaration {
+    val value = Field(
+        name = Constructs.VALUE,
+        type = TypeUse.Primitive(kind = Constructs.BOOLEAN),
+        isRequired = true,
+    )
+    val fixed = Variant.Data(
+        name = SIZE_FIXED_VARIANT,
+        fields = listOf(value),
+        isValue = true,
+    )
+    return Declaration.UnionType(name = Name(directory = "core/toggle", simple = "Toggle"), variants = listOf(fixed))
+}
+
+internal fun makeToggleFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/toggle/Toggle.kt", text = TOGGLE_TEXT)
+}
+
+internal fun makeToggleSerializerFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/toggle/ToggleSerializer.kt", text = TOGGLE_SERIALIZER_TEXT)
 }
 
 internal fun makeSizeDeclaration(): Declaration {
@@ -973,7 +1396,7 @@ internal fun makeNoteDeclaration(): Declaration {
                 type = TypeUse.Primitive(kind = Constructs.STRING),
                 isRequired = true,
                 documentation = Documentation(
-                    description = "Текст заметки",
+                    description = TITLE_DESCRIPTION,
                     releases = listOf(
                         Release(
                             platform = Constructs.ANDROID,
@@ -991,6 +1414,22 @@ internal fun makeNoteDeclaration(): Declaration {
 
 internal fun makeNoteFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/components/note/Note.kt", text = NOTE_TEXT)
+}
+
+internal fun makeCaptionDeclaration(): Declaration {
+    return Declaration.EnumType(
+        name = Name(directory = "core/caption", simple = "Caption"),
+        entries = listOf(
+            Variant.Empty(name = "exact", documentation = Documentation(description = EXACT_DESCRIPTION)),
+            Variant.Empty(name = "exceeded", documentation = Documentation(description = EXCEEDED_DESCRIPTION)),
+            Variant.Empty(name = "fullPart", documentation = Documentation(description = FULL_PART_DESCRIPTION)),
+            Variant.Empty(name = "longWord", documentation = Documentation(description = LONG_WORD_DESCRIPTION)),
+        ),
+    )
+}
+
+internal fun makeCaptionFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/caption/Caption.kt", text = CAPTION_TEXT)
 }
 
 internal fun makeShapeDeclaration(): Declaration {
@@ -1033,6 +1472,10 @@ internal fun makeSideFile(): TextFile {
 
 internal fun makeSignalFile(): TextFile {
     return TextFile(path = "io/github/nakulov/uidesign/core/shape/Signal.kt", text = SIGNAL_TEXT)
+}
+
+internal fun makeSignalRoundFile(): TextFile {
+    return TextFile(path = "io/github/nakulov/uidesign/core/shape/SignalRound.kt", text = SIGNAL_ROUND_TEXT)
 }
 
 internal fun makeEntryFile(): TextFile {

@@ -11,7 +11,9 @@ standards = "2.0.0"
 kotestkit = "2.3.1"
 kotlinpoet = "2.5.0"
 kotlinx-serialization = "1.12.0"
+ktlint = "1.8.0"
 mockk = "1.14.9"
+slf4j = "2.0.17"
 
 [libraries]
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
@@ -20,7 +22,10 @@ kotestkit = { module = "io.github.nakulov:kotestkit", version.ref = "kotestkit" 
 kotestkit-serialization = { module = "io.github.nakulov:kotestkit-serialization", version.ref = "kotestkit" }
 kotlinpoet = { module = "com.squareup:kotlinpoet", version.ref = "kotlinpoet" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+ktlint-rule-engine = { module = "com.pinterest.ktlint:ktlint-rule-engine", version.ref = "ktlint" }
+ktlint-ruleset-standard = { module = "com.pinterest.ktlint:ktlint-ruleset-standard", version.ref = "ktlint" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+slf4j-nop = { module = "org.slf4j:slf4j-nop", version.ref = "slf4j" }
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }

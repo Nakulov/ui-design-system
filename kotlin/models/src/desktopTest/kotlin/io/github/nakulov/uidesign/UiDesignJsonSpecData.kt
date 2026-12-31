@@ -6,8 +6,9 @@ import io.github.nakulov.uidesign.components.container.definitions.ContainerArra
 import io.github.nakulov.uidesign.components.container.definitions.ContainerHorizontalDistribution
 import io.github.nakulov.uidesign.components.container.definitions.ContainerRowAlignment
 import io.github.nakulov.uidesign.core.component.component
-import io.github.nakulov.uidesign.core.event.Event
+import io.github.nakulov.uidesign.core.event.EventClick
 import io.github.nakulov.uidesign.foundation.color.ColorRole
+import io.github.nakulov.uidesign.foundation.color.ColorRoleCustom
 import io.github.nakulov.uidesign.foundation.color.definitions.ThemedColor
 import io.github.nakulov.uidesign.runtime.ColorValue
 import io.github.nakulov.uidesign.runtime.JsonPayload
@@ -48,7 +49,7 @@ fun makeBanner(): ProductBanner {
 }
 
 fun makeCustomColor(): ColorRole {
-    return ColorRole.Custom(value = makeBlackOnWhite())
+    return ColorRoleCustom(value = makeBlackOnWhite())
 }
 
 fun makeBlackOnWhite(): ThemedColor {
@@ -69,8 +70,8 @@ fun makeContainerClick(): ContainerEvent.Click {
     return ContainerEvent.Click(payload = JsonPayload(json = JsonPrimitive(value = FIRST_PAYLOAD)))
 }
 
-// Тип результата — интерфейс варианта `Event`: функция компилируется, только если `ContainerEvent.Click : Event.Click`.
-fun makeAnyClick(): Event.Click {
+// Тип результата — интерфейс варианта `Event`: функция компилируется, только если `ContainerEvent.Click : EventClick`.
+fun makeAnyClick(): EventClick {
     return makeContainerClick()
 }
 

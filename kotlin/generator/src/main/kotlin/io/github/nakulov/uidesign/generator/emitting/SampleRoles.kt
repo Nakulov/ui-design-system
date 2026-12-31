@@ -12,11 +12,13 @@ import io.github.nakulov.uidesign.generator.reading.Constructs
 
 private const val SAMPLE_PREFIX = "Sample"
 private const val JSON_PAYLOAD = "JsonPayload"
+private const val JSON_OBJECT = "SampleJson"
+private const val JSON_PROPERTY = "json"
 private const val VALUE_MESSAGE = "образцы проверяют только имена ролей"
 private const val JSON_FORMAT = "%T·{\n⇥%Lpayload<%T>()\n⇤}"
 private const val ROLES_FORMAT = "%M(\n⇥%L⇤)\n"
 private const val ROLE_FORMAT = "%T(name·=·%S),\n"
-private const val THROW_FORMAT = "throw·%T(%S)"
+private const val THROW_FORMAT = "throw·%T(/*·message·=·*/·%S)"
 private const val KOTLIN_PACKAGE = "kotlin"
 private const val UNSUPPORTED_CLASS = "UnsupportedOperationException"
 private val UNSUPPORTED = ClassName(KOTLIN_PACKAGE, UNSUPPORTED_CLASS)
@@ -32,6 +34,20 @@ internal class SampleRoles(
 ) {
 
     private val roles = declarations.filterIsInstance<Declaration.RoleType>()
+
+    // Объект с `json` — для спеки, которой список ролей не помещается в 250 строк (KT-CLASS-10). Не функция данных
+    // спеки: одна шкала цвета длиннее 40 строк (KT-FUN-7).
+    fun getJsonClass(): ClassName = names.getRootClass(JSON_OBJECT)
+
+    fun getJsonObject(): TypeSpec {
+        val json = PropertySpec.builder(JSON_PROPERTY, KotlinNames.JSON)
+            .initializer(getJson())
+            .build()
+        return TypeSpec.objectBuilder(getJsonClass())
+            .addModifiers(KModifier.INTERNAL)
+            .addProperty(json)
+            .build()
+    }
 
     fun getTypes(): List<TypeSpec> = roles.map { role -> getSampleRole(role) }
 
@@ -89,7 +105,7 @@ internal class SampleRoles(
             .getter(getter)
             .build()
         return TypeSpec.classBuilder(getSampleRoleClass(role))
-            .addModifiers(KModifier.DATA)
+            .addModifiers(KModifier.INTERNAL, KModifier.DATA)
             .primaryConstructor(constructor)
             .addProperty(name)
             .addProperty(value)

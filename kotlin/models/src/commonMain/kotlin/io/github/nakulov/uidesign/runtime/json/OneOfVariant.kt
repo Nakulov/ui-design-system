@@ -13,8 +13,8 @@ import kotlin.reflect.cast
  * Вариант `oneOf` для [OneOfSerializer]: имя в JSON и вид записи (docs/project/contracts/format.md, «Запись
  * значений»).
  */
-sealed class OneOfVariant<T : Any>(
-    val name: String,
+public sealed class OneOfVariant<T : Any>(
+    public val name: String,
 ) {
 
     internal abstract fun isChosen(value: T): Boolean
@@ -32,7 +32,7 @@ sealed class OneOfVariant<T : Any>(
         data ?: throw SerializationException(message = "$owner: вариант «$name» с данными записывается объектом")
 
     /** Вариант без данных — строка с именем: `"xs2"`. */
-    class Empty<T : Any>(
+    public class Empty<T : Any>(
         name: String,
         private val value: T,
     ) : OneOfVariant<T>(name) {
@@ -54,7 +54,7 @@ sealed class OneOfVariant<T : Any>(
     }
 
     /** Вариант-объект — `{ "custom": { "value": 6 } }`: поля пишет сериализатор класса варианта. */
-    class Data<T : Any, V : T>(
+    public class Data<T : Any, V : T>(
         name: String,
         private val type: KClass<V>,
         private val serializer: KSerializer<V>,
@@ -74,7 +74,7 @@ sealed class OneOfVariant<T : Any>(
     }
 
     /** Вариант с одним значением — `{ "fixed": "m" }`: класс варианта хранит его в поле `value`. */
-    class Value<T : Any, V : T, I>(
+    public class Value<T : Any, V : T, I>(
         name: String,
         private val type: KClass<V>,
         private val serializer: KSerializer<I>,

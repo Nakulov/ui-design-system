@@ -15,7 +15,7 @@ private const val NOT_REGISTERED =
  * `payload` в JSON — сериализатором типа приложения из `UiDesignJson { payload<…>() }`: признака типа в JSON нет
  * (docs/project/contracts/format.md, «Примитивные типы»).
  */
-object PayloadSerializer : KSerializer<Payload> {
+public object PayloadSerializer : KSerializer<Payload> {
 
     override val descriptor: SerialDescriptor = buildClassSerialDescriptor(
         serialName = "io.github.nakulov.uidesign.runtime.Payload",

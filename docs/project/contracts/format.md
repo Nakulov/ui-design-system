@@ -252,7 +252,11 @@
 Свойства определяют структуру и характеристики сущности типа `object`.
 
 Свойства задаются полем `properties` — упорядоченным массивом объектов. Порядок свойств значим: он может использоваться
-генераторами, например, для порядка параметров конструктора.
+генераторами, например, для порядка параметров конструктора. В Kotlin необязательные свойства идут после обязательных
+(KT-CLASS-7 стандарта), внутри групп — порядок контракта.
+
+Имя свойства типа `boolean` в контракте — без префикса: `enabled`. В Kotlin генератор добавляет `is` (KT-NAME-7
+стандарта): `@SerialName("enabled") val isEnabled: Boolean`; ключ JSON — имя из контракта.
 
 Описание свойства может содержать:
 
@@ -311,7 +315,7 @@
    ([Компоненты и базовая модель](#компоненты-и-базовая-модель)).
 6. Вычисляемых значений по умолчанию нет. Если значение зависит от других полей, у перечисления заводится значение
    `auto` и указывается `"default": "auto"`; правило вычисления описывает сущность (README), применяет платформа.
-7. В коде платформ свойство со значением по умолчанию не nullable: `val enabled: Boolean = true`,
+7. В коде платформ свойство со значением по умолчанию не nullable: `val isEnabled: Boolean = true`,
    `val pressed: T = default` в Kotlin. При разборе данных отсутствие поля даёт значение по умолчанию, а не ошибку.
    Синтезированный `Codable` Swift значение свойства по умолчанию при разборе не учитывает: генератор пишет
    `decodeIfPresent(...) ?? X` (`?? default` для `defaultsTo`).
@@ -366,7 +370,9 @@
    не подтягивается. Если заглушка генератора образцов `1` вне границ, у поля нужна подсказка `sample`
    ([Образцы](files.md#образцы)).
 6. В Kotlin границы становятся `require` в конструкторе модели. У `notLessThan` между шкалами сравниваются их поля
-   `value`: `require(max.value >= min.value)`.
+   `value`: `require(max.value >= min.value)`. Граница, кроме −1, 0, 1 и 2, — константа над классом (KT-CLASS-3
+   стандарта): `private const val VALUE_MAX: Int = 100`; у варианта `oneOf` имя начинается с варианта —
+   `DAY_VALUE_MAX`.
 
 ### Массивы
 
@@ -650,24 +656,25 @@ sealed interface Spacing {
 ([Наследование статусов](release.md#наследование-статусов)).
 
 Открытый `oneOf` ([Композиция типов](#композиция-типов), правило 8) становится интерфейсом с общими полями, вариант —
-вложенным интерфейсом. Набор реализации — `sealed`-тип `<Реализация><Открытый oneOf>` в её пакете, его варианты
-реализуют интерфейсы вариантов; поле — набор:
+интерфейсом рядом, `<Открытый oneOf><Вариант>`: вложенные типы — только у `sealed` (KT-CLASS-9 стандарта). Набор
+реализации — `sealed`-тип `<Реализация><Открытый oneOf>` в её пакете, его варианты реализуют интерфейсы вариантов;
+поле — набор:
 
 ```kotlin
 interface Event {
     val payload: Payload
-
-    interface Click : Event
 }
 
+interface EventClick : Event
+
 sealed interface TextEvent : Event {
-    data class Click(override val payload: Payload) : TextEvent, Event.Click
+    data class Click(override val payload: Payload) : TextEvent, EventClick
 }
 
 data class Text(…, override val events: Set<TextEvent>? = null) : Component
 ```
 
-«Любое нажатие» — `event is Event.Click`. Набор без вариантов (`Badge`) — пустой `sealed interface BadgeEvent : Event`.
+«Любое нажатие» — `event is EventClick`. Набор без вариантов (`Badge`) — пустой `sealed interface BadgeEvent : Event`.
 Продукт пишет набор своего компонента так же; сериализатор набора — наследник `OneOfSerializer` из `runtime.json`,
 как у сгенерированных.
 
@@ -701,12 +708,15 @@ interface ComponentRenderers {
 
 @Composable
 fun ComponentRenderers.Render(component: Component, modifier: Modifier, interactionConsumer: (Interaction) -> Unit) {
+    val context = ComponentRenderContext(modifier = modifier, interactionConsumer = interactionConsumer)
     when (component) {
-        is Text -> Text(component, modifier, interactionConsumer)
-        else -> Other(component, modifier, interactionConsumer)
+        is Text -> RenderText(component, context)
+        else -> RenderOther(component, context)
     }
 }
 ```
+
+`RenderText` и `RenderOther` — закрытые функции того же файла: вызывают `Text` и `Other` с аргументами из `context`.
 
 Именованный тип становится обёрткой над значением примитива с полем `value`:
 
@@ -721,7 +731,7 @@ fun ComponentRenderers.Render(component: Component, modifier: Modifier, interact
 
 | Платформа | В коде                                                                                                                   |
 |-----------|--------------------------------------------------------------------------------------------------------------------------|
-| Kotlin    | `interface ColorRole : Role { val value: ThemedColor }` (`name` — из `Role`); при `custom` — вложенный `data class Custom(override val value: ThemedColor) : ColorRole` с `name = "custom"` |
+| Kotlin    | `interface ColorRole : Role { val value: ThemedColor }` (`name` — из `Role`); при `custom` — рядом `data class ColorRoleCustom(override val value: ThemedColor) : ColorRole` с `name = "custom"` |
 | Swift     | `protocol ColorRole { var name: String { get }; var value: ThemedColor { get } }`; представление `custom` пока не определено |
 
 Роли продукт реализует как удобно — `enum`, `object`, класс: интерфейс вид реализации не задаёт. В JSON роль

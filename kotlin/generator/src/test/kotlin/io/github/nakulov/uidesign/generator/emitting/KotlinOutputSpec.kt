@@ -14,6 +14,25 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile(), makeCountFile()),
         ),
         case(
+            arg1 = "граница больше двух — константа над классом, ноль — в условии",
+            arg2 = listOf(makePercentDeclaration()),
+            arg3 = listOf(makeEntryFile(), makePercentFile()),
+        ),
+        case(
+            arg1 = "границы −1 и 2 — в условии, 3 и дробная у необязательного поля — константы",
+            arg2 = listOf(makeGridDeclaration()),
+            arg3 = listOf(makeEntryFile(), makeGridFile()),
+        ),
+        case(
+            arg1 = "границы одноимённых полей вариантов — константы с именем варианта",
+            arg2 = listOf(makePeriodDeclaration()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makePeriodFile(),
+                makePeriodSerializerFile(),
+            ),
+        ),
+        case(
             arg1 = "перечисление",
             arg2 = listOf(makeSizingDeclaration()),
             arg3 = listOf(makeEntryFile(), makeSizingFile()),
@@ -51,9 +70,15 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(
                 makeEntryFile(),
                 makeTintFile(),
+                makeTintCustomFile(),
                 makeTintRegistrationFile(),
                 makeTintSerializerFile(),
             ),
+        ),
+        case(
+            arg1 = "роль без custom — без файла custom и без CustomRole в регистрации",
+            arg2 = listOf(makeShadeDeclaration()),
+            arg3 = listOf(makeEntryFile()) + makeShadeFiles(),
         ),
         case(
             arg1 = "реализация базовой модели",
@@ -76,6 +101,20 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile(), makeWeightFile()),
         ),
         case(
+            arg1 = "булево поле по умолчанию равно соседнему — имя соседнего с is",
+            arg2 = listOf(makeSlotDeclaration()),
+            arg3 = listOf(makeEntryFile(), makeSlotFile()),
+        ),
+        case(
+            arg1 = "булев вариант-значение — isValue в классе и в сериализаторе",
+            arg2 = listOf(makeToggleDeclaration()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeToggleFile(),
+                makeToggleSerializerFile(),
+            ),
+        ),
+        case(
             arg1 = "объект без полей",
             arg2 = listOf(makeDividerDeclaration()),
             arg3 = listOf(makeEntryFile(), makeDividerFile()),
@@ -91,9 +130,14 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile()) + makeFrameFiles(),
         ),
         case(
-            arg1 = "открытый oneOf — интерфейс с общими полями и интерфейсами вариантов, без сериализатора",
+            arg1 = "открытый oneOf — интерфейс с общими полями и файл на интерфейс варианта, без сериализатора",
             arg2 = listOf(makeGestureDeclaration()),
-            arg3 = listOf(makeEntryFile(), makeGestureFile()),
+            arg3 = listOf(
+                makeEntryFile(),
+                makeGestureFile(),
+                makeGestureHoldFile(),
+                makeGestureTapFile(),
+            ),
         ),
         case(
             arg1 = "набор открытого oneOf — sealed-наследник с вариантами-наследниками, пустой набор — без вариантов",
@@ -112,9 +156,19 @@ class KotlinOutputSpec : BehaviorSpec({
             arg3 = listOf(makeEntryFile(), makeTileInteractionFile()),
         ),
         case(
-            arg1 = "документация — аннотация типа и поля, текст в ней совпадает с исходным",
+            arg1 = "взаимодействие с булевым результатом — isValue",
+            arg2 = listOf(makeSwitchInteractionDeclaration()),
+            arg3 = listOf(makeEntryFile(), makeSwitchInteractionFile()),
+        ),
+        case(
+            arg1 = "документация — аннотация типа и поля, текст в ней совпадает с исходным, длинный — по частям",
             arg2 = listOf(makeNoteDeclaration()),
             arg3 = listOf(makeEntryFile(), makeNoteFile()),
+        ),
+        case(
+            arg1 = "описание на пороге длины части и слово длиннее части — текст не теряется",
+            arg2 = listOf(makeCaptionDeclaration()),
+            arg3 = listOf(makeEntryFile(), makeCaptionFile()),
         ),
         case(
             arg1 = "описание — аннотация варианта oneOf, варианта открытого oneOf и значения перечисления",
@@ -125,6 +179,7 @@ class KotlinOutputSpec : BehaviorSpec({
                 makeShapeSerializerFile(),
                 makeSideFile(),
                 makeSignalFile(),
+                makeSignalRoundFile(),
             ),
         ),
         case(

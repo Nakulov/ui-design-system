@@ -8,7 +8,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /** Цвет в JSON — строка `#RRGGBB` или `#RRGGBBAA`: разбирает конструктор [ColorValue], пишет [ColorValue.toHex]. */
-object ColorValueSerializer : KSerializer<ColorValue> {
+public object ColorValueSerializer : KSerializer<ColorValue> {
 
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor(
         serialName = "io.github.nakulov.uidesign.runtime.ColorValue",

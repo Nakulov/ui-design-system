@@ -12,7 +12,7 @@ import kotlinx.serialization.encoding.Encoder
  * раза. Повтор проверяется до сбора множества: равные элементы оно схлопнуло бы молча. Генератор ставит этот
  * сериализатор на такие поля.
  */
-class UniqueVariantsSerializer<T : Any>(
+public class UniqueVariantsSerializer<T : Any>(
     private val itemSerializer: KSerializer<T>,
 ) : KSerializer<Set<T>> {
 

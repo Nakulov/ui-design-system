@@ -12,23 +12,34 @@ private const val PRODUCT_CASE = "компонент продукта → Other"
 private const val READ_SAMPLE_FUNCTION = "readSample"
 private const val COMPOSE_ONCE_FUNCTION = "composeOnce"
 private const val ELEMENT_CLASS = "Element"
-private const val SPEC_FORMAT = "{\n⇥isolationMode·=·%T.InstancePerRoot\n\nval·json·=·%L\n" +
+private const val CALL_CONSUMER = "callConsumer"
+private const val CONSUMER_SUFFIX = "Consumer"
+private const val SPEC_FORMAT = "{\n⇥isolationMode·=·%T.InstancePerRoot\n\nval·json·=·%T.json\n" +
     "val·modifier:·%T·=·object·:·%T·{}\nval·interactionConsumer·=·%M<%T>()\n" +
     "val·calls·=·%M<%T>(relaxUnitFun·=·true)\nval·renderers·=·%T(calls)\n%L⇤}"
-private const val SAMPLE_FORMAT = "\ngiven(name·=·%S)·{\n⇥val·component·=·json.%M<%T>(resource·=·%S)\n%L"
+private const val CONSUMER_FORMAT = "val·%N·=·{·component:·%T·->\n⇥%L⇤}\n"
+private const val CALL_FORMAT = "calls.%N(\n⇥component,\nmodifier,\ninteractionConsumer,\n⇤)\n"
+private const val SAMPLES_FORMAT = "\n%M(\n⇥nameFn·=·{·case·->·\"Render: \${case.arg1}\"·},\n%L⇤)·{·" +
+    "resource,·%N·->\n⇥val·component·=·json.%M<%T>(resource)\n%L⇤}\n"
+private const val CASE_FORMAT = "%M(arg1·=·%S,·arg2·=·%N),\n"
 private const val PRODUCT_FORMAT = "\ngiven(name·=·%S)·{\n⇥val·sample·=·json.%M<%T>(resource·=·%S)\n" +
-    "val·component·=·object·:·%T·by·sample·{}\n%L"
-private const val RENDER_FORMAT = "%M·{\n⇥%M·{·renderers.%M(component,·modifier,·interactionConsumer)·}\n" +
-    "%M·{\n⇥%M·{·calls.%N(component,·modifier,·interactionConsumer)·}\n⇤}\n⇤}\n⇤}\n"
+    "val·component·=·object·:·%T·by·sample·{}\n%L⇤}\n"
+private const val RENDER_FORMAT = "%M·{\n⇥%M·{\n⇥renderers.%M(\n⇥component,\nmodifier,\n" +
+    "interactionConsumer,\n⇤)\n⇤}\n%M·{\n⇥%M·{\n⇥%L⇤}\n⇤}\n⇤}\n"
+private const val CALL_CONSUMER_FORMAT = "%N(component)\n"
 private const val SPEC_PACKAGE = "io.kotest.core.spec"
 private const val KOTESTKIT_PACKAGE = "io.github.nakulov.kotestkit"
 private const val MOCKK_PACKAGE = "io.mockk"
 private const val ISOLATION_MODE_CLASS = "IsolationMode"
+private const val WITH_GIVENS_FUNCTION = "withGivens"
+private const val CASE_FUNCTION = "case"
 private const val WHEN_FUNCTION = "when"
 private const val THEN_FUNCTION = "then"
 private const val MOCKK_FUNCTION = "mockk"
 private const val VERIFY_SEQUENCE_FUNCTION = "verifySequence"
 private val ISOLATION_MODE = ClassName(SPEC_PACKAGE, ISOLATION_MODE_CLASS)
+private val WITH_GIVENS = MemberName(KOTESTKIT_PACKAGE, WITH_GIVENS_FUNCTION)
+private val CASE = MemberName(KOTESTKIT_PACKAGE, CASE_FUNCTION)
 private val WHEN = MemberName(KOTESTKIT_PACKAGE, WHEN_FUNCTION)
 private val THEN = MemberName(KOTESTKIT_PACKAGE, THEN_FUNCTION)
 private val MOCKK = MemberName(MOCKK_PACKAGE, MOCKK_FUNCTION)
@@ -37,7 +48,8 @@ private val VERIFY_SEQUENCE = MemberName(MOCKK_PACKAGE, VERIFY_SEQUENCE_FUNCTION
 // Спека `Render` для desktopTest модуля renderers (docs/project/architecture/README.md, «Правила»): на базовую модель
 // — мост к моку и спека, которая разбирает каждый образец реализации, вызывает `Render` в композиции и проверяет
 // вызов функции этой реализации; компонент продукта — объект с делегированием первому образцу — уходит в `Other`.
-// `readSample` и `composeOnce` — рукописные функции desktopTest, роли — тестовые, как в спеке образцов.
+// Случай образца — одна строка: ожидаемый вызов — лямбда на реализацию. `readSample` и `composeOnce` — рукописные
+// функции desktopTest, `json` с тестовыми ролями — объект `SampleJson`.
 internal class RenderersSpecOutput(
     private val basePackage: String,
     private val declarations: List<Declaration>,
@@ -64,8 +76,8 @@ internal class RenderersSpecOutput(
     fun makeFiles(): List<TextFile> {
         val bases = declarations.filterIsInstance<Declaration.BaseType>()
         if (bases.isEmpty()) return emptyList()
-        val roleFiles = roles.getTypes()
-            .map { type -> makeFile(basePackage, type) }
+        val roleTypes = roles.getTypes() + roles.getJsonObject()
+        val roleFiles = roleTypes.map { type -> makeFile(basePackage, type) }
         val baseFiles = bases.flatMap { base -> makeBaseFiles(base) }
         return (roleFiles + baseFiles).sortedBy { file -> file.path }
     }
@@ -81,26 +93,19 @@ internal class RenderersSpecOutput(
     }
 
     private fun getSpec(base: Declaration.BaseType, found: List<Declaration.ObjectType>): TypeSpec {
-        val baseClass = names.getClassName(base.name)
         val paths = getSamplePaths(found)
         val tests = CodeBlock.builder()
-        paths.forEach { (path, implementation) ->
-            tests.add(
-                SAMPLE_FORMAT,
-                path,
-                readSample,
-                baseClass,
-                path,
-                getRenderCheck(base, calls.getCallName(implementation.simple)),
-            )
+        if (paths.isNotEmpty()) {
+            val (path, _) = paths.first()
+            tests.add(getSampleCases(base, paths))
+                .add(getProductCase(base, path))
         }
-        paths.firstOrNull()?.let { (path, _) -> tests.add(getProductCase(base, path)) }
         return TypeSpec.classBuilder(names.getRenderersSpecClass(base.name))
             .superclass(KotlinNames.BEHAVIOR_SPEC)
             .addSuperclassConstructorParameter(
                 SPEC_FORMAT,
                 ISOLATION_MODE,
-                roles.getJson(),
+                roles.getJsonClass(),
                 KotlinNames.MODIFIER,
                 KotlinNames.MODIFIER
                     .nestedClass(ELEMENT_CLASS),
@@ -123,6 +128,41 @@ internal class RenderersSpecOutput(
             .map { (path, declaration) -> path to declaration.name }
     }
 
+    private fun getSampleCases(base: Declaration.BaseType, paths: List<Pair<String, Name>>): CodeBlock {
+        val baseClass = names.getClassName(base.name)
+        val consumers = CodeBlock.builder()
+        paths.map { (_, implementation) -> implementation.simple }
+            .distinct()
+            .forEach { simple ->
+                consumers.add(
+                    CONSUMER_FORMAT,
+                    getConsumerName(simple),
+                    baseClass,
+                    getCall(simple),
+                )
+            }
+        val cases = CodeBlock.builder()
+        paths.forEach { (path, implementation) ->
+            cases.add(
+                CASE_FORMAT,
+                CASE,
+                path,
+                getConsumerName(implementation.simple),
+            )
+        }
+        val test = CodeBlock.of(
+            SAMPLES_FORMAT,
+            WITH_GIVENS,
+            cases.build(),
+            CALL_CONSUMER,
+            readSample,
+            baseClass,
+            getRenderCheck(base, CodeBlock.of(CALL_CONSUMER_FORMAT, CALL_CONSUMER)),
+        )
+        return consumers.add(test)
+            .build()
+    }
+
     // Класс объекта — не из библиотеки, поэтому `Render` выбирает `Other`; поля — из образца.
     private fun getProductCase(base: Declaration.BaseType, path: String): CodeBlock {
         val baseClass = names.getClassName(base.name)
@@ -133,15 +173,20 @@ internal class RenderersSpecOutput(
             baseClass,
             path,
             baseClass,
-            getRenderCheck(base, calls.getCallName(RenderersEmitter.OTHER)),
+            getRenderCheck(base, getCall(RenderersEmitter.OTHER)),
         )
     }
 
-    private fun getRenderCheck(base: Declaration.BaseType, call: String): CodeBlock = CodeBlock.of(
+    private fun getCall(simple: String): CodeBlock = CodeBlock.of(CALL_FORMAT, calls.getCallName(simple))
+
+    // Ожидаемый вызов реализации `Box` — `boxConsumer` (KT-NAME-11).
+    private fun getConsumerName(simple: String): String = "${calls.getCallName(simple)}$CONSUMER_SUFFIX"
+
+    private fun getRenderCheck(base: Declaration.BaseType, call: CodeBlock): CodeBlock = CodeBlock.of(
         RENDER_FORMAT,
         WHEN,
         composeOnce,
-        MemberName(names.getPackage(base.name), RenderersEmitter.RENDER),
+        MemberName(names.getPackage(base.name), RenderEmitter.RENDER),
         THEN,
         VERIFY_SEQUENCE,
         call,

@@ -12,7 +12,7 @@ class RequireCodeSpec : BehaviorSpec({
     val code = RequireCode(
         declarations = makeOrderDeclarations(),
         types,
-        ValueCode(names, types),
+        BoundCode(types, ValueCode(names, types)),
     )
 
     withGivens(
@@ -23,7 +23,7 @@ class RequireCodeSpec : BehaviorSpec({
             arg3 = MIN_CODE,
         ),
         case(
-            arg1 = "дробная граница",
+            arg1 = "дробная граница — константой",
             arg2 = makeFractionMinFields(),
             arg3 = FRACTION_MIN_CODE,
         ),

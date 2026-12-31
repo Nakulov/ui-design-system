@@ -33,6 +33,10 @@ val schema = rootProject.layout
 val themes = rootProject.layout
     .projectDirectory
     .dir(/* path = */ "../themes/default")
+// Стиль вывода: генератор форматирует код по настройкам репозитория.
+val editorConfig = rootProject.layout
+    .projectDirectory
+    .file(/* path = */ "../.editorconfig")
 val basePackage = "io.github.nakulov.uidesign"
 // Имя артефакта — с префиксом uidesign: по имени модуля (io.github.nakulov:models) не видно, чьи это модели.
 val artifactName = "uidesign-models"
@@ -45,6 +49,7 @@ val generateModels = tasks.register<JavaExec>(name = "generateModels") {
     inputs.dir(contracts)
     inputs.file(schema)
     inputs.dir(themes)
+    inputs.file(editorConfig)
     outputs.dir(generatedDir)
     outputs.dir(generatedTestDir)
     argumentProviders.add(
@@ -60,6 +65,9 @@ val generateModels = tasks.register<JavaExec>(name = "generateModels") {
                     .path,
                 "--themes",
                 themes.asFile
+                    .path,
+                "--editorconfig",
+                editorConfig.asFile
                     .path,
                 "--output",
                 generatedDir.get()
@@ -77,6 +85,8 @@ val generateModels = tasks.register<JavaExec>(name = "generateModels") {
 }
 
 kotlin {
+    // Видимость API библиотеки — явная: объявление без `public` не компилируется и не попадает в API случайно.
+    explicitApi()
     // Эталон публичного API — api/<цель>/models.api в git: изменение API видно в диффе PR, а checkKotlinAbi в check
     // валит сборку с необновлённым эталоном. DSL экспериментальный, без opt-in не компилируется.
     @OptIn(ExperimentalAbiValidation::class)
@@ -125,17 +135,13 @@ tasks.named<Test>(name = "desktopTest") {
     useJUnitPlatform()
 }
 
-// Сгенерированный код detekt не проверяет: его вид задаёт KotlinPoet, правила вывода — генератор и его тесты.
-tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
-    exclude { element ->
-        listOf(generatedDir, generatedTestDir).any { dir ->
-            element.file
-                .startsWith(
-                    dir.get()
-                        .asFile,
-                )
-        }
-    }
+// Сгенерированный код detekt проверяет наравне с рукописным: находка в build/ правится в генераторе.
+detekt {
+    config.from(
+        rootProject.layout
+            .projectDirectory
+            .file(/* path = */ "detekt-project.yml"),
+    )
 }
 
 // Покрытие — только рукописного runtime: сгенерированные модели — данные, их поведение проверяют спеки desktopTest.

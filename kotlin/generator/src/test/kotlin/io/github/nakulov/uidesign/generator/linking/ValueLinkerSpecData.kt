@@ -190,7 +190,7 @@ internal fun makeBoxValue(): Value {
 
 internal fun makeTintValue(): Value {
     return Value.Construct(
-        type = makeChoiceType(simple = TINT_TYPE, variant = Constructs.CUSTOM),
+        type = makeChoiceType(simple = "TintCustom"),
         arguments = listOf(Constructs.VALUE to makeColorLiteral()),
     )
 }

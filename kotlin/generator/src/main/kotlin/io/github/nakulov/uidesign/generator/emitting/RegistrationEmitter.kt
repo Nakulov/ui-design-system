@@ -10,6 +10,7 @@ import com.squareup.kotlinpoet.TypeVariableName
 import com.squareup.kotlinpoet.UNIT
 import io.github.nakulov.uidesign.generator.linking.Declaration
 import io.github.nakulov.uidesign.generator.linking.Name
+import io.github.nakulov.uidesign.generator.reading.Constructs
 
 private const val BUILDER = "UiDesignJsonBuilder"
 private const val CUSTOM_ROLE = "CustomRole"
@@ -18,7 +19,7 @@ private const val CONFIGURE = "configureConsumer"
 private const val INVOKE = "invoke"
 private const val EMPTY_LAMBDA = "{}"
 private const val IMPLEMENTATION_FORMAT =
-    "implementation(base·=·%T::class,·type·=·%T::class,·serializer·=·%M<%T>())"
+    "implementation(\n⇥base·=·%T::class,\ntype·=·%T::class,\nserializer·=·%M<%T>(),\n⇤)\n"
 private const val ROLES_FORMAT = "roles(\n⇥type·=·%T::class,\nscale·=·%S,\nroles·=·roles.toList(),\n%L⇤)\n"
 private const val CUSTOM_FORMAT = "custom·=·%T(\n⇥serializer·=·%M<%T>(),\n" +
     "roleFunction·=·{·value·->·%T(value·=·value)·},\nvalueFunction·=·{·role·->·role.value·},\n⇤),\n"
@@ -48,7 +49,7 @@ internal class RegistrationEmitter(
             .addModifiers(KModifier.INLINE)
             .addTypeVariable(implementation)
             .receiver(names.getJsonClass(BUILDER))
-            .addStatement(
+            .addCode(
                 IMPLEMENTATION_FORMAT,
                 base,
                 implementation,
@@ -61,13 +62,15 @@ internal class RegistrationEmitter(
     // `colorRoles(primary, onPrimary)`: роли продукта списком; `custom` шкалы — `CustomRole` с типом величины.
     fun getRole(declaration: Declaration.RoleType): FunSpec {
         val role = names.getClassName(declaration.name)
+        val customName = declaration.name
+            .getVariantTypeName(Constructs.CUSTOM)
         val custom = if (declaration.isCustom) {
             CodeBlock.of(
                 CUSTOM_FORMAT,
                 names.getJsonClass(CUSTOM_ROLE),
                 KotlinNames.SERIALIZER,
                 types.getTypeName(declaration.valueType),
-                role.nestedClass(KotlinNames.CUSTOM_CLASS),
+                names.getClassName(customName),
             )
         } else {
             CodeBlock.builder()

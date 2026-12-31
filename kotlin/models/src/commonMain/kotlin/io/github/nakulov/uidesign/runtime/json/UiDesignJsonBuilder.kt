@@ -16,7 +16,7 @@ import kotlin.reflect.KClass
  * Повтор и занятое имя — [IllegalArgumentException] при сборке `UiDesignJson`. Ошибки разбора и записи —
  * `SerializationException`, наследник [IllegalArgumentException]: достаточно одного `catch`.
  */
-class UiDesignJsonBuilder internal constructor() {
+public class UiDesignJsonBuilder internal constructor() {
 
     private val implementations = mutableSetOf<String>()
     private val scales = mutableSetOf<KClass<*>>()
@@ -25,7 +25,7 @@ class UiDesignJsonBuilder internal constructor() {
     private var hasPayload = false
 
     /** Реализация базовой модели [base]: имя в JSON — `serialName` сериализатора, `@SerialName` класса. */
-    fun <B : Any, T : B> implementation(
+    public fun <B : Any, T : B> implementation(
         base: KClass<B>,
         type: KClass<T>,
         serializer: KSerializer<T>,
@@ -41,7 +41,7 @@ class UiDesignJsonBuilder internal constructor() {
      * Роли открытой шкалы [type]; [scale] — путь контракта шкалы, им называются ошибки; [custom] — величина вне ролей,
      * если шкала её разрешает.
      */
-    fun <R : Role> roles(
+    public fun <R : Role> roles(
         type: KClass<R>,
         scale: String,
         roles: List<R>,
@@ -65,19 +65,19 @@ class UiDesignJsonBuilder internal constructor() {
     }
 
     /** Тип данных приложения в полях `payload`: без регистрации `payload` в JSON — ошибка разбора. */
-    inline fun <reified P : Payload> payload() {
+    public inline fun <reified P : Payload> payload() {
         payload(P::class, serializer<P>())
     }
 
     /** То же, что `payload<P>()`, с явным сериализатором. */
-    fun <P : Payload> payload(type: KClass<P>, serializer: KSerializer<P>) {
+    public fun <P : Payload> payload(type: KClass<P>, serializer: KSerializer<P>) {
         require(!hasPayload) { "payload: тип уже зарегистрирован" }
         hasPayload = true
         moduleConsumers.add { module -> module.contextual(Payload::class, RegisteredPayload(type, serializer)) }
     }
 
     /** Запасной выход: свои правила `SerializersModule` поверх регистрации. */
-    fun serializersModule(moduleConsumer: SerializersModuleBuilder.() -> Unit) {
+    public fun serializersModule(moduleConsumer: SerializersModuleBuilder.() -> Unit) {
         val module = SerializersModule(moduleConsumer)
         moduleConsumers.add { builder -> builder.include(module) }
     }

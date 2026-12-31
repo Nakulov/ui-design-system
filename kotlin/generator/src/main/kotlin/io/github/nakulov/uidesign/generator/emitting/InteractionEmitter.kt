@@ -32,8 +32,9 @@ internal class InteractionEmitter(
             .addSuperinterface(interaction)
         variant.fields.forEach { field ->
             constructor.addParameter(fields.getParameter(field))
-            val property = PropertySpec.builder(field.name, types.getFieldType(field))
-                .initializer(KotlinNames.NAME_FORMAT, field.name)
+            val name = fields.getName(field)
+            val property = PropertySpec.builder(name, types.getFieldType(field))
+                .initializer(KotlinNames.NAME_FORMAT, name)
             if (field.isOverride) {
                 property.addModifiers(KModifier.OVERRIDE)
             }
