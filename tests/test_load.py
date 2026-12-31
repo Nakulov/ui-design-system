@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from generation.samples import dumps
+from registry.contracts import ROOT
 from validation.load import load, structure_problems
 
 CHECKLIST = Path("figma/releaseChecklist.json")
@@ -71,6 +72,42 @@ def test_field_not_allowed_here() -> None:
 
     assert [str(problem) for problem in structure_problems(SIZE, {"default": 1}, schema)] == [
         f"{SIZE}: корень: поле «default» здесь не допускается"
+    ]
+
+
+@pytest.mark.parametrize("schema", ["contract.schema.json", "values.schema.json"])
+@pytest.mark.parametrize(
+    "ref",
+    [
+        "TextColor",
+        "components/text/Text",
+        "components/text/definitions/TextColor",
+        "components/text/definitions/rich/TextRichColor",
+    ],
+)
+def test_ref_pattern_allows_file_path(schema: str, ref: str) -> None:
+    defs = json.loads((ROOT / "schemas" / schema).read_text(encoding="utf-8"))["$defs"]
+
+    assert list(structure_problems(SIZE, ref, {"$ref": "#/$defs/ref", "$defs": defs})) == []
+
+
+@pytest.mark.parametrize("schema", ["contract.schema.json", "values.schema.json"])
+@pytest.mark.parametrize(
+    "ref",
+    [
+        "components/Text",
+        "/components/text/Text",
+        "components/text/Text.json",
+        "../text/Text",
+        "components/text/Definitions/TextColor",
+    ],
+)
+def test_ref_pattern_rejects_malformed(schema: str, ref: str) -> None:
+    defs = json.loads((ROOT / "schemas" / schema).read_text(encoding="utf-8"))["$defs"]
+    pattern = defs["ref"]["pattern"]
+
+    assert [str(problem) for problem in structure_problems(SIZE, ref, {"$ref": "#/$defs/ref", "$defs": defs})] == [
+        f"{SIZE}: корень: {ref!r} does not match {pattern!r}"
     ]
 
 

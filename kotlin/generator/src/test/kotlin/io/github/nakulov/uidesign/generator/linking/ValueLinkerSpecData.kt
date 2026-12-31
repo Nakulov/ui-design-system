@@ -130,7 +130,7 @@ private fun makeChoiceSource(): ContractSource {
 }
 
 internal fun makeChoiceName(simple: String): Name {
-    return Name(entity = CHOICE_ENTITY, simple = simple)
+    return Name(directory = CHOICE_ENTITY, simple = simple)
 }
 
 internal fun makeChoiceType(simple: String, variant: String? = null): TypeUse.Declared {

@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.core.layout
+package io.github.nakulov.uidesign.core.layout.definitions
 
 import io.github.nakulov.uidesign.foundation.size.Size
 

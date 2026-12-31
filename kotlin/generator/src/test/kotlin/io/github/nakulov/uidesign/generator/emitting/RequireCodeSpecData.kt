@@ -136,15 +136,15 @@ internal fun makeRequiredItemsFields(): List<Field> {
 }
 
 private fun makeCountName(): Name {
-    return Name(entity = "core/text", simple = "Count")
+    return Name(directory = "core/text", simple = "Count")
 }
 
 private fun makeLengthName(): Name {
-    return Name(entity = "components/text", simple = "Length")
+    return Name(directory = "components/text", simple = "Length")
 }
 
 private fun makeLabelName(): Name {
-    return Name(entity = "components/text", simple = "Label")
+    return Name(directory = "components/text", simple = "Label")
 }
 
 // Число несут: вариант-число, вариант именованного типа над числом и вариант-объект со свойством `value`.
@@ -187,7 +187,7 @@ internal fun makeFractionMinFields(): List<Field> {
 }
 
 internal fun makeNotNumberOrderFields(): List<Field> {
-    val sizing = TypeUse.Declared(name = Name(entity = "core/layout", simple = "LayoutSizing"))
+    val sizing = TypeUse.Declared(name = Name(directory = "core/layout", simple = "LayoutSizing"))
     return listOf(
         Field(
             name = "min",
@@ -243,7 +243,7 @@ internal fun makePrimitiveOrderFields(): List<Field> {
 }
 
 internal fun makeSizeName(): Name {
-    return Name(entity = "foundation/size", simple = "Size")
+    return Name(directory = "foundation/size", simple = "Size")
 }
 
 internal fun makeSharedOrderFields(): List<Field> {
@@ -264,7 +264,7 @@ internal fun makeSharedOrderFields(): List<Field> {
 }
 
 internal fun makeMaxLinesName(): Name {
-    return Name(entity = "components/text", simple = "MaxLines")
+    return Name(directory = "components/text", simple = "MaxLines")
 }
 
 internal fun makeVariantOrderFields(): List<Field> {

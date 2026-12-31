@@ -114,7 +114,7 @@ internal fun makeRenderedDeclarations(): List<Declaration> {
 
 internal fun makeRenderedBase(): Declaration.BaseType {
     return Declaration.BaseType(
-        name = Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE),
+        name = Name(directory = COMPONENT_ENTITY, simple = COMPONENT_TYPE),
         fields = emptyList(),
     )
 }
@@ -133,15 +133,15 @@ internal fun makeOtherRenderersFiles(): List<TextFile> {
 
 internal fun makeRenderedImplementation(entity: String, simple: String): Declaration {
     return Declaration.ObjectType(
-        name = Name(entity = entity, simple = simple),
+        name = Name(directory = entity, simple = simple),
         fields = emptyList(),
-        parent = Name(entity = COMPONENT_ENTITY, simple = COMPONENT_TYPE),
+        parent = Name(directory = COMPONENT_ENTITY, simple = COMPONENT_TYPE),
     )
 }
 
 internal fun makeRenderedLayout(): Declaration {
     return Declaration.ObjectType(
-        name = Name(entity = RENDERED_LAYOUT_ENTITY, simple = RENDERED_LAYOUT_TYPE),
+        name = Name(directory = RENDERED_LAYOUT_ENTITY, simple = RENDERED_LAYOUT_TYPE),
         fields = emptyList(),
     )
 }

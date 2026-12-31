@@ -4,7 +4,19 @@ from pathlib import Path
 
 import pytest
 
-from registry.contracts import COMPONENT, CONTRACTS, ROOT, Contract, Registry, expand, load_registry, theme_roles
+from registry.contracts import (
+    COMPONENT,
+    CONTRACTS,
+    ROOT,
+    Contract,
+    Registry,
+    expand,
+    file_id,
+    id_path,
+    load_registry,
+    ref_id,
+    theme_roles,
+)
 
 SIZE = "foundation/size/Size"
 AUTO = {"$ref": "Mode", "inline": True}
@@ -302,7 +314,7 @@ def scales(*contracts: dict) -> Registry:
 
 def test_scale_of_one_of_and_enum() -> None:
     registry = scales(INLINE, SCALE)
-    scale = registry.by_id["foundation/size/SizeScale"]
+    scale = registry.by_id["foundation/size/definitions/SizeScale"]
 
     assert registry.scale(registry.by_id[SIZE]) is scale
     assert registry.scale(scale) is scale
@@ -325,14 +337,14 @@ def test_no_scale(contracts: tuple[dict, ...]) -> None:
 def test_value_type() -> None:
     style = {"name": "SizeStyle", "type": "object", "properties": []}
     registry = scales(SCALE | {"valueType": {"$ref": "SizeStyle"}}, style)
-    scale = registry.by_id["foundation/size/SizeScale"]
+    scale = registry.by_id["foundation/size/definitions/SizeScale"]
 
     primitive = scales(SCALE)
     broken = scales(SCALE | {"valueType": {"$ref": "Nope"}})
 
-    assert primitive.value_type(primitive.by_id["foundation/size/SizeScale"]) == "integer"
-    assert registry.value_type(scale) is registry.by_id["foundation/size/SizeStyle"]
-    assert broken.value_type(broken.by_id["foundation/size/SizeScale"]) is None
+    assert primitive.value_type(primitive.by_id["foundation/size/definitions/SizeScale"]) == "integer"
+    assert registry.value_type(scale) is registry.by_id["foundation/size/definitions/SizeStyle"]
+    assert broken.value_type(broken.by_id["foundation/size/definitions/SizeScale"]) is None
 
 
 @pytest.mark.parametrize(
@@ -345,6 +357,68 @@ def test_value_type() -> None:
 )
 def test_kind(path: str, expected: str) -> None:
     assert Contract(ROOT / path, {"name": Path(path).stem}).kind == expected
+
+
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    [
+        ("contracts/components/text/definitions/TextColor.json", "components/text/definitions/TextColor"),
+        ("contracts/core/layout/demos/pinned.json", "core/layout/demos/pinned"),
+        ("themes/default/ColorPalette.json", "themes/default/ColorPalette"),
+    ],
+)
+def test_file_id(path: str, expected: str) -> None:
+    assert file_id(ROOT / path) == expected
+
+
+REF_FILES = frozenset(
+    {
+        Path("contracts/components/text/Text.json"),
+        Path("contracts/components/text/definitions/TextColor.json"),
+        Path("contracts/components/text/definitions/rich/TextRichColor.json"),
+        Path("contracts/components/text/samples/TextSampleMax.json"),
+        Path("contracts/components/text/docs/README.md"),
+    }
+)
+TEXT_FILE = ROOT / "contracts/components/text/Text.json"
+
+
+@pytest.mark.parametrize(
+    ("file", "ref", "expected"),
+    [
+        (ROOT / "contracts/components/text/definitions/TextColor.json", "Text", "components/text/Text"),
+        (TEXT_FILE, "TextColor", "components/text/definitions/TextColor"),
+        (TEXT_FILE, "TextRichColor", "components/text/definitions/rich/TextRichColor"),
+        (TEXT_FILE, "TextSampleMax", "components/text/TextSampleMax"),
+        (TEXT_FILE, "Lost", "components/text/Lost"),
+        (TEXT_FILE, "core/event/Event", "core/event/Event"),
+        (ROOT / "themes/default/Icon.values.json", "IconValue", "themes/default/IconValue"),
+    ],
+)
+def test_ref_id(file: Path, ref: str, expected: str) -> None:
+    assert ref_id(file, ref, REF_FILES) == expected
+
+
+ID_FILES = frozenset(
+    {
+        Path("contracts/components/text/Text.json"),
+        Path("contracts/components/text/definitions/TextColor.json"),
+        Path("themes/default/ColorPalette.json"),
+    }
+)
+
+
+@pytest.mark.parametrize(
+    ("ident", "expected"),
+    [
+        ("components/text/Text", Path("contracts/components/text/Text.json")),
+        ("components/text/definitions/TextColor", Path("contracts/components/text/definitions/TextColor.json")),
+        ("themes/default/ColorPalette", Path("themes/default/ColorPalette.json")),
+        ("components/text/TextColor", None),
+    ],
+)
+def test_id_path(ident: str, expected: Path | None) -> None:
+    assert id_path(ident, ID_FILES) == expected
 
 
 COLOR_FOLDER = ROOT / "contracts/foundation/color"
@@ -402,7 +476,7 @@ def test_role_variants() -> None:
         ("outline", False),
         ("custom", True),
     ]
-    assert variants[-1].target is registry.by_id["foundation/color/ThemedColor"]
+    assert variants[-1].target is registry.by_id["foundation/color/definitions/ThemedColor"]
 
 
 def test_theme_roles_from_default_theme() -> None:

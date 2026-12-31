@@ -1,14 +1,14 @@
 package io.github.nakulov.uidesign
 
 import io.github.nakulov.uidesign.components.container.Container
-import io.github.nakulov.uidesign.components.container.ContainerArrangement
 import io.github.nakulov.uidesign.components.container.ContainerEvent
-import io.github.nakulov.uidesign.components.container.ContainerHorizontalDistribution
-import io.github.nakulov.uidesign.components.container.ContainerRowAlignment
+import io.github.nakulov.uidesign.components.container.definitions.ContainerArrangement
+import io.github.nakulov.uidesign.components.container.definitions.ContainerHorizontalDistribution
+import io.github.nakulov.uidesign.components.container.definitions.ContainerRowAlignment
 import io.github.nakulov.uidesign.core.component.component
 import io.github.nakulov.uidesign.core.event.Event
 import io.github.nakulov.uidesign.foundation.color.ColorRole
-import io.github.nakulov.uidesign.foundation.color.ThemedColor
+import io.github.nakulov.uidesign.foundation.color.definitions.ThemedColor
 import io.github.nakulov.uidesign.runtime.ColorValue
 import io.github.nakulov.uidesign.runtime.JsonPayload
 import kotlinx.serialization.json.Json

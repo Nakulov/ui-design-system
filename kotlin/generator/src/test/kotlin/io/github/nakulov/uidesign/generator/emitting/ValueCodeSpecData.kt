@@ -25,20 +25,20 @@ internal fun makeLiteral(kind: String, json: JsonPrimitive): Value {
 
 internal fun makeSpacingZero(): Value {
     return Value.Single(
-        type = TypeUse.Declared(name = Name(entity = "foundation/spacing", simple = "Spacing"), variant = "zero"),
+        type = TypeUse.Declared(name = Name(directory = "foundation/spacing", simple = "Spacing"), variant = "zero"),
     )
 }
 
 internal fun makePaddingValue(): Value {
     return Value.Construct(
-        type = TypeUse.Declared(name = Name(entity = "core/padding", simple = "Padding"), variant = "all"),
+        type = TypeUse.Declared(name = Name(directory = "core/padding", simple = "Padding"), variant = "all"),
         arguments = listOf(Constructs.VALUE to makeSpacingZero()),
     )
 }
 
 internal fun makePlainValue(): Value {
     return Value.Construct(
-        type = TypeUse.Declared(name = Name(entity = "core/appearance", simple = "Appearance"), variant = "plain"),
+        type = TypeUse.Declared(name = Name(directory = "core/appearance", simple = "Appearance"), variant = "plain"),
         arguments = emptyList(),
     )
 }
