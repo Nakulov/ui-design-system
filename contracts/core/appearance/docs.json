@@ -1,5 +1,5 @@
 {
-  "$ref": "Appearance",
+  "$ref": "core/appearance/Appearance",
   "sections": [
     {
       "id": "overview",

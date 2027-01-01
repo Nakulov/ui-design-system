@@ -7,17 +7,6 @@ import io.kotest.core.spec.style.BehaviorSpec
 
 class ContractSourceSpec : BehaviorSpec({
     withGivens(
-        nameFn = { case -> "сущность: ${case.arg1}" },
-        case(arg1 = SOURCE_PUBLIC_ID, arg2 = SOURCE_ENTITY),
-        case(arg1 = SOURCE_HELPER_ID, arg2 = SOURCE_ENTITY),
-        case(arg1 = SOURCE_NESTED_ID, arg2 = SOURCE_ENTITY),
-    ) { id, expected ->
-        shouldReturnTest(expected) {
-            makeSource(id).entity
-        }
-    }
-
-    withGivens(
         nameFn = { case -> "каталог: ${case.arg1}" },
         case(arg1 = SOURCE_PUBLIC_ID, arg2 = SOURCE_ENTITY),
         case(arg1 = SOURCE_HELPER_ID, arg2 = SOURCE_DEFINITIONS),

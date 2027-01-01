@@ -1,5 +1,5 @@
 {
-  "$ref": "Layout",
+  "$ref": "core/layout/Layout",
   "sections": [
     {
       "id": "overview",

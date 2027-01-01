@@ -4,11 +4,11 @@
   "description": "Строки поля: одна или несколько",
   "oneOf": [
     {
-      "$ref": "TextFieldLinesMode",
+      "$ref": "components/textField/definitions/lines/TextFieldLinesMode",
       "inline": true
     },
     {
-      "$ref": "TextFieldMultiLines",
+      "$ref": "components/textField/definitions/lines/TextFieldMultiLines",
       "name": "multi"
     }
   ]

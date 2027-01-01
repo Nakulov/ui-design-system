@@ -30,16 +30,16 @@
       ],
       "results": {
         "change": {
-          "$ref": "TextFieldValue"
+          "$ref": "components/textField/definitions/TextFieldValue"
         },
         "submit": {
-          "$ref": "TextFieldValue"
+          "$ref": "components/textField/definitions/TextFieldValue"
         },
         "focus": {
-          "$ref": "TextFieldValue"
+          "$ref": "components/textField/definitions/TextFieldValue"
         },
         "unfocus": {
-          "$ref": "TextFieldValue"
+          "$ref": "components/textField/definitions/TextFieldValue"
         }
       }
     }
@@ -53,7 +53,7 @@
   "properties": [
     {
       "name": "value",
-      "$ref": "TextFieldValue",
+      "$ref": "components/textField/definitions/TextFieldValue",
       "required": true,
       "default": {
         "plain": ""
@@ -69,7 +69,7 @@
     },
     {
       "name": "color",
-      "$ref": "TextFieldColor",
+      "$ref": "components/textField/definitions/TextFieldColor",
       "required": true,
       "description": "Цвет введённого текста по состояниям поля"
     },
@@ -88,7 +88,7 @@
     },
     {
       "name": "placeholder",
-      "$ref": "Placeholder",
+      "$ref": "components/textField/definitions/placeholder/Placeholder",
       "required": false,
       "description": "Подсказка поля: видна, пока поле пустое, в том числе в фокусе. Если не задана, подсказки нет"
     },
@@ -119,14 +119,14 @@
     },
     {
       "name": "lines",
-      "$ref": "TextFieldLines",
+      "$ref": "components/textField/definitions/lines/TextFieldLines",
       "required": true,
       "default": "single",
       "description": "Одна строка или несколько с ростом по высоте"
     },
     {
       "name": "keyboard",
-      "$ref": "Keyboard",
+      "$ref": "components/textField/definitions/keyboard/Keyboard",
       "required": true,
       "default": {},
       "description": "Клавиатура: раскладка, клавиша Return, автозаполнение",
@@ -136,19 +136,19 @@
     },
     {
       "name": "clearButton",
-      "$ref": "ClearButton",
+      "$ref": "components/textField/definitions/clearButton/ClearButton",
       "required": false,
       "description": "Кнопка очистки справа от текста. Если не задана, кнопки нет"
     },
     {
       "name": "leading",
-      "$ref": "TextFieldEdge",
+      "$ref": "components/textField/definitions/edge/TextFieldEdge",
       "required": false,
       "description": "Край слева от текста внутри рамки. Если не задан, края нет"
     },
     {
       "name": "trailing",
-      "$ref": "TextFieldEdge",
+      "$ref": "components/textField/definitions/edge/TextFieldEdge",
       "required": false,
       "description": "Край справа от текста и кнопки очистки. Если не задан, края нет"
     }

@@ -1,5 +1,5 @@
 {
-  "$ref": "CornerRadius",
+  "$ref": "foundation/corners/CornerRadius",
   "scopes": [
     "CORNER_RADIUS"
   ]

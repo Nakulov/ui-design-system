@@ -69,7 +69,12 @@ def text_samples(variants: list[str]) -> list[str]:
             "type": "base",
             "properties": [
                 {"name": "id", "type": "string", "required": True},
-                {"name": "marks", "type": "array", "items": {"$ref": "Look"}, "required": False},
+                {
+                    "name": "marks",
+                    "type": "array",
+                    "items": {"$ref": "core/component/definitions/Look"},
+                    "required": False,
+                },
             ],
         },
     )

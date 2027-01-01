@@ -5,19 +5,19 @@
   "properties": [
     {
       "name": "horizontal",
-      "$ref": "LayoutPinHorizontal",
+      "$ref": "core/layout/definitions/position/pinned/horizontal/LayoutPinHorizontal",
       "required": true,
       "description": "Закрепление по горизонтали"
     },
     {
       "name": "vertical",
-      "$ref": "LayoutPinVertical",
+      "$ref": "core/layout/definitions/position/pinned/vertical/LayoutPinVertical",
       "required": true,
       "description": "Закрепление по вертикали"
     },
     {
       "name": "relativeTo",
-      "$ref": "LayoutPinReference",
+      "$ref": "core/layout/definitions/position/pinned/LayoutPinReference",
       "required": true,
       "default": "edge",
       "description": "От чего отсчитываются смещения"

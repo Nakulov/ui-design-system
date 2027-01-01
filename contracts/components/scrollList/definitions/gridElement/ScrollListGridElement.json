@@ -4,12 +4,12 @@
   "description": "Элемент сетки: заголовок на всю строку (весь столбец) или обычный элемент",
   "oneOf": [
     {
-      "$ref": "ScrollListHeader",
+      "$ref": "components/scrollList/definitions/element/ScrollListHeader",
       "name": "header",
       "description": "Заголовок раздела на всю строку (весь столбец): прилипает к началу окна, пока виден его раздел"
     },
     {
-      "$ref": "ScrollListGridItem",
+      "$ref": "components/scrollList/definitions/gridElement/ScrollListGridItem",
       "name": "item"
     }
   ]

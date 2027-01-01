@@ -1,5 +1,5 @@
 {
-  "$ref": "Image",
+  "$ref": "components/image/Image",
   "variants": {
     "source": {
       "resource": "contracts/components/image/samples/ImageIconSample.json",

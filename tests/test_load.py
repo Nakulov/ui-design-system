@@ -12,6 +12,7 @@ SIZE = Path("contracts/foundation/size/Size.json")
 SPACING = Path("contracts/foundation/spacing/Spacing.json")
 ITEM = {"number": 1, "kind": "auto", "text": "Собрано", "appliesTo": ["core"]}
 ENUM = {"name": "Size", "type": "enum", "description": "Размер", "values": [{"name": "m", "description": "Средний"}]}
+CONTRACT_ID = "^[a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/[A-Z][A-Za-z0-9]*$"
 
 
 def write(root: Path, path: Path, text: str) -> None:
@@ -79,7 +80,6 @@ def test_field_not_allowed_here() -> None:
 @pytest.mark.parametrize(
     "ref",
     [
-        "TextColor",
         "components/text/Text",
         "components/text/definitions/TextColor",
         "components/text/definitions/rich/TextRichColor",
@@ -95,6 +95,8 @@ def test_ref_pattern_allows_file_path(schema: str, ref: str) -> None:
 @pytest.mark.parametrize(
     "ref",
     [
+        "TextColor",
+        "Size",
         "components/Text",
         "/components/text/Text",
         "components/text/Text.json",
@@ -147,7 +149,7 @@ def test_structure_error_at_root(root: Path) -> None:
 
 def test_figma_override_as_string(root: Path) -> None:
     path = Path("contracts/components/image/figma.json")
-    write(root, path, dumps({"$ref": "Image", "sample": "icon", "properties": {"content": "text"}}))
+    write(root, path, dumps({"$ref": "components/image/Image", "sample": "icon", "properties": {"content": "text"}}))
 
     repo, problems = load(root)
 
@@ -157,7 +159,7 @@ def test_figma_override_as_string(root: Path) -> None:
 
 def test_documentation_files_checked_by_schema(root: Path) -> None:
     docs, demo = (Path(f"contracts/core/layout/{name}.json") for name in ("docs", "demos/sizing"))
-    write(root, docs, dumps({"$ref": "Layout", "sections": []}))
+    write(root, docs, dumps({"$ref": "core/layout/Layout", "sections": []}))
     write(root, demo, dumps({"holes": {"text": {"kind": "text", "sample": 1}}, "model": {}}))
 
     repo, problems = load(root)
@@ -167,6 +169,35 @@ def test_documentation_files_checked_by_schema(root: Path) -> None:
         f"{docs}: sections: [] should be non-empty",
     ]
     assert repo.elements == repo.manifests == {}
+
+
+@pytest.mark.parametrize(
+    ("path", "data"),
+    [
+        ("contracts/components/image/figma.json", {"$ref": "Image"}),
+        ("contracts/components/image/figma.json", {"$ref": "components/image/definitions/ImageSource"}),
+        (
+            "contracts/core/layout/docs.json",
+            {
+                "$ref": "Layout",
+                "sections": [{"id": "platformSupport", "type": "platformSupport", "title": "Platform Support"}],
+            },
+        ),
+        (
+            "contracts/core/layout/docs.json",
+            {
+                "$ref": "core/layout/definitions/LayoutSize",
+                "sections": [{"id": "platformSupport", "type": "platformSupport", "title": "Platform Support"}],
+            },
+        ),
+    ],
+)
+def test_manifest_ref_not_contract_id_rejected(root: Path, path: str, data: dict) -> None:
+    write(root, Path(path), dumps(data))
+
+    _, problems = load(root)
+
+    assert [str(problem) for problem in problems] == [f"{path}: $ref: {data['$ref']!r} does not match {CONTRACT_ID!r}"]
 
 
 def test_missing_schema_reported(root: Path) -> None:
@@ -251,7 +282,7 @@ PRIMITIVE_NAMES = "['string', 'boolean', 'integer', 'float', 'color', 'payload']
     ("data", "messages"),
     [
         ({"valueType": "integer", "values": [SCALE_VALUE]}, []),
-        ({"valueType": {"$ref": "SizeStyle"}, "values": [SCALE_VALUE | {"value": {}}]}, []),
+        ({"valueType": {"$ref": "foundation/size/definitions/SizeStyle"}, "values": [SCALE_VALUE | {"value": {}}]}, []),
         ({"valueType": "integer"}, ["values/0: 'value' is a required property"]),
         ({"values": [SCALE_VALUE]}, ["values/0: поле «value» здесь не допускается"]),
         (
@@ -260,8 +291,16 @@ PRIMITIVE_NAMES = "['string', 'boolean', 'integer', 'float', 'color', 'payload']
         ),
         ({"valueType": "bogus", "values": [SCALE_VALUE]}, [f"valueType: 'bogus' is not one of {PRIMITIVE_NAMES}"]),
         (
-            {"valueType": {"$ref": "SizeStyle", "extra": 1}, "values": [SCALE_VALUE | {"value": {}}]},
-            [f"valueType: {{'$ref': 'SizeStyle', 'extra': 1}} is not one of {PRIMITIVE_NAMES}"],
+            {
+                "valueType": {"$ref": "foundation/size/definitions/SizeStyle", "extra": 1},
+                "values": [SCALE_VALUE | {"value": {}}],
+            },
+            [
+                (
+                    "valueType: {'$ref': 'foundation/size/definitions/SizeStyle', 'extra': 1} "
+                    f"is not one of {PRIMITIVE_NAMES}"
+                )
+            ],
         ),
     ],
 )
@@ -370,7 +409,7 @@ ROLE_PROPERTY = {"name": "m", "type": "integer", "required": True, "description"
     ("data", "messages"),
     [
         ({"valueType": "integer"}, []),
-        ({"valueType": {"$ref": "SizeStyle"}, "custom": True, "sample": "m"}, []),
+        ({"valueType": {"$ref": "foundation/size/definitions/SizeStyle"}, "custom": True, "sample": "m"}, []),
         ({}, ["корень: 'valueType' is a required property"]),
         (
             {"valueType": "integer", "values": [{"name": "m", "description": "Средний"}]},

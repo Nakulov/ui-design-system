@@ -10,19 +10,19 @@
   "properties": [
     {
       "name": "width",
-      "$ref": "LayoutDimension",
+      "$ref": "core/layout/definitions/dimension/LayoutDimension",
       "required": true,
       "description": "Ширина компонента"
     },
     {
       "name": "height",
-      "$ref": "LayoutDimension",
+      "$ref": "core/layout/definitions/dimension/LayoutDimension",
       "required": true,
       "description": "Высота компонента"
     },
     {
       "name": "position",
-      "$ref": "LayoutPosition",
+      "$ref": "core/layout/definitions/position/LayoutPosition",
       "required": true,
       "default": "flow",
       "description": "Положение компонента: в потоке родителя или закреплён относительно него"

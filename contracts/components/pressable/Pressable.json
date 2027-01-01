@@ -44,7 +44,7 @@
     },
     {
       "name": "states",
-      "$ref": "PressableStates",
+      "$ref": "components/pressable/definitions/PressableStates",
       "required": true,
       "description": "Деревья содержимого по состояниям; активное дерево рисуется внутри рамки"
     }

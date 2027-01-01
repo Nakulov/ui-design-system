@@ -5,11 +5,11 @@
   "sample": "flow",
   "oneOf": [
     {
-      "$ref": "LayoutPositionMode",
+      "$ref": "core/layout/definitions/position/LayoutPositionMode",
       "inline": true
     },
     {
-      "$ref": "LayoutPinned",
+      "$ref": "core/layout/definitions/position/pinned/LayoutPinned",
       "name": "pinned"
     }
   ]

@@ -40,7 +40,7 @@
   "properties": [
     {
       "name": "arrangement",
-      "$ref": "ContainerArrangement",
+      "$ref": "components/container/definitions/arrangement/ContainerArrangement",
       "required": true,
       "description": "Способ расположения детей: строка, колонка или наложение"
     },

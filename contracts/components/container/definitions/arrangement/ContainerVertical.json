@@ -5,13 +5,13 @@
   "properties": [
     {
       "name": "alignment",
-      "$ref": "ContainerHorizontalAlignment",
+      "$ref": "components/container/definitions/alignment/ContainerHorizontalAlignment",
       "required": true,
       "description": "Выравнивание детей по горизонтали"
     },
     {
       "name": "distribution",
-      "$ref": "ContainerVerticalDistribution",
+      "$ref": "components/container/definitions/distribution/vertical/ContainerVerticalDistribution",
       "required": true,
       "description": "Распределение детей по вертикали"
     }

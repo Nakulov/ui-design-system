@@ -21,7 +21,7 @@ internal class ContractGraph(
     fun getReachable(): List<ContractSource> = reachableSources
 
     fun findProblems(): List<Problem> = reachableSources.flatMap { source ->
-        findRefs(source, isInlineIncluded = true).mapNotNull { use -> findRefProblem(source, use) }
+        findRefs(source, isInlineIncluded = true).mapNotNull { use -> findRefProblem(use) }
     }
 
     // Свой класс — у публичного типа или у того, на который ссылаются не через `inline`.
@@ -29,7 +29,7 @@ internal class ContractGraph(
         source.isPublic || reachableSources.any { owner -> source in findTargets(owner, isInlineIncluded = false) }
 
     fun getPlacement(source: ContractSource): Placement {
-        val variantUses = uses.filter { (union, element) -> findTarget(union, element) == source }
+        val variantUses = uses.filter { (_, element) -> findTarget(element) == source }
         val use = variantUses.singleOrNull()
         return when {
             source.isPublic || variantUses.isEmpty() -> Placement.Own
@@ -45,13 +45,13 @@ internal class ContractGraph(
             owner.root
                 .getChildren(Constructs.PROPERTIES)
                 .any { sibling -> sibling.findString(Constructs.DEFAULTS_TO) == name }
-        return isLinked && findTarget(owner, prop)?.root?.findString(Constructs.TYPE) == Constructs.BASE
+        return isLinked && findTarget(prop)?.root?.findString(Constructs.TYPE) == Constructs.BASE
     }
 
     fun findBound(source: ContractSource): Name? = source.root
         .getChildren(Constructs.PROPERTIES)
         .firstOrNull { prop -> isParameter(source, prop) }
-        ?.let { prop -> findTarget(source, prop) }
+        ?.let { prop -> findTarget(prop) }
         ?.let { base -> index.getName(base) }
 
     private fun findReachable(): List<ContractSource> {
@@ -66,7 +66,7 @@ internal class ContractGraph(
     }
 
     private fun findTargets(owner: ContractSource, isInlineIncluded: Boolean): List<ContractSource> =
-        findRefs(owner, isInlineIncluded).mapNotNull { (_, ref) -> index.findSource(owner, ref) }
+        findRefs(owner, isInlineIncluded).mapNotNull { (_, ref) -> index.findSource(ref) }
 
     private fun findRefs(source: ContractSource, isInlineIncluded: Boolean): List<Pair<Node, String>> {
         val root = source.root
@@ -94,15 +94,15 @@ internal class ContractGraph(
     private fun findElements(source: ContractSource): List<Node> = source.root
         .getUnskippedChildren(Constructs.ONE_OF)
 
-    private fun findTarget(owner: ContractSource, node: Node): ContractSource? =
-        node.findString(Constructs.REF)?.let { ref -> index.findSource(owner, ref) }
+    private fun findTarget(node: Node): ContractSource? =
+        node.findString(Constructs.REF)?.let { ref -> index.findSource(ref) }
 
     private fun isFieldTarget(source: ContractSource): Boolean =
-        reachableSources.any { owner -> findFieldNodes(owner).any { node -> findTarget(owner, node) == source } }
+        reachableSources.any { owner -> findFieldNodes(owner).any { node -> findTarget(node) == source } }
 
-    private fun findRefProblem(source: ContractSource, use: Pair<Node, String>): Problem? {
+    private fun findRefProblem(use: Pair<Node, String>): Problem? {
         val (node, ref) = use
-        val target = index.findSource(source, ref)
+        val target = index.findSource(ref)
         return when {
             target == null -> node.makeProblem(message = "контракт «$ref» не найден")
 

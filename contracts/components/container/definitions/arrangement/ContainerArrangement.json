@@ -4,23 +4,23 @@
   "description": "Способ расположения детей",
   "oneOf": [
     {
-      "$ref": "ContainerHorizontal",
+      "$ref": "components/container/definitions/arrangement/ContainerHorizontal",
       "name": "horizontal"
     },
     {
-      "$ref": "ContainerVertical",
+      "$ref": "components/container/definitions/arrangement/ContainerVertical",
       "name": "vertical"
     },
     {
-      "$ref": "ContainerHorizontalWrap",
+      "$ref": "components/container/definitions/arrangement/ContainerHorizontalWrap",
       "name": "horizontalWrap"
     },
     {
-      "$ref": "ContainerVerticalWrap",
+      "$ref": "components/container/definitions/arrangement/ContainerVerticalWrap",
       "name": "verticalWrap"
     },
     {
-      "$ref": "ContainerOverlay",
+      "$ref": "components/container/definitions/arrangement/ContainerOverlay",
       "name": "overlay"
     }
   ]

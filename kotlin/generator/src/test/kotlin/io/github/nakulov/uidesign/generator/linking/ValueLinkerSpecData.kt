@@ -24,6 +24,10 @@ const val EMPTY_TYPE = "Empty"
 const val BOX_TYPE = "Box"
 const val BOX_VARIANT = "box"
 const val TINT_TYPE = "Tint"
+const val KIND_REF = "$CHOICE_ENTITY/$KIND_TYPE"
+const val PERCENT_REF = "$CHOICE_ENTITY/$PERCENT_TYPE"
+const val EMPTY_REF = "$CHOICE_ENTITY/$EMPTY_TYPE"
+const val BOX_REF = "$CHOICE_ENTITY/$BOX_TYPE"
 const val COUNT_VARIANT = "count"
 const val RATIO_VARIANT = "ratio"
 const val NONE_VARIANT = "none"
@@ -84,23 +88,23 @@ internal fun makeInlineElement(ref: String): JsonObject {
 internal fun makeChoiceSources(): List<ContractSource> {
     return listOf(
         makeChoiceSource(),
-        makeSource(id = "$CHOICE_ENTITY/$KIND_TYPE") {
+        makeSource(id = KIND_REF) {
             put(key = Constructs.TYPE, value = Constructs.ENUM)
             putJsonArray(key = Constructs.VALUES) {
                 add(buildJsonObject { put(key = Constructs.NAME, value = KIND_ENTRY) })
             }
         },
-        makeSource(id = "$CHOICE_ENTITY/$PERCENT_TYPE") {
+        makeSource(id = PERCENT_REF) {
             put(key = Constructs.TYPE, value = Constructs.INTEGER)
         },
-        makeSource(id = "$CHOICE_ENTITY/$EMPTY_TYPE") {
+        makeSource(id = EMPTY_REF) {
             put(key = Constructs.TYPE, value = Constructs.OBJECT)
         },
-        makeSource(id = "$CHOICE_ENTITY/$BOX_TYPE") {
+        makeSource(id = BOX_REF) {
             put(key = Constructs.TYPE, value = Constructs.OBJECT)
             putJsonArray(key = Constructs.PROPERTIES) {
                 add(makeProp(name = WIDTH) { put(key = Constructs.TYPE, value = Constructs.INTEGER) })
-                add(makeProp(name = KIND_PROP) { put(key = Constructs.REF, value = KIND_TYPE) })
+                add(makeProp(name = KIND_PROP) { put(key = Constructs.REF, value = KIND_REF) })
             }
         },
         makeSource(id = "$CHOICE_ENTITY/$TINT_TYPE") {
@@ -115,16 +119,16 @@ private fun makeChoiceSource(): ContractSource {
     return makeSource(id = "$CHOICE_ENTITY/$CHOICE_TYPE", isPublic = true) {
         put(key = Constructs.TYPE, value = Constructs.ONE_OF)
         putJsonArray(key = Constructs.ONE_OF) {
-            add(makeInlineElement(ref = KIND_TYPE))
+            add(makeInlineElement(ref = KIND_REF))
             add(
                 buildJsonObject {
                     put(key = Constructs.NAME, value = COUNT_VARIANT)
                     put(key = Constructs.TYPE, value = Constructs.INTEGER)
                 },
             )
-            add(makeElement(ref = PERCENT_TYPE, name = RATIO_VARIANT))
-            add(makeElement(ref = EMPTY_TYPE, name = NONE_VARIANT))
-            add(makeElement(ref = BOX_TYPE, name = BOX_VARIANT))
+            add(makeElement(ref = PERCENT_REF, name = RATIO_VARIANT))
+            add(makeElement(ref = EMPTY_REF, name = NONE_VARIANT))
+            add(makeElement(ref = BOX_REF, name = BOX_VARIANT))
         }
     }
 }

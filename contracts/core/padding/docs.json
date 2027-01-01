@@ -1,5 +1,5 @@
 {
-  "$ref": "Padding",
+  "$ref": "core/padding/Padding",
   "sections": [
     {
       "id": "overview",

@@ -1,7 +1,7 @@
 {
-  "$ref": "FontFace",
+  "$ref": "themes/default/FontFace",
   "valueType": {
-    "$ref": "FontFaceValue"
+    "$ref": "themes/default/FontFaceValue"
   },
   "modes": [
     {

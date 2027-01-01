@@ -4,11 +4,11 @@
   "description": "Распределение детей по горизонтали",
   "oneOf": [
     {
-      "$ref": "ContainerHorizontalPacked",
+      "$ref": "components/container/definitions/distribution/horizontal/ContainerHorizontalPacked",
       "name": "packed"
     },
     {
-      "$ref": "ContainerDistributionMode",
+      "$ref": "components/container/definitions/distribution/ContainerDistributionMode",
       "inline": true
     }
   ]

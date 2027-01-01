@@ -19,7 +19,7 @@
       "type": "object",
       "properties": {
         "$ref": {
-          "$ref": "#/$defs/contractName"
+          "$ref": "#/$defs/contractId"
         },
         "scopes": {
           "type": "array",
@@ -45,7 +45,7 @@
       "type": "object",
       "properties": {
         "$ref": {
-          "$ref": "#/$defs/contractName"
+          "$ref": "#/$defs/contractId"
         },
         "sample": {
           "type": "string",
@@ -77,9 +77,10 @@
       ],
       "additionalProperties": false
     },
-    "contractName": {
+    "contractId": {
       "type": "string",
-      "description": "Имя публичного контракта своей сущности."
+      "description": "Идентификатор публичного контракта своей сущности — путь файла от contracts/ без .json (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
+      "pattern": "^[a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/[A-Z][A-Za-z0-9]*$"
     },
     "overrides": {
       "type": "object",

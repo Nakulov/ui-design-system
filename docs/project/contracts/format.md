@@ -191,7 +191,7 @@
   "name": "TypographyRole",
   "type": "role",
   "description": "Семантическая роль текста",
-  "valueType": { "$ref": "TypographyStyle" },
+  "valueType": { "$ref": "foundation/typography/definitions/TypographyStyle" },
   "sample": "bodyMedium"
 }
 ```
@@ -285,7 +285,7 @@
 ```json
 { "name": "enabled", "type": "boolean", "required": true, "default": true, "description": "…" }
 { "name": "pressed", "$ref": "core/component/Component", "required": true, "defaultsTo": "default", "description": "…" }
-{ "name": "keyboard", "$ref": "Keyboard", "required": true, "default": { "type": "email" }, "description": "…" }
+{ "name": "keyboard", "$ref": "components/textField/definitions/keyboard/Keyboard", "required": true, "default": { "type": "email" }, "description": "…" }
 ```
 
 | `required` | `default` / `defaultsTo` | В данных                                             | В коде платформ     |
@@ -353,7 +353,7 @@
 
 ```json
 { "name": "viewportFraction", "type": "float", "exclusiveMin": 0, "max": 1, "required": false, "description": "…" }
-{ "name": "max", "$ref": "components/text/MaxLines", "notLessThan": "min", "required": true, "description": "…" }
+{ "name": "max", "$ref": "components/text/definitions/maxLines/MaxLines", "notLessThan": "min", "required": true, "description": "…" }
 ```
 
 1. `min`, `exclusiveMin` и `max` указываются только вместе с `"type": "integer"` или `"type": "float"` — у свойства,
@@ -509,25 +509,23 @@
 
 Это позволяет использовать существующие типы вместо повторного описания их структуры.
 
-Ссылка записывается именем или идентификатором контракта:
+Ссылка записывается идентификатором контракта — путём его файла без `.json`:
 
-1. **Имя** без `/` — контракт своей сущности (`<слой>/<сущность>`) на любой глубине её каталога: главный или
-   внутренний тип из `definitions/` ([Структура каталогов](files.md#структура-каталогов)). Имена
-   контрактов уникальны во всём `contracts/`, поэтому имя однозначно. В файле темы имя указывает на внутренний
-   контракт этой темы ([Темы](values.md#темы)).
-2. **Идентификатор** с `/` — контракт другой сущности: путь его файла от `contracts/` без `.json`, например
-   `components/text/Text` или `components/text/definitions/TextColor`. Перенос или переименование файла меняет
-   идентификатор.
-3. Относительные пути (`../`), ведущий `/` и расширение `.json` не используются.
+1. Контракт в `contracts/` — путь от `contracts/`, например `components/text/Text` или
+   `components/text/definitions/TextColor`. Внутренний тип своей сущности — тоже полным путём.
+2. Внутренний контракт вне `contracts/` ([Структура каталогов](files.md#структура-каталогов)) — путь от корня
+   репозитория, например `themes/default/ColorPalette`.
+3. Короткое имя без `/`, относительные пути (`../`), ведущий `/` и расширение `.json` не используются: по полному
+   пути видно, в каком каталоге лежит файл. Перенос или переименование файла меняет идентификатор; старая ссылка —
+   ошибка «контракт не найден» валидатора и генератора.
 
-Идентификатор контракта вне `contracts/` (внутреннего, [Структура каталогов](files.md#структура-каталогов)) — путь
-от корня репозитория без `.json`, например `themes/default/ColorPalette`. Тот же идентификатор контракта используется в
-наборе плагина и в Figma ([Идентификация объектов](../figma/update.md#идентификация-объектов)).
+Тот же идентификатор контракта используется в наборе плагина и в Figma
+([Идентификация объектов](../figma/update.md#идентификация-объектов)).
 
 **Примеры:**
 
 ```json
-{ "$ref": "SpacingScale" }
+{ "$ref": "foundation/spacing/definitions/SpacingScale" }
 { "$ref": "foundation/spacing/Spacing" }
 { "$ref": "components/text/definitions/TextColor" }
 ```
@@ -596,8 +594,8 @@
   "name": "Spacing",
   "type": "oneOf",
   "oneOf": [
-    { "$ref": "SpacingScale", "inline": true },
-    { "$ref": "SpacingCustom", "name": "custom" }
+    { "$ref": "foundation/spacing/definitions/SpacingScale", "inline": true },
+    { "$ref": "foundation/spacing/definitions/SpacingCustom", "name": "custom" }
   ]
 }
 ```

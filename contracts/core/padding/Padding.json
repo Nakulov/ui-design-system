@@ -14,11 +14,11 @@
       "description": "Одинаковый отступ со всех сторон"
     },
     {
-      "$ref": "PaddingSymmetric",
+      "$ref": "core/padding/definitions/PaddingSymmetric",
       "name": "symmetric"
     },
     {
-      "$ref": "PaddingSides",
+      "$ref": "core/padding/definitions/PaddingSides",
       "name": "sides"
     }
   ]

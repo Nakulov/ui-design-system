@@ -4,22 +4,22 @@
   "description": "Закрепление по горизонтали",
   "oneOf": [
     {
-      "$ref": "LayoutPinOffset",
+      "$ref": "core/layout/definitions/position/pinned/LayoutPinOffset",
       "name": "start",
       "description": "У начала родителя: слева, а в письме справа налево — справа"
     },
     {
-      "$ref": "LayoutPinOffset",
+      "$ref": "core/layout/definitions/position/pinned/LayoutPinOffset",
       "name": "end",
       "description": "У конца родителя: справа, а в письме справа налево — слева"
     },
     {
-      "$ref": "LayoutPinOffset",
+      "$ref": "core/layout/definitions/position/pinned/LayoutPinOffset",
       "name": "center",
       "description": "В центре родителя по горизонтали"
     },
     {
-      "$ref": "LayoutPinStretchHorizontal",
+      "$ref": "core/layout/definitions/position/pinned/horizontal/LayoutPinStretchHorizontal",
       "name": "stretch"
     }
   ]

@@ -9,7 +9,6 @@ import re
 from collections import Counter
 from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
-from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -163,46 +162,11 @@ def load_registry():  # noqa: ANN201
 
 
 def scope(path):  # noqa: ANN001, ANN201
-    """Область имён: `<слой>/<сущность>` в contracts/, иначе от корня.
+    """Сущность `<слой>/<сущность>` файла в contracts/.
 
-    Ссылки — docs/project/contracts/format.md, «Ссылки на другие контракты».
+    Раскладка — docs/project/contracts/files.md, «Структура каталогов».
     """
-    if path.is_relative_to(CONTRACTS):
-        return "/".join(path.relative_to(CONTRACTS).parts[:2])
-    return path.parent.relative_to(ROOT).as_posix()
-
-
-def ref_id(file: Path, ref: str, files: frozenset[Path]) -> str:
-    """Идентификатор по ссылке: с `/` — сама ссылка, имя без `/` — контракт своей сущности на любой глубине.
-
-    Ссылки — docs/project/contracts/format.md, «Ссылки на другие контракты».
-
-    Args:
-        file: Файл со ссылкой, абсолютный путь.
-        ref: Значение `$ref` или `extends`.
-        files: Файлы репозитория, пути от его корня.
-
-    Returns:
-        Идентификатор найденного контракта; не найден — `<сущность>/<имя>`, вне contracts/ — `<папка>/<имя>`.
-    """
-    if "/" in ref:
-        return ref
-    area = scope(file)
-    found = _contracts_by_name(files).get((area, ref)) if file.is_relative_to(CONTRACTS) else None
-    return f"{area}/{ref}" if found is None else file_id(ROOT / found)
-
-
-@cache
-def _contracts_by_name(files: frozenset[Path]) -> dict[tuple[str, str], Path]:
-    """Контракты contracts/ по паре «сущность, имя» на любой глубине каталога сущности.
-
-    Имена контрактов уникальны во всём contracts/ (check_contract_names), поэтому пара однозначна.
-    """
-    return {
-        (scope(ROOT / path), path.stem): path
-        for path in files
-        if path.parts[0] == "contracts" and path.suffix == ".json" and is_contract(ROOT / path)
-    }
+    return "/".join(path.relative_to(CONTRACTS).parts[:2])
 
 
 def theme_roles(values: Mapping[Path, Any]) -> dict[str, list[str]]:
@@ -217,10 +181,7 @@ def theme_roles(values: Mapping[Path, Any]) -> dict[str, list[str]]:
         Идентификатор контракта → имена ролей в порядке файла.
     """
     return {
-        # тема: поиск по contracts/ не нужен
-        ref_id(ROOT / path, data["$ref"], frozenset()): list(data["modes"][0]["values"])
-        for path, data in values.items()
-        if path.parent == DEFAULT_THEME
+        data["$ref"]: list(data["modes"][0]["values"]) for path, data in values.items() if path.parent == DEFAULT_THEME
     }
 
 
@@ -399,14 +360,13 @@ class Registry:  # noqa: D101
         self.by_path = {c.path: c for c in contracts}
         self.by_id = {c.id: c for c in contracts}
         self.by_entity = {c.entity: c for c in contracts if c.kind == "public"}
-        self.files = frozenset(c.path.relative_to(ROOT) for c in contracts)  # пути контрактов для ref_id
         self.roles = dict(roles or {})  # роли открытых шкал по идентификатору контракта (theme_roles)
 
     def __iter__(self):  # noqa: ANN204, D105
         return iter(self.by_path.values())
 
-    def resolve(self, contract, ref):  # noqa: ANN001, ANN201, D102
-        return self.by_id.get(ref_id(contract.path, ref, self.files)) if isinstance(ref, str) else None
+    def resolve(self, ref):  # noqa: ANN001, ANN201, D102
+        return self.by_id.get(ref) if isinstance(ref, str) else None
 
     def properties(self, contract):  # noqa: ANN001, ANN201
         """Свойства объекта; у компонента — сначала свойства Component.
@@ -416,7 +376,7 @@ class Registry:  # noqa: D101
         return [prop for _, prop in self.declared_properties(contract)]
 
     def declared_properties(self, contract):  # noqa: ANN001, ANN201
-        """Пары (контракт, где объявлено свойство; свойство): ссылки свойства разрешаются от его контракта.
+        """Пары (контракт, где объявлено свойство; свойство).
 
         Свойство базовой модели — с уточнением `overrides` компонента (`narrowed`).
         """
@@ -440,8 +400,8 @@ class Registry:  # noqa: D101
             return set()
         return {
             prop["name"]
-            for owner, prop in self.declared_properties(kind)
-            if (target := self.resolve(owner, prop.get("$ref"))) is not None and target.id == COLOR_ROLE
+            for prop in self.properties(kind)
+            if (target := self.resolve(prop.get("$ref"))) is not None and target.id == COLOR_ROLE
         }
 
     def variants(self, contract):  # noqa: ANN001, ANN201, D102
@@ -456,7 +416,7 @@ class Registry:  # noqa: D101
             if "type" in element:
                 result.append(Variant(element["name"], element, element["type"]))
                 continue
-            target = self.resolve(contract, element["$ref"])
+            target = self.resolve(element["$ref"])
             if target is None:
                 continue
             if element.get("inline"):
@@ -495,7 +455,7 @@ class Registry:  # noqa: D101
             return contract if "valueType" in contract.data else None
         if contract.type != "oneOf":
             return None
-        inlined = (self.resolve(contract, item["$ref"]) for item in contract.data["oneOf"] if item.get("inline"))
+        inlined = (self.resolve(item["$ref"]) for item in contract.data["oneOf"] if item.get("inline"))
         return next((target for target in inlined if target is not None and "valueType" in target.data), None)
 
     def value_type(self, scale: Contract) -> str | Contract | None:
@@ -511,14 +471,14 @@ class Registry:  # noqa: D101
             Примитивный тип, контракт по ссылке или None — ссылка не разрешилась.
         """
         kind = scale.data["valueType"]
-        return kind if isinstance(kind, str) else self.resolve(scale, kind["$ref"])
+        return kind if isinstance(kind, str) else self.resolve(kind["$ref"])
 
     def base(self, contract):  # noqa: ANN001, ANN201
         """Базовая модель по `extends`: контракт типа base, иначе None.
 
         Компоненты — docs/project/contracts/format.md, «Компоненты и базовая модель».
         """
-        target = self.resolve(contract, contract.data.get("extends"))
+        target = self.resolve(contract.data.get("extends"))
         return target if target is not None and target.type == "base" else None
 
     def implementations(self, base):  # noqa: ANN001, ANN201
@@ -558,17 +518,17 @@ class Registry:  # noqa: D101
             if not isinstance(value, dict):
                 yield f"{at}: ожидается объект {kind.name}"
                 return
-            properties = self.declared_properties(kind)
-            for extra in value.keys() - {p["name"] for _, p in properties}:
+            properties = self.properties(kind)
+            for extra in value.keys() - {p["name"] for p in properties}:
                 yield f"{at}: поле «{extra}» не определено в {kind.name}"
-            for owner, prop in properties:
+            for prop in properties:
                 if prop["name"] in value:
-                    yield from self.property_value_errors(owner, prop, value[prop["name"]], f"{at}.{prop['name']}")
+                    yield from self.property_value_errors(prop, value[prop["name"]], f"{at}.{prop['name']}")
                 elif prop["required"] and not has_default(prop):
                     yield f"{at}: нет обязательного поля «{prop['name']}»"
-            for owner, prop in properties:
+            for prop in properties:
                 other = prop.get("defaultsTo")
-                target = self.resolve(owner, prop.get("$ref"))
+                target = self.resolve(prop.get("$ref"))
                 if prop["name"] in value and other in value and target is not None and target.type == "base":
                     mine, theirs = (
                         next(iter(v)) if isinstance(v, dict) and len(v) == 1 else None
@@ -633,36 +593,33 @@ class Registry:  # noqa: D101
         errors = list(self.value_errors(value, kind, at))
         yield from errors or bound_errors(value, bounds, at, name)
 
-    def order_errors(
-        self, properties: list[tuple[Contract, dict[str, Any]]], value: dict[str, Any], at: str
-    ) -> Iterator[str]:
+    def order_errors(self, properties: list[dict[str, Any]], value: dict[str, Any], at: str) -> Iterator[str]:
         """Сверяет свойства объекта с `notLessThan` (docs/project/contracts/format.md, «Границы чисел»).
 
         Args:
-            properties: Пары (контракт, где объявлено свойство; свойство).
+            properties: Свойства объекта.
             value: Объект.
             at: Путь к объекту.
 
         Yields:
             По ошибке на число меньше числа соседнего свойства.
         """
-        filled = {prop["name"]: prop["default"] for _, prop in properties if "default" in prop} | value
+        filled = {prop["name"]: prop["default"] for prop in properties if "default" in prop} | value
         filled |= {
             prop["name"]: filled[prop["defaultsTo"]]
-            for _, prop in properties
+            for prop in properties
             if prop["name"] not in filled and prop.get("defaultsTo") in filled
         }
-        numbers = {prop["name"]: self.number(owner, prop, filled.get(prop["name"])) for owner, prop in properties}
-        for _, prop in properties:
+        numbers = {prop["name"]: self.number(prop, filled.get(prop["name"])) for prop in properties}
+        for prop in properties:
             number, least = numbers[prop["name"]], numbers.get(prop.get("notLessThan"))
             if number is not None and least is not None and number < least:
                 yield f"{at}.{prop['name']}: {number} — меньше «{prop['notLessThan']}» ({least})"
 
-    def number(self, owner: Contract, prop: dict[str, Any], value: object) -> float | None:
+    def number(self, prop: dict[str, Any], value: object) -> float | None:
         """Находит число в значении свойства.
 
         Args:
-            owner: Контракт, где объявлено свойство.
             prop: Свойство.
             value: Значение свойства; None — значения нет.
 
@@ -670,7 +627,7 @@ class Registry:  # noqa: D101
             Само число, число именованного типа или число варианта `oneOf` (`variant_number`);
             None — числа нет или тип неверный.
         """
-        kind = self.primitive(owner, prop)
+        kind = self.primitive(prop)
         if not isinstance(kind, Contract):
             return value if kind in NUMBERS and PRIMITIVES[kind](value) else None
         has_data = isinstance(value, dict) and len(value) == 1
@@ -692,8 +649,7 @@ class Registry:  # noqa: D101
             return PRIMITIVES["float"](variant.element.get("value"))
         if isinstance(variant.target, Contract) and variant.target.type == "object":
             return any(
-                prop["name"] == "value" and self.primitive(owner, prop) in NUMBERS
-                for owner, prop in self.declared_properties(variant.target)
+                prop["name"] == "value" and self.primitive(prop) in NUMBERS for prop in self.properties(variant.target)
             )
         return expand(variant.target, variant.element)[0] in NUMBERS
 
@@ -714,21 +670,20 @@ class Registry:  # noqa: D101
         number = data.get("value") if isinstance(data, dict) else data
         return number if PRIMITIVES["float"](number) else None
 
-    def primitive(self, owner: Contract, prop: dict[str, Any]) -> str | Contract | None:
+    def primitive(self, prop: dict[str, Any]) -> str | Contract | None:
         """Тип свойства; именованный тип раскрыт в примитив (docs/project/contracts/format.md, «Именованные типы»).
 
         Args:
-            owner: Контракт, где объявлено свойство.
             prop: Свойство или элемент `oneOf`.
 
         Returns:
             Примитивный тип, контракт без раскрытия или None — ссылка не разрешилась.
         """
-        return expand(self.resolve(owner, prop.get("$ref")) or prop.get("type"), prop)[0]
+        return expand(self.resolve(prop.get("$ref")) or prop.get("type"), prop)[0]
 
-    def property_value_errors(self, owner, prop, value, at):  # noqa: ANN001, ANN201, D102
+    def property_value_errors(self, prop, value, at):  # noqa: ANN001, ANN201, D102
         if prop.get("type") != "array":
-            kind = self.resolve(owner, prop["$ref"]) if "$ref" in prop else prop["type"]
+            kind = self.resolve(prop["$ref"]) if "$ref" in prop else prop["type"]
             if kind is not None:
                 errors = list(self.checked_errors(value, kind, prop, at))
                 yield from errors
@@ -739,7 +694,7 @@ class Registry:  # noqa: D101
             yield f"{at}: ожидается непустой массив"
             return
         items = prop["items"]
-        kind = self.resolve(owner, items["$ref"]) if "$ref" in items else items["type"]
+        kind = self.resolve(items["$ref"]) if "$ref" in items else items["type"]
         if kind is None:
             return
         for i, item in enumerate(value):
@@ -781,10 +736,7 @@ class Registry:  # noqa: D101
                 counts += ids(child, child_data, child_at)
             for states, kind_of_states, trees_at in self.state_trees(data, contract, at):
                 merged = Counter()
-                types = {
-                    prop["name"]: self.resolve(kind_of_states, prop.get("$ref"))
-                    for prop in kind_of_states.data["properties"]
-                }
+                types = {prop["name"]: self.resolve(prop.get("$ref")) for prop in kind_of_states.data["properties"]}
                 for key, tree in states.items():
                     for child, child_data, child_at in self.nested(tree, types.get(key), f"{trees_at}.{key}"):
                         appearance = child_data.get("appearance")
@@ -815,8 +767,8 @@ class Registry:  # noqa: D101
         if kind.id in STATE_TREES:
             yield value, kind, at
             return
-        for owner, prop in self.declared_properties(kind):
-            target = self.resolve(owner, prop.get("$ref"))
+        for prop in self.properties(kind):
+            target = self.resolve(prop.get("$ref"))
             if prop["name"] in value and target is not None and target.type == "object" and self.base(target) is None:
                 yield from self.state_trees(value[prop["name"]], target, f"{at}.{prop['name']}")
 
@@ -861,11 +813,11 @@ class Registry:  # noqa: D101
         elif kind.type == "object":
             if not isinstance(value, dict):
                 return
-            for owner, prop in self.declared_properties(kind):
+            for prop in self.properties(kind):
                 if prop["name"] not in value:
                     continue
                 child, child_at = value[prop["name"]], f"{at}.{prop['name']}"
-                target = self.resolve(owner, prop.get("$ref") or prop.get("items", {}).get("$ref"))
+                target = self.resolve(prop.get("$ref") or prop.get("items", {}).get("$ref"))
                 if prop.get("type") == "array" and isinstance(child, list):
                     for i, item in enumerate(child):
                         yield from self.nested(item, target, f"{child_at}[{i}]")
@@ -893,12 +845,12 @@ class Registry:  # noqa: D101
             if not isinstance(value, dict):
                 return
             yield kind, value, at
-            for owner, prop in self.declared_properties(kind):
+            for prop in self.properties(kind):
                 if prop["name"] not in value or value[prop["name"]] == prop.get("sample"):
                     continue
                 child, child_at = value[prop["name"]], f"{at}.{prop['name']}"
                 ref = prop.get("$ref") or prop.get("items", {}).get("$ref")
-                target = self.resolve(owner, ref)
+                target = self.resolve(ref)
                 if prop.get("type") == "array" and isinstance(child, list):
                     for i, item in enumerate(child):
                         yield from self.objects(item, target, f"{child_at}[{i}]", inside_component)

@@ -1,5 +1,5 @@
 {
-  "$ref": "Text",
+  "$ref": "components/text/Text",
   "sample": "contracts/components/text/samples/TextLabelSample.json",
   "iconSample": "contracts/components/text/samples/TextIconLabelSample.json",
   "properties": {

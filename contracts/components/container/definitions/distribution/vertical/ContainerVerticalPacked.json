@@ -11,7 +11,7 @@
     },
     {
       "name": "position",
-      "$ref": "ContainerVerticalAlignment",
+      "$ref": "components/container/definitions/alignment/ContainerVerticalAlignment",
       "required": true,
       "description": "Положение группы детей по вертикали"
     }

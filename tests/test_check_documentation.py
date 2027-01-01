@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from registry.contracts import ROOT, Contract, Registry
+from registry.contracts import ROOT, Contract, Registry, file_id
 from validation.check_documentation import check_elements, check_manifests, check_previews, check_unused_demos
 from validation.repo import Repo
 
@@ -54,7 +54,7 @@ def previews(*files: Path, **found: dict) -> list[str]:
 def manifest(path: Path, *sections: dict, name: str | None = None) -> list[str]:
     docs = path.with_name("docs.json")
     others = {other.with_name("docs.json") for other in (IMAGE, LAYOUT)}
-    found = {docs: {"$ref": name or path.stem, "sections": list(sections)}}
+    found = {docs: {"$ref": name or file_id(ROOT / path), "sections": list(sections)}}
     repo = Repo(files=frozenset({SAMPLE, GENERATED_SAMPLE, DEMO, *others}), registry=REGISTRY, manifests=found)
     prefix = f"{docs}: "
     return [str(problem).removeprefix(prefix) for problem in check_manifests(repo)]
@@ -127,7 +127,12 @@ def test_example_of_other_component() -> None:
     text = contract(TEXT, type="object", extends="core/component/Component", properties=[HEADING])
     docs = IMAGE.with_name("docs.json")
     files = {SAMPLE, label, DEMO, docs, LAYOUT.with_name("docs.json"), TEXT.with_name("docs.json")}
-    manifests = {docs: {"$ref": "Image", "sections": [section("overview", own), section("variants", other), PLATFORMS]}}
+    manifests = {
+        docs: {
+            "$ref": "components/image/Image",
+            "sections": [section("overview", own), section("variants", other), PLATFORMS],
+        }
+    }
     repo = Repo(files=frozenset(files), registry=Registry([*REGISTRY, text]), manifests=manifests)
 
     assert [str(problem) for problem in check_manifests(repo)] == []
@@ -152,8 +157,8 @@ def test_manifest_of_other_entity() -> None:
 def test_manifest_owner_and_platforms() -> None:
     usage = section("usage")
 
-    assert manifest(IMAGE, usage, usage, name="Text") == [
-        "$ref «Text»: ожидается «Image» — контракт рядом с манифестом",
+    assert manifest(IMAGE, usage, usage, name="components/text/Text") == [
+        "$ref «components/text/Text»: ожидается «components/image/Image» — контракт рядом с манифестом",
         "id секции «usage» повторяется",
         f"секция platformSupport обязательна, одна и последняя {SECTIONS}",
     ]

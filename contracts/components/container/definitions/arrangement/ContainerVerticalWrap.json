@@ -5,19 +5,19 @@
   "properties": [
     {
       "name": "alignment",
-      "$ref": "ContainerHorizontalAlignment",
+      "$ref": "components/container/definitions/alignment/ContainerHorizontalAlignment",
       "required": true,
       "description": "Выравнивание по горизонтали: детей внутри колонки и колонок в контейнере"
     },
     {
       "name": "distribution",
-      "$ref": "ContainerVerticalDistribution",
+      "$ref": "components/container/definitions/distribution/vertical/ContainerVerticalDistribution",
       "required": true,
       "description": "Распределение детей внутри каждой колонки"
     },
     {
       "name": "lineDistribution",
-      "$ref": "ContainerLineDistribution",
+      "$ref": "components/container/definitions/distribution/line/ContainerLineDistribution",
       "required": true,
       "description": "Распределение колонок по горизонтали"
     }

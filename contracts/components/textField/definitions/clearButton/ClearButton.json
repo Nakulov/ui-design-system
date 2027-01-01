@@ -5,7 +5,7 @@
   "properties": [
     {
       "name": "visibility",
-      "$ref": "ClearButtonVisibility",
+      "$ref": "components/textField/definitions/clearButton/ClearButtonVisibility",
       "required": true,
       "description": "Когда кнопка видна; скрытая кнопка не занимает места",
       "releaseVersions": {

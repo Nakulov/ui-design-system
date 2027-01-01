@@ -10,7 +10,7 @@
       "sample": "Осенняя распродажа"
     },
     {
-      "$ref": "TextRich",
+      "$ref": "components/text/definitions/content/TextRich",
       "name": "rich"
     }
   ]

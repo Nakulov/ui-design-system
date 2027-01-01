@@ -41,7 +41,7 @@
     },
     {
       "name": "span",
-      "$ref": "ScrollListGridSpan",
+      "$ref": "components/scrollList/definitions/gridElement/span/ScrollListGridSpan",
       "required": true,
       "default": {
         "count": 1

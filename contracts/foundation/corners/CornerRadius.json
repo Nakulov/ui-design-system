@@ -10,11 +10,11 @@
   },
   "oneOf": [
     {
-      "$ref": "CornerRadiusScale",
+      "$ref": "foundation/corners/definitions/CornerRadiusScale",
       "inline": true
     },
     {
-      "$ref": "CornerRadiusCustom",
+      "$ref": "foundation/corners/definitions/CornerRadiusCustom",
       "name": "custom",
       "releaseVersions": {
         "figma": "notReleased"

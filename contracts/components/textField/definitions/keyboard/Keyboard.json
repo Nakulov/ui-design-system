@@ -5,35 +5,35 @@
   "properties": [
     {
       "name": "type",
-      "$ref": "KeyboardType",
+      "$ref": "components/textField/definitions/keyboard/KeyboardType",
       "required": true,
       "default": "text",
       "description": "Раскладка"
     },
     {
       "name": "returnKey",
-      "$ref": "ReturnKey",
+      "$ref": "components/textField/definitions/keyboard/ReturnKey",
       "required": true,
       "default": "default",
       "description": "Подпись и действие клавиши Return"
     },
     {
       "name": "contentType",
-      "$ref": "ContentType",
+      "$ref": "components/textField/definitions/keyboard/ContentType",
       "required": true,
       "default": "none",
       "description": "Смысл данных для автозаполнения"
     },
     {
       "name": "capitalization",
-      "$ref": "Capitalization",
+      "$ref": "components/textField/definitions/keyboard/Capitalization",
       "required": true,
       "default": "auto",
       "description": "Заглавные буквы"
     },
     {
       "name": "autocorrect",
-      "$ref": "Autocorrect",
+      "$ref": "components/textField/definitions/keyboard/Autocorrect",
       "required": true,
       "default": "auto",
       "description": "Автоисправление"

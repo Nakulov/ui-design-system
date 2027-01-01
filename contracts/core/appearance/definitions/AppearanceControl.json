@@ -5,19 +5,19 @@
   "properties": [
     {
       "name": "default",
-      "$ref": "AppearancePlain",
+      "$ref": "core/appearance/definitions/plain/AppearancePlain",
       "required": true,
       "description": "Обычное состояние"
     },
     {
       "name": "pressed",
-      "$ref": "AppearancePlain",
+      "$ref": "core/appearance/definitions/plain/AppearancePlain",
       "required": true,
       "description": "Состояние во время нажатия"
     },
     {
       "name": "disabled",
-      "$ref": "AppearancePlain",
+      "$ref": "core/appearance/definitions/plain/AppearancePlain",
       "required": true,
       "description": "Недоступное состояние"
     }

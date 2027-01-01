@@ -1,5 +1,5 @@
 {
-  "$ref": "Spacing",
+  "$ref": "foundation/spacing/Spacing",
   "scopes": [
     "GAP"
   ]

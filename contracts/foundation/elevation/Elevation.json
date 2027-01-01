@@ -10,11 +10,11 @@
   },
   "oneOf": [
     {
-      "$ref": "ElevationScale",
+      "$ref": "foundation/elevation/definitions/ElevationScale",
       "inline": true
     },
     {
-      "$ref": "ElevationCustom",
+      "$ref": "foundation/elevation/definitions/ElevationCustom",
       "name": "custom"
     }
   ]

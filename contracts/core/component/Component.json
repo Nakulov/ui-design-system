@@ -10,13 +10,13 @@
   "properties": [
     {
       "name": "id",
-      "$ref": "ComponentId",
+      "$ref": "core/component/definitions/ComponentId",
       "required": false,
       "description": "Идентификатор компонента: источник событий, ключ элемента в списках, аналитика. Если задан, уникален в пределах дерева модели"
     },
     {
       "name": "testId",
-      "$ref": "ComponentTestId",
+      "$ref": "core/component/definitions/ComponentTestId",
       "required": false,
       "description": "Метка компонента для UI-тестов. Может повторяться в дереве: например, у строк одного списка",
       "releaseVersions": {

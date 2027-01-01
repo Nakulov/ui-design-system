@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from registry.contracts import DEFAULT_THEME, ICON, ROLE_CUSTOM, ROOT, THEMES, Contract, ref_id
+from registry.contracts import DEFAULT_THEME, ICON, ROLE_CUSTOM, ROOT, THEMES, Contract
 from validation.problem import Problem
 from validation.repeats import duplicates
 from validation.repo import Json, Repo, contract_path
@@ -39,7 +39,7 @@ def check_values(repo: Repo) -> Iterator[Problem]:
         Ошибки файлов значений.
     """
     for path, data in repo.values.items():
-        target = repo.registry.by_id.get(ref_id(ROOT / path, data["$ref"], repo.registry.files))
+        target = repo.registry.by_id.get(data["$ref"])
         if target is None:
             continue
         if repo.registry.scale(target) is not None:
@@ -159,8 +159,8 @@ def _role_type_messages(
         yield f"режимов несколько: valueType {target.name} — не объект со свойствами-режимами {ROLE_FILES}"
         return
     props = {
-        prop["name"]: repo.registry.resolve(owner, prop.get("$ref")) or prop.get("type")
-        for owner, prop in repo.registry.declared_properties(expected)
+        prop["name"]: repo.registry.resolve(prop.get("$ref")) or prop.get("type")
+        for prop in repo.registry.properties(expected)
     }
     if set(props) != set(modes):
         yield f"режимы {', '.join(modes)} не совпадают со свойствами {expected.name}: {', '.join(props)} {ROLE_FILES}"
@@ -173,7 +173,7 @@ def _alias_messages(repo: Repo, place: _Place, alias: dict[str, str]) -> Iterato
     """Идёт по алиасам до величины: цель есть, тип тот же, цикла нет (docs/project/contracts/values.md, «Алиасы»)."""
     path, kind, seen = place.path, _value_type(repo, place.path), set()
     while isinstance(alias, dict) and "$ref" in alias:
-        target = repo.registry.by_id.get(ref_id(ROOT / path, alias["$ref"], repo.registry.files))
+        target = repo.registry.by_id.get(alias["$ref"])
         if target is None:
             return
         path = _values_file(repo, path, target)
@@ -238,11 +238,7 @@ def _colors(node: ET.Element) -> Iterator[str]:
 def _value_type(repo: Repo, path: Path) -> str | Contract | None:
     """Возвращает тип величин файла: примитивный тип или контракт; None — ссылка не разрешилась."""
     kind = repo.values[path]["valueType"]
-    return (
-        kind
-        if isinstance(kind, str)
-        else repo.registry.by_id.get(ref_id(ROOT / path, kind["$ref"], repo.registry.files))
-    )
+    return kind if isinstance(kind, str) else repo.registry.by_id.get(kind["$ref"])
 
 
 def _values_file(repo: Repo, theme_file: Path, target: Contract) -> Path:

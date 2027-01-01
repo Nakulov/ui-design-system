@@ -24,7 +24,7 @@
     },
     {
       "name": "decoration",
-      "$ref": "TextDecoration",
+      "$ref": "components/text/definitions/TextDecoration",
       "required": false,
       "description": "Подчёркивание или зачёркивание фрагмента"
     },

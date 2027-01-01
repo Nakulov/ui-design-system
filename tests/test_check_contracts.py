@@ -75,7 +75,11 @@ def test_valid_contracts() -> None:
         COMPONENT,
         APPEARANCE,
         source,
-        image(prop("source", **{"$ref": "ImageSource"}), selected, overrides=appearance("selectable")),
+        image(
+            prop("source", **{"$ref": "components/image/definitions/ImageSource"}),
+            selected,
+            overrides=appearance("selectable"),
+        ),
     )
 
     assert report(*contracts) == []
@@ -89,10 +93,10 @@ def test_name_and_unused_helper() -> None:
     ]
 
 
-def test_nested_helper_referenced_by_name() -> None:
+def test_nested_helper_referenced() -> None:
     step = ("contracts/foundation/size/definitions/steps/Step.json", {"type": "string"})
 
-    assert report(size(prop("step", **{"$ref": "Step"})), step) == []
+    assert report(size(prop("step", **{"$ref": "foundation/size/definitions/steps/Step"})), step) == []
 
 
 @pytest.mark.parametrize(
@@ -111,21 +115,25 @@ def test_contract_name_same_as_in_theme() -> None:
     assert list(check_contract_names(repo(size(), ("themes/default/Size.json", {"type": "object"})))) == []
 
 
+REF_FORMAT = (
+    "идентификатор — путь файла от contracts/ или от корня репозитория без .json "
+    "(docs/project/contracts/format.md, «Ссылки на другие контракты»)"
+)
+
+
 def test_ref_format_and_target() -> None:
-    nested = {"oneOf": [{"$ref": "size"}, {"$ref": "Lost"}]}
+    nested = {"oneOf": [{"$ref": "size"}, {"$ref": "foundation/size/Lost"}]}
 
     assert [str(problem) for problem in check_refs(repo((SIZE, nested)))] == [
-        (
-            f"{SIZE}: $ref «size»: имя контракта или идентификатор — путь файла от contracts/ без .json "
-            "(docs/project/contracts/format.md, «Ссылки на другие контракты»)"
-        ),
-        f"{SIZE}: $ref «Lost»: контракт не найден",
+        f"{SIZE}: $ref «size»: {REF_FORMAT}",
+        f"{SIZE}: $ref «foundation/size/Lost»: контракт не найден",
     ]
 
 
 @pytest.mark.parametrize(
     "ref",
     [
+        "Size",
         "components/Text",
         "/components/text/Text",
         "components/text/Text.json",
@@ -135,10 +143,7 @@ def test_ref_format_and_target() -> None:
 )
 def test_ref_format_rejected(ref: str) -> None:
     assert [str(problem) for problem in check_refs(repo((SIZE, {"oneOf": [{"$ref": ref}]})))] == [
-        (
-            f"{SIZE}: $ref «{ref}»: имя контракта или идентификатор — путь файла от contracts/ без .json "
-            "(docs/project/contracts/format.md, «Ссылки на другие контракты»)"
-        )
+        f"{SIZE}: $ref «{ref}»: {REF_FORMAT}"
     ]
 
 
@@ -148,11 +153,18 @@ def test_ref_file_path_format() -> None:
     assert [str(problem) for problem in check_refs(repo((SIZE, refs), LABEL))] == []
 
 
+def test_ref_from_repo_root() -> None:
+    palette = ("themes/default/ColorPalette.json", {"type": "enum", "values": [{"name": "blue"}]})
+    refs = {"oneOf": [{"$ref": "themes/default/ColorPalette"}]}
+
+    assert [str(problem) for problem in check_refs(repo((SIZE, refs), palette))] == []
+
+
 def test_ref_exact_path() -> None:
     step = ("contracts/foundation/size/definitions/steps/Step.json", {"type": "string"})
     refs = {
         "oneOf": [
-            {"$ref": "Step"},
+            {"$ref": "foundation/size/definitions/steps/Step"},
             {"$ref": "foundation/size/definitions/Label"},
             {"$ref": "foundation/size/Label"},
         ]
@@ -170,7 +182,7 @@ def test_refs_of_models_not_checked() -> None:
 
 
 def test_cycle_without_base() -> None:
-    contracts = repo(size(prop("child", type="array", items={"$ref": "Size"})))
+    contracts = repo(size(prop("child", type="array", items={"$ref": "foundation/size/Size"})))
 
     assert [str(problem) for problem in check_reference_cycles(contracts)] == [
         (
@@ -337,7 +349,10 @@ EVENT = (
     {
         "type": "oneOf",
         "open": True,
-        "oneOf": [{"$ref": "EventData", "name": "click"}, {"$ref": "EventData", "name": "swipe"}],
+        "oneOf": [
+            {"$ref": "core/event/definitions/EventData", "name": "click"},
+            {"$ref": "core/event/definitions/EventData", "name": "swipe"},
+        ],
     },
 )
 EVENT_DATA = (
@@ -386,13 +401,34 @@ def test_open_field_overrides(overrides: list[dict], messages: list[str]) -> Non
 @pytest.mark.parametrize(
     ("elements", "helpers"),
     [
-        ([{"$ref": "EventData", "name": "click"}, {"$ref": "Level", "name": "swipe"}], (EVENT_DATA, LEVEL)),
-        ([{"$ref": "Level", "name": "click"}, {"$ref": "Level", "name": "swipe"}], (LEVEL,)),
         (
-            [{"$ref": "EventData", "name": "click"}, {"name": "swipe", "type": "string", "sample": "a"}],
+            [
+                {"$ref": "core/event/definitions/EventData", "name": "click"},
+                {"$ref": "core/event/definitions/Level", "name": "swipe"},
+            ],
+            (EVENT_DATA, LEVEL),
+        ),
+        (
+            [
+                {"$ref": "core/event/definitions/Level", "name": "click"},
+                {"$ref": "core/event/definitions/Level", "name": "swipe"},
+            ],
+            (LEVEL,),
+        ),
+        (
+            [
+                {"$ref": "core/event/definitions/EventData", "name": "click"},
+                {"name": "swipe", "type": "string", "sample": "a"},
+            ],
             (EVENT_DATA,),
         ),
-        ([{"$ref": "EventData", "name": "click"}, {"$ref": "Level", "inline": True}], (EVENT_DATA, LEVEL)),
+        (
+            [
+                {"$ref": "core/event/definitions/EventData", "name": "click"},
+                {"$ref": "core/event/definitions/Level", "inline": True},
+            ],
+            (EVENT_DATA, LEVEL),
+        ),
     ],
 )
 def test_open_one_of_shape(elements: list[dict], helpers: tuple[tuple[str, dict], ...]) -> None:
@@ -416,20 +452,23 @@ def descriptions(*elements: dict, others: tuple[tuple[str, dict], ...] = ()) -> 
     ("elements", "others"),
     [
         ([{"name": "fixed", "type": "integer", "description": "Число"}], ()),
-        ([{"$ref": "Percent", "name": "share", "description": "Доля"}], (PERCENT,)),
+        ([{"$ref": "foundation/size/definitions/Percent", "name": "share", "description": "Доля"}], (PERCENT,)),
         (
             [
-                {"$ref": "SizeCustom", "name": "low", "description": "Снизу"},
-                {"$ref": "SizeCustom", "name": "high", "description": "Сверху"},
+                {"$ref": "foundation/size/definitions/SizeCustom", "name": "low", "description": "Снизу"},
+                {"$ref": "foundation/size/definitions/SizeCustom", "name": "high", "description": "Сверху"},
             ],
             (CUSTOM_OBJECT,),
         ),
         ([{"$ref": "components/image/Image", "name": "image", "description": "Картинка"}], (image(),)),
         (
-            [{"$ref": "SizeCustom", "name": "custom"}, {"$ref": "SizeScale", "inline": True}],
+            [
+                {"$ref": "foundation/size/definitions/SizeCustom", "name": "custom"},
+                {"$ref": "foundation/size/definitions/SizeScale", "inline": True},
+            ],
             (CUSTOM_OBJECT, SCALE_ENUM),
         ),
-        ([{"$ref": "Missing", "name": "lost", "description": "Нет контракта"}], ()),
+        ([{"$ref": "foundation/size/definitions/Missing", "name": "lost", "description": "Нет контракта"}], ()),
     ],
 )
 def test_variant_description_valid(elements: list[dict], others: tuple[tuple[str, dict], ...]) -> None:
@@ -440,14 +479,14 @@ def test_variant_description_valid(elements: list[dict], others: tuple[tuple[str
     ("element", "other", "message"),
     [
         (
-            {"$ref": "SizeCustom", "name": "custom", "description": "Вне шкалы"},
+            {"$ref": "foundation/size/definitions/SizeCustom", "name": "custom", "description": "Вне шкалы"},
             CUSTOM_OBJECT,
             "«custom»: description не указывается — вариант описывает SizeCustom",
         ),
         (
-            {"$ref": "SizeScale", "inline": True, "description": "Шкала"},
+            {"$ref": "foundation/size/definitions/SizeScale", "inline": True, "description": "Шкала"},
             SCALE_ENUM,
-            "«SizeScale»: description не указывается — вариант описывает SizeScale",
+            "«foundation/size/definitions/SizeScale»: description не указывается — вариант описывает SizeScale",
         ),
     ],
 )
@@ -459,9 +498,12 @@ def test_variant_description_extra(element: dict, other: tuple[str, dict], messa
     ("elements", "others", "names"),
     [
         ([{"name": "fixed", "type": "integer"}], (), ["fixed"]),
-        ([{"$ref": "Percent"}], (PERCENT,), ["Percent"]),
+        ([{"$ref": "foundation/size/definitions/Percent"}], (PERCENT,), ["foundation/size/definitions/Percent"]),
         (
-            [{"$ref": "SizeCustom", "name": "low"}, {"$ref": "SizeCustom", "name": "high"}],
+            [
+                {"$ref": "foundation/size/definitions/SizeCustom", "name": "low"},
+                {"$ref": "foundation/size/definitions/SizeCustom", "name": "high"},
+            ],
             (CUSTOM_OBJECT,),
             ["low", "high"],
         ),
@@ -552,23 +594,33 @@ def test_bounds_of_named_type_valid(kind: dict) -> None:
 
 
 def test_named_type_valid() -> None:
-    assert report(size(prop("a", **{"$ref": "Percent"}), prop("b", **{"$ref": "Label"})), PERCENT, LABEL) == []
+    assert (
+        report(
+            size(
+                prop("a", **{"$ref": "foundation/size/definitions/Percent"}),
+                prop("b", **{"$ref": "foundation/size/definitions/Label"}),
+            ),
+            PERCENT,
+            LABEL,
+        )
+        == []
+    )
 
 
 def test_default_and_sample_out_of_named_bounds() -> None:
-    share = prop("a", default=101, sample=-1, **{"$ref": "Percent"})
+    share = prop("a", default=101, sample=-1, **{"$ref": "foundation/size/definitions/Percent"})
 
     assert report(size(share), PERCENT) == [
         "«a».default: 101 — больше 100 (Percent)",
         "«a».sample: -1 — меньше 0 (Percent)",
     ]
-    assert report(size(prop("a", **{"$ref": "Percent"})), (PERCENT[0], PERCENT[1] | {"sample": 200})) == [
-        "sample: 200 — больше 100 (Percent)"
-    ]
+    assert report(
+        size(prop("a", **{"$ref": "foundation/size/definitions/Percent"})), (PERCENT[0], PERCENT[1] | {"sample": 200})
+    ) == ["sample: 200 — больше 100 (Percent)"]
 
 
 def test_named_type_not_same_as_primitive() -> None:
-    other = prop("b", defaultsTo="a", **{"$ref": "Label"})
+    other = prop("b", defaultsTo="a", **{"$ref": "foundation/size/definitions/Label"})
 
     assert report(size(prop("a", type="string"), other), LABEL) == [
         "«b»: тип не совпадает с типом «a» (defaultsTo, docs/project/contracts/format.md, «Свойства»)"
@@ -576,18 +628,28 @@ def test_named_type_not_same_as_primitive() -> None:
 
 
 def test_not_less_than_named_number() -> None:
-    low, high = prop("low", **{"$ref": "Percent"}), prop("a", notLessThan="low", **{"$ref": "Percent"})
+    low, high = (
+        prop("low", **{"$ref": "foundation/size/definitions/Percent"}),
+        prop("a", notLessThan="low", **{"$ref": "foundation/size/definitions/Percent"}),
+    )
 
     assert report(size(low, high), PERCENT) == []
 
 
 def test_not_less_than_named_string() -> None:
-    label = prop("label", **{"$ref": "Label"})
+    label = prop("label", **{"$ref": "foundation/size/definitions/Label"})
     target = f"«a»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
     kind = f"«b»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}"
 
-    assert report(size(label, prop("a", notLessThan="label", **{"$ref": "Percent"})), PERCENT, LABEL) == [target]
-    assert report(size(prop("low", type="integer"), prop("b", notLessThan="low", **{"$ref": "Label"})), LABEL) == [kind]
+    assert report(
+        size(label, prop("a", notLessThan="label", **{"$ref": "foundation/size/definitions/Percent"})), PERCENT, LABEL
+    ) == [target]
+    assert report(
+        size(
+            prop("low", type="integer"), prop("b", notLessThan="low", **{"$ref": "foundation/size/definitions/Label"})
+        ),
+        LABEL,
+    ) == [kind]
 
 
 @pytest.mark.parametrize("low", [prop("b", type="integer"), prop("low", type="string")])
@@ -610,7 +672,7 @@ def test_not_less_than_without_number() -> None:
     contract = image(
         prop("low", type="integer"),
         prop("a", type="string", notLessThan="low"),
-        prop("b", notLessThan="low", **{"$ref": "ImageSource"}),
+        prop("b", notLessThan="low", **{"$ref": "components/image/definitions/ImageSource"}),
     )
 
     assert report(COMPONENT, APPEARANCE, (SOURCE, {"type": "oneOf", "oneOf": numbers}), contract) == [f"«a»: {message}"]
@@ -624,10 +686,10 @@ SIZE_REF = {"$ref": "foundation/size/Size"}
 
 
 def between_scales(scale_type: object, value: object, custom: dict | None = None) -> list[str]:
-    elements = [{"$ref": "SizeScale", "inline": True}]
+    elements = [{"$ref": "foundation/size/definitions/SizeScale", "inline": True}]
     others = []
     if custom is not None:
-        elements.append({"$ref": "SizeCustom", "name": "custom"})
+        elements.append({"$ref": "foundation/size/definitions/SizeCustom", "name": "custom"})
         others.append((SIZE_CUSTOM, custom))
     main = (SIZE, {"type": "oneOf", "oneOf": elements})
     scale = (SCALE, {"type": "enum", "valueType": scale_type, "values": [{"name": "s", "value": value}]})
@@ -645,12 +707,15 @@ VALUE_STRING = {"type": "object", "properties": [prop("value", type="string")]}
 
 
 def shared_value(kind: object, value: object, *elements: dict, others: tuple[tuple[str, dict], ...] = ()) -> list[str]:
-    main = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}, *elements]})
+    main = (
+        SIZE,
+        {"type": "oneOf", "oneOf": [{"$ref": "foundation/size/definitions/SizeScale", "inline": True}, *elements]},
+    )
     scale = (SCALE, {"type": "enum", "valueType": kind, "values": [{"name": "s", "value": value}]})
     return report(main, scale, *others)
 
 
-CUSTOM = {"$ref": "SizeCustom", "name": "custom"}
+CUSTOM = {"$ref": "foundation/size/definitions/SizeCustom", "name": "custom"}
 
 
 def test_shared_value() -> None:
@@ -658,8 +723,8 @@ def test_shared_value() -> None:
 
 
 def test_shared_value_of_object() -> None:
-    custom = {"type": "object", "properties": [prop("value", **{"$ref": "SizeStyle"})]}
-    kind = {"$ref": "SizeStyle"}
+    custom = {"type": "object", "properties": [prop("value", **{"$ref": "foundation/size/definitions/SizeStyle"})]}
+    kind = {"$ref": "foundation/size/definitions/SizeStyle"}
     assert shared_value(kind, {"blur": 1}, CUSTOM, others=((SIZE_CUSTOM, custom), STYLE)) == []
 
 
@@ -678,7 +743,7 @@ def test_shared_value_without_carrier(custom: dict) -> None:
 
 
 def test_shared_value_unresolved_element() -> None:
-    assert shared_value("integer", 8, {"$ref": "SizeMissing", "name": "custom"}) == []
+    assert shared_value("integer", 8, {"$ref": "foundation/size/definitions/SizeMissing", "name": "custom"}) == []
 
 
 def test_shared_value_primitive_element() -> None:
@@ -691,13 +756,21 @@ def test_shared_value_primitive_element() -> None:
         ({"type": "enum", "valueType": "integer", "values": [{"name": "t", "value": 4}]}, []),
         (
             {"type": "enum", "valueType": "float", "values": [{"name": "t", "value": 1.5}]},
-            [f"«SizeOther»: {INLINE} {COMPOSITION}"],
+            [f"«foundation/size/definitions/SizeOther»: {INLINE} {COMPOSITION}"],
         ),
-        ({"type": "enum", "values": [{"name": "t"}]}, [f"«SizeOther»: {INLINE} {COMPOSITION}"]),
+        (
+            {"type": "enum", "values": [{"name": "t"}]},
+            [f"«foundation/size/definitions/SizeOther»: {INLINE} {COMPOSITION}"],
+        ),
     ],
 )
 def test_shared_value_other_inline(other: dict, expected: list[str]) -> None:
-    assert shared_value("integer", 8, {"$ref": "SizeOther", "inline": True}, others=((OTHER, other),)) == expected
+    assert (
+        shared_value(
+            "integer", 8, {"$ref": "foundation/size/definitions/SizeOther", "inline": True}, others=((OTHER, other),)
+        )
+        == expected
+    )
 
 
 @pytest.mark.parametrize(
@@ -740,27 +813,30 @@ def scale(
     kind: object, values: list[object], *others: tuple[str, dict], roles: dict[str, list[str]] | None = None
 ) -> list[str]:
     items = [{"name": f"v{number}", "value": value} for number, value in enumerate(values)]
-    main = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}]})
+    main = (SIZE, {"type": "oneOf", "oneOf": [{"$ref": "foundation/size/definitions/SizeScale", "inline": True}]})
     return report(main, (SCALE, {"type": "enum", "valueType": kind, "values": items}), *others, roles=roles)
 
 
 def test_scale_values_of_value_type() -> None:
     assert scale("integer", [12, "x", 1.5]) == ["«v1».value: 'x' — не integer", "«v2».value: 1.5 — не integer"]
-    assert scale({"$ref": "SizeStyle"}, [{"blur": 2}, {"blur": -1}, {}], STYLE) == [
+    assert scale({"$ref": "foundation/size/definitions/SizeStyle"}, [{"blur": 2}, {"blur": -1}, {}], STYLE) == [
         "«v1».value.blur: -1 — меньше 0",
         "«v2».value: нет обязательного поля «blur»",
     ]
 
 
 def test_scale_value_type_not_object() -> None:
-    assert scale({"$ref": "Percent"}, [1], PERCENT) == [
+    assert scale({"$ref": "foundation/size/definitions/Percent"}, [1], PERCENT) == [
         f"valueType ссылается на Percent типа integer, а не object {SCALES}"
     ]
 
 
 def test_scale_color_only_custom() -> None:
     folder = "contracts/foundation/color"
-    role = (f"{folder}/ColorRole.json", {"type": "role", "valueType": {"$ref": "ThemedColor"}, "custom": True})
+    role = (
+        f"{folder}/ColorRole.json",
+        {"type": "role", "valueType": {"$ref": "foundation/color/definitions/ThemedColor"}, "custom": True},
+    )
     pair = (
         f"{folder}/definitions/ThemedColor.json",
         {"type": "object", "properties": [prop("light", type="color"), prop("dark", type="color")]},
@@ -773,9 +849,14 @@ def test_scale_color_only_custom() -> None:
 
     names = {"foundation/color/ColorRole": ["shadow"]}
 
-    assert scale({"$ref": "SizeStyle"}, [custom, {"color": "shadow"}], shadow, role, pair, roles=names) == [
-        f"«v1».value.color: роль цвета в величине закрытой шкалы не допускается — только custom {SCALES}"
-    ]
+    assert scale(
+        {"$ref": "foundation/size/definitions/SizeStyle"},
+        [custom, {"color": "shadow"}],
+        shadow,
+        role,
+        pair,
+        roles=names,
+    ) == [f"«v1».value.color: роль цвета в величине закрытой шкалы не допускается — только custom {SCALES}"]
 
 
 ROLES = "(docs/project/contracts/format.md, «Открытые шкалы»)"
@@ -790,7 +871,7 @@ def test_role_default_not_allowed() -> None:
 
 
 def test_role_value_type_not_object() -> None:
-    role = (COLOR_ROLE[0], {"type": "role", "valueType": {"$ref": "Percent"}})
+    role = (COLOR_ROLE[0], {"type": "role", "valueType": {"$ref": "foundation/color/definitions/Percent"}})
     percent = ("contracts/foundation/color/definitions/Percent.json", PERCENT[1])
 
     assert report(role, percent) == [f"valueType ссылается на Percent типа integer, а не object {SCALES}"]

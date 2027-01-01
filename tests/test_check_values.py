@@ -46,7 +46,7 @@ def size(value: object = 24, **changes: object) -> dict:
 
 
 def palette(blue: object, green: object = 2, **changes: object) -> dict:
-    return values("Palette", {"light": {"blue": blue, "green": green}}) | changes
+    return values("themes/default/Palette", {"light": {"blue": blue, "green": green}}) | changes
 
 
 def alias(value: str) -> dict:
@@ -213,7 +213,11 @@ INLINE_REGISTRY = Registry(
     [
         Contract(
             ROOT / "contracts/foundation/spacing/Spacing.json",
-            {"name": "Spacing", "type": "oneOf", "oneOf": [{"$ref": "SpacingScale", "inline": True}]},
+            {
+                "name": "Spacing",
+                "type": "oneOf",
+                "oneOf": [{"$ref": "foundation/spacing/definitions/SpacingScale", "inline": True}],
+            },
         ),
         Contract(
             ROOT / "contracts/foundation/spacing/definitions/SpacingScale.json",
@@ -260,7 +264,12 @@ def role_registry(colors: tuple[str, ...] = ("primary",)) -> Registry:
     return Registry(
         [
             Contract(
-                folder / "ColorRole.json", {"name": "ColorRole", "type": "role", "valueType": {"$ref": "ThemedColor"}}
+                folder / "ColorRole.json",
+                {
+                    "name": "ColorRole",
+                    "type": "role",
+                    "valueType": {"$ref": "foundation/color/definitions/ThemedColor"},
+                },
             ),
             Contract(folder / "definitions/ThemedColor.json", themed),
             Contract(

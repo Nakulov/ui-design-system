@@ -1,5 +1,5 @@
 {
-  "$ref": "TextField",
+  "$ref": "components/textField/TextField",
   "sections": [
     {
       "id": "overview",

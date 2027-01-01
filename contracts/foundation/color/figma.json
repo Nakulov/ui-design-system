@@ -1,5 +1,5 @@
 {
-  "$ref": "ColorRole",
+  "$ref": "foundation/color/ColorRole",
   "scopes": [
     "ALL_FILLS",
     "STROKE_COLOR",

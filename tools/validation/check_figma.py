@@ -48,7 +48,7 @@ WHERE_COMPONENT = "(docs/project/figma/figma-json.md, «Файл Figma-комп�
 WHERE_OVERRIDES = "(docs/project/figma/figma-json.md, «Переопределения свойств»)"
 WHERE_FRAMES = "(docs/project/figma/mapping.md, «Контейнер, Pressable и ScrollList»)"
 
-Own = dict[str, tuple[Contract, dict[str, Json]]]  # имя свойства → контракт, где оно объявлено, и само свойство
+Own = dict[str, dict[str, Json]]  # имя свойства → свойство
 
 
 @dataclass(frozen=True)
@@ -76,7 +76,7 @@ def check_unrepresentable(repo: Repo) -> Iterator[Problem]:
     """
     for contract in repo.registry:
         for prop in contract.data.get("properties", []):
-            target = repo.registry.resolve(contract, prop.get("$ref") or prop.get("items", {}).get("$ref"))
+            target = repo.registry.resolve(prop.get("$ref") or prop.get("items", {}).get("$ref"))
             if target and target.id in UNREPRESENTABLE and not _hidden(prop):
                 yield Problem(
                     contract_path(contract),
@@ -136,7 +136,7 @@ def check_figma_components(repo: Repo) -> Iterator[Problem]:
             yield Problem(contract_path(contract), f"нет {path.name}: образец Figma-компонента {WHERE_COMPONENT}")
         if path not in repo.figma:
             continue
-        own = {prop["name"]: (contract, prop) for prop in contract.data.get("properties", [])}
+        own = {prop["name"]: prop for prop in contract.data.get("properties", [])}
         component = _Component(repo, contract, repo.figma[path], own)
         for message in _reserved_messages(component):
             yield Problem(contract_path(contract), message)
@@ -175,8 +175,8 @@ def _hidden(node: dict[str, Json]) -> bool:
 
 
 def _foundation_messages(contract: Contract, project: dict[str, Json], kind: str) -> Iterator[str]:
-    if project["$ref"] != contract.name:
-        yield f"$ref «{project['$ref']}», ожидается «{contract.name}»"
+    if project["$ref"] != contract.id:
+        yield f"$ref «{project['$ref']}», ожидается «{contract.id}»"
     if "scopes" not in project:
         yield f"нет поля scopes {WHERE_FOUNDATION}"
     for scope in project.get("scopes", []):
@@ -185,12 +185,12 @@ def _foundation_messages(contract: Contract, project: dict[str, Json], kind: str
 
 
 def _field_messages(component: _Component) -> Iterator[str]:
-    project, name = component.project, component.contract.name
-    if project["$ref"] != name:
-        yield f"$ref «{project['$ref']}», ожидается «{name}»"
+    project, contract = component.project, component.contract
+    if project["$ref"] != contract.id:
+        yield f"$ref «{project['$ref']}», ожидается «{contract.id}»"
     if ("sample" in project) == ("variants" in project):
         yield f"задаётся ровно одно из полей sample и variants {WHERE_COMPONENT}"
-    if "iconSample" in project and name != "Text":
+    if "iconSample" in project and contract.name != "Text":
         yield "iconSample — только у Text (docs/project/figma/render.md, «Текст с символами»)"
     for key in ("sample", "iconSample"):
         if key in project:
@@ -249,23 +249,22 @@ def _has_text_value(component: _Component) -> bool:
 
 
 def _target(registry: Registry, own: Own, name: str) -> Contract | None:
-    owner, prop = own.get(name, (None, {}))
-    return registry.resolve(owner, prop.get("$ref")) if owner else None
+    return registry.resolve(own.get(name, {}).get("$ref"))
 
 
 def _variant_values(component: _Component, name: str) -> list[str]:
     target = _target(component.repo.registry, component.own, name)
     names = [variant.name for variant in component.repo.registry.variants(target)] if target else []
-    return names if component.own[name][1]["required"] else [*names, "none"]
+    return names if component.own[name]["required"] else [*names, "none"]
 
 
 def _variant_value(component: _Component, name: str, sample: str) -> str:
-    value = _model(component, sample).get(name, component.own[name][1].get("default", "none"))
+    value = _model(component, sample).get(name, component.own[name].get("default", "none"))
     return next(iter(value), "none") if isinstance(value, dict) else str(value)
 
 
 def _filled(component: _Component, sample: str) -> str:
-    text = _model(component, sample).get("value", component.own["value"][1].get("default"))
+    text = _model(component, sample).get("value", component.own["value"].get("default"))
     return str(isinstance(text, dict) and any(isinstance(value, str) and value for value in text.values())).lower()
 
 
@@ -281,7 +280,7 @@ def _override_messages(
             continue
         if name in variants:
             yield f"{at}: «{name}» уже задан в variants {WHERE_OVERRIDES}"
-        _, allowed = _mapping(registry, *own[name])
+        _, allowed = _mapping(registry, own[name])
         if override["as"] not in allowed:
             yield (
                 f"{at}.{name}: as «{override['as']}» недопустимо, допустимо: {', '.join(sorted(allowed)) or 'нет'} "
@@ -294,15 +293,15 @@ def _override_messages(
                     f"{at}.{name}: вложенные properties — только у as: layer объекта, не компонента {WHERE_OVERRIDES}"
                 )
                 continue
-            nested = {prop["name"]: (target, prop) for prop in target.data["properties"]}
+            nested = {prop["name"]: prop for prop in target.data["properties"]}
             yield from _override_messages(component, target, nested, override["properties"], f"{at}.{name}.properties")
     yield from _unmapped_messages(registry, own, overrides.keys() | variants.keys(), at)
 
 
 def _unmapped_messages(registry: Registry, own: Own, covered: set[str], at: str) -> Iterator[str]:
     """Свойства без отображения по умолчанию, у которых нет ни переопределения, ни variant."""
-    for name, (declared, prop) in own.items():
-        default, _ = _mapping(registry, declared, prop)
+    for name, prop in own.items():
+        default, _ = _mapping(registry, prop)
         if default is None and not _hidden(prop) and name not in covered:
             yield (
                 f"{at}: свойство «{name}» не отображается в Figma: нужно переопределение или "
@@ -310,12 +309,12 @@ def _unmapped_messages(registry: Registry, own: Own, covered: set[str], at: str)
             )
 
 
-def _mapping(registry: Registry, owner: Contract, prop: dict[str, Json]) -> tuple[str | None, set[str]]:
+def _mapping(registry: Registry, prop: dict[str, Json]) -> tuple[str | None, set[str]]:
     """Возвращает вид свойства Figma по умолчанию и допустимые переопределения (mapping.md, «Отображение свойств»).
 
     Именованный тип отображается как его примитив (docs/project/contracts/format.md, «Именованные типы»).
     """
-    target = registry.primitive(owner, prop)
+    target = registry.primitive(prop)
     if not isinstance(target, Contract):
         return PRIMITIVES.get(target, (None, set()))
     if "extends" in target.data:

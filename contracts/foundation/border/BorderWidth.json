@@ -10,11 +10,11 @@
   },
   "oneOf": [
     {
-      "$ref": "BorderWidthScale",
+      "$ref": "foundation/border/definitions/BorderWidthScale",
       "inline": true
     },
     {
-      "$ref": "BorderWidthCustom",
+      "$ref": "foundation/border/definitions/BorderWidthCustom",
       "name": "custom"
     }
   ]

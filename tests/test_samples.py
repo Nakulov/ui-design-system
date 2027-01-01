@@ -10,8 +10,8 @@ SIZE = {
     "name": "Size",
     "type": "object",
     "properties": [
-        {"name": "label", "$ref": "Label", "required": True},
-        {"name": "share", "$ref": "Percent", "required": False},
+        {"name": "label", "$ref": "foundation/size/definitions/Label", "required": True},
+        {"name": "share", "$ref": "foundation/size/definitions/Percent", "required": False},
     ],
 }
 PERCENT = {"name": "Percent", "type": "integer", "min": 0, "max": 100}
@@ -58,7 +58,9 @@ def test_overrides_in_component_sample(component_registry: Callable[[dict], Regi
 SHAPES = {
     "name": "Component",
     "type": "base",
-    "properties": [{"name": "marks", "type": "array", "items": {"$ref": "Shape"}, "required": False}],
+    "properties": [
+        {"name": "marks", "type": "array", "items": {"$ref": "core/component/definitions/Shape"}, "required": False}
+    ],
 }
 SHAPE = {
     "name": "Shape",

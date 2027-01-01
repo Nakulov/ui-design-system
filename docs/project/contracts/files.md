@@ -122,7 +122,7 @@ figma/                 — данные плагина, не контракты 
 
    ```json
    { "name": "Size", "type": "oneOf", "sample": "m", "oneOf": [ ... ] }
-   { "name": "overlay", "$ref": "AppearanceFill", "required": false, "sample": { "solid": "overlayPressed" } }
+   { "name": "overlay", "$ref": "core/appearance/definitions/plain/AppearanceFill", "required": false, "sample": { "solid": "overlayPressed" } }
    ```
 
    Ограничения, не выраженные в контракте (например, описанные в README), генератор не учитывает. Именованные
