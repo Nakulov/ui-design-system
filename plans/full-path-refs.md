@@ -221,7 +221,7 @@
   - [x] Задача 4: `Registry.resolve` без контракта
   - [x] Задача 5: Генератор Kotlin — поиск только по идентификатору
   - [x] Задача 6: Правила и справочник — ссылка полным путём
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка: открыть любой контракт сущности (например, `contracts/foundation/corners/CornerRadius.json`) — все `$ref` записаны полным путём и ведут на существующие файлы.
@@ -865,16 +865,16 @@
 - [x] 5. Коммит — «Правило ссылок: только полный путь»
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — код выхода 0
-- [ ] Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `ruff format --check` — `N files already formatted`
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `git diff --exit-code origin/dev -- kotlin/models/api kotlin/renderers/api` — код выхода 0 (эталоны ABI не изменились)
-- [ ] Что даёт этот PR — проверено: `grep -rlE '"(\$ref|extends)": "[^"/]+"' contracts themes` — пусто
-- [ ] Крайние случаи обработаны: ссылка `Size` — ошибка формата `validate.py` (`test_ref_format_rejected[Size]`); `TextColor` — генератор не находит источник (`ContractIndexSpec`); `$ref` соседнего контракта в `figma.json`/`docs.json` коротким именем — ошибка схемы и проверки
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `format.md`, `values.md`, `files.md`, `bundle.md`, `figma-json.md`, `manifest.md` — обновлены в задачах 2 и 6
+- [x] Запустить `python3 tools/validate.py` — код выхода 0
+- [x] Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `ruff format --check` — `N files already formatted`
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `git diff --exit-code origin/dev -- kotlin/models/api kotlin/renderers/api` — код выхода 0 (эталоны ABI не изменились)
+- [x] Что даёт этот PR — проверено: `grep -rlE '"(\$ref|extends)": "[^"/]+"' contracts themes` — пусто
+- [x] Крайние случаи обработаны: ссылка `Size` — ошибка формата `validate.py` (`test_ref_format_rejected[Size]`); `TextColor` — генератор не находит источник (`ContractIndexSpec`); `$ref` соседнего контракта в `figma.json`/`docs.json` коротким именем — ошибка схемы и проверки
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `format.md`, `values.md`, `files.md`, `bundle.md`, `figma-json.md`, `manifest.md` — обновлены в задачах 2 и 6
 
 ## Открыто
 - нет
