@@ -23,16 +23,15 @@
 
 Задаётся ровно одно из полей `sample` и `variants`.
 
-**Пример** — `badge/figma.json`:
+**Пример** — `image/figma.json`:
 
 ```json
 {
-  "$ref": "Badge",
+  "$ref": "Image",
   "variants": {
-    "content": {
-      "none": "contracts/components/badge/samples/BadgeDotSample.json",
-      "text": "contracts/components/badge/samples/BadgeCountSample.json",
-      "image": "contracts/components/badge/samples/BadgeIconSample.json"
+    "source": {
+      "resource": "contracts/components/image/samples/ImageIconSample.json",
+      "remote": "contracts/components/image/samples/ImageProductPhotoSample.json"
     }
   }
 }
@@ -82,13 +81,13 @@
 ### Сэмплы
 
 Сэмпл — модель компонента из файла `samples/` его каталога ([Образцы](../contracts/files.md#образцы));
-в файле указывается путь от корня репозитория ([CTR-LAYOUT-3](../contracts/layout.md)), например `contracts/components/badge/samples/BadgeCountSample.json`. Плагин рисует тело сэмпла по правилам [Отрисовки модели](render.md)
+в файле указывается путь от корня репозитория ([CTR-LAYOUT-3](../contracts/layout.md)), например `contracts/components/image/samples/ImageIconSample.json`. Плагин рисует тело сэмпла по правилам [Отрисовки модели](render.md)
 и превращает его в Figma-компонент или variant Component Set. Устройство слоёв, величины корня и оформление
 по состояниям Figma-компонент получает от сэмпла.
 
 1. Корень сэмпла — модель этого компонента.
 2. **Variant с сэмплами** — для свойства, значения которого меняют устройство слоёв и не выводятся из одной модели
-   (например, `Badge.content`: пустая точка, текст, символ). Ключ `variants` — имя свойства; значения — имена вариантов
+   (например, `Image.source`: символ, картинка по адресу). Ключ `variants` — имя свойства; значения — имена вариантов
    `oneOf` или перечисления, доступных в Figma, а у необязательного свойства ещё и `none` — отсутствие значения
    ([Правила отображения](mapping.md#правила-отображения)). У сэмпла значения свойство имеет этот вариант, у сэмпла
    `none` — не задано. Порядок значений variant — порядок контракта, `none` последним.
@@ -98,7 +97,7 @@
    слоям в файле не указываются. Значение свойства Figma одно на весь Component Set: экземпляр показывает его, а не
    слой своего variant. Поэтому свойство Figma задаёт первый по порядку variant с этим слоем; variant с тем же
    значением привязывается к нему, variant с другим значением получает своё свойство Figma
-   `<имя> (<значения variant>)`, например `icon (image)`.
+   `<имя> (<значения variant>)`.
 5. Значения свойств Figma в библиотеке — значения сэмпла (например, текст text-свойства), а не значения по умолчанию
    из контракта (`default`, [Свойства](../contracts/format.md#свойства)). Если у сэмпла нет поля с `default`, его
    значение — `default`.

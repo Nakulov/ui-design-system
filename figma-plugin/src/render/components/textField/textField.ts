@@ -1,5 +1,5 @@
 // Отрисовка `TextField` (docs/project/figma/render.md, «Поле ввода»; docs/project/figma/mapping.md,
-// «Правила отображения», п. 14).
+// «Правила отображения», п. 13).
 import type { Id } from "../../../bundle.ts";
 import { mark, ref, SPACING } from "../../../ids.ts";
 import { isAuto, type Box } from "../../core/layout.ts";

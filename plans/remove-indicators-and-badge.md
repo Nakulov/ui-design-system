@@ -283,7 +283,7 @@ PR 5 — компонент `Badge`:
   - [x] Приёмка
 - PR 5: компонент `Badge` удалён
   - [x] Задача 8: Контракт и отрисовщик `Badge` удалены
-  - [ ] Задача 9: Документация без `Badge`
+  - [x] Задача 9: Документация без `Badge`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -769,15 +769,15 @@ PR 5 — компонент `Badge`:
 
 Тест: не применим — тексты и ссылка в комментарии.
 
-- [ ] 1. `docs/project/figma/render.md`:
+- [x] 1. `docs/project/figma/render.md`:
   - «Общие правила», п. 1, `instance` — «(наложение у компонента без слоя наложения, картинка по адресу в `Badge`)» → «(наложение у компонента без слоя наложения)»;
   - «Сборка макетов в Figma» — «`Container`, `Text`, `Badge`» → «`Container`, `Text`, `Image`».
-- [ ] 2. `docs/project/figma/mapping.md`, «Правила отображения» — удалить п. 13 «Содержимое бейджа» (строки 277–284), п. 14 «Вложенный объект» становится п. 13.
-- [ ] 3. `figma-plugin/src/render/components/textField/textField.ts:2` — ссылка на тот же пункт:
+- [x] 2. `docs/project/figma/mapping.md`, «Правила отображения» — удалить п. 13 «Содержимое бейджа» (строки 277–284), п. 14 «Вложенный объект» становится п. 13.
+- [x] 3. `figma-plugin/src/render/components/textField/textField.ts:2` — ссылка на тот же пункт:
   ```ts
   // «Правила отображения», п. 13).
   ```
-- [ ] 4. `docs/project/figma/figma-json.md`:
+- [x] 4. `docs/project/figma/figma-json.md`:
   - строки 26–39:
     ````markdown
     **Пример** — `image/figma.json`:
@@ -797,14 +797,14 @@ PR 5 — компонент `Badge`:
   - «Сэмплы», вводный абзац — `contracts/components/badge/samples/BadgeCountSample.json` → `contracts/components/image/samples/ImageIconSample.json`;
   - «Сэмплы», п. 2 — «(например, `Badge.content`: пустая точка, текст, символ)» → «(например, `Image.source`: символ, картинка по адресу)»;
   - «Сэмплы», п. 4 — конец «`<имя> (<значения variant>)`, например `icon (image)`.» → «`<имя> (<значения variant>)`.»: пример был про `Badge`.
-- [ ] 5. `docs/project/contracts/format.md`:
+- [x] 5. `docs/project/contracts/format.md`:
   - строка 443 — убрать «(`Badge` без событий)»: «…элементов не принимает и в данных не указывается; у одиночного поля пустой список —»;
   - строка 677 — «Набор без вариантов — пустой `sealed interface <Компонент>Event : Event`.» вместо «Набор без вариантов (`Badge`) — пустой `sealed interface BadgeEvent : Event`.»
-- [ ] 6. `docs/project/contracts/model.md:80`:
+- [x] 6. `docs/project/contracts/model.md:80`:
   ```markdown
   `Text`, `Image` и `TextField` названы до этого правила, их не переименовываем.
   ```
-- [ ] 7. README сущностей:
+- [x] 7. README сущностей:
   - `contracts/core/event/docs/README.md:13`:
     ```markdown
     Если у компонента нет нужного нажатия, он кладётся в `Pressable`.
@@ -818,8 +818,8 @@ PR 5 — компонент `Badge`:
     ```markdown
     Для любого текста в модели: содержимого `Text`, ввода и подсказки `TextField`.
     ```
-- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run format:check` — код выхода 0.
-- [ ] 9. Коммит.
+- [x] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run format:check` — код выхода 0.
+- [x] 9. Коммит.
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`

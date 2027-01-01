@@ -440,7 +440,7 @@
 
    У поля-массива `variants` перечисляют варианты элементов: элементы в данных компонента — только из них (`events`
    у `TextField` — `change`, `submit`, `focus`, `unfocus`). Пустой `variants` — только у массива: поле в компоненте
-   элементов не принимает и в данных не указывается (`Badge` без событий); у одиночного поля пустой список —
+   элементов не принимает и в данных не указывается; у одиночного поля пустой список —
    ошибка `validate.py`.
 
    Поле со ссылкой на открытый `oneOf` ([Композиция типов](#композиция-типов), правило 8) каждый компонент
@@ -674,7 +674,7 @@ sealed interface TextEvent : Event {
 data class Text(…, override val events: Set<TextEvent>? = null) : Component
 ```
 
-«Любое нажатие» — `event is EventClick`. Набор без вариантов (`Badge`) — пустой `sealed interface BadgeEvent : Event`.
+«Любое нажатие» — `event is EventClick`. Набор без вариантов — пустой `sealed interface <Компонент>Event : Event`.
 Продукт пишет набор своего компонента так же; сериализатор набора — наследник `OneOfSerializer` из `runtime.json`,
 как у сгенерированных.
 
