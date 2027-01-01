@@ -4,11 +4,11 @@
   "description": "Фрагмент текста: текст или символ. Набор видов фрагментов расширяется",
   "oneOf": [
     {
-      "$ref": "TextSpanText",
+      "$ref": "components/text/definitions/content/span/TextSpanText",
       "name": "text"
     },
     {
-      "$ref": "TextSpanIcon",
+      "$ref": "components/text/definitions/content/span/TextSpanIcon",
       "name": "icon"
     }
   ]

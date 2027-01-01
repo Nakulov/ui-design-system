@@ -21,7 +21,7 @@
     },
     {
       "name": "color",
-      "$ref": "PlaceholderColor",
+      "$ref": "components/textField/definitions/placeholder/PlaceholderColor",
       "required": true,
       "description": "Цвет подсказки по состояниям поля"
     }

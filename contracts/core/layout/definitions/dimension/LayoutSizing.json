@@ -5,7 +5,7 @@
   "sample": "hug",
   "oneOf": [
     {
-      "$ref": "LayoutSizingMode",
+      "$ref": "core/layout/definitions/dimension/LayoutSizingMode",
       "inline": true
     },
     {

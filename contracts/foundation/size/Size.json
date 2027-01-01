@@ -10,11 +10,11 @@
   },
   "oneOf": [
     {
-      "$ref": "SizeScale",
+      "$ref": "foundation/size/definitions/SizeScale",
       "inline": true
     },
     {
-      "$ref": "SizeCustom",
+      "$ref": "foundation/size/definitions/SizeCustom",
       "name": "custom"
     }
   ]

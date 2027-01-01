@@ -10,11 +10,11 @@
   },
   "oneOf": [
     {
-      "$ref": "SpacingScale",
+      "$ref": "foundation/spacing/definitions/SpacingScale",
       "inline": true
     },
     {
-      "$ref": "SpacingCustom",
+      "$ref": "foundation/spacing/definitions/SpacingCustom",
       "name": "custom"
     }
   ]

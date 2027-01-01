@@ -5,19 +5,19 @@
   "properties": [
     {
       "name": "alignment",
-      "$ref": "ContainerRowAlignment",
+      "$ref": "components/container/definitions/alignment/ContainerRowAlignment",
       "required": true,
       "description": "Выравнивание по вертикали: детей внутри строки и строк в контейнере. При baseline дети в строке выравниваются по базовой линии, а строки прижаты к верху"
     },
     {
       "name": "distribution",
-      "$ref": "ContainerHorizontalDistribution",
+      "$ref": "components/container/definitions/distribution/horizontal/ContainerHorizontalDistribution",
       "required": true,
       "description": "Распределение детей внутри каждой строки"
     },
     {
       "name": "lineDistribution",
-      "$ref": "ContainerLineDistribution",
+      "$ref": "components/container/definitions/distribution/line/ContainerLineDistribution",
       "required": true,
       "description": "Распределение строк по вертикали"
     }

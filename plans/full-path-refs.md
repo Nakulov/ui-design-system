@@ -215,7 +215,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: ссылки на контракты только полным путём
-  - [ ] Задача 1: Контракты и значения — ссылки полным путём
+  - [x] Задача 1: Контракты и значения — ссылки полным путём
   - [ ] Задача 2: `figma.json` и `docs.json` — `$ref` идентификатором
   - [ ] Задача 3: `tools/` — ссылка только идентификатором
   - [ ] Задача 4: `Registry.resolve` без контракта
@@ -247,17 +247,17 @@
 
 Тест: не применим — правка данных без логики; проверка — `validate.py` (код пока принимает обе формы, поэтому битая или неверная ссылка — «контракт не найден») и поиск оставшихся коротких ссылок.
 
-- [ ] 1. В каждом файле списка для каждого имени из файла — Edit с `replace_all`: `"$ref": "<Имя>"` → `"$ref": "<идентификатор>"` (так же `"extends"`). Строка замены — с закрывающей кавычкой: `"$ref": "Text"` не задевает `"$ref": "TextColor"`. Пример — `contracts/foundation/corners/CornerRadius.json`:
+- [x] 1. В каждом файле списка для каждого имени из файла — Edit с `replace_all`: `"$ref": "<Имя>"` → `"$ref": "<идентификатор>"` (так же `"extends"`). Строка замены — с закрывающей кавычкой: `"$ref": "Text"` не задевает `"$ref": "TextColor"`. Пример — `contracts/foundation/corners/CornerRadius.json`:
   ```json
   { "$ref": "foundation/corners/definitions/CornerRadiusScale", "inline": true },
   { "$ref": "foundation/corners/definitions/CornerRadiusCustom", "name": "custom" }
   ```
   `themes/default/ColorRole.values.json` — одна замена с `replace_all`: `"$ref": "ColorPalette"` → `"$ref": "themes/default/ColorPalette"`.
-- [ ] 2. Запустить `grep -rlE '"(\$ref|extends)": "[^"/]+"' contracts themes` — выводит только 18 файлов `figma.json` и `docs.json` (их переводит Задача 2)
-- [ ] 3. Запустить `python3 tools/sync.py` — `git status --short` не показывает новых изменений, кроме файлов списка (образцы не зависят от формы ссылки)
-- [ ] 4. Запустить `python3 tools/validate.py` — код выхода 0, ошибок нет
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin` пусто (эталоны ABI не изменились)
-- [ ] 6. Коммит — «Ссылки контрактов и значений — полным путём»
+- [x] 2. Запустить `grep -rlE '"(\$ref|extends)": "[^"/]+"' contracts themes` — выводит только 18 файлов `figma.json` и `docs.json` (их переводит Задача 2)
+- [x] 3. Запустить `python3 tools/sync.py` — `git status --short` не показывает новых изменений, кроме файлов списка (образцы не зависят от формы ссылки)
+- [x] 4. Запустить `python3 tools/validate.py` — код выхода 0, ошибок нет
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`; `git status --short kotlin` пусто (эталоны ABI не изменились)
+- [x] 6. Коммит — «Ссылки контрактов и значений — полным путём»
 
 ### Задача 2: `figma.json` и `docs.json` — `$ref` идентификатором
 - Изменить: `tools/validation/check_figma.py:177-193` — сравнение с `contract.id`

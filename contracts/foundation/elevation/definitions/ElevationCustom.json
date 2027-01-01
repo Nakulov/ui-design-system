@@ -5,7 +5,7 @@
   "properties": [
     {
       "name": "value",
-      "$ref": "ElevationStyle",
+      "$ref": "foundation/elevation/definitions/ElevationStyle",
       "required": true,
       "description": "Параметры тени"
     }

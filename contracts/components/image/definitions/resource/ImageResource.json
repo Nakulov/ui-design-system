@@ -4,7 +4,7 @@
   "description": "Ресурс темы или приложения, доступный без загрузки",
   "oneOf": [
     {
-      "$ref": "ImageResourceIcon",
+      "$ref": "components/image/definitions/resource/ImageResourceIcon",
       "name": "icon"
     }
   ]

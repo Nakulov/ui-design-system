@@ -4,22 +4,22 @@
   "description": "Закрепление по вертикали",
   "oneOf": [
     {
-      "$ref": "LayoutPinOffset",
+      "$ref": "core/layout/definitions/position/pinned/LayoutPinOffset",
       "name": "top",
       "description": "У верхнего края родителя"
     },
     {
-      "$ref": "LayoutPinOffset",
+      "$ref": "core/layout/definitions/position/pinned/LayoutPinOffset",
       "name": "bottom",
       "description": "У нижнего края родителя"
     },
     {
-      "$ref": "LayoutPinOffset",
+      "$ref": "core/layout/definitions/position/pinned/LayoutPinOffset",
       "name": "center",
       "description": "В центре родителя по вертикали"
     },
     {
-      "$ref": "LayoutPinStretchVertical",
+      "$ref": "core/layout/definitions/position/pinned/vertical/LayoutPinStretchVertical",
       "name": "stretch"
     }
   ]

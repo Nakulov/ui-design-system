@@ -9,19 +9,19 @@
   },
   "oneOf": [
     {
-      "$ref": "AppearancePlain",
+      "$ref": "core/appearance/definitions/plain/AppearancePlain",
       "name": "plain"
     },
     {
-      "$ref": "AppearanceControl",
+      "$ref": "core/appearance/definitions/AppearanceControl",
       "name": "control"
     },
     {
-      "$ref": "AppearanceSelectable",
+      "$ref": "core/appearance/definitions/AppearanceSelectable",
       "name": "selectable"
     },
     {
-      "$ref": "AppearanceFocusable",
+      "$ref": "core/appearance/definitions/AppearanceFocusable",
       "name": "focusable"
     }
   ]

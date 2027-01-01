@@ -48,7 +48,7 @@
     },
     {
       "name": "content",
-      "$ref": "ScrollListContent",
+      "$ref": "components/scrollList/definitions/content/ScrollListContent",
       "required": true,
       "description": "Содержимое: раскладка вдоль оси прокрутки и элементы"
     }

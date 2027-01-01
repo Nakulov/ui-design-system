@@ -11,7 +11,7 @@
       "sample": 2
     },
     {
-      "$ref": "ScrollListGridSpanMode",
+      "$ref": "components/scrollList/definitions/gridElement/span/ScrollListGridSpanMode",
       "inline": true
     }
   ]

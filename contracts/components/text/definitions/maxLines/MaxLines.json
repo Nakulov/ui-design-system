@@ -11,7 +11,7 @@
       "sample": 2
     },
     {
-      "$ref": "MaxLinesMode",
+      "$ref": "components/text/definitions/maxLines/MaxLinesMode",
       "inline": true
     }
   ]

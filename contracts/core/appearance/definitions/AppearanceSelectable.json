@@ -5,13 +5,13 @@
   "properties": [
     {
       "name": "unselected",
-      "$ref": "AppearanceControl",
+      "$ref": "core/appearance/definitions/AppearanceControl",
       "required": true,
       "description": "Оформление невыбранного компонента"
     },
     {
       "name": "selected",
-      "$ref": "AppearanceControl",
+      "$ref": "core/appearance/definitions/AppearanceControl",
       "required": true,
       "description": "Оформление выбранного компонента"
     }

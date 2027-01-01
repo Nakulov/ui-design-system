@@ -1,5 +1,5 @@
 {
-  "$ref": "ColorPalette",
+  "$ref": "themes/default/ColorPalette",
   "valueType": "color",
   "modes": [
     {

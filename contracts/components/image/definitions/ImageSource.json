@@ -4,12 +4,12 @@
   "description": "Источник изображения: ресурс показывается сразу, удалённая картинка загружается",
   "oneOf": [
     {
-      "$ref": "ImageResource",
+      "$ref": "components/image/definitions/resource/ImageResource",
       "name": "resource",
       "description": "Ресурс темы или приложения: показывается сразу, без загрузки"
     },
     {
-      "$ref": "ImageRemote",
+      "$ref": "components/image/definitions/remote/ImageRemote",
       "name": "remote"
     }
   ]

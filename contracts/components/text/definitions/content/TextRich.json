@@ -7,7 +7,7 @@
       "name": "spans",
       "type": "array",
       "items": {
-        "$ref": "TextSpan"
+        "$ref": "components/text/definitions/content/span/TextSpan"
       },
       "required": true,
       "description": "Фрагменты в порядке следования"

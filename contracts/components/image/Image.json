@@ -40,7 +40,7 @@
   "properties": [
     {
       "name": "source",
-      "$ref": "ImageSource",
+      "$ref": "components/image/definitions/ImageSource",
       "required": true,
       "description": "Что показать: ресурс, доступный сразу, или картинку, которая загружается"
     }

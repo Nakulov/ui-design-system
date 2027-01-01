@@ -5,19 +5,19 @@
   "properties": [
     {
       "name": "default",
-      "$ref": "AppearancePlain",
+      "$ref": "core/appearance/definitions/plain/AppearancePlain",
       "required": true,
       "description": "Обычное состояние"
     },
     {
       "name": "focused",
-      "$ref": "AppearancePlain",
+      "$ref": "core/appearance/definitions/plain/AppearancePlain",
       "required": true,
       "description": "Компонент в фокусе: например, в поле ввода установлен курсор"
     },
     {
       "name": "disabled",
-      "$ref": "AppearancePlain",
+      "$ref": "core/appearance/definitions/plain/AppearancePlain",
       "required": true,
       "description": "Недоступное состояние"
     }

@@ -3,7 +3,7 @@
   "type": "enum",
   "description": "Именованные уровни приподнятости",
   "valueType": {
-    "$ref": "ElevationStyle"
+    "$ref": "foundation/elevation/definitions/ElevationStyle"
   },
   "values": [
     {

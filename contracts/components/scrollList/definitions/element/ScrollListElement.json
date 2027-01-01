@@ -4,12 +4,12 @@
   "description": "Элемент списка: заголовок или обычный элемент",
   "oneOf": [
     {
-      "$ref": "ScrollListHeader",
+      "$ref": "components/scrollList/definitions/element/ScrollListHeader",
       "name": "header",
       "description": "Заголовок раздела: прилипает к началу окна, пока виден его раздел"
     },
     {
-      "$ref": "ScrollListItem",
+      "$ref": "components/scrollList/definitions/element/ScrollListItem",
       "name": "item"
     }
   ]

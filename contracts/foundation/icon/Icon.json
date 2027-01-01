@@ -3,7 +3,7 @@
   "type": "role",
   "description": "Символ — одноцветный векторный рисунок. Имена символов и рисунки задаёт продукт в своей теме. Цвет задаёт место использования, размер — собственный размер рисунка или раскладка",
   "valueType": {
-    "$ref": "IconValue"
+    "$ref": "foundation/icon/definitions/IconValue"
   },
   "releaseVersions": {
     "figma": "released",

@@ -5,7 +5,7 @@
   "properties": [
     {
       "name": "sizing",
-      "$ref": "LayoutSizing",
+      "$ref": "core/layout/definitions/dimension/LayoutSizing",
       "required": true,
       "description": "Способ задания размера: по содержимому, по доступному пространству или фиксированный"
     },

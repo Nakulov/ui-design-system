@@ -5,7 +5,7 @@
   "properties": [
     {
       "name": "background",
-      "$ref": "AppearanceFill",
+      "$ref": "core/appearance/definitions/plain/AppearanceFill",
       "required": false,
       "sample": {
         "solid": "surface2"
@@ -26,13 +26,13 @@
     },
     {
       "name": "stroke",
-      "$ref": "AppearanceStroke",
+      "$ref": "core/appearance/definitions/plain/AppearanceStroke",
       "required": false,
       "description": "Внутренняя обводка. Если не задана, обводки нет"
     },
     {
       "name": "overlay",
-      "$ref": "AppearanceFill",
+      "$ref": "core/appearance/definitions/plain/AppearanceFill",
       "required": false,
       "sample": {
         "solid": "overlayPressed"

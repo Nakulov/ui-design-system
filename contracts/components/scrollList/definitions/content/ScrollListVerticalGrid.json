@@ -5,7 +5,7 @@
   "properties": [
     {
       "name": "columns",
-      "$ref": "ScrollListGridTracks",
+      "$ref": "components/scrollList/definitions/ScrollListGridTracks",
       "required": true,
       "description": "Колонки: фиксированное число или минимальная ширина колонки"
     },
@@ -27,7 +27,7 @@
       "name": "children",
       "type": "array",
       "items": {
-        "$ref": "ScrollListGridElement"
+        "$ref": "components/scrollList/definitions/gridElement/ScrollListGridElement"
       },
       "required": false,
       "description": "Элементы в порядке модели. Если не заданы, сетка пустая"

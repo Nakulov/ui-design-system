@@ -10,37 +10,37 @@
   },
   "oneOf": [
     {
-      "$ref": "EventData",
+      "$ref": "core/event/definitions/EventData",
       "name": "click",
       "description": "Нажатие"
     },
     {
-      "$ref": "EventData",
+      "$ref": "core/event/definitions/EventData",
       "name": "longPress",
       "description": "Долгое нажатие; click после него не приходит"
     },
     {
-      "$ref": "EventData",
+      "$ref": "core/event/definitions/EventData",
       "name": "change",
       "description": "Изменился текст поля ввода"
     },
     {
-      "$ref": "EventData",
+      "$ref": "core/event/definitions/EventData",
       "name": "submit",
       "description": "Нажата клавиша Return в однострочном поле ввода"
     },
     {
-      "$ref": "EventData",
+      "$ref": "core/event/definitions/EventData",
       "name": "focus",
       "description": "Поле ввода получило фокус"
     },
     {
-      "$ref": "EventData",
+      "$ref": "core/event/definitions/EventData",
       "name": "unfocus",
       "description": "Поле ввода потеряло фокус"
     },
     {
-      "$ref": "EventData",
+      "$ref": "core/event/definitions/EventData",
       "name": "reachEnd",
       "description": "Список долистали до конца"
     }

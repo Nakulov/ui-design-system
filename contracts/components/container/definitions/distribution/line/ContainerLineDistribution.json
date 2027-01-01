@@ -4,11 +4,11 @@
   "description": "Распределение строк или колонок при переносе. Положение группы строк задаёт alignment",
   "oneOf": [
     {
-      "$ref": "ContainerLinePacked",
+      "$ref": "components/container/definitions/distribution/line/ContainerLinePacked",
       "name": "packed"
     },
     {
-      "$ref": "ContainerDistributionMode",
+      "$ref": "components/container/definitions/distribution/ContainerDistributionMode",
       "inline": true
     }
   ]

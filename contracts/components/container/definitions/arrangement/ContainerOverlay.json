@@ -5,13 +5,13 @@
   "properties": [
     {
       "name": "horizontal",
-      "$ref": "ContainerHorizontalAlignment",
+      "$ref": "components/container/definitions/alignment/ContainerHorizontalAlignment",
       "required": true,
       "description": "Положение детей по горизонтали"
     },
     {
       "name": "vertical",
-      "$ref": "ContainerVerticalAlignment",
+      "$ref": "components/container/definitions/alignment/ContainerVerticalAlignment",
       "required": true,
       "description": "Положение детей по вертикали"
     }

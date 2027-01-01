@@ -5,31 +5,31 @@
   "properties": [
     {
       "name": "origin",
-      "$ref": "ImageOrigin",
+      "$ref": "components/image/definitions/remote/ImageOrigin",
       "required": true,
       "description": "Откуда загрузить картинку"
     },
     {
       "name": "scale",
-      "$ref": "ImageScale",
+      "$ref": "components/image/definitions/remote/ImageScale",
       "required": true,
       "description": "Как картинка заполняет компонент; размер компонента не меняется"
     },
     {
       "name": "alignment",
-      "$ref": "ImageAlignment",
+      "$ref": "components/image/definitions/remote/ImageAlignment",
       "required": true,
       "description": "Положение картинки в компоненте: при fit — где остаются поля, при crop — какая часть сохраняется"
     },
     {
       "name": "placeholder",
-      "$ref": "ImageResource",
+      "$ref": "components/image/definitions/resource/ImageResource",
       "required": false,
       "description": "Что показать, пока картинка загружается: ресурс в собственном размере по центру. Если не задано, компонент пуст, виден фон из appearance"
     },
     {
       "name": "error",
-      "$ref": "ImageResource",
+      "$ref": "components/image/definitions/resource/ImageResource",
       "required": false,
       "description": "Что показать, если картинка не загрузилась: ресурс в собственном размере по центру. Если не задано, показывается placeholder"
     }
