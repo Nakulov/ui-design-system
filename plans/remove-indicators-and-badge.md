@@ -269,7 +269,7 @@ PR 5 — компонент `Badge`:
 - PR 1: образцы, экран и пресеты обходятся без индикаторов и `Badge`
   - [x] Задача 1: Счётчики и метки собраны из `Container` и `Text`
   - [x] Задача 2: Пресет `ImageIndicator` удалён
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: у `Component` нет поля `indicators`
   - [ ] Задача 3: Поле `indicators` удалено из базовой модели
   - [ ] Приёмка
@@ -382,21 +382,21 @@ PR 5 — компонент `Badge`:
 - [x] 9. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `525 passed`, порог покрытия пройден
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! git grep -n "ImageIndicator" -- ":!plans"` — ничего не найдено
-- [ ] Запустить `! git grep -n "Badge" -- screens figma contracts/components/container/samples/ContainerTagCloudSample.json` — ничего не найдено
-- [ ] Что даёт этот PR — проверено: на `Badge` и индикаторы не ссылаются экран, именованные образцы других компонентов, элементы документации и пресеты
-- [ ] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR:
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `525 passed`, порог покрытия пройден
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! git grep -n "ImageIndicator" -- ":!plans"` — ничего не найдено
+- [x] Запустить `! git grep -n "Badge" -- screens figma contracts/components/container/samples/ContainerTagCloudSample.json` — ничего не найдено
+- [x] Что даёт этот PR — проверено: на `Badge` и индикаторы не ссылаются экран, именованные образцы других компонентов, элементы документации и пресеты
+- [x] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR — ✋ вручную: не автоматизируется, проверяет человек:
   - собрать компоненты — Component Set `ImageIndicator` удалён, предупреждения только о его вариантах; собрать ещё раз — без предупреждений;
   - экран `androidMessages`: у аватара нет точки; «3» — круг, «99+» — таблетка; у второго и третьего чата справа от сообщения ничего нет;
   - страница `Samples`: шесть меток `ContainerTagCloudSample` переносятся на следующую строку;
