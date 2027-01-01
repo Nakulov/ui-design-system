@@ -44,43 +44,43 @@ text/
 
 ```text
 // Запрещено — README в корне, ссылка на образец от корня
-badge/
-  Badge.json
-  README.md          [Счётчик](samples/BadgeCountSample.json)
+image/
+  Image.json
+  README.md          [Символ](samples/ImageIconSample.json)
 
 // Разрешено
-badge/
-  Badge.json
+image/
+  Image.json
   docs/
-    README.md        [Счётчик](../samples/BadgeCountSample.json)
+    README.md        [Символ](../samples/ImageIconSample.json)
   samples/
-    BadgeCountSample.json
+    ImageIconSample.json
 ```
 
 ### CTR-LAYOUT-3. Образец — `<ГлавныйКонтракт><Случай>Sample.json`, сгенерированный — `<ГлавныйКонтракт>SampleMin.json` и `<ГлавныйКонтракт>SampleMax.json`
 Почему: имя образца уникально во всём репозитории, как имя контракта: в поиске по имени, на вкладках IDE и в сообщениях валидатора файлы различимы. Префикс — имя главного контракта, а не каталога; суффикс `Sample` отличает образец от внутреннего типа в UpperCamelCase.
 Проверка: `validate.py` — нет сгенерированного образца; ревью — имя именованного образца и его уникальность
-- Ссылка на образец в `docs.json`, `figma.json` и в наборе плагина — путь от корня репозитория: `contracts/components/badge/samples/BadgeCountSample.json` ([Примеры компонентов](../figma/manifest.md#примеры-компонентов), [Сэмплы `figma.json`](../figma/figma-json.md#сэмплы)). В README — относительная ссылка `../samples/<имя>.json` (CTR-LAYOUT-2).
+- Ссылка на образец в `docs.json`, `figma.json` и в наборе плагина — путь от корня репозитория: `contracts/components/image/samples/ImageIconSample.json` ([Примеры компонентов](../figma/manifest.md#примеры-компонентов), [Сэмплы `figma.json`](../figma/figma-json.md#сэмплы)). В README — относительная ссылка `../samples/<имя>.json` (CTR-LAYOUT-2).
 
 ```text
 // Запрещено — имя повторяется в других сущностях, префикс — каталог
-badge/samples/
-  count.json
+image/samples/
+  icon.json
   max.json
-  badgeCount.json
+  imageIcon.json
 
 // Разрешено
-badge/samples/
-  BadgeCountSample.json
-  BadgeSampleMin.json
-  BadgeSampleMax.json
+image/samples/
+  ImageIconSample.json
+  ImageSampleMin.json
+  ImageSampleMax.json
 ```
 
 ### CTR-LAYOUT-4. Каталог в `definitions/` — одна зона ответственности
 Сужает `COM-PKG-1` для внутренних типов сущности. Пакет Kotlin — путь каталога в нижнем регистре ([Типы в коде](format.md#типы-в-коде)): `distribution/horizontal/` — `…container.definitions.distribution.horizontal`.
 Почему: по каталогу видно, где искать внутренний тип и что заденет правка; в плоском `definitions/` Container шестнадцать файлов трёх зон, и зону приходится выяснять по имени каждого.
 Проверка: `validate.py` — в `definitions/` только `<Имя>.json` и каталоги в `lowerCamelCase`; ревью — зоны, имена по зоне, число файлов
-- Каталог заводится, только если делит внутренние типы своего уровня хотя бы на две зоны и в нём два файла или больше. Зона одна — уровень плоский при любом числе файлов: `badge/definitions/`, `spacing/definitions/`.
+- Каталог заводится, только если делит внутренние типы своего уровня хотя бы на две зоны и в нём два файла или больше. Зона одна — уровень плоский при любом числе файлов: `padding/definitions/`, `spacing/definitions/`.
 - `oneOf` лежит вместе со своими видами: `arrangement/` — `ContainerArrangement` и пять видов раскладки.
 - Внутренний тип, которым пользуется один контракт, лежит с ним; общее — уровнем выше, где сходятся его пользователи: `ScrollListGridTracks` — в корне `definitions/`, им пользуются обе сетки.
 - Общие внутренние типы одного назначения — каталог по назначению: `alignment/` — три выравнивания Container.

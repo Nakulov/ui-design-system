@@ -84,7 +84,7 @@ internal class DeclarationLinker(
             }
     }
 
-    // У набора с вариантами — взаимодействие; у пустого (`BadgeEvent`) — нет.
+    // У набора с вариантами — взаимодействие; у пустого — нет.
     private fun makeSubsetTypes(
         owner: ContractSource,
         open: Name,

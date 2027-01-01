@@ -11,13 +11,13 @@
 
 ## Идентификаторы
 
-1. Идентификатор контракта — путь его файла от `contracts/` без `.json`, например `components/badge/Badge` и
-   `components/badge/definitions/BadgeContent`; у внутреннего контракта темы — путь от корня репозитория без
+1. Идентификатор контракта — путь его файла от `contracts/` без `.json`, например `components/image/Image` и
+   `components/image/definitions/ImageSource`; у внутреннего контракта темы — путь от корня репозитория без
    `.json`, например `themes/default/ColorPalette` ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)). Он
    совпадает с ключом `ref` в `sharedPluginData` объектов Figma ([Идентификация объектов](../figma/update.md#идентификация-объектов)).
 2. Вариант или символ указывается после `#`: `themes/default/ColorPalette#gold68`, `foundation/icon/Icon#close`.
    Sample — файл из каталога `samples/` сущности — указывается не через `#`, а путём файла от корня репозитория,
-   например `contracts/components/badge/samples/BadgeCountSample.json` ([Образцы](#образцы)).
+   например `contracts/components/image/samples/ImageIconSample.json` ([Образцы](#образцы)).
 
 ## Структура
 
@@ -27,7 +27,7 @@
   "source": { "commit": "48bcb86f…", "committedAt": "2026-10-26T11:40:00+03:00", "branch": "dev", "dirty": false },
   "theme": "default",
   "contracts": {
-    "components/badge/Badge": { "name": "Badge", "extends": "core/component/Component", "…": "…" }
+    "components/image/Image": { "name": "Image", "extends": "core/component/Component", "…": "…" }
   },
   "values": {
     "foundation/color/ColorRole": {
@@ -39,11 +39,11 @@
   },
   "figma": { "foundation/spacing/Spacing": { "scopes": ["GAP"] } },
   "frames": ["components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"],
-  "samples": { "contracts/components/badge/samples/BadgeCountSample.json": { "owner": "components/badge/Badge", "model": { "Badge": { "…": "…" } } } },
+  "samples": { "contracts/components/image/samples/ImageIconSample.json": { "owner": "components/image/Image", "model": { "Image": { "…": "…" } } } },
   "screens": { "androidMessages": { "Container": { "…": "…" } } },
   "presets": { "figma/presets/IconButton": { "name": "IconButton", "root": "components/pressable/Pressable", "…": "…" } },
   "icons": { "foundation/icon/Icon#close": { "svg": "<svg …>", "mirrored": false } },
-  "texts": { "components/badge/Badge": { "Когда использовать": "…", "Поведение": "…" } },
+  "texts": { "components/image/Image": { "Когда использовать": "…", "Поведение": "…" } },
   "documentation": { "figma/documentation/elements/heading": { "holes": { "…": "…" }, "model": { "Text": { "…": "…" } } } },
   "manifests": { "core/layout/Layout": { "sections": [ { "id": "overview", "type": "overview" } ] } },
   "checklist": { "items": [ { "number": 1, "kind": "auto", "text": "…", "appliesTo": ["component", "foundation", "core"] } ] }
@@ -93,7 +93,7 @@
 ### Образцы
 
 1. Ключ — путь файла сэмпла от корня репозитория ([CTR-LAYOUT-3](../contracts/layout.md)), например
-   `contracts/components/badge/samples/BadgeCountSample.json`: та же строка, что в ссылках на сэмплы в манифестах и
+   `contracts/components/image/samples/ImageIconSample.json`: та же строка, что в ссылках на сэмплы в манифестах и
    `figma.json`, поэтому плагин берёт sample по ссылке как есть.
 2. Значение — `{ "owner": "<идентификатор публичного контракта сущности>", "model": <модель из файла без изменений> }`,
    включая сгенерированные `<Контракт>SampleMin` и `<Контракт>SampleMax`. `owner` нужен плагину для строк страницы Samples: из пути
