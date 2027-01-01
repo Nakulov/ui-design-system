@@ -274,7 +274,7 @@ PR 5 — компонент `Badge`:
   - [x] Задача 3: Поле `indicators` удалено из базовой модели
   - [x] Приёмка
 - PR 3: плагин и проверки не знают об индикаторах
-  - [ ] Задача 4: Плагин рисует без индикаторов
+  - [x] Задача 4: Плагин рисует без индикаторов
   - [ ] Задача 5: Проверка и чеклист без индикаторов
   - [ ] Приёмка
 - PR 4: примеры в правилах и тестах называют остающиеся компоненты
@@ -487,23 +487,24 @@ PR 5 — компонент `Badge`:
 
 Тест: новых нет — удаление ветки, которой после PR 2 не соответствует ни одна модель; `corners.test.ts` удаляется вместе с `corners.ts`.
 
-- [ ] 1. `node.ts` — удалить строку 7 (`import { drawIndicated } from "./indicators.ts";`), конец `drawNode` после вычисления `at`:
+- [x] 1. `node.ts` — удалить строку 7 (`import { drawIndicated } from "./indicators.ts";`), конец `drawNode` после вычисления `at`:
   ```ts
       if (name === "preset") return drawPreset(data, spot, run, at);
       const node = registered(name, data, at, spot, run);
       if (node === undefined) return undefined;
-      return drawComponent(node, run);
+      const drawn = await drawComponent(node, run);
+      return drawn;
   }
   ```
-- [ ] 2. `model.ts` — удалить строки 56–62 (типы `Anchor` и `Indicator` с комментариями) и поле `indicators?: Indicator[];` у `Base`.
-- [ ] 3. `imageForm.ts` — вместо строки 3 (`import type { Size } …`):
+- [x] 2. `model.ts` — удалить строки 56–62 (типы `Anchor` и `Indicator` с комментариями) и поле `indicators?: Indicator[];` у `Base`.
+- [x] 3. `imageForm.ts` — вместо строки 3 (`import type { Size } …`):
   ```ts
 
   /** Размер слоя или картинки. */
   export type Size = { width: number; height: number };
   ```
   После шапки файла — одна пустая строка, затем `Size`, затем `Axes`.
-- [ ] 4. `image.ts` — удалить строку 7 (`import type { Size } from "../../drawing/corners.ts";`), импорт из `./imageForm.ts`:
+- [x] 4. `image.ts` — удалить строку 7 (`import type { Size } from "../../drawing/corners.ts";`), импорт из `./imageForm.ts`:
   ```ts
   import {
       iconFit,
@@ -515,8 +516,8 @@ PR 5 — компонент `Badge`:
       type Size,
   } from "./imageForm.ts";
   ```
-- [ ] 5. Запустить `git rm figma-plugin/src/render/drawing/indicators.ts figma-plugin/src/render/drawing/cutout.ts figma-plugin/src/render/drawing/corners.ts figma-plugin/src/render/drawing/corners.test.ts` — четыре файла удалены.
-- [ ] 6. Документация:
+- [x] 5. Запустить `git rm figma-plugin/src/render/drawing/indicators.ts figma-plugin/src/render/drawing/cutout.ts figma-plugin/src/render/drawing/corners.ts figma-plugin/src/render/drawing/corners.test.ts` — четыре файла удалены.
+- [x] 6. Документация:
   - `docs/project/figma/render.md:58` — убрать последнее предложение ячейки («У модели с индикаторами…»):
     ```markdown
     | `id` | `sharedPluginData`, пространство имён `uiContracts`, ключ `id`, и имя слоя `<Компонент> · <id>` (без `id` — `<Компонент>`), в том числе экземпляра. |
@@ -528,9 +529,9 @@ PR 5 — компонент `Badge`:
     ```markdown
     ребёнка (`children[1]`) или часть тела (`text`, `icon`, `image`, `overlay`);
     ```
-- [ ] 7. Запустить `npm --prefix figma-plugin run format` — код выхода 0.
-- [ ] 8. Запустить `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run build` — код выхода 0, `ℹ fail 0`.
-- [ ] 9. Коммит.
+- [x] 7. Запустить `npm --prefix figma-plugin run format` — код выхода 0.
+- [x] 8. Запустить `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run build` — код выхода 0, `ℹ fail 0`.
+- [x] 9. Коммит.
 
 ### Задача 5: Проверка и чеклист без индикаторов
 - Изменить: `tools/validation/check_figma.py:200`, `tests/test_check_figma.py:214`

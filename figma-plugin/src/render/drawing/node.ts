@@ -4,7 +4,6 @@ import type { Box } from "../core/layout.ts";
 import { firstEntry, isBase } from "../core/model.ts";
 import { drawBody } from "./body.ts";
 import type { RenderContext } from "./component.ts";
-import { drawIndicated } from "./indicators.ts";
 import { DRAWN_AS_BODY, drawInstance } from "./instance.ts";
 import { attach, claim, keptOf, removeLeftovers, resetBody, take } from "./layers.ts";
 import { drawPreset } from "./preset.ts";
@@ -85,9 +84,6 @@ export async function drawNode(entry: unknown, spot: Spot, run: Run): Promise<Bo
     if (name === "preset") return drawPreset(data, spot, run, at);
     const node = registered(name, data, at, spot, run);
     if (node === undefined) return undefined;
-    const indicated = node.model.indicators !== undefined && node.model.indicators.length > 0;
-    const drawn = indicated
-        ? await drawIndicated(node, run, (inner, place) => drawNode(inner, place, run))
-        : await drawComponent(node, run);
+    const drawn = await drawComponent(node, run);
     return drawn;
 }
