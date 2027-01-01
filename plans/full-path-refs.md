@@ -218,7 +218,7 @@
   - [x] Задача 1: Контракты и значения — ссылки полным путём
   - [x] Задача 2: `figma.json` и `docs.json` — `$ref` идентификатором
   - [x] Задача 3: `tools/` — ссылка только идентификатором
-  - [ ] Задача 4: `Registry.resolve` без контракта
+  - [x] Задача 4: `Registry.resolve` без контракта
   - [ ] Задача 5: Генератор Kotlin — поиск только по идентификатору
   - [ ] Задача 6: Правила и справочник — ссылка полным путём
   - [ ] Приёмка
@@ -576,7 +576,7 @@
 
 Вид — рефакторинг без изменения поведения: тесты не вызывают эти функции напрямую, поведение держат существующие тесты (`pytest` зелёный до и после); проверка неиспользуемых параметров — `ruff check` (`ARG001`, `ARG002`, `B007`).
 
-- [ ] 1. `tools/registry/contracts.py`:
+- [x] 1. `tools/registry/contracts.py`:
   ```python
       def resolve(self, ref):  # noqa: ANN001, ANN201, D102
           return self.by_id.get(ref) if isinstance(ref, str) else None
@@ -646,7 +646,7 @@
   и ниже в ней `kind = self.resolve(items["$ref"]) if "$ref" in items else items["type"]`;
   строка 785: `prop["name"]: self.resolve(prop.get("$ref"))`;
   `state_trees` (818), `nested` (864), `objects` (896) — цикл `for prop in self.properties(kind):` и `self.resolve(…)` без первого аргумента (`target = self.resolve(prop.get("$ref"))`; `target = self.resolve(prop.get("$ref") or prop.get("items", {}).get("$ref"))`; `target = self.resolve(ref)`).
-- [ ] 2. `tools/validation/check_contracts.py`:
+- [x] 2. `tools/validation/check_contracts.py`:
   - строка 70: `targets = [repo.registry.resolve(ref) for ref in refs]`;
   - строка 138: `targets = [registry.resolve(element.get("$ref")) for _, element in elements]`;
   - строка 186: `target = registry.resolve(prop["items"].get("$ref"))`;
@@ -678,7 +678,7 @@
         return registry.resolve(ref)
     ```
   - `_narrowed_variant_messages` и `_result_messages` теряют параметр `base` (он шёл только в `_field_target`) — вместе с аргументом в их вызовах.
-- [ ] 3. `tools/validation/check_values.py:161-164`:
+- [x] 3. `tools/validation/check_values.py:161-164`:
   ```python
       props = {
           prop["name"]: repo.registry.resolve(prop.get("$ref")) or prop.get("type")
@@ -700,9 +700,9 @@
   - `_mapping(registry: Registry, prop: dict[str, Json])` — `target = registry.primitive(prop)`.
   `tools/validation/check_releases.py:106`: `target = registry.resolve(level.ref)`.
   `tools/generation/samples.py`: `for prop in registry.properties(kind):`; `item = registry.resolve(items["$ref"]) if "$ref" in items else items["type"]`; `target = registry.resolve(prop["$ref"]) if "$ref" in prop else prop["type"]`.
-- [ ] 4. Запустить `ruff check` — `All checks passed!`. Находка `ARG001`/`ARG002`/`B007`/`F841` — параметр или переменная освободились после шагов 1–3: удалить их вместе с аргументом во всех вызовах (`grep -rn "<имя функции>(" tools`) и запустить снова. Другие находки — разобраться до коммита.
-- [ ] 5. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0
-- [ ] 6. Коммит — «Registry.resolve — по идентификатору, без контракта»
+- [x] 4. Запустить `ruff check` — `All checks passed!`. Находка `ARG001`/`ARG002`/`B007`/`F841` — параметр или переменная освободились после шагов 1–3: удалить их вместе с аргументом во всех вызовах (`grep -rn "<имя функции>(" tools`) и запустить снова. Другие находки — разобраться до коммита.
+- [x] 5. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`; `pytest` — `N passed`, порог покрытия пройден; `python3 tools/validate.py` — код выхода 0
+- [x] 6. Коммит — «Registry.resolve — по идентификатору, без контракта»
 
 ### Задача 5: Генератор Kotlin — поиск только по идентификатору
 - Изменить: `<main>linking/ContractIndex.kt`, `<main>linking/ContractGraph.kt`, `<main>reading/ContractSource.kt`

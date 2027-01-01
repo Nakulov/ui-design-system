@@ -159,8 +159,8 @@ def _role_type_messages(
         yield f"режимов несколько: valueType {target.name} — не объект со свойствами-режимами {ROLE_FILES}"
         return
     props = {
-        prop["name"]: repo.registry.resolve(owner, prop.get("$ref")) or prop.get("type")
-        for owner, prop in repo.registry.declared_properties(expected)
+        prop["name"]: repo.registry.resolve(prop.get("$ref")) or prop.get("type")
+        for prop in repo.registry.properties(expected)
     }
     if set(props) != set(modes):
         yield f"режимы {', '.join(modes)} не совпадают со свойствами {expected.name}: {', '.join(props)} {ROLE_FILES}"

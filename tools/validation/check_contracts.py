@@ -66,7 +66,7 @@ def check_reference_cycles(repo: Repo) -> Iterator[Problem]:
         if contract.type != "base":
             refs = [prop.get("$ref") or prop.get("items", {}).get("$ref") for prop in _properties(contract)]
             refs += [element.get("$ref") for element in contract.data.get("oneOf", [])]
-            targets = [repo.registry.resolve(contract, ref) for ref in refs]
+            targets = [repo.registry.resolve(ref) for ref in refs]
             graph[contract.id] = {target.id for target in targets if target and target.type != "base"}
     for cycle in cycles(graph):
         yield Problem(
@@ -134,7 +134,7 @@ def check_variant_descriptions(repo: Repo) -> Iterator[Problem]:
     """
     registry = repo.registry
     elements = [(contract, element) for contract in registry for element in contract.data.get("oneOf", [])]
-    targets = [registry.resolve(contract, element.get("$ref")) for contract, element in elements]
+    targets = [registry.resolve(element.get("$ref")) for _, element in elements]
     uses = Counter(target.id for target in targets if target is not None)
     for (contract, element), target in zip(elements, targets, strict=True):
         if "$ref" in element and target is None:
@@ -182,7 +182,7 @@ def _properties(contract: Contract) -> list[dict[str, Json]]:
 def _property_messages(registry: Registry, contract: Contract) -> Iterator[str]:
     for prop in _properties(contract):
         if prop.get("uniqueVariants"):
-            target = registry.resolve(contract, prop["items"].get("$ref"))
+            target = registry.resolve(prop["items"].get("$ref"))
             if target is None or target.type != "oneOf":
                 yield (
                     f"«{prop['name']}»: uniqueVariants только у массива элементов oneOf "
@@ -191,7 +191,7 @@ def _property_messages(registry: Registry, contract: Contract) -> Iterator[str]:
         if "defaultsTo" in prop:
             yield from _defaults_to_messages(registry, contract, prop)
         if "default" in prop:
-            yield from _default_messages(registry, contract, prop)
+            yield from _default_messages(registry, prop)
         yield from _bound_messages(prop)
         if "notLessThan" in prop:
             yield from _not_less_than_messages(registry, contract, prop)
@@ -208,19 +208,19 @@ def _defaults_to_messages(registry: Registry, contract: Contract, prop: dict[str
         yield f"«{prop['name']}»: defaultsTo ссылается только на обязательное свойство {where}"
     elif "defaultsTo" in other:
         yield f"«{prop['name']}»: defaultsTo ссылается на «{other['name']}» с defaultsTo — цепочек нет {where}"
-    elif _kind(registry, contract, prop) != _kind(registry, contract, other):
+    elif _kind(registry, prop) != _kind(registry, other):
         yield (
             f"«{prop['name']}»: тип не совпадает с типом «{other['name']}» "
             "(defaultsTo, docs/project/contracts/format.md, «Свойства»)"
         )
 
 
-def _kind(registry: Registry, contract: Contract, prop: dict[str, Json]) -> tuple:
-    return prop.get("type"), prop.get("items"), registry.resolve(contract, prop.get("$ref"))
+def _kind(registry: Registry, prop: dict[str, Json]) -> tuple:
+    return prop.get("type"), prop.get("items"), registry.resolve(prop.get("$ref"))
 
 
-def _default_messages(registry: Registry, contract: Contract, prop: dict[str, Json]) -> Iterator[str]:
-    target = registry.resolve(contract, prop.get("$ref"))
+def _default_messages(registry: Registry, prop: dict[str, Json]) -> Iterator[str]:
+    target = registry.resolve(prop.get("$ref"))
     if prop.get("type") in ("array", "payload") or (target is not None and target.type == "base"):
         yield (
             f"«{prop['name']}»: default не указывается у array, ссылки на base и payload "
@@ -229,7 +229,7 @@ def _default_messages(registry: Registry, contract: Contract, prop: dict[str, Js
     elif target is not None and target.type == "role":
         yield f"«{prop['name']}»: default не указывается у ссылки на открытую шкалу: имена ролей задаёт продукт {ROLES}"
     else:
-        yield from registry.property_value_errors(contract, prop, prop["default"], f"«{prop['name']}».default")
+        yield from registry.property_value_errors(prop, prop["default"], f"«{prop['name']}».default")
 
 
 def _bound_messages(item: dict[str, Json]) -> Iterator[str]:
@@ -274,15 +274,15 @@ def _role_messages(registry: Registry, kind: str | Contract, item: dict[str, Jso
 
 def _not_less_than_messages(registry: Registry, contract: Contract, prop: dict[str, Json]) -> Iterator[str]:
     other = next((item for item in _properties(contract) if item["name"] == prop["notLessThan"]), None)
-    if other is None or other is prop or not _has_number(registry, contract, other):
+    if other is None or other is prop or not _has_number(registry, other):
         yield f"«{prop['name']}»: notLessThan — соседнее числовое свойство этого объекта {BOUNDS}"
-    if not _has_number(registry, contract, prop):
+    if not _has_number(registry, prop):
         yield f"«{prop['name']}»: notLessThan только у числа или oneOf с числовым вариантом {BOUNDS}"
 
 
-def _has_number(registry: Registry, contract: Contract, prop: dict[str, Json]) -> bool:
+def _has_number(registry: Registry, prop: dict[str, Json]) -> bool:
     """Свойство — число или `oneOf` с вариантом, который несёт число (format.md, «Границы чисел»)."""
-    kind = registry.primitive(contract, prop)
+    kind = registry.primitive(prop)
     if isinstance(kind, Contract):
         return kind.type == "oneOf" and any(registry.carries_number(variant) for variant in registry.variants(kind))
     return kind in NUMBERS
@@ -290,7 +290,7 @@ def _has_number(registry: Registry, contract: Contract, prop: dict[str, Json]) -
 
 def _variant_messages(registry: Registry, contract: Contract) -> Iterator[str]:
     for element in contract.data.get("oneOf", []):
-        target = registry.resolve(contract, element.get("$ref"))
+        target = registry.resolve(element.get("$ref"))
         if element.get("inline") and target and target.type != "enum":
             yield f"«{element['$ref']}»: inline ссылается только на enum {COMPOSITION}"
         yield from _bound_messages(element)
@@ -303,7 +303,7 @@ def _open_messages(registry: Registry, contract: Contract) -> Iterator[str]:
     if not contract.data.get("open"):
         return
     elements = contract.data["oneOf"]
-    targets = [registry.resolve(contract, element.get("$ref")) for element in elements]
+    targets = [registry.resolve(element.get("$ref")) for element in elements]
     first = targets[0]
     shaped = all("$ref" in element and not element.get("inline") for element in elements)
     if not shaped or first is None or first.type != "object" or any(target is not first for target in targets):
@@ -317,7 +317,7 @@ def _shared_value_messages(registry: Registry, contract: Contract) -> Iterator[s
     if kind is None:
         return
     for element in contract.data["oneOf"]:
-        target = registry.resolve(contract, element.get("$ref"))
+        target = registry.resolve(element.get("$ref"))
         if element.get("inline"):
             if target is not None and target.type == "enum" and _scale_kind(registry, target) != kind:
                 yield (
@@ -339,7 +339,7 @@ def _carries_value(registry: Registry, target: Contract | None, kind: str | Cont
     if len(props) != 1 or props[0]["name"] != "value" or not props[0].get("required"):
         return False
     prop = props[0]
-    return (registry.resolve(target, prop["$ref"]) if "$ref" in prop else prop.get("type")) == kind
+    return (registry.resolve(prop["$ref"]) if "$ref" in prop else prop.get("type")) == kind
 
 
 def _hint_messages(registry: Registry, contract: Contract) -> Iterator[str]:
@@ -348,7 +348,7 @@ def _hint_messages(registry: Registry, contract: Contract) -> Iterator[str]:
         yield from registry.value_errors(contract.data["sample"], contract, "sample")
     for prop in _properties(contract):
         if "sample" in prop:
-            yield from registry.property_value_errors(contract, prop, prop["sample"], f"«{prop['name']}».sample")
+            yield from registry.property_value_errors(prop, prop["sample"], f"«{prop['name']}».sample")
     for element in contract.data.get("oneOf", []):
         if "sample" in element:
             at = f"«{element['name']}».sample"
@@ -389,9 +389,9 @@ def _override_messages(registry: Registry, contract: Contract, base: Contract) -
             yield f"overrides: «{item['name']}» — не поле базовой модели {base.name} {where}"
             continue
         if "variants" in item:
-            yield from _narrowed_variant_messages(registry, base, prop, where)
+            yield from _narrowed_variant_messages(registry, prop, where)
         if "results" in item:
-            yield from _result_messages(registry, base, prop, item, where)
+            yield from _result_messages(registry, prop, item, where)
         if "default" in item:
             if not prop["required"]:
                 yield (
@@ -399,23 +399,23 @@ def _override_messages(registry: Registry, contract: Contract, base: Contract) -
                     "(docs/project/contracts/format.md, «Свойства»)"
                 )
             else:
-                yield from _default_messages(registry, base, prop)
+                yield from _default_messages(registry, prop)
 
 
 def _open_field_messages(registry: Registry, contract: Contract, base: Contract) -> Iterator[str]:
     """Поле базовой модели с открытым `oneOf` каждый компонент уточняет `variants`."""
     narrowed = {item["name"] for item in contract.data.get("overrides", []) if "variants" in item}
     for prop in base.data["properties"]:
-        target = _field_target(registry, base, prop)
+        target = _field_target(registry, prop)
         if target is not None and target.data.get("open") and prop["name"] not in narrowed:
             yield (
                 f"overrides: поле «{prop['name']}» не уточнено — перечисли варианты {target.name} или [] {COMPONENTS}"
             )
 
 
-def _narrowed_variant_messages(registry: Registry, base: Contract, prop: dict[str, Json], where: str) -> Iterator[str]:
+def _narrowed_variant_messages(registry: Registry, prop: dict[str, Json], where: str) -> Iterator[str]:
     """`variants` — у поля `enum` или `oneOf` либо массива их элементов, из вариантов типа; пустой — у массива."""
-    target = _field_target(registry, base, prop)
+    target = _field_target(registry, prop)
     if target is None or target.type not in ("enum", "oneOf"):
         yield f"overrides «{prop['name']}»: variants только у поля типа enum или oneOf {where}"
         return
@@ -427,11 +427,9 @@ def _narrowed_variant_messages(registry: Registry, base: Contract, prop: dict[st
             yield f"overrides «{prop['name']}»: «{name}» — не вариант {target.name}"
 
 
-def _result_messages(
-    registry: Registry, base: Contract, prop: dict[str, Json], item: dict[str, Json], where: str
-) -> Iterator[str]:
+def _result_messages(registry: Registry, prop: dict[str, Json], item: dict[str, Json], where: str) -> Iterator[str]:
     """`results` — у поля открытого `oneOf`, ключи — из `variants` уточнения."""
-    target = _field_target(registry, base, prop)
+    target = _field_target(registry, prop)
     if target is None or not target.data.get("open"):
         yield f"overrides «{prop['name']}»: results только у поля открытого oneOf {where}"
         return
@@ -440,10 +438,10 @@ def _result_messages(
             yield f"overrides «{prop['name']}»: results «{name}» — не из variants {where}"
 
 
-def _field_target(registry: Registry, owner: Contract, prop: dict[str, Json]) -> Contract | None:
+def _field_target(registry: Registry, prop: dict[str, Json]) -> Contract | None:
     """Контракт поля, у массива — его элементов (docs/project/contracts/format.md, «Массивы»)."""
     ref = prop["items"].get("$ref") if prop.get("type") == "array" else prop.get("$ref")
-    return registry.resolve(owner, ref)
+    return registry.resolve(ref)
 
 
 def _appearance_variants(registry: Registry, contract: Contract) -> list[str]:

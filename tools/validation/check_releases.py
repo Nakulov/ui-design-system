@@ -103,7 +103,7 @@ def _level_problems(
         own, reasons = _inherit(statuses, level.node.get("releaseVersions"))
         for reason in reasons:
             yield Problem(contract_path(contract), f"«{level.name}»: {reason}{source}")
-        target = registry.resolve(contract, level.ref)
+        target = registry.resolve(level.ref)
         if target and (level.inline or target.kind == "helper"):
             yield from _level_problems(registry, target, own, f"{contract.name}.{level.name}", seen)
 

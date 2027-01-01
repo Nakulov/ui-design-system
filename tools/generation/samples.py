@@ -81,7 +81,7 @@ def generate(registry, contract, mode):  # noqa: ANN001, ANN201, C901
             return PLACEHOLDERS[kind.type](name)
         if kind.type == "object":
             result = {}
-            for owner, prop in registry.declared_properties(kind):
+            for prop in registry.properties(kind):
                 if mode == "min" and (not prop["required"] or has_default(prop)):
                     continue
                 if "sample" in prop:
@@ -92,10 +92,10 @@ def generate(registry, contract, mode):  # noqa: ANN001, ANN201, C901
                         # (docs/project/contracts/format.md, «Запись значений», правило 5).
                         continue
                     items = prop["items"]
-                    item = registry.resolve(owner, items["$ref"]) if "$ref" in items else items["type"]
+                    item = registry.resolve(items["$ref"]) if "$ref" in items else items["type"]
                     result[prop["name"]] = [value(item, prop["name"], allowed=prop.get("variants"))]
                 else:
-                    target = registry.resolve(owner, prop["$ref"]) if "$ref" in prop else prop["type"]
+                    target = registry.resolve(prop["$ref"]) if "$ref" in prop else prop["type"]
                     # Уточнение overrides сужает варианты поля базовой модели
                     # (docs/project/contracts/format.md, «Компоненты и базовая модель»).
                     result[prop["name"]] = value(target, prop["name"], allowed=prop.get("variants"))
