@@ -211,15 +211,6 @@ def test_component_fields() -> None:
     ]
 
 
-def test_sample_with_indicators() -> None:
-    assert component({"sample": path("icon")}, samples={"icon": {"indicators": []}}) == [
-        (
-            f"{FIGMA}: sample: сэмпл {path('icon')} с индикаторами: они в Figma-компоненты не входят "
-            "(docs/project/figma/figma-json.md, «Сэмплы»)"
-        )
-    ]
-
-
 def test_sample_of_other_component() -> None:
     other = "contracts/components/text/samples/TextLabelSample.json"
 

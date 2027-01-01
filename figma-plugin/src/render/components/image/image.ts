@@ -4,7 +4,6 @@ import type { Id } from "../../../bundle.ts";
 import type { Box } from "../../core/layout.ts";
 import { isRecord, type Base, type Layout } from "../../core/model.ts";
 import type { ComponentRenderer, Kept, RenderContext, Target } from "../../drawing/component.ts";
-import type { Size } from "../../drawing/corners.ts";
 import { paint } from "../../foundation/color.ts";
 import { iconComponent, setIcon } from "../../foundation/icon.ts";
 import type { Color } from "../../foundation/token.ts";
@@ -16,6 +15,7 @@ import {
     type Axes,
     type ImageAlignment,
     type ImageScale,
+    type Size,
 } from "./imageForm.ts";
 
 /** Ресурс темы (contracts/components/image/definitions/resource/ImageResource.json). */

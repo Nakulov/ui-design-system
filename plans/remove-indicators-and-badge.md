@@ -274,9 +274,9 @@ PR 5 — компонент `Badge`:
   - [x] Задача 3: Поле `indicators` удалено из базовой модели
   - [x] Приёмка
 - PR 3: плагин и проверки не знают об индикаторах
-  - [ ] Задача 4: Плагин рисует без индикаторов
-  - [ ] Задача 5: Проверка и чеклист без индикаторов
-  - [ ] Приёмка
+  - [x] Задача 4: Плагин рисует без индикаторов
+  - [x] Задача 5: Проверка и чеклист без индикаторов
+  - [x] Приёмка
 - PR 4: примеры в правилах и тестах называют остающиеся компоненты
   - [ ] Задача 6: Тесты без имени `Badge`
   - [ ] Задача 7: Правила, схема и комментарии без `Badge`
@@ -487,23 +487,24 @@ PR 5 — компонент `Badge`:
 
 Тест: новых нет — удаление ветки, которой после PR 2 не соответствует ни одна модель; `corners.test.ts` удаляется вместе с `corners.ts`.
 
-- [ ] 1. `node.ts` — удалить строку 7 (`import { drawIndicated } from "./indicators.ts";`), конец `drawNode` после вычисления `at`:
+- [x] 1. `node.ts` — удалить строку 7 (`import { drawIndicated } from "./indicators.ts";`), конец `drawNode` после вычисления `at`:
   ```ts
       if (name === "preset") return drawPreset(data, spot, run, at);
       const node = registered(name, data, at, spot, run);
       if (node === undefined) return undefined;
-      return drawComponent(node, run);
+      const drawn = await drawComponent(node, run);
+      return drawn;
   }
   ```
-- [ ] 2. `model.ts` — удалить строки 56–62 (типы `Anchor` и `Indicator` с комментариями) и поле `indicators?: Indicator[];` у `Base`.
-- [ ] 3. `imageForm.ts` — вместо строки 3 (`import type { Size } …`):
+- [x] 2. `model.ts` — удалить строки 56–62 (типы `Anchor` и `Indicator` с комментариями) и поле `indicators?: Indicator[];` у `Base`.
+- [x] 3. `imageForm.ts` — вместо строки 3 (`import type { Size } …`):
   ```ts
 
   /** Размер слоя или картинки. */
   export type Size = { width: number; height: number };
   ```
   После шапки файла — одна пустая строка, затем `Size`, затем `Axes`.
-- [ ] 4. `image.ts` — удалить строку 7 (`import type { Size } from "../../drawing/corners.ts";`), импорт из `./imageForm.ts`:
+- [x] 4. `image.ts` — удалить строку 7 (`import type { Size } from "../../drawing/corners.ts";`), импорт из `./imageForm.ts`:
   ```ts
   import {
       iconFit,
@@ -515,8 +516,8 @@ PR 5 — компонент `Badge`:
       type Size,
   } from "./imageForm.ts";
   ```
-- [ ] 5. Запустить `git rm figma-plugin/src/render/drawing/indicators.ts figma-plugin/src/render/drawing/cutout.ts figma-plugin/src/render/drawing/corners.ts figma-plugin/src/render/drawing/corners.test.ts` — четыре файла удалены.
-- [ ] 6. Документация:
+- [x] 5. Запустить `git rm figma-plugin/src/render/drawing/indicators.ts figma-plugin/src/render/drawing/cutout.ts figma-plugin/src/render/drawing/corners.ts figma-plugin/src/render/drawing/corners.test.ts` — четыре файла удалены.
+- [x] 6. Документация:
   - `docs/project/figma/render.md:58` — убрать последнее предложение ячейки («У модели с индикаторами…»):
     ```markdown
     | `id` | `sharedPluginData`, пространство имён `uiContracts`, ключ `id`, и имя слоя `<Компонент> · <id>` (без `id` — `<Компонент>`), в том числе экземпляра. |
@@ -528,9 +529,9 @@ PR 5 — компонент `Badge`:
     ```markdown
     ребёнка (`children[1]`) или часть тела (`text`, `icon`, `image`, `overlay`);
     ```
-- [ ] 7. Запустить `npm --prefix figma-plugin run format` — код выхода 0.
-- [ ] 8. Запустить `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run build` — код выхода 0, `ℹ fail 0`.
-- [ ] 9. Коммит.
+- [x] 7. Запустить `npm --prefix figma-plugin run format` — код выхода 0.
+- [x] 8. Запустить `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run build` — код выхода 0, `ℹ fail 0`.
+- [x] 9. Коммит.
 
 ### Задача 5: Проверка и чеклист без индикаторов
 - Изменить: `tools/validation/check_figma.py:200`, `tests/test_check_figma.py:214`
@@ -538,8 +539,8 @@ PR 5 — компонент `Badge`:
 
 Тест: новых нет — проверка и её тест удаляются вместе: поле `indicators` в сэмпле теперь отклоняет сам контракт.
 
-- [ ] 1. `tests/test_check_figma.py` — удалить `test_sample_with_indicators` (строки 214–220) с пустыми строками после него.
-- [ ] 2. `check_figma.py`, `_sample_messages` — целиком; `_model` остаётся, его вызывают `_variant_value` и `_filled`:
+- [x] 1. `tests/test_check_figma.py` — удалить `test_sample_with_indicators` (строки 214–220) с пустыми строками после него.
+- [x] 2. `check_figma.py`, `_sample_messages` — целиком; `_model` остаётся, его вызывают `_variant_value` и `_filled`:
   ```python
   def _sample_messages(component: _Component, reference: str, at: str) -> Iterator[str]:
       """Сэмпл — файл из samples/ этого компонента.
@@ -555,34 +556,34 @@ PR 5 — компонент `Badge`:
       elif Path(reference) not in component.repo.files:
           yield f"{at}: нет сэмпла {reference}"
   ```
-- [ ] 3. `figma/releaseChecklist.json` — удалить пункт 11 (строки 101–108). Номера 12–15 не меняются.
-- [ ] 4. `docs/project/figma/checklist.md:34`:
+- [x] 3. `figma/releaseChecklist.json` — удалить пункт 11 (строки 101–108). Номера 12–15 не меняются.
+- [x] 4. `docs/project/figma/checklist.md:34`:
   ```markdown
   - У `Container`, `Pressable` и `ScrollList` нет пунктов об экземплярах и панели свойств: они всегда рисуются фреймом, Figma-компонента у них нет.
   ```
-- [ ] 5. `docs/project/figma/figma-json.md:89–90` — вместо двух строк одна, нумерация списка прежняя:
+- [x] 5. `docs/project/figma/figma-json.md:89–90` — вместо двух строк одна, нумерация списка прежняя:
   ```markdown
   1. Корень сэмпла — модель этого компонента.
   ```
-- [ ] 6. Запустить `ruff format` — код выхода 0.
-- [ ] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `524 passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
-- [ ] 8. Коммит.
+- [x] 6. Запустить `ruff format` — код выхода 0.
+- [x] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `524 passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
+- [x] 8. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `524 passed`, порог покрытия пройден
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `! git grep -n -i "indicator" -- ":!plans" ":!contracts/components/badge/docs"` — ничего не найдено; README `Badge` удаляется в PR 5
-- [ ] Запустить `! git grep -n -i "индикатор" -- ":!plans" ":!contracts/foundation/border"` — ничего не найдено
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
-- [ ] Что даёт этот PR — проверено: об индикаторах упоминает только README `Badge`
-- [ ] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR:
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `524 passed`, порог покрытия пройден
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `! git grep -n -i "indicator" -- ":!plans" ":!contracts/components/badge/docs"` — ничего не найдено; README `Badge` удаляется в PR 5
+- [x] Запустить `! git grep -n -i "индикатор" -- ":!plans" ":!contracts/foundation/border"` — ничего не найдено
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
+- [x] Что даёт этот PR — проверено: об индикаторах упоминает только README `Badge`
+- [x] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR: — ✋ вручную: не автоматизируется, проверяет человек
   - собрать компоненты, образцы и экраны — без предупреждений; экран `androidMessages` и страница `Samples` выглядят, как после PR 2;
   - собрать документацию — в Release Checklist компонента нет пункта об индикаторах, ручные отметки пунктов 12–15 на месте
 
