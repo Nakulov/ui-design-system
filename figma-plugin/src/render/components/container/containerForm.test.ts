@@ -104,5 +104,5 @@ test("pinned — не в потоке", () => {
 });
 
 test("вложенный пресет без layout — в потоке", () => {
-    assert.equal(inFlow(layoutOf({ preset: { ref: "figma/presets/ImageIndicator", axes: {} } })), true);
+    assert.equal(inFlow(layoutOf({ preset: { ref: "figma/presets/IconButton", axes: {} } })), true);
 });

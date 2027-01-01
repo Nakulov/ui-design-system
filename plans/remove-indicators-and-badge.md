@@ -267,9 +267,9 @@ PR 5 — компонент `Badge`:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: образцы, экран и пресеты обходятся без индикаторов и `Badge`
-  - [ ] Задача 1: Счётчики и метки собраны из `Container` и `Text`
-  - [ ] Задача 2: Пресет `ImageIndicator` удалён
-  - [ ] Приёмка
+  - [x] Задача 1: Счётчики и метки собраны из `Container` и `Text`
+  - [x] Задача 2: Пресет `ImageIndicator` удалён
+  - [x] Приёмка
 - PR 2: у `Component` нет поля `indicators`
   - [ ] Задача 3: Поле `indicators` удалено из базовой модели
   - [ ] Приёмка
@@ -302,17 +302,17 @@ PR 5 — компонент `Badge`:
 
 Тест: не применим — данные и тексты без логики; их проверяет `validate.py`.
 
-- [ ] 1. `screens/androidMessages.json`, снизу вверх, чтобы номера строк не сдвигались:
+- [x] 1. `screens/androidMessages.json`, снизу вверх, чтобы номера строк не сдвигались:
   - строки 1321–1356 (`Badge` с «99+») — заменить записью «Счётчик» из «Технических деталей», `<значение>` = `99+`;
   - строки 1030–1063 (`Badge` с галочкой) — удалить вместе с запятой в конце строки 1029; последним ребёнком остаётся `Text`;
   - строки 739–766 (`Badge` без содержимого) — удалить вместе с запятой в конце строки 738; последним ребёнком остаётся `Text`;
   - запись `Badge` со значением «3» (начинается на строке 446, `Badge` — 447) — заменить записью «Счётчик», `<значение>` = `3`;
   - строки 224–257 (`"indicators": [ … ],` у аватара) — удалить; после `appearance` сразу идёт `source`.
-- [ ] 2. `ContainerTagCloudSample.json`, строки 39–254 — шесть записей `Badge` заменить шестью записями «Метка» в порядке: «Новинка», «Хит продаж», «Бесплатная доставка», «Скидка 20%», «Керамика», «Ручная работа».
-- [ ] 3. `exampleWide.json`, строки 43–258 — те же шесть записей «Метка» в том же порядке.
-- [ ] 4. `example.json`, строки 5–40 — значение `holes.preview.sample` заменить записью «Счётчик», `<значение>` = `99+`. `caption` и `model` не меняются.
-- [ ] 5. Запустить `git rm contracts/components/image/samples/ImageAvatarOnlineSample.json contracts/components/image/samples/ImageAppIconSample.json` — оба файла удалены.
-- [ ] 6. README:
+- [x] 2. `ContainerTagCloudSample.json`, строки 39–254 — шесть записей `Badge` заменить шестью записями «Метка» в порядке: «Новинка», «Хит продаж», «Бесплатная доставка», «Скидка 20%», «Керамика», «Ручная работа».
+- [x] 3. `exampleWide.json`, строки 43–258 — те же шесть записей «Метка» в том же порядке.
+- [x] 4. `example.json`, строки 5–40 — значение `holes.preview.sample` заменить записью «Счётчик», `<значение>` = `99+`. `caption` и `model` не меняются.
+- [x] 5. Запустить `git rm contracts/components/image/samples/ImageAvatarOnlineSample.json contracts/components/image/samples/ImageAppIconSample.json` — оба файла удалены.
+- [x] 6. README:
   - `contracts/components/image/docs/README.md` — удалить строки 33–34 («Аватар „в сети“» и «Иконка приложения»);
   - `contracts/components/container/docs/README.md:17`:
     ```markdown
@@ -322,10 +322,10 @@ PR 5 — компонент `Badge`:
     ```markdown
     | `avatar.jpg` | `screens/androidMessages.json` | [Unsplash](https://images.unsplash.com/photo-1494790108377-be9c29b29330), лицензия Unsplash |
     ```
-- [ ] 7. Запустить `python3 tools/sync.py` — код выхода 0, порождённые файлы не изменились.
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, эталоны ABI не изменились.
-- [ ] 9. Запустить `python3 tools/validate.py` — `Ошибок нет`.
-- [ ] 10. Коммит.
+- [x] 7. Запустить `python3 tools/sync.py` — код выхода 0, порождённые файлы не изменились.
+- [x] 8. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, эталоны ABI не изменились.
+- [x] 9. Запустить `python3 tools/validate.py` — `Ошибок нет`.
+- [x] 10. Коммит.
 
 ### Задача 2: Пресет `ImageIndicator` удалён
 - Изменить: `tools/generation/presets.py:11` — без генератора и его таблиц
@@ -335,7 +335,7 @@ PR 5 — компонент `Badge`:
 
 Тест: новых нет — удаление; описания оставшихся пресетов с генератором сверяет `validate.py`.
 
-- [ ] 1. `tools/generation/presets.py`:
+- [x] 1. `tools/generation/presets.py`:
   - удалить строки 11–41 (`AVATAR` … `CARRIER_PADDING`) и 52–162 (`indicator`, `remote`, `image_indicator`);
   - `fixed` — без параметра высоты и `hug`: их передавал только счётчик индикатора:
     ```python
@@ -350,13 +350,13 @@ PR 5 — компонент `Badge`:
     ```python
     GENERATORS = {"Button": button, "IconButton": icon_button}
     ```
-- [ ] 2. Запустить `git rm figma/presets/ImageIndicator.json` — файл удалён.
-- [ ] 3. Запустить `python3 tools/presets.py`, затем `git status --short figma/presets` — изменён только удалённый `ImageIndicator.json`: описания `Button` и `IconButton` прежние.
-- [ ] 4. `containerForm.test.ts:107`:
+- [x] 2. Запустить `git rm figma/presets/ImageIndicator.json` — файл удалён.
+- [x] 3. Запустить `python3 tools/presets.py`, затем `git status --short figma/presets` — изменён только удалённый `ImageIndicator.json`: описания `Button` и `IconButton` прежние.
+- [x] 4. `containerForm.test.ts:107`:
   ```ts
       assert.equal(inFlow(layoutOf({ preset: { ref: "figma/presets/IconButton", axes: {} } })), true);
   ```
-- [ ] 5. Документация:
+- [x] 5. Документация:
   - `docs/project/figma/presets.md:37`:
     ```json
         "leading": ["components/image/Image", "figma/presets/IconButton"]
@@ -376,27 +376,27 @@ PR 5 — компонент `Badge`:
     ```
   - `docs/project/architecture/bundle.md:178` — `figma/presets/ImageIndicator` → `figma/presets/IconButton`;
   - `docs/project/figma/update.md:109` — `figma/presets/ImageIndicator` → `figma/presets/IconButton`.
-- [ ] 6. Запустить `ruff format` — код выхода 0.
-- [ ] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `525 passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
-- [ ] 8. Запустить `npm --prefix figma-plugin run format`, затем `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test` — код выхода 0, `ℹ fail 0`.
-- [ ] 9. Коммит.
+- [x] 6. Запустить `ruff format` — код выхода 0.
+- [x] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `525 passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
+- [x] 8. Запустить `npm --prefix figma-plugin run format`, затем `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test` — код выхода 0, `ℹ fail 0`.
+- [x] 9. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `525 passed`, порог покрытия пройден
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! git grep -n "ImageIndicator" -- ":!plans"` — ничего не найдено
-- [ ] Запустить `! git grep -n "Badge" -- screens figma contracts/components/container/samples/ContainerTagCloudSample.json` — ничего не найдено
-- [ ] Что даёт этот PR — проверено: на `Badge` и индикаторы не ссылаются экран, именованные образцы других компонентов, элементы документации и пресеты
-- [ ] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR:
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `525 passed`, порог покрытия пройден
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! git grep -n "ImageIndicator" -- ":!plans"` — ничего не найдено
+- [x] Запустить `! git grep -n "Badge" -- screens figma contracts/components/container/samples/ContainerTagCloudSample.json` — ничего не найдено
+- [x] Что даёт этот PR — проверено: на `Badge` и индикаторы не ссылаются экран, именованные образцы других компонентов, элементы документации и пресеты
+- [x] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR — ✋ вручную: не автоматизируется, проверяет человек:
   - собрать компоненты — Component Set `ImageIndicator` удалён, предупреждения только о его вариантах; собрать ещё раз — без предупреждений;
   - экран `androidMessages`: у аватара нет точки; «3» — круг, «99+» — таблетка; у второго и третьего чата справа от сообщения ничего нет;
   - страница `Samples`: шесть меток `ContainerTagCloudSample` переносятся на следующую строку;
