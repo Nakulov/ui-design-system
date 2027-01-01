@@ -272,7 +272,7 @@ PR 5 — компонент `Badge`:
   - [x] Приёмка
 - PR 2: у `Component` нет поля `indicators`
   - [x] Задача 3: Поле `indicators` удалено из базовой модели
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: плагин и проверки не знают об индикаторах
   - [ ] Задача 4: Плагин рисует без индикаторов
   - [ ] Задача 5: Проверка и чеклист без индикаторов
@@ -463,15 +463,15 @@ PR 5 — компонент `Badge`:
 - [x] 11. Коммит — контракт, порождённые файлы и тесты вместе.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `pytest` — `525 passed`, порог покрытия пройден
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `! git grep -n -i "indicator" -- contracts kotlin screens .idea ":!contracts/components/badge/docs"` — ничего не найдено; README `Badge` удаляется в PR 5
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
-- [ ] Что даёт этот PR — проверено: модель с `indicators` больше не проходит контракт
-- [ ] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR:
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `pytest` — `525 passed`, порог покрытия пройден
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `! git grep -n -i "indicator" -- contracts kotlin screens .idea ":!contracts/components/badge/docs"` — ничего не найдено; README `Badge` удаляется в PR 5
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
+- [x] Что даёт этот PR — проверено: модель с `indicators` больше не проходит контракт
+- [x] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR — ✋ вручную: не автоматизируется, проверяет человек:
   - собрать документацию — без предупреждений; на странице `Component` нет секции Indicators и поля `indicators` в таблице свойств;
   - страница `Samples`: образцы `SampleMax` рисуются без индикатора у угла
 
