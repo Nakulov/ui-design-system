@@ -1,5 +1,5 @@
 {
-  "$ref": "Pressable",
+  "$ref": "components/pressable/Pressable",
   "sections": [
     {
       "id": "overview",

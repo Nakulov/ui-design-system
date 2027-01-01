@@ -12,6 +12,7 @@ SIZE = Path("contracts/foundation/size/Size.json")
 SPACING = Path("contracts/foundation/spacing/Spacing.json")
 ITEM = {"number": 1, "kind": "auto", "text": "Собрано", "appliesTo": ["core"]}
 ENUM = {"name": "Size", "type": "enum", "description": "Размер", "values": [{"name": "m", "description": "Средний"}]}
+CONTRACT_ID = "^[a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/[A-Z][A-Za-z0-9]*$"
 
 
 def write(root: Path, path: Path, text: str) -> None:
@@ -147,7 +148,7 @@ def test_structure_error_at_root(root: Path) -> None:
 
 def test_figma_override_as_string(root: Path) -> None:
     path = Path("contracts/components/image/figma.json")
-    write(root, path, dumps({"$ref": "Image", "sample": "icon", "properties": {"content": "text"}}))
+    write(root, path, dumps({"$ref": "components/image/Image", "sample": "icon", "properties": {"content": "text"}}))
 
     repo, problems = load(root)
 
@@ -157,7 +158,7 @@ def test_figma_override_as_string(root: Path) -> None:
 
 def test_documentation_files_checked_by_schema(root: Path) -> None:
     docs, demo = (Path(f"contracts/core/layout/{name}.json") for name in ("docs", "demos/sizing"))
-    write(root, docs, dumps({"$ref": "Layout", "sections": []}))
+    write(root, docs, dumps({"$ref": "core/layout/Layout", "sections": []}))
     write(root, demo, dumps({"holes": {"text": {"kind": "text", "sample": 1}}, "model": {}}))
 
     repo, problems = load(root)
@@ -167,6 +168,27 @@ def test_documentation_files_checked_by_schema(root: Path) -> None:
         f"{docs}: sections: [] should be non-empty",
     ]
     assert repo.elements == repo.manifests == {}
+
+
+@pytest.mark.parametrize(
+    ("path", "data"),
+    [
+        ("contracts/components/image/figma.json", {"$ref": "Image"}),
+        (
+            "contracts/core/layout/docs.json",
+            {
+                "$ref": "Layout",
+                "sections": [{"id": "platformSupport", "type": "platformSupport", "title": "Platform Support"}],
+            },
+        ),
+    ],
+)
+def test_manifest_ref_short_name_rejected(root: Path, path: str, data: dict) -> None:
+    write(root, Path(path), dumps(data))
+
+    _, problems = load(root)
+
+    assert [str(problem) for problem in problems] == [f"{path}: $ref: {data['$ref']!r} does not match {CONTRACT_ID!r}"]
 
 
 def test_missing_schema_reported(root: Path) -> None:

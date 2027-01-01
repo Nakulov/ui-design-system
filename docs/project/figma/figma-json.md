@@ -12,7 +12,7 @@
 
 | Поле         | Назначение                                                                                                   |
 |--------------|--------------------------------------------------------------------------------------------------------------|
-| `$ref`       | Ссылка на публичный контракт компонента.                                                                     |
+| `$ref`       | Идентификатор публичного контракта компонента ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)). |
 | `sample`     | Сэмпл Figma-компонента без variant с сэмплами ([Сэмплы](#сэмплы)).                                           |
 | `variants`   | Variant с сэмплами: имя свойства → значение variant → сэмпл ([Сэмплы](#сэмплы)).                             |
 | `iconSample` | Только у `Text`: сэмпл компонента `text/icon` ([Текст с символами](render.md#текст-с-символами)).            |
@@ -27,7 +27,7 @@
 
 ```json
 {
-  "$ref": "Image",
+  "$ref": "components/image/Image",
   "variants": {
     "source": {
       "resource": "contracts/components/image/samples/ImageIconSample.json",
@@ -59,7 +59,7 @@
 
 ```json
 {
-  "$ref": "TextField",
+  "$ref": "components/textField/TextField",
   "variants": { "filled": { "false": "contracts/components/textField/samples/TextFieldEmailEmptySample.json", "true": "contracts/components/textField/samples/TextFieldEmailSample.json" } },
   "properties": {
     "value":       { "as": "text" },
@@ -110,14 +110,14 @@
 
 ```json
 {
-  "$ref": "Spacing",
+  "$ref": "foundation/spacing/Spacing",
   "scopes": ["GAP"]
 }
 ```
 
 | Поле      | Назначение                                                                                      |
 |-----------|-------------------------------------------------------------------------------------------------|
-| `$ref`    | Ссылка на публичный контракт сущности.                                                          |
+| `$ref`    | Идентификатор публичного контракта сущности ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)). |
 | `scopes`  | Непустой список областей применения переменных (`VariableScope` Figma), допустимых для их типа. |
 | `publish` | Необязательный; `false` скрывает переменные от публикации библиотеки. По умолчанию `true`.      |
 

@@ -175,8 +175,8 @@ def _hidden(node: dict[str, Json]) -> bool:
 
 
 def _foundation_messages(contract: Contract, project: dict[str, Json], kind: str) -> Iterator[str]:
-    if project["$ref"] != contract.name:
-        yield f"$ref «{project['$ref']}», ожидается «{contract.name}»"
+    if project["$ref"] != contract.id:
+        yield f"$ref «{project['$ref']}», ожидается «{contract.id}»"
     if "scopes" not in project:
         yield f"нет поля scopes {WHERE_FOUNDATION}"
     for scope in project.get("scopes", []):
@@ -185,12 +185,12 @@ def _foundation_messages(contract: Contract, project: dict[str, Json], kind: str
 
 
 def _field_messages(component: _Component) -> Iterator[str]:
-    project, name = component.project, component.contract.name
-    if project["$ref"] != name:
-        yield f"$ref «{project['$ref']}», ожидается «{name}»"
+    project, contract = component.project, component.contract
+    if project["$ref"] != contract.id:
+        yield f"$ref «{project['$ref']}», ожидается «{contract.id}»"
     if ("sample" in project) == ("variants" in project):
         yield f"задаётся ровно одно из полей sample и variants {WHERE_COMPONENT}"
-    if "iconSample" in project and name != "Text":
+    if "iconSample" in project and contract.name != "Text":
         yield "iconSample — только у Text (docs/project/figma/render.md, «Текст с символами»)"
     for key in ("sample", "iconSample"):
         if key in project:

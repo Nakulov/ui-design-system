@@ -1,5 +1,5 @@
 {
-  "$ref": "Size",
+  "$ref": "foundation/size/Size",
   "scopes": [
     "WIDTH_HEIGHT"
   ]

@@ -141,8 +141,8 @@ def check_unused_demos(repo: Repo) -> Iterator[Problem]:
 
 def _manifest_messages(repo: Repo, owner: Contract, manifest: dict[str, Json]) -> Iterator[str]:
     sections = manifest["sections"]
-    if manifest["$ref"] != owner.name:
-        yield f"$ref «{manifest['$ref']}»: ожидается «{owner.name}» — контракт рядом с манифестом"
+    if manifest["$ref"] != owner.id:
+        yield f"$ref «{manifest['$ref']}»: ожидается «{owner.id}» — контракт рядом с манифестом"
     for i, section in enumerate(sections):
         yield from _section_messages(repo, owner, section, f"sections[{i}]")
     for name in duplicates(section["id"] for section in sections):

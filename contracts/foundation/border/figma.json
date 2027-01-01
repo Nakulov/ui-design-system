@@ -1,5 +1,5 @@
 {
-  "$ref": "BorderWidth",
+  "$ref": "foundation/border/BorderWidth",
   "scopes": [
     "STROKE_FLOAT"
   ]

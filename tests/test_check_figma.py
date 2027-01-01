@@ -22,6 +22,7 @@ OVERRIDES = "(docs/project/figma/figma-json.md, «Переопределения
 HIDDEN = {"figma": "willNotBeReleased"}
 FRAME_FOLDER = Path("contracts/components/container")
 FRAME_FIGMA = FRAME_FOLDER / "figma.json"
+DEFINITIONS = "components/image/definitions"
 
 
 def prop(name: str, *, required: bool = True, **kind: object) -> dict:
@@ -42,8 +43,16 @@ def helper(name: str, **data: object) -> Contract:
 
 HELPERS = [
     helper("Scale", type="enum", values=[{"name": "fit"}, {"name": "crop"}]),
-    helper("Source", type="oneOf", oneOf=[{"name": "url", "type": "string"}, {"name": "icon", "$ref": "Scale"}]),
-    helper("Fill", type="oneOf", oneOf=[{"name": "none", "$ref": "Scale", "inline": True}, {"$ref": "Frame"}]),
+    helper(
+        "Source",
+        type="oneOf",
+        oneOf=[{"name": "url", "type": "string"}, {"name": "icon", "$ref": f"{DEFINITIONS}/Scale"}],
+    ),
+    helper(
+        "Fill",
+        type="oneOf",
+        oneOf=[{"name": "none", "$ref": f"{DEFINITIONS}/Scale", "inline": True}, {"$ref": f"{DEFINITIONS}/Frame"}],
+    ),
     helper("Frame", type="object", properties=[prop("width", type="integer")]),
     helper("Code", type="string"),
     helper("Percent", type="integer", min=0, max=100),
@@ -56,7 +65,7 @@ HELPERS = [
 def component(project: dict | None, *properties: dict, name: str = "Image", samples: dict | None = None) -> list[str]:
     main = contract(FOLDER / f"{name}.json", type="object", extends="Base", properties=list(properties))
     json = {FOLDER / f"samples/{key}.json": {name: model} for key, model in (samples or {"icon": {}}).items()}
-    figma = {} if project is None else {FIGMA: {"$ref": name} | project}
+    figma = {} if project is None else {FIGMA: {"$ref": f"components/image/{name}"} | project}
     repo = Repo(files=frozenset({*json, *figma}), json=json, figma=figma, registry=Registry([main, *HELPERS]))
     return [str(problem) for problem in check_figma_components(repo)]
 
@@ -66,7 +75,7 @@ def path(name: str) -> str:
 
 
 def foundation(project: dict | None, kind: object = "integer") -> list[str]:
-    figma = {} if project is None else {SIZE_FIGMA: {"$ref": "Size"} | project}
+    figma = {} if project is None else {SIZE_FIGMA: {"$ref": "foundation/size/Size"} | project}
     registry = Registry([contract(SIZE, type="enum", values=[]), *HELPERS])
     repo = Repo(files=frozenset(figma), figma=figma, registry=registry, values={SIZE_VALUES: {"valueType": kind}})
     return [str(problem) for problem in check_figma_foundation(repo)]
@@ -86,15 +95,15 @@ def test_valid_foundation() -> None:
 
 
 def test_foundation_file_only_for_primitive_values() -> None:
-    assert foundation({"scopes": ["GAP"]}, {"$ref": "SizeStyle"}) == [
+    assert foundation({"scopes": ["GAP"]}, {"$ref": "foundation/size/definitions/SizeStyle"}) == [
         f"{SIZE_FIGMA}: файл нужен только сущности с примитивным valueType {FOUNDATION}"
     ]
     assert foundation(None) == [f"{SIZE}: нет figma.json: scopes переменных {FOUNDATION}"]
 
 
 def test_foundation_fields() -> None:
-    assert foundation({"$ref": "Spacing", "scopes": ["ALL_FILLS"]}) == [
-        f"{SIZE_FIGMA}: $ref «Spacing», ожидается «Size»",
+    assert foundation({"$ref": "foundation/spacing/Spacing", "scopes": ["ALL_FILLS"]}) == [
+        f"{SIZE_FIGMA}: $ref «foundation/spacing/Spacing», ожидается «foundation/size/Size»",
         f"{SIZE_FIGMA}: scope «ALL_FILLS» недопустим для величин integer {FOUNDATION}",
     ]
     assert foundation({"sample": "icon"}) == [f"{SIZE_FIGMA}: нет поля scopes {FOUNDATION}"]
@@ -102,7 +111,7 @@ def test_foundation_fields() -> None:
 
 def test_foundation_values_in_contract() -> None:
     scale = contract(SIZE, type="enum", valueType="integer", values=[{"name": "m", "value": 12}])
-    figma = {SIZE_FIGMA: {"$ref": "Size", "scopes": ["GAP"]}}
+    figma = {SIZE_FIGMA: {"$ref": "foundation/size/Size", "scopes": ["GAP"]}}
     with_file = Repo(files=frozenset(figma), figma=figma, registry=Registry([scale, *HELPERS]))
     without_file = Repo(registry=Registry([scale, *HELPERS]))
 
@@ -113,8 +122,13 @@ def test_foundation_values_in_contract() -> None:
 
 
 def test_foundation_values_in_contract_object_type() -> None:
-    scale = contract(SIZE, type="enum", valueType={"$ref": "Frame"}, values=[{"name": "m", "value": {"width": 12}}])
-    figma = {SIZE_FIGMA: {"$ref": "Size", "scopes": ["GAP"]}}
+    scale = contract(
+        SIZE,
+        type="enum",
+        valueType={"$ref": "foundation/size/definitions/Frame"},
+        values=[{"name": "m", "value": {"width": 12}}],
+    )
+    figma = {SIZE_FIGMA: {"$ref": "foundation/size/Size", "scopes": ["GAP"]}}
     repo = Repo(files=frozenset(figma), figma=figma, registry=Registry([scale, *HELPERS]))
 
     assert [str(problem) for problem in check_figma_foundation(repo)] == [
@@ -124,9 +138,9 @@ def test_foundation_values_in_contract_object_type() -> None:
 
 def test_valid_component() -> None:
     properties = [
-        ref("source", "Source"),
-        ref("scale", "Scale", required=False),
-        ref("frame", "Frame"),
+        ref("source", f"{DEFINITIONS}/Source"),
+        ref("scale", f"{DEFINITIONS}/Scale", required=False),
+        ref("frame", f"{DEFINITIONS}/Frame"),
         ref("label", "components/text/Text"),
         prop("enabled", type="boolean"),
         prop("width", type="integer", releaseVersions=HIDDEN),
@@ -144,8 +158,8 @@ def test_valid_component() -> None:
 def test_named_string_shown_as_text() -> None:
     project = {"sample": path("icon"), "properties": {"code": {"as": "override"}}}
 
-    assert component({"sample": path("icon")}, ref("code", "Code")) == []
-    assert component(project, ref("code", "Code")) == [
+    assert component({"sample": path("icon")}, ref("code", f"{DEFINITIONS}/Code")) == []
+    assert component(project, ref("code", f"{DEFINITIONS}/Code")) == [
         (
             f"{FIGMA}: properties.code: as «override» недопустимо, допустимо: нет "
             "(docs/project/figma/mapping.md, «Отображение свойств»)"
@@ -153,7 +167,7 @@ def test_named_string_shown_as_text() -> None:
     ]
 
 
-@pytest.mark.parametrize("name", ["Percent", "Ratio"])
+@pytest.mark.parametrize("name", [f"{DEFINITIONS}/Percent", f"{DEFINITIONS}/Ratio"])
 def test_named_number_shown_as_number(name: str) -> None:
     allowed = {"sample": path("icon"), "properties": {"value": {"as": "override"}}}
     wrong = {"sample": path("icon"), "properties": {"value": {"as": "text"}}}
@@ -203,8 +217,8 @@ def test_frame_without_file() -> None:
 
 
 def test_component_fields() -> None:
-    assert component({"$ref": "Text", "iconSample": path("lost")}) == [
-        f"{FIGMA}: $ref «Text», ожидается «Image»",
+    assert component({"$ref": "components/text/Text", "iconSample": path("lost")}) == [
+        f"{FIGMA}: $ref «components/text/Text», ожидается «components/image/Image»",
         f"{FIGMA}: задаётся ровно одно из полей sample и variants {COMPONENT}",
         f"{FIGMA}: iconSample — только у Text (docs/project/figma/render.md, «Текст с символами»)",
         f"{FIGMA}: iconSample: нет сэмпла {path('lost')}",
@@ -232,7 +246,7 @@ def test_reserved_property_name() -> None:
 
 
 def test_variants() -> None:
-    scale = ref("scale", "Scale")
+    scale = ref("scale", f"{DEFINITIONS}/Scale")
 
     assert component({"variants": {"lost": {"a": path("icon")}}}) == [f"{FIGMA}: variants: «lost» — не свойство Image"]
     assert component(
@@ -246,9 +260,11 @@ def test_variants() -> None:
 
 def test_variant_of_other_component() -> None:
     other = Path("contracts/components/text/samples/TextLabelSample.json")
-    main = contract(FOLDER / "Image.json", type="object", extends="Base", properties=[ref("scale", "Scale")])
+    main = contract(
+        FOLDER / "Image.json", type="object", extends="Base", properties=[ref("scale", f"{DEFINITIONS}/Scale")]
+    )
     json = {other: {"Text": {}}}
-    figma = {FIGMA: {"$ref": "Image", "variants": {"scale": {"fit": other.as_posix()}}}}
+    figma = {FIGMA: {"$ref": "components/image/Image", "variants": {"scale": {"fit": other.as_posix()}}}}
     repo = Repo(files=frozenset({*json, *figma}), json=json, figma=figma, registry=Registry([main, *HELPERS]))
 
     assert [str(problem) for problem in check_figma_components(repo)] == [
@@ -262,11 +278,11 @@ def test_variant_of_other_component() -> None:
 def test_variant_with_data() -> None:
     project = {"variants": {"source": {"url": path("icon")}}}
 
-    assert component(project, ref("source", "Source"), samples={"icon": {"source": {"url": "a"}}}) == []
+    assert component(project, ref("source", f"{DEFINITIONS}/Source"), samples={"icon": {"source": {"url": "a"}}}) == []
 
 
 def test_filled() -> None:
-    value, project = ref("value", "Source"), {"properties": {"value": {"as": "text"}}}
+    value, project = ref("value", f"{DEFINITIONS}/Source"), {"properties": {"value": {"as": "text"}}}
     samples = {"empty": {"value": {"url": ""}}, "full": {"value": {"url": "a"}}}
 
     assert component({"variants": {"filled": {"false": path("full")}}}) == [
@@ -287,7 +303,7 @@ def test_override_of_foreign_property_and_variant() -> None:
         "properties": {"lost": {"as": "text"}, "scale": {"as": "mode"}},
     }
 
-    assert component(project, ref("scale", "Scale", required=False)) == [
+    assert component(project, ref("scale", f"{DEFINITIONS}/Scale", required=False)) == [
         f"{FIGMA}: properties: «lost» — не собственное свойство Image",
         f"{FIGMA}: properties: «scale» уже задан в variants {OVERRIDES}",
     ]
@@ -300,7 +316,7 @@ def test_override_of_foreign_property_and_variant() -> None:
         ({"type": "float"}, "override, variant"),
         ({"type": "payload"}, "нет"),
         ({"$ref": "components/text/Text"}, "layer"),
-        ({"$ref": "Fill"}, "override"),
+        ({"$ref": f"{DEFINITIONS}/Fill"}, "override"),
     ],
 )
 def test_override_kind_not_allowed(kind: dict, allowed: str) -> None:
@@ -325,7 +341,7 @@ def test_nested_overrides_only_for_layer_of_object() -> None:
 def test_property_without_mapping() -> None:
     project = {"sample": path("icon"), "properties": {"frame": {"as": "layer", "properties": {}}}}
 
-    assert component(project, ref("frame", "Frame")) == [
+    assert component(project, ref("frame", f"{DEFINITIONS}/Frame")) == [
         (
             f"{FIGMA}: properties.frame.properties: свойство «width» не отображается в Figma: нужно переопределение "
             "или figma: willNotBeReleased (docs/project/figma/mapping.md, «Правила отображения»)"

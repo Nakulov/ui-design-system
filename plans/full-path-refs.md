@@ -216,7 +216,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: ссылки на контракты только полным путём
   - [x] Задача 1: Контракты и значения — ссылки полным путём
-  - [ ] Задача 2: `figma.json` и `docs.json` — `$ref` идентификатором
+  - [x] Задача 2: `figma.json` и `docs.json` — `$ref` идентификатором
   - [ ] Задача 3: `tools/` — ссылка только идентификатором
   - [ ] Задача 4: `Registry.resolve` без контракта
   - [ ] Задача 5: Генератор Kotlin — поиск только по идентификатору
@@ -267,14 +267,18 @@
 - Изменить: `tests/test_check_figma.py`, `tests/test_check_documentation.py`, `tests/test_load.py:148,158` — данные и ожидания
 - Изменить: `docs/project/figma/figma-json.md`, `docs/project/figma/manifest.md`
 
-- [ ] 1. Падающий тест: `tests/test_check_figma.py`. Добавить константу под `FRAME_FIGMA` (строка 24):
+- [x] 1. Падающий тест: `tests/test_check_figma.py`. Добавить константу под `FRAME_FIGMA` (строка 24):
   ```python
   DEFINITIONS = "components/image/definitions"
   ```
   Заменить в файле:
   - строки 45–46 `HELPERS`:
     ```python
-    helper("Source", type="oneOf", oneOf=[{"name": "url", "type": "string"}, {"name": "icon", "$ref": f"{DEFINITIONS}/Scale"}]),
+    helper(
+        "Source",
+        type="oneOf",
+        oneOf=[{"name": "url", "type": "string"}, {"name": "icon", "$ref": f"{DEFINITIONS}/Scale"}],
+    ),
     helper(
         "Fill",
         type="oneOf",
@@ -318,7 +322,13 @@
       ("path", "data"),
       [
           ("contracts/components/image/figma.json", {"$ref": "Image"}),
-          ("contracts/core/layout/docs.json", {"$ref": "Layout", "sections": []}),
+          (
+              "contracts/core/layout/docs.json",
+              {
+                  "$ref": "Layout",
+                  "sections": [{"id": "platformSupport", "type": "platformSupport", "title": "Platform Support"}],
+              },
+          ),
       ],
   )
   def test_manifest_ref_short_name_rejected(root: Path, path: str, data: dict) -> None:
@@ -329,8 +339,8 @@
       assert [str(problem) for problem in problems] == [f"{path}: $ref: {data['$ref']!r} does not match {CONTRACT_ID!r}"]
   ```
   константа — под `ENUM` (строка 14): `CONTRACT_ID = "^[a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/[A-Z][A-Za-z0-9]*$"`.
-- [ ] 2. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py tests/test_load.py --no-cov` — падает: `test_foundation_fields` — `$ref «foundation/spacing/Spacing», ожидается «Size»` вместо `… ожидается «foundation/size/Size»`; `test_valid_component` и подобные — лишнее `$ref «components/image/Image», ожидается «Image»`; `test_manifest_owner_and_platforms` — `ожидается «Image»`; `test_manifest_ref_short_name_rejected` — `assert [] == ["contracts/components/image/figma.json: $ref: 'Image' does not match '^…'"]` и то же у `docs.json` (шаблона в схемах ещё нет)
-- [ ] 3. Минимальный код. `tools/validation/check_figma.py`:
+- [x] 2. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py tests/test_load.py --no-cov` — падает: `test_foundation_fields` — `$ref «foundation/spacing/Spacing», ожидается «Size»` вместо `… ожидается «foundation/size/Size»`; `test_valid_component` и подобные — лишнее `$ref «components/image/Image», ожидается «Image»`; `test_manifest_owner_and_platforms` — `ожидается «Image»`; `test_manifest_ref_short_name_rejected` — `assert [] == ["contracts/components/image/figma.json: $ref: 'Image' does not match '^…'"]` и то же у `docs.json` (шаблона в схемах ещё нет)
+- [x] 3. Минимальный код. `tools/validation/check_figma.py`:
   ```python
   def _foundation_messages(contract: Contract, project: dict[str, Json], kind: str) -> Iterator[str]:
       if project["$ref"] != contract.id:
@@ -379,9 +389,9 @@
 
   `docs/project/figma/figma-json.md`: строки 15 и 120 — «Ссылка на публичный контракт компонента.» → «Идентификатор публичного контракта компонента ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)).» и «Идентификатор публичного контракта сущности ([Ссылки на другие контракты](../contracts/format.md#ссылки-на-другие-контракты)).»; примеры: строка 30 `"$ref": "components/image/Image",`, строка 62 `"$ref": "components/textField/TextField",`, строка 113 `"$ref": "foundation/spacing/Spacing",`.
   `docs/project/figma/manifest.md`: строка 11 `"$ref": "components/image/Image",`; строка 42 — «Идентификатор публичного контракта документируемой сущности.»; строка 47 — «`$ref` записывается по правилам [ссылок на другие контракты](../contracts/format.md#ссылки-на-другие-контракты): идентификатор главного контракта своей сущности, например `components/image/Image`. Контракт из `$ref` существует, публичный и лежит рядом с манифестом: это проверяет валидатор.»; строка 130 — «3. `$ref` — идентификатор контракта без префикса платформы. Префикс, если он нужен платформе, добавляет её генератор.»
-- [ ] 4. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py tests/test_load.py --no-cov` — `N passed`
-- [ ] 5. Запустить `python3 tools/validate.py` — код выхода 0; `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден
-- [ ] 6. Коммит — тест, код, схемы, данные и справочник `figma.json`/`docs.json` вместе
+- [x] 4. Запустить `pytest tests/test_check_figma.py tests/test_check_documentation.py tests/test_load.py --no-cov` — `N passed`
+- [x] 5. Запустить `python3 tools/validate.py` — код выхода 0; `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `pytest` — `N passed`, порог покрытия пройден
+- [x] 6. Коммит — тест, код, схемы, данные и справочник `figma.json`/`docs.json` вместе
 
 ### Задача 3: `tools/` — ссылка только идентификатором
 - Изменить: `tools/registry/contracts.py`, `tools/validation/check_contracts.py`, `tools/validation/check_values.py`, `tools/bundling/collect.py`

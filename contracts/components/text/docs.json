@@ -1,5 +1,5 @@
 {
-  "$ref": "Text",
+  "$ref": "components/text/Text",
   "sections": [
     {
       "id": "overview",

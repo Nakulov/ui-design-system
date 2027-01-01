@@ -1,5 +1,5 @@
 {
-  "$ref": "Container",
+  "$ref": "components/container/Container",
   "sections": [
     {
       "id": "overview",
