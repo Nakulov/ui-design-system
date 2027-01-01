@@ -68,7 +68,7 @@ internal class SerializerEmitter(
     ): TypeSpec {
         val items = CodeBlock.builder()
         variants.forEach { variant -> items.add(ITEM_FORMAT, getVariant(union, variant)) }
-        // Набор без вариантов —`emptyList()`: пустой `listOf(\n)` KotlinPoet печатает в две строки.
+        // Набор без вариантов — `emptyList()`: пустой `listOf(\n)` KotlinPoet печатает в две строки.
         val parameters = if (variants.isEmpty()) {
             CodeBlock.of(NO_VARIANTS_FORMAT, names.getSerialName(union))
         } else {
