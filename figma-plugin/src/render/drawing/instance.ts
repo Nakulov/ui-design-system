@@ -13,7 +13,7 @@ import type { Drawn } from "./run.ts";
 import { describe, matches, type Values, withDefaultState } from "./variants.ts";
 
 /** Хвост сообщения об отказе от экземпляра: `<причина>, <DRAWN_AS_BODY>`. */
-export const DRAWN_AS_BODY = "нарисовано телом (docs/project/figma/render.md, «Общие правила»)";
+const DRAWN_AS_BODY = "нарисовано телом (docs/project/figma/render.md, «Общие правила»)";
 
 /** Variant набора с этими значениями; у Figma-компонента без набора — он сам. */
 export function mainOf(library: LibraryNode, values: Values): ComponentNode | undefined {
