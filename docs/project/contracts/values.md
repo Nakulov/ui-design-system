@@ -96,7 +96,7 @@ iOS, `px` в Figma.
 Величина в файле значений может быть ссылкой на величину варианта другого контракта:
 
 ```json
-"onSurface": { "$ref": "ColorPalette", "value": "warmGray10" }
+"onSurface": { "$ref": "themes/default/ColorPalette", "value": "warmGray10" }
 ```
 
 | Поле    | Назначение                                                                 |

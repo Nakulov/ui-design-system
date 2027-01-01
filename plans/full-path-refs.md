@@ -220,7 +220,7 @@
   - [x] Задача 3: `tools/` — ссылка только идентификатором
   - [x] Задача 4: `Registry.resolve` без контракта
   - [x] Задача 5: Генератор Kotlin — поиск только по идентификатору
-  - [ ] Задача 6: Правила и справочник — ссылка полным путём
+  - [x] Задача 6: Правила и справочник — ссылка полным путём
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -834,7 +834,7 @@
 
 Тест: не применим — текст правил без логики.
 
-- [ ] 1. `docs/project/contracts/format.md` — абзацы от «Ссылка записывается именем или идентификатором контракта:» до конца блока примеров заменить:
+- [x] 1. `docs/project/contracts/format.md` — абзацы от «Ссылка записывается именем или идентификатором контракта:» до конца блока примеров заменить:
   ````markdown
   Ссылка записывается идентификатором контракта — путём его файла без `.json`:
 
@@ -859,10 +859,10 @@
   ````
   Примеры выше по файлу: строка 194 `"valueType": { "$ref": "foundation/typography/definitions/TypographyStyle" },`; строка 288 `"$ref": "components/textField/definitions/keyboard/Keyboard"`; строки 599–600 `{ "$ref": "foundation/spacing/definitions/SpacingScale", "inline": true },` и `{ "$ref": "foundation/spacing/definitions/SpacingCustom", "name": "custom" }`.
   Строка 356 — путь в примере не существует: `"$ref": "components/text/MaxLines"` → `"$ref": "components/text/definitions/maxLines/MaxLines"`.
-- [ ] 2. `docs/project/contracts/values.md:99`: `"onSurface": { "$ref": "themes/default/ColorPalette", "value": "warmGray10" }`; `docs/project/contracts/files.md:125`: `{ "name": "overlay", "$ref": "core/appearance/definitions/plain/AppearanceFill", "required": false, "sample": { "solid": "overlayPressed" } }`.
-- [ ] 3. `docs/project/architecture/bundle.md:74`: «2. Значения `$ref` и `extends` — уже идентификаторы целевых контрактов ([Идентификаторы](#идентификаторы)): ссылки не переписываются.»; строка 116: «2. Значение — содержимое файла без `$ref`; ссылки внутри — уже идентификаторы.»
-- [ ] 4. Запустить `grep -rnE '"(\$ref|extends)": "[A-Z][A-Za-z]*"' docs/project` — пусто
-- [ ] 5. Коммит — «Правило ссылок: только полный путь»
+- [x] 2. `docs/project/contracts/values.md:99`: `"onSurface": { "$ref": "themes/default/ColorPalette", "value": "warmGray10" }`; `docs/project/contracts/files.md:125`: `{ "name": "overlay", "$ref": "core/appearance/definitions/plain/AppearanceFill", "required": false, "sample": { "solid": "overlayPressed" } }`.
+- [x] 3. `docs/project/architecture/bundle.md:74`: «2. Значения `$ref` и `extends` — уже идентификаторы целевых контрактов ([Идентификаторы](#идентификаторы)): ссылки не переписываются.»; строка 116: «2. Значение — содержимое файла без `$ref`; ссылки внутри — уже идентификаторы.»
+- [x] 4. Запустить `grep -rnE '"(\$ref|extends)": "[A-Z][A-Za-z]*"' docs/project` — пусто
+- [x] 5. Коммит — «Правило ссылок: только полный путь»
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — код выхода 0
