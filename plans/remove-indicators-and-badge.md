@@ -282,7 +282,7 @@ PR 5 — компонент `Badge`:
   - [x] Задача 7: Правила, схема и комментарии без `Badge`
   - [x] Приёмка
 - PR 5: компонент `Badge` удалён
-  - [ ] Задача 8: Контракт и отрисовщик `Badge` удалены
+  - [x] Задача 8: Контракт и отрисовщик `Badge` удалены
   - [ ] Задача 9: Документация без `Badge`
   - [ ] Приёмка
 
@@ -726,12 +726,12 @@ PR 5 — компонент `Badge`:
 
 Тест: новых нет — удаление; `badgeForm.test.ts` удаляется вместе с кодом.
 
-- [ ] 1. Запустить `git rm -r contracts/components/badge figma-plugin/src/render/components/badge` — оба каталога удалены.
-- [ ] 2. `figma-plugin/src/render/index.ts` — удалить `import { badge } from "./components/badge/badge.ts";`, реестр:
+- [x] 1. Запустить `git rm -r contracts/components/badge figma-plugin/src/render/components/badge` — оба каталога удалены.
+- [x] 2. `figma-plugin/src/render/index.ts` — удалить `import { badge } from "./components/badge/badge.ts";`, реестр:
   ```ts
   const REGISTRY: readonly ComponentRenderer[] = [text, image, pressable, container, textField, scrollList];
   ```
-- [ ] 3. `image.ts` — источник рисует только `Image`, символ всегда вписывается в корень:
+- [x] 3. `image.ts` — источник рисует только `Image`, символ всегда вписывается в корень:
   - шапка файла:
     ```ts
     // Отрисовка `Image` (docs/project/figma/render.md, «Изображение»; docs/project/figma/mapping.md,
@@ -756,11 +756,11 @@ PR 5 — компонент `Badge`:
             await drawSource(root, model.source, model.layout, kept, ctx);
     ```
   Параметр `fitTo` у `drawResource` остаётся необязательным: без него символ рисует `drawFailed`.
-- [ ] 4. Запустить `python3 tools/sync.py` — в `.idea/jsonSchemas.xml` нет трёх путей `badge`, образцы не изменились.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены четыре эталона ABI.
-- [ ] 6. Запустить `npm --prefix figma-plugin run format` — код выхода 0.
-- [ ] 7. Запустить `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run build` — код выхода 0, `ℹ fail 0`; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
-- [ ] 8. Коммит.
+- [x] 4. Запустить `python3 tools/sync.py` — в `.idea/jsonSchemas.xml` нет трёх путей `badge`, образцы не изменились.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены четыре эталона ABI.
+- [x] 6. Запустить `npm --prefix figma-plugin run format` — код выхода 0.
+- [x] 7. Запустить `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run build` — код выхода 0, `ℹ fail 0`; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
+- [x] 8. Коммит.
 
 ### Задача 9: Документация без `Badge`
 - Изменить: `docs/project/figma/render.md`, `mapping.md`, `figma-json.md`, `docs/project/contracts/format.md`, `model.md`
