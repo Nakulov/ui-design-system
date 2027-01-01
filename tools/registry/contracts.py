@@ -518,15 +518,15 @@ class Registry:  # noqa: D101
             if not isinstance(value, dict):
                 yield f"{at}: ожидается объект {kind.name}"
                 return
-            properties = self.declared_properties(kind)
-            for extra in value.keys() - {p["name"] for _, p in properties}:
+            properties = self.properties(kind)
+            for extra in value.keys() - {p["name"] for p in properties}:
                 yield f"{at}: поле «{extra}» не определено в {kind.name}"
-            for _, prop in properties:
+            for prop in properties:
                 if prop["name"] in value:
                     yield from self.property_value_errors(prop, value[prop["name"]], f"{at}.{prop['name']}")
                 elif prop["required"] and not has_default(prop):
                     yield f"{at}: нет обязательного поля «{prop['name']}»"
-            for _, prop in properties:
+            for prop in properties:
                 other = prop.get("defaultsTo")
                 target = self.resolve(prop.get("$ref"))
                 if prop["name"] in value and other in value and target is not None and target.type == "base":
@@ -593,27 +593,25 @@ class Registry:  # noqa: D101
         errors = list(self.value_errors(value, kind, at))
         yield from errors or bound_errors(value, bounds, at, name)
 
-    def order_errors(
-        self, properties: list[tuple[Contract, dict[str, Any]]], value: dict[str, Any], at: str
-    ) -> Iterator[str]:
+    def order_errors(self, properties: list[dict[str, Any]], value: dict[str, Any], at: str) -> Iterator[str]:
         """Сверяет свойства объекта с `notLessThan` (docs/project/contracts/format.md, «Границы чисел»).
 
         Args:
-            properties: Пары (контракт, где объявлено свойство; свойство).
+            properties: Свойства объекта.
             value: Объект.
             at: Путь к объекту.
 
         Yields:
             По ошибке на число меньше числа соседнего свойства.
         """
-        filled = {prop["name"]: prop["default"] for _, prop in properties if "default" in prop} | value
+        filled = {prop["name"]: prop["default"] for prop in properties if "default" in prop} | value
         filled |= {
             prop["name"]: filled[prop["defaultsTo"]]
-            for _, prop in properties
+            for prop in properties
             if prop["name"] not in filled and prop.get("defaultsTo") in filled
         }
-        numbers = {prop["name"]: self.number(prop, filled.get(prop["name"])) for _, prop in properties}
-        for _, prop in properties:
+        numbers = {prop["name"]: self.number(prop, filled.get(prop["name"])) for prop in properties}
+        for prop in properties:
             number, least = numbers[prop["name"]], numbers.get(prop.get("notLessThan"))
             if number is not None and least is not None and number < least:
                 yield f"{at}.{prop['name']}: {number} — меньше «{prop['notLessThan']}» ({least})"

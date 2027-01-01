@@ -153,6 +153,13 @@ def test_ref_file_path_format() -> None:
     assert [str(problem) for problem in check_refs(repo((SIZE, refs), LABEL))] == []
 
 
+def test_ref_from_repo_root() -> None:
+    palette = ("themes/default/ColorPalette.json", {"type": "enum", "values": [{"name": "blue"}]})
+    refs = {"oneOf": [{"$ref": "themes/default/ColorPalette"}]}
+
+    assert [str(problem) for problem in check_refs(repo((SIZE, refs), palette))] == []
+
+
 def test_ref_exact_path() -> None:
     step = ("contracts/foundation/size/definitions/steps/Step.json", {"type": "string"})
     refs = {

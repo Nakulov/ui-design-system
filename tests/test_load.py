@@ -175,6 +175,7 @@ def test_documentation_files_checked_by_schema(root: Path) -> None:
     ("path", "data"),
     [
         ("contracts/components/image/figma.json", {"$ref": "Image"}),
+        ("contracts/components/image/figma.json", {"$ref": "components/image/definitions/ImageSource"}),
         (
             "contracts/core/layout/docs.json",
             {
@@ -182,9 +183,16 @@ def test_documentation_files_checked_by_schema(root: Path) -> None:
                 "sections": [{"id": "platformSupport", "type": "platformSupport", "title": "Platform Support"}],
             },
         ),
+        (
+            "contracts/core/layout/docs.json",
+            {
+                "$ref": "core/layout/definitions/LayoutSize",
+                "sections": [{"id": "platformSupport", "type": "platformSupport", "title": "Platform Support"}],
+            },
+        ),
     ],
 )
-def test_manifest_ref_short_name_rejected(root: Path, path: str, data: dict) -> None:
+def test_manifest_ref_not_contract_id_rejected(root: Path, path: str, data: dict) -> None:
     write(root, Path(path), dumps(data))
 
     _, problems = load(root)
