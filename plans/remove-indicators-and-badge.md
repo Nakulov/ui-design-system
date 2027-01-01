@@ -276,7 +276,7 @@ PR 5 — компонент `Badge`:
 - PR 3: плагин и проверки не знают об индикаторах
   - [x] Задача 4: Плагин рисует без индикаторов
   - [x] Задача 5: Проверка и чеклист без индикаторов
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: примеры в правилах и тестах называют остающиеся компоненты
   - [ ] Задача 6: Тесты без имени `Badge`
   - [ ] Задача 7: Правила, схема и комментарии без `Badge`
@@ -570,20 +570,20 @@ PR 5 — компонент `Badge`:
 - [x] 8. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `524 passed`, порог покрытия пройден
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `! git grep -n -i "indicator" -- ":!plans" ":!contracts/components/badge/docs"` — ничего не найдено; README `Badge` удаляется в PR 5
-- [ ] Запустить `! git grep -n -i "индикатор" -- ":!plans" ":!contracts/foundation/border"` — ничего не найдено
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
-- [ ] Что даёт этот PR — проверено: об индикаторах упоминает только README `Badge`
-- [ ] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR:
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `524 passed`, порог покрытия пройден
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `! git grep -n -i "indicator" -- ":!plans" ":!contracts/components/badge/docs"` — ничего не найдено; README `Badge` удаляется в PR 5
+- [x] Запустить `! git grep -n -i "индикатор" -- ":!plans" ":!contracts/foundation/border"` — ничего не найдено
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
+- [x] Что даёт этот PR — проверено: об индикаторах упоминает только README `Badge`
+- [x] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR: — ✋ вручную: не автоматизируется, проверяет человек
   - собрать компоненты, образцы и экраны — без предупреждений; экран `androidMessages` и страница `Samples` выглядят, как после PR 2;
   - собрать документацию — в Release Checklist компонента нет пункта об индикаторах, ручные отметки пунктов 12–15 на месте
 
