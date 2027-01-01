@@ -3,10 +3,11 @@
     "preview": {
       "kind": "component",
       "sample": {
-        "Badge": {
+        "Container": {
           "layout": {
             "width": {
-              "sizing": "hug"
+              "sizing": "hug",
+              "min": "xs"
             },
             "height": {
               "sizing": {
@@ -29,13 +30,46 @@
               "cornerRadius": "full"
             }
           },
-          "content": {
-            "text": {
-              "value": "99+",
-              "typography": "labelSmall",
-              "color": "onError"
+          "arrangement": {
+            "horizontal": {
+              "alignment": "center",
+              "distribution": {
+                "packed": {
+                  "gap": "zero",
+                  "position": "center"
+                }
+              }
             }
-          }
+          },
+          "children": [
+            {
+              "Text": {
+                "layout": {
+                  "width": {
+                    "sizing": "hug"
+                  },
+                  "height": {
+                    "sizing": "hug"
+                  },
+                  "position": "flow"
+                },
+                "padding": {
+                  "all": "zero"
+                },
+                "appearance": {
+                  "plain": {}
+                },
+                "content": {
+                  "plain": "99+"
+                },
+                "typography": "labelSmall",
+                "color": {
+                  "solid": "onError"
+                },
+                "alignment": "center"
+              }
+            }
+          ]
         }
       }
     },

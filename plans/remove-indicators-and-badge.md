@@ -267,7 +267,7 @@ PR 5 — компонент `Badge`:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: образцы, экран и пресеты обходятся без индикаторов и `Badge`
-  - [ ] Задача 1: Счётчики и метки собраны из `Container` и `Text`
+  - [x] Задача 1: Счётчики и метки собраны из `Container` и `Text`
   - [ ] Задача 2: Пресет `ImageIndicator` удалён
   - [ ] Приёмка
 - PR 2: у `Component` нет поля `indicators`
@@ -302,17 +302,17 @@ PR 5 — компонент `Badge`:
 
 Тест: не применим — данные и тексты без логики; их проверяет `validate.py`.
 
-- [ ] 1. `screens/androidMessages.json`, снизу вверх, чтобы номера строк не сдвигались:
+- [x] 1. `screens/androidMessages.json`, снизу вверх, чтобы номера строк не сдвигались:
   - строки 1321–1356 (`Badge` с «99+») — заменить записью «Счётчик» из «Технических деталей», `<значение>` = `99+`;
   - строки 1030–1063 (`Badge` с галочкой) — удалить вместе с запятой в конце строки 1029; последним ребёнком остаётся `Text`;
   - строки 739–766 (`Badge` без содержимого) — удалить вместе с запятой в конце строки 738; последним ребёнком остаётся `Text`;
   - запись `Badge` со значением «3» (начинается на строке 446, `Badge` — 447) — заменить записью «Счётчик», `<значение>` = `3`;
   - строки 224–257 (`"indicators": [ … ],` у аватара) — удалить; после `appearance` сразу идёт `source`.
-- [ ] 2. `ContainerTagCloudSample.json`, строки 39–254 — шесть записей `Badge` заменить шестью записями «Метка» в порядке: «Новинка», «Хит продаж», «Бесплатная доставка», «Скидка 20%», «Керамика», «Ручная работа».
-- [ ] 3. `exampleWide.json`, строки 43–258 — те же шесть записей «Метка» в том же порядке.
-- [ ] 4. `example.json`, строки 5–40 — значение `holes.preview.sample` заменить записью «Счётчик», `<значение>` = `99+`. `caption` и `model` не меняются.
-- [ ] 5. Запустить `git rm contracts/components/image/samples/ImageAvatarOnlineSample.json contracts/components/image/samples/ImageAppIconSample.json` — оба файла удалены.
-- [ ] 6. README:
+- [x] 2. `ContainerTagCloudSample.json`, строки 39–254 — шесть записей `Badge` заменить шестью записями «Метка» в порядке: «Новинка», «Хит продаж», «Бесплатная доставка», «Скидка 20%», «Керамика», «Ручная работа».
+- [x] 3. `exampleWide.json`, строки 43–258 — те же шесть записей «Метка» в том же порядке.
+- [x] 4. `example.json`, строки 5–40 — значение `holes.preview.sample` заменить записью «Счётчик», `<значение>` = `99+`. `caption` и `model` не меняются.
+- [x] 5. Запустить `git rm contracts/components/image/samples/ImageAvatarOnlineSample.json contracts/components/image/samples/ImageAppIconSample.json` — оба файла удалены.
+- [x] 6. README:
   - `contracts/components/image/docs/README.md` — удалить строки 33–34 («Аватар „в сети“» и «Иконка приложения»);
   - `contracts/components/container/docs/README.md:17`:
     ```markdown
@@ -322,10 +322,10 @@ PR 5 — компонент `Badge`:
     ```markdown
     | `avatar.jpg` | `screens/androidMessages.json` | [Unsplash](https://images.unsplash.com/photo-1494790108377-be9c29b29330), лицензия Unsplash |
     ```
-- [ ] 7. Запустить `python3 tools/sync.py` — код выхода 0, порождённые файлы не изменились.
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, эталоны ABI не изменились.
-- [ ] 9. Запустить `python3 tools/validate.py` — `Ошибок нет`.
-- [ ] 10. Коммит.
+- [x] 7. Запустить `python3 tools/sync.py` — код выхода 0, порождённые файлы не изменились.
+- [x] 8. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, эталоны ABI не изменились.
+- [x] 9. Запустить `python3 tools/validate.py` — `Ошибок нет`.
+- [x] 10. Коммит.
 
 ### Задача 2: Пресет `ImageIndicator` удалён
 - Изменить: `tools/generation/presets.py:11` — без генератора и его таблиц
