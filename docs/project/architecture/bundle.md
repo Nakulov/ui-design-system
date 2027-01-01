@@ -41,7 +41,7 @@
   "frames": ["components/container/Container", "components/pressable/Pressable", "components/scrollList/ScrollList"],
   "samples": { "contracts/components/badge/samples/BadgeCountSample.json": { "owner": "components/badge/Badge", "model": { "Badge": { "…": "…" } } } },
   "screens": { "androidMessages": { "Container": { "…": "…" } } },
-  "presets": { "figma/presets/ImageIndicator": { "name": "ImageIndicator", "root": "components/image/Image", "…": "…" } },
+  "presets": { "figma/presets/IconButton": { "name": "IconButton", "root": "components/pressable/Pressable", "…": "…" } },
   "icons": { "foundation/icon/Icon#close": { "svg": "<svg …>", "mirrored": false } },
   "texts": { "components/badge/Badge": { "Когда использовать": "…", "Поведение": "…" } },
   "documentation": { "figma/documentation/elements/heading": { "holes": { "…": "…" }, "model": { "Text": { "…": "…" } } } },
@@ -175,7 +175,7 @@
 
 ### Пресеты
 
-1. Ключ — идентификатор пресета: путь от корня репозитория без `.json`, например `figma/presets/ImageIndicator`
+1. Ключ — идентификатор пресета: путь от корня репозитория без `.json`, например `figma/presets/IconButton`
    ([Описание пресета](../figma/presets.md#описание-пресета)).
 2. Значение — описание пресета как есть. Ссылки в нём (`root`, `swaps`, узлы `preset`) — уже идентификаторы, без
    переписывания.

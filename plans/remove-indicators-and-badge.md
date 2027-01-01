@@ -268,7 +268,7 @@ PR 5 — компонент `Badge`:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: образцы, экран и пресеты обходятся без индикаторов и `Badge`
   - [x] Задача 1: Счётчики и метки собраны из `Container` и `Text`
-  - [ ] Задача 2: Пресет `ImageIndicator` удалён
+  - [x] Задача 2: Пресет `ImageIndicator` удалён
   - [ ] Приёмка
 - PR 2: у `Component` нет поля `indicators`
   - [ ] Задача 3: Поле `indicators` удалено из базовой модели
@@ -335,7 +335,7 @@ PR 5 — компонент `Badge`:
 
 Тест: новых нет — удаление; описания оставшихся пресетов с генератором сверяет `validate.py`.
 
-- [ ] 1. `tools/generation/presets.py`:
+- [x] 1. `tools/generation/presets.py`:
   - удалить строки 11–41 (`AVATAR` … `CARRIER_PADDING`) и 52–162 (`indicator`, `remote`, `image_indicator`);
   - `fixed` — без параметра высоты и `hug`: их передавал только счётчик индикатора:
     ```python
@@ -350,13 +350,13 @@ PR 5 — компонент `Badge`:
     ```python
     GENERATORS = {"Button": button, "IconButton": icon_button}
     ```
-- [ ] 2. Запустить `git rm figma/presets/ImageIndicator.json` — файл удалён.
-- [ ] 3. Запустить `python3 tools/presets.py`, затем `git status --short figma/presets` — изменён только удалённый `ImageIndicator.json`: описания `Button` и `IconButton` прежние.
-- [ ] 4. `containerForm.test.ts:107`:
+- [x] 2. Запустить `git rm figma/presets/ImageIndicator.json` — файл удалён.
+- [x] 3. Запустить `python3 tools/presets.py`, затем `git status --short figma/presets` — изменён только удалённый `ImageIndicator.json`: описания `Button` и `IconButton` прежние.
+- [x] 4. `containerForm.test.ts:107`:
   ```ts
       assert.equal(inFlow(layoutOf({ preset: { ref: "figma/presets/IconButton", axes: {} } })), true);
   ```
-- [ ] 5. Документация:
+- [x] 5. Документация:
   - `docs/project/figma/presets.md:37`:
     ```json
         "leading": ["components/image/Image", "figma/presets/IconButton"]
@@ -376,10 +376,10 @@ PR 5 — компонент `Badge`:
     ```
   - `docs/project/architecture/bundle.md:178` — `figma/presets/ImageIndicator` → `figma/presets/IconButton`;
   - `docs/project/figma/update.md:109` — `figma/presets/ImageIndicator` → `figma/presets/IconButton`.
-- [ ] 6. Запустить `ruff format` — код выхода 0.
-- [ ] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `525 passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
-- [ ] 8. Запустить `npm --prefix figma-plugin run format`, затем `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test` — код выхода 0, `ℹ fail 0`.
-- [ ] 9. Коммит.
+- [x] 6. Запустить `ruff format` — код выхода 0.
+- [x] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `525 passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
+- [x] 8. Запустить `npm --prefix figma-plugin run format`, затем `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test` — код выхода 0, `ℹ fail 0`.
+- [x] 9. Коммит.
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`

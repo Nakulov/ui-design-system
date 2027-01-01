@@ -8,157 +8,12 @@ tools/validate.py сравнивает файлы с выводом generate(): 
 from generation.samples import dumps
 from registry.contracts import PRESETS
 
-AVATAR = "https://raw.githubusercontent.com/Nakulov/ui-design-system/dev/assets/images/avatar.jpg"
-PRODUCT = "https://raw.githubusercontent.com/Nakulov/ui-design-system/dev/assets/images/product.jpg"
 
-# ImageIndicator: носитель по шкале Size → бейдж и отступ подложки символа (шаги шкал, без величин).
-SIZES = ["m", "l", "xl", "xl2", "xl3"]
-HALF = {"m": 16, "l": 20, "xl": 24, "xl2": 28, "xl3": 32}  # половина стороны носителя
-RADII = {"zero": 0, "s": 8, "m": 12, "l": 16, "full": None}  # CornerRadius; full строится всегда
-ANCHORS = ["topStart", "topEnd", "bottomStart", "bottomEnd"]
-INDICATORS = ["dot", "9", "99", "99+", "icon", "image"]
-DOT = {"m": "xs2", "l": "xs2", "xl": "xs2", "xl2": "xs", "xl3": "xs"}
-GAP = {"m": "xs2", "l": "xs2", "xl": "xs2", "xl2": "xs", "xl3": "xs"}
-# Счётчик и картинка-индикатор: высота (Size), текст, боковой отступ (Spacing), отступ подложки символа (Spacing).
-BADGE = {
-    "l": ("xs", "labelSmall", "xs", "xs2"),
-    "xl": ("xs", "labelSmall", "xs", "xs2"),
-    "xl2": ("s", "labelMedium", "s", "xs"),
-    "xl3": ("s", "labelMedium", "s", "xs"),
-}
-# Примеры для фрейма Presets документации: carrier, size, cornerRadius, anchor, indicator.
-EXAMPLES = [
-    ("photo", "xl", "full", "bottomEnd", "dot"),
-    ("photo", "xl", "full", "topEnd", "9"),
-    ("photo", "xl", "full", "topEnd", "99+"),
-    ("photo", "xl", "full", "bottomEnd", "icon"),
-    ("photo", "xl", "full", "bottomEnd", "image"),
-    ("icon", "xl", "m", "topEnd", "99"),
-    ("icon", "l", "s", "topEnd", "dot"),
-    ("photo", "m", "full", "bottomEnd", "dot"),
-    ("photo", "xl3", "l", "topEnd", "99+"),
-]
-CARRIER_PADDING = {"m": "xs", "l": "s", "xl": "m", "xl2": "l", "xl3": "l"}  # символ 24, у xl3 — 32
-
-
-def fixed(width, height=None):  # noqa: ANN001, ANN201, D103
+def fixed(side):  # noqa: ANN001, ANN201, D103
     return {
-        "width": {"sizing": {"fixed": width} if width != "hug" else "hug"},
-        "height": {"sizing": {"fixed": height or width}},
+        "width": {"sizing": {"fixed": side}},
+        "height": {"sizing": {"fixed": side}},
         "position": "flow",
-    }
-
-
-def indicator(size, kind):  # noqa: ANN001, ANN201, D103
-    if kind == "dot":
-        return {
-            "Badge": {
-                "id": "indicator",
-                "layout": fixed(DOT[size]),
-                "padding": {"all": "zero"},
-                "appearance": {"plain": {"background": {"solid": "success"}, "cornerRadius": "full"}},
-            }
-        }
-    height, typography, side, inset = BADGE[size]
-    if kind == "icon":
-        return {
-            "Image": {
-                "id": "indicator",
-                "layout": fixed(height),
-                "padding": {"all": inset},
-                "appearance": {"plain": {"background": {"solid": "primary"}, "cornerRadius": "full", "clip": True}},
-                "source": {"resource": {"icon": {"name": "check", "color": "onPrimary"}}},
-            }
-        }
-    if kind == "image":
-        return {
-            "Image": {
-                "id": "indicator",
-                "layout": fixed(height),
-                "padding": {"all": "zero"},
-                "appearance": {"plain": {"background": {"solid": "surface2"}, "cornerRadius": "full", "clip": True}},
-                "source": remote(PRODUCT),
-            }
-        }
-    return {
-        "Badge": {
-            "id": "indicator",
-            "layout": fixed("hug", height),
-            "padding": {"symmetric": {"horizontal": side, "vertical": "zero"}},
-            "appearance": {"plain": {"background": {"solid": "error"}, "cornerRadius": "full"}},
-            "content": {"text": {"value": kind, "typography": typography, "color": "onError"}},
-        }
-    }
-
-
-def remote(url):  # noqa: ANN001, ANN201, D103
-    return {
-        "remote": {
-            "origin": {"url": url},
-            "scale": "crop",
-            "alignment": "center",
-            "placeholder": {"icon": {"name": "image", "color": "onSurfaceMuted"}},
-        }
-    }
-
-
-def image_indicator():  # noqa: ANN201, D103
-    variants = []
-    for carrier in ["photo", "icon"]:
-        for size in SIZES:
-            for radius, step in RADII.items():
-                if step is not None and step >= HALF[size]:
-                    continue  # дублирует full
-                for anchor in ANCHORS:
-                    for kind in INDICATORS if size != "m" else ["dot"]:
-                        if carrier == "photo":
-                            padding, background, source = "zero", "surface2", remote(AVATAR)
-                        else:
-                            padding, background = CARRIER_PADDING[size], "primaryContainer"
-                            source = {"resource": {"icon": {"name": "image", "color": "onPrimaryContainer"}}}
-                        variants.append(
-                            {
-                                "axes": {
-                                    "carrier": carrier,
-                                    "size": size,
-                                    "cornerRadius": radius,
-                                    "anchor": anchor,
-                                    "indicator": kind,
-                                },
-                                "model": {
-                                    "Image": {
-                                        "id": "image",
-                                        "layout": fixed(size),
-                                        "padding": {"all": padding},
-                                        "appearance": {
-                                            "plain": {
-                                                "background": {"solid": background},
-                                                "cornerRadius": radius,
-                                                "clip": True,
-                                            }
-                                        },
-                                        "indicators": [
-                                            {"anchor": anchor, "content": indicator(size, kind), "gap": GAP[size]}
-                                        ],
-                                        "source": source,
-                                    }
-                                },
-                            }
-                        )
-    return {
-        "name": "ImageIndicator",
-        "root": "components/image/Image",
-        "description": "Картинка с индикатором у угла: фото или символ на подложке, точка, счётчик, символ или фото",
-        "axes": {
-            "carrier": ["photo", "icon"],
-            "size": SIZES,
-            "cornerRadius": list(RADII),
-            "anchor": ANCHORS,
-            "indicator": INDICATORS,
-        },
-        "layout": {"rows": ["cornerRadius", "anchor"], "columns": "indicator", "blocks": ["carrier", "size"]},
-        "examples": [dict(zip(["carrier", "size", "cornerRadius", "anchor", "indicator"], e)) for e in EXAMPLES],  # noqa: B905
-        "variants": variants,
     }
 
 
@@ -321,7 +176,7 @@ def icon_button():  # noqa: ANN201, D103
     }
 
 
-GENERATORS = {"Button": button, "IconButton": icon_button, "ImageIndicator": image_indicator}
+GENERATORS = {"Button": button, "IconButton": icon_button}
 
 
 def generate():  # noqa: ANN201
