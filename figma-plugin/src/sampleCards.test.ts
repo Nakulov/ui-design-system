@@ -2,26 +2,26 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { sampleLabel, sampleRows } from "./sampleCards.ts";
 
-const BADGE = "components/badge/Badge";
+const IMAGE = "components/image/Image";
 const TEXT = "components/text/Text";
-const COUNT = "contracts/components/badge/samples/BadgeCountSample.json";
-const DOT = "contracts/components/badge/samples/BadgeDotSample.json";
+const COUNT = "contracts/components/image/samples/ImageCountSample.json";
+const DOT = "contracts/components/image/samples/ImageDotSample.json";
 const LABEL = "contracts/components/text/samples/TextLabelSample.json";
 
 test("образцы компонентов — строка на владельца, строки по идентификатору", () => {
     const rows = sampleRows({
         [LABEL]: { owner: TEXT, model: { Text: {} } },
-        [COUNT]: { owner: BADGE, model: { Badge: { id: "count" } } },
-        [DOT]: { owner: BADGE, model: { Badge: { id: "dot" } } },
+        [COUNT]: { owner: IMAGE, model: { Image: { id: "count" } } },
+        [DOT]: { owner: IMAGE, model: { Image: { id: "dot" } } },
     });
 
     assert.deepEqual(
         rows.map((row) => row.owner),
-        [BADGE, TEXT],
+        [IMAGE, TEXT],
     );
     assert.deepEqual(rows[0].cards, [
-        { key: COUNT, label: "BadgeCountSample", model: { Badge: { id: "count" } } },
-        { key: DOT, label: "BadgeDotSample", model: { Badge: { id: "dot" } } },
+        { key: COUNT, label: "ImageCountSample", model: { Image: { id: "count" } } },
+        { key: DOT, label: "ImageDotSample", model: { Image: { id: "dot" } } },
     ]);
 });
 
@@ -32,13 +32,13 @@ test("сэмплы core не рисуются", () => {
 });
 
 test("подпись карточки — имя файла без .json, у SampleMin и SampleMax — пометка «сгенерирован»", () => {
-    assert.equal(sampleLabel(COUNT), "BadgeCountSample");
+    assert.equal(sampleLabel(COUNT), "ImageCountSample");
     assert.equal(
-        sampleLabel("contracts/components/badge/samples/BadgeSampleMin.json"),
-        "BadgeSampleMin · сгенерирован",
+        sampleLabel("contracts/components/image/samples/ImageSampleMin.json"),
+        "ImageSampleMin · сгенерирован",
     );
     assert.equal(
-        sampleLabel("contracts/components/badge/samples/BadgeSampleMax.json"),
-        "BadgeSampleMax · сгенерирован",
+        sampleLabel("contracts/components/image/samples/ImageSampleMax.json"),
+        "ImageSampleMax · сгенерирован",
     );
 });

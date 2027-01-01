@@ -4,7 +4,6 @@ import io.github.nakulov.uidesign.core.appearance.Appearance
 import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.core.component.definitions.ComponentId
 import io.github.nakulov.uidesign.core.component.definitions.ComponentTestId
-import io.github.nakulov.uidesign.core.component.definitions.indicator.ComponentIndicator
 import io.github.nakulov.uidesign.core.layout.Layout
 import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
 import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutSizing
@@ -33,8 +32,6 @@ data class ProductBanner(
     override val id: ComponentId? = null,
     @SerialName("testId")
     override val testId: ComponentTestId? = null,
-    @SerialName("indicators")
-    override val indicators: List<ComponentIndicator>? = null,
     @SerialName("events")
     @Serializable(with = UniqueVariantsSerializer::class)
     override val events: Set<BannerEvent>? = null,

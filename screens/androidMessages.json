@@ -221,40 +221,6 @@
                     "clip": true
                   }
                 },
-                "indicators": [
-                  {
-                    "anchor": "bottomEnd",
-                    "gap": "xs2",
-                    "content": {
-                      "Badge": {
-                        "layout": {
-                          "width": {
-                            "sizing": {
-                              "fixed": "xs2"
-                            }
-                          },
-                          "height": {
-                            "sizing": {
-                              "fixed": "xs2"
-                            }
-                          },
-                          "position": "flow"
-                        },
-                        "padding": {
-                          "all": "zero"
-                        },
-                        "appearance": {
-                          "plain": {
-                            "background": {
-                              "solid": "success"
-                            },
-                            "cornerRadius": "full"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ],
                 "source": {
                   "remote": {
                     "origin": {
@@ -444,10 +410,11 @@
                           }
                         },
                         {
-                          "Badge": {
+                          "Container": {
                             "layout": {
                               "width": {
-                                "sizing": "hug"
+                                "sizing": "hug",
+                                "min": "xs"
                               },
                               "height": {
                                 "sizing": {
@@ -470,13 +437,46 @@
                                 "cornerRadius": "full"
                               }
                             },
-                            "content": {
-                              "text": {
-                                "value": "3",
-                                "typography": "labelSmall",
-                                "color": "onError"
+                            "arrangement": {
+                              "horizontal": {
+                                "alignment": "center",
+                                "distribution": {
+                                  "packed": {
+                                    "gap": "zero",
+                                    "position": "center"
+                                  }
+                                }
                               }
-                            }
+                            },
+                            "children": [
+                              {
+                                "Text": {
+                                  "layout": {
+                                    "width": {
+                                      "sizing": "hug"
+                                    },
+                                    "height": {
+                                      "sizing": "hug"
+                                    },
+                                    "position": "flow"
+                                  },
+                                  "padding": {
+                                    "all": "zero"
+                                  },
+                                  "appearance": {
+                                    "plain": {}
+                                  },
+                                  "content": {
+                                    "plain": "3"
+                                  },
+                                  "typography": "labelSmall",
+                                  "color": {
+                                    "solid": "onError"
+                                  },
+                                  "alignment": "center"
+                                }
+                              }
+                            ]
                           }
                         }
                       ]
@@ -734,34 +734,6 @@
                               "solid": "onSurfaceVariant"
                             },
                             "alignment": "start"
-                          }
-                        },
-                        {
-                          "Badge": {
-                            "layout": {
-                              "width": {
-                                "sizing": {
-                                  "fixed": "xs2"
-                                }
-                              },
-                              "height": {
-                                "sizing": {
-                                  "fixed": "xs2"
-                                }
-                              },
-                              "position": "flow"
-                            },
-                            "padding": {
-                              "all": "zero"
-                            },
-                            "appearance": {
-                              "plain": {
-                                "background": {
-                                  "solid": "primary"
-                                },
-                                "cornerRadius": "full"
-                              }
-                            }
                           }
                         }
                       ]
@@ -1026,40 +998,6 @@
                             },
                             "alignment": "start"
                           }
-                        },
-                        {
-                          "Badge": {
-                            "layout": {
-                              "width": {
-                                "sizing": "hug"
-                              },
-                              "height": {
-                                "sizing": "hug"
-                              },
-                              "position": "flow"
-                            },
-                            "padding": {
-                              "all": "xs2"
-                            },
-                            "appearance": {
-                              "plain": {
-                                "background": {
-                                  "solid": "primary"
-                                },
-                                "cornerRadius": "full"
-                              }
-                            },
-                            "content": {
-                              "image": {
-                                "resource": {
-                                  "icon": {
-                                    "name": "check",
-                                    "color": "onPrimary"
-                                  }
-                                }
-                              }
-                            }
-                          }
                         }
                       ]
                     }
@@ -1319,10 +1257,11 @@
                           }
                         },
                         {
-                          "Badge": {
+                          "Container": {
                             "layout": {
                               "width": {
-                                "sizing": "hug"
+                                "sizing": "hug",
+                                "min": "xs"
                               },
                               "height": {
                                 "sizing": {
@@ -1345,13 +1284,46 @@
                                 "cornerRadius": "full"
                               }
                             },
-                            "content": {
-                              "text": {
-                                "value": "99+",
-                                "typography": "labelSmall",
-                                "color": "onError"
+                            "arrangement": {
+                              "horizontal": {
+                                "alignment": "center",
+                                "distribution": {
+                                  "packed": {
+                                    "gap": "zero",
+                                    "position": "center"
+                                  }
+                                }
                               }
-                            }
+                            },
+                            "children": [
+                              {
+                                "Text": {
+                                  "layout": {
+                                    "width": {
+                                      "sizing": "hug"
+                                    },
+                                    "height": {
+                                      "sizing": "hug"
+                                    },
+                                    "position": "flow"
+                                  },
+                                  "padding": {
+                                    "all": "zero"
+                                  },
+                                  "appearance": {
+                                    "plain": {}
+                                  },
+                                  "content": {
+                                    "plain": "99+"
+                                  },
+                                  "typography": "labelSmall",
+                                  "color": {
+                                    "solid": "onError"
+                                  },
+                                  "alignment": "center"
+                                }
+                              }
+                            ]
                           }
                         }
                       ]

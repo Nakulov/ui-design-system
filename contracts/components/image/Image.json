@@ -33,7 +33,7 @@
   ],
   "description": "Изображение: символ из словаря темы или картинка, загружаемая по адресу",
   "releaseVersions": {
-    "figma": "released",
+    "figma": "notReleased",
     "android": "notReleased",
     "ios": "notReleased"
   },

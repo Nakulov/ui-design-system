@@ -1,10 +1,9 @@
-// Отрисовка `Image` и источника изображения для компонентов, чей контракт ссылается на `ImageSource`
-// (docs/project/figma/render.md, «Изображение»; docs/project/figma/mapping.md, «Правила отображения», п. 12).
+// Отрисовка `Image` (docs/project/figma/render.md, «Изображение»; docs/project/figma/mapping.md,
+// «Правила отображения», п. 12).
 import type { Id } from "../../../bundle.ts";
 import type { Box } from "../../core/layout.ts";
 import { isRecord, type Base, type Layout } from "../../core/model.ts";
 import type { ComponentRenderer, Kept, RenderContext, Target } from "../../drawing/component.ts";
-import type { Size } from "../../drawing/corners.ts";
 import { paint } from "../../foundation/color.ts";
 import { iconComponent, setIcon } from "../../foundation/icon.ts";
 import type { Color } from "../../foundation/token.ts";
@@ -16,6 +15,7 @@ import {
     type Axes,
     type ImageAlignment,
     type ImageScale,
+    type Size,
 } from "./imageForm.ts";
 
 /** Ресурс темы (contracts/components/image/definitions/resource/ImageResource.json). */
@@ -29,7 +29,7 @@ export type ImageRemote = {
     error?: ImageResource;
 };
 /** Источник изображения (contracts/components/image/definitions/ImageSource.json). */
-export type ImageSource = { resource: ImageResource } | { remote: ImageRemote };
+type ImageSource = { resource: ImageResource } | { remote: ImageRemote };
 
 /** Модель `Image` (contracts/components/image/Image.json). */
 type ImageModel = Base & { source: ImageSource };
@@ -188,19 +188,15 @@ async function drawRemote(root: Box, remote: ImageRemote, layout: Layout, kept: 
     drawPicture(root, remote, loaded, layout, kept, ctx);
 }
 
-/**
- * Источник изображения в корне `root`: символ `resource` или картинка `remote`. `fit` — вписывать символ в размер
- * корня по `layout` (п. 2), иначе собственный размер. Для компонентов, чей контракт ссылается на `ImageSource`.
- */
-export async function drawSource(
+/** Источник в корне `root`: символ `resource`, вписанный в размер корня по `layout` (п. 2), или картинка `remote`. */
+async function drawSource(
     root: Box,
     source: ImageSource,
     layout: Layout,
-    fit: boolean,
     kept: Kept,
     ctx: RenderContext,
 ): Promise<void> {
-    if ("resource" in source) await drawResource(root, source.resource, fit ? layout : undefined, kept, ctx);
+    if ("resource" in source) await drawResource(root, source.resource, layout, kept, ctx);
     else await drawRemote(root, source.remote, layout, kept, ctx);
 }
 
@@ -215,6 +211,6 @@ export const image: ComponentRenderer = {
 
     async content(root, base, kept, ctx) {
         const model = imageModel(base);
-        await drawSource(root, model.source, model.layout, true, kept, ctx);
+        await drawSource(root, model.source, model.layout, kept, ctx);
     },
 };

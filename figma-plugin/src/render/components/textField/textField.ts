@@ -1,10 +1,10 @@
 // Отрисовка `TextField` (docs/project/figma/render.md, «Поле ввода»; docs/project/figma/mapping.md,
-// «Правила отображения», п. 14).
+// «Правила отображения», п. 13).
 import type { Id } from "../../../bundle.ts";
 import { mark, ref, SPACING } from "../../../ids.ts";
 import { isAuto, type Box } from "../../core/layout.ts";
 import { isRecord, type Base } from "../../core/model.ts";
-import type { ComponentRenderer, Kept, Refusal, RenderContext, Target } from "../../drawing/component.ts";
+import type { ComponentRenderer, Kept, RenderContext, Target } from "../../drawing/component.ts";
 import { paint } from "../../foundation/color.ts";
 import { iconComponent, setIcon } from "../../foundation/icon.ts";
 import { assignScale } from "../../foundation/scale.ts";
@@ -282,8 +282,8 @@ export const textField: ComponentRenderer = {
         return { id: contract, values: fieldValues(model.value, model.enabled) };
     },
 
-    refuseInstance(model: Base): Refusal | undefined {
-        return needsBody(model) ? {} : undefined;
+    refuseInstance(model: Base): boolean {
+        return needsBody(model);
     },
 
     async content(root, base, kept, ctx) {

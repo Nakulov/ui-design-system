@@ -11,18 +11,6 @@
               <option name="patterns">
                 <list>
                   <Item>
-                    <option name="path" value="contracts/components/badge/Badge.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/badge/definitions/BadgeContent.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/components/badge/definitions/BadgeText.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
                     <option name="path" value="contracts/components/container/Container.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
@@ -352,14 +340,6 @@
                   </Item>
                   <Item>
                     <option name="path" value="contracts/core/component/definitions/ComponentTestId.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/core/component/definitions/indicator/ComponentIndicator.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/core/component/definitions/indicator/ComponentIndicatorAnchor.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>

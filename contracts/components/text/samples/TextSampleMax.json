@@ -46,40 +46,6 @@
         "clip": true
       }
     },
-    "indicators": [
-      {
-        "anchor": "topEnd",
-        "content": {
-          "Badge": {
-            "layout": {
-              "width": {
-                "sizing": {
-                  "fixed": "xs2"
-                }
-              },
-              "height": {
-                "sizing": {
-                  "fixed": "xs2"
-                }
-              },
-              "position": "flow"
-            },
-            "padding": {
-              "all": "zero"
-            },
-            "appearance": {
-              "plain": {
-                "background": {
-                  "solid": "error"
-                },
-                "cornerRadius": "full"
-              }
-            }
-          }
-        },
-        "gap": "xs2"
-      }
-    ],
     "events": [
       {
         "click": {

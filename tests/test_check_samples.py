@@ -9,7 +9,7 @@ MIN, MAX, ICON = (FOLDER / f"samples/{name}.json" for name in ("ImageSampleMin",
 HOME = Path("screens/home.json")
 SMALL, FULL = {"Image": {"id": "id"}}, {"Image": {"id": "id", "label": "label"}}
 VALID = {MIN: SMALL, MAX: FULL, ICON: {"Image": {"id": "icon"}}}
-BADGE = Path("contracts/components/badge")
+TEXT = Path("contracts/components/text")
 
 BASE = Contract(
     ROOT / "contracts/core/component/Component.json",
@@ -61,7 +61,7 @@ def test_generated_samples_stale() -> None:
     ]
 
 
-def badge_samples(variants: list[str]) -> list[str]:
+def text_samples(variants: list[str]) -> list[str]:
     base = Contract(
         ROOT / "contracts/core/component/Component.json",
         {
@@ -77,30 +77,30 @@ def badge_samples(variants: list[str]) -> list[str]:
         ROOT / "contracts/core/component/definitions/Look.json",
         {"name": "Look", "type": "enum", "values": [{"name": "plain"}]},
     )
-    badge = Contract(
-        ROOT / BADGE / "Badge.json",
+    text = Contract(
+        ROOT / TEXT / "Text.json",
         {
-            "name": "Badge",
+            "name": "Text",
             "type": "object",
             "extends": "core/component/Component",
             "overrides": [{"name": "marks", "variants": variants}],
         },
     )
-    json = {BADGE / f"samples/{name}.json": {"Badge": {"id": "id"}} for name in ("BadgeSampleMin", "BadgeSampleMax")}
-    repo = Repo(files=frozenset(json), registry=Registry([base, look, badge]), json=json)
+    json = {TEXT / f"samples/{name}.json": {"Text": {"id": "id"}} for name in ("TextSampleMin", "TextSampleMax")}
+    repo = Repo(files=frozenset(json), registry=Registry([base, look, text]), json=json)
     return [str(problem) for problem in check_samples(repo)]
 
 
 def test_max_without_array_of_empty_variants() -> None:
-    assert badge_samples([]) == []
+    assert text_samples([]) == []
 
 
 def test_max_requires_array_of_variants() -> None:
-    found = badge_samples(["plain"])
-    max_path = BADGE / "samples/BadgeSampleMax.json"
+    found = text_samples(["plain"])
+    max_path = TEXT / "samples/TextSampleMax.json"
 
     assert found[0].startswith(f"{max_path}: образец устарел: python3 tools/sync.py\n")
-    assert found[1:] == [f"{max_path}: модель.Badge: в max все свойства, нет: marks"]
+    assert found[1:] == [f"{max_path}: модель.Text: в max все свойства, нет: marks"]
 
 
 def test_named_sample() -> None:

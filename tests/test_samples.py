@@ -35,8 +35,8 @@ def test_named_type_sample(label: dict, expected: str) -> None:
     assert sample("max", label) == {"label": expected, "share": 1}
 
 
-BADGE = {
-    "name": "Badge",
+IMAGE = {
+    "name": "Image",
     "type": "object",
     "extends": "core/component/Component",
     "overrides": [
@@ -48,11 +48,11 @@ BADGE = {
 
 
 def test_overrides_in_component_sample(component_registry: Callable[[dict], Registry]) -> None:
-    registry = component_registry(BADGE)
-    badge = registry.by_id["components/badge/Badge"]
+    registry = component_registry(IMAGE)
+    image = registry.by_id["components/image/Image"]
 
-    assert generate(registry, badge, "min") == {"Badge": {"appearance": "control"}}
-    assert generate(registry, badge, "max") == {"Badge": {"appearance": "control", "gap": 1, "shape": {"square": 1}}}
+    assert generate(registry, image, "min") == {"Image": {"appearance": "control"}}
+    assert generate(registry, image, "max") == {"Image": {"appearance": "control", "gap": 1, "shape": {"square": 1}}}
 
 
 SHAPES = {
@@ -70,8 +70,8 @@ SHAPE = {
 @pytest.mark.parametrize(("variants", "expected"), [(["square"], {"marks": [{"square": 1}]}), ([], {})])
 def test_array_variants_in_component_sample(variants: list[str], expected: dict) -> None:
     folder = ROOT / "contracts/core/component"
-    badge = {
-        "name": "Badge",
+    image = {
+        "name": "Image",
         "type": "object",
         "extends": "core/component/Component",
         "overrides": [{"name": "marks", "variants": variants}],
@@ -80,11 +80,11 @@ def test_array_variants_in_component_sample(variants: list[str], expected: dict)
         [
             Contract(folder / "Component.json", SHAPES),
             Contract(folder / "definitions/Shape.json", SHAPE),
-            Contract(ROOT / "contracts/components/badge/Badge.json", badge),
+            Contract(ROOT / "contracts/components/image/Image.json", image),
         ]
     )
 
-    assert generate(registry, registry.by_id["components/badge/Badge"], "max") == {"Badge": expected}
+    assert generate(registry, registry.by_id["components/image/Image"], "max") == {"Image": expected}
 
 
 CARD = {

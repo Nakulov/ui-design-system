@@ -4,131 +4,20 @@ public final class io/github/nakulov/uidesign/UiDesignJson {
 	public static synthetic fun invoke$default (Lio/github/nakulov/uidesign/UiDesignJson;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkotlinx/serialization/json/Json;
 }
 
-public final class io/github/nakulov/uidesign/components/badge/Badge : io/github/nakulov/uidesign/core/component/Component {
-	public static final field Companion Lio/github/nakulov/uidesign/components/badge/Badge$Companion;
-	public fun <init> ()V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/Layout;
-	public final fun component2 ()Lio/github/nakulov/uidesign/core/padding/Padding;
-	public final fun component3 ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
-	public final fun component4-PX93sns ()Ljava/lang/String;
-	public final fun component5-BlyI_eU ()Ljava/lang/String;
-	public final fun component6 ()Ljava/util/List;
-	public final fun component7 ()Ljava/util/Set;
-	public final fun component8 ()Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent;
-	public final fun copy-7l4W-N4 (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent;)Lio/github/nakulov/uidesign/components/badge/Badge;
-	public static synthetic fun copy-7l4W-N4$default (Lio/github/nakulov/uidesign/components/badge/Badge;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/badge/Badge;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
-	public synthetic fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance;
-	public final fun getContent ()Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent;
-	public fun getEvents ()Ljava/util/Set;
-	public fun getId-PX93sns ()Ljava/lang/String;
-	public fun getIndicators ()Ljava/util/List;
-	public fun getLayout ()Lio/github/nakulov/uidesign/core/layout/Layout;
-	public fun getPadding ()Lio/github/nakulov/uidesign/core/padding/Padding;
-	public fun getTestId-BlyI_eU ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/badge/Badge$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/badge/Badge$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/badge/Badge;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/badge/Badge;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/badge/Badge$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public abstract interface class io/github/nakulov/uidesign/components/badge/BadgeEvent : io/github/nakulov/uidesign/core/event/Event {
-	public static final field Companion Lio/github/nakulov/uidesign/components/badge/BadgeEvent$Companion;
-}
-
-public final class io/github/nakulov/uidesign/components/badge/BadgeEvent$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/badge/BadgeEventSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/badge/BadgeEventSerializer;
-}
-
-public abstract interface class io/github/nakulov/uidesign/components/badge/definitions/BadgeContent {
-	public static final field Companion Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Companion;
-}
-
-public final class io/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Image : io/github/nakulov/uidesign/components/badge/definitions/BadgeContent {
-	public fun <init> (Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;
-	public final fun copy (Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;)Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Image;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Image;Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Image;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getValue ()Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Text : io/github/nakulov/uidesign/components/badge/definitions/BadgeContent {
-	public static final field Companion Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Text$Companion;
-	public fun <init> (Ljava/lang/String;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/foundation/color/ColorRole;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;
-	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/color/ColorRole;
-	public final fun copy (Ljava/lang/String;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/foundation/color/ColorRole;)Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Text;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Text;Ljava/lang/String;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Text;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getColor ()Lio/github/nakulov/uidesign/foundation/color/ColorRole;
-	public final fun getTypography ()Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;
-	public final fun getValue ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Text$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Text$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Text;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Text;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/badge/definitions/BadgeContent$Text$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/components/badge/definitions/BadgeContentSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/components/badge/definitions/BadgeContentSerializer;
-}
-
 public final class io/github/nakulov/uidesign/components/container/Container : io/github/nakulov/uidesign/core/component/Component {
 	public static final field Companion Lio/github/nakulov/uidesign/components/container/Container$Companion;
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public final fun component2 ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public final fun component3 ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public final fun component4 ()Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;
 	public final fun component5-PX93sns ()Ljava/lang/String;
 	public final fun component6-BlyI_eU ()Ljava/lang/String;
-	public final fun component7 ()Ljava/util/List;
-	public final fun component8 ()Ljava/util/Set;
-	public final fun component9 ()Ljava/util/List;
-	public final fun copy-r1n8kUE (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;)Lio/github/nakulov/uidesign/components/container/Container;
-	public static synthetic fun copy-r1n8kUE$default (Lio/github/nakulov/uidesign/components/container/Container;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Ljava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/Container;
+	public final fun component7 ()Ljava/util/Set;
+	public final fun component8 ()Ljava/util/List;
+	public final fun copy-Rk5KbSU (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;)Lio/github/nakulov/uidesign/components/container/Container;
+	public static synthetic fun copy-Rk5KbSU$default (Lio/github/nakulov/uidesign/components/container/Container;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/container/definitions/arrangement/ContainerArrangement;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/container/Container;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public synthetic fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance;
@@ -136,7 +25,6 @@ public final class io/github/nakulov/uidesign/components/container/Container : i
 	public final fun getChildren ()Ljava/util/List;
 	public fun getEvents ()Ljava/util/Set;
 	public fun getId-PX93sns ()Ljava/lang/String;
-	public fun getIndicators ()Ljava/util/List;
 	public fun getLayout ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public fun getPadding ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public fun getTestId-BlyI_eU ()Ljava/lang/String;
@@ -600,24 +488,22 @@ public final class io/github/nakulov/uidesign/components/container/definitions/d
 
 public final class io/github/nakulov/uidesign/components/image/Image : io/github/nakulov/uidesign/core/component/Component {
 	public static final field Companion Lio/github/nakulov/uidesign/components/image/Image$Companion;
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public final fun component2 ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public final fun component3 ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public final fun component4 ()Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;
 	public final fun component5-PX93sns ()Ljava/lang/String;
 	public final fun component6-BlyI_eU ()Ljava/lang/String;
-	public final fun component7 ()Ljava/util/List;
-	public final fun component8 ()Ljava/util/Set;
-	public final fun copy-Rk5KbSU (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;)Lio/github/nakulov/uidesign/components/image/Image;
-	public static synthetic fun copy-Rk5KbSU$default (Lio/github/nakulov/uidesign/components/image/Image;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/image/Image;
+	public final fun component7 ()Ljava/util/Set;
+	public final fun copy-y4nLmsQ (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;)Lio/github/nakulov/uidesign/components/image/Image;
+	public static synthetic fun copy-y4nLmsQ$default (Lio/github/nakulov/uidesign/components/image/Image;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/image/Image;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public synthetic fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance;
 	public fun getEvents ()Ljava/util/Set;
 	public fun getId-PX93sns ()Ljava/lang/String;
-	public fun getIndicators ()Ljava/util/List;
 	public fun getLayout ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public fun getPadding ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public final fun getSource ()Lio/github/nakulov/uidesign/components/image/definitions/ImageSource;
@@ -892,8 +778,8 @@ public final class io/github/nakulov/uidesign/components/image/definitions/resou
 
 public final class io/github/nakulov/uidesign/components/pressable/Pressable : io/github/nakulov/uidesign/core/component/Component {
 	public static final field Companion Lio/github/nakulov/uidesign/components/pressable/Pressable$Companion;
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;ZLio/github/nakulov/uidesign/components/pressable/definitions/PressableStates;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;ZLio/github/nakulov/uidesign/components/pressable/definitions/PressableStates;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;ZLio/github/nakulov/uidesign/components/pressable/definitions/PressableStates;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;ZLio/github/nakulov/uidesign/components/pressable/definitions/PressableStates;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public final fun component2 ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public final fun component3 ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;
@@ -901,16 +787,14 @@ public final class io/github/nakulov/uidesign/components/pressable/Pressable : i
 	public final fun component5 ()Lio/github/nakulov/uidesign/components/pressable/definitions/PressableStates;
 	public final fun component6-PX93sns ()Ljava/lang/String;
 	public final fun component7-BlyI_eU ()Ljava/lang/String;
-	public final fun component8 ()Ljava/util/List;
-	public final fun component9 ()Ljava/util/Set;
-	public final fun copy-lHlasaw (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;ZLio/github/nakulov/uidesign/components/pressable/definitions/PressableStates;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;)Lio/github/nakulov/uidesign/components/pressable/Pressable;
-	public static synthetic fun copy-lHlasaw$default (Lio/github/nakulov/uidesign/components/pressable/Pressable;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;ZLio/github/nakulov/uidesign/components/pressable/definitions/PressableStates;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/pressable/Pressable;
+	public final fun component8 ()Ljava/util/Set;
+	public final fun copy-M4SLbho (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;ZLio/github/nakulov/uidesign/components/pressable/definitions/PressableStates;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;)Lio/github/nakulov/uidesign/components/pressable/Pressable;
+	public static synthetic fun copy-M4SLbho$default (Lio/github/nakulov/uidesign/components/pressable/Pressable;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;ZLio/github/nakulov/uidesign/components/pressable/definitions/PressableStates;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/pressable/Pressable;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;
 	public synthetic fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance;
 	public fun getEvents ()Ljava/util/Set;
 	public fun getId-PX93sns ()Ljava/lang/String;
-	public fun getIndicators ()Ljava/util/List;
 	public fun getLayout ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public fun getPadding ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public final fun getStates ()Lio/github/nakulov/uidesign/components/pressable/definitions/PressableStates;
@@ -1062,8 +946,8 @@ public final class io/github/nakulov/uidesign/components/pressable/definitions/P
 
 public final class io/github/nakulov/uidesign/components/scrolllist/ScrollList : io/github/nakulov/uidesign/core/component/Component {
 	public static final field Companion Lio/github/nakulov/uidesign/components/scrolllist/ScrollList$Companion;
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public final fun component2 ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public final fun component3 ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
@@ -1071,10 +955,9 @@ public final class io/github/nakulov/uidesign/components/scrolllist/ScrollList :
 	public final fun component5 ()Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;
 	public final fun component6-PX93sns ()Ljava/lang/String;
 	public final fun component7-BlyI_eU ()Ljava/lang/String;
-	public final fun component8 ()Ljava/util/List;
-	public final fun component9 ()Ljava/util/Set;
-	public final fun copy-lHlasaw (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;)Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;
-	public static synthetic fun copy-lHlasaw$default (Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;
+	public final fun component8 ()Ljava/util/Set;
+	public final fun copy-M4SLbho (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;)Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;
+	public static synthetic fun copy-M4SLbho$default (Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/components/scrolllist/definitions/content/ScrollListContent;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/scrolllist/ScrollList;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public synthetic fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance;
@@ -1082,7 +965,6 @@ public final class io/github/nakulov/uidesign/components/scrolllist/ScrollList :
 	public final fun getContentPadding ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public fun getEvents ()Ljava/util/Set;
 	public fun getId-PX93sns ()Ljava/lang/String;
-	public fun getIndicators ()Ljava/util/List;
 	public fun getLayout ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public fun getPadding ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public fun getTestId-BlyI_eU ()Ljava/lang/String;
@@ -1589,14 +1471,13 @@ public final class io/github/nakulov/uidesign/components/scrolllist/definitions/
 
 public final class io/github/nakulov/uidesign/components/text/Text : io/github/nakulov/uidesign/core/component/Component {
 	public static final field Companion Lio/github/nakulov/uidesign/components/text/Text$Companion;
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;Lio/github/nakulov/uidesign/components/text/definitions/TextTruncation;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/text/definitions/TextDecoration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;Lio/github/nakulov/uidesign/components/text/definitions/TextTruncation;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/text/definitions/TextDecoration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;Lio/github/nakulov/uidesign/components/text/definitions/TextTruncation;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lio/github/nakulov/uidesign/components/text/definitions/TextDecoration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;Lio/github/nakulov/uidesign/components/text/definitions/TextTruncation;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lio/github/nakulov/uidesign/components/text/definitions/TextDecoration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public final fun component10-PX93sns ()Ljava/lang/String;
 	public final fun component11-BlyI_eU ()Ljava/lang/String;
-	public final fun component12 ()Ljava/util/List;
-	public final fun component13 ()Ljava/util/Set;
-	public final fun component14 ()Lio/github/nakulov/uidesign/components/text/definitions/TextDecoration;
+	public final fun component12 ()Ljava/util/Set;
+	public final fun component13 ()Lio/github/nakulov/uidesign/components/text/definitions/TextDecoration;
 	public final fun component2 ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public final fun component3 ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public final fun component4 ()Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;
@@ -1605,8 +1486,8 @@ public final class io/github/nakulov/uidesign/components/text/Text : io/github/n
 	public final fun component7 ()Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;
 	public final fun component8 ()Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;
 	public final fun component9 ()Lio/github/nakulov/uidesign/components/text/definitions/TextTruncation;
-	public final fun copy-2FrasFA (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;Lio/github/nakulov/uidesign/components/text/definitions/TextTruncation;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/text/definitions/TextDecoration;)Lio/github/nakulov/uidesign/components/text/Text;
-	public static synthetic fun copy-2FrasFA$default (Lio/github/nakulov/uidesign/components/text/Text;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;Lio/github/nakulov/uidesign/components/text/definitions/TextTruncation;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/text/definitions/TextDecoration;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/text/Text;
+	public final fun copy-evF63wg (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;Lio/github/nakulov/uidesign/components/text/definitions/TextTruncation;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lio/github/nakulov/uidesign/components/text/definitions/TextDecoration;)Lio/github/nakulov/uidesign/components/text/Text;
+	public static synthetic fun copy-evF63wg$default (Lio/github/nakulov/uidesign/components/text/Text;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/components/text/definitions/content/TextContent;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/text/definitions/TextColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;Lio/github/nakulov/uidesign/components/text/definitions/TextTruncation;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lio/github/nakulov/uidesign/components/text/definitions/TextDecoration;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/text/Text;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;
 	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
@@ -1616,7 +1497,6 @@ public final class io/github/nakulov/uidesign/components/text/Text : io/github/n
 	public final fun getDecoration ()Lio/github/nakulov/uidesign/components/text/definitions/TextDecoration;
 	public fun getEvents ()Ljava/util/Set;
 	public fun getId-PX93sns ()Ljava/lang/String;
-	public fun getIndicators ()Ljava/util/List;
 	public fun getLayout ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public final fun getMaxLines ()Lio/github/nakulov/uidesign/components/text/definitions/maxlines/MaxLines;
 	public fun getPadding ()Lio/github/nakulov/uidesign/core/padding/Padding;
@@ -1961,8 +1841,8 @@ public final class io/github/nakulov/uidesign/components/text/definitions/maxlin
 
 public final class io/github/nakulov/uidesign/components/textfield/TextField : io/github/nakulov/uidesign/core/component/Component {
 	public static final field Companion Lio/github/nakulov/uidesign/components/textfield/TextField$Companion;
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public final fun component10 ()Z
 	public final fun component11 ()Z
@@ -1970,13 +1850,12 @@ public final class io/github/nakulov/uidesign/components/textfield/TextField : i
 	public final fun component13 ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;
 	public final fun component14-PX93sns ()Ljava/lang/String;
 	public final fun component15-BlyI_eU ()Ljava/lang/String;
-	public final fun component16 ()Ljava/util/List;
-	public final fun component17 ()Ljava/util/Set;
-	public final fun component18 ()Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;
-	public final fun component19 ()Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;
+	public final fun component16 ()Ljava/util/Set;
+	public final fun component17 ()Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;
+	public final fun component18 ()Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;
+	public final fun component19 ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;
 	public final fun component2 ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public final fun component20 ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;
-	public final fun component21 ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;
 	public final fun component3 ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;
 	public final fun component4 ()Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;
 	public final fun component5 ()Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;
@@ -1984,8 +1863,8 @@ public final class io/github/nakulov/uidesign/components/textfield/TextField : i
 	public final fun component7 ()Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;
 	public final fun component8 ()Lio/github/nakulov/uidesign/foundation/color/ColorRole;
 	public final fun component9 ()Z
-	public final fun copy-lhnMwuk (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;)Lio/github/nakulov/uidesign/components/textfield/TextField;
-	public static synthetic fun copy-lhnMwuk$default (Lio/github/nakulov/uidesign/components/textfield/TextField;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/TextField;
+	public final fun copy-epZuqng (Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;)Lio/github/nakulov/uidesign/components/textfield/TextField;
+	public static synthetic fun copy-epZuqng$default (Lio/github/nakulov/uidesign/components/textfield/TextField;Lio/github/nakulov/uidesign/core/layout/Layout;Lio/github/nakulov/uidesign/core/padding/Padding;Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldValue;Lio/github/nakulov/uidesign/foundation/typography/TypographyRole;Lio/github/nakulov/uidesign/components/textfield/definitions/TextFieldColor;Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;Lio/github/nakulov/uidesign/foundation/color/ColorRole;ZZZLio/github/nakulov/uidesign/components/textfield/definitions/lines/TextFieldLines;Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lio/github/nakulov/uidesign/components/textfield/definitions/placeholder/Placeholder;Lio/github/nakulov/uidesign/components/textfield/definitions/clearbutton/ClearButton;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;ILjava/lang/Object;)Lio/github/nakulov/uidesign/components/textfield/TextField;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAlignment ()Lio/github/nakulov/uidesign/components/text/definitions/TextAlignment;
 	public fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;
@@ -1995,7 +1874,6 @@ public final class io/github/nakulov/uidesign/components/textfield/TextField : i
 	public final fun getCursorColor ()Lio/github/nakulov/uidesign/foundation/color/ColorRole;
 	public fun getEvents ()Ljava/util/Set;
 	public fun getId-PX93sns ()Ljava/lang/String;
-	public fun getIndicators ()Ljava/util/List;
 	public final fun getKeyboard ()Lio/github/nakulov/uidesign/components/textfield/definitions/keyboard/Keyboard;
 	public fun getLayout ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public final fun getLeading ()Lio/github/nakulov/uidesign/components/textfield/definitions/edge/TextFieldEdge;
@@ -2849,7 +2727,6 @@ public abstract interface class io/github/nakulov/uidesign/core/component/Compon
 	public abstract fun getAppearance ()Lio/github/nakulov/uidesign/core/appearance/Appearance;
 	public abstract fun getEvents ()Ljava/util/Set;
 	public abstract fun getId-PX93sns ()Ljava/lang/String;
-	public abstract fun getIndicators ()Ljava/util/List;
 	public abstract fun getLayout ()Lio/github/nakulov/uidesign/core/layout/Layout;
 	public abstract fun getPadding ()Lio/github/nakulov/uidesign/core/padding/Padding;
 	public abstract fun getTestId-BlyI_eU ()Ljava/lang/String;
@@ -2920,53 +2797,6 @@ public final synthetic class io/github/nakulov/uidesign/core/component/definitio
 }
 
 public final class io/github/nakulov/uidesign/core/component/definitions/ComponentTestId$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator {
-	public static final field Companion Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator$Companion;
-	public fun <init> (Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)V
-	public synthetic fun <init> (Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
-	public final fun component2 ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public final fun copy (Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;)Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator;Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/foundation/spacing/Spacing;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAnchor ()Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
-	public final fun getContent ()Lio/github/nakulov/uidesign/core/component/Component;
-	public final fun getGap ()Lio/github/nakulov/uidesign/foundation/spacing/Spacing;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final synthetic class io/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator$$serializer;
-	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator;)V
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicator$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor : java/lang/Enum {
-	public static final field BottomEnd Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
-	public static final field BottomStart Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
-	public static final field Companion Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor$Companion;
-	public static final field TopEnd Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
-	public static final field TopStart Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
-	public static fun values ()[Lio/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor;
-}
-
-public final class io/github/nakulov/uidesign/core/component/definitions/indicator/ComponentIndicatorAnchor$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 

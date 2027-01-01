@@ -12,9 +12,6 @@ export type Kept = Map<string, SceneNode>;
 /** Figma-компонент библиотеки и значения его variant-свойств; `label` — имя в сообщениях, без него — имя контракта. */
 export type Target = { id: Id; values: Record<string, string>; label?: string };
 
-/** Отказ от экземпляра: модель требует того, чего в Figma-компоненте нет; без `reason` — тело без сообщения. */
-export type Refusal = { reason?: string };
-
 /** Что отрисовщик получает от обхода; `tokens`, `warn`, `defer` — те же, что нужны `core/`. */
 export type RenderContext = LayoutEnv & {
     readonly tokens: LibraryTokens;
@@ -62,8 +59,8 @@ export type ComponentRenderer = {
     setup?(frame: FrameNode | ComponentNode, model: Base, ctx: RenderContext): void;
     /** Figma-компонент и значения variant для модели; без неё — Figma-компонент контракта без variant. */
     variant?(model: Base, contract: Id): Target;
-    /** Причина рисовать телом вместо экземпляра; `undefined` — экземпляр. */
-    refuseInstance?(model: Base, ctx: RenderContext): Refusal | undefined;
+    /** Модель требует того, чего в Figma-компоненте нет: `true` — тело без сообщения; без неё — экземпляр. */
+    refuseInstance?(model: Base, ctx: RenderContext): boolean;
     /** Содержимое корня — общее для тела и экземпляра. Исключение оставляет тело недорисованным с сообщением. */
     content(root: Box, model: Base, kept: Kept, ctx: RenderContext): Promise<void>;
 };

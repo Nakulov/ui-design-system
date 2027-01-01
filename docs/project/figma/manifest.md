@@ -8,17 +8,17 @@ Documentation Manifest — декларативный, версионируем�
 
 ```json
 {
-  "$ref": "Badge",
+  "$ref": "Image",
   "sections": [
-    { "id": "overview", "type": "overview", "examples": [ { "id": "main", "sample": "contracts/components/badge/samples/BadgeCountSample.json", "caption": "Счётчик" } ] },
+    { "id": "overview", "type": "overview", "examples": [ { "id": "main", "sample": "contracts/components/image/samples/ImageProductPhotoSample.json", "caption": "remote" } ] },
     { "id": "properties", "type": "properties", "title": "Properties" },
     {
       "id": "variants",
       "type": "variants",
       "title": "Variants",
       "examples": [
-        { "id": "dot", "sample": "contracts/components/badge/samples/BadgeDotSample.json", "caption": "Точка без содержимого" },
-        { "id": "count", "sample": "contracts/components/badge/samples/BadgeCountSample.json", "caption": "Счётчик" }
+        { "id": "icon", "sample": "contracts/components/image/samples/ImageIconSample.json", "caption": "resource" },
+        { "id": "productPhoto", "sample": "contracts/components/image/samples/ImageProductPhotoSample.json", "caption": "remote" }
       ]
     },
     { "id": "usage", "type": "usage", "title": "Usage" },
@@ -114,7 +114,7 @@ Documentation Manifest — декларативный, версионируем�
    выпущенные по итоговому статусу `releaseVersions` ([Страницы core](documentation.md#страницы-core)).
 8. **Properties** у компонента: строки его собственных свойств, как у core, и последней строкой `Component` — базовая
    модель списком полей `Component`, у поля с `variants` в `overrides` компонента — с этими вариантами:
-   «Базовая модель: id, layout, padding, appearance (plain, control), indicators, events». Поля базовой модели
+   «Базовая модель: id, layout, padding, appearance (plain, control), events». Поля базовой модели
    отдельными строками не выводятся: они одинаковы у всех компонентов и описаны на странице `Component`.
 9. **Platform Support** — выпуски сущности по платформам из итоговых статусов `releaseVersions` контрактов каталога:
    по каждой платформе — статус и версия контракта, ниже — уровни, с которых начинается более поздняя версия
@@ -139,7 +139,7 @@ Documentation Manifest — декларативный, версионируем�
 ### Примеры компонентов
 
 ```json
-{ "id": "count", "sample": "contracts/components/badge/samples/BadgeCountSample.json", "caption": "Счётчик" }
+{ "id": "icon", "sample": "contracts/components/image/samples/ImageIconSample.json", "caption": "resource" }
 ```
 
 | Поле | Назначение |
@@ -160,7 +160,7 @@ Documentation Manifest — декларативный, версионируем�
 ### Демонстрации
 
 Демонстрация — готовая модель компонента, которая показывает поведение сущности core: `hug` против `fill`, закрепление,
-вид состояний, индикаторы. Её рисует ядро отрисовки ([Отрисовка модели](render.md)), а не инстанс Figma-компонента.
+вид состояний. Её рисует ядро отрисовки ([Отрисовка модели](render.md)), а не инстанс Figma-компонента.
 
 ```json
 { "id": "widthSizing", "demo": "widthSizing", "caption": "hug, fill и fixed по ширине одного родителя" }

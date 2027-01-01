@@ -46,7 +46,7 @@ def _missing_examples(key: str, manifest: dict[str, Json], bundle: dict[str, Jso
         if "demo" in example and example["demo"] not in bundle["documentation"]:
             yield f"manifests: {key} — демонстрация «{example['demo']}» не найдена"
         if "sample" in example and example["sample"] not in bundle["samples"]:
-            yield f"manifests: {key} — образец «{example['sample']}» не найден"
+            yield f"manifests: {key} — сэмпл «{example['sample']}» не найден"
 
 
 def _missing_aliases(key: str, data: dict[str, Json], values: dict[str, Json]) -> Iterator[str]:

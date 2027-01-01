@@ -5,7 +5,7 @@ from validation.repo import Json
 
 SIZE = "foundation/size/Size"
 PALETTE = "themes/default/Palette"
-BADGE = "components/badge/Badge"
+IMAGE = "components/image/Image"
 
 
 def values(item: Json, kind: Json = "integer") -> dict[str, Json]:
@@ -13,17 +13,17 @@ def values(item: Json, kind: Json = "integer") -> dict[str, Json]:
 
 
 def manifest(**example: str) -> dict[str, Json]:
-    return {BADGE: {"sections": [{"id": "overview"}, {"id": "usage", "examples": [example]}]}}
+    return {IMAGE: {"sections": [{"id": "overview"}, {"id": "usage", "examples": [example]}]}}
 
 
 def report(**changes: Json) -> list[str]:
     bundle = {
-        "contracts": {SIZE: {}, PALETTE: {}, BADGE: {"properties": [{"name": "size", "$ref": SIZE}]}},
+        "contracts": {SIZE: {}, PALETTE: {}, IMAGE: {"properties": [{"name": "size", "$ref": SIZE}]}},
         "values": {SIZE: values({"alias": f"{PALETTE}#m"}), PALETTE: values(1)},
-        "figma": {BADGE: {}},
-        "manifests": manifest(demo="demo") | manifest(sample=f"{BADGE}#min"),
+        "figma": {IMAGE: {}},
+        "manifests": manifest(demo="demo") | manifest(sample=f"{IMAGE}#min"),
         "documentation": {"demo": {}},
-        "samples": {f"{BADGE}#min": {}},
+        "samples": {f"{IMAGE}#min": {}},
     }
     return list(dangling(bundle | changes))
 
@@ -37,8 +37,8 @@ def test_every_reference_found() -> None:
     ("changes", "message"),
     [
         ({"figma": {"lost": {}}}, "figma: lost — нет контракта"),
-        ({"manifests": manifest(demo="lost")}, f"manifests: {BADGE} — демонстрация «lost» не найдена"),
-        ({"manifests": manifest(sample="lost")}, f"manifests: {BADGE} — образец «lost» не найден"),
+        ({"manifests": manifest(demo="lost")}, f"manifests: {IMAGE} — демонстрация «lost» не найдена"),
+        ({"manifests": manifest(sample="lost")}, f"manifests: {IMAGE} — сэмпл «lost» не найден"),
         ({"values": {"lost": values(1)}}, "values: lost — нет контракта"),
         ({"values": {SIZE: values(1, {"$ref": "lost"})}}, f"{SIZE}: $ref «lost» не найден"),
         (
@@ -56,9 +56,9 @@ def test_missing_target(changes: dict[str, Json], message: str) -> None:
 
 
 def test_missing_contracts() -> None:
-    badge = {"extends": "base", "properties": [{"$ref": "lost"}]}
+    image = {"extends": "base", "properties": [{"$ref": "lost"}]}
 
-    assert report(contracts={SIZE: {}, PALETTE: {}, BADGE: badge}) == [
-        f"{BADGE}: extends «base» не найден",
-        f"{BADGE}: $ref «lost» не найден",
+    assert report(contracts={SIZE: {}, PALETTE: {}, IMAGE: image}) == [
+        f"{IMAGE}: extends «base» не найден",
+        f"{IMAGE}: $ref «lost» не найден",
     ]

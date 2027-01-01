@@ -4,8 +4,7 @@ import type { Box } from "../core/layout.ts";
 import { firstEntry, isBase } from "../core/model.ts";
 import { drawBody } from "./body.ts";
 import type { RenderContext } from "./component.ts";
-import { drawIndicated } from "./indicators.ts";
-import { DRAWN_AS_BODY, drawInstance } from "./instance.ts";
+import { drawInstance } from "./instance.ts";
 import { attach, claim, keptOf, removeLeftovers, resetBody, take } from "./layers.ts";
 import { drawPreset } from "./preset.ts";
 import type { Drawn, Run, Spot } from "./run.ts";
@@ -46,14 +45,9 @@ function wantsInstance(node: Drawn, run: Run): boolean {
 /** Компонент реестра: экземпляр, если можно (иначе причина — в отчёт), или тело. */
 async function drawComponent(node: Drawn, run: Run): Promise<Box> {
     const ctx = context(run, node.at, false);
-    if (wantsInstance(node, run)) {
-        const refusal = node.renderer.refuseInstance?.(node.model, ctx);
-        if (refusal === undefined) {
-            const instance = await drawInstance(node, context(run, node.at, true));
-            if (instance) return instance;
-        } else if (refusal.reason !== undefined) {
-            ctx.warn(`${refusal.reason}, ${DRAWN_AS_BODY}`);
-        }
+    if (wantsInstance(node, run) && node.renderer.refuseInstance?.(node.model, ctx) !== true) {
+        const instance = await drawInstance(node, context(run, node.at, true));
+        if (instance) return instance;
     }
     return drawBody(node, ctx);
 }
@@ -85,9 +79,6 @@ export async function drawNode(entry: unknown, spot: Spot, run: Run): Promise<Bo
     if (name === "preset") return drawPreset(data, spot, run, at);
     const node = registered(name, data, at, spot, run);
     if (node === undefined) return undefined;
-    const indicated = node.model.indicators !== undefined && node.model.indicators.length > 0;
-    const drawn = indicated
-        ? await drawIndicated(node, run, (inner, place) => drawNode(inner, place, run))
-        : await drawComponent(node, run);
+    const drawn = await drawComponent(node, run);
     return drawn;
 }

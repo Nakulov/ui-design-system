@@ -1,7 +1,8 @@
 // Расчёты Image без Figma API: недоступный адрес, вписывание символа, смещение картинки
 // (docs/project/figma/render.md, «Изображение»).
-import type { Size } from "../../drawing/corners.ts";
 
+/** Размер слоя или картинки. */
+export type Size = { width: number; height: number };
 /** Оси с размером `hug`: по ним символ не вписывается. */
 export type Axes = { width: boolean; height: boolean };
 /** Как картинка заполняет слой (contracts/components/image/definitions/remote/ImageScale.json). */

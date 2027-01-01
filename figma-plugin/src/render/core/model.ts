@@ -53,20 +53,12 @@ export type Appearance =
     | { control: Control }
     | { selectable: { unselected: Control; selected: Control } }
     | { focusable: { default: Plain; focused: Plain; disabled: Plain } };
-/** Угол носителя у индикатора (contracts/core/component/definitions/indicator/ComponentIndicatorAnchor.json). */
-export type Anchor = "topStart" | "topEnd" | "bottomStart" | "bottomEnd";
-/**
- * Индикатор: запись компонента у угла носителя
- * (contracts/core/component/definitions/indicator/ComponentIndicator.json).
- */
-export type Indicator = { anchor: Anchor; content: unknown; gap?: Token };
 /** Поля базовой модели и поля компонента. */
 export type Base = {
     id?: string;
     layout: Layout;
     padding: Padding;
     appearance: Appearance;
-    indicators?: Indicator[];
     selected?: boolean;
     enabled?: boolean;
     [field: string]: unknown;

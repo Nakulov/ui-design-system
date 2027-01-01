@@ -35,7 +35,7 @@ def required_samples(contract: Contract) -> dict[str, str]:
         contract: Контракт реестра.
 
     Returns:
-        Режим генерации → имя файла в samples/, например {"min": "BadgeSampleMin.json"}; пусто, если образцы
+        Режим генерации → имя файла в samples/, например {"min": "ImageSampleMin.json"}; пусто, если образцы
         не генерируются.
     """
     if contract.kind == "public" and contract.type == "object":

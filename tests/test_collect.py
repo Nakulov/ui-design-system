@@ -4,7 +4,7 @@ from bundling.collect import collect
 from registry.contracts import ICON, ROOT, Contract, Registry
 from validation.repo import Json, Repo
 
-BADGE = "components/badge/Badge"
+IMAGE = "components/image/Image"
 TEXT = "components/text/Text"
 ICON_VALUES = {
     "$ref": ICON,
@@ -21,9 +21,9 @@ REGISTRY = Registry(
     [
         contract("contracts/components/text/Text.json"),
         contract(
-            "contracts/components/badge/Badge.json",
+            "contracts/components/image/Image.json",
             extends="core/component/Component",
-            properties=[{"name": "content", "$ref": "BadgeContent"}],
+            properties=[{"name": "content", "$ref": "ImageContent"}],
         ),
     ]
 )
@@ -60,12 +60,12 @@ def test_frames_sorted() -> None:
 def test_contracts_sorted_with_resolved_refs() -> None:
     contracts = bundle()["contracts"]
 
-    assert list(contracts) == [BADGE, TEXT]
-    assert contracts[BADGE] == {
-        "name": "Badge",
+    assert list(contracts) == [IMAGE, TEXT]
+    assert contracts[IMAGE] == {
+        "name": "Image",
         "type": "object",
         "extends": "core/component/Component",
-        "properties": [{"name": "content", "$ref": "components/badge/BadgeContent"}],
+        "properties": [{"name": "content", "$ref": "components/image/ImageContent"}],
     }
 
 
@@ -78,7 +78,7 @@ def test_sections_sorted_by_path() -> None:
             "screens/b.json": {"Container": {}},
             "screens/a.json": {"Container": {}},
             "contracts/components/text/samples/min.json": {"Text": {}},
-            "contracts/components/badge/samples/min.json": {"Badge": {}},
+            "contracts/components/image/samples/min.json": {"Image": {}},
         },
         values={
             Path("themes/default/Size.values.json"): size,
@@ -87,7 +87,7 @@ def test_sections_sorted_by_path() -> None:
         },
         figma={
             Path("contracts/components/text/figma.json"): {"$ref": "Text"},
-            Path("contracts/components/badge/figma.json"): {"$ref": "Badge"},
+            Path("contracts/components/image/figma.json"): {"$ref": "Image"},
         },
         presets={Path("figma/presets/B.json"): {}, Path("figma/presets/A.json"): {}},
         elements={
@@ -96,20 +96,20 @@ def test_sections_sorted_by_path() -> None:
         },
         manifests={
             Path("contracts/components/text/docs.json"): {"$ref": "Text", "sections": section},
-            Path("contracts/components/badge/docs.json"): {"$ref": "Badge", "sections": section},
+            Path("contracts/components/image/docs.json"): {"$ref": "Image", "sections": section},
         },
     )
 
     assert list(result["values"]) == ["foundation/count/Count", ICON, "foundation/size/Size"]
-    assert list(result["figma"]) == [BADGE, TEXT]
+    assert list(result["figma"]) == [IMAGE, TEXT]
     assert list(result["samples"]) == [
-        "contracts/components/badge/samples/min.json",
+        "contracts/components/image/samples/min.json",
         "contracts/components/text/samples/min.json",
     ]
     assert list(result["screens"]) == ["a", "b"]
     assert list(result["presets"]) == ["figma/presets/A", "figma/presets/B"]
     assert list(result["documentation"]) == ["core/layout/demos/a", "core/layout/demos/b"]
-    assert list(result["manifests"]) == [BADGE, TEXT]
+    assert list(result["manifests"]) == [IMAGE, TEXT]
 
 
 def test_values_of_default_theme() -> None:
@@ -210,30 +210,30 @@ def test_icons_with_drawings() -> None:
 
 
 def test_figma_without_own_ref() -> None:
-    files = {Path("contracts/components/badge/figma.json"): {"$ref": "Badge", "parts": [{"$ref": "BadgeContent"}]}}
+    files = {Path("contracts/components/image/figma.json"): {"$ref": "Image", "parts": [{"$ref": "ImageContent"}]}}
 
-    assert bundle(figma=files)["figma"] == {BADGE: {"parts": [{"$ref": "components/badge/BadgeContent"}]}}
+    assert bundle(figma=files)["figma"] == {IMAGE: {"parts": [{"$ref": "components/image/ImageContent"}]}}
 
 
 def test_samples_of_known_entities() -> None:
     files = {
-        "contracts/components/badge/samples/min.json": {"Badge": {}},
-        "contracts/components/badge/demos/min.json": {"Badge": {"id": "demo"}},
+        "contracts/components/image/samples/min.json": {"Image": {}},
+        "contracts/components/image/demos/min.json": {"Image": {"id": "demo"}},
         "contracts/components/lost/samples/min.json": {"Lost": {}},
     }
 
     assert bundle(files)["samples"] == {
-        "contracts/components/badge/samples/min.json": {"owner": BADGE, "model": {"Badge": {}}}
+        "contracts/components/image/samples/min.json": {"owner": IMAGE, "model": {"Image": {}}}
     }
 
 
 def test_figma_sample_refs_as_is() -> None:
-    sample = "contracts/components/badge/samples/BadgeDotSample.json"
+    sample = "contracts/components/image/samples/ImageDotSample.json"
     files = {
-        Path("contracts/components/badge/figma.json"): {"$ref": "Badge", "variants": {"content": {"none": sample}}}
+        Path("contracts/components/image/figma.json"): {"$ref": "Image", "variants": {"content": {"none": sample}}}
     }
 
-    assert bundle(figma=files)["figma"] == {BADGE: {"variants": {"content": {"none": sample}}}}
+    assert bundle(figma=files)["figma"] == {IMAGE: {"variants": {"content": {"none": sample}}}}
 
 
 def test_screens_by_file_name() -> None:
@@ -259,36 +259,36 @@ def test_presets_and_elements_by_path() -> None:
 def test_texts_by_readme_section() -> None:
     readmes = {
         Path("README.md"): "## Запуск\n",
-        Path("contracts/components/badge/samples/README.md"): "## Образцы\n",
-        Path("contracts/components/badge/docs/README.md"): (
-            "# Badge\n\n## Назначение\n\nМетка.\n\n### Вид\n\n## Варианты\n"
+        Path("contracts/components/image/samples/README.md"): "## Образцы\n",
+        Path("contracts/components/image/docs/README.md"): (
+            "# Image\n\n## Назначение\n\nМетка.\n\n### Вид\n\n## Варианты\n"
         ),
         Path("contracts/components/text/docs/README.md"): "# Text\n",
     }
 
     assert bundle(readmes=readmes)["texts"] == {
-        BADGE: {"Назначение": "Метка.\n\n### Вид", "Варианты": ""},
+        IMAGE: {"Назначение": "Метка.\n\n### Вид", "Варианты": ""},
         TEXT: {},
     }
 
 
 def test_manifest_examples_by_id() -> None:
     count, label = (
-        "contracts/components/badge/samples/BadgeCountSample.json",
+        "contracts/components/image/samples/ImageCountSample.json",
         "contracts/components/text/samples/TextLabelSample.json",
     )
     examples = [{"demo": "sizes", "title": "Размеры"}, {"sample": count}, {"sample": label}]
     sections = [{"id": "overview"}, {"id": "usage", "examples": examples}]
-    files = {Path("contracts/components/badge/docs.json"): {"$ref": "Badge", "sections": sections}}
+    files = {Path("contracts/components/image/docs.json"): {"$ref": "Image", "sections": sections}}
 
     assert bundle(manifests=files)["manifests"] == {
-        BADGE: {
+        IMAGE: {
             "sections": [
                 {"id": "overview"},
                 {
                     "id": "usage",
                     "examples": [
-                        {"demo": "components/badge/demos/sizes", "title": "Размеры"},
+                        {"demo": "components/image/demos/sizes", "title": "Размеры"},
                         {"sample": count},
                         {"sample": label},
                     ],

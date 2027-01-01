@@ -37,7 +37,7 @@
     },
     "children": [
       {
-        "Badge": {
+        "Container": {
           "layout": {
             "width": {
               "sizing": "hug"
@@ -63,17 +63,50 @@
               "cornerRadius": "full"
             }
           },
-          "content": {
-            "text": {
-              "value": "Новинка",
-              "typography": "labelMedium",
-              "color": "onSecondaryContainer"
+          "arrangement": {
+            "horizontal": {
+              "alignment": "center",
+              "distribution": {
+                "packed": {
+                  "gap": "zero",
+                  "position": "center"
+                }
+              }
             }
-          }
+          },
+          "children": [
+            {
+              "Text": {
+                "layout": {
+                  "width": {
+                    "sizing": "hug"
+                  },
+                  "height": {
+                    "sizing": "hug"
+                  },
+                  "position": "flow"
+                },
+                "padding": {
+                  "all": "zero"
+                },
+                "appearance": {
+                  "plain": {}
+                },
+                "content": {
+                  "plain": "Новинка"
+                },
+                "typography": "labelMedium",
+                "color": {
+                  "solid": "onSecondaryContainer"
+                },
+                "alignment": "center"
+              }
+            }
+          ]
         }
       },
       {
-        "Badge": {
+        "Container": {
           "layout": {
             "width": {
               "sizing": "hug"
@@ -99,17 +132,50 @@
               "cornerRadius": "full"
             }
           },
-          "content": {
-            "text": {
-              "value": "Хит продаж",
-              "typography": "labelMedium",
-              "color": "onSecondaryContainer"
+          "arrangement": {
+            "horizontal": {
+              "alignment": "center",
+              "distribution": {
+                "packed": {
+                  "gap": "zero",
+                  "position": "center"
+                }
+              }
             }
-          }
+          },
+          "children": [
+            {
+              "Text": {
+                "layout": {
+                  "width": {
+                    "sizing": "hug"
+                  },
+                  "height": {
+                    "sizing": "hug"
+                  },
+                  "position": "flow"
+                },
+                "padding": {
+                  "all": "zero"
+                },
+                "appearance": {
+                  "plain": {}
+                },
+                "content": {
+                  "plain": "Хит продаж"
+                },
+                "typography": "labelMedium",
+                "color": {
+                  "solid": "onSecondaryContainer"
+                },
+                "alignment": "center"
+              }
+            }
+          ]
         }
       },
       {
-        "Badge": {
+        "Container": {
           "layout": {
             "width": {
               "sizing": "hug"
@@ -135,17 +201,50 @@
               "cornerRadius": "full"
             }
           },
-          "content": {
-            "text": {
-              "value": "Бесплатная доставка",
-              "typography": "labelMedium",
-              "color": "onSecondaryContainer"
+          "arrangement": {
+            "horizontal": {
+              "alignment": "center",
+              "distribution": {
+                "packed": {
+                  "gap": "zero",
+                  "position": "center"
+                }
+              }
             }
-          }
+          },
+          "children": [
+            {
+              "Text": {
+                "layout": {
+                  "width": {
+                    "sizing": "hug"
+                  },
+                  "height": {
+                    "sizing": "hug"
+                  },
+                  "position": "flow"
+                },
+                "padding": {
+                  "all": "zero"
+                },
+                "appearance": {
+                  "plain": {}
+                },
+                "content": {
+                  "plain": "Бесплатная доставка"
+                },
+                "typography": "labelMedium",
+                "color": {
+                  "solid": "onSecondaryContainer"
+                },
+                "alignment": "center"
+              }
+            }
+          ]
         }
       },
       {
-        "Badge": {
+        "Container": {
           "layout": {
             "width": {
               "sizing": "hug"
@@ -171,17 +270,50 @@
               "cornerRadius": "full"
             }
           },
-          "content": {
-            "text": {
-              "value": "Скидка 20%",
-              "typography": "labelMedium",
-              "color": "onSecondaryContainer"
+          "arrangement": {
+            "horizontal": {
+              "alignment": "center",
+              "distribution": {
+                "packed": {
+                  "gap": "zero",
+                  "position": "center"
+                }
+              }
             }
-          }
+          },
+          "children": [
+            {
+              "Text": {
+                "layout": {
+                  "width": {
+                    "sizing": "hug"
+                  },
+                  "height": {
+                    "sizing": "hug"
+                  },
+                  "position": "flow"
+                },
+                "padding": {
+                  "all": "zero"
+                },
+                "appearance": {
+                  "plain": {}
+                },
+                "content": {
+                  "plain": "Скидка 20%"
+                },
+                "typography": "labelMedium",
+                "color": {
+                  "solid": "onSecondaryContainer"
+                },
+                "alignment": "center"
+              }
+            }
+          ]
         }
       },
       {
-        "Badge": {
+        "Container": {
           "layout": {
             "width": {
               "sizing": "hug"
@@ -207,17 +339,50 @@
               "cornerRadius": "full"
             }
           },
-          "content": {
-            "text": {
-              "value": "Керамика",
-              "typography": "labelMedium",
-              "color": "onSecondaryContainer"
+          "arrangement": {
+            "horizontal": {
+              "alignment": "center",
+              "distribution": {
+                "packed": {
+                  "gap": "zero",
+                  "position": "center"
+                }
+              }
             }
-          }
+          },
+          "children": [
+            {
+              "Text": {
+                "layout": {
+                  "width": {
+                    "sizing": "hug"
+                  },
+                  "height": {
+                    "sizing": "hug"
+                  },
+                  "position": "flow"
+                },
+                "padding": {
+                  "all": "zero"
+                },
+                "appearance": {
+                  "plain": {}
+                },
+                "content": {
+                  "plain": "Керамика"
+                },
+                "typography": "labelMedium",
+                "color": {
+                  "solid": "onSecondaryContainer"
+                },
+                "alignment": "center"
+              }
+            }
+          ]
         }
       },
       {
-        "Badge": {
+        "Container": {
           "layout": {
             "width": {
               "sizing": "hug"
@@ -243,13 +408,46 @@
               "cornerRadius": "full"
             }
           },
-          "content": {
-            "text": {
-              "value": "Ручная работа",
-              "typography": "labelMedium",
-              "color": "onSecondaryContainer"
+          "arrangement": {
+            "horizontal": {
+              "alignment": "center",
+              "distribution": {
+                "packed": {
+                  "gap": "zero",
+                  "position": "center"
+                }
+              }
             }
-          }
+          },
+          "children": [
+            {
+              "Text": {
+                "layout": {
+                  "width": {
+                    "sizing": "hug"
+                  },
+                  "height": {
+                    "sizing": "hug"
+                  },
+                  "position": "flow"
+                },
+                "padding": {
+                  "all": "zero"
+                },
+                "appearance": {
+                  "plain": {}
+                },
+                "content": {
+                  "plain": "Ручная работа"
+                },
+                "typography": "labelMedium",
+                "color": {
+                  "solid": "onSecondaryContainer"
+                },
+                "alignment": "center"
+              }
+            }
+          ]
         }
       }
     ]
