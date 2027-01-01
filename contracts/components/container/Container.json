@@ -33,7 +33,7 @@
   ],
   "description": "Контейнер: располагает детей в строку, в колонку (в том числе с переносом) или наложением. В Figma соответствует фрейму: с Auto Layout для строки и колонки, без него для наложения",
   "releaseVersions": {
-    "figma": "released",
+    "figma": "notReleased",
     "android": "notReleased",
     "ios": "notReleased"
   },

@@ -271,7 +271,7 @@ PR 5 — компонент `Badge`:
   - [x] Задача 2: Пресет `ImageIndicator` удалён
   - [x] Приёмка
 - PR 2: у `Component` нет поля `indicators`
-  - [ ] Задача 3: Поле `indicators` удалено из базовой модели
+  - [x] Задача 3: Поле `indicators` удалено из базовой модели
   - [ ] Приёмка
 - PR 3: плагин и проверки не знают об индикаторах
   - [ ] Задача 4: Плагин рисует без индикаторов
@@ -415,13 +415,13 @@ PR 5 — компонент `Badge`:
 
 Одна задача, а не несколько: модели Kotlin генерируются из контрактов, и без правки тестов Kotlin сборка между коммитами не проходит. Новых тестов нет — удаление.
 
-- [ ] 1. `Component.json`:
+- [x] 1. `Component.json`:
   - строка 6: `"figma": "notReleased",`
   - удалить объект поля `indicators` (строки 47–55); после `appearance` идёт `events`.
-- [ ] 2. `Container.json:36` и `Image.json:36`: `"figma": "notReleased",`
-- [ ] 3. Запустить `git rm -r contracts/core/component/definitions/indicator contracts/core/component/demos` — удалены `ComponentIndicator.json`, `ComponentIndicatorAnchor.json`, `indicatorAnchors.json`, `indicatorCutout.json`.
-- [ ] 4. `contracts/core/component/docs.json` — удалить секцию `indicators` (строки 13–29). Остаются `overview`, `properties`, `usage`, `platformSupport`.
-- [ ] 5. `contracts/core/component/docs/README.md` — целиком:
+- [x] 2. `Container.json:36` и `Image.json:36`: `"figma": "notReleased",`
+- [x] 3. Запустить `git rm -r contracts/core/component/definitions/indicator contracts/core/component/demos` — удалены `ComponentIndicator.json`, `ComponentIndicatorAnchor.json`, `indicatorAnchors.json`, `indicatorCutout.json`.
+- [x] 4. `contracts/core/component/docs.json` — удалить секцию `indicators` (строки 13–29). Остаются `overview`, `properties`, `usage`, `platformSupport`.
+- [x] 5. `contracts/core/component/docs/README.md` — целиком:
   ```markdown
   # Component
 
@@ -445,22 +445,22 @@ PR 5 — компонент `Badge`:
   - **Метка теста — отдельно от `id`.** `id` меняют ради событий или ключа в списке, и тест от этого не ломается. Метка
     может повторяться у строк одного списка, а `id` — уникальный ключ.
   ```
-- [ ] 6. `docs/project/figma/manifest.md`:
+- [x] 6. `docs/project/figma/manifest.md`:
   - строка 117: `«Базовая модель: id, layout, padding, appearance (plain, control), events». Поля базовой модели`
   - строки 162–163:
     ```markdown
     Демонстрация — готовая модель компонента, которая показывает поведение сущности core: `hug` против `fill`, закрепление,
     вид состояний. Её рисует ядро отрисовки ([Отрисовка модели](render.md)), а не инстанс Figma-компонента.
     ```
-- [ ] 7. Тесты Kotlin в `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/` — удалить строки:
+- [x] 7. Тесты Kotlin в `kotlin/models/src/desktopTest/kotlin/io/github/nakulov/uidesign/` — удалить строки:
   - во всех трёх файлах — `import io.github.nakulov.uidesign.core.component.definitions.indicator.ComponentIndicator`;
   - `ProductBanner.kt` — `@SerialName("indicators")` и `override val indicators: List<ComponentIndicator>? = null,`;
   - `components/pressable/PressableSpecData.kt` — `override val indicators: List<ComponentIndicator>? = null` в `makeLeaf` и `indicators = null,` в `makePressable`;
   - `components/pressable/definitions/PressableStatesSpecData.kt` — `override val indicators: List<ComponentIndicator>? = null` в `makeLeaf` и в `makeOtherLeaf`.
-- [ ] 8. Запустить `python3 tools/sync.py`, затем `git status --short` — изменены семь `*SampleMax.json` (Badge, Container, Image, Pressable, ScrollList, Text, TextField) и `.idea/jsonSchemas.xml`.
-- [ ] 9. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены оба `kotlin/models/api/*/models.api`.
-- [ ] 10. Запустить `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
-- [ ] 11. Коммит — контракт, порождённые файлы и тесты вместе.
+- [x] 8. Запустить `python3 tools/sync.py`, затем `git status --short` — изменены семь `*SampleMax.json` (Badge, Container, Image, Pressable, ScrollList, Text, TextField) и `.idea/jsonSchemas.xml`.
+- [x] 9. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены оба `kotlin/models/api/*/models.api`.
+- [x] 10. Запустить `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
+- [x] 11. Коммит — контракт, порождённые файлы и тесты вместе.
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
