@@ -80,7 +80,6 @@ def test_field_not_allowed_here() -> None:
 @pytest.mark.parametrize(
     "ref",
     [
-        "TextColor",
         "components/text/Text",
         "components/text/definitions/TextColor",
         "components/text/definitions/rich/TextRichColor",
@@ -96,6 +95,8 @@ def test_ref_pattern_allows_file_path(schema: str, ref: str) -> None:
 @pytest.mark.parametrize(
     "ref",
     [
+        "TextColor",
+        "Size",
         "components/Text",
         "/components/text/Text",
         "components/text/Text.json",
@@ -273,7 +274,7 @@ PRIMITIVE_NAMES = "['string', 'boolean', 'integer', 'float', 'color', 'payload']
     ("data", "messages"),
     [
         ({"valueType": "integer", "values": [SCALE_VALUE]}, []),
-        ({"valueType": {"$ref": "SizeStyle"}, "values": [SCALE_VALUE | {"value": {}}]}, []),
+        ({"valueType": {"$ref": "foundation/size/definitions/SizeStyle"}, "values": [SCALE_VALUE | {"value": {}}]}, []),
         ({"valueType": "integer"}, ["values/0: 'value' is a required property"]),
         ({"values": [SCALE_VALUE]}, ["values/0: поле «value» здесь не допускается"]),
         (
@@ -282,8 +283,16 @@ PRIMITIVE_NAMES = "['string', 'boolean', 'integer', 'float', 'color', 'payload']
         ),
         ({"valueType": "bogus", "values": [SCALE_VALUE]}, [f"valueType: 'bogus' is not one of {PRIMITIVE_NAMES}"]),
         (
-            {"valueType": {"$ref": "SizeStyle", "extra": 1}, "values": [SCALE_VALUE | {"value": {}}]},
-            [f"valueType: {{'$ref': 'SizeStyle', 'extra': 1}} is not one of {PRIMITIVE_NAMES}"],
+            {
+                "valueType": {"$ref": "foundation/size/definitions/SizeStyle", "extra": 1},
+                "values": [SCALE_VALUE | {"value": {}}],
+            },
+            [
+                (
+                    "valueType: {'$ref': 'foundation/size/definitions/SizeStyle', 'extra': 1} "
+                    f"is not one of {PRIMITIVE_NAMES}"
+                )
+            ],
         ),
     ],
 )
@@ -392,7 +401,7 @@ ROLE_PROPERTY = {"name": "m", "type": "integer", "required": True, "description"
     ("data", "messages"),
     [
         ({"valueType": "integer"}, []),
-        ({"valueType": {"$ref": "SizeStyle"}, "custom": True, "sample": "m"}, []),
+        ({"valueType": {"$ref": "foundation/size/definitions/SizeStyle"}, "custom": True, "sample": "m"}, []),
         ({}, ["корень: 'valueType' is a required property"]),
         (
             {"valueType": "integer", "values": [{"name": "m", "description": "Средний"}]},

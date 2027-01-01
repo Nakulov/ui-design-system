@@ -506,9 +506,9 @@
       }
     },
     "ref": {
-      "description": "Имя контракта в своей сущности или теме либо идентификатор — путь файла от contracts/ без .json (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
+      "description": "Идентификатор контракта — путь файла от contracts/ или от корня репозитория без .json (docs/project/contracts/format.md, «Ссылки на другие контракты»).",
       "type": "string",
-      "pattern": "^([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/([a-z][A-Za-z0-9]*/)*)?[A-Z][A-Za-z0-9]*$"
+      "pattern": "^[a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/([a-z][A-Za-z0-9]*/)*[A-Z][A-Za-z0-9]*$"
     },
     "property": {
       "description": "Свойство объекта (docs/project/contracts/format.md, «Свойства»).",

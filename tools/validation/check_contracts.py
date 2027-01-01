@@ -17,15 +17,14 @@ from registry.contracts import (
     is_preset,
     is_sample,
     is_screen,
-    ref_id,
 )
 from validation.problem import Problem
 from validation.repeats import cycles, duplicates
 from validation.repo import Json, Repo, contract_path
 
-# Ссылка: имя контракта в своей сущности или теме либо идентификатор — путь файла от contracts/ без `.json`
+# Ссылка — идентификатор контракта: путь файла от contracts/ или от корня без `.json`
 # (docs/project/contracts/format.md, «Ссылки на другие контракты»).
-REF = re.compile(r"([a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/([a-z][A-Za-z0-9]*/)*)?[A-Z][A-Za-z0-9]*")
+REF = re.compile(r"[a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/([a-z][A-Za-z0-9]*/)*[A-Z][A-Za-z0-9]*")
 BOUNDS = "(docs/project/contracts/format.md, «Границы чисел»)"
 SCALES = "(docs/project/contracts/format.md, «Перечисления»)"
 ROLES = "(docs/project/contracts/format.md, «Открытые шкалы»)"
@@ -46,10 +45,10 @@ def check_refs(repo: Repo) -> Iterator[Problem]:
         if not REF.fullmatch(ref):
             yield Problem(
                 path,
-                f"{key} «{ref}»: имя контракта или идентификатор — путь файла от contracts/ без .json "
+                f"{key} «{ref}»: идентификатор — путь файла от contracts/ или от корня репозитория без .json "
                 "(docs/project/contracts/format.md, «Ссылки на другие контракты»)",
             )
-        elif id_path(ref_id(ROOT / path, ref, repo.files), repo.files) is None:
+        elif id_path(ref, repo.files) is None:
             yield Problem(path, f"{key} «{ref}»: контракт не найден")
 
 
@@ -86,7 +85,7 @@ def check_contracts(repo: Repo) -> Iterator[Problem]:
     Yields:
         Ошибки контрактов.
     """
-    referenced = {ref_id(ROOT / path, ref, repo.files) for path, _, ref in _refs(repo) if REF.fullmatch(ref)}
+    referenced = {ref for _, _, ref in _refs(repo) if REF.fullmatch(ref)}
     for contract in repo.registry:
         if contract.name != contract.path.stem:
             yield Problem(contract_path(contract), f"name «{contract.name}» не совпадает с именем файла")

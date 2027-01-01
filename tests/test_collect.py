@@ -8,7 +8,7 @@ IMAGE = "components/image/Image"
 TEXT = "components/text/Text"
 ICON_VALUES = {
     "$ref": ICON,
-    "valueType": {"$ref": "IconValue"},
+    "valueType": {"$ref": "themes/default/IconValue"},
     "modes": [{"name": "light", "values": {"check": {"source": "icons/check.svg", "mirrored": False}}}],
 }
 
@@ -23,7 +23,7 @@ REGISTRY = Registry(
         contract(
             "contracts/components/image/Image.json",
             extends="core/component/Component",
-            properties=[{"name": "content", "$ref": "ImageContent"}],
+            properties=[{"name": "content", "$ref": "components/image/ImageContent"}],
         ),
     ]
 )
@@ -57,7 +57,7 @@ def test_frames_sorted() -> None:
     ]
 
 
-def test_contracts_sorted_with_resolved_refs() -> None:
+def test_contracts_sorted_as_is() -> None:
     contracts = bundle()["contracts"]
 
     assert list(contracts) == [IMAGE, TEXT]
@@ -86,8 +86,8 @@ def test_sections_sorted_by_path() -> None:
             Path("themes/default/Count.values.json"): count,
         },
         figma={
-            Path("contracts/components/text/figma.json"): {"$ref": "Text"},
-            Path("contracts/components/image/figma.json"): {"$ref": "Image"},
+            Path("contracts/components/text/figma.json"): {"$ref": "components/text/Text"},
+            Path("contracts/components/image/figma.json"): {"$ref": "components/image/Image"},
         },
         presets={Path("figma/presets/B.json"): {}, Path("figma/presets/A.json"): {}},
         elements={
@@ -95,8 +95,8 @@ def test_sections_sorted_by_path() -> None:
             Path("contracts/core/layout/demos/a.json"): {},
         },
         manifests={
-            Path("contracts/components/text/docs.json"): {"$ref": "Text", "sections": section},
-            Path("contracts/components/image/docs.json"): {"$ref": "Image", "sections": section},
+            Path("contracts/components/text/docs.json"): {"$ref": "components/text/Text", "sections": section},
+            Path("contracts/components/image/docs.json"): {"$ref": "components/image/Image", "sections": section},
         },
     )
 
@@ -148,7 +148,11 @@ def test_values_from_contract() -> None:
         [
             Contract(
                 folder / "Spacing.json",
-                {"name": "Spacing", "type": "oneOf", "oneOf": [{"$ref": "SpacingScale", "inline": True}]},
+                {
+                    "name": "Spacing",
+                    "type": "oneOf",
+                    "oneOf": [{"$ref": "foundation/spacing/definitions/SpacingScale", "inline": True}],
+                },
             ),
             Contract(
                 folder / "definitions/SpacingScale.json",
@@ -172,17 +176,26 @@ def foundation(path: str, **data: Json) -> Contract:
 SHADOW = {"blur": 3, "color": {"custom": {"light": "#0000001F", "dark": "#00000052"}}}
 SHADOWS = Registry(
     [
-        foundation("color/ColorRole.json", type="role", valueType={"$ref": "ThemedColor"}, custom=True),
+        foundation(
+            "color/ColorRole.json",
+            type="role",
+            valueType={"$ref": "foundation/color/definitions/ThemedColor"},
+            custom=True,
+        ),
         foundation(
             "color/definitions/ThemedColor.json",
             type="object",
             properties=[{"name": "light", "type": "color"}, {"name": "dark", "type": "color"}],
         ),
-        foundation("elevation/Elevation.json", type="oneOf", oneOf=[{"$ref": "ElevationScale", "inline": True}]),
+        foundation(
+            "elevation/Elevation.json",
+            type="oneOf",
+            oneOf=[{"$ref": "foundation/elevation/definitions/ElevationScale", "inline": True}],
+        ),
         foundation(
             "elevation/definitions/ElevationScale.json",
             type="enum",
-            valueType={"$ref": "ElevationStyle"},
+            valueType={"$ref": "foundation/elevation/definitions/ElevationStyle"},
             values=[{"name": "s", "value": SHADOW}],
         ),
         foundation(
@@ -210,7 +223,12 @@ def test_icons_with_drawings() -> None:
 
 
 def test_figma_without_own_ref() -> None:
-    files = {Path("contracts/components/image/figma.json"): {"$ref": "Image", "parts": [{"$ref": "ImageContent"}]}}
+    files = {
+        Path("contracts/components/image/figma.json"): {
+            "$ref": "components/image/Image",
+            "parts": [{"$ref": "components/image/ImageContent"}],
+        }
+    }
 
     assert bundle(figma=files)["figma"] == {IMAGE: {"parts": [{"$ref": "components/image/ImageContent"}]}}
 
@@ -230,7 +248,10 @@ def test_samples_of_known_entities() -> None:
 def test_figma_sample_refs_as_is() -> None:
     sample = "contracts/components/image/samples/ImageDotSample.json"
     files = {
-        Path("contracts/components/image/figma.json"): {"$ref": "Image", "variants": {"content": {"none": sample}}}
+        Path("contracts/components/image/figma.json"): {
+            "$ref": "components/image/Image",
+            "variants": {"content": {"none": sample}},
+        }
     }
 
     assert bundle(figma=files)["figma"] == {IMAGE: {"variants": {"content": {"none": sample}}}}
@@ -279,7 +300,7 @@ def test_manifest_examples_by_id() -> None:
     )
     examples = [{"demo": "sizes", "title": "Размеры"}, {"sample": count}, {"sample": label}]
     sections = [{"id": "overview"}, {"id": "usage", "examples": examples}]
-    files = {Path("contracts/components/image/docs.json"): {"$ref": "Image", "sections": sections}}
+    files = {Path("contracts/components/image/docs.json"): {"$ref": "components/image/Image", "sections": sections}}
 
     assert bundle(manifests=files)["manifests"] == {
         IMAGE: {

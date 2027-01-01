@@ -72,7 +72,7 @@ def test_value_wider_than_parent(parent: str | dict, own: dict, reason: str) -> 
 
 def test_helper_compared_with_property_that_refers_to_it() -> None:
     released = {"ios": {"status": "released", "version": "1.0.0"}}
-    source = {"name": "source", "$ref": "ImageSource"}
+    source = {"name": "source", "$ref": "components/image/definitions/ImageSource"}
     remote = {"name": "remote", "type": "string", "releaseVersions": released}
 
     assert versions(
@@ -82,7 +82,7 @@ def test_helper_compared_with_property_that_refers_to_it() -> None:
 
 
 def test_recursive_reference_visited_once() -> None:
-    child = {"name": "child", "type": "array", "items": {"$ref": "ImageSource"}}
+    child = {"name": "child", "type": "array", "items": {"$ref": "components/image/definitions/ImageSource"}}
 
     assert (
         versions(

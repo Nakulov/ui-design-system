@@ -9,7 +9,6 @@ import re
 from collections import Counter
 from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
-from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -163,46 +162,11 @@ def load_registry():  # noqa: ANN201
 
 
 def scope(path):  # noqa: ANN001, ANN201
-    """Область имён: `<слой>/<сущность>` в contracts/, иначе от корня.
+    """Сущность `<слой>/<сущность>` файла в contracts/.
 
-    Ссылки — docs/project/contracts/format.md, «Ссылки на другие контракты».
+    Раскладка — docs/project/contracts/files.md, «Структура каталогов».
     """
-    if path.is_relative_to(CONTRACTS):
-        return "/".join(path.relative_to(CONTRACTS).parts[:2])
-    return path.parent.relative_to(ROOT).as_posix()
-
-
-def ref_id(file: Path, ref: str, files: frozenset[Path]) -> str:
-    """Идентификатор по ссылке: с `/` — сама ссылка, имя без `/` — контракт своей сущности на любой глубине.
-
-    Ссылки — docs/project/contracts/format.md, «Ссылки на другие контракты».
-
-    Args:
-        file: Файл со ссылкой, абсолютный путь.
-        ref: Значение `$ref` или `extends`.
-        files: Файлы репозитория, пути от его корня.
-
-    Returns:
-        Идентификатор найденного контракта; не найден — `<сущность>/<имя>`, вне contracts/ — `<папка>/<имя>`.
-    """
-    if "/" in ref:
-        return ref
-    area = scope(file)
-    found = _contracts_by_name(files).get((area, ref)) if file.is_relative_to(CONTRACTS) else None
-    return f"{area}/{ref}" if found is None else file_id(ROOT / found)
-
-
-@cache
-def _contracts_by_name(files: frozenset[Path]) -> dict[tuple[str, str], Path]:
-    """Контракты contracts/ по паре «сущность, имя» на любой глубине каталога сущности.
-
-    Имена контрактов уникальны во всём contracts/ (check_contract_names), поэтому пара однозначна.
-    """
-    return {
-        (scope(ROOT / path), path.stem): path
-        for path in files
-        if path.parts[0] == "contracts" and path.suffix == ".json" and is_contract(ROOT / path)
-    }
+    return "/".join(path.relative_to(CONTRACTS).parts[:2])
 
 
 def theme_roles(values: Mapping[Path, Any]) -> dict[str, list[str]]:
@@ -217,10 +181,7 @@ def theme_roles(values: Mapping[Path, Any]) -> dict[str, list[str]]:
         Идентификатор контракта → имена ролей в порядке файла.
     """
     return {
-        # тема: поиск по contracts/ не нужен
-        ref_id(ROOT / path, data["$ref"], frozenset()): list(data["modes"][0]["values"])
-        for path, data in values.items()
-        if path.parent == DEFAULT_THEME
+        data["$ref"]: list(data["modes"][0]["values"]) for path, data in values.items() if path.parent == DEFAULT_THEME
     }
 
 
@@ -399,14 +360,13 @@ class Registry:  # noqa: D101
         self.by_path = {c.path: c for c in contracts}
         self.by_id = {c.id: c for c in contracts}
         self.by_entity = {c.entity: c for c in contracts if c.kind == "public"}
-        self.files = frozenset(c.path.relative_to(ROOT) for c in contracts)  # пути контрактов для ref_id
         self.roles = dict(roles or {})  # роли открытых шкал по идентификатору контракта (theme_roles)
 
     def __iter__(self):  # noqa: ANN204, D105
         return iter(self.by_path.values())
 
-    def resolve(self, contract, ref):  # noqa: ANN001, ANN201, D102
-        return self.by_id.get(ref_id(contract.path, ref, self.files)) if isinstance(ref, str) else None
+    def resolve(self, contract, ref):  # noqa: ANN001, ANN201, D102, ARG002 contract убирает Задача 4 плана
+        return self.by_id.get(ref) if isinstance(ref, str) else None
 
     def properties(self, contract):  # noqa: ANN001, ANN201
         """Свойства объекта; у компонента — сначала свойства Component.

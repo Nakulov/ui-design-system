@@ -217,7 +217,7 @@
 - PR 1: ссылки на контракты только полным путём
   - [x] Задача 1: Контракты и значения — ссылки полным путём
   - [x] Задача 2: `figma.json` и `docs.json` — `$ref` идентификатором
-  - [ ] Задача 3: `tools/` — ссылка только идентификатором
+  - [x] Задача 3: `tools/` — ссылка только идентификатором
   - [ ] Задача 4: `Registry.resolve` без контракта
   - [ ] Задача 5: Генератор Kotlin — поиск только по идентификатору
   - [ ] Задача 6: Правила и справочник — ссылка полным путём
@@ -398,7 +398,7 @@
 - Изменить: `schemas/contract.schema.json:508-512`, `schemas/values.schema.json:55-59`
 - Изменить: `tests/test_check_contracts.py`, `tests/test_contracts.py`, `tests/conftest.py`, `tests/test_check_releases.py`, `tests/test_check_samples.py`, `tests/test_check_values.py`, `tests/test_load.py`, `tests/test_collect.py`, `tests/test_samples.py`
 
-- [ ] 1. Падающий тест: `tests/test_check_contracts.py` — константа `REF_FORMAT` над `test_ref_format_and_target`, два теста формата ссылки заменить:
+- [x] 1. Падающий тест: `tests/test_check_contracts.py` — константа `REF_FORMAT` над `test_ref_format_and_target`, два теста формата ссылки заменить:
   ```python
   REF_FORMAT = (
       "идентификатор — путь файла от contracts/ или от корня репозитория без .json "
@@ -432,8 +432,8 @@
       ]
   ```
   `tests/test_load.py` — короткое имя переходит из допустимых в отвергнутые: в `parametrize` теста `test_ref_pattern_allows_file_path` (строка 82) удалить `"TextColor"`; в `parametrize` теста `test_ref_pattern_rejects_malformed` первыми добавить `"TextColor"` и `"Size"`.
-- [ ] 2. Запустить `pytest tests/test_check_contracts.py tests/test_load.py --no-cov -k "ref_format or ref_pattern"` — падает: `test_ref_format_rejected[Size]` — `assert [] == ['contracts/foundation/size/Size.json: $ref «Size»: идентификатор — …']` (старый код находит `Size` по имени); остальные случаи `ref_format` — старый текст «имя контракта или идентификатор — …»; `test_ref_pattern_rejects_malformed[TextColor-…]` и `[Size-…]` — `assert [] == ["contracts/foundation/size/Size.json: корень: 'TextColor' does not match '^…'"]` (старый шаблон принимает имя)
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `pytest tests/test_check_contracts.py tests/test_load.py --no-cov -k "ref_format or ref_pattern"` — падает: `test_ref_format_rejected[Size]` — `assert [] == ['contracts/foundation/size/Size.json: $ref «Size»: идентификатор — …']` (старый код находит `Size` по имени); остальные случаи `ref_format` — старый текст «имя контракта или идентификатор — …»; `test_ref_pattern_rejects_malformed[TextColor-…]` и `[Size-…]` — `assert [] == ["contracts/foundation/size/Size.json: корень: 'TextColor' does not match '^…'"]` (старый шаблон принимает имя)
+- [x] 3. Минимальный код.
   `tools/validation/check_contracts.py`: из импорта `registry.contracts` убрать `ref_id`; строки 25–27:
   ```python
   # Ссылка — идентификатор контракта: путь файла от contracts/ или от корня без `.json`
@@ -456,20 +456,19 @@
   ```python
       referenced = {ref for _, _, ref in _refs(repo) if REF.fullmatch(ref)}
   ```
-  `tools/registry/contracts.py`: удалить `from functools import cache`; удалить функции `ref_id` (строки 175–192) и `_contracts_by_name` (195–205); докстринг `scope`:
+  `tools/registry/contracts.py`: удалить `from functools import cache`; удалить функции `ref_id` (строки 175–192) и `_contracts_by_name` (195–205); `scope` — только путь в contracts/ (ветку для путей вне contracts/ вызывал только `ref_id`; оба оставшихся вызова — `Contract.entity` и `Contract.layer` — передают путь из contracts/):
   ```python
   def scope(path):  # noqa: ANN001, ANN201
-      """Сущность `<слой>/<сущность>` в contracts/, иначе каталог от корня.
+      """Сущность `<слой>/<сущность>` файла в contracts/.
 
       Раскладка — docs/project/contracts/files.md, «Структура каталогов».
       """
+      return "/".join(path.relative_to(CONTRACTS).parts[:2])
   ```
   в `theme_roles`:
   ```python
       return {
-          data["$ref"]: list(data["modes"][0]["values"])
-          for path, data in values.items()
-          if path.parent == DEFAULT_THEME
+          data["$ref"]: list(data["modes"][0]["values"]) for path, data in values.items() if path.parent == DEFAULT_THEME
       }
   ```
   в `Registry.__init__` удалить строку `self.files = …`; `resolve` — временно, до Задачи 4:
@@ -524,7 +523,11 @@
           for _, data in sorted(repo.figma.items())
       }
   ```
-  `_manifests` — строка 183: `owner = repo.registry.by_id[data["$ref"]]`.
+  `_manifests` — цикл (переменная `path` больше не используется, `B007`):
+  ```python
+      for _, data in sorted(repo.manifests.items()):
+          owner = repo.registry.by_id[data["$ref"]]
+  ```
   Докстринг `collect` «Набор; ссылки в нём — идентификаторы контрактов.» остаётся верным.
   `schemas/contract.schema.json:508-512` и `schemas/values.schema.json:55-59` — одинаково:
   ```json
@@ -534,7 +537,7 @@
     "pattern": "^[a-z][A-Za-z0-9]*/[a-z][A-Za-z0-9]*/([a-z][A-Za-z0-9]*/)*[A-Z][A-Za-z0-9]*$"
   }
   ```
-- [ ] 4. Тестовые данные под полный путь (Edit, там где указано «все» — `replace_all`):
+- [x] 4. Тестовые данные под полный путь (Edit, там где указано «все» — `replace_all`):
   - `tests/conftest.py`: `"$ref": "Look"` → `"$ref": "core/component/definitions/Look"`; `"$ref": "Shape"` → `"$ref": "core/component/definitions/Shape"`.
   - `tests/test_contracts.py`:
     - из импорта убрать `ref_id`; удалить `REF_FILES`, `TEXT_FILE` и `test_ref_id` с его `parametrize` (строки 375–400);
@@ -564,9 +567,9 @@
     - `test_figma_without_own_ref`: `"parts": [{"$ref": "ImageContent"}]` → `"parts": [{"$ref": "components/image/ImageContent"}]` (ожидание без изменений);
     - `"$ref": "SpacingScale"` → `"$ref": "foundation/spacing/definitions/SpacingScale"`; `{"$ref": "ThemedColor"}` → `{"$ref": "foundation/color/definitions/ThemedColor"}`; `"$ref": "ElevationScale"` → `"$ref": "foundation/elevation/definitions/ElevationScale"`; `{"$ref": "ElevationStyle"}` → `{"$ref": "foundation/elevation/definitions/ElevationStyle"}`.
   - Проверка: `grep -nE '"\$ref": "[A-Z][A-Za-z]*"' tests/*.py` — остались только `{"$ref": "Lost"}` в `test_refs_of_models_not_checked` (`tests/test_check_contracts.py`). `"Size"` в `parametrize` и `tests/test_dangling.py` (ссылки собранного набора) этот шаблон не ловит и не трогаются.
-- [ ] 5. Запустить `pytest` — `N passed`, порог покрытия пройден
-- [ ] 6. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — код выхода 0; `python3 tools/sync.py` — `git status --short` без новых файлов (сопоставление схем `.idea/jsonSchemas.xml` не меняется)
-- [ ] 7. Коммит — тест, код, схемы и тестовые данные вместе
+- [x] 5. Запустить `pytest` — `N passed`, порог покрытия пройден
+- [x] 6. Запустить `ruff format`, затем `ruff format --check` — `N files already formatted`; `ruff check` — `All checks passed!`; `python3 tools/validate.py` — код выхода 0; `python3 tools/sync.py` — `git status --short` без новых файлов (сопоставление схем `.idea/jsonSchemas.xml` не меняется)
+- [x] 7. Коммит — тест, код, схемы и тестовые данные вместе
 
 ### Задача 4: `Registry.resolve` без контракта
 - Изменить: `tools/registry/contracts.py`, `tools/validation/check_contracts.py`, `tools/validation/check_values.py`, `tools/validation/check_figma.py`, `tools/validation/check_releases.py`, `tools/generation/samples.py`

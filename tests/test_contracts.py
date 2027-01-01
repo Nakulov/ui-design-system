@@ -15,12 +15,11 @@ from registry.contracts import (
     file_id,
     id_path,
     load_registry,
-    ref_id,
     theme_roles,
 )
 
 SIZE = "foundation/size/Size"
-AUTO = {"$ref": "Mode", "inline": True}
+AUTO = {"$ref": "foundation/size/definitions/Mode", "inline": True}
 LABEL = {"name": "Label", "type": "string", "sample": "Купить"}
 PERCENT = {"name": "Percent", "type": "integer", "min": 0, "max": 100}
 POSITIVE = {"name": "Positive", "type": "float", "exclusiveMin": 0}
@@ -30,13 +29,16 @@ def errors(value: object, *properties: dict) -> list[str]:
     rows = {"name": "Rows", "type": "oneOf", "oneOf": [{"name": "count", "type": "integer", "min": 1}, AUTO]}
     size = {"name": "Size", "type": "object", "properties": list(properties)}
     mode = {"name": "Mode", "type": "enum", "values": [{"name": "unlimited"}]}
-    share = {"name": "Share", "type": "oneOf", "oneOf": [{"$ref": "Percent"}, AUTO]}
+    share = {"name": "Share", "type": "oneOf", "oneOf": [{"$ref": "foundation/size/definitions/Percent"}, AUTO]}
     scale = {"name": "Scale", "type": "enum", "valueType": "integer"}
     scale["values"] = [{"name": "none"}, {"name": "s", "value": 8}, {"name": "l", "value": 16}]
     step = {
         "name": "Step",
         "type": "oneOf",
-        "oneOf": [{"$ref": "Scale", "inline": True}, {"$ref": "Custom", "name": "custom"}],
+        "oneOf": [
+            {"$ref": "foundation/size/definitions/Scale", "inline": True},
+            {"$ref": "foundation/size/definitions/Custom", "name": "custom"},
+        ],
     }
     custom = {
         "name": "Custom",
@@ -87,7 +89,7 @@ def test_bound_of_property(bounds: dict, value: float, messages: list[str]) -> N
 
 @pytest.mark.parametrize(("value", "messages"), [(0, ["size.a.count: 0 — меньше 1"]), (1, []), (2, [])])
 def test_bound_of_variant(value: int, messages: list[str]) -> None:
-    assert errors({"a": {"count": value}}, prop("a", **{"$ref": "Rows"})) == messages
+    assert errors({"a": {"count": value}}, prop("a", **{"$ref": "foundation/size/definitions/Rows"})) == messages
 
 
 def test_wrong_type_reported_once() -> None:
@@ -117,7 +119,7 @@ def test_wrong_type_reported_once() -> None:
     ],
 )
 def test_not_less_than(value: dict, messages: list[str]) -> None:
-    high = prop("high", notLessThan="low", **{"$ref": "Rows"})
+    high = prop("high", notLessThan="low", **{"$ref": "foundation/size/definitions/Rows"})
 
     assert errors(value, prop("low", type="integer"), high) == messages
 
@@ -133,7 +135,10 @@ def test_not_less_than(value: dict, messages: list[str]) -> None:
     ],
 )
 def test_not_less_than_between_scales(value: dict, messages: list[str]) -> None:
-    low, high = prop("low", **{"$ref": "Step"}), prop("high", notLessThan="low", **{"$ref": "Step"})
+    low, high = (
+        prop("low", **{"$ref": "foundation/size/definitions/Step"}),
+        prop("high", notLessThan="low", **{"$ref": "foundation/size/definitions/Step"}),
+    )
 
     assert errors(value, low, high) == messages
 
@@ -153,7 +158,7 @@ def test_expand() -> None:
 
 @pytest.mark.parametrize(("value", "messages"), [("Купить", []), (5, ["size.a: 5 — не string"])])
 def test_named_string(value: object, messages: list[str]) -> None:
-    assert errors({"a": value}, prop("a", **{"$ref": "Label"})) == messages
+    assert errors({"a": value}, prop("a", **{"$ref": "foundation/size/definitions/Label"})) == messages
 
 
 @pytest.mark.parametrize(
@@ -168,7 +173,7 @@ def test_named_string(value: object, messages: list[str]) -> None:
     ],
 )
 def test_named_number_bounds(value: object, messages: list[str]) -> None:
-    assert errors({"a": value}, prop("a", **{"$ref": "Percent"})) == messages
+    assert errors({"a": value}, prop("a", **{"$ref": "foundation/size/definitions/Percent"})) == messages
 
 
 @pytest.mark.parametrize(
@@ -180,14 +185,14 @@ def test_named_number_bounds(value: object, messages: list[str]) -> None:
     ],
 )
 def test_named_number_exclusive_min(value: object, messages: list[str]) -> None:
-    assert errors({"a": value}, prop("a", **{"$ref": "Positive"})) == messages
+    assert errors({"a": value}, prop("a", **{"$ref": "foundation/size/definitions/Positive"})) == messages
 
 
 def test_named_type_in_array_and_variant() -> None:
-    items = prop("a", type="array", items={"$ref": "Percent"})
+    items = prop("a", type="array", items={"$ref": "foundation/size/definitions/Percent"})
 
     assert errors({"a": [50, 101]}, items) == ["size.a[1]: 101 — больше 100 (Percent)"]
-    assert errors({"a": {"percent": 101}}, prop("a", **{"$ref": "Share"})) == [
+    assert errors({"a": {"percent": 101}}, prop("a", **{"$ref": "foundation/size/definitions/Share"})) == [
         "size.a.percent: 101 — больше 100 (Percent)"
     ]
 
@@ -195,14 +200,14 @@ def test_named_type_in_array_and_variant() -> None:
 @pytest.mark.parametrize(
     ("ref", "high", "messages"),
     [
-        ("Percent", 40, ["size.high: 40 — меньше «low» (50)"]),
-        ("Percent", 60, []),
-        ("Share", {"percent": 40}, ["size.high: 40 — меньше «low» (50)"]),
-        ("Share", {"percent": 60}, []),
+        ("foundation/size/definitions/Percent", 40, ["size.high: 40 — меньше «low» (50)"]),
+        ("foundation/size/definitions/Percent", 60, []),
+        ("foundation/size/definitions/Share", {"percent": 40}, ["size.high: 40 — меньше «low» (50)"]),
+        ("foundation/size/definitions/Share", {"percent": 60}, []),
     ],
 )
 def test_not_less_than_named_number(ref: str, high: object, messages: list[str]) -> None:
-    low = prop("low", **{"$ref": "Percent"})
+    low = prop("low", **{"$ref": "foundation/size/definitions/Percent"})
 
     assert errors({"low": 50, "high": high}, low, prop("high", notLessThan="low", **{"$ref": ref})) == messages
 
@@ -260,7 +265,9 @@ def test_overrides_narrow_base_fields(
 MARKS_BASE = {
     "name": "Component",
     "type": "base",
-    "properties": [{"name": "marks", "type": "array", "items": {"$ref": "Look"}, "required": False}],
+    "properties": [
+        {"name": "marks", "type": "array", "items": {"$ref": "core/component/definitions/Look"}, "required": False}
+    ],
 }
 MARKS_LOOK = {"name": "Look", "type": "enum", "values": [{"name": "plain"}, {"name": "control"}]}
 
@@ -300,7 +307,7 @@ def test_overrides_narrow_array_items(variants: list[str], value: dict, messages
 
 
 SCALE = {"name": "SizeScale", "type": "enum", "valueType": "integer", "values": [{"name": "m", "value": 12}]}
-INLINE = {"name": "Size", "type": "oneOf", "oneOf": [{"$ref": "SizeScale", "inline": True}]}
+INLINE = {"name": "Size", "type": "oneOf", "oneOf": [{"$ref": "foundation/size/definitions/SizeScale", "inline": True}]}
 
 
 def scales(*contracts: dict) -> Registry:
@@ -337,11 +344,11 @@ def test_no_scale(contracts: tuple[dict, ...]) -> None:
 
 def test_value_type() -> None:
     style = {"name": "SizeStyle", "type": "object", "properties": []}
-    registry = scales(SCALE | {"valueType": {"$ref": "SizeStyle"}}, style)
+    registry = scales(SCALE | {"valueType": {"$ref": "foundation/size/definitions/SizeStyle"}}, style)
     scale = registry.by_id["foundation/size/definitions/SizeScale"]
 
     primitive = scales(SCALE)
-    broken = scales(SCALE | {"valueType": {"$ref": "Nope"}})
+    broken = scales(SCALE | {"valueType": {"$ref": "foundation/size/definitions/Nope"}})
 
     assert primitive.value_type(primitive.by_id["foundation/size/definitions/SizeScale"]) == "integer"
     assert registry.value_type(scale) is registry.by_id["foundation/size/definitions/SizeStyle"]
@@ -370,34 +377,6 @@ def test_kind(path: str, expected: str) -> None:
 )
 def test_file_id(path: str, expected: str) -> None:
     assert file_id(ROOT / path) == expected
-
-
-REF_FILES = frozenset(
-    {
-        Path("contracts/components/text/Text.json"),
-        Path("contracts/components/text/definitions/TextColor.json"),
-        Path("contracts/components/text/definitions/rich/TextRichColor.json"),
-        Path("contracts/components/text/samples/TextSampleMax.json"),
-        Path("contracts/components/text/docs/README.md"),
-    }
-)
-TEXT_FILE = ROOT / "contracts/components/text/Text.json"
-
-
-@pytest.mark.parametrize(
-    ("file", "ref", "expected"),
-    [
-        (ROOT / "contracts/components/text/definitions/TextColor.json", "Text", "components/text/Text"),
-        (TEXT_FILE, "TextColor", "components/text/definitions/TextColor"),
-        (TEXT_FILE, "TextRichColor", "components/text/definitions/rich/TextRichColor"),
-        (TEXT_FILE, "TextSampleMax", "components/text/TextSampleMax"),
-        (TEXT_FILE, "Lost", "components/text/Lost"),
-        (TEXT_FILE, "core/event/Event", "core/event/Event"),
-        (ROOT / "themes/default/Icon.values.json", "IconValue", "themes/default/IconValue"),
-    ],
-)
-def test_ref_id(file: Path, ref: str, expected: str) -> None:
-    assert ref_id(file, ref, REF_FILES) == expected
 
 
 ID_FILES = frozenset(
@@ -434,7 +413,7 @@ THEMED = {
 
 
 def color_roles(*, custom: bool = True) -> Registry:
-    role = {"name": "ColorRole", "type": "role", "valueType": {"$ref": "ThemedColor"}}
+    role = {"name": "ColorRole", "type": "role", "valueType": {"$ref": "foundation/color/definitions/ThemedColor"}}
     return Registry(
         [
             Contract(COLOR_FOLDER / "ColorRole.json", role | ({"custom": True} if custom else {})),

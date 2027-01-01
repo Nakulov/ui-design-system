@@ -16,9 +16,9 @@ BASE = {
     "name": "Component",
     "type": "base",
     "properties": [
-        {"name": "appearance", "$ref": "Look", "required": True},
+        {"name": "appearance", "$ref": "core/component/definitions/Look", "required": True},
         {"name": "gap", "type": "integer", "required": True},
-        {"name": "shape", "$ref": "Shape", "required": False},
+        {"name": "shape", "$ref": "core/component/definitions/Shape", "required": False},
     ],
 }
 LOOK = {"name": "Look", "type": "enum", "values": [{"name": "plain"}, {"name": "control"}]}

@@ -15,7 +15,6 @@ from registry.contracts import (
     Contract,
     Registry,
     file_id,
-    ref_id,
 )
 from validation.repo import Json, Repo
 
@@ -40,9 +39,7 @@ def collect(repo: Repo, source: dict[str, Json]) -> dict[str, Json]:
         "specVersions": repo.json[SPEC_VERSIONS],
         "source": source,
         "theme": DEFAULT_THEME.name,
-        "contracts": {
-            c.id: _rewrite_refs(c.data, c.path, repo.registry.files) for c in sorted(repo.registry, key=lambda c: c.id)
-        },
+        "contracts": {c.id: c.data for c in sorted(repo.registry, key=lambda c: c.id)},
         "values": values,
         "figma": _figma(repo),
         "frames": sorted(FRAMES),
@@ -57,32 +54,18 @@ def collect(repo: Repo, source: dict[str, Json]) -> dict[str, Json]:
     }
 
 
-def _rewrite_refs(node: Json, file: Path, files: frozenset[Path]) -> Json:
-    """Копирует узел: $ref и extends — идентификаторы целевых контрактов (bundle.md, «Контракты»)."""
-    if isinstance(node, list):
-        return [_rewrite_refs(item, file, files) for item in node]
-    if not isinstance(node, dict):
-        return node
-    result = {}
-    for key, item in node.items():
-        is_ref = key in ("$ref", "extends") and isinstance(item, str)
-        result[key] = ref_id(file, item, files) if is_ref else _rewrite_refs(item, file, files)
-    return result
-
-
 def _values(repo: Repo) -> dict[str, Json]:
     result = {}
-    files = repo.registry.files
     for path, data in sorted(repo.values.items()):
         if path.parent != DEFAULT_THEME:
             continue
         file = ROOT / path
-        result[ref_id(file, data["$ref"], files)] = {
-            "valueType": _rewrite_refs(data["valueType"], file, files),
+        result[data["$ref"]] = {
+            "valueType": data["valueType"],
             "modes": [
                 {
                     "name": mode["name"],
-                    "values": {name: _value(item, file, files) for name, item in mode["values"].items()},
+                    "values": {name: _value(item, file) for name, item in mode["values"].items()},
                 }
                 for mode in data["modes"]
             ],
@@ -102,7 +85,7 @@ def _scale_values(registry: Registry, scale: Contract) -> Json:
     colors = registry.color_fields(registry.value_type(scale))
     modes = _color_modes(registry) if colors else [DEFAULT_MODE]
     return {
-        "valueType": _rewrite_refs(scale.data["valueType"], scale.path, registry.files),
+        "valueType": scale.data["valueType"],
         "modes": [
             {
                 "name": mode,
@@ -126,23 +109,21 @@ def _in_mode(value: Json, colors: set[str], mode: str) -> Json:
     return {key: item["custom"][mode] if key in colors else item for key, item in value.items()}
 
 
-def _value(node: Json, file: Path, files: frozenset[Path]) -> Json:
+def _value(node: Json, file: Path) -> Json:
     """Величина: алиас — ссылкой, пути ресурсов — от корня репозитория (bundle.md, «Значения»)."""
     if not isinstance(node, dict):
         return node
     if "$ref" in node and "value" in node:
-        return {"alias": f"{ref_id(file, node['$ref'], files)}#{node['value']}"}
+        return {"alias": f"{node['$ref']}#{node['value']}"}
     folder = file.parent.relative_to(ROOT)
     return {key: (folder / item).as_posix() if key == "source" else item for key, item in node.items()}
 
 
 def _figma(repo: Repo) -> dict[str, Json]:
-    result = {}
-    for path, data in sorted(repo.figma.items()):
-        file = ROOT / path
-        content = {key: item for key, item in data.items() if key != "$ref"}
-        result[ref_id(file, data["$ref"], repo.registry.files)] = _rewrite_refs(content, file, repo.registry.files)
-    return result
+    return {
+        data["$ref"]: {key: item for key, item in data.items() if key != "$ref"}
+        for _, data in sorted(repo.figma.items())
+    }
 
 
 def _samples(repo: Repo) -> dict[str, Json]:
@@ -179,8 +160,8 @@ def _sections(text: str) -> dict[str, str]:
 
 def _manifests(repo: Repo) -> dict[str, Json]:
     result = {}
-    for path, data in sorted(repo.manifests.items()):
-        owner = repo.registry.by_id[ref_id(ROOT / path, data["$ref"], repo.registry.files)]
+    for _, data in sorted(repo.manifests.items()):
+        owner = repo.registry.by_id[data["$ref"]]
         result[owner.id] = {"sections": [_section(owner, section) for section in data["sections"]]}
     return result
 
