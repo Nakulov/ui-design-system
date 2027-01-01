@@ -38,7 +38,7 @@ def test_every_reference_found() -> None:
     [
         ({"figma": {"lost": {}}}, "figma: lost — нет контракта"),
         ({"manifests": manifest(demo="lost")}, f"manifests: {IMAGE} — демонстрация «lost» не найдена"),
-        ({"manifests": manifest(sample="lost")}, f"manifests: {IMAGE} — образец «lost» не найден"),
+        ({"manifests": manifest(sample="lost")}, f"manifests: {IMAGE} — сэмпл «lost» не найден"),
         ({"values": {"lost": values(1)}}, "values: lost — нет контракта"),
         ({"values": {SIZE: values(1, {"$ref": "lost"})}}, f"{SIZE}: $ref «lost» не найден"),
         (

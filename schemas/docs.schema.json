@@ -65,7 +65,7 @@
         },
         "sample": {
           "type": "string",
-          "description": "У компонента: путь образца от корня репозитория, например contracts/components/image/samples/ImageIconSample.json."
+          "description": "У компонента: путь сэмпла от корня репозитория, например contracts/components/image/samples/ImageIconSample.json."
         },
         "demo": {
           "type": "string",
