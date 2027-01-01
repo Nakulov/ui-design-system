@@ -355,14 +355,6 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
-                    <option name="path" value="contracts/core/component/definitions/indicator/ComponentIndicator.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
-                    <option name="path" value="contracts/core/component/definitions/indicator/ComponentIndicatorAnchor.json" />
-                    <option name="mappingKind" value="File" />
-                  </Item>
-                  <Item>
                     <option name="path" value="contracts/core/event/Event.json" />
                     <option name="mappingKind" value="File" />
                   </Item>
