@@ -278,9 +278,9 @@ PR 5 — компонент `Badge`:
   - [x] Задача 5: Проверка и чеклист без индикаторов
   - [x] Приёмка
 - PR 4: примеры в правилах и тестах называют остающиеся компоненты
-  - [ ] Задача 6: Тесты без имени `Badge`
-  - [ ] Задача 7: Правила, схема и комментарии без `Badge`
-  - [ ] Приёмка
+  - [x] Задача 6: Тесты без имени `Badge`
+  - [x] Задача 7: Правила, схема и комментарии без `Badge`
+  - [x] Приёмка
 - PR 5: компонент `Badge` удалён
   - [ ] Задача 8: Контракт и отрисовщик `Badge` удалены
   - [ ] Задача 9: Документация без `Badge`
@@ -598,22 +598,22 @@ PR 5 — компонент `Badge`:
 
 Рефакторинг без изменения поведения: меняется только имя вымышленного компонента, проверки прежние.
 
-- [ ] 1. `conftest.py`, `test_collect.py`, `test_contracts.py`, `test_dangling.py`, `test_samples.py`, `test_check_readmes.py`, `sampleCards.test.ts` — в каждом файле три замены всех вхождений с учётом регистра: `Badge` → `Image`, `badge` → `image`, `BADGE` → `IMAGE`. Имени `Image` в этих файлах нет, длина слова та же, порядок `image` < `text` сохраняется. Тексты «Метка на углу», «Счётчик», «Метка» не меняются.
-- [ ] 2. `test_check_samples.py` — те же три замены на `Text`: `Badge` → `Text`, `badge` → `text`, `BADGE` → `TEXT` (`Image` и `IMAGE` в файле заняты). Функция становится `text_samples`, константа — `TEXT = Path("contracts/components/text")`.
-- [ ] 3. `test_check_documentation.py:155–156`:
+- [x] 1. `conftest.py`, `test_collect.py`, `test_contracts.py`, `test_dangling.py`, `test_samples.py`, `test_check_readmes.py`, `sampleCards.test.ts` — в каждом файле три замены всех вхождений с учётом регистра: `Badge` → `Image`, `badge` → `image`, `BADGE` → `IMAGE`. Имени `Image` в этих файлах нет, длина слова та же, порядок `image` < `text` сохраняется. Тексты «Метка на углу», «Счётчик», «Метка» не меняются.
+- [x] 2. `test_check_samples.py` — те же три замены на `Text`: `Badge` → `Text`, `badge` → `text`, `BADGE` → `TEXT` (`Image` и `IMAGE` в файле заняты). Функция становится `text_samples`, константа — `TEXT = Path("contracts/components/text")`.
+- [x] 3. `test_check_documentation.py:155–156`:
   ```python
       assert manifest(IMAGE, usage, usage, name="Text") == [
           "$ref «Text»: ожидается «Image» — контракт рядом с манифестом",
   ```
-- [ ] 4. `test_check_figma.py`, `test_component_fields`:
+- [x] 4. `test_check_figma.py`, `test_component_fields`:
   ```python
       assert component({"$ref": "Text", "iconSample": path("lost")}) == [
           f"{FIGMA}: $ref «Text», ожидается «Image»",
   ```
-- [ ] 5. `tools/generation/samples.py:38` — `{"min": "BadgeSampleMin.json"}` → `{"min": "ImageSampleMin.json"}`.
-- [ ] 6. Запустить `ruff format` и `npm --prefix figma-plugin run format` — код выхода 0.
-- [ ] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `524 passed`, порог покрытия пройден; `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test` — код выхода 0, `ℹ fail 0`.
-- [ ] 8. Коммит.
+- [x] 5. `tools/generation/samples.py:38` — `{"min": "BadgeSampleMin.json"}` → `{"min": "ImageSampleMin.json"}`.
+- [x] 6. Запустить `ruff format` и `npm --prefix figma-plugin run format` — код выхода 0.
+- [x] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `524 passed`, порог покрытия пройден; `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test` — код выхода 0, `ℹ fail 0`.
+- [x] 8. Коммит.
 
 ### Задача 7: Правила, схема и комментарии без `Badge`
 - Изменить: `docs/project/contracts/layout.md:47`, `docs/project/figma/check.md:28`, `docs/project/architecture/bundle.md:14`, `docs/project/figma/manifest.md:11`, `schemas/docs.schema.json:68`
@@ -621,7 +621,7 @@ PR 5 — компонент `Badge`:
 
 Тест: не применим — тексты и комментарии.
 
-- [ ] 1. `docs/project/contracts/layout.md`:
+- [x] 1. `docs/project/contracts/layout.md`:
   - строки 45–58:
     ````markdown
     ```text
@@ -657,8 +657,8 @@ PR 5 — компонент `Badge`:
     ```
     ````
   - строка 83: `badge/definitions/`, `spacing/definitions/` → `padding/definitions/`, `spacing/definitions/`.
-- [ ] 2. `docs/project/figma/check.md:28` — `BadgeCountSample` → `ImageIconSample`.
-- [ ] 3. `docs/project/architecture/bundle.md`:
+- [x] 2. `docs/project/figma/check.md:28` — `BadgeCountSample` → `ImageIconSample`.
+- [x] 3. `docs/project/architecture/bundle.md`:
   - строка 14: `components/badge/Badge` → `components/image/Image`; строка 15: `components/badge/definitions/BadgeContent` → `components/image/definitions/ImageSource`;
   - строки 20 и 96: `contracts/components/badge/samples/BadgeCountSample.json` → `contracts/components/image/samples/ImageIconSample.json`;
   - строки 30, 42 и 46:
@@ -667,7 +667,7 @@ PR 5 — компонент `Badge`:
       "samples": { "contracts/components/image/samples/ImageIconSample.json": { "owner": "components/image/Image", "model": { "Image": { "…": "…" } } } },
       "texts": { "components/image/Image": { "Когда использовать": "…", "Поведение": "…" } },
     ```
-- [ ] 4. `docs/project/figma/manifest.md`:
+- [x] 4. `docs/project/figma/manifest.md`:
   - строки 11–23 примера:
     ```json
       "$ref": "Image",
@@ -688,8 +688,8 @@ PR 5 — компонент `Badge`:
     ```json
     { "id": "icon", "sample": "contracts/components/image/samples/ImageIconSample.json", "caption": "resource" }
     ```
-- [ ] 5. `schemas/docs.schema.json:68` — в `description` путь `contracts/components/badge/samples/BadgeCountSample.json` → `contracts/components/image/samples/ImageIconSample.json`.
-- [ ] 6. Комментарии генератора Kotlin:
+- [x] 5. `schemas/docs.schema.json:68` — в `description` путь `contracts/components/badge/samples/BadgeCountSample.json` → `contracts/components/image/samples/ImageIconSample.json`.
+- [x] 6. Комментарии генератора Kotlin:
   - `SerializerEmitter.kt:71`:
     ```kotlin
             // Набор без вариантов — `emptyList()`: пустой `listOf(\n)` KotlinPoet печатает в две строки.
@@ -698,22 +698,22 @@ PR 5 — компонент `Badge`:
     ```kotlin
         // У набора с вариантами — взаимодействие; у пустого — нет.
     ```
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, эталоны ABI не изменились.
-- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
-- [ ] 9. Коммит.
+- [x] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, эталоны ABI не изменились.
+- [x] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
+- [x] 9. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `524 passed`, порог покрытия пройден
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! git grep -n -i "badge" -- tests tools schemas kotlin/generator figma-plugin/src/sampleCards.test.ts` — ничего не найдено
-- [ ] Что даёт этот PR — проверено: примеры в тестах и правилах указывают на файлы, которые остаются
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `524 passed`, порог покрытия пройден
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! git grep -n -i "badge" -- tests tools schemas kotlin/generator figma-plugin/src/sampleCards.test.ts` — ничего не найдено
+- [x] Что даёт этот PR — проверено: примеры в тестах и правилах указывают на файлы, которые остаются
 
 ## PR 5: компонент `Badge` удалён
 **Объём:** контракт, отрисовщик, порождённые файлы, документация; ≈ 17 файлов, ещё 14 удаляются

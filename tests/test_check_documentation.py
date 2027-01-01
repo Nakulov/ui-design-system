@@ -152,8 +152,8 @@ def test_manifest_of_other_entity() -> None:
 def test_manifest_owner_and_platforms() -> None:
     usage = section("usage")
 
-    assert manifest(IMAGE, usage, usage, name="Badge") == [
-        "$ref «Badge»: ожидается «Image» — контракт рядом с манифестом",
+    assert manifest(IMAGE, usage, usage, name="Text") == [
+        "$ref «Text»: ожидается «Image» — контракт рядом с манифестом",
         "id секции «usage» повторяется",
         f"секция platformSupport обязательна, одна и последняя {SECTIONS}",
     ]

@@ -8,17 +8,17 @@ Documentation Manifest — декларативный, версионируем�
 
 ```json
 {
-  "$ref": "Badge",
+  "$ref": "Image",
   "sections": [
-    { "id": "overview", "type": "overview", "examples": [ { "id": "main", "sample": "contracts/components/badge/samples/BadgeCountSample.json", "caption": "Счётчик" } ] },
+    { "id": "overview", "type": "overview", "examples": [ { "id": "main", "sample": "contracts/components/image/samples/ImageProductPhotoSample.json", "caption": "remote" } ] },
     { "id": "properties", "type": "properties", "title": "Properties" },
     {
       "id": "variants",
       "type": "variants",
       "title": "Variants",
       "examples": [
-        { "id": "dot", "sample": "contracts/components/badge/samples/BadgeDotSample.json", "caption": "Точка без содержимого" },
-        { "id": "count", "sample": "contracts/components/badge/samples/BadgeCountSample.json", "caption": "Счётчик" }
+        { "id": "icon", "sample": "contracts/components/image/samples/ImageIconSample.json", "caption": "resource" },
+        { "id": "productPhoto", "sample": "contracts/components/image/samples/ImageProductPhotoSample.json", "caption": "remote" }
       ]
     },
     { "id": "usage", "type": "usage", "title": "Usage" },
@@ -139,7 +139,7 @@ Documentation Manifest — декларативный, версионируем�
 ### Примеры компонентов
 
 ```json
-{ "id": "count", "sample": "contracts/components/badge/samples/BadgeCountSample.json", "caption": "Счётчик" }
+{ "id": "icon", "sample": "contracts/components/image/samples/ImageIconSample.json", "caption": "resource" }
 ```
 
 | Поле | Назначение |
