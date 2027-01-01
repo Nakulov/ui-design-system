@@ -275,7 +275,7 @@ PR 5 — компонент `Badge`:
   - [x] Приёмка
 - PR 3: плагин и проверки не знают об индикаторах
   - [x] Задача 4: Плагин рисует без индикаторов
-  - [ ] Задача 5: Проверка и чеклист без индикаторов
+  - [x] Задача 5: Проверка и чеклист без индикаторов
   - [ ] Приёмка
 - PR 4: примеры в правилах и тестах называют остающиеся компоненты
   - [ ] Задача 6: Тесты без имени `Badge`
@@ -539,8 +539,8 @@ PR 5 — компонент `Badge`:
 
 Тест: новых нет — проверка и её тест удаляются вместе: поле `indicators` в сэмпле теперь отклоняет сам контракт.
 
-- [ ] 1. `tests/test_check_figma.py` — удалить `test_sample_with_indicators` (строки 214–220) с пустыми строками после него.
-- [ ] 2. `check_figma.py`, `_sample_messages` — целиком; `_model` остаётся, его вызывают `_variant_value` и `_filled`:
+- [x] 1. `tests/test_check_figma.py` — удалить `test_sample_with_indicators` (строки 214–220) с пустыми строками после него.
+- [x] 2. `check_figma.py`, `_sample_messages` — целиком; `_model` остаётся, его вызывают `_variant_value` и `_filled`:
   ```python
   def _sample_messages(component: _Component, reference: str, at: str) -> Iterator[str]:
       """Сэмпл — файл из samples/ этого компонента.
@@ -556,18 +556,18 @@ PR 5 — компонент `Badge`:
       elif Path(reference) not in component.repo.files:
           yield f"{at}: нет сэмпла {reference}"
   ```
-- [ ] 3. `figma/releaseChecklist.json` — удалить пункт 11 (строки 101–108). Номера 12–15 не меняются.
-- [ ] 4. `docs/project/figma/checklist.md:34`:
+- [x] 3. `figma/releaseChecklist.json` — удалить пункт 11 (строки 101–108). Номера 12–15 не меняются.
+- [x] 4. `docs/project/figma/checklist.md:34`:
   ```markdown
   - У `Container`, `Pressable` и `ScrollList` нет пунктов об экземплярах и панели свойств: они всегда рисуются фреймом, Figma-компонента у них нет.
   ```
-- [ ] 5. `docs/project/figma/figma-json.md:89–90` — вместо двух строк одна, нумерация списка прежняя:
+- [x] 5. `docs/project/figma/figma-json.md:89–90` — вместо двух строк одна, нумерация списка прежняя:
   ```markdown
   1. Корень сэмпла — модель этого компонента.
   ```
-- [ ] 6. Запустить `ruff format` — код выхода 0.
-- [ ] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `524 passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
-- [ ] 8. Коммит.
+- [x] 6. Запустить `ruff format` — код выхода 0.
+- [x] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `524 passed`, порог покрытия пройден; `python3 tools/validate.py` — `Ошибок нет`.
+- [x] 8. Коммит.
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`

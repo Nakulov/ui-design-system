@@ -99,14 +99,6 @@
       ]
     },
     {
-      "number": 11,
-      "kind": "manual",
-      "text": "Индикаторы держатся на углах при ресайзе.",
-      "appliesTo": [
-        "component"
-      ]
-    },
-    {
       "number": 12,
       "kind": "manual",
       "text": "Компонент собирается в `Container` по правилу «Сборка макетов в Figma».",
