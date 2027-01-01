@@ -280,7 +280,7 @@ PR 5 — компонент `Badge`:
 - PR 4: примеры в правилах и тестах называют остающиеся компоненты
   - [x] Задача 6: Тесты без имени `Badge`
   - [x] Задача 7: Правила, схема и комментарии без `Badge`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: компонент `Badge` удалён
   - [ ] Задача 8: Контракт и отрисовщик `Badge` удалены
   - [ ] Задача 9: Документация без `Badge`
@@ -703,17 +703,17 @@ PR 5 — компонент `Badge`:
 - [x] 9. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `524 passed`, порог покрытия пройден
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! git grep -n -i "badge" -- tests tools schemas kotlin/generator figma-plugin/src/sampleCards.test.ts` — ничего не найдено
-- [ ] Что даёт этот PR — проверено: примеры в тестах и правилах указывают на файлы, которые остаются
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `524 passed`, порог покрытия пройден
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! git grep -n -i "badge" -- tests tools schemas kotlin/generator figma-plugin/src/sampleCards.test.ts` — ничего не найдено
+- [x] Что даёт этот PR — проверено: примеры в тестах и правилах указывают на файлы, которые остаются
 
 ## PR 5: компонент `Badge` удалён
 **Объём:** контракт, отрисовщик, порождённые файлы, документация; ≈ 17 файлов, ещё 14 удаляются
