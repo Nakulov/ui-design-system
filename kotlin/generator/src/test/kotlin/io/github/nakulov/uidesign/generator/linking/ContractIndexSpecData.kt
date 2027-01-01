@@ -5,6 +5,8 @@ import io.github.nakulov.uidesign.generator.reading.Node
 import kotlinx.serialization.json.JsonObject
 
 const val INDEX_FILE = "contracts/components/text/Text.json"
+const val INDEX_TEXT_REF = "components/text/Text"
+const val INDEX_RICH_REF = "components/text/definitions/rich/TextRichColor"
 const val INDEX_HELPER_REF = "components/text/definitions/TextColor"
 const val INDEX_OLD_HELPER_REF = "components/text/TextColor"
 const val INDEX_EVENT_REF = "core/event/Event"
@@ -19,7 +21,7 @@ internal fun makeIndexSources(): List<ContractSource> {
 }
 
 internal fun makeTextSource(): ContractSource {
-    return makeIndexSource(id = "components/text/Text", isPublic = true)
+    return makeIndexSource(id = INDEX_TEXT_REF, isPublic = true)
 }
 
 internal fun makeTextColorSource(): ContractSource {
@@ -27,7 +29,7 @@ internal fun makeTextColorSource(): ContractSource {
 }
 
 internal fun makeTextRichColorSource(): ContractSource {
-    return makeIndexSource(id = "components/text/definitions/rich/TextRichColor", isPublic = false)
+    return makeIndexSource(id = INDEX_RICH_REF, isPublic = false)
 }
 
 internal fun makeEventSource(): ContractSource {

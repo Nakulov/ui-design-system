@@ -4,25 +4,17 @@ import io.github.nakulov.uidesign.generator.reading.Constructs
 import io.github.nakulov.uidesign.generator.reading.ContractSource
 import io.github.nakulov.uidesign.generator.reading.Node
 
-// Ссылки — по docs/project/contracts/format.md, «Ссылки на другие контракты».
+// Ссылки — по docs/project/contracts/format.md, «Ссылки на другие контракты»: ссылка — идентификатор.
 internal class ContractIndex(
     sources: List<ContractSource>,
 ) {
 
     private val byId = sources.associateBy { source -> source.id }
 
-    // Имена контрактов уникальны во всём contracts/ (files.md, «Структура каталогов»):
-    // пара «сущность + имя» однозначна.
-    private val byEntityName = sources.associateBy { source -> "${source.entity}/${source.name}" }
-
-    fun findSource(from: ContractSource, ref: String): ContractSource? = if ('/' in ref) {
-        byId[ref]
-    } else {
-        byEntityName["${from.entity}/$ref"]
-    }
+    fun findSource(ref: String): ContractSource? = byId[ref]
 
     fun getSource(from: ContractSource, ref: String): ContractSource =
-        findSource(from, ref) ?: error(message = "${from.root.file}: контракт «$ref» не найден")
+        findSource(ref) ?: error(message = "${from.root.file}: контракт «$ref» не найден")
 
     fun getSourceByName(name: Name): ContractSource = byId.getValue(key = "${name.directory}/${name.simple}")
 

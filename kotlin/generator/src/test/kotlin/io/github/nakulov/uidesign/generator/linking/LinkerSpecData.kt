@@ -89,6 +89,18 @@ const val ZERO_DESCRIPTION = "Без отступа"
 const val PLAIN_DESCRIPTION = "Оформление без состояний"
 const val VARIANT_DESCRIPTION = "Назначение варианта"
 const val NO_DESCRIPTION_MESSAGE = "contracts/core/h/H.json, oneOf[0].description: нет строки"
+const val SPACING_SCALE_REF = "$SPACING_ENTITY/$SPACING_SCALE_TYPE"
+const val SPACING_CUSTOM_REF = "$SPACING_ENTITY/$SPACING_CUSTOM_TYPE"
+const val APPEARANCE_PLAIN_REF = "$APPEARANCE_ENTITY/$APPEARANCE_PLAIN_TYPE"
+const val PRESSABLE_STATES_REF = "$PRESSABLE_ENTITY/$PRESSABLE_STATES_TYPE"
+const val OFFSET_REF = "$TONE_ENTITY/$OFFSET_TYPE"
+const val TONE_REF = "$TONE_ENTITY/$TONE_TYPE"
+const val ALPHA_REF = "$TONE_ENTITY/$ALPHA_TYPE"
+const val NAMED_REF = "$TONE_ENTITY/$NAMED_TYPE"
+const val SIZE_REF = "$TONE_ENTITY/$SIZE_TYPE"
+const val BORDER_REF = "$TONE_ENTITY/$BORDER_TYPE"
+const val GESTURE_DATA_REF = "$GESTURE_ENTITY/$GESTURE_DATA_TYPE"
+const val TILE_OFFSET_REF = "$TILE_ENTITY/$TILE_OFFSET_TYPE"
 
 internal fun makeSpacingSources(): List<ContractSource> {
     return listOf(
@@ -96,10 +108,10 @@ internal fun makeSpacingSources(): List<ContractSource> {
             put(key = Constructs.TYPE, value = Constructs.ONE_OF)
             putJsonArray(key = Constructs.ONE_OF) {
                 add(makeReleasedScaleElement())
-                add(makeElement(ref = SPACING_CUSTOM_TYPE, name = Constructs.CUSTOM))
+                add(makeElement(ref = SPACING_CUSTOM_REF, name = Constructs.CUSTOM))
             }
         },
-        makeSource(id = "$SPACING_ENTITY/$SPACING_SCALE_TYPE") {
+        makeSource(id = SPACING_SCALE_REF) {
             put(key = Constructs.TYPE, value = Constructs.ENUM)
             put(key = Constructs.VALUE_TYPE, value = Constructs.INTEGER)
             putJsonArray(key = Constructs.VALUES) {
@@ -112,7 +124,7 @@ internal fun makeSpacingSources(): List<ContractSource> {
                 )
             }
         },
-        makeSource(id = "$SPACING_ENTITY/$SPACING_CUSTOM_TYPE") {
+        makeSource(id = SPACING_CUSTOM_REF) {
             put(key = Constructs.TYPE, value = Constructs.OBJECT)
             putJsonArray(key = Constructs.PROPERTIES) {
                 add(
@@ -128,7 +140,7 @@ internal fun makeSpacingSources(): List<ContractSource> {
 
 private fun makeReleasedScaleElement(): JsonObject {
     return buildJsonObject {
-        put(key = Constructs.REF, value = SPACING_SCALE_TYPE)
+        put(key = Constructs.REF, value = SPACING_SCALE_REF)
         put(key = Constructs.INLINE, value = true)
         putJsonObject(key = Constructs.RELEASE_VERSIONS) {
             put(key = Constructs.ANDROID, value = RELEASED)
@@ -208,7 +220,7 @@ internal fun makeComponentSources(): List<ContractSource> {
             }
         },
         makeAppearanceSource(),
-        makeSource(id = "$APPEARANCE_ENTITY/$APPEARANCE_PLAIN_TYPE") {
+        makeSource(id = APPEARANCE_PLAIN_REF) {
             put(key = Constructs.TYPE, value = Constructs.OBJECT)
             put(key = Constructs.DESCRIPTION, value = PLAIN_DESCRIPTION)
             putJsonArray(key = Constructs.PROPERTIES) {
@@ -262,7 +274,7 @@ private fun makeAppearanceSource(): ContractSource {
 // Вариант со своим объектом: описание — у объекта, версии — у элемента.
 private fun makeReleasedPlainElement(): JsonObject {
     return buildJsonObject {
-        put(key = Constructs.REF, value = APPEARANCE_PLAIN_TYPE)
+        put(key = Constructs.REF, value = APPEARANCE_PLAIN_REF)
         put(key = Constructs.NAME, value = PLAIN)
         put(key = Constructs.RELEASE_VERSIONS, element = makeAndroidStatus(RELEASED))
     }
@@ -282,13 +294,13 @@ private fun makePressableSource(): ContractSource {
             )
         }
         putJsonArray(key = Constructs.PROPERTIES) {
-            add(makeProp(name = STATES_PROP) { put(key = Constructs.REF, value = PRESSABLE_STATES_TYPE) })
+            add(makeProp(name = STATES_PROP) { put(key = Constructs.REF, value = PRESSABLE_STATES_REF) })
         }
     }
 }
 
 private fun makeStatesSource(): ContractSource {
-    return makeSource(id = "$PRESSABLE_ENTITY/$PRESSABLE_STATES_TYPE") {
+    return makeSource(id = PRESSABLE_STATES_REF) {
         put(key = Constructs.TYPE, value = Constructs.OBJECT)
         putJsonArray(key = Constructs.PROPERTIES) {
             add(makeProp(name = Constructs.DEFAULT) { put(key = Constructs.REF, value = COMPONENT_REF) })
@@ -625,23 +637,23 @@ internal fun makeToneSources(): List<ContractSource> {
         makeAlphaSource(),
         makeNamedBaseSource(),
         makePaletteSource(),
-        makeWeightSource(id = "$TONE_ENTITY/$SIZE_TYPE", name = WIDTH),
-        makeWeightSource(id = "$TONE_ENTITY/$BORDER_TYPE", name = WEIGHT),
-        makeWeightSource(id = "$TONE_ENTITY/$OFFSET_TYPE", name = WEIGHT),
+        makeWeightSource(id = SIZE_REF, name = WIDTH),
+        makeWeightSource(id = BORDER_REF, name = WEIGHT),
+        makeWeightSource(id = OFFSET_REF, name = WEIGHT),
         makeSideSource(id = "$TONE_ENTITY/$LEFT_TYPE") {
-            add(makeDescribedElement(ref = SIZE_TYPE, name = SIZE))
+            add(makeDescribedElement(ref = SIZE_REF, name = SIZE))
             add(
                 buildJsonObject {
-                    put(key = Constructs.REF, value = ALPHA_TYPE)
+                    put(key = Constructs.REF, value = ALPHA_REF)
                     put(key = Constructs.DESCRIPTION, value = VARIANT_DESCRIPTION)
                 },
             )
-            add(makeElement(ref = BORDER_TYPE, name = BORDER))
-            add(makeDescribedElement(ref = OFFSET_TYPE, name = OFFSET))
+            add(makeElement(ref = BORDER_REF, name = BORDER))
+            add(makeDescribedElement(ref = OFFSET_REF, name = OFFSET))
         },
         makeSideSource(id = "$TONE_ENTITY/$RIGHT_TYPE") {
-            add(makeDescribedElement(ref = SIZE_TYPE, name = SIZE))
-            add(makeDescribedElement(ref = OFFSET_TYPE, name = OFFSET))
+            add(makeDescribedElement(ref = SIZE_REF, name = SIZE))
+            add(makeDescribedElement(ref = OFFSET_REF, name = OFFSET))
         },
     )
 }
@@ -679,7 +691,7 @@ internal fun makeToneDeclarations(): List<Declaration> {
 }
 
 private fun makeToneRoleSource(): ContractSource {
-    return makeSource(id = "$TONE_ENTITY/$TONE_TYPE", isPublic = true) {
+    return makeSource(id = TONE_REF, isPublic = true) {
         put(key = Constructs.TYPE, value = Constructs.ROLE)
         put(key = Constructs.VALUE_TYPE, value = Constructs.COLOR)
         put(key = Constructs.CUSTOM, value = true)
@@ -687,7 +699,7 @@ private fun makeToneRoleSource(): ContractSource {
 }
 
 private fun makeAlphaSource(): ContractSource {
-    return makeSource(id = "$TONE_ENTITY/$ALPHA_TYPE", isPublic = true) {
+    return makeSource(id = ALPHA_REF, isPublic = true) {
         put(key = Constructs.TYPE, value = Constructs.FLOAT)
         put(key = Constructs.MIN, value = 0)
         put(key = Constructs.MAX, value = 1)
@@ -695,7 +707,7 @@ private fun makeAlphaSource(): ContractSource {
 }
 
 private fun makeNamedBaseSource(): ContractSource {
-    return makeSource(id = "$TONE_ENTITY/$NAMED_TYPE", isPublic = true) {
+    return makeSource(id = NAMED_REF, isPublic = true) {
         put(key = Constructs.TYPE, value = Constructs.BASE)
         putJsonArray(key = Constructs.PROPERTIES) {
             add(makeProp(name = TITLE_PROP) { put(key = Constructs.TYPE, value = Constructs.STRING) })
@@ -707,24 +719,24 @@ private fun makeNamedBaseSource(): ContractSource {
 private fun makePaletteSource(): ContractSource {
     return makeSource(id = "$TONE_ENTITY/$PALETTE_TYPE", isPublic = true) {
         put(key = Constructs.TYPE, value = Constructs.OBJECT)
-        put(key = Constructs.EXTENDS, value = NAMED_TYPE)
+        put(key = Constructs.EXTENDS, value = NAMED_REF)
         putJsonArray(key = Constructs.PROPERTIES) {
             add(
                 makeProp(name = TONES_PROP) {
                     put(key = Constructs.TYPE, value = Constructs.ARRAY)
-                    putJsonObject(key = Constructs.ITEMS) { put(key = Constructs.REF, value = TONE_TYPE) }
+                    putJsonObject(key = Constructs.ITEMS) { put(key = Constructs.REF, value = TONE_REF) }
                     put(key = Constructs.UNIQUE_VARIANTS, value = true)
                 },
             )
             add(
                 makeProp(name = SIZE) {
-                    put(key = Constructs.REF, value = SIZE_TYPE)
+                    put(key = Constructs.REF, value = SIZE_REF)
                     putJsonObject(key = Constructs.DEFAULT) { put(key = WIDTH, value = 1) }
                 },
             )
             add(
                 makeProp(name = BORDER) {
-                    put(key = Constructs.REF, value = BORDER_TYPE)
+                    put(key = Constructs.REF, value = BORDER_REF)
                     putJsonObject(key = Constructs.DEFAULT) { put(key = WEIGHT, value = 2) }
                 },
             )
@@ -842,11 +854,11 @@ internal fun makeGestureSources(): List<ContractSource> {
             put(key = Constructs.TYPE, value = Constructs.ONE_OF)
             put(key = Constructs.OPEN, value = true)
             putJsonArray(key = Constructs.ONE_OF) {
-                add(makeDescribedElement(ref = GESTURE_DATA_TYPE, name = TAP))
-                add(makeDescribedElement(ref = GESTURE_DATA_TYPE, name = HOLD))
+                add(makeDescribedElement(ref = GESTURE_DATA_REF, name = TAP))
+                add(makeDescribedElement(ref = GESTURE_DATA_REF, name = HOLD))
             }
         },
-        makeSource(id = "$GESTURE_ENTITY/$GESTURE_DATA_TYPE") {
+        makeSource(id = GESTURE_DATA_REF) {
             put(key = Constructs.TYPE, value = Constructs.OBJECT)
             putJsonArray(key = Constructs.PROPERTIES) {
                 add(makeProp(name = Constructs.PAYLOAD) { put(key = Constructs.TYPE, value = Constructs.PAYLOAD) })
@@ -938,11 +950,11 @@ private fun makeTileSources(): List<ContractSource> {
             },
             overrideConsumer = {
                 putJsonObject(key = Constructs.RESULTS) {
-                    putJsonObject(key = TAP) { put(key = Constructs.REF, value = TILE_OFFSET_TYPE) }
+                    putJsonObject(key = TAP) { put(key = Constructs.REF, value = TILE_OFFSET_REF) }
                 }
             },
         ),
-        makeSource(id = "$TILE_ENTITY/$TILE_OFFSET_TYPE") { put(key = Constructs.TYPE, value = Constructs.INTEGER) },
+        makeSource(id = TILE_OFFSET_REF) { put(key = Constructs.TYPE, value = Constructs.INTEGER) },
     )
 }
 

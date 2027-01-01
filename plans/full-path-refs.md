@@ -219,7 +219,7 @@
   - [x] Задача 2: `figma.json` и `docs.json` — `$ref` идентификатором
   - [x] Задача 3: `tools/` — ссылка только идентификатором
   - [x] Задача 4: `Registry.resolve` без контракта
-  - [ ] Задача 5: Генератор Kotlin — поиск только по идентификатору
+  - [x] Задача 5: Генератор Kotlin — поиск только по идентификатору
   - [ ] Задача 6: Правила и справочник — ссылка полным путём
   - [ ] Приёмка
 
@@ -710,7 +710,7 @@
 
 Вид — новый код (сигнатура `findSource` меняется: тест под новую сигнатуру не компилируется на старом коде).
 
-- [ ] 1. Тест. `<test>linking/ContractIndexSpec.kt`:
+- [x] 1. Тест. `<test>linking/ContractIndexSpec.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.generator.linking
 
@@ -786,7 +786,7 @@
   const val BOX_REF = "$CHOICE_ENTITY/$BOX_TYPE"
   ```
   Замены: 87 `makeSource(id = KIND_REF)`, 93 `makeSource(id = PERCENT_REF)`, 96 `makeSource(id = EMPTY_REF)`, 99 `makeSource(id = BOX_REF)`; 103 `value = KIND_REF`; 118 `makeInlineElement(ref = KIND_REF)`; 125 `makeElement(ref = PERCENT_REF, name = RATIO_VARIANT)`; 126 `makeElement(ref = EMPTY_REF, name = NONE_VARIANT)`; 127 `makeElement(ref = BOX_REF, name = BOX_VARIANT)`.
-- [ ] 2. Минимальный код. `<main>linking/ContractIndex.kt` — начало класса:
+- [x] 2. Минимальный код. `<main>linking/ContractIndex.kt` — начало класса:
   ```kotlin
   // Ссылки — по docs/project/contracts/format.md, «Ссылки на другие контракты»: ссылка — идентификатор.
   internal class ContractIndex(
@@ -824,10 +824,10 @@
           val target = index.findSource(ref)
   ```
   `<main>reading/ContractSource.kt`: удалить `private const val ENTITY_SEGMENTS = 2` и свойство `entity` с комментарием.
-- [ ] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*' --tests '*ContractSourceSpec*' --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL` (detekt: нет `UnusedParameter`, `UnusedPrivateProperty`)
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `git status --short kotlin/models/api kotlin/renderers/api` пусто; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тесты и код вместе
+- [x] 3. Запустить `kotlin/gradlew -p kotlin :generator:test --tests '*ContractIndexSpec*' --tests '*ContractSourceSpec*' --tests '*LinkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `kotlin/gradlew -p kotlin :generator:check` — `BUILD SUCCESSFUL` (detekt: нет `UnusedParameter`, `UnusedPrivateProperty`)
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, `git status --short kotlin/models/api kotlin/renderers/api` пусто; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тесты и код вместе
 
 ### Задача 6: Правила и справочник — ссылка полным путём
 - Изменить: `docs/project/contracts/format.md:506-533,194,288,356,599-600`, `docs/project/contracts/values.md:99`, `docs/project/contracts/files.md:125`, `docs/project/architecture/bundle.md:74,116`
