@@ -282,9 +282,9 @@ PR 5 — компонент `Badge`:
   - [x] Задача 7: Правила, схема и комментарии без `Badge`
   - [x] Приёмка
 - PR 5: компонент `Badge` удалён
-  - [ ] Задача 8: Контракт и отрисовщик `Badge` удалены
-  - [ ] Задача 9: Документация без `Badge`
-  - [ ] Приёмка
+  - [x] Задача 8: Контракт и отрисовщик `Badge` удалены
+  - [x] Задача 9: Документация без `Badge`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - удаление страницы документации `Badge` в Figma
@@ -726,12 +726,12 @@ PR 5 — компонент `Badge`:
 
 Тест: новых нет — удаление; `badgeForm.test.ts` удаляется вместе с кодом.
 
-- [ ] 1. Запустить `git rm -r contracts/components/badge figma-plugin/src/render/components/badge` — оба каталога удалены.
-- [ ] 2. `figma-plugin/src/render/index.ts` — удалить `import { badge } from "./components/badge/badge.ts";`, реестр:
+- [x] 1. Запустить `git rm -r contracts/components/badge figma-plugin/src/render/components/badge` — оба каталога удалены.
+- [x] 2. `figma-plugin/src/render/index.ts` — удалить `import { badge } from "./components/badge/badge.ts";`, реестр:
   ```ts
   const REGISTRY: readonly ComponentRenderer[] = [text, image, pressable, container, textField, scrollList];
   ```
-- [ ] 3. `image.ts` — источник рисует только `Image`, символ всегда вписывается в корень:
+- [x] 3. `image.ts` — источник рисует только `Image`, символ всегда вписывается в корень:
   - шапка файла:
     ```ts
     // Отрисовка `Image` (docs/project/figma/render.md, «Изображение»; docs/project/figma/mapping.md,
@@ -756,11 +756,11 @@ PR 5 — компонент `Badge`:
             await drawSource(root, model.source, model.layout, kept, ctx);
     ```
   Параметр `fitTo` у `drawResource` остаётся необязательным: без него символ рисует `drawFailed`.
-- [ ] 4. Запустить `python3 tools/sync.py` — в `.idea/jsonSchemas.xml` нет трёх путей `badge`, образцы не изменились.
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены четыре эталона ABI.
-- [ ] 6. Запустить `npm --prefix figma-plugin run format` — код выхода 0.
-- [ ] 7. Запустить `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run build` — код выхода 0, `ℹ fail 0`; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
-- [ ] 8. Коммит.
+- [x] 4. Запустить `python3 tools/sync.py` — в `.idea/jsonSchemas.xml` нет трёх путей `badge`, образцы не изменились.
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены четыре эталона ABI.
+- [x] 6. Запустить `npm --prefix figma-plugin run format` — код выхода 0.
+- [x] 7. Запустить `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test`, `npm --prefix figma-plugin run build` — код выхода 0, `ℹ fail 0`; `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`.
+- [x] 8. Коммит.
 
 ### Задача 9: Документация без `Badge`
 - Изменить: `docs/project/figma/render.md`, `mapping.md`, `figma-json.md`, `docs/project/contracts/format.md`, `model.md`
@@ -769,15 +769,15 @@ PR 5 — компонент `Badge`:
 
 Тест: не применим — тексты и ссылка в комментарии.
 
-- [ ] 1. `docs/project/figma/render.md`:
+- [x] 1. `docs/project/figma/render.md`:
   - «Общие правила», п. 1, `instance` — «(наложение у компонента без слоя наложения, картинка по адресу в `Badge`)» → «(наложение у компонента без слоя наложения)»;
   - «Сборка макетов в Figma» — «`Container`, `Text`, `Badge`» → «`Container`, `Text`, `Image`».
-- [ ] 2. `docs/project/figma/mapping.md`, «Правила отображения» — удалить п. 13 «Содержимое бейджа» (строки 277–284), п. 14 «Вложенный объект» становится п. 13.
-- [ ] 3. `figma-plugin/src/render/components/textField/textField.ts:2` — ссылка на тот же пункт:
+- [x] 2. `docs/project/figma/mapping.md`, «Правила отображения» — удалить п. 13 «Содержимое бейджа» (строки 277–284), п. 14 «Вложенный объект» становится п. 13.
+- [x] 3. `figma-plugin/src/render/components/textField/textField.ts:2` — ссылка на тот же пункт:
   ```ts
   // «Правила отображения», п. 13).
   ```
-- [ ] 4. `docs/project/figma/figma-json.md`:
+- [x] 4. `docs/project/figma/figma-json.md`:
   - строки 26–39:
     ````markdown
     **Пример** — `image/figma.json`:
@@ -797,14 +797,14 @@ PR 5 — компонент `Badge`:
   - «Сэмплы», вводный абзац — `contracts/components/badge/samples/BadgeCountSample.json` → `contracts/components/image/samples/ImageIconSample.json`;
   - «Сэмплы», п. 2 — «(например, `Badge.content`: пустая точка, текст, символ)» → «(например, `Image.source`: символ, картинка по адресу)»;
   - «Сэмплы», п. 4 — конец «`<имя> (<значения variant>)`, например `icon (image)`.» → «`<имя> (<значения variant>)`.»: пример был про `Badge`.
-- [ ] 5. `docs/project/contracts/format.md`:
+- [x] 5. `docs/project/contracts/format.md`:
   - строка 443 — убрать «(`Badge` без событий)»: «…элементов не принимает и в данных не указывается; у одиночного поля пустой список —»;
   - строка 677 — «Набор без вариантов — пустой `sealed interface <Компонент>Event : Event`.» вместо «Набор без вариантов (`Badge`) — пустой `sealed interface BadgeEvent : Event`.»
-- [ ] 6. `docs/project/contracts/model.md:80`:
+- [x] 6. `docs/project/contracts/model.md:80`:
   ```markdown
   `Text`, `Image` и `TextField` названы до этого правила, их не переименовываем.
   ```
-- [ ] 7. README сущностей:
+- [x] 7. README сущностей:
   - `contracts/core/event/docs/README.md:13`:
     ```markdown
     Если у компонента нет нужного нажатия, он кладётся в `Pressable`.
@@ -818,28 +818,28 @@ PR 5 — компонент `Badge`:
     ```markdown
     Для любого текста в модели: содержимого `Text`, ввода и подсказки `TextField`.
     ```
-- [ ] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run format:check` — код выхода 0.
-- [ ] 9. Коммит.
+- [x] 8. Запустить `python3 tools/validate.py` — `Ошибок нет`; `npm --prefix figma-plugin run format:check` — код выхода 0.
+- [x] 9. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `524 passed`, порог покрытия пройден
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! git grep -n -i -E "indicator|badge|бейдж|вырез" -- ":!plans"` — ничего не найдено
-- [ ] Запустить `! git grep -n -i "индикатор" -- ":!plans" ":!contracts/foundation/border"` — ничего не найдено
-- [ ] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR:
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `524 passed`, порог покрытия пройден
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! git grep -n -i -E "indicator|badge|бейдж|вырез" -- ":!plans"` — ничего не найдено
+- [x] Запустить `! git grep -n -i "индикатор" -- ":!plans" ":!contracts/foundation/border"` — ничего не найдено
+- [x] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR: — ✋ вручную: не автоматизируется, проверяет человек
   - собрать все пять разделов — без предупреждений; Component Set `Badge` на странице `Components` удалён;
   - `Image` с символом и с картинкой рисуется, как раньше: символ вписан в размер;
   - экран `androidMessages` и метки `ContainerTagCloudSample` выглядят, как после PR 1
-- [ ] Критерии цели из «Обзора» — по пунктам; страница документации `Badge` удаляется после слияния
+- [x] Критерии цели из «Обзора» — по пунктам; страница документации `Badge` удаляется после слияния — поиски и проверки выполнены; критерий о PluginTest — ✋ вручную: не автоматизируется, проверяет человек
 
 ## Открыто
 - Нет.

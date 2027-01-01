@@ -1,6 +1,5 @@
 // Отрисовка модели слоями Figma (docs/project/figma/render.md): реестр отрисовщиков компонентов и вход для страниц.
 import type { Report } from "../report.ts";
-import { badge } from "./components/badge/badge.ts";
 import { container } from "./components/container/container.ts";
 import { image } from "./components/image/image.ts";
 import { pressable } from "./components/pressable/pressable.ts";
@@ -12,7 +11,7 @@ import { LibraryTokens } from "./drawing/library.ts";
 import { Renderer as DrawingRenderer } from "./drawing/renderer.ts";
 
 /** Отрисовщики компонентов: компонент без строки плагин не рисует и сообщает об этом. */
-const REGISTRY: readonly ComponentRenderer[] = [text, image, badge, pressable, container, textField, scrollList];
+const REGISTRY: readonly ComponentRenderer[] = [text, image, pressable, container, textField, scrollList];
 
 /** Компоненты, которые плагин умеет рисовать; остальные пропускаются с сообщением — и в модели, и на странице Components. */
 export const RENDERED: readonly string[] = REGISTRY.map((renderer) => renderer.name);
