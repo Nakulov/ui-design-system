@@ -203,8 +203,8 @@ def test_frame_without_file() -> None:
 
 
 def test_component_fields() -> None:
-    assert component({"$ref": "Badge", "iconSample": path("lost")}) == [
-        f"{FIGMA}: $ref «Badge», ожидается «Image»",
+    assert component({"$ref": "Text", "iconSample": path("lost")}) == [
+        f"{FIGMA}: $ref «Text», ожидается «Image»",
         f"{FIGMA}: задаётся ровно одно из полей sample и variants {COMPONENT}",
         f"{FIGMA}: iconSample — только у Text (docs/project/figma/render.md, «Текст с символами»)",
         f"{FIGMA}: iconSample: нет сэмпла {path('lost')}",

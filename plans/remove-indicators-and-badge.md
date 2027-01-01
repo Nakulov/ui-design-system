@@ -278,7 +278,7 @@ PR 5 — компонент `Badge`:
   - [x] Задача 5: Проверка и чеклист без индикаторов
   - [x] Приёмка
 - PR 4: примеры в правилах и тестах называют остающиеся компоненты
-  - [ ] Задача 6: Тесты без имени `Badge`
+  - [x] Задача 6: Тесты без имени `Badge`
   - [ ] Задача 7: Правила, схема и комментарии без `Badge`
   - [ ] Приёмка
 - PR 5: компонент `Badge` удалён
@@ -598,22 +598,22 @@ PR 5 — компонент `Badge`:
 
 Рефакторинг без изменения поведения: меняется только имя вымышленного компонента, проверки прежние.
 
-- [ ] 1. `conftest.py`, `test_collect.py`, `test_contracts.py`, `test_dangling.py`, `test_samples.py`, `test_check_readmes.py`, `sampleCards.test.ts` — в каждом файле три замены всех вхождений с учётом регистра: `Badge` → `Image`, `badge` → `image`, `BADGE` → `IMAGE`. Имени `Image` в этих файлах нет, длина слова та же, порядок `image` < `text` сохраняется. Тексты «Метка на углу», «Счётчик», «Метка» не меняются.
-- [ ] 2. `test_check_samples.py` — те же три замены на `Text`: `Badge` → `Text`, `badge` → `text`, `BADGE` → `TEXT` (`Image` и `IMAGE` в файле заняты). Функция становится `text_samples`, константа — `TEXT = Path("contracts/components/text")`.
-- [ ] 3. `test_check_documentation.py:155–156`:
+- [x] 1. `conftest.py`, `test_collect.py`, `test_contracts.py`, `test_dangling.py`, `test_samples.py`, `test_check_readmes.py`, `sampleCards.test.ts` — в каждом файле три замены всех вхождений с учётом регистра: `Badge` → `Image`, `badge` → `image`, `BADGE` → `IMAGE`. Имени `Image` в этих файлах нет, длина слова та же, порядок `image` < `text` сохраняется. Тексты «Метка на углу», «Счётчик», «Метка» не меняются.
+- [x] 2. `test_check_samples.py` — те же три замены на `Text`: `Badge` → `Text`, `badge` → `text`, `BADGE` → `TEXT` (`Image` и `IMAGE` в файле заняты). Функция становится `text_samples`, константа — `TEXT = Path("contracts/components/text")`.
+- [x] 3. `test_check_documentation.py:155–156`:
   ```python
       assert manifest(IMAGE, usage, usage, name="Text") == [
           "$ref «Text»: ожидается «Image» — контракт рядом с манифестом",
   ```
-- [ ] 4. `test_check_figma.py`, `test_component_fields`:
+- [x] 4. `test_check_figma.py`, `test_component_fields`:
   ```python
       assert component({"$ref": "Text", "iconSample": path("lost")}) == [
           f"{FIGMA}: $ref «Text», ожидается «Image»",
   ```
-- [ ] 5. `tools/generation/samples.py:38` — `{"min": "BadgeSampleMin.json"}` → `{"min": "ImageSampleMin.json"}`.
-- [ ] 6. Запустить `ruff format` и `npm --prefix figma-plugin run format` — код выхода 0.
-- [ ] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `524 passed`, порог покрытия пройден; `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test` — код выхода 0, `ℹ fail 0`.
-- [ ] 8. Коммит.
+- [x] 5. `tools/generation/samples.py:38` — `{"min": "BadgeSampleMin.json"}` → `{"min": "ImageSampleMin.json"}`.
+- [x] 6. Запустить `ruff format` и `npm --prefix figma-plugin run format` — код выхода 0.
+- [x] 7. Запустить `ruff check` — `All checks passed!`; `pytest` — `524 passed`, порог покрытия пройден; `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin test` — код выхода 0, `ℹ fail 0`.
+- [x] 8. Коммит.
 
 ### Задача 7: Правила, схема и комментарии без `Badge`
 - Изменить: `docs/project/contracts/layout.md:47`, `docs/project/figma/check.md:28`, `docs/project/architecture/bundle.md:14`, `docs/project/figma/manifest.md:11`, `schemas/docs.schema.json:68`

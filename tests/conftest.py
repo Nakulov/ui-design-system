@@ -31,16 +31,16 @@ SHAPE = {
 
 @pytest.fixture
 def component_registry() -> Callable[[dict], Registry]:
-    """Сборка реестра с базой Component, её внутренними типами и компонентом Badge."""
+    """Сборка реестра с базой Component, её внутренними типами и компонентом Image."""
 
-    def build(badge: dict) -> Registry:
+    def build(image: dict) -> Registry:
         folder = ROOT / "contracts/core/component"
         return Registry(
             [
                 Contract(folder / "Component.json", BASE),
                 Contract(folder / "definitions/Look.json", LOOK),
                 Contract(folder / "definitions/Shape.json", SHAPE),
-                Contract(ROOT / "contracts/components/badge/Badge.json", badge),
+                Contract(ROOT / "contracts/components/image/Image.json", image),
             ]
         )
 

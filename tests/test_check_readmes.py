@@ -5,10 +5,10 @@ import pytest
 from validation.check_readmes import SECTIONS, check_readmes
 from validation.repo import Repo
 
-FOLDER = Path("contracts/components/badge")
+FOLDER = Path("contracts/components/image")
 README = FOLDER / "docs" / "README.md"
 WHERE = "(docs/project/contracts/files.md, «README сущности»)"
-INTRO = "# Badge\n\nМетка на углу.\n"
+INTRO = "# Image\n\nМетка на углу.\n"
 WHEN = "\n## Когда использовать\n\nСчётчик.\n"
 EXAMPLES = "\n## Примеры\n\n- [Счётчик](../samples/count.json)\n"
 
@@ -22,19 +22,19 @@ def report(text: str, *samples: str) -> list[str]:
 def test_full_readme() -> None:
     text = f"{INTRO}{WHEN}\n## Поведение\n\n### Нажатие\n\nНет.\n\n## Почему так\n\nПросто.\n{EXAMPLES}"
 
-    assert report(text, "count", "BadgeSampleMin", "BadgeSampleMax") == []
+    assert report(text, "count", "ImageSampleMin", "ImageSampleMax") == []
 
 
 def test_only_required_parts() -> None:
     assert report(INTRO + WHEN) == []
 
 
-@pytest.mark.parametrize("text", ["# Badge\n", "# Badge\n\n- пункт\n"])
+@pytest.mark.parametrize("text", ["# Image\n", "# Image\n\n- пункт\n"])
 def test_no_intro(text: str) -> None:
     assert report(text + WHEN) == [f"{README}: под заголовком нет вводного абзаца {WHERE}"]
 
 
-@pytest.mark.parametrize("text", ["", "# Badge\n"])
+@pytest.mark.parametrize("text", ["", "# Image\n"])
 def test_no_content(text: str) -> None:
     assert report(text) == [
         f"{README}: под заголовком нет вводного абзаца {WHERE}",
@@ -79,7 +79,7 @@ def test_sample_not_in_examples(text: str) -> None:
 
 
 def test_links() -> None:
-    text = "[a](../../../../docs/a.md#раздел) [b](#поведение) [c](https://example.com) [d](../../badge)"
+    text = "[a](../../../../docs/a.md#раздел) [b](#поведение) [c](https://example.com) [d](../../image)"
 
     assert report(f"{INTRO}{WHEN}\n{text}\n") == []
 

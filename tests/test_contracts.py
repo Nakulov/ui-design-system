@@ -226,8 +226,8 @@ def test_text_field_lines() -> None:
     ]
 
 
-BADGE = {
-    "name": "Badge",
+IMAGE = {
+    "name": "Image",
     "type": "object",
     "extends": "core/component/Component",
     "overrides": [
@@ -242,19 +242,19 @@ BADGE = {
     ("value", "messages"),
     [
         ({"appearance": "plain", "shape": {"round": 1}}, []),
-        ({"appearance": "control"}, ["badge.appearance: «control» вне variants (plain)"]),
-        ({"appearance": "plain", "shape": {"square": 1}}, ["badge.shape: «square» вне variants (round)"]),
-        ({"appearance": "plain", "gap": "x"}, ["badge.gap: 'x' — не integer"]),
-        ({"appearance": "glass"}, ["badge.appearance: «glass» — не вариант без данных Look"]),
-        ({}, ["badge: нет обязательного поля «appearance»"]),
+        ({"appearance": "control"}, ["image.appearance: «control» вне variants (plain)"]),
+        ({"appearance": "plain", "shape": {"square": 1}}, ["image.shape: «square» вне variants (round)"]),
+        ({"appearance": "plain", "gap": "x"}, ["image.gap: 'x' — не integer"]),
+        ({"appearance": "glass"}, ["image.appearance: «glass» — не вариант без данных Look"]),
+        ({}, ["image: нет обязательного поля «appearance»"]),
     ],
 )
 def test_overrides_narrow_base_fields(
     component_registry: Callable[[dict], Registry], value: dict, messages: list[str]
 ) -> None:
-    registry = component_registry(BADGE)
+    registry = component_registry(IMAGE)
 
-    assert list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge")) == messages
+    assert list(registry.value_errors(value, registry.by_id["components/image/Image"], "image")) == messages
 
 
 MARKS_BASE = {
@@ -267,8 +267,8 @@ MARKS_LOOK = {"name": "Look", "type": "enum", "values": [{"name": "plain"}, {"na
 
 def marked(variants: list[str]) -> Registry:
     folder = ROOT / "contracts/core/component"
-    badge = {
-        "name": "Badge",
+    image = {
+        "name": "Image",
         "type": "object",
         "extends": "core/component/Component",
         "overrides": [{"name": "marks", "variants": variants}],
@@ -277,7 +277,7 @@ def marked(variants: list[str]) -> Registry:
         [
             Contract(folder / "Component.json", MARKS_BASE),
             Contract(folder / "definitions/Look.json", MARKS_LOOK),
-            Contract(ROOT / "contracts/components/badge/Badge.json", badge),
+            Contract(ROOT / "contracts/components/image/Image.json", image),
         ]
     )
 
@@ -286,17 +286,17 @@ def marked(variants: list[str]) -> Registry:
     ("variants", "value", "messages"),
     [
         (["plain"], {"marks": ["plain"]}, []),
-        (["plain"], {"marks": ["control"]}, ["badge.marks[0]: «control» вне variants (plain)"]),
-        (["plain"], {"marks": ["plain", "control"]}, ["badge.marks[1]: «control» вне variants (plain)"]),
-        (["plain"], {"marks": ["glass"]}, ["badge.marks[0]: «glass» — не вариант без данных Look"]),
-        ([], {"marks": ["plain"]}, ["badge.marks[0]: «plain» вне variants ()"]),
+        (["plain"], {"marks": ["control"]}, ["image.marks[0]: «control» вне variants (plain)"]),
+        (["plain"], {"marks": ["plain", "control"]}, ["image.marks[1]: «control» вне variants (plain)"]),
+        (["plain"], {"marks": ["glass"]}, ["image.marks[0]: «glass» — не вариант без данных Look"]),
+        ([], {"marks": ["plain"]}, ["image.marks[0]: «plain» вне variants ()"]),
         ([], {}, []),
     ],
 )
 def test_overrides_narrow_array_items(variants: list[str], value: dict, messages: list[str]) -> None:
     registry = marked(variants)
 
-    assert list(registry.value_errors(value, registry.by_id["components/badge/Badge"], "badge")) == messages
+    assert list(registry.value_errors(value, registry.by_id["components/image/Image"], "image")) == messages
 
 
 SCALE = {"name": "SizeScale", "type": "enum", "valueType": "integer", "values": [{"name": "m", "value": 12}]}
