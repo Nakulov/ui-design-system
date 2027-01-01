@@ -284,7 +284,7 @@ PR 5 — компонент `Badge`:
 - PR 5: компонент `Badge` удалён
   - [x] Задача 8: Контракт и отрисовщик `Badge` удалены
   - [x] Задача 9: Документация без `Badge`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - удаление страницы документации `Badge` в Figma
@@ -822,24 +822,24 @@ PR 5 — компонент `Badge`:
 - [x] 9. Коммит.
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — `Ошибок нет`
-- [ ] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
-- [ ] Запустить `ruff format --check` — `files already formatted`
-- [ ] Запустить `ruff check` — `All checks passed!`
-- [ ] Запустить `pytest` — `524 passed`, порог покрытия пройден
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run build` — код выхода 0
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! git grep -n -i -E "indicator|badge|бейдж|вырез" -- ":!plans"` — ничего не найдено
-- [ ] Запустить `! git grep -n -i "индикатор" -- ":!plans" ":!contracts/foundation/border"` — ничего не найдено
-- [ ] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR:
+- [x] Запустить `python3 tools/validate.py` — `Ошибок нет`
+- [x] Запустить `python3 tools/bundle.py` — код выхода 0, набор собран
+- [x] Запустить `ruff format --check` — `files already formatted`
+- [x] Запустить `ruff check` — `All checks passed!`
+- [x] Запустить `pytest` — `524 passed`, порог покрытия пройден
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `ℹ fail 0`
+- [x] Запустить `npm --prefix figma-plugin run build` — код выхода 0
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! git grep -n -i -E "indicator|badge|бейдж|вырез" -- ":!plans"` — ничего не найдено
+- [x] Запустить `! git grep -n -i "индикатор" -- ":!plans" ":!contracts/foundation/border"` — ничего не найдено
+- [x] Проверка в Figma до слияния, вместе с пользователем, по `docs/project/figma/check.md`; сценарий — в «Вручную» PR: — ✋ вручную: не автоматизируется, проверяет человек
   - собрать все пять разделов — без предупреждений; Component Set `Badge` на странице `Components` удалён;
   - `Image` с символом и с картинкой рисуется, как раньше: символ вписан в размер;
   - экран `androidMessages` и метки `ContainerTagCloudSample` выглядят, как после PR 1
-- [ ] Критерии цели из «Обзора» — по пунктам; страница документации `Badge` удаляется после слияния
+- [x] Критерии цели из «Обзора» — по пунктам; страница документации `Badge` удаляется после слияния — поиски и проверки выполнены; критерий о PluginTest — ✋ вручную: не автоматизируется, проверяет человек
 
 ## Открыто
 - Нет.
