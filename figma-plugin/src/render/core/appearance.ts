@@ -36,7 +36,7 @@ function applyCornerRadius(env: Env, node: Scaled, cornerRadius: CornerRadius): 
 }
 
 /**
- * Слой наложения —верхний слой корня: `ABSOLUTE`, растянут по корню, скругление корня, заливка ролью
+ * Слой наложения — верхний слой корня: `ABSOLUTE`, растянут по корню, скругление корня, заливка ролью
  * (docs/project/figma/render.md, «Базовая модель», п. 3). Слой и его место даёт обход; размер — отложенным шагом.
  */
 export function styleOverlay(env: LayoutEnv, frame: Box, layer: RectangleNode, plain: Plain): void {
