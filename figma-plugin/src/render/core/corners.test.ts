@@ -28,6 +28,8 @@ test("corners — углы как заданы, custom сохраняется", 
 
 test("полное скругление — только число full, не радиус шкалы", () => {
     assert.equal(isFullRadius(9999), true);
+    assert.equal(isFullRadius(9998), false);
+    assert.equal(isFullRadius(10000), false);
     assert.equal(isFullRadius(24), false);
     assert.equal(isFullRadius(0), false);
 });
