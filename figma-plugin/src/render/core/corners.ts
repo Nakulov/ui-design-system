@@ -11,8 +11,6 @@ const FULL_RADIUS: Token = { custom: { value: 9999 } };
 /** Радиусы углов: `full` — полное скругление, `all` — все одинаковые, `corners` — как заданы. */
 export function cornerRadii(cornerRadius: CornerRadius): Corners {
     if (cornerRadius === "full") return sameCorners(FULL_RADIUS);
-    // Прежняя запись: величина шкалы без `all`.
-    if (typeof cornerRadius === "string") return sameCorners(cornerRadius);
     return "all" in cornerRadius ? sameCorners(cornerRadius.all) : cornerRadius.corners;
 }
 

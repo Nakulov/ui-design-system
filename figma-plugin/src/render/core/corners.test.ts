@@ -25,7 +25,3 @@ test("corners — углы как заданы, custom сохраняется", 
     const corners = { topStart: "xl", topEnd: { custom: { value: 6 } }, bottomStart: "zero", bottomEnd: "s" };
     assert.deepEqual(cornerRadii({ corners }), corners);
 });
-
-test("прежняя запись — величина шкалы у всех углов", () => {
-    assert.deepEqual(cornerRadii("m"), { topStart: "m", topEnd: "m", bottomStart: "m", bottomEnd: "m" });
-});

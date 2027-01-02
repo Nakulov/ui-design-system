@@ -2781,48 +2781,6 @@ public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$L : io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$L;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$M : io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$M;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$S : io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$S;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Xl : io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Xl;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Xs : io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Xs;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Zero : io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Zero;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
 public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadiusSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
 	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadiusSerializer;
 }

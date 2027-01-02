@@ -120,7 +120,7 @@ Release Checklist (PR 1):
   - [x] Задача 1: контракт принимает `full`, `all` и `corners`
   - [x] Задача 2: плагин рисует радиус каждого угла
   - [x] Задача 3: модели переведены на `all`
-  - [ ] Задача 4: старая запись отклоняется
+  - [x] Задача 4: старая запись отклоняется
   - [ ] Задача 5: чеклист принимает полное скругление без переменной
   - [ ] Задача 6: образец нижнего листа
   - [ ] Приёмка
@@ -207,7 +207,7 @@ Release Checklist (PR 1):
 - Изменить: `figma-plugin/src/render/core/corners.ts`, `corners.test.ts`, `model.ts` — без старой записи
 - Порождённые: 6 `…SampleMax.json`, `kotlin/models/api/{android,desktop}/models.api`
 
-- [ ] 1. Создать модели, которые должны отклоняться
+- [x] 1. Создать модели, которые должны отклоняться
   `<временная папка>/oldRadius.json`:
   ```json
   {
@@ -234,8 +234,8 @@ Release Checklist (PR 1):
     }
   }
   ```
-- [ ] 2. Запустить `python3 tools/validate_model.py <временная папка>/oldRadius.json` — код выхода 0: старая запись ещё принимается
-- [ ] 3. Изменить контракт
+- [x] 2. Запустить `python3 tools/validate_model.py <временная папка>/oldRadius.json` — код выхода 0: старая запись ещё принимается
+- [x] 3. Изменить контракт
   `AppearanceCornerRadius.json`:
   ```diff
   -  "sample": "m",
@@ -257,7 +257,7 @@ Release Checklist (PR 1):
     ]
   }
   ```
-- [ ] 4. Убрать старую запись из плагина
+- [x] 4. Убрать старую запись из плагина
   `corners.ts`:
   ```diff
        if (cornerRadius === "full") return sameCorners(FULL_RADIUS);
@@ -283,14 +283,14 @@ Release Checklist (PR 1):
   -    | string
   +    | "full"
   ```
-- [ ] 5. Запустить `python3 tools/sync.py` — код выхода 0, изменены ровно 6 `…SampleMax.json`: `Container`, `Image`, `Pressable`, `ScrollList`, `Text`, `TextField`
-- [ ] 6. Запустить `python3 tools/validate.py` — «Ошибок нет»: старой записи не осталось ни в одной модели
-- [ ] 7. Запустить `python3 tools/validate_model.py <временная папка>/oldRadius.json` — код выхода 1: «`модель.Container.appearance.plain.cornerRadius: «m» — не вариант без данных AppearanceCornerRadius`»
-- [ ] 8. Запустить `python3 tools/validate_model.py <временная папка>/fullCorner.json` — код выхода 1: «`модель.Container.appearance.plain.cornerRadius.corners.topStart: «full» — не вариант без данных CornerRadius`»
-- [ ] 9. Запустить `node --test figma-plugin/src/render/core/corners.test.ts` — `pass 4`, `fail 0`
-- [ ] 10. Запустить `npm --prefix figma-plugin run format`, `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] 11. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены оба `models.api`
-- [ ] 12. Коммит — контракт, плагин и порождённые файлы вместе
+- [x] 5. Запустить `python3 tools/sync.py` — код выхода 0, изменены ровно 6 `…SampleMax.json`: `Container`, `Image`, `Pressable`, `ScrollList`, `Text`, `TextField`
+- [x] 6. Запустить `python3 tools/validate.py` — «Ошибок нет»: старой записи не осталось ни в одной модели
+- [x] 7. Запустить `python3 tools/validate_model.py <временная папка>/oldRadius.json` — код выхода 1: «`модель.Container.appearance.plain.cornerRadius: «m» — не вариант без данных AppearanceCornerRadius`»
+- [x] 8. Запустить `python3 tools/validate_model.py <временная папка>/fullCorner.json` — код выхода 1: «`модель.Container.appearance.plain.cornerRadius.corners.topStart: «full» — не вариант без данных CornerRadius`»
+- [x] 9. Запустить `node --test figma-plugin/src/render/core/corners.test.ts` — `pass 4`, `fail 0`
+- [x] 10. Запустить `npm --prefix figma-plugin run format`, `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] 11. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены оба `models.api`
+- [x] 12. Коммит — контракт, плагин и порождённые файлы вместе
 
 ### Задача 5: чеклист принимает полное скругление без переменной
 - Изменить: `figma-plugin/src/render/core/corners.test.ts` — случай `isFullRadius`
