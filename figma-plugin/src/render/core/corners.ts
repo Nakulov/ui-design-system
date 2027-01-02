@@ -6,12 +6,17 @@ import type { CornerRadius } from "./model.ts";
 export type Corners = { topStart: Token; topEnd: Token; bottomStart: Token; bottomEnd: Token };
 
 /** Радиус заведомо больше половины меньшей стороны: Figma сама ограничивает его половиной. */
-const FULL_RADIUS: Token = { custom: { value: 9999 } };
+const FULL_RADIUS = 9999;
 
 /** Радиусы углов: `full` — полное скругление, `all` — все одинаковые, `corners` — как заданы. */
 export function cornerRadii(cornerRadius: CornerRadius): Corners {
-    if (cornerRadius === "full") return sameCorners(FULL_RADIUS);
+    if (cornerRadius === "full") return sameCorners({ custom: { value: FULL_RADIUS } });
     return "all" in cornerRadius ? sameCorners(cornerRadius.all) : cornerRadius.corners;
+}
+
+/** Число в поле угла — полное скругление: переменной у него нет. */
+export function isFullRadius(radius: number): boolean {
+    return radius === FULL_RADIUS;
 }
 
 function sameCorners(radius: Token): Corners {

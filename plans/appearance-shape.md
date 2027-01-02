@@ -121,7 +121,7 @@ Release Checklist (PR 1):
   - [x] Задача 2: плагин рисует радиус каждого угла
   - [x] Задача 3: модели переведены на `all`
   - [x] Задача 4: старая запись отклоняется
-  - [ ] Задача 5: чеклист принимает полное скругление без переменной
+  - [x] Задача 5: чеклист принимает полное скругление без переменной
   - [ ] Задача 6: образец нижнего листа
   - [ ] Приёмка
 - PR 2: тень и скругление всегда имеют значение
@@ -299,7 +299,7 @@ Release Checklist (PR 1):
 - Изменить: `docs/project/figma/documentation.md:165` — исключение в пункте 4
 - Сам обход в `checklist.ts` тестом не покрыт: он работает с Figma API (TS-TEST-2). Условие вынесено в чистую функцию, обход проверяется в Figma.
 
-- [ ] 1. Тест в `corners.test.ts`: импорт и новый случай в конце файла
+- [x] 1. Тест в `corners.test.ts`: импорт и новый случай в конце файла
   ```diff
   -import { cornerRadii } from "./corners.ts";
   +import { cornerRadii, isFullRadius } from "./corners.ts";
@@ -311,7 +311,7 @@ Release Checklist (PR 1):
       assert.equal(isFullRadius(0), false);
   });
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
   `corners.ts`:
   ```diff
   -const FULL_RADIUS: Token = { custom: { value: 9999 } };
@@ -339,10 +339,10 @@ Release Checklist (PR 1):
                    // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
                    if (typeof value === "number" && value > 0 && !bound[field]) problems.add(`${node.name}: ${field}`);
   ```
-- [ ] 3. Запустить `npm --prefix figma-plugin test` — `pass 141`, `fail 0`
-- [ ] 4. Изменить `docs/project/figma/documentation.md:165`, пункт 4: после «у текстов назначен стиль.» вставить «Полное скругление (`full`) — число без переменной, его пункт не проверяет.»
-- [ ] 5. Запустить `npm --prefix figma-plugin run format`, `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] 6. Коммит — тест, код и `documentation.md` вместе
+- [x] 3. Запустить `npm --prefix figma-plugin test` — `pass 141`, `fail 0`
+- [x] 4. Изменить `docs/project/figma/documentation.md:165`, пункт 4: после «у текстов назначен стиль.» вставить «Полное скругление (`full`) — число без переменной, его пункт не проверяет.»
+- [x] 5. Запустить `npm --prefix figma-plugin run format`, `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] 6. Коммит — тест, код и `documentation.md` вместе
 
 ### Задача 6: образец нижнего листа
 - Создать: `contracts/components/container/samples/ContainerBottomSheetSample.json` — лист со скруглённым верхом

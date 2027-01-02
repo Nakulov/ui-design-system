@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cornerRadii } from "./corners.ts";
+import { cornerRadii, isFullRadius } from "./corners.ts";
 
 test("full — у всех углов число больше любого слоя, без переменной шкалы", () => {
     const full = { custom: { value: 9999 } };
@@ -24,4 +24,10 @@ test("all — custom сохраняется", () => {
 test("corners — углы как заданы, custom сохраняется", () => {
     const corners = { topStart: "xl", topEnd: { custom: { value: 6 } }, bottomStart: "zero", bottomEnd: "s" };
     assert.deepEqual(cornerRadii({ corners }), corners);
+});
+
+test("полное скругление — только число full, не радиус шкалы", () => {
+    assert.equal(isFullRadius(9999), true);
+    assert.equal(isFullRadius(24), false);
+    assert.equal(isFullRadius(0), false);
 });
