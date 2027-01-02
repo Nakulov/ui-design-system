@@ -130,7 +130,7 @@ Release Checklist (PR 1):
   - [x] Приёмка
 - PR 3: содержимое обрезается по умолчанию
   - [x] Задача 9: `clip` по умолчанию `true`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка в Figma по разделу «После завершения» — в открытом итоговом PR в `dev`, до слияния.
@@ -694,26 +694,26 @@ Release Checklist (PR 1):
 - [x] 13. Коммит — тест, контракт, модели и документация вместе
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] Запустить `pytest` — `525 passed`
-- [ ] Запустить `ruff check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `npm --prefix figma-plugin run build` — «Done»
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: модель без `clip` записывается с `"clip":true`
-- [ ] Крайние случаи обработаны: явные `"clip": true` в моделях не изменились
-- [ ] Критерии цели из «Обзора»:
-  - [ ] нижний лист описан `ContainerBottomSheetSample.json`; отрисовка — в «После завершения»
-  - [ ] `shadow` и `cornerRadius` в Kotlin не nullable
-  - [ ] `clip` по умолчанию `true`
-  - [ ] старая запись и `full` внутри `corners` отклонены (задача 4, шаги 7 и 8)
-  - [ ] в `AppearanceCornerRadiusMode` одно значение `full`, поддержки старой записи нет
-  - [ ] все команды проекта зелёные
-- [ ] Документация: README `Appearance`, `CornerRadius`, `Container`, `render.md`, `documentation.md` — обновлены в своих блоках
+- [x] Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] Запустить `pytest` — `525 passed`
+- [x] Запустить `ruff check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `fail 0`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `npm --prefix figma-plugin run build` — «Done»
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: модель без `clip` записывается с `"clip":true`
+- [x] Крайние случаи обработаны: явные `"clip": true` в моделях не изменились
+- [x] Критерии цели из «Обзора»:
+  - [x] нижний лист описан `ContainerBottomSheetSample.json`; отрисовка — в «После завершения»
+  - [x] `shadow` и `cornerRadius` в Kotlin не nullable
+  - [x] `clip` по умолчанию `true`
+  - [x] старая запись и `full` внутри `corners` отклонены (задача 4, шаги 7 и 8)
+  - [x] в `AppearanceCornerRadiusMode` одно значение `full`, поддержки старой записи нет
+  - [x] все команды проекта зелёные
+- [x] Документация: README `Appearance`, `CornerRadius`, `Container`, `render.md`, `documentation.md` — обновлены в своих блоках
 
 ## Открыто
 - Нет.
