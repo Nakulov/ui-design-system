@@ -122,7 +122,7 @@ Release Checklist (PR 1):
   - [x] Задача 3: модели переведены на `all`
   - [x] Задача 4: старая запись отклоняется
   - [x] Задача 5: чеклист принимает полное скругление без переменной
-  - [ ] Задача 6: образец нижнего листа
+  - [x] Задача 6: образец нижнего листа
   - [ ] Приёмка
 - PR 2: тень и скругление всегда имеют значение
   - [ ] Задача 7: значения по умолчанию в контракте и моделях Kotlin
@@ -349,7 +349,7 @@ Release Checklist (PR 1):
 - Изменить: `contracts/components/container/docs/README.md`, «Примеры» — ссылка на образец
 - Тест: не применим — данные без логики; образец разбирают `validate.py` и порождённые тесты моделей Kotlin.
 
-- [ ] 1. Создать `contracts/components/container/samples/ContainerBottomSheetSample.json`
+- [x] 1. Создать `contracts/components/container/samples/ContainerBottomSheetSample.json`
   ```json
   {
     "Container": {
@@ -451,15 +451,15 @@ Release Checklist (PR 1):
     }
   }
   ```
-- [ ] 2. Добавить ссылку в `contracts/components/container/docs/README.md`
+- [x] 2. Добавить ссылку в `contracts/components/container/docs/README.md`
   ```diff
    - [Промо-баннер](../samples/ContainerPromoBannerSample.json) — заголовок поверх картинки, углы скруглены у контейнера.
   +- [Нижний лист](../samples/ContainerBottomSheetSample.json) — скруглены только верхние углы.
   ```
-- [ ] 3. Запустить `python3 tools/sync.py` — код выхода 0, новых изменений нет
-- [ ] 4. Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, эталоны не изменились
-- [ ] 6. Коммит
+- [x] 3. Запустить `python3 tools/sync.py` — код выхода 0, новых изменений нет
+- [x] 4. Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] 5. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, эталоны не изменились
+- [x] 6. Коммит
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»

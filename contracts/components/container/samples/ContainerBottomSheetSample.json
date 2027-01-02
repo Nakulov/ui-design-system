@@ -1,0 +1,99 @@
+{
+  "Container": {
+    "layout": {
+      "width": {
+        "sizing": "fill"
+      },
+      "height": {
+        "sizing": "hug"
+      },
+      "position": "flow"
+    },
+    "padding": {
+      "all": "l"
+    },
+    "appearance": {
+      "plain": {
+        "background": {
+          "solid": "surface2"
+        },
+        "cornerRadius": {
+          "corners": {
+            "topStart": "xl",
+            "topEnd": "xl",
+            "bottomStart": "zero",
+            "bottomEnd": "zero"
+          }
+        },
+        "clip": true
+      }
+    },
+    "arrangement": {
+      "vertical": {
+        "alignment": "start",
+        "distribution": {
+          "packed": {
+            "gap": "s",
+            "position": "top"
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "Text": {
+          "layout": {
+            "width": {
+              "sizing": "fill"
+            },
+            "height": {
+              "sizing": "hug"
+            },
+            "position": "flow"
+          },
+          "padding": {
+            "all": "zero"
+          },
+          "appearance": {
+            "plain": {}
+          },
+          "content": {
+            "plain": "Доставка"
+          },
+          "typography": "headlineSmall",
+          "color": {
+            "solid": "onSurface"
+          },
+          "alignment": "start"
+        }
+      },
+      {
+        "Text": {
+          "layout": {
+            "width": {
+              "sizing": "fill"
+            },
+            "height": {
+              "sizing": "hug"
+            },
+            "position": "flow"
+          },
+          "padding": {
+            "all": "zero"
+          },
+          "appearance": {
+            "plain": {}
+          },
+          "content": {
+            "plain": "Курьер привезёт заказ завтра с 10 до 14"
+          },
+          "typography": "bodyMedium",
+          "color": {
+            "solid": "onSurfaceMuted"
+          },
+          "alignment": "start"
+        }
+      }
+    ]
+  }
+}
