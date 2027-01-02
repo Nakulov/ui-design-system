@@ -36,11 +36,16 @@ export type Padding =
     | { sides: { start: Token; top: Token; end: Token; bottom: Token } };
 /** Заливка цветом (contracts/core/appearance/definitions/plain/AppearanceFill.json). */
 export type Fill = { solid: Color };
+/** Скругление углов (contracts/core/appearance/definitions/plain/cornerRadius/AppearanceCornerRadius.json). */
+export type CornerRadius =
+    | "full"
+    | { all: Token }
+    | { corners: { topStart: Token; topEnd: Token; bottomStart: Token; bottomEnd: Token } };
 /** Оформление одного состояния (contracts/core/appearance/definitions/plain/AppearancePlain.json). */
 export type Plain = {
     background?: Fill;
     shadow?: Shadow;
-    cornerRadius?: Token;
+    cornerRadius?: CornerRadius;
     stroke?: { width: Token; color: Color };
     overlay?: Fill;
     clip: boolean;

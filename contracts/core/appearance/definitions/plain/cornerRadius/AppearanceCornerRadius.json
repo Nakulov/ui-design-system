@@ -1,0 +1,23 @@
+{
+  "name": "AppearanceCornerRadius",
+  "type": "oneOf",
+  "description": "Скругление углов компонента: полное, одинаковое у всех углов или своё у каждого",
+  "sample": {
+    "all": "m"
+  },
+  "oneOf": [
+    {
+      "$ref": "core/appearance/definitions/plain/cornerRadius/AppearanceCornerRadiusMode",
+      "inline": true
+    },
+    {
+      "$ref": "foundation/corners/CornerRadius",
+      "name": "all",
+      "description": "Одинаковый радиус у всех углов"
+    },
+    {
+      "$ref": "core/appearance/definitions/plain/cornerRadius/AppearanceCorners",
+      "name": "corners"
+    }
+  ]
+}

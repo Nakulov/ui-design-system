@@ -1,0 +1,11 @@
+{
+  "name": "AppearanceCornerRadiusMode",
+  "type": "enum",
+  "description": "Скругление без своего радиуса",
+  "values": [
+    {
+      "name": "full",
+      "description": "Полное скругление: радиус равен половине меньшей стороны компонента"
+    }
+  ]
+}

@@ -20,7 +20,7 @@
     },
     {
       "name": "cornerRadius",
-      "$ref": "foundation/corners/CornerRadius",
+      "$ref": "core/appearance/definitions/plain/cornerRadius/AppearanceCornerRadius",
       "required": false,
       "description": "Скругление углов. Если не задано, углы прямые"
     },

@@ -25,7 +25,9 @@
       },
       "appearance": {
         "plain": {
-          "cornerRadius": "xs",
+          "cornerRadius": {
+            "all": "xs"
+          },
           "stroke": {
             "width": "$value",
             "color": "outlineStrong"

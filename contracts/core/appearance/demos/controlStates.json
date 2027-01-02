@@ -71,7 +71,9 @@
                 "background": {
                   "solid": "primary"
                 },
-                "cornerRadius": "m"
+                "cornerRadius": {
+                  "all": "m"
+                }
               }
             },
             "arrangement": {
@@ -147,7 +149,9 @@
                 "background": {
                   "solid": "primary"
                 },
-                "cornerRadius": "m",
+                "cornerRadius": {
+                  "all": "m"
+                },
                 "overlay": {
                   "solid": "overlayPressed"
                 }
@@ -226,7 +230,9 @@
                 "background": {
                   "solid": "surface2"
                 },
-                "cornerRadius": "m"
+                "cornerRadius": {
+                  "all": "m"
+                }
               }
             },
             "arrangement": {
