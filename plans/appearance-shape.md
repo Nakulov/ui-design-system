@@ -127,7 +127,7 @@ Release Checklist (PR 1):
 - PR 2: тень и скругление всегда имеют значение
   - [x] Задача 7: значения по умолчанию в контракте и моделях Kotlin
   - [x] Задача 8: плагин рисует `zero` без стиля и привязок
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: содержимое обрезается по умолчанию
   - [ ] Задача 9: `clip` по умолчанию `true`
   - [ ] Приёмка
@@ -614,17 +614,17 @@ Release Checklist (PR 1):
 - [x] 7. Коммит — тест, код и `render.md` вместе
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] Запустить `pytest` — `525 passed`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `npm --prefix figma-plugin run build` — «Done»
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `models.api` у `Appearance.Plain` поля `shadow` и `cornerRadius` идут до `clip`, то есть среди обязательных
-- [ ] Крайние случаи обработаны: `zero` у всех углов и у части углов, тень `zero`
+- [x] Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] Запустить `pytest` — `525 passed`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `fail 0`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `npm --prefix figma-plugin run build` — «Done»
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `models.api` у `Appearance.Plain` поля `shadow` и `cornerRadius` идут до `clip`, то есть среди обязательных
+- [x] Крайние случаи обработаны: `zero` у всех углов и у части углов, тень `zero`
 
 ## PR 3: содержимое обрезается по умолчанию
 **Объём:** `AppearancePlain.json`, README `Appearance`, `render.md`, данные спеки Kotlin, 2 демонстрации и 7 элементов документации; 13 файлов
