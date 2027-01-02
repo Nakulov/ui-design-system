@@ -10,7 +10,10 @@ const FULL_RADIUS = 9999;
 /** Прямой угол — число без переменной: скругления у него нет. */
 const NO_RADIUS: Token = { custom: { value: 0 } };
 
-/** Радиусы углов: `full` — полное скругление, `all` — все одинаковые, `corners` — как заданы. */
+/**
+ * Радиусы углов: `full` — полное скругление, `all` — все одинаковые, `corners` — у каждого угла свой.
+ * `zero` у любого угла становится числом 0 без переменной.
+ */
 export function cornerRadii(cornerRadius: CornerRadius): Corners {
     if (cornerRadius === "full") return sameCorners({ custom: { value: FULL_RADIUS } });
     const radii = "all" in cornerRadius ? sameCorners(cornerRadius.all) : cornerRadius.corners;
