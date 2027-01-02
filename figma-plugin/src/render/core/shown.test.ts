@@ -3,10 +3,10 @@ import { test } from "node:test";
 import type { Control, Plain } from "./model.ts";
 import { activeState, shownPlain } from "./shown.ts";
 
-const DEFAULT: Plain = { clip: false };
-const PRESSED: Plain = { clip: false, overlay: { solid: "overlayPressed" } };
-const DISABLED: Plain = { clip: true };
-const FOCUSED: Plain = { clip: false, stroke: { width: "m", color: "primary" } };
+const DEFAULT: Plain = { shadow: "zero", cornerRadius: { all: "zero" }, clip: false };
+const PRESSED: Plain = { ...DEFAULT, overlay: { solid: "overlayPressed" } };
+const DISABLED: Plain = { ...DEFAULT, clip: true };
+const FOCUSED: Plain = { ...DEFAULT, stroke: { width: "m", color: "primary" } };
 const CONTROL: Control = { default: DEFAULT, pressed: PRESSED, disabled: DISABLED };
 
 test("plain — оформление как есть при любом состоянии", () => {

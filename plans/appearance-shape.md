@@ -126,7 +126,7 @@ Release Checklist (PR 1):
   - [x] Приёмка
 - PR 2: тень и скругление всегда имеют значение
   - [x] Задача 7: значения по умолчанию в контракте и моделях Kotlin
-  - [ ] Задача 8: плагин рисует `zero` без стиля и привязок
+  - [x] Задача 8: плагин рисует `zero` без стиля и привязок
   - [ ] Приёмка
 - PR 3: содержимое обрезается по умолчанию
   - [ ] Задача 9: `clip` по умолчанию `true`
@@ -525,7 +525,7 @@ Release Checklist (PR 1):
 - Изменить: `figma-plugin/src/render/core/model.ts`, `appearance.ts`, `shown.test.ts` — обязательные поля
 - Изменить: `docs/project/figma/render.md` — п. 6 и 7
 
-- [ ] 1. Падающий тест: `zero` — число 0 без переменной. В `corners.test.ts` угол `bottomStart` прежнего теста становится `"m"`, в конец файла — два теста
+- [x] 1. Падающий тест: `zero` — число 0 без переменной. В `corners.test.ts` угол `bottomStart` прежнего теста становится `"m"`, в конец файла — два теста
   ```diff
   -    const corners = { topStart: "xl", topEnd: { custom: { value: 6 } }, bottomStart: "zero", bottomEnd: "s" };
   +    const corners = { topStart: "xl", topEnd: { custom: { value: 6 } }, bottomStart: "m", bottomEnd: "s" };
@@ -547,8 +547,8 @@ Release Checklist (PR 1):
       assert.deepEqual(cornerRadii({ corners }), { ...corners, bottomStart: square, bottomEnd: square });
   });
   ```
-- [ ] 2. Запустить `node --test figma-plugin/src/render/core/corners.test.ts` — `fail 2`: фактическое `'zero'`, ожидалось `{ custom: { value: 0 } }`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `node --test figma-plugin/src/render/core/corners.test.ts` — `fail 2`: фактическое `'zero'`, ожидалось `{ custom: { value: 0 } }`
+- [x] 3. Минимальный код
   `corners.ts` — константа после `FULL_RADIUS`, тело `cornerRadii` и функция в конце файла:
   ```diff
    const FULL_RADIUS = 9999;
@@ -601,8 +601,8 @@ Release Checklist (PR 1):
   +const DISABLED: Plain = { ...DEFAULT, clip: true };
   +const FOCUSED: Plain = { ...DEFAULT, stroke: { width: "m", color: "primary" } };
   ```
-- [ ] 4. Запустить `npm --prefix figma-plugin test` — `pass 143`, `fail 0`
-- [ ] 5. Изменить `docs/project/figma/render.md`, «Базовая модель»: п. 6 дополнить последним предложением «При `shadow: zero` стиля эффекта у слоя нет.»; п. 7 целиком:
+- [x] 4. Запустить `npm --prefix figma-plugin test` — `pass 143`, `fail 0`
+- [x] 5. Изменить `docs/project/figma/render.md`, «Базовая модель»: п. 6 дополнить последним предложением «При `shadow: zero` стиля эффекта у слоя нет.»; п. 7 целиком:
   ```markdown
   7. **Скругление** задаётся четырьмя полями: `topStart` — `topLeftRadius`, `topEnd` — `topRightRadius`, `bottomStart` —
      `bottomLeftRadius`, `bottomEnd` — `bottomRightRadius`; `all` — одна величина во всех. Величина шкалы привязана к
@@ -610,8 +610,8 @@ Release Checklist (PR 1):
      Figma ограничивает радиус половиной меньшей стороны. Перед записью плагин снимает прежние привязки углов, в том
      числе у слоя наложения.
   ```
-- [ ] 6. Запустить `npm --prefix figma-plugin run format`, `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] 7. Коммит — тест, код и `render.md` вместе
+- [x] 6. Запустить `npm --prefix figma-plugin run format`, `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] 7. Коммит — тест, код и `render.md` вместе
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
