@@ -29,7 +29,9 @@
             "solid": "surface"
           },
           "shadow": "$value",
-          "cornerRadius": "s"
+          "cornerRadius": {
+            "all": "s"
+          }
         }
       },
       "arrangement": {

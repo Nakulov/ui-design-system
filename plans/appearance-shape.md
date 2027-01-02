@@ -119,7 +119,7 @@ Release Checklist (PR 1):
 - PR 1: `Appearance` принимает скругление отдельных углов
   - [x] Задача 1: контракт принимает `full`, `all` и `corners`
   - [x] Задача 2: плагин рисует радиус каждого угла
-  - [ ] Задача 3: модели переведены на `all`
+  - [x] Задача 3: модели переведены на `all`
   - [ ] Задача 4: старая запись отклоняется
   - [ ] Задача 5: чеклист принимает полное скругление без переменной
   - [ ] Задача 6: образец нижнего листа
@@ -156,7 +156,7 @@ Release Checklist (PR 1):
 - Изменить: `docs/project/figma/documentation.md:265`
 - Тест: не применим — данные без логики, формат проверяет `validate.py`.
 
-- [ ] 1. Создать `<временная папка>/wrap_radius.py`
+- [x] 1. Создать `<временная папка>/wrap_radius.py`
   ```python
   """Переводит значения cornerRadius из "m" в {"all": "m"}; "full" и объекты не трогает."""
 
@@ -181,7 +181,7 @@ Release Checklist (PR 1):
       path = Path(name)
       path.write_text(json.dumps(wrap(json.loads(path.read_text())), ensure_ascii=False, indent=2) + "\n")
   ```
-- [ ] 2. Запустить — код выхода 0, `git diff --stat` показывает ровно 41 файл
+- [x] 2. Запустить — код выхода 0, `git diff --stat` показывает ровно 41 файл
   ```sh
   git grep -lE '"cornerRadius": "(zero|xs|s|m|l|xl|\$value)"' -- contracts figma ':!*SampleMax.json' | xargs python3 <временная папка>/wrap_radius.py
   ```
@@ -193,14 +193,14 @@ Release Checklist (PR 1):
   +          }
   ```
   В `contracts/foundation/corners/preview.json` получается `"cornerRadius": { "all": "$value" }`.
-- [ ] 3. Изменить `docs/project/figma/documentation.md:265`
+- [x] 3. Изменить `docs/project/figma/documentation.md:265`
   ```diff
   -| `CornerRadius`   | `Container` `xl × xl`, фон `surface2`, скругление `$value`                                                 |
   +| `CornerRadius`   | `Container` `xl × xl`, фон `surface2`, скругление всех углов `$value`                                      |
   ```
-- [ ] 4. Запустить `python3 tools/sync.py` — код выхода 0, новых изменений нет
-- [ ] 5. Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] 6. Коммит
+- [x] 4. Запустить `python3 tools/sync.py` — код выхода 0, новых изменений нет
+- [x] 5. Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] 6. Коммит
 
 ### Задача 4: старая запись отклоняется
 - Изменить: `AppearanceCornerRadius.json` (`sample`), `AppearanceCornerRadiusMode.json` (только `full`)

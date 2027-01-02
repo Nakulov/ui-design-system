@@ -488,7 +488,9 @@
           "background": {
             "solid": "surface"
           },
-          "cornerRadius": "s",
+          "cornerRadius": {
+            "all": "s"
+          },
           "stroke": {
             "width": "s",
             "color": "outline"

@@ -262,7 +262,7 @@ foundation-сущности с файлом значений; это прове�
 | `Spacing`        | `Container` высотой `xs` с отступом слева `$value` и фоном `primary`                                       |
 | `Size`           | `Container` `fixed $value × $value`, фон `primary`                                                         |
 | `ColorRole`      | `Container` `s × s`, фон `$value`, обводка `outline`                                                       |
-| `CornerRadius`   | `Container` `xl × xl`, фон `surface2`, скругление `$value`                                                 |
+| `CornerRadius`   | `Container` `xl × xl`, фон `surface2`, скругление всех углов `$value`                                      |
 | `BorderWidth`    | `Container` `xl × xl`, обводка `$value` цветом `outlineStrong`                                             |
 | `Elevation`      | `Container` `xl2 × xl`, фон `surface`, тень `$value`                                                       |
 | `TypographyRole` | `Text` «Съешь же ещё этих мягких булок» ролью `$value`, на оставшуюся ширину в одну строку (`maxLines: { count: 1 }`) |

@@ -71,7 +71,9 @@
                 "background": {
                   "solid": "surface1"
                 },
-                "cornerRadius": "m",
+                "cornerRadius": {
+                  "all": "m"
+                },
                 "stroke": {
                   "width": "s",
                   "color": "outline"
@@ -151,7 +153,9 @@
                 "background": {
                   "solid": "surface1"
                 },
-                "cornerRadius": "m",
+                "cornerRadius": {
+                  "all": "m"
+                },
                 "stroke": {
                   "width": "s",
                   "color": "outline"
@@ -234,7 +238,9 @@
                 "background": {
                   "solid": "surface2"
                 },
-                "cornerRadius": "m"
+                "cornerRadius": {
+                  "all": "m"
+                }
               }
             },
             "arrangement": {
@@ -310,7 +316,9 @@
                 "background": {
                   "solid": "secondaryContainer"
                 },
-                "cornerRadius": "m"
+                "cornerRadius": {
+                  "all": "m"
+                }
               }
             },
             "arrangement": {
@@ -386,7 +394,9 @@
                 "background": {
                   "solid": "secondaryContainer"
                 },
-                "cornerRadius": "m",
+                "cornerRadius": {
+                  "all": "m"
+                },
                 "overlay": {
                   "solid": "overlayPressed"
                 }
@@ -465,7 +475,9 @@
                 "background": {
                   "solid": "surface3"
                 },
-                "cornerRadius": "m"
+                "cornerRadius": {
+                  "all": "m"
+                }
               }
             },
             "arrangement": {

@@ -28,7 +28,9 @@
           "background": {
             "solid": "$value"
           },
-          "cornerRadius": "xs",
+          "cornerRadius": {
+            "all": "xs"
+          },
           "stroke": {
             "width": "s",
             "color": "outline"
