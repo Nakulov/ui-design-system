@@ -28,4 +28,5 @@
 
 - [Карточка товара](../samples/ContainerProductCardSample.json) — фото, название и цена в колонке, крестик в углу.
 - [Промо-баннер](../samples/ContainerPromoBannerSample.json) — заголовок поверх картинки, углы скруглены у контейнера.
+- [Нижний лист](../samples/ContainerBottomSheetSample.json) — скруглены только верхние углы.
 - [Метки товара](../samples/ContainerTagCloudSample.json) — `Container` с `Text` на каждую метку, в строку с переносом.

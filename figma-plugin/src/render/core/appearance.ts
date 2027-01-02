@@ -1,24 +1,38 @@
 // Оформление показанного состояния и слой наложения (docs/project/figma/render.md, «Базовая модель»).
-import { BORDER_WIDTH } from "../../ids.ts";
+import { BORDER_WIDTH, CORNER_RADIUS } from "../../ids.ts";
 import { paint } from "../foundation/color.ts";
 import { applyShadow } from "../foundation/elevation.ts";
-import { assignRadius, assignScale } from "../foundation/scale.ts";
+import { assignScale, type Scaled, unbindScale } from "../foundation/scale.ts";
 import type { Env } from "../foundation/tokens.ts";
+import { cornerRadii } from "./corners.ts";
 import type { Box, LayoutEnv } from "./layout.ts";
-import type { Plain } from "./model.ts";
+import type { CornerRadius, Plain } from "./model.ts";
 import { MIN_SIZE } from "./pinned.ts";
 
 /** Фон, тень, скругление, обводка inside и обрезка корня. */
 export async function applyAppearance(env: Env, frame: Box, plain: Plain): Promise<void> {
     if (plain.background) frame.fills = [paint(env, plain.background.solid)];
-    if (plain.shadow !== undefined) await applyShadow(env, frame, plain.shadow);
-    if (plain.cornerRadius !== undefined) assignRadius(env, frame, plain.cornerRadius);
+    if (plain.shadow !== "zero") await applyShadow(env, frame, plain.shadow);
+    applyCornerRadius(env, frame, plain.cornerRadius);
     if (plain.stroke) {
         frame.strokes = [paint(env, plain.stroke.color)];
         frame.strokeAlign = "INSIDE";
         assignScale(env, frame, "strokeWeight", BORDER_WIDTH, plain.stroke.width);
     }
     frame.clipsContent = plain.clip;
+}
+
+/**
+ * Скругление углов; `start` — левая сторона. Прежние привязки снимаются: слой наложения переиспользуется, а угол без
+ * переменной — число.
+ */
+function applyCornerRadius(env: Env, node: Scaled, cornerRadius: CornerRadius): void {
+    unbindScale(node, ["topLeftRadius", "topRightRadius", "bottomLeftRadius", "bottomRightRadius"]);
+    const radii = cornerRadii(cornerRadius);
+    assignScale(env, node, "topLeftRadius", CORNER_RADIUS, radii.topStart);
+    assignScale(env, node, "topRightRadius", CORNER_RADIUS, radii.topEnd);
+    assignScale(env, node, "bottomLeftRadius", CORNER_RADIUS, radii.bottomStart);
+    assignScale(env, node, "bottomRightRadius", CORNER_RADIUS, radii.bottomEnd);
 }
 
 /**
@@ -30,7 +44,7 @@ export function styleOverlay(env: LayoutEnv, frame: Box, layer: RectangleNode, p
     layer.name = "overlay";
     if (frame.layoutMode !== "NONE") layer.layoutPositioning = "ABSOLUTE";
     layer.fills = [paint(env, plain.overlay.solid)];
-    if (plain.cornerRadius !== undefined) assignRadius(env, layer, plain.cornerRadius);
+    applyCornerRadius(env, layer, plain.cornerRadius);
     env.defer(() => {
         if (layer.removed) return;
         layer.x = 0;

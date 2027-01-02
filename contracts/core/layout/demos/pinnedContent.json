@@ -32,7 +32,9 @@
             "width": "s",
             "color": "outline"
           },
-          "cornerRadius": "s"
+          "cornerRadius": {
+            "all": "s"
+          }
         }
       },
       "arrangement": {

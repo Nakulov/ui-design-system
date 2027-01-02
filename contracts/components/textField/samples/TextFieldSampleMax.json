@@ -36,7 +36,9 @@
             "solid": "surface2"
           },
           "shadow": "s",
-          "cornerRadius": "m",
+          "cornerRadius": {
+            "all": "m"
+          },
           "stroke": {
             "width": "s",
             "color": "outline"
@@ -51,7 +53,9 @@
             "solid": "surface2"
           },
           "shadow": "s",
-          "cornerRadius": "m",
+          "cornerRadius": {
+            "all": "m"
+          },
           "stroke": {
             "width": "s",
             "color": "outline"
@@ -66,7 +70,9 @@
             "solid": "surface2"
           },
           "shadow": "s",
-          "cornerRadius": "m",
+          "cornerRadius": {
+            "all": "m"
+          },
           "stroke": {
             "width": "s",
             "color": "outline"

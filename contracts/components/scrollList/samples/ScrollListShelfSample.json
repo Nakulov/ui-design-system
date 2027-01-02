@@ -129,7 +129,9 @@
                             "background": {
                               "solid": "surface2"
                             },
-                            "cornerRadius": "m",
+                            "cornerRadius": {
+                              "all": "m"
+                            },
                             "clip": true
                           }
                         },
@@ -326,7 +328,9 @@
                             "background": {
                               "solid": "surface2"
                             },
-                            "cornerRadius": "m",
+                            "cornerRadius": {
+                              "all": "m"
+                            },
                             "clip": true
                           }
                         },
@@ -523,7 +527,9 @@
                             "background": {
                               "solid": "surface2"
                             },
-                            "cornerRadius": "m",
+                            "cornerRadius": {
+                              "all": "m"
+                            },
                             "clip": true
                           }
                         },
@@ -720,7 +726,9 @@
                             "background": {
                               "solid": "surface2"
                             },
-                            "cornerRadius": "m",
+                            "cornerRadius": {
+                              "all": "m"
+                            },
                             "clip": true
                           }
                         },
@@ -917,7 +925,9 @@
                             "background": {
                               "solid": "surface2"
                             },
-                            "cornerRadius": "m",
+                            "cornerRadius": {
+                              "all": "m"
+                            },
                             "clip": true
                           }
                         },
@@ -1114,7 +1124,9 @@
                             "background": {
                               "solid": "surface2"
                             },
-                            "cornerRadius": "m",
+                            "cornerRadius": {
+                              "all": "m"
+                            },
                             "clip": true
                           }
                         },
@@ -1311,7 +1323,9 @@
                             "background": {
                               "solid": "surface2"
                             },
-                            "cornerRadius": "m",
+                            "cornerRadius": {
+                              "all": "m"
+                            },
                             "clip": true
                           }
                         },

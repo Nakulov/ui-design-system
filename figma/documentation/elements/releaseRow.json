@@ -35,7 +35,9 @@
           "background": {
             "solid": "surface"
           },
-          "cornerRadius": "xs"
+          "cornerRadius": {
+            "all": "xs"
+          }
         }
       },
       "arrangement": {

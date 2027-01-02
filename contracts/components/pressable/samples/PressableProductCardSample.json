@@ -19,7 +19,9 @@
           "background": {
             "solid": "surface"
           },
-          "cornerRadius": "l",
+          "cornerRadius": {
+            "all": "l"
+          },
           "stroke": {
             "width": "s",
             "color": "outline"
@@ -30,7 +32,9 @@
           "background": {
             "solid": "surface"
           },
-          "cornerRadius": "l",
+          "cornerRadius": {
+            "all": "l"
+          },
           "stroke": {
             "width": "s",
             "color": "outline"
@@ -44,7 +48,9 @@
           "background": {
             "solid": "surface"
           },
-          "cornerRadius": "l",
+          "cornerRadius": {
+            "all": "l"
+          },
           "stroke": {
             "width": "s",
             "color": "outline"
@@ -113,7 +119,9 @@
                     "background": {
                       "solid": "surface2"
                     },
-                    "cornerRadius": "m",
+                    "cornerRadius": {
+                      "all": "m"
+                    },
                     "clip": true
                   }
                 },

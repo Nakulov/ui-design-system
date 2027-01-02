@@ -15,14 +15,18 @@
     {
       "name": "shadow",
       "$ref": "foundation/elevation/Elevation",
-      "required": false,
-      "description": "Тень. Если не задана, тени нет"
+      "required": true,
+      "default": "zero",
+      "description": "Тень"
     },
     {
       "name": "cornerRadius",
-      "$ref": "foundation/corners/CornerRadius",
-      "required": false,
-      "description": "Скругление углов. Если не задано, углы прямые"
+      "$ref": "core/appearance/definitions/plain/cornerRadius/AppearanceCornerRadius",
+      "required": true,
+      "default": {
+        "all": "zero"
+      },
+      "description": "Скругление углов"
     },
     {
       "name": "stroke",
@@ -43,7 +47,7 @@
       "name": "clip",
       "type": "boolean",
       "required": true,
-      "default": false,
+      "default": true,
       "description": "Обрезать содержимое по границам и скруглению компонента"
     }
   ]

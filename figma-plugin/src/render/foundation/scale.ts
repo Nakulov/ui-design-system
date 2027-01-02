@@ -1,7 +1,6 @@
 // Величины шкал `Spacing`, `Size`, `CornerRadius`, `BorderWidth` в Figma: число и привязка к переменной
 // (docs/project/figma/render.md, «Общие правила», п. 3).
 import type { Id } from "../../bundle.ts";
-import { CORNER_RADIUS } from "../../ids.ts";
 import type { Token } from "./token.ts";
 import type { Env } from "./tokens.ts";
 
@@ -49,9 +48,10 @@ export function assignScale(env: Env, node: Scaled, field: ScaleField, contract:
     else env.warn(`нет переменной ${contract.slice(contract.lastIndexOf("/") + 1)}#${token}`);
 }
 
-/** Скругление всех четырёх углов величиной `CornerRadius`. */
-export function assignRadius(env: Env, node: Scaled, token: Token): void {
-    for (const field of ["topLeftRadius", "topRightRadius", "bottomLeftRadius", "bottomRightRadius"] as const) {
-        assignScale(env, node, field, CORNER_RADIUS, token);
+/** Снимает привязки полей к переменным: прежнее число поля остаётся, новое задаёт модель. */
+export function unbindScale(node: Scaled, fields: readonly ScaleField[]): void {
+    for (const field of fields) {
+        // oxlint-disable-next-line typescript/no-deprecated -- `null` снимает привязку, typings относят его к устаревшей перегрузке с id
+        if (node.boundVariables?.[field] !== undefined) node.setBoundVariable(field, null);
     }
 }

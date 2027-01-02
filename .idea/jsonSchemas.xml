@@ -331,6 +331,18 @@
                     <option name="mappingKind" value="File" />
                   </Item>
                   <Item>
+                    <option name="path" value="contracts/core/appearance/definitions/plain/cornerRadius/AppearanceCornerRadius.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/core/appearance/definitions/plain/cornerRadius/AppearanceCornerRadiusMode.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="contracts/core/appearance/definitions/plain/cornerRadius/AppearanceCorners.json" />
+                    <option name="mappingKind" value="File" />
+                  </Item>
+                  <Item>
                     <option name="path" value="contracts/core/component/Component.json" />
                     <option name="mappingKind" value="File" />
                   </Item>

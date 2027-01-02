@@ -56,7 +56,10 @@
           "background": {
             "solid": "surface1"
           },
-          "cornerRadius": "m"
+          "cornerRadius": {
+            "all": "m"
+          },
+          "clip": false
         }
       },
       "arrangement": {

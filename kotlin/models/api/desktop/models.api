@@ -2589,19 +2589,19 @@ public final class io/github/nakulov/uidesign/core/appearance/Appearance$Focusab
 public final class io/github/nakulov/uidesign/core/appearance/Appearance$Plain : io/github/nakulov/uidesign/core/appearance/Appearance {
 	public static final field Companion Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain$Companion;
 	public fun <init> ()V
-	public fun <init> (ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;)V
-	public synthetic fun <init> (ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Z
-	public final fun component2 ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;
-	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/elevation/Elevation;
-	public final fun component4 ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public fun <init> (Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius;ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;)V
+	public synthetic fun <init> (Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius;ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/elevation/Elevation;
+	public final fun component2 ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius;
+	public final fun component3 ()Z
+	public final fun component4 ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;
 	public final fun component5 ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;
 	public final fun component6 ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;
-	public final fun copy (ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
-	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius;ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/foundation/elevation/Elevation;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius;ZLio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBackground ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;
-	public final fun getCornerRadius ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public final fun getCornerRadius ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius;
 	public final fun getOverlay ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceFill;
 	public final fun getShadow ()Lio/github/nakulov/uidesign/foundation/elevation/Elevation;
 	public final fun getStroke ()Lio/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke;
@@ -2720,6 +2720,69 @@ public final synthetic class io/github/nakulov/uidesign/core/appearance/definiti
 
 public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/AppearanceStroke$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius {
+	public static final field Companion Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Companion;
+}
+
+public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$All : io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius {
+	public fun <init> (Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;)Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$All;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$All;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$All;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Corners : io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius {
+	public static final field Companion Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Corners$Companion;
+	public fun <init> (Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;)V
+	public final fun component1 ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public final fun component2 ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public final fun component3 ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public final fun component4 ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public final fun copy (Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;)Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Corners;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Corners;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;ILjava/lang/Object;)Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Corners;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBottomEnd ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public final fun getBottomStart ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public final fun getTopEnd ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public final fun getTopStart ()Lio/github/nakulov/uidesign/foundation/corners/CornerRadius;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Corners$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Corners$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Corners;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Corners;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Corners$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Full : io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadius$Full;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadiusSerializer : io/github/nakulov/uidesign/runtime/json/OneOfSerializer {
+	public static final field INSTANCE Lio/github/nakulov/uidesign/core/appearance/definitions/plain/cornerradius/AppearanceCornerRadiusSerializer;
 }
 
 public abstract interface class io/github/nakulov/uidesign/core/component/Component {
@@ -3510,14 +3573,6 @@ public final synthetic class io/github/nakulov/uidesign/foundation/corners/Corne
 
 public final class io/github/nakulov/uidesign/foundation/corners/CornerRadius$Custom$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/nakulov/uidesign/foundation/corners/CornerRadius$Full : io/github/nakulov/uidesign/foundation/corners/CornerRadius {
-	public static final field INSTANCE Lio/github/nakulov/uidesign/foundation/corners/CornerRadius$Full;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun getValue ()I
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
 }
 
 public final class io/github/nakulov/uidesign/foundation/corners/CornerRadius$L : io/github/nakulov/uidesign/foundation/corners/CornerRadius {

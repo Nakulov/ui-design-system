@@ -5,6 +5,7 @@ import { FoundationBuilder } from "./foundation";
 import { ICON, ref } from "./ids";
 import { variantName } from "./presets";
 import type { Build, ChecklistView, Imports } from "./messages";
+import { isFullRadius } from "./render/core/corners";
 
 /** Обязательные секции манифеста (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
 const REQUIRED: Record<Exclude<ChecklistScope, "foundation">, string[]> = {
@@ -256,6 +257,8 @@ export class AutoChecks {
                 // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- бейзлайн
                 if (field === "counterAxisSpacing" && (node as Partial<AutoLayoutMixin>).layoutWrap !== "WRAP")
                     continue;
+                // Полное скругление — число без переменной (docs/project/figma/render.md, «Базовая модель», п. 7).
+                if (field.endsWith("Radius") && typeof value === "number" && isFullRadius(value)) continue;
                 // oxlint-disable-next-line typescript/strict-boolean-expressions -- бейзлайн
                 if (typeof value === "number" && value > 0 && !bound[field]) problems.add(`${node.name}: ${field}`);
             }

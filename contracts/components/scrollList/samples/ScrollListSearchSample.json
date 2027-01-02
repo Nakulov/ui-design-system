@@ -114,7 +114,9 @@
                       "background": {
                         "solid": "surface2"
                       },
-                      "cornerRadius": "m"
+                      "cornerRadius": {
+                        "all": "m"
+                      }
                     }
                   },
                   "events": [
@@ -196,7 +198,9 @@
                       "background": {
                         "solid": "surface2"
                       },
-                      "cornerRadius": "m"
+                      "cornerRadius": {
+                        "all": "m"
+                      }
                     }
                   },
                   "events": [
@@ -278,7 +282,9 @@
                       "background": {
                         "solid": "surface2"
                       },
-                      "cornerRadius": "m"
+                      "cornerRadius": {
+                        "all": "m"
+                      }
                     }
                   },
                   "events": [
@@ -360,7 +366,9 @@
                       "background": {
                         "solid": "surface2"
                       },
-                      "cornerRadius": "m"
+                      "cornerRadius": {
+                        "all": "m"
+                      }
                     }
                   },
                   "events": [
@@ -442,7 +450,9 @@
                       "background": {
                         "solid": "surface2"
                       },
-                      "cornerRadius": "m"
+                      "cornerRadius": {
+                        "all": "m"
+                      }
                     }
                   },
                   "events": [
@@ -524,7 +534,9 @@
                       "background": {
                         "solid": "surface2"
                       },
-                      "cornerRadius": "m"
+                      "cornerRadius": {
+                        "all": "m"
+                      }
                     }
                   },
                   "events": [
