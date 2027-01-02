@@ -129,8 +129,8 @@ Release Checklist (PR 1):
   - [x] Задача 8: плагин рисует `zero` без стиля и привязок
   - [x] Приёмка
 - PR 3: содержимое обрезается по умолчанию
-  - [ ] Задача 9: `clip` по умолчанию `true`
-  - [ ] Приёмка
+  - [x] Задача 9: `clip` по умолчанию `true`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка в Figma по разделу «После завершения» — в открытом итоговом PR в `dev`, до слияния.
@@ -635,18 +635,18 @@ Release Checklist (PR 1):
 - Изменить: `contracts/core/appearance/demos/plainFields.json`, `contracts/core/layout/demos/pinnedEdge.json` и `figma/documentation/elements/{valueRow,table,grid,section,page,example,exampleWide}.json` — `"clip": false`, чтобы тени и метки внутри не срезались; у `pinnedEdge` метка стоит в скруглённом углу корня (добавлено при плане, 2027-01-02)
 - Изменить: `contracts/core/appearance/docs/README.md`, `docs/project/figma/render.md`
 
-- [ ] 1. Падающий тест: запись модели содержит `"clip":true` — `BANNER_EVENTS_WRITTEN_JSON`
+- [x] 1. Падающий тест: запись модели содержит `"clip":true` — `BANNER_EVENTS_WRITTEN_JSON`
   ```diff
   -    """"appearance":{"plain":{"shadow":"zero","cornerRadius":{"all":"zero"},"clip":false}},""" +
   +    """"appearance":{"plain":{"shadow":"zero","cornerRadius":{"all":"zero"},"clip":true}},""" +
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — падает на проверке: «Contents did not match exactly», в фактическом JSON `"clip":false`
-- [ ] 3. Минимальный код — `AppearancePlain.json`, поле `clip`
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — падает на проверке: «Contents did not match exactly», в фактическом JSON `"clip":false`
+- [x] 3. Минимальный код — `AppearancePlain.json`, поле `clip`
   ```diff
   -      "default": false,
   +      "default": true,
   ```
-- [ ] 4. Создать `<временная папка>/unclip.py`
+- [x] 4. Создать `<временная папка>/unclip.py`
   ```python
   """Ставит "clip": false корню модели: {"Container": ...} лежит в ключе model."""
 
@@ -660,11 +660,11 @@ Release Checklist (PR 1):
       data["model"]["Container"]["appearance"]["plain"]["clip"] = False
       path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
   ```
-- [ ] 5. Запустить — код выхода 0, в каждом из 9 файлов добавлено одно поле `"clip": false`
+- [x] 5. Запустить — код выхода 0, в каждом из 9 файлов добавлено одно поле `"clip": false`
   ```sh
   python3 <временная папка>/unclip.py contracts/core/appearance/demos/plainFields.json contracts/core/layout/demos/pinnedEdge.json figma/documentation/elements/valueRow.json figma/documentation/elements/table.json figma/documentation/elements/grid.json figma/documentation/elements/section.json figma/documentation/elements/page.json figma/documentation/elements/example.json figma/documentation/elements/exampleWide.json
   ```
-- [ ] 6. Изменить `contracts/core/appearance/docs/README.md`
+- [x] 6. Изменить `contracts/core/appearance/docs/README.md`
   ```diff
   -- Содержимое не должно выходить за скруглённые углы — `clip`.
   +- Ребёнок должен быть виден за формой компонента: бейдж на круглом аватаре, карточки с тенью у самого края колонки, —
@@ -680,40 +680,40 @@ Release Checklist (PR 1):
   +
    ### Полное скругление
   ```
-- [ ] 7. Изменить `docs/project/figma/render.md`, «Базовая модель», п. 6 целиком
+- [x] 7. Изменить `docs/project/figma/render.md`, «Базовая модель», п. 6 целиком
   ```markdown
   6. Тень в Figma расходится с платформами в двух случаях. У компонента без фона Figma рисует тень от содержимого, а
      платформы — от формы компонента. `spread` у фрейма действует, только если у него есть фон и не выключен `clip` (по
      умолчанию включён). При `shadow: zero` стиля эффекта у слоя нет.
   ```
-- [ ] 8. Запустить `python3 tools/sync.py` — код выхода 0, новых изменений нет
-- [ ] 9. Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] 10. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 11. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, эталоны не изменились
-- [ ] 12. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 13. Коммит — тест, контракт, модели и документация вместе
+- [x] 8. Запустить `python3 tools/sync.py` — код выхода 0, новых изменений нет
+- [x] 9. Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] 10. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — `BUILD SUCCESSFUL`
+- [x] 11. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, эталоны не изменились
+- [x] 12. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 13. Коммит — тест, контракт, модели и документация вместе
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] Запустить `pytest` — `525 passed`
-- [ ] Запустить `ruff check` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `npm --prefix figma-plugin run build` — «Done»
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: модель без `clip` записывается с `"clip":true`
-- [ ] Крайние случаи обработаны: явные `"clip": true` в моделях не изменились
-- [ ] Критерии цели из «Обзора»:
-  - [ ] нижний лист описан `ContainerBottomSheetSample.json`; отрисовка — в «После завершения»
-  - [ ] `shadow` и `cornerRadius` в Kotlin не nullable
-  - [ ] `clip` по умолчанию `true`
-  - [ ] старая запись и `full` внутри `corners` отклонены (задача 4, шаги 7 и 8)
-  - [ ] в `AppearanceCornerRadiusMode` одно значение `full`, поддержки старой записи нет
-  - [ ] все команды проекта зелёные
-- [ ] Документация: README `Appearance`, `CornerRadius`, `Container`, `render.md`, `documentation.md` — обновлены в своих блоках
+- [x] Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] Запустить `pytest` — `525 passed`
+- [x] Запустить `ruff check` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `fail 0`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `npm --prefix figma-plugin run build` — «Done»
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: модель без `clip` записывается с `"clip":true`
+- [x] Крайние случаи обработаны: явные `"clip": true` в моделях не изменились
+- [x] Критерии цели из «Обзора»:
+  - [x] нижний лист описан `ContainerBottomSheetSample.json`; отрисовка — в «После завершения»
+  - [x] `shadow` и `cornerRadius` в Kotlin не nullable
+  - [x] `clip` по умолчанию `true`
+  - [x] старая запись и `full` внутри `corners` отклонены (задача 4, шаги 7 и 8)
+  - [x] в `AppearanceCornerRadiusMode` одно значение `full`, поддержки старой записи нет
+  - [x] все команды проекта зелёные
+- [x] Документация: README `Appearance`, `CornerRadius`, `Container`, `render.md`, `documentation.md` — обновлены в своих блоках
 
 ## Открыто
 - Нет.

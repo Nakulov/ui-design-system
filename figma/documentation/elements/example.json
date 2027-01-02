@@ -103,7 +103,8 @@
           "stroke": {
             "width": "s",
             "color": "outline"
-          }
+          },
+          "clip": false
         }
       },
       "arrangement": {

@@ -21,7 +21,9 @@
         "all": "zero"
       },
       "appearance": {
-        "plain": {}
+        "plain": {
+          "clip": false
+        }
       },
       "arrangement": {
         "horizontalWrap": {

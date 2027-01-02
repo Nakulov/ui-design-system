@@ -47,7 +47,7 @@
       "name": "clip",
       "type": "boolean",
       "required": true,
-      "default": false,
+      "default": true,
       "description": "Обрезать содержимое по границам и скруглению компонента"
     }
   ]

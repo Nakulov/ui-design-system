@@ -44,7 +44,7 @@ class UiDesignJsonSpec : BehaviorSpec({
 
     shouldReturnTest(
         BANNER_EVENTS_WRITTEN_JSON,
-        options = TestOptions(name = "набор событий продукта записывается в прежнем виде"),
+        options = TestOptions(name = "запись баннера: набор событий и значения по умолчанию"),
     ) {
         makeBannerJson().encodeToString(serializer<Component>(), makeBannerWithEvents())
     }
