@@ -97,7 +97,7 @@
       "type": "boolean",
       "required": true,
       "default": true,
-      "description": "Доступность: false — состояние disabled, ввод выключен"
+      "description": "Доступность: false — состояние disabled, ввод выключен, нажатие не уходит к внешнему нажимаемому элементу"
     },
     {
       "name": "secure",
