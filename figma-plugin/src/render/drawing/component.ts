@@ -1,7 +1,7 @@
 // Интерфейс отрисовщика компонента и контекст, который ему даёт обход (docs/project/architecture/figma-plugin.md).
 import type { Id } from "../../bundle.ts";
 import type { Box, LayoutEnv } from "../core/layout.ts";
-import type { Base } from "../core/model.ts";
+import type { Base, Layout } from "../core/model.ts";
 import type { Active } from "../core/shown.ts";
 import type { Fonts } from "../foundation/typography.ts";
 import type { LibraryTokens } from "./library.ts";
@@ -52,6 +52,8 @@ export type ComponentRenderer = {
      * него слой не привязан, а страница Components предупреждает в отчёте.
      */
     readonly textProperty?: string;
+    /** Размеры вложенного узла на месте в родителе, если они зависят от содержимого; без неё — `layout` модели. */
+    layout?(model: Base): Layout;
     /**
      * Раскладка корня тела до полей базовой модели; без неё — строка с содержимым по центру. Исключение оставляет тело
      * недорисованным с сообщением.

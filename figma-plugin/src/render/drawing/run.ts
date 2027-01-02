@@ -2,7 +2,7 @@
 import type { Id } from "../../bundle.ts";
 import type { Report } from "../../report.ts";
 import type { LayoutEnv } from "../core/layout.ts";
-import type { Base } from "../core/model.ts";
+import type { Base, Layout } from "../core/model.ts";
 import { activeState, type Active } from "../core/shown.ts";
 import { errorText } from "../foundation/tokens.ts";
 import { Fonts } from "../foundation/typography.ts";
@@ -22,6 +22,8 @@ export type Spot = {
 export type Drawn = {
     readonly renderer: ComponentRenderer;
     readonly model: Base;
+    /** Размеры на месте в родителе (`ComponentRenderer.layout`); у корня — `layout` модели. */
+    readonly layout: Layout;
     readonly contract: Id;
     /** Место слоя: `id` модели или место в родителе. */
     readonly key: string;

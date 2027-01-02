@@ -7,7 +7,16 @@ import type { Placed } from "../../core/pinned.ts";
 import type { ComponentRenderer, RenderContext } from "../../drawing/component.ts";
 import { assignScale } from "../../foundation/scale.ts";
 import type { Token } from "../../foundation/token.ts";
-import { CONSTRAINT, inFlow, layoutOf, overlayAxis, type Align, type OverlayAlignment } from "./containerForm.ts";
+import {
+    CONSTRAINT,
+    inFlow,
+    layoutOf,
+    overlayAxis,
+    overlayHug,
+    placedLayout,
+    type Align,
+    type OverlayAlignment,
+} from "./containerForm.ts";
 
 /** Выравнивание поперёк оси (`alignment`): как положение, `baseline` — BASELINE, в том числе с переносом. */
 const ALIGNMENT = { ...CONSTRAINT, baseline: "BASELINE" } as const;
@@ -110,7 +119,9 @@ function placeChild(child: Child, placed: Placed, side: Side): void {
 
 /**
  * Раскладка наложения по оси: размер `hug` по детям и отступам — полям фрейма (п. 4), только по оси `hug`: ось `fixed`
- * сохраняет размер и привязку к `Size`; затем дети на местах. Размеры детей читаются заново на каждой оси.
+ * сохраняет размер и привязку к `Size`; затем дети на местах. `hug` без опоры растянут (FILL), поэтому размер фрейма
+ * читается после изменения: в родителе со свободным местом он больше размера по детям. Размеры детей читаются заново на
+ * каждой оси.
  */
 function layoutAlong(frame: Box, layout: Layout, side: Side, align: Align, flow: readonly Child[]): void {
     const hug = layout[side.size].sizing === "hug";
@@ -120,10 +131,11 @@ function layoutAlong(frame: Box, layout: Layout, side: Side, align: Align, flow:
         length: child.node[side.size],
         fill: child.layout?.[side.size].sizing === "fill",
     }));
-    const line = overlayAxis({ size: frame[side.size], hug, edges }, align, items);
-    if (hug && side.horizontal) resizeKeepingFill(frame, line.size, frame.height);
-    if (hug && !side.horizontal) resizeKeepingFill(frame, frame.width, line.size);
-    for (const { item, placed } of line.items) placeChild(item.child, placed, side);
+    if (hug && side.horizontal) resizeKeepingFill(frame, overlayHug(edges, items), frame.height);
+    if (hug && !side.horizontal) resizeKeepingFill(frame, frame.width, overlayHug(edges, items));
+    for (const { item, placed } of overlayAxis({ size: frame[side.size], edges }, align, items)) {
+        placeChild(item.child, placed, side);
+    }
 }
 
 /**
@@ -141,6 +153,12 @@ function layoutOverlay(frame: Box, layout: Layout, alignment: OverlayAlignment, 
 /** `Container`: всегда тело — фрейм с раскладкой по `arrangement`, дети в порядке модели (первый — нижний слой). */
 export const container: ComponentRenderer = {
     name: "Container",
+
+    /** `hug` без опоры занимает всё доступное место (docs/project/figma/render.md, «Контейнер», п. 6). */
+    layout(base) {
+        const { layout, arrangement, children } = containerModel(base);
+        return placedLayout(layout, arrangement, children);
+    },
 
     /** Раскладка по таблице «Контейнер»: наложение — фрейм без Auto Layout. */
     setup(frame, base, ctx) {

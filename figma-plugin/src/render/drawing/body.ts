@@ -43,13 +43,14 @@ export async function drawBody(node: Drawn, ctx: RenderContext): Promise<FrameNo
     try {
         if (node.renderer.setup) node.renderer.setup(frame, node.model, ctx);
         else defaultSetup(frame);
-        await applyBase(ctx, frame, node.model, plain, isAuto(node.spot.parent));
+        const base = { layout: node.layout, padding: node.model.padding };
+        await applyBase(ctx, frame, base, plain, isAuto(node.spot.parent));
         await node.renderer.content(frame, node.model, kept, ctx);
     } catch (error) {
         ctx.warn(`не отрисован до конца: ${errorText(error)}`);
         return frame;
     }
     finishRoot(frame, plain, kept, ctx);
-    collapseEmpty(frame, node.model.layout);
+    collapseEmpty(frame, node.layout);
     return frame;
 }

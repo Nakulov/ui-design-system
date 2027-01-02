@@ -27,7 +27,13 @@ export async function resetRoot(frame: Box): Promise<void> {
 }
 
 /** Поля базовой модели на корне: размеры и положение, отступы, оформление показанного состояния `plain`. */
-export async function applyBase(env: LayoutEnv, frame: Box, model: Base, plain: Plain, parentAuto: boolean) {
+export async function applyBase(
+    env: LayoutEnv,
+    frame: Box,
+    model: Pick<Base, "layout" | "padding">,
+    plain: Plain,
+    parentAuto: boolean,
+) {
     applyLayout(env, frame, model.layout, parentAuto);
     applyPadding(env, frame, model.padding);
     await applyAppearance(env, frame, plain);
