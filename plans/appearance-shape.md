@@ -114,7 +114,7 @@ Release Checklist (PR 5):
 - PR 1: `Appearance` принимает скругление отдельных углов
   - [x] Задача 1: контракт принимает `full`, `all` и `corners`
   - [x] Задача 2: плагин рисует радиус каждого угла
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: образцы компонентов показывают новую запись скругления
   - [ ] Задача 3: именованные образцы переведены на `all`
   - [ ] Задача 4: образец нижнего листа
@@ -475,17 +475,17 @@ Release Checklist (PR 5):
 - [x] 7. Коммит — тест, код и `render.md` вместе
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] Запустить `pytest` — `525 passed`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `npm --prefix figma-plugin run build` — «Done»
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `corners` проходит тест, модели со старой записью проходят `validate.py`
-- [ ] Крайние случаи обработаны: `custom` в `all` и у угла, `full` без переменной, прежняя запись
+- [x] Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] Запустить `pytest` — `525 passed`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `fail 0`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `npm --prefix figma-plugin run build` — «Done»
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `corners` проходит тест, модели со старой записью проходят `validate.py`
+- [x] Крайние случаи обработаны: `custom` в `all` и у угла, `full` без переменной, прежняя запись
 
 ## PR 2: образцы компонентов показывают новую запись скругления
 **Объём:** 17 именованных образцов, новый образец нижнего листа, README `Container`; 19 файлов
