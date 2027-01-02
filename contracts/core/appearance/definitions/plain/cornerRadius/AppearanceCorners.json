@@ -1,0 +1,31 @@
+{
+  "name": "AppearanceCorners",
+  "type": "object",
+  "description": "Свой радиус у каждого угла",
+  "properties": [
+    {
+      "name": "topStart",
+      "$ref": "foundation/corners/CornerRadius",
+      "required": true,
+      "description": "Верхний угол в начале строки"
+    },
+    {
+      "name": "topEnd",
+      "$ref": "foundation/corners/CornerRadius",
+      "required": true,
+      "description": "Верхний угол в конце строки"
+    },
+    {
+      "name": "bottomStart",
+      "$ref": "foundation/corners/CornerRadius",
+      "required": true,
+      "description": "Нижний угол в начале строки"
+    },
+    {
+      "name": "bottomEnd",
+      "$ref": "foundation/corners/CornerRadius",
+      "required": true,
+      "description": "Нижний угол в конце строки"
+    }
+  ]
+}

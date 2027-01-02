@@ -1,0 +1,35 @@
+{
+  "name": "AppearanceCornerRadiusMode",
+  "type": "enum",
+  "description": "Скругление без своего радиуса",
+  "values": [
+    {
+      "name": "full",
+      "description": "Полное скругление: радиус равен половине меньшей стороны компонента"
+    },
+    {
+      "name": "zero",
+      "description": "Прежняя запись `all` с `zero`, до перевода моделей"
+    },
+    {
+      "name": "xs",
+      "description": "Прежняя запись `all` с `xs`, до перевода моделей"
+    },
+    {
+      "name": "s",
+      "description": "Прежняя запись `all` с `s`, до перевода моделей"
+    },
+    {
+      "name": "m",
+      "description": "Прежняя запись `all` с `m`, до перевода моделей"
+    },
+    {
+      "name": "l",
+      "description": "Прежняя запись `all` с `l`, до перевода моделей"
+    },
+    {
+      "name": "xl",
+      "description": "Прежняя запись `all` с `xl`, до перевода моделей"
+    }
+  ]
+}

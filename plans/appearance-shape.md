@@ -112,7 +112,7 @@ Release Checklist (PR 5):
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `Appearance` принимает скругление отдельных углов
-  - [ ] Задача 1: контракт принимает `full`, `all` и `corners`
+  - [x] Задача 1: контракт принимает `full`, `all` и `corners`
   - [ ] Задача 2: плагин рисует радиус каждого угла
   - [ ] Приёмка
 - PR 2: образцы компонентов показывают новую запись скругления
@@ -147,7 +147,7 @@ Release Checklist (PR 5):
 - Порождённые: `.idea/jsonSchemas.xml`, `kotlin/models/api/{android,desktop}/models.api`
 - Тест: не применим — в контрактах нет логики, формат проверяет `validate.py`.
 
-- [ ] 1. Создать `contracts/core/appearance/definitions/plain/cornerRadius/AppearanceCornerRadius.json`. Подсказка `sample` — в старой записи до PR 4, чтобы `…SampleMax.json` не менялись раньше времени
+- [x] 1. Создать `contracts/core/appearance/definitions/plain/cornerRadius/AppearanceCornerRadius.json`. Подсказка `sample` — в старой записи до PR 4, чтобы `…SampleMax.json` не менялись раньше времени
   ```json
   {
     "name": "AppearanceCornerRadius",
@@ -171,7 +171,7 @@ Release Checklist (PR 5):
     ]
   }
   ```
-- [ ] 2. Создать `contracts/core/appearance/definitions/plain/cornerRadius/AppearanceCornerRadiusMode.json`
+- [x] 2. Создать `contracts/core/appearance/definitions/plain/cornerRadius/AppearanceCornerRadiusMode.json`
   ```json
   {
     "name": "AppearanceCornerRadiusMode",
@@ -209,7 +209,7 @@ Release Checklist (PR 5):
     ]
   }
   ```
-- [ ] 3. Создать `contracts/core/appearance/definitions/plain/cornerRadius/AppearanceCorners.json`
+- [x] 3. Создать `contracts/core/appearance/definitions/plain/cornerRadius/AppearanceCorners.json`
   ```json
   {
     "name": "AppearanceCorners",
@@ -243,7 +243,7 @@ Release Checklist (PR 5):
     ]
   }
   ```
-- [ ] 4. Изменить существующие контракты
+- [x] 4. Изменить существующие контракты
   `contracts/core/appearance/definitions/plain/AppearancePlain.json`, поле `cornerRadius`:
   ```diff
   -      "$ref": "foundation/corners/CornerRadius",
@@ -271,7 +271,7 @@ Release Checklist (PR 5):
   -      "value": 9999
        }
   ```
-- [ ] 5. Изменить README
+- [x] 5. Изменить README
   `contracts/core/appearance/docs/README.md`:
   ```diff
    - Компоненту нужен фон, обводка, тень или скругление.
@@ -308,10 +308,10 @@ Release Checklist (PR 5):
   - кнопка-«таблетка» или круглый аватар — `full` у `cornerRadius` в
     [`Appearance`](../../../core/appearance/docs/README.md): это форма всего компонента, а не радиус угла.
   ```
-- [ ] 6. Запустить `python3 tools/sync.py` — код выхода 0, изменён `.idea/jsonSchemas.xml`
-- [ ] 7. Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены оба `models.api`
-- [ ] 9. Коммит — контракты, README и порождённые файлы вместе
+- [x] 6. Запустить `python3 tools/sync.py` — код выхода 0, изменён `.idea/jsonSchemas.xml`
+- [x] 7. Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] 8. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены оба `models.api`
+- [x] 9. Коммит — контракты, README и порождённые файлы вместе
 
 ### Задача 2: плагин рисует радиус каждого угла
 - Создать: `figma-plugin/src/render/core/corners.ts` — радиусы углов из записи
