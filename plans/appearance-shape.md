@@ -123,7 +123,7 @@ Release Checklist (PR 1):
   - [x] Задача 4: старая запись отклоняется
   - [x] Задача 5: чеклист принимает полное скругление без переменной
   - [x] Задача 6: образец нижнего листа
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: тень и скругление всегда имеют значение
   - [ ] Задача 7: значения по умолчанию в контракте и моделях Kotlin
   - [ ] Задача 8: плагин рисует `zero` без стиля и привязок
@@ -462,18 +462,18 @@ Release Checklist (PR 1):
 - [x] 6. Коммит
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] Запустить `! git grep -qE 'Прежняя запись|прежняя запись' -- contracts figma-plugin` — код выхода 0: временного кода нет
-- [ ] Запустить `pytest` — `525 passed`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `npm --prefix figma-plugin run build` — «Done»
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: нижний лист описан образцом, шаги 7 и 8 задачи 4 отклонили обе модели
-- [ ] Крайние случаи обработаны: `custom` в `all` и у угла, `"full"` у всего компонента принимается, записи `"full"` в моделях не изменились, шаблон `$value` в превью `CornerRadius` лежит внутри `all`
+- [x] Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] Запустить `! git grep -qE 'Прежняя запись|прежняя запись' -- contracts figma-plugin` — код выхода 0: временного кода нет
+- [x] Запустить `pytest` — `525 passed`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `fail 0`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `npm --prefix figma-plugin run build` — «Done»
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: нижний лист описан образцом, шаги 7 и 8 задачи 4 отклонили обе модели
+- [x] Крайние случаи обработаны: `custom` в `all` и у угла, `"full"` у всего компонента принимается, записи `"full"` в моделях не изменились, шаблон `$value` в превью `CornerRadius` лежит внутри `all`
 
 ## PR 2: тень и скругление всегда имеют значение
 **Объём:** `AppearancePlain.json`, 5 файлов плагина, `render.md`, данные спеки Kotlin, 2 эталона API; 10 файлов
