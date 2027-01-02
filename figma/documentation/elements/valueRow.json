@@ -68,7 +68,9 @@
         }
       },
       "appearance": {
-        "plain": {}
+        "plain": {
+          "clip": false
+        }
       },
       "arrangement": {
         "horizontal": {

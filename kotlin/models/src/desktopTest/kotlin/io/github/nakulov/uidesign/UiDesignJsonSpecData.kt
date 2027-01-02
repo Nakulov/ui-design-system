@@ -39,7 +39,7 @@ const val BANNER_EVENTS_JSON = """{"ProductBanner":{"title":"Скидка","even
 const val BANNER_EVENTS_WRITTEN_JSON = """{"ProductBanner":{"title":"Скидка",""" +
     """"layout":{"width":{"sizing":"hug"},"height":{"sizing":"hug"},"position":"flow"},""" +
     """"padding":{"all":"zero"},""" +
-    """"appearance":{"plain":{"shadow":"zero","cornerRadius":{"all":"zero"},"clip":false}},""" +
+    """"appearance":{"plain":{"shadow":"zero","cornerRadius":{"all":"zero"},"clip":true}},""" +
     """"events":[{"click":{"payload":1}},{"swipe":{"payload":2}}]}}"""
 const val REPEATED_SWIPE_JSON = """{"ProductBanner":{"title":"Скидка","events":[{"swipe":{"payload":1}},""" +
     """{"swipe":{"payload":2}}]}}"""

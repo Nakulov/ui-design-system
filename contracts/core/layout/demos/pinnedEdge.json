@@ -34,7 +34,8 @@
           },
           "cornerRadius": {
             "all": "s"
-          }
+          },
+          "clip": false
         }
       },
       "arrangement": {
