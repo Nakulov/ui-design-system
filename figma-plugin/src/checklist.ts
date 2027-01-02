@@ -5,7 +5,7 @@ import { FoundationBuilder } from "./foundation";
 import { ICON, ref } from "./ids";
 import { variantName } from "./presets";
 import type { Build, ChecklistView, Imports } from "./messages";
-import { isFullRadius } from "./render/core/corners.ts";
+import { isFullRadius } from "./render/core/corners";
 
 /** Обязательные секции манифеста (docs/project/figma/manifest.md, «Секции по видам сущностей»). */
 const REQUIRED: Record<Exclude<ChecklistScope, "foundation">, string[]> = {
