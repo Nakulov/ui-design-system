@@ -61,7 +61,7 @@ SDUI в Figma на моделях из набора: образцах (`samples/
 | `layout.position: flow` | `layoutPositioning = AUTO`. |
 | `layout.position: pinned` | `layoutPositioning = ABSOLUTE`, констрейнты: `start`/`top` — MIN, `end`/`bottom` — MAX, `center` — CENTER, `stretch` — STRETCH; смещения переводятся в координаты. |
 | `padding` | `paddingLeft`, `paddingTop`, `paddingRight`, `paddingBottom`; `start` — left, `end` — right. |
-| `appearance` | Оформление показанного состояния (`plain`, для состояний — variant по [общим правилам](#общие-правила)): fill с цветом `ColorRole`, effect style `Elevation`, `cornerRadius`, stroke inside (`strokeWeight` из `BorderWidth`, цвет `ColorRole`), `clipsContent`, наложение (слой наложения описан ниже). |
+| `appearance` | Оформление показанного состояния (`plain`, для состояний — variant по [общим правилам](#общие-правила)): fill с цветом `ColorRole`, effect style `Elevation`, скругление углов (п. 7), stroke inside (`strokeWeight` из `BorderWidth`, цвет `ColorRole`), `clipsContent`, наложение (слой наложения описан ниже). |
 | `events` | Не отображается (`willNotBeReleased`). |
 
 1. При `relativeTo: content` плагин прибавляет к смещению `padding` родителя: в Figma абсолютные дети отсчитываются от
@@ -69,7 +69,7 @@ SDUI в Figma на моделях из набора: образцах (`samples/
    Auto Layout, [Контейнер](#контейнер)).
 2. Figma поддерживает только письмо слева направо: `start` всегда соответствует левой стороне.
 3. Наложение (`overlay`) — верхний дочерний слой корня: прямоугольник с `layoutPositioning = ABSOLUTE`, констрейнтами
-   STRETCH по обеим осям, `cornerRadius` корня и fill с переменной `ColorRole`. Слой виден, только если наложение
+   STRETCH по обеим осям, скруглением корня и fill с переменной `ColorRole`. Слой виден, только если наложение
    задано, и хранит в `sharedPluginData` (`uiContracts`, ключ `role`) значение `overlay`, чтобы плагин находил его
    при повторной отрисовке. Обводка корня (stroke inside) рисуется поверх детей, поэтому порядок слоёв совпадает с
    платформами. У Figma-компонентов с состояниями слой наложения входит в тело каждого variant
@@ -82,6 +82,10 @@ SDUI в Figma на моделях из набора: образцах (`samples/
    переопределить, а текст, добавленный во фрейм с `minWidth` или `maxWidth`, Figma и так растягивает.
 6. Тень в Figma расходится с платформами в двух случаях. У компонента без фона Figma рисует тень от содержимого, а
    платформы — от формы компонента. `spread` у фрейма действует, только если у него есть фон и включён `clip`.
+7. **Скругление** задаётся четырьмя полями: `topStart` — `topLeftRadius`, `topEnd` — `topRightRadius`, `bottomStart` —
+   `bottomLeftRadius`, `bottomEnd` — `bottomRightRadius`; `all` — одна величина во всех. Величина шкалы привязана к
+   переменной `CornerRadius`, `custom` — число. `full` — число 9999 без переменной: Figma ограничивает радиус половиной
+   меньшей стороны. Перед записью плагин снимает прежние привязки углов, в том числе у слоя наложения.
 
 ## Контейнер
 

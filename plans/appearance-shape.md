@@ -113,7 +113,7 @@ Release Checklist (PR 5):
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `Appearance` принимает скругление отдельных углов
   - [x] Задача 1: контракт принимает `full`, `all` и `corners`
-  - [ ] Задача 2: плагин рисует радиус каждого угла
+  - [x] Задача 2: плагин рисует радиус каждого угла
   - [ ] Приёмка
 - PR 2: образцы компонентов показывают новую запись скругления
   - [ ] Задача 3: именованные образцы переведены на `all`
@@ -318,7 +318,7 @@ Release Checklist (PR 5):
 - Создать: `figma-plugin/src/render/core/corners.test.ts` — случаи записи
 - Изменить: `scale.ts:4,52–57`, `base.ts:3,11–14`, `appearance.ts:2,5,15,33`, `model.ts:43`, `docs/project/figma/render.md`
 
-- [ ] 1. Тест `figma-plugin/src/render/core/corners.test.ts`: `full`, `all`, `custom`, `corners`, прежняя запись
+- [x] 1. Тест `figma-plugin/src/render/core/corners.test.ts`: `full`, `all`, `custom`, `corners`, прежняя запись
   ```ts
   import assert from "node:assert/strict";
   import { test } from "node:test";
@@ -352,7 +352,7 @@ Release Checklist (PR 5):
       assert.deepEqual(cornerRadii("m"), { topStart: "m", topEnd: "m", bottomStart: "m", bottomEnd: "m" });
   });
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
   `figma-plugin/src/render/core/corners.ts`:
   ```ts
   // Радиусы углов из записи `cornerRadius` (contracts/core/appearance/docs/README.md, «Полное скругление»).
@@ -462,17 +462,17 @@ Release Checklist (PR 5):
       assignScale(env, node, "bottomRightRadius", CORNER_RADIUS, radii.bottomEnd);
   }
   ```
-- [ ] 3. Запустить `node --test figma-plugin/src/render/core/corners.test.ts` — `pass 5`, `fail 0`
-- [ ] 4. Дописать `docs/project/figma/render.md`, «Базовая модель»: в строке таблицы `appearance` вместо `` `cornerRadius`, `` — «скругление углов (п. 7),»; в п. 3 вместо «`cornerRadius` корня» — «скруглением корня»; после п. 6 — новый п. 7:
+- [x] 3. Запустить `node --test figma-plugin/src/render/core/corners.test.ts` — `pass 5`, `fail 0`
+- [x] 4. Дописать `docs/project/figma/render.md`, «Базовая модель»: в строке таблицы `appearance` вместо `` `cornerRadius`, `` — «скругление углов (п. 7),»; в п. 3 вместо «`cornerRadius` корня» — «скруглением корня»; после п. 6 — новый п. 7:
   ```markdown
   7. **Скругление** задаётся четырьмя полями: `topStart` — `topLeftRadius`, `topEnd` — `topRightRadius`, `bottomStart` —
      `bottomLeftRadius`, `bottomEnd` — `bottomRightRadius`; `all` — одна величина во всех. Величина шкалы привязана к
      переменной `CornerRadius`, `custom` — число. `full` — число 9999 без переменной: Figma ограничивает радиус половиной
      меньшей стороны. Перед записью плагин снимает прежние привязки углов, в том числе у слоя наложения.
   ```
-- [ ] 5. Запустить `npm --prefix figma-plugin run format` — код выхода 0
-- [ ] 6. Запустить `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin run format:check` — код выхода 0, «All matched files use the correct format»
-- [ ] 7. Коммит — тест, код и `render.md` вместе
+- [x] 5. Запустить `npm --prefix figma-plugin run format` — код выхода 0
+- [x] 6. Запустить `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin run format:check` — код выхода 0, «All matched files use the correct format»
+- [x] 7. Коммит — тест, код и `render.md` вместе
 
 ### Приёмка
 - [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
