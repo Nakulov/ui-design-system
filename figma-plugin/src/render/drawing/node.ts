@@ -61,7 +61,9 @@ function registered(name: string, data: unknown, at: string, spot: Spot, run: Ru
         return undefined;
     }
     const key = data.id ?? spot.slot;
-    return { renderer, model: data, contract, key, old: claim(spot.kept, key), at, spot };
+    // У корня нет родителя, который даёт место: его размеры — по модели.
+    const layout = (spot.path === "" ? undefined : renderer.layout?.(data)) ?? data.layout;
+    return { renderer, model: data, layout, contract, key, old: claim(spot.kept, key), at, spot };
 }
 
 /**

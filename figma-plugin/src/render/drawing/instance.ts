@@ -78,12 +78,13 @@ async function fill(instance: InstanceNode, node: Drawn, plain: Plain, ctx: Rend
     instance.name = layerName(node.renderer.name, node.model.id);
     markPlace(instance, node.contract, node.model.id, node.key);
     await resetRoot(instance);
-    await applyBase(ctx, instance, node.model, plain, isAuto(node.spot.parent));
+    const base = { layout: node.layout, padding: node.model.padding };
+    await applyBase(ctx, instance, base, plain, isAuto(node.spot.parent));
     const kept = keptOf(instance);
     await node.renderer.content(instance, node.model, kept, ctx);
     finishRoot(instance, plain, kept, ctx);
     await fixProperties(instance);
-    collapseEmpty(instance, node.model.layout);
+    collapseEmpty(instance, node.layout);
     removeReplaced(node.old, instance);
 }
 
