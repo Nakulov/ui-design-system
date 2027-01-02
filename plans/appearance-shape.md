@@ -125,9 +125,9 @@ Release Checklist (PR 1):
   - [x] Задача 6: образец нижнего листа
   - [x] Приёмка
 - PR 2: тень и скругление всегда имеют значение
-  - [ ] Задача 7: значения по умолчанию в контракте и моделях Kotlin
-  - [ ] Задача 8: плагин рисует `zero` без стиля и привязок
-  - [ ] Приёмка
+  - [x] Задача 7: значения по умолчанию в контракте и моделях Kotlin
+  - [x] Задача 8: плагин рисует `zero` без стиля и привязок
+  - [x] Приёмка
 - PR 3: содержимое обрезается по умолчанию
   - [ ] Задача 9: `clip` по умолчанию `true`
   - [ ] Приёмка
@@ -483,14 +483,14 @@ Release Checklist (PR 1):
 - Изменить: `contracts/core/appearance/definitions/plain/AppearancePlain.json:16,22` — `default` у `shadow` и `cornerRadius`
 - Порождённые: `kotlin/models/api/{android,desktop}/models.api`
 
-- [ ] 1. Падающий тест: запись модели содержит тень и скругление по умолчанию — `BANNER_EVENTS_WRITTEN_JSON`
+- [x] 1. Падающий тест: запись модели содержит тень и скругление по умолчанию — `BANNER_EVENTS_WRITTEN_JSON`
   ```diff
   -    """"padding":{"all":"zero"},"appearance":{"plain":{"clip":false}},""" +
   +    """"padding":{"all":"zero"},""" +
   +    """"appearance":{"plain":{"shadow":"zero","cornerRadius":{"all":"zero"},"clip":false}},""" +
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — падает на проверке: «Contents did not match exactly», в фактическом JSON `"appearance":{"plain":{"clip":false}}`
-- [ ] 3. Минимальный код — `AppearancePlain.json`
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — падает на проверке: «Contents did not match exactly», в фактическом JSON `"appearance":{"plain":{"clip":false}}`
+- [x] 3. Минимальный код — `AppearancePlain.json`
   ```diff
          "name": "shadow",
          "$ref": "foundation/elevation/Elevation",
@@ -512,12 +512,12 @@ Release Checklist (PR 1):
   +      "description": "Скругление углов"
        },
   ```
-- [ ] 4. Запустить `python3 tools/sync.py` — код выхода 0, новых изменений нет
-- [ ] 5. Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены оба `models.api`
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — тест, контракт и эталоны вместе
+- [x] 4. Запустить `python3 tools/sync.py` — код выхода 0, новых изменений нет
+- [x] 5. Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены оба `models.api`
+- [x] 8. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — тест, контракт и эталоны вместе
 
 ### Задача 8: плагин рисует `zero` без стиля и привязок
 - Изменить: `figma-plugin/src/render/core/corners.test.ts` — случаи `zero`
@@ -525,7 +525,7 @@ Release Checklist (PR 1):
 - Изменить: `figma-plugin/src/render/core/model.ts`, `appearance.ts`, `shown.test.ts` — обязательные поля
 - Изменить: `docs/project/figma/render.md` — п. 6 и 7
 
-- [ ] 1. Падающий тест: `zero` — число 0 без переменной. В `corners.test.ts` угол `bottomStart` прежнего теста становится `"m"`, в конец файла — два теста
+- [x] 1. Падающий тест: `zero` — число 0 без переменной. В `corners.test.ts` угол `bottomStart` прежнего теста становится `"m"`, в конец файла — два теста
   ```diff
   -    const corners = { topStart: "xl", topEnd: { custom: { value: 6 } }, bottomStart: "zero", bottomEnd: "s" };
   +    const corners = { topStart: "xl", topEnd: { custom: { value: 6 } }, bottomStart: "m", bottomEnd: "s" };
@@ -547,8 +547,8 @@ Release Checklist (PR 1):
       assert.deepEqual(cornerRadii({ corners }), { ...corners, bottomStart: square, bottomEnd: square });
   });
   ```
-- [ ] 2. Запустить `node --test figma-plugin/src/render/core/corners.test.ts` — `fail 2`: фактическое `'zero'`, ожидалось `{ custom: { value: 0 } }`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `node --test figma-plugin/src/render/core/corners.test.ts` — `fail 2`: фактическое `'zero'`, ожидалось `{ custom: { value: 0 } }`
+- [x] 3. Минимальный код
   `corners.ts` — константа после `FULL_RADIUS`, тело `cornerRadii` и функция в конце файла:
   ```diff
    const FULL_RADIUS = 9999;
@@ -601,8 +601,8 @@ Release Checklist (PR 1):
   +const DISABLED: Plain = { ...DEFAULT, clip: true };
   +const FOCUSED: Plain = { ...DEFAULT, stroke: { width: "m", color: "primary" } };
   ```
-- [ ] 4. Запустить `npm --prefix figma-plugin test` — `pass 143`, `fail 0`
-- [ ] 5. Изменить `docs/project/figma/render.md`, «Базовая модель»: п. 6 дополнить последним предложением «При `shadow: zero` стиля эффекта у слоя нет.»; п. 7 целиком:
+- [x] 4. Запустить `npm --prefix figma-plugin test` — `pass 143`, `fail 0`
+- [x] 5. Изменить `docs/project/figma/render.md`, «Базовая модель»: п. 6 дополнить последним предложением «При `shadow: zero` стиля эффекта у слоя нет.»; п. 7 целиком:
   ```markdown
   7. **Скругление** задаётся четырьмя полями: `topStart` — `topLeftRadius`, `topEnd` — `topRightRadius`, `bottomStart` —
      `bottomLeftRadius`, `bottomEnd` — `bottomRightRadius`; `all` — одна величина во всех. Величина шкалы привязана к
@@ -610,21 +610,21 @@ Release Checklist (PR 1):
      Figma ограничивает радиус половиной меньшей стороны. Перед записью плагин снимает прежние привязки углов, в том
      числе у слоя наложения.
   ```
-- [ ] 6. Запустить `npm --prefix figma-plugin run format`, `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] 7. Коммит — тест, код и `render.md` вместе
+- [x] 6. Запустить `npm --prefix figma-plugin run format`, `npm --prefix figma-plugin run typecheck`, `npm --prefix figma-plugin run lint`, `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] 7. Коммит — тест, код и `render.md` вместе
 
 ### Приёмка
-- [ ] Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] Запустить `pytest` — `525 passed`
-- [ ] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin test` — `fail 0`
-- [ ] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
-- [ ] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
-- [ ] Запустить `python3 tools/bundle.py` — «Набор собран»
-- [ ] Запустить `npm --prefix figma-plugin run build` — «Done»
-- [ ] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `models.api` у `Appearance.Plain` поля `shadow` и `cornerRadius` идут до `clip`, то есть среди обязательных
-- [ ] Крайние случаи обработаны: `zero` у всех углов и у части углов, тень `zero`
+- [x] Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] Запустить `pytest` — `525 passed`
+- [x] Запустить `npm --prefix figma-plugin run typecheck` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin test` — `fail 0`
+- [x] Запустить `npm --prefix figma-plugin run lint` — код выхода 0
+- [x] Запустить `npm --prefix figma-plugin run format:check` — код выхода 0
+- [x] Запустить `python3 tools/bundle.py` — «Набор собран»
+- [x] Запустить `npm --prefix figma-plugin run build` — «Done»
+- [x] Запустить `kotlin/gradlew -p kotlin build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `models.api` у `Appearance.Plain` поля `shadow` и `cornerRadius` идут до `clip`, то есть среди обязательных
+- [x] Крайние случаи обработаны: `zero` у всех углов и у части углов, тень `zero`
 
 ## PR 3: содержимое обрезается по умолчанию
 **Объём:** `AppearancePlain.json`, README `Appearance`, `render.md`, данные спеки Kotlin, 2 демонстрации и 7 элементов документации; 13 файлов

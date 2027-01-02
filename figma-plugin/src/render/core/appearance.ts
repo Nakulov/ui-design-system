@@ -12,8 +12,8 @@ import { MIN_SIZE } from "./pinned.ts";
 /** Фон, тень, скругление, обводка inside и обрезка корня. */
 export async function applyAppearance(env: Env, frame: Box, plain: Plain): Promise<void> {
     if (plain.background) frame.fills = [paint(env, plain.background.solid)];
-    if (plain.shadow !== undefined) await applyShadow(env, frame, plain.shadow);
-    if (plain.cornerRadius !== undefined) applyCornerRadius(env, frame, plain.cornerRadius);
+    if (plain.shadow !== "zero") await applyShadow(env, frame, plain.shadow);
+    applyCornerRadius(env, frame, plain.cornerRadius);
     if (plain.stroke) {
         frame.strokes = [paint(env, plain.stroke.color)];
         frame.strokeAlign = "INSIDE";
@@ -44,7 +44,7 @@ export function styleOverlay(env: LayoutEnv, frame: Box, layer: RectangleNode, p
     layer.name = "overlay";
     if (frame.layoutMode !== "NONE") layer.layoutPositioning = "ABSOLUTE";
     layer.fills = [paint(env, plain.overlay.solid)];
-    if (plain.cornerRadius !== undefined) applyCornerRadius(env, layer, plain.cornerRadius);
+    applyCornerRadius(env, layer, plain.cornerRadius);
     env.defer(() => {
         if (layer.removed) return;
         layer.x = 0;

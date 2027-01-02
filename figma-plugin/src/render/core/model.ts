@@ -44,8 +44,8 @@ export type CornerRadius =
 /** Оформление одного состояния (contracts/core/appearance/definitions/plain/AppearancePlain.json). */
 export type Plain = {
     background?: Fill;
-    shadow?: Shadow;
-    cornerRadius?: CornerRadius;
+    shadow: Shadow;
+    cornerRadius: CornerRadius;
     stroke?: { width: Token; color: Color };
     overlay?: Fill;
     clip: boolean;

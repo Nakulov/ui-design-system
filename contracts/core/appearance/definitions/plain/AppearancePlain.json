@@ -15,14 +15,18 @@
     {
       "name": "shadow",
       "$ref": "foundation/elevation/Elevation",
-      "required": false,
-      "description": "Тень. Если не задана, тени нет"
+      "required": true,
+      "default": "zero",
+      "description": "Тень"
     },
     {
       "name": "cornerRadius",
       "$ref": "core/appearance/definitions/plain/cornerRadius/AppearanceCornerRadius",
-      "required": false,
-      "description": "Скругление углов. Если не задано, углы прямые"
+      "required": true,
+      "default": {
+        "all": "zero"
+      },
+      "description": "Скругление углов"
     },
     {
       "name": "stroke",

@@ -22,7 +22,7 @@ test("all — custom сохраняется", () => {
 });
 
 test("corners — углы как заданы, custom сохраняется", () => {
-    const corners = { topStart: "xl", topEnd: { custom: { value: 6 } }, bottomStart: "zero", bottomEnd: "s" };
+    const corners = { topStart: "xl", topEnd: { custom: { value: 6 } }, bottomStart: "m", bottomEnd: "s" };
     assert.deepEqual(cornerRadii({ corners }), corners);
 });
 
@@ -30,4 +30,20 @@ test("полное скругление — только число full, не �
     assert.equal(isFullRadius(9999), true);
     assert.equal(isFullRadius(24), false);
     assert.equal(isFullRadius(0), false);
+});
+
+test("zero — число 0 без переменной шкалы", () => {
+    const square = { custom: { value: 0 } };
+    assert.deepEqual(cornerRadii({ all: "zero" }), {
+        topStart: square,
+        topEnd: square,
+        bottomStart: square,
+        bottomEnd: square,
+    });
+});
+
+test("corners с zero — число 0 только у этих углов", () => {
+    const square = { custom: { value: 0 } };
+    const corners = { topStart: "xl", topEnd: "xl", bottomStart: "zero", bottomEnd: "zero" };
+    assert.deepEqual(cornerRadii({ corners }), { ...corners, bottomStart: square, bottomEnd: square });
 });
