@@ -125,7 +125,7 @@ Release Checklist (PR 1):
   - [x] Задача 6: образец нижнего листа
   - [x] Приёмка
 - PR 2: тень и скругление всегда имеют значение
-  - [ ] Задача 7: значения по умолчанию в контракте и моделях Kotlin
+  - [x] Задача 7: значения по умолчанию в контракте и моделях Kotlin
   - [ ] Задача 8: плагин рисует `zero` без стиля и привязок
   - [ ] Приёмка
 - PR 3: содержимое обрезается по умолчанию
@@ -483,14 +483,14 @@ Release Checklist (PR 1):
 - Изменить: `contracts/core/appearance/definitions/plain/AppearancePlain.json:16,22` — `default` у `shadow` и `cornerRadius`
 - Порождённые: `kotlin/models/api/{android,desktop}/models.api`
 
-- [ ] 1. Падающий тест: запись модели содержит тень и скругление по умолчанию — `BANNER_EVENTS_WRITTEN_JSON`
+- [x] 1. Падающий тест: запись модели содержит тень и скругление по умолчанию — `BANNER_EVENTS_WRITTEN_JSON`
   ```diff
   -    """"padding":{"all":"zero"},"appearance":{"plain":{"clip":false}},""" +
   +    """"padding":{"all":"zero"},""" +
   +    """"appearance":{"plain":{"shadow":"zero","cornerRadius":{"all":"zero"},"clip":false}},""" +
   ```
-- [ ] 2. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — падает на проверке: «Contents did not match exactly», в фактическом JSON `"appearance":{"plain":{"clip":false}}`
-- [ ] 3. Минимальный код — `AppearancePlain.json`
+- [x] 2. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — падает на проверке: «Contents did not match exactly», в фактическом JSON `"appearance":{"plain":{"clip":false}}`
+- [x] 3. Минимальный код — `AppearancePlain.json`
   ```diff
          "name": "shadow",
          "$ref": "foundation/elevation/Elevation",
@@ -512,12 +512,12 @@ Release Checklist (PR 1):
   +      "description": "Скругление углов"
        },
   ```
-- [ ] 4. Запустить `python3 tools/sync.py` — код выхода 0, новых изменений нет
-- [ ] 5. Запустить `python3 tools/validate.py` — «Ошибок нет»
-- [ ] 6. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены оба `models.api`
-- [ ] 8. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — тест, контракт и эталоны вместе
+- [x] 4. Запустить `python3 tools/sync.py` — код выхода 0, новых изменений нет
+- [x] 5. Запустить `python3 tools/validate.py` — «Ошибок нет»
+- [x] 6. Запустить `kotlin/gradlew -p kotlin :models:desktopTest --tests '*UiDesignJsonSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `kotlin/gradlew -p kotlin updateKotlinAbi` — `BUILD SUCCESSFUL`, изменены оба `models.api`
+- [x] 8. Запустить `kotlin/gradlew -p kotlin :models:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — тест, контракт и эталоны вместе
 
 ### Задача 8: плагин рисует `zero` без стиля и привязок
 - Изменить: `figma-plugin/src/render/core/corners.test.ts` — случаи `zero`
